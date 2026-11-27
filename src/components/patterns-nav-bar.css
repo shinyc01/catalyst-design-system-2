@@ -118,3 +118,8 @@
 .ifs-nav-tree__row.is-path .ifs-icon,.ifs-nav-tree__row.is-current .ifs-icon,.ifs-nav-tree__row:hover .ifs-icon{color:var(--color-icon)}
 .ifs-nav-tree__row:focus-visible,.ifs-nav-tree__row.is-current:has(.ifs-nav-tree__caret):focus-visible{outline:none;box-shadow:var(--focus-ring)} /* the ring wins over the current edge (audit round 4 H1) */
 
+/* Forced colours (rule 9.13): the current tree row shows as Highlight (same reason as navigation.css). */
+@media (forced-colors: active){
+  .ifs-nav-tree__row.is-current{background-color:Highlight;color:HighlightText;forced-color-adjust:none}
+  .ifs-nav-tree__row.is-current .ifs-icon{color:HighlightText}
+}
