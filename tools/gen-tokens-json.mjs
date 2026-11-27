@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Writes dist/tokens.json: every token in the DTCG 2025.10 format (https://www.designtokens.org/tr/2025.10/format/), for the other product.
 //   node tools/gen-tokens-json.mjs   (also run by tools/gen-api.mjs)
-// - Groups follow the Figma path (tools/figma/rename-map.tsv), else the CSS name split at its type word.
+// - Groups follow the Figma path (tools/figma/rename-map.tsv); a code-only colour nests under its Figma siblings' group (P6, below);
+//   anything else is the CSS name split at its type word.
 // - $value: a reference "{color.text.soft}" when the CSS is var(--x), else the CSS value (composite values stay CSS strings).
 // - Density (Spacious / Compact), breakpoint, RTL and state values: $extensions["com.ifs.catalyst"].modes. Dark is the only colour mode today.
 // - Every old name is a token with $deprecated (removed in 3.0) pointing at its new name.
@@ -16,7 +17,19 @@ const FILES = ['src/foundations/palette.css', 'src/tokens.css', 'src/foundations
 const rows = rd('tools/figma/rename-map.tsv').trim().split('\n').slice(1).map(l => l.split('\t'));
 const figOf = new Map(rows.filter(r => /^--/.test(r[4]) && /\//.test(r[3]) && !/^\(/.test(r[3])).map(r => [r[4], r[3]]));
 const TYPES = ['border-width', 'z-index', 'font-size', 'font-weight', 'font-tracking', 'font-family', 'inner-shadow', 'drop-shadow'];
+// P6 (Nov 27): a code-only colour (no Figma path) nests like its Figma siblings: under the longest Figma group its name starts with
+// (--color-text-link -> color.text.link, --color-border-input-strong -> color.border.input.strong), the rest one key. The data-viz
+// roles follow the Figma data-viz/categorical/N pattern: color.data-viz.categorical.1, .sequential.violet.1, .diverging.negative-3.
+const seg = s => s.toLowerCase().replace(/[{}.$]/g, '-').replace(/[ ,/]+/g, '-').replace(/[()]/g, '');
+const GROUPS = new Map(); // CSS prefix -> path
+for (const [n, f] of figOf) { if (!n.startsWith('--color-')) continue; const p = f.split('/'); for (let i = 2; i < p.length; i++) GROUPS.set('--' + p.slice(0, i).map(seg).join('-'), p.slice(0, i).map(seg)); }
+for (const g of ['data-viz', 'data-viz-categorical', 'data-viz-sequential', 'data-viz-diverging']) GROUPS.set('--color-' + g, ['color', 'data-viz', ...g.split('-').slice(2)]);
+const SEQ = /^--color-data-viz-sequential-([a-z]+)-\d+$/;
+const colourPath = n => { const m = n.match(SEQ); if (m) GROUPS.set(`--color-data-viz-sequential-${m[1]}`, ['color', 'data-viz', 'sequential', m[1]]);
+  let best = ''; for (const g of GROUPS.keys()) if (n.startsWith(g + '-') && g.length > best.length) best = g;
+  return best ? [...GROUPS.get(best), n.slice(best.length + 1)] : null; };
 const pathOf = n => { const f = figOf.get(n); if (f) return f.split('/').map(s => s.replace(/[{}.$]/g, '-'));
+  const c = n.startsWith('--color-') && colourPath(n); if (c) return c;
   const s = n.slice(2); const t = TYPES.find(t => s.startsWith(t + '-')) || s.split('-')[0]; return [t, s.slice(t.length + 1) || '$root']; };
 // $type (T3-6): counts are numbers; *-filter tokens hold a CSS drop-shadow() filter, not a DTCG shadow, so they get no $type and say so in
 // $extensions; the focus rings are box-shadows; calc() layout names are dimensions.
