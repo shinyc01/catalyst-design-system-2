@@ -398,7 +398,6 @@
 --blur-10: 10px
 --blur-4: 4px
 --blur-glass: var(--blur-80) | [data-glass="lite"]: var(--blur-10)
---drop-shadow-elevation-1: 0 4px 8px 0 var(--palette-black-alpha-10)
 --drop-shadow-floating: 0 4px 8px 0 var(--color-shadow-floating)
 --elevation-1: 0 4px 8px 0 var(--color-shadow-elevation-1)
 --elevation-2: 0 8px 12px -1px var(--color-shadow-elevation-2)
@@ -1894,3 +1893,4 @@
 --color-data-viz-sequential-cyan-7 → --color-data-viz-sequential-azure-7
 --color-data-viz-sequential-cyan-8 → --color-data-viz-sequential-azure-8
 --color-data-viz-sequential-cyan-9 → --color-data-viz-sequential-azure-9
+--drop-shadow-elevation-1 (differs from --elevation-1 (10% vs 25%); unused in the kit)
