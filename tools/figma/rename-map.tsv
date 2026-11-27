@@ -290,16 +290,16 @@ colour	element/status/fade/grey	--element-status-fade-grey	color/background/tran
 colour	element/status/grey-band/start	--element-status-grey-band-start	color/background/transparent	--color-background-transparent	merge	same	0	
 colour	element/status/grey-band/light	--element-status-grey-band-light	color/background/accent/white/strong	--color-background-accent-white-strong	merge	same	0	LIGHT DIFFERS: #8c8c8c (group #f6f6f6, role #f6f6f6)
 colour	element/button/circular/hover-ring	--element-button-circular-hover-ring	color/border/selected	--color-border-selected	merge	same	1	LIGHT DIFFERS: #8366f7 (group #000000, role #000000)
-colour	data-viz/rose/data-1	--data-viz-rose-data-1	color/data-viz/rose/data-1	--color-data-viz-rose-data-1	rename (type word)	same	0	
-colour	data-viz/rose/data-2	--data-viz-rose-data-2	color/data-viz/rose/data-2	--color-data-viz-rose-data-2	rename (type word)	same	0	
-colour	data-viz/rose/data-3	--data-viz-rose-data-3	color/data-viz/rose/data-3	--color-data-viz-rose-data-3	rename (type word)	same	0	
-colour	data-viz/rose/data-4	--data-viz-rose-data-4	color/data-viz/rose/data-4	--color-data-viz-rose-data-4	rename (type word)	same	1	
-colour	data-viz/rose/data-5	--data-viz-rose-data-5	color/data-viz/rose/data-5	--color-data-viz-rose-data-5	rename (type word)	same	0	
-colour	data-viz/rose/data-6	--data-viz-rose-data-6	color/data-viz/rose/data-6	--color-data-viz-rose-data-6	rename (type word)	same	0	
-colour	data-viz/rose/data-7	--data-viz-rose-data-7	color/data-viz/rose/data-7	--color-data-viz-rose-data-7	rename (type word)	same	0	
-colour	data-viz/rose/data-8	--data-viz-rose-data-8	color/data-viz/rose/data-8	--color-data-viz-rose-data-8	rename (type word)	same	0	
-colour	data-viz/rose/data-9	--data-viz-rose-data-9	color/data-viz/rose/data-9	--color-data-viz-rose-data-9	rename (type word)	same	0	
-colour	data-viz/rose/data-10	--data-viz-rose-data-10	color/data-viz/rose/data-10	--color-data-viz-rose-data-10	rename (type word)	same	0	
+colour	data-viz/rose/data-1	--data-viz-rose-data-1	color/data-viz/rose/data-1	--color-data-viz-rose-data-1	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-2	--data-viz-rose-data-2	color/data-viz/rose/data-2	--color-data-viz-rose-data-2	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-3	--data-viz-rose-data-3	color/data-viz/rose/data-3	--color-data-viz-rose-data-3	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-4	--data-viz-rose-data-4	color/data-viz/rose/data-4	--color-data-viz-rose-data-4	rename (type word)	same	1	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-5	--data-viz-rose-data-5	color/data-viz/rose/data-5	--color-data-viz-rose-data-5	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-6	--data-viz-rose-data-6	color/data-viz/rose/data-6	--color-data-viz-rose-data-6	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-7	--data-viz-rose-data-7	color/data-viz/rose/data-7	--color-data-viz-rose-data-7	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-8	--data-viz-rose-data-8	color/data-viz/rose/data-8	--color-data-viz-rose-data-8	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-9	--data-viz-rose-data-9	color/data-viz/rose/data-9	--color-data-viz-rose-data-9	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
+colour	data-viz/rose/data-10	--data-viz-rose-data-10	color/data-viz/rose/data-10	--color-data-viz-rose-data-10	rename (type word)	same	0	draws violet (old 1.0 magenta rose → nearest sequential violet step, legacy-dataviz-aliases.css); not the 2.0.7 rose family (raspberry)
 colour	data-viz/muted purple/data-1	--data-viz-muted-purple-data-1	color/data-viz/muted purple/data-1	--color-data-viz-muted-purple-data-1	rename (type word)	same	0	
 colour	data-viz/muted purple/data-2	--data-viz-muted-purple-data-2	color/data-viz/muted purple/data-2	--color-data-viz-muted-purple-data-2	rename (type word)	same	0	
 colour	data-viz/muted purple/data-3	--data-viz-muted-purple-data-3	color/data-viz/muted purple/data-3	--color-data-viz-muted-purple-data-3	rename (type word)	same	0	

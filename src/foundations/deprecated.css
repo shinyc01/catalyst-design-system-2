@@ -598,7 +598,11 @@
 }
 /* Data-viz ramps before 2.0.6 (8 groups × 10 steps) and the dark solid set data-1…10. Deprecated in 2.0.6 (D6 / D7 / D8, Nov 24); re-pointed for the 2.0.7 palette (Nov 26):
    each old name points at the nearest sequential ramp step (never a slot number, so a palette reorder can't change its hue) (OKLab distance, tools/figma/dataviz-nearest.txt), alert → the red ramp and deep green → the
-   green ramp (so red still means bad), the dark greys data-9 / data-10 → --color-data-viz-other. New code uses the roles in tokens.css. */
+   green ramp (so red still means bad), the dark greys data-9 / data-10 → --color-data-viz-other. New code uses the roles in tokens.css.
+   Same word, different hue: the old rose/data-* (1.0 magenta) draw VIOLET (nearest step), while the 2.0.7 family --color-data-viz-sequential-rose-* is
+   raspberry: "rose" names two different hues, so read an old name's target, not its word.
+   Dark steps collapse: several old steps share one colour (rose 6–10, muted purple 5–7, violet 7–10 → violet 1 …), so an old chart can lose its
+   steps; accepted for aliases, listed under Upgrading in guide/release.md. */
 :root{
 --color-data-viz-rose-data-1:var(--color-data-viz-sequential-violet-9);
 --color-data-viz-rose-data-2:var(--color-data-viz-sequential-violet-7);
