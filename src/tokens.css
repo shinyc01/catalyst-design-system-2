@@ -166,8 +166,8 @@
 --color-shadow-elevation-2:var(--palette-black-alpha-25);
 --color-shadow-elevation-3:var(--palette-black-alpha-35);
 --color-shadow-floating:var(--palette-black-alpha-25);
---color-shadow-card-rest:var(--palette-black-alpha-25);
---color-shadow-card-hover:var(--palette-black-alpha-40);
+--color-shadow-card-rest:/* deprecated: unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them */var(--palette-black-alpha-25);
+--color-shadow-card-hover:/* deprecated: unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them */var(--palette-black-alpha-40);
 /* map highlights (inner glow on map areas, at 40 %) */
 --color-shadow-map-highlight-resolved:var(--palette-success-500-alpha-40);--color-shadow-map-highlight-critical:var(--palette-danger-500-alpha-40);
 --color-shadow-map-highlight-moderate:var(--palette-warning-500-alpha-40);--color-shadow-map-highlight-cooper:var(--palette-cooper-500-alpha-40);
