@@ -5,7 +5,7 @@
   margin:0;border:0;cursor:pointer;white-space:nowrap;text-decoration:none;
   background:var(--fill);color:var(--color-text);
   box-shadow:var(--stroke-shadow),var(--ring);
-  backdrop-filter:blur(var(--blur-40));-webkit-backdrop-filter:blur(var(--blur-40));
+  backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft));
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
 .ifs-button .ifs-button__label{padding:0 var(--space-100)}

@@ -307,12 +307,17 @@
 
 /* 6. Effects (blur radii; effect styles are the .fx-* classes below) */
 --blur-100:100px;--blur-80:80px;--blur-40:40px;--blur-20:20px;--blur-10:10px;--blur-4:4px;
-/* G3 (Nov 25): the glass blur. Every glass surface (blur 80) reads --blur-glass, so the lite glass setting (data-glass="lite", IFS.setGlass;
-   USER-SETTINGS row 12) drops it to 10 for low-end machines and remote desktops; fills stay the same, so contrast still passes. */
+/* G3 (Nov 25): the glass blurs. Every backdrop blur above 10 reads one of these roles (80: floating glass; 100: the Cooper button on hover;
+   40: buttons, the pager, step tooltips, canvas tools, file tiles, pins, the strong scrim; 20: the risk status pill and the circular menu hub), so the lite glass setting (data-glass="lite",
+   IFS.setOrgGlass / IFS.setGlass; USER-SETTINGS row 12; Nov 27) drops them all to 10 in one place for low-end machines and remote desktops;
+   fills stay the same, so contrast still passes. Blur 10 and 4 surfaces read the steps and don't change. */
+--blur-glass-strong:var(--blur-100);
 --blur-glass:var(--blur-80);
 --drop-shadow-elevation-1:/* deprecated: differs from --elevation-1 (10% vs 25%); unused in the kit */0 4px 8px 0 var(--palette-black-alpha-10);
 --drop-shadow-floating:0 4px 8px 0 var(--color-shadow-floating);
 --elevation-1:0 4px 8px 0 var(--color-shadow-elevation-1);
+--blur-glass-soft:var(--blur-40);
+--blur-glass-softer:var(--blur-20);
 --elevation-2:0 8px 12px -1px var(--color-shadow-elevation-2);
 --elevation-3:0 12px 16px -2px var(--color-shadow-elevation-3); /* the shadow colours are roles (--color-shadow-elevation-*), so Light can retheme them (C3) */
 /* Elevation roles (C1, Nov 23). Dark: height comes from lighter fills; shadows only for things that float.
@@ -392,7 +397,7 @@
 .fx-elevation-3{box-shadow:var(--elevation-3);backdrop-filter:blur(var(--blur-glass))}
 .fx-floating{box-shadow:var(--drop-shadow-floating)}
 .fx-blur-light{backdrop-filter:blur(var(--blur-10))}
-.fx-blur-medium{backdrop-filter:blur(var(--blur-40))}
+.fx-blur-medium{backdrop-filter:blur(var(--blur-glass-soft))}
 .fx-blur-strong{backdrop-filter:blur(var(--blur-glass))}
 .fx-cooper-fab-shadow{box-shadow:var(--drop-shadow-cooper-fab)}
 .fx-map-highlight-resolved{box-shadow:var(--inner-shadow-map-highlight-resolved)}
@@ -480,8 +485,9 @@ html,body{margin:0;background:var(--color-surface-page);color:var(--color-text);
   --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--page-gap));
 }
 
-/* G3 (Nov 25): lite glass (USER-SETTINGS row 12): blur 10 instead of 80; fills unchanged. Set by IFS.setGlass('lite'). */
-[data-glass="lite"]{--blur-glass:var(--blur-10)}
+/* G3 (Nov 25; every blur, Nov 27): lite glass (USER-SETTINGS row 12): every glass blur (100, 80, 40, 20) becomes 10; fills unchanged.
+   Set by IFS.setOrgGlass('lite') (the organisation's default) or IFS.setGlass('lite') (the person's own choice, which wins). */
+[data-glass="lite"]{--blur-glass-strong:var(--blur-10);--blur-glass:var(--blur-10);--blur-glass-soft:var(--blur-10);--blur-glass-softer:var(--blur-10)}
 /* Good vs bad colours (Nov 26; USER-SETTINGS row 14: the organisation's default, each person may override it): red ↔ green instead of azure ↔ rose for every diverging chart.
    Worse (-positive-*) = red, better (-negative-*) = green, the same steps 2 · 4 · 6; ▲▼ / +− and the legend stay (rule 10.8). Set by IFS.setOrgDiverging / IFS.setDiverging. */
 [data-diverging="red-green"]{--color-data-viz-diverging-negative-3:var(--palette-data-viz-green-2);--color-data-viz-diverging-negative-2:var(--palette-data-viz-green-4);--color-data-viz-diverging-negative-1:var(--palette-data-viz-green-6);--color-data-viz-diverging-positive-1:var(--palette-data-viz-red-6);--color-data-viz-diverging-positive-2:var(--palette-data-viz-red-4);--color-data-viz-diverging-positive-3:var(--palette-data-viz-red-2)}

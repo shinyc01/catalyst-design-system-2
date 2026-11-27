@@ -133,7 +133,7 @@
 /* Hover=True: the step shows its tooltip (non-interactive) */
 .ifs-step__tip{position:absolute;left:50%;top:calc(100% + var(--space-100));transform:translateX(-50%);z-index:5;pointer-events:none; /* ltr: centred with translateX */
   padding:var(--space-150) var(--space-200);border-radius:var(--radius-control);
-  background:var(--color-surface-tertiary);backdrop-filter:blur(var(--blur-40));-webkit-backdrop-filter:blur(var(--blur-40));
+  background:var(--color-surface-tertiary);backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft));
   color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:nowrap;opacity:0;transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-step:hover .ifs-step__tip,.ifs-step[data-state=hover] .ifs-step__tip{opacity:1}
 
@@ -148,7 +148,7 @@
 .ifs-pager__actions{display:flex;align-items:center;gap:var(--space-stack)}
 .ifs-pager__steps{display:inline-flex;align-items:center;gap:var(--space-50);height:var(--size-control-s);border-radius:var(--radius-control);
   background:var(--color-background-neutral-soft-inverse);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border);
-  backdrop-filter:blur(var(--blur-40));-webkit-backdrop-filter:blur(var(--blur-40))}
+  backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft))}
 .ifs-pager__divider{width:var(--border-width-default);height:var(--size-14);background:var(--color-border);flex:none}
 
 /* ---------- CanvasHeader: canvas-header + canvas-container-atom ---------- */

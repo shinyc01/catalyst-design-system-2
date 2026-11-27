@@ -35,13 +35,13 @@
   background:var(--color-background-neutral-soft-inverse);outline:var(--border-width-default) dashed var(--color-border);outline-offset:calc(-1 * var(--border-width-default));
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 .ifs-add-node:hover,.ifs-add-node[data-state=hover]{background:var(--color-state-hover) /* rule 7.1 */;outline-color:var(--color-border-strong);
-  backdrop-filter:blur(var(--blur-40))}
+  backdrop-filter:blur(var(--blur-glass-soft))}
 .ifs-add-node:active{background:var(--color-state-pressed)}
 .ifs-add-node:disabled{cursor:not-allowed;color:var(--color-icon-disabled);background:var(--color-background-neutral-soft-inverse);outline-color:var(--color-border)}
 .ifs-add-node:focus-visible{outline-style:solid;outline-color:transparent;box-shadow:var(--focus-ring)}
 /* Typing (Figma Pressed/Typing): the focus ring stays on while typing. */
 .ifs-add-node--typing{cursor:text;justify-content:flex-start;background:var(--color-background-neutral-soft-inverse);outline:0;
-  box-shadow:var(--focus-ring);backdrop-filter:blur(var(--blur-40))}
+  box-shadow:var(--focus-ring);backdrop-filter:blur(var(--blur-glass-soft))}
 .ifs-add-node__input{flex:1;min-width:0;margin:0;padding:0;border:0;outline:0;background:none;color:var(--color-text);caret-color:var(--color-cooper-text);
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-add-node__input::placeholder{color:var(--color-text-softer)}
@@ -122,7 +122,7 @@
 /* Open / Delete / Save / Cancel are standard ghost IconButtons S, like everywhere else (Nov 19, were 12px custom icons) */
 .ifs-node-card__counter{display:inline-flex;align-items:center;justify-content:center;height:var(--size-18);padding:var(--space-50) var(--space-200);box-sizing:border-box;
   border-radius:var(--radius-pill);background:var(--color-background-accent-white);color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* counter-atom S (18): Label/S/medium */;
-  backdrop-filter:blur(var(--blur-40))}
+  backdrop-filter:blur(var(--blur-glass-soft))}
 /* Hover-only icons (drag handle, open/delete): visible on hover, drag, keyboard focus. */
 .ifs-node-card__hover{visibility:hidden}
 .ifs-node-card:hover .ifs-node-card__hover,.ifs-node-card[data-state=hover] .ifs-node-card__hover,.ifs-node-card--drag .ifs-node-card__hover,.ifs-node-card:focus-within .ifs-node-card__hover{visibility:visible}

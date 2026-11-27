@@ -76,11 +76,12 @@ function entries(file) {
   const head = [];
   for (const l of src.slice(1)) { if (!/^\s*\/\//.test(l)) break; head.push(l.replace(/^\s*\/\/ ?/, '')); }
   // Settings and page-level helpers (src/iife.js, _core.jsx): the hooks the product's settings screen calls (USER-SETTINGS.md).
-  out += `## settings\n\nPage-level settings and helpers on \`IFS\` (not Figma components). setDensity, setTheme, setDirection, setGlass and setBaseMap write an attribute on \`<html>\` (or a given element).\n\n\`\`\`\n`
+  out += `## settings\n\nPage-level settings and helpers on \`IFS\` (not Figma components). setDensity, setTheme, setDirection, setOrgGlass / setGlass and setBaseMap write an attribute on \`<html>\` (or a given element).\n\n\`\`\`\n`
     + `IFS.setDensity('spacious' | 'comfortable' | 'compact', el?)  // data-density; remembered (getDensity) — rule 3.11\n`
     + `IFS.setTheme('dark' | 'light', el?)                          // data-theme (Light values after phase 1)\n`
     + `IFS.setDirection('ltr' | 'rtl', el?) · IFS.getDirection()    // dir; follows the product language — rule 11.4\n`
-    + `IFS.setGlass('full' | 'lite', el?) · IFS.getGlass()          // data-glass="lite": glass blur 80 → 10; remembered and re-applied on load — rule 4.2\n`
+    + `IFS.setOrgGlass('full' | 'lite', el?)                       // the organisation's default; applies while the person has no choice of their own — rule 4.2\n`
+    + `IFS.setGlass('full' | 'lite' | null, el?) · IFS.getGlass()   // the person's choice, wins; null = back to the organisation's. data-glass="lite": every glass blur → 10; remembered — rule 4.2\n`
     + `IFS.setBaseMap('dark' | 'light' | 'imagery' | null, el?)     // data-base-map on <html>: map glass for the snackbar stack; an undeclared map gets black 85 — rule 4.2\n`
     + `IFS.setShortcuts('on' | 'off') · IFS.getShortcuts()          // single-key shortcuts; remembered — rule 9.18\n`
     + `IFS.shortcutAllowed(event) → boolean                         // the check every single-key shortcut makes (not in a text field, setting on)\n`

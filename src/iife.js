@@ -18,14 +18,21 @@ IFS.getDensity = () => { try { return localStorage.getItem('catalyst-density') |
 IFS.DIRECTIONS = ['ltr', 'rtl'];
 IFS.setDirection = (d, el = document.documentElement) => { el.setAttribute('dir', d === 'rtl' ? 'rtl' : 'ltr'); };
 IFS.getDirection = (el = document.documentElement) => (el.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr');
-// Lite glass (G3, Nov 25; USER-SETTINGS row 12): 'lite' drops the glass blur from 80 to 10 (low-end machines, remote desktops); fills stay
-// the same. Sets data-glass on <html> (or a given element) and remembers it, like density.
+// Lite glass (G3, Nov 25; USER-SETTINGS row 12): 'lite' drops every glass blur (100, 80, 40, 20) to 10 (low-end machines, remote desktops);
+// fills stay the same. Who sets it (Nov 27): the organisation's default plus a personal override, as good vs bad colours below.
+// setOrgGlass(g): the product calls it on load with the organisation's choice; it applies only while the person has no choice of their own.
+// setGlass(g): the person's choice ('full' or 'lite'), remembered, wins over the organisation's; setGlass(null) clears it and goes back to the
+// organisation's. 'lite' sets data-glass on <html> (or a given element); 'full' (default) removes it. getGlass(): what applies now.
 IFS.GLASS = ['full', 'lite'];
-IFS.setGlass = (g, el = document.documentElement) => {
-  if (g === 'lite') el.setAttribute('data-glass', 'lite'); else el.removeAttribute('data-glass');
-  try { localStorage.setItem('catalyst-glass', g === 'lite' ? 'lite' : 'full'); } catch (e) {}
+const applyGlass = (g, el = document.documentElement) => { if (g === 'lite') el.setAttribute('data-glass', 'lite'); else el.removeAttribute('data-glass'); };
+let orgGlass = 'full';
+const ownGlass = () => { try { const v = localStorage.getItem('catalyst-glass'); return IFS.GLASS.includes(v) ? v : null; } catch (e) { return null; } };
+IFS.setOrgGlass = (g, el) => { orgGlass = g === 'lite' ? 'lite' : 'full'; applyGlass(ownGlass() || orgGlass, el); };
+IFS.setGlass = (g, el) => {
+  try { if (IFS.GLASS.includes(g)) localStorage.setItem('catalyst-glass', g); else localStorage.removeItem('catalyst-glass'); } catch (e) {}
+  applyGlass(ownGlass() || (IFS.GLASS.includes(g) ? g : orgGlass), el);
 };
-IFS.getGlass = () => { try { return localStorage.getItem('catalyst-glass') === 'lite' ? 'lite' : 'full'; } catch (e) { return 'full'; } };
+IFS.getGlass = (el = document.documentElement) => (el.getAttribute('data-glass') === 'lite' ? 'lite' : 'full');
 // Good vs bad colours (Nov 26; USER-SETTINGS row 14): the organisation sets the default and each person may override it (someone with
 // red-green colour blindness can go back to azure-rose when the admin chose red-green). setOrgDiverging(pair): the product calls it on load with
 // the organisation's choice; it applies only while the person has no choice of their own. setDiverging(pair): the person's choice, remembered;
@@ -43,8 +50,8 @@ IFS.getDiverging = (el = document.documentElement) => (el.getAttribute('data-div
 // Base map (G3): which kind of map the screen shows, for map glass on surfaces outside the map container (snackbars over a map).
 // 'dark' | 'light' | 'imagery' sets data-base-map on <html>; null removes it when the map screen closes.
 IFS.setBaseMap = (kind, el = document.documentElement) => { if (kind) el.setAttribute('data-base-map', kind); else el.removeAttribute('data-base-map'); };
-// The stored glass choice is applied when the kit loads (rule 4.2: lite glass is remembered).
-if (typeof document !== 'undefined' && IFS.getGlass() === 'lite' && !document.documentElement.hasAttribute('data-glass')) IFS.setGlass('lite');
+// A person's own glass choice is applied when the kit loads (rule 4.2: remembered; it wins over the organisation's).
+if (typeof document !== 'undefined' && ownGlass()) applyGlass(ownGlass());
 // A person's own good vs bad choice is applied when the kit loads (it wins over the organisation's).
 if (typeof document !== 'undefined' && ownDiverging()) applyDiverging(ownDiverging());
 window.IFS = IFS;
