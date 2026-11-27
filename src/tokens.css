@@ -240,6 +240,7 @@
 --color-data-viz-good:var(--color-icon-success);--color-data-viz-warning:var(--color-icon-warning);--color-data-viz-bad:var(--color-icon-danger);
 --color-data-viz-reference:var(--palette-core-1000);--color-data-viz-target:var(--palette-white-alpha-90);--color-data-viz-band:var(--palette-white-alpha-16);
 --color-data-viz-baseline:var(--palette-white-alpha-30); /* connector lines (Figma white/alpha-30); the zero line is --color-border-strong (D3) */
+--color-data-viz-actual-zone:var(--palette-white-alpha-5); /* 2.0.8, rule 10.13 (Nov 27): the faint zone behind the past periods, labelled "Actual", ending at the Today line */
 /* D5: on hover the other marks dim, darkened toward the card and never made transparent, so gridlines never show through (Nov 24).
    Mirrored in patterns-documents.css (MapPinDot dimmed: color-mix 45% toward black, brightness only); change both together (T4-15). */
 --effect-data-viz-dim:brightness(0.45) saturate(0.7);
