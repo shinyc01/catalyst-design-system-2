@@ -1,9 +1,10 @@
 /* Colour primitives (N8, Nov 23): Figma "1. Colors primitives", exported 2026-11-17 (tools/figma/colors-primitives.txt).
    Name = the Figma path without the family folder, "-base" and spaces: system/danger/500-base -> --palette-danger-500.
    Roles (tokens.css) point at these, so a theme is a remap of roles. Components never use --palette-* (node tools/color-lint.mjs).
-   PLACEHOLDER (not final in Figma, don't use): the expressive families (fuchsia, violet, electric blue, lime, coral orange).
-   Unused in the kit: muted-purple, steel-blue, deep-green, the expressive families and the old violet / teal / cyan scales (rose: 12 of 13 steps).
-   These are NOT the data-viz families: charts use --palette-data-viz-* through the --color-data-viz-* roles. Renamed or dropped at 3.0.
+   PLACEHOLDER (not final in Figma, don't use): the expressive families (fuchsia, violet, electric blue, coral orange, cyan, lime).
+   muted-purple, steel-blue, deep-green and the expressive families: unused; removed at 3.0 (owner, Nov 27); nothing is removed before then.
+   Also unused: neutral teal, and rose 12 of 13 steps (renamed or dropped at 3.0).
+   These are NOT the data-viz families: charts use --palette-data-viz-* through the --color-data-viz-* roles.
    Status scales (danger, warning, success, info) rebalanced Nov 24 (2.0.5): rebuilt in OKLCH at the same lightness, the 500's hue and even
    chroma; the 500s are unchanged. Old and new values: tools/figma/status-rebalance-2.0.5.json. Figma follows. */
 :root{
@@ -214,7 +215,7 @@
 --palette-rose-850:#450943;
 --palette-rose-900:#350533;
 --palette-rose-950:#210020;
-/* neutral/muted purple */
+/* neutral/muted purple: unused; removed at 3.0 (owner, Nov 27) */
 --palette-muted-purple-50:#edeaf3;
 --palette-muted-purple-100:#dad3e7;
 --palette-muted-purple-150:#c6bcdb;
@@ -233,7 +234,7 @@
 --palette-muted-purple-850:#221844;
 --palette-muted-purple-900:#17102e;
 --palette-muted-purple-950:#0f0a1e;
-/* neutral/steel blue */
+/* neutral/steel blue: unused; removed at 3.0 (owner, Nov 27) */
 --palette-steel-blue-50:#eef1f6;
 --palette-steel-blue-100:#d6dce8;
 --palette-steel-blue-150:#bcc6da;
@@ -261,7 +262,7 @@
 --palette-teal-850:#1e3a3a;
 --palette-teal-900:#162c2c;
 --palette-teal-950:#0f1d1d;
-/* neutral/deep green */
+/* neutral/deep green: unused; removed at 3.0 (owner, Nov 27) */
 --palette-deep-green-50:#eaf5ef;
 --palette-deep-green-100:#cfe8da;
 --palette-deep-green-150:#b2d8c3;
@@ -275,7 +276,7 @@
 --palette-deep-green-850:#14422e;
 --palette-deep-green-900:#103525;
 --palette-deep-green-950:#0a2319;
-/* expressive/fuchsia */
+/* expressive/fuchsia (PLACEHOLDER): unused; removed at 3.0 (owner, Nov 27) */
 --palette-fuchsia-50:#fdeaf7;
 --palette-fuchsia-100:#fbcff0;
 --palette-fuchsia-150:#f8b3e7;
@@ -292,7 +293,7 @@
 --palette-fuchsia-900:#4a0037;
 --palette-fuchsia-900-alpha-0:rgba(74,0,55,0);
 --palette-fuchsia-950:#2d001f;
-/* expressive/violet */
+/* expressive/violet (PLACEHOLDER): unused; removed at 3.0 (owner, Nov 27) */
 --palette-violet-50:#f5e9ff;
 --palette-violet-100:#e6ccff;
 --palette-violet-150:#d7afff;
@@ -309,7 +310,7 @@
 --palette-violet-900:#25004d;
 --palette-violet-900-alpha-0:rgba(37,0,77,0);
 --palette-violet-950:#140026;
-/* expressive/electric blue */
+/* expressive/electric blue (PLACEHOLDER): unused; removed at 3.0 (owner, Nov 27) */
 --palette-electric-blue-50:#ebf0ff;
 --palette-electric-blue-100:#d6e0ff;
 --palette-electric-blue-150:#c2d1ff;
@@ -326,7 +327,7 @@
 --palette-electric-blue-850-alpha-0:rgba(4,0,129,0);
 --palette-electric-blue-900:#05025d;
 --palette-electric-blue-950:#03013b;
-/* expressive/coral orange */
+/* expressive/coral orange (PLACEHOLDER): unused; removed at 3.0 (owner, Nov 27) */
 --palette-coral-orange-50:#fef0ec;
 --palette-coral-orange-100:#fcddd6;
 --palette-coral-orange-150:#fac7bc;
@@ -343,7 +344,7 @@
 --palette-coral-orange-850-alpha-0:rgba(129,30,0,0);
 --palette-coral-orange-900:#5e1400;
 --palette-coral-orange-950:#3a0b00;
-/* expressive/cyan */
+/* expressive/cyan (PLACEHOLDER): unused; removed at 3.0 (owner, Nov 27) */
 --palette-cyan-50:#e6fbfd;
 --palette-cyan-100:#ccf6fa;
 --palette-cyan-150:#b3f0f6;
@@ -360,7 +361,7 @@
 --palette-cyan-850:#004652;
 --palette-cyan-900:#003741;
 --palette-cyan-950:#00252b;
-/* expressive/lime */
+/* expressive/lime (PLACEHOLDER): unused; removed at 3.0 (owner, Nov 27) */
 --palette-lime-50:#f3fbe3;
 --palette-lime-100:#e6f7c6;
 --palette-lime-150:#d9f2a6;

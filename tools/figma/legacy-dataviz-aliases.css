@@ -4,7 +4,8 @@
    Same word, different hue: the old rose/data-* (1.0 magenta) draw VIOLET (nearest step), while the 2.0.7 family --color-data-viz-sequential-rose-* is
    raspberry: "rose" names two different hues, so read an old name's target, not its word.
    Dark steps collapse: several old steps share one colour (rose 6–10, muted purple 5–7, violet 7–10 → violet 1 …), so an old chart can lose its
-   steps; accepted for aliases, listed under Upgrading in guide/release.md. */
+   steps; accepted for aliases, listed under Upgrading in guide/release.md. The palette families behind the muted purple, steel blue and deep green
+   groups (palette.css) are unused; removed at 3.0 (owner, Nov 27), like these names. */
 :root{
 --color-data-viz-rose-data-1:var(--color-data-viz-sequential-violet-9);
 --color-data-viz-rose-data-2:var(--color-data-viz-sequential-violet-7);
