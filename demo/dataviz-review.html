@@ -92,7 +92,7 @@ const DENS = ['spacious', 'comfortable', 'compact'];
 
 // narrowSelect (audit round 4 M7): the review bar's controls become a Select below 600, so they never overflow at 320
 function Seg({ value, onChange, options, name }) { return h(I.SegmentedControl, { size: 's', narrowSelect: true, 'aria-label': name, value, onChange, options: options.map(o => (typeof o === 'string' ? { value: o, label: o[0].toUpperCase() + o.slice(1) } : o)) }); }
-const Cell = (cap, node, key) => h('div', { className: 'rv-cell', key: key || cap }, node, h('span', { className: 'rv-cap' }, cap));
+const Cell = (cap, node, key, id) => h('div', { className: 'rv-cell', key: key || cap, id }, node, h('span', { className: 'rv-cap' }, cap));
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 function Palette() {
@@ -158,7 +158,7 @@ function App() {
         Cell('Line, 6 series: names at the line ends (they fit)', h(I.LineChart, { title: 'Forecast by program', data: lineData(6), series: ser(6), format: money, tooltipFormat: moneyFull })),
         Cell('Line, 10 series in a large card: end labels fit', h(I.LineChart, { size: 'large', title: 'Forecast by program', data: multi(YEARS, 10, (i, j) => (100 + j * 100 + i * 6 + (i % 2) * 8) * 1e4), series: ser(10), format: money, tooltipFormat: moneyFull })),
         Cell('Line, 12 series: 12 colours, labels collide → end-side legend', h(I.LineChart, { title: 'Forecast by program', data: lineData(12), series: ser(12), format: money, tooltipFormat: moneyFull })),
-        Cell('Line, dashed plan: legend swatch is a dashed line', h(I.LineChart, { title: 'Actual vs plan', endLabels: false, data: lineData(2), series: [{ key: 's0', label: 'Actual' }, { key: 's1', label: 'Plan', dashed: true }], format: money, tooltipFormat: moneyFull })),
+        Cell('Line, plan: a thin neutral line, legend swatch a line (rule 10.13)', h(I.LineChart, { title: 'Spend vs plan', endLabels: false, data: lineData(2), series: [{ key: 's0', label: 'Spend' }, { key: 's1', label: 'Plan', plan: true }], format: money, tooltipFormat: moneyFull })),
         Cell('Stacked, 8 segments', h(I.StackedColumnChart, { title: 'Spend by asset class', data: stackData(8), series: ser(8), format: money, tooltipFormat: moneyFull })),
         Cell('Stacked, 11 series → 8 + Other (hover: Other lists its members)', h(I.StackedColumnChart, { title: 'Spend by asset class', data: stackData(11), series: ser(11), format: money, tooltipFormat: moneyFull })),
         Cell('Grouped, 4 series (fits)', h(I.GroupedColumnChart, { title: 'Spend by region', data: groupData(4), series: ser(4), format: money, tooltipFormat: moneyFull })),
@@ -180,12 +180,10 @@ function App() {
         Cell('Donut slice', h(I.DonutChart, { title: 'Investments by status', data: donut, defaultActive: 1 })))),
 
     h('section', { className: 'rv-sec', id: 'v207' }, h('h2', null, '2.0.7 · Reference and forecast lines (rule 10.13), line gaps, group levels (rule 10.7), legend position'),
-      h('p', null, 'Reference lines: 1 px dashed in the strong border role, labelled at the end, in the legend and the table view, never a data-viz colour. Actual, plan and forecast keep the series colour (IBCS, decided Nov 26): dashed after Today on lines; on bars actual is solid, plan outlined (no fill) and forecast hatched; in forced colours plan and forecast get a dashed outline; "Plan" and "Forecast" are in the legend, tooltip and table. Missing values break the line, a lone value is a dot, the tooltip says "No data"; connectGaps joins across the gap with a dotted bridge. Stacked groups with levels use their own ramp from step 2.'),
+      h('p', null, 'Reference lines: 1 px dashed in the strong border role, labelled at the end, in the legend and the table view, never a data-viz colour. Actual, plan and forecast: see 2.0.8 below (decided Nov 27). Missing values break the line, a lone value is a dot, the tooltip says "No data"; connectGaps joins across the gap with a dotted bridge. Stacked groups with levels use their own ramp from step 2.'),
       h('div', { className: 'rv-grid', style: { '--cols': 3 } },
         Cell('Column: budget cap and target references', h(I.ColumnChart, { title: 'Spend by quarter', data: col, valueLabel: 'Spend', format: money, tooltipFormat: moneyFull, references: [{ value: 13e6, label: 'Budget cap' }, { value: 10e6, label: 'Target' }] }), 'r1'),
-        Cell('Column: forecast quarters hatched in the series colour', h(I.ColumnChart, { title: 'Spend by quarter', data: col.map((d, i) => ({ ...d, value: i === 5 ? 11.8e6 : d.value, forecast: i >= 4 })), valueLabel: 'Spend', format: money, tooltipFormat: moneyFull, defaultActive: 4 }), 'r2'),
-        Cell('Column: actual, plan and forecast (rule 10.13, IBCS)', h(I.ColumnChart, { title: 'Capex by quarter', data: col.map((d, i) => ({ ...d, value: i === 5 ? 11.8e6 : d.value, plan: i === 3, forecast: i >= 4 })), valueLabel: 'Actual', format: money, tooltipFormat: moneyFull, references: [{ value: 13e6, label: 'Budget cap' }], defaultActive: 3 }), 'r2p'),
-        Cell('Line: forecast after Today, a threshold reference', h(I.LineChart, { title: 'Forecast by program', data: lineData(3), series: ser(3), format: money, tooltipFormat: moneyFull, forecastFrom: 'FY27', references: [{ value: 5.5e6, label: 'Threshold' }], defaultActive: 5 }), 'r3'),
+        Cell('Line: a threshold reference (actuals to FY27: Today and the Actual zone)', h(I.LineChart, { title: 'Forecast by program', data: lineData(3), series: ser(3), format: money, tooltipFormat: moneyFull, forecastFrom: 'FY27', references: [{ value: 5.5e6, label: 'Threshold' }], defaultActive: 5 }), 'r3'),
         Cell('Line: gaps break the line, a lone value is a dot', h(I.LineChart, { title: 'Condition index', data: YEARS.map((l, i) => ({ label: l, s0: [71, 73, null, 74, null, 77, 78][i], s1: [65, null, 66, 68, 69, null, 72][i] })), series: [{ key: 's0', label: 'Substations' }, { key: 's1', label: 'Lines' }], defaultActive: 2 }), 'g1'),
         Cell('Line: connectGaps joins with a dotted bridge', h(I.LineChart, { title: 'Condition index', connectGaps: true, data: YEARS.map((l, i) => ({ label: l, s0: [71, 73, null, 74, null, 77, 78][i], s1: [65, null, 66, 68, 69, null, 72][i] })), series: [{ key: 's0', label: 'Substations' }, { key: 's1', label: 'Lines' }] }), 'g2'),
         Cell('Stacked, levels: 4 levels per group (steps 2 · 4 · 6 · 8)', h(I.StackedColumnChart, { title: 'Objectives by value driver', levels: true, data: ['Reliability', 'Financial', 'Environment', 'Social', 'Governance'].map((l, i) => ({ label: l, s0: [230, 25, 25, 25, 25][i], s1: [20, 20, 28, 20, 28][i], s2: [21, 260, 230, 260, 230][i], s3: [32, null, 20, null, 20][i] })), series: ['Level 1', 'Level 2', 'Level 3', 'Level 4'].map((l, j) => ({ key: 's' + j, label: l })), defaultActive: 0 }), 'l1'),
@@ -195,6 +193,13 @@ function App() {
         Cell('legendPosition: line legend beside (no end labels)', h(I.LineChart, { title: 'Forecast by program', data: lineData(3), series: ser(3), format: money, tooltipFormat: moneyFull, legendPosition: 'beside' }), 'lp2'),
         Cell('legendPosition: grouped legend beside', h(I.GroupedColumnChart, { title: 'Spend by region', data: groupData(3), series: ser(3), format: money, tooltipFormat: moneyFull, legendPosition: 'beside', references: [{ value: 9e6, label: 'Target' }] }), 'lp3'),
         Cell('Bar: a target reference', h(I.BarChart, { title: 'Risk reduced by driver', data: bars, format: pct, references: [{ value: 30, label: 'Target' }] }), 'r5'))),
+
+    h('section', { className: 'rv-sec', id: 'v208' }, h('h2', null, '2.0.8 · Forecast is the default: actual zone, Today and plan lines (rule 10.13, decided Nov 27)'),
+      h('p', null, 'Our software is for planning, so forecast is the normal case and is not marked: bars and lines are always solid in the series colour (no hatch, no outlined plan bar, no dash after Today). When actuals are shown, a 1 px Today line splits the chart and a faint zone behind the past periods is labelled "Actual". Plan is a short line across each bar (3 px, a little wider than the bar) in the strong neutral text colour; on a line chart a thin 1 px line in the same neutral. The tooltip says "Actual", the legend and tooltip say "Plan", and the table marks past rows "(actual)". In forced colours the zone may disappear; the Today line, the labels and the plan line stay CanvasText.'),
+      h('div', { className: 'rv-grid', style: { '--cols': 3 } },
+        Cell('Column: actuals to Q3 FY26, Today, the rest forecast (forecastFrom)', h(I.ColumnChart, { title: 'Spend by quarter', data: col.map((d, i) => ({ ...d, value: i === 5 ? 11.8e6 : d.value })), forecastFrom: 'Q3 FY26', valueLabel: 'Spend', format: money, tooltipFormat: moneyFull, references: [{ value: 13e6, label: 'Budget cap' }], defaultActive: 1 }), 'a1', 'v208-column-actual'),
+        Cell('Column: plan lines across the bars (plan: <number>)', h(I.ColumnChart, { title: 'Spend vs plan by quarter', data: col.map((d, i) => ({ ...d, value: i === 5 ? 11.8e6 : d.value, plan: [9, 10.5, 10.5, 13.5, 12, 12.5][i] * 1e6 })), forecastFrom: 'Q4 FY26', valueLabel: 'Spend', format: money, tooltipFormat: moneyFull, defaultActive: 3 }), 'a2', 'v208-column-plan'),
+        Cell('Line: actuals to FY26, Today, the rest forecast; a plan line', h(I.LineChart, { title: 'Spend by program', data: lineData(3).map((d, i) => ({ ...d, plan: Math.round((330 + i * 18) * 1e4) })), series: [...ser(3), { key: 'plan', label: 'Plan', plan: true }], forecastFrom: 'FY26', format: money, tooltipFormat: moneyFull, defaultActive: 2 }), 'a3', 'v208-line-actual'))),
 
     h('section', { className: 'rv-sec' }, h('h2', null, 'D6 · D7 · Palette'), h(Palette)),
 
@@ -208,7 +213,7 @@ function App() {
         Cell('SegmentedControl iconOnly (M and S)', h('div', { style: { display: 'flex', gap: 'var(--space-400)' } },
           h(I.SegmentedControl, { iconOnly: true, size: 'm', options: [{ value: 'chart', icon: 'chart', label: 'Chart' }, { value: 'table', icon: 'system-table', label: 'Table' }] }),
           h(I.SegmentedControl, { iconOnly: true, size: 's', options: [{ value: 'chart', icon: 'chart', label: 'Chart' }, { value: 'table', icon: 'system-table', label: 'Table' }] }))),
-        Cell('DataVizTooltip (chart): content-sized', h(I.DataVizTooltip, { variant: 'chart', title: 'Q2 FY26', items: [{ label: 'Actual', value: '$11.4M', color: 1, shape: 'line' }, { label: 'Plan', value: '$10.2M', color: 2, shape: 'dashed' }] })))));
+        Cell('DataVizTooltip (chart): content-sized', h(I.DataVizTooltip, { variant: 'chart', title: 'Q2 FY26', items: [{ label: 'Spend', value: '$11.4M', color: 1, shape: 'line' }, { label: 'Plan', value: '$10.2M', color: 'var(--color-text)', shape: 'line' }] })))));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(h(App));
 </script>

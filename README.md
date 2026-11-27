@@ -211,6 +211,17 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Accessibility (post-build axe sweep): `CommentComposer` `aria-multiline`; `Combobox` keeps `aria-controls` valid while "Searching…"; an unnamed `Avatar` is `aria-hidden`; dimmed `DataVizBar` values and `MapPinDot` counts stay readable; `ExploreHeader` rises to the popover layer, so its lists are never drawn under the next element (A11Y L8); `PeerBenchmark` is a `dl`; `DocumentRow` names its rows; `BottomSheet` explore has no "{label}" default.
     - Stroke widths in components read the roles `--border-width-selected` (2) and `--border-width-emphasis` (4).
     - Audit round 4 (Nov 26 night): `--color-state-current` → `--color-state-selected` and `--color-state-hover-strong` → `--color-state-strong-hover` (rule 11.6; new in 2.0.7, so no alias), nested under `color.state` in tokens.json; the deprecated element-* state names point at the state tokens. The selected segment keeps its 40% outline on hover and press; the remaining cards, rows, options and toggles follow rule 7.1 (hover, pressed); hairlines read `--border-width-default`. The current nav-tree row keeps its focus ring; table filter buttons are named from plain text (`filterLabel`); a counted `SegmentedControl` warns when it has no name; the full Cooper panel and `HomeRowCard` reflow at 320; the keyboard-active option gets the inset ring; `NodeCard`'s button covers the card; a `FileCard` without `onClick` is no Tab stop; the gallery back buttons name their destination.
+- **2.0.8** (unreleased).
+  - **Added**
+    - `ColumnChart forecastFrom` (the last actual point, as `LineChart`) and, on `ColumnChart`, `LineChart` and `AreaChart`, the actual zone: a faint zone behind the past periods, labelled "Actual", ending at the "Today" line; drawn only when the chart has past and future periods (rule 10.13). New role `--color-data-viz-actual-zone` (white 5).
+    - `ColumnChart plan: <number>` on a datum: the plan as a short line across the bar (3 px, a little wider than the bar) in the strong neutral `--color-text`, "Plan" in the legend (target key), tooltip and table; the value axis includes it. `LineChart` / `AreaChart` `plan: true` on a series: a thin 1 px line in the same neutral.
+  - **Changed**
+    - Rule 10.13 actual / plan / forecast (decided Nov 27, replaces the Nov 26 hatch / outline / dash): our software is for planning, so forecast is the default and unmarked; bars and lines are always solid in the series colour. `LineChart forecastFrom` no longer dashes the lines after Today and drops the "Forecast" legend key; the tooltip of a past period says "Actual" and the table marks past rows "(actual)" instead of future rows "(forecast)". Rule 8.40's status-mark examples follow.
+  - **Deprecated** (until 3.0)
+    - `ColumnChart forecast: true` on a datum: draws a normal solid bar; without `forecastFrom`, Today stands before the first one.
+    - `ColumnChart plan: true` (the boolean): draws a normal solid bar; pass the plan value instead (`plan: <number>`).
+    - `ColumnChart forecastLabel`: ignored.
+    - The forecast hatch and the outlined plan bar (rule 10.13, Nov 26) are no longer drawn; the `outline` and `hatch` legend and tooltip swatch shapes are gone with them (only these charts used them).
 
 Version 1.0 (the original IFS DS kit, 12px body) is pinned at commit `f75244d` of `shinyc01/new-cl-design-system` (`ifs-kit/`).
 

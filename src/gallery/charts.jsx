@@ -103,7 +103,15 @@ export default IFS_GALLERY;
     { label: 'Q3 FY25', value: 9.6e6, reference: 10.2e6 },
     { label: 'Q4 FY25', value: 14.8e6, reference: 13.4e6, delta: { text: '+9% vs plan', direction: 'down' }, details: [{ label: 'Plan', value: '$13.6M' }, { label: 'Variance', value: '$1.2M' }, { label: 'Peer median', value: '$13.2M' }] },
     { label: 'Q1 FY26', value: 12.1e6, reference: 13.4e6 }, { label: 'Q2 FY26', value: 16.3e6, reference: 15.6e6 }];
-  IFS_GALLERY.push({ name: 'ColumnChart', figma: 'chart-column (9862:12468)', render: states(ColumnChart, { title: 'Spend by quarter', data: spend, valueLabel: 'Actual spend', format: usdAxis }, 3) });
+  // Rule 10.13 (Nov 27): forecast is the default and unmarked; forecastFrom = the last actual point (Today + the Actual zone); plan: <number> = a plan line
+  const spendPlan = spend.map((d, i) => ({ label: d.label, value: d.value, plan: [9e6, 10.5e6, 10.5e6, 13.6e6, 12.5e6, 15e6][i] }));
+  IFS_GALLERY.push({ name: 'ColumnChart', figma: 'chart-column (9862:12468)', render: () => <>
+    {states(ColumnChart, { title: 'Spend by quarter', data: spend, valueLabel: 'Actual spend', format: usdAxis }, 3)()}
+    <Grid>
+      <ColumnChart title="Spend by quarter" data={spend.map(({ label, value }) => ({ label, value }))} forecastFrom="Q4 FY25" valueLabel="Spend" format={usdAxis} tooltipFormat={usdFull} />
+      <ColumnChart title="Spend vs plan by quarter" data={spendPlan} forecastFrom="Q4 FY25" valueLabel="Spend" format={usdAxis} tooltipFormat={usdFull} defaultActive={3} />
+    </Grid>
+  </> });
 
   const outage = [{ label: 'North', value: 142, reference: 140 }, { label: 'Coastal', value: 118, reference: 124, delta: { text: '−6% vs last year', direction: 'down' }, details: [{ label: 'Last year', value: '126 min' }, { label: 'Feeders affected', value: '14' }, { label: 'Peer median', value: '124 min' }] },
     { label: 'Central', value: 96, reference: 93 }, { label: 'Mountain', value: 88, reference: 92 }, { label: 'Urban', value: 71, reference: 68 }, { label: 'Delta', value: 54, reference: 57 }];
@@ -123,8 +131,14 @@ export default IFS_GALLERY;
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const ty = [128, 121, 134, 118, 112, 125, 108, 104, 117, 99, 96, 102], ly = [135, 130, 127, 131, 126, 129, 122, 125, 119, 121, 114, 118], pa = [124, 122, 123, 119, 116, 118, 114, 112, 113, 108, 106, 107];
   const trend = months.map((m, i) => ({ label: m, ty: ty[i], ly: ly[i], avg: pa[i], lo: pa[i] - 6, hi: pa[i] + 6 }));
-  IFS_GALLERY.push({ name: 'LineChart', figma: 'chart-line (9863:11650)', render: states(LineChart, { title: 'Outage minutes trend', data: trend,
-    series: [{ key: 'ty', label: 'This year' }, { key: 'ly', label: 'Last year' }], band: { low: 'lo', high: 'hi', mid: 'avg', label: 'Peer avg ±1σ' } }, 7) });
+  const plan = months.map((m, i) => ({ label: m, ty: ty[i], plan: 126 - i * 2 }));
+  IFS_GALLERY.push({ name: 'LineChart', figma: 'chart-line (9863:11650)', render: () => <>
+    {states(LineChart, { title: 'Outage minutes trend', data: trend,
+      series: [{ key: 'ty', label: 'This year' }, { key: 'ly', label: 'Last year' }], band: { low: 'lo', high: 'hi', mid: 'avg', label: 'Peer avg ±1σ' } }, 7)()}
+    <Grid>
+      <LineChart title="Outage minutes vs plan" data={plan} forecastFrom="Jul" series={[{ key: 'ty', label: 'This year' }, { key: 'plan', label: 'Plan', plan: true }]} />
+    </Grid>
+  </> });
 
   const risk = months.map((m, i) => ({ label: m, risk: [5.8, 6.2, 6.9, 6.4, 7.3, 7.9, 7.5, 8.2, 8.8, 8.4, 9.1, 8.4][i] * 1e6, peer: (5.2 + i * 0.17) * 1e6 }));
   IFS_GALLERY.push({ name: 'AreaChart', figma: 'chart-area (9863:12167)', render: states(AreaChart, { title: 'Retained risk over time', data: risk, format: usdAxis,
