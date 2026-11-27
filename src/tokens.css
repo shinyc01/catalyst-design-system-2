@@ -33,8 +33,11 @@
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
 --color-text-soft:var(--palette-core-750);
---color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 5.04 on menus, 4.57 on a hovered card in a card. chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
+--color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 5.04 on menus, 4.57 on a hovered card in a card (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-300);
+/* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.64 on a card in a card, with the input fill); hover surfaces (a hovered card or row,
+   grey 600 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 6.53), as select lists already did (G2 #11). */
+--color-text-placeholder:var(--color-text-softer);
 --color-text-focus:var(--palette-info-300);
 --color-text-accent-purple:var(--palette-purple-450); /* C4: was #8366f7 (3.56:1); purple 450 is a code-only step (new for Figma) */
 --color-text-inverse:var(--palette-core-0);
@@ -313,11 +316,11 @@
    fills stay the same, so contrast still passes. Blur 10 and 4 surfaces read the steps and don't change. */
 --blur-glass-strong:var(--blur-100);
 --blur-glass:var(--blur-80);
+--blur-glass-soft:var(--blur-40);
+--blur-glass-softer:var(--blur-20);
 --drop-shadow-elevation-1:/* deprecated: differs from --elevation-1 (10% vs 25%); unused in the kit */0 4px 8px 0 var(--palette-black-alpha-10);
 --drop-shadow-floating:0 4px 8px 0 var(--color-shadow-floating);
 --elevation-1:0 4px 8px 0 var(--color-shadow-elevation-1);
---blur-glass-soft:var(--blur-40);
---blur-glass-softer:var(--blur-20);
 --elevation-2:0 8px 12px -1px var(--color-shadow-elevation-2);
 --elevation-3:0 12px 16px -2px var(--color-shadow-elevation-3); /* the shadow colours are roles (--color-shadow-elevation-*), so Light can retheme them (C3) */
 /* Elevation roles (C1, Nov 23). Dark: height comes from lighter fills; shadows only for things that float.

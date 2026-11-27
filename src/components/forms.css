@@ -28,7 +28,7 @@
   text-overflow:ellipsis;
 }
 .ifs-field--m .ifs-field__input{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
-.ifs-field__input::placeholder{color:var(--color-text-softer);opacity:1}
+.ifs-field__input::placeholder{color:var(--color-text-placeholder);opacity:1}
 .ifs-field__suffix{flex:none;color:var(--color-text-on-solid-soft) /* same value; the field suffix probably wants --color-text-soft: colour round */;font:var(--font-body-l-regular);letter-spacing:var(--font-body-l-regular-tracking)}
 .ifs-field--m .ifs-field__suffix{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
 .ifs-field__loader{flex:none;color:var(--color-icon)}
@@ -95,7 +95,7 @@
   color:var(--color-text);caret-color:var(--color-cooper-text);text-overflow:ellipsis;
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;
 }
-.ifs-search__input::placeholder{color:var(--color-text-softer);opacity:1}
+.ifs-search__input::placeholder{color:var(--color-text-placeholder);opacity:1}
 .ifs-search__input::-webkit-search-cancel-button{display:none}
 .ifs-search .ifs-search__clear{color:var(--color-icon-softer)}
 .ifs-search:hover,.ifs-search[data-state=hover],.ifs-search--filled{--border:var(--color-border-input-hover)}

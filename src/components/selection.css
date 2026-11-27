@@ -17,7 +17,7 @@
 }
 .ifs-select__value{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ifs-select__input{flex:1 1 auto;min-width:0;margin:0;padding:0;border:0;outline:none;background:none;color:var(--color-text);font:inherit;letter-spacing:inherit}
-.ifs-select__input::placeholder{color:var(--color-text-softer)}
+.ifs-select__input::placeholder{color:var(--color-text-placeholder)}
 .ifs-select__clear{flex:none} /* a standard ghost IconButton S (Nov 19) */
 .ifs-select__caret,.ifs-select__loader,.ifs-select__icon{color:var(--ic)}
 
@@ -288,8 +288,14 @@
 .ifs-menu__item:disabled{color:var(--color-text-disabled);cursor:not-allowed;background:none}
 .ifs-menu__item:disabled .ifs-menu__icon{color:var(--color-icon-disabled)}
 .ifs-menu__item:hover .ifs-menu__description,.ifs-menu__item[data-state=hover] .ifs-menu__description{color:var(--color-text-soft)} /* G2 #12 (Nov 25): steps up on the hover fill */
-/* G2 #11 (Nov 25): a placeholder or empty value inside a menu or popover (overlay surfaces) uses text-soft */
-:is(.ifs-floating,.ifs-popover,.ifs-menu__list,.ifs-select__list) :is(.ifs-select__value.is-placeholder,.ifs-select__input,.ifs-field__input,.ifs-range-field__input,.ifs-search__input,.ifs-popover__search input)::placeholder,
+/* G2 #11 (Nov 25) + P3 (Nov 27): placeholders on hover surfaces use text-soft (rule 9.14). Hover surfaces: the grey 600 overlays (menus, select
+   lists, popovers, the calendar, the column filter: softer is 3.68 there with the input fill) and a hovered or focused card or row (a hovered card
+   in a card: 3.31). They set the placeholder role, so every ::placeholder that reads --color-text-placeholder steps up (5.91 / 6.53). */
+:is(.ifs-floating,.ifs-popover,.ifs-menu__list,.ifs-select__list,.ifs-calendar,.ifs-datepicker__popover--apply,.ifs-column-filter,.ifs-role-select__list,.ifs-role-filter__list,.ifs-phone__menu,.ifs-node-actions),
+:is(.ifs-version__card,.ifs-version-card,.ifs-apc__note--editable,.ifs-table__row--clickable,.ifs-collab-row--clickable,.ifs-notification--clickable,.ifs-readiness-section:not(.is-open),
+  .ifs-sidebar-node,.ifs-home-row-card,.ifs-content-card[role=button],.ifs-dv-card:not(.ifs-dv-card--chart):not(.ifs-dv-card--cooper):not(.ifs-dv-card--drag)):hover,
+:is(.ifs-version__card,.ifs-version-card,.ifs-table__row--content,.ifs-collab-row,.ifs-notification,.ifs-sidebar-node,.ifs-home-row-card,.ifs-content-card)[data-state=hover],
+:is(.ifs-version__card,.ifs-apc__note--editable):focus-within,.ifs-dv-card--hover:not(.ifs-dv-card--chart){--color-text-placeholder:var(--color-text-soft)}
 :is(.ifs-floating,.ifs-popover,.ifs-menu__list) .ifs-select__value.is-placeholder{color:var(--color-text-soft)}
 /* G2 controls (Nov 25): segmented = 40% outline on the selected item; date range = an inset border-strong outline on each day inside the range */
 .ifs-segmented__item.is-selected,

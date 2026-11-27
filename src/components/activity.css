@@ -106,7 +106,7 @@
 .ifs-composer__row{display:flex;align-items:center;gap:var(--space-100);padding-block:var(--space-100);padding-inline:calc(var(--space-100) + var(--space-200)) var(--space-100)}
 .ifs-composer__input{flex:1;min-width:0;height:var(--size-20);margin:var(--space-150) 0;padding:0;border:0;outline:0;resize:none;background:transparent;overflow:hidden;
   color:var(--color-text);caret-color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
-.ifs-composer__input::placeholder{color:var(--color-text-softer)}
+.ifs-composer__input::placeholder{color:var(--color-text-placeholder)}
 .ifs-composer__buttons{display:flex;align-items:center;flex:none}
 .ifs-composer:focus-within{box-shadow:var(--focus-ring)}
 /* Multi line: --radius-control (4: a field inside a floating card, Nov 24), text padding 14/16, buttons row padding 8 right-aligned */

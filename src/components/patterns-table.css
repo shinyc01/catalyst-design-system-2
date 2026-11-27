@@ -16,7 +16,7 @@
   color:var(--color-text);caret-color:var(--color-cooper-text);
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;
 }
-.ifs-smart-search__input::placeholder{color:var(--color-text-softer);opacity:1}
+.ifs-smart-search__input::placeholder{color:var(--color-text-placeholder);opacity:1}
 .ifs-smart-search__clear{flex:none;margin-inline-end:var(--space-100)}
 .ifs-smart-search__field:hover,.ifs-smart-search[data-state=hover] .ifs-smart-search__field{--border:var(--color-border-input-hover)}
 /* Pressed / Typing / Overflow / Listening / Recording: typing border */
@@ -89,7 +89,7 @@
 .ifs-range-field:focus-within{--ring:var(--focus-ring)} /* focus = the ring only, like every field (G2 C3, rule 9.14) */
 .ifs-range-field__input{flex:1;min-width:0;width:100%;margin:0;padding:0;border:0;outline:none;background:none;color:var(--color-text);
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
-.ifs-range-field__input::placeholder{color:var(--color-text-softer);opacity:1}
+.ifs-range-field__input::placeholder{color:var(--color-text-placeholder);opacity:1}
 .ifs-range-field__stepper{position:relative;display:inline-flex;flex:none;width:var(--size-16);height:var(--size-16)}
 .ifs-range-field__stepper button{all:unset;position:absolute;inset-inline-start:0;width:var(--size-16);height:var(--size-8);cursor:pointer;z-index:1}
 .ifs-range-field__stepper button:first-child{top:0}
