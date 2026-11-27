@@ -215,9 +215,16 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - **Added**
     - `ColumnChart forecastFrom` (the last actual point, as `LineChart`) and, on `ColumnChart`, `LineChart` and `AreaChart`, the actual zone: a faint zone behind the past periods, labelled "Actual", ending at the "Today" line; drawn only when the chart has past and future periods (rule 10.13). New role `--color-data-viz-actual-zone` (white 5).
     - `ColumnChart plan: <number>` on a datum: the plan as a short line across the bar (3 px, a little wider than the bar) in the strong neutral `--color-text`, "Plan" in the legend (target key), tooltip and table; the value axis includes it. `LineChart` / `AreaChart` `plan: true` on a series: a thin 1 px line in the same neutral.
+    - `IFS.setOrgGlass('full' | 'lite')`: the organisation's lite glass default (decided Nov 27, rule 4.2); `IFS.setGlass` stays the person's own choice, which wins (`null` goes back to the organisation's), the same pattern as good vs bad colours.
+    - Glass blur roles `--blur-glass-strong` (100), `--blur-glass-soft` (40), `--blur-glass-softer` (20), next to `--blur-glass` (80): every backdrop blur above 10 reads one.
+    - Role `--color-text-placeholder` (`--color-text-softer`; `--color-text-soft` on hover surfaces): every field placeholder reads it (rule 8.46).
   - **Changed**
     - Rule 10.13 actual / plan / forecast (decided Nov 27, replaces the Nov 26 hatch / outline / dash): our software is for planning, so forecast is the default and unmarked; bars and lines are always solid in the series colour. `LineChart forecastFrom` no longer dashes the lines after Today and drops the "Forecast" legend key; the tooltip of a past period says "Actual" and the table marks past rows "(actual)" instead of future rows "(forecast)". Rule 8.40's status-mark examples follow.
+    - Lite glass (`data-glass="lite"`) lowers every glass blur to 10, not just 80: the blur 100, 40 and 20 surfaces too (the Cooper button on hover, buttons, the pager, step tooltips, canvas tools, file tiles, pins, the strong scrim, the risk status pill, the circular menu hub); fills stay the same (decided Nov 27, USER-SETTINGS row 12).
+    - Placeholders on hover surfaces (a hovered or focused card or row; the grey 600 menus, select lists, popovers, the calendar and column filter) use `--color-text-soft`: 5.91:1 on a hovered card in a card (was 3.31), 6.53 on grey 600 (was 3.68; WCAG 1.4.3, decided Nov 27).
+    - `dist/tokens.json`: the code-only colour keys nest like their Figma paths (`color.text-link` → `color.text.link`, `color.border-input-strong` → `color.border.input.strong`, `color.data-viz-categorical-1` → `color.data-viz.categorical.1`); CSS names don't change.
   - **Deprecated** (until 3.0)
+    - `--color-shadow-card-rest`, `--color-shadow-card-hover`: unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them. Values unchanged (listed with the old names in tokens.txt; decided Nov 27).
     - `ColumnChart forecast: true` on a datum: draws a normal solid bar; without `forecastFrom`, Today stands before the first one.
     - `ColumnChart plan: true` (the boolean): draws a normal solid bar; pass the plan value instead (`plan: <number>`).
     - `ColumnChart forecastLabel`: ignored.
