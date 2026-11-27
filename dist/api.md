@@ -564,7 +564,7 @@ label (the progress meter's accessible name, default "Progress").
 **Tier:** Component
 **In handovers:** placed 18× (Plan) · usual: Dashed true 89%
 Figma: line-atom (4440:32650)
-Props: dashed (3/5 dash — forecast, median, reference; a dash never means plan, rule 10.13), orientation horizontal|vertical. Fills its parent's width (or height).
+Props: dashed (3/5 dash — median, reference lines; what a dash means on a data line is still open, rule 10.13), orientation horizontal|vertical. Fills its parent's width (or height).
 `function DataVizLine({ dashed = false, orientation = 'horizontal', className, ...rest })`
 
 ### DataVizIndicator
@@ -655,10 +655,14 @@ variant chart (content-sized, 12–20rem, D5) | modal (256). children are append
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-column (9862:12468) — one measure across few or time-ordered categories; zero-based, one colour (slot 1).
-Props: data = [{ label, value, reference?, forecast?, plan?, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick),
-references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines), forecast: true on a datum = a forecast (hatched in the
-series colour), plan: true = a planned value (outlined in the series colour, no fill); both are named in the legend ("Forecast", "Plan"),
-the tooltip and the table ("(forecast)", "(plan)"), rule 10.13; forecastLabel / planLabel rename them,
+Props: data = [{ label, value, reference?, plan?, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick),
+references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines), forecastFrom (rule 10.13, as LineChart) = the last
+actual point (a data index or label): a "Today" line after that column and a faint "Actual" zone behind the past columns (only when there
+are columns on both sides); the tooltip says "Actual" and the table marks those rows "(actual)". Bars stay solid in the series colour:
+forecast is the default and unmarked. plan: <number> on a datum = the plan value, a short line across that bar in the strong neutral
+(in the legend, tooltip and table as "Plan"; planLabel renames it; the value axis includes it).
+Deprecated (2.0.8, until 3.0): forecast: true on a datum draws a normal solid bar (without forecastFrom, Today stands before the first
+one); plan: true draws a normal solid bar; forecastLabel is ignored.
 color (categorical slot or data-viz token; default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.
 Shell props (every chart): see ChartShell; among them legendPosition below | beside (2.0.7: where the legend sits; unset = the type's default, rule 10.5).
 `function ColumnChart(props)`
@@ -706,18 +710,19 @@ tooltip and table name each level.
 ### LineChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: chart-line (9863:11650) — change over time; actual solid, forecast dashed (forecastFrom; dashed = forecast only, rule 10.13);
-plan on a line = a thin outlined line in the series colour (decided Nov 26; no plan series in LineChart yet); optional peer band + dashed median.
-Props: data = [{ label, [series.key]: number, … }], series = [{ key, label, color?, dashed?, points? }] (first series shows its
-points), band = { low, high, mid?, label } (keys into data; drawn as a white 16% band + dashed mid line), referenceKey/referenceLabel
+Figma: chart-line (9863:11650) — change over time; every line solid in its series colour, forecast is the default and unmarked
+(rule 10.13, decided Nov 27); optional peer band + dashed median.
+Props: data = [{ label, [series.key]: number, … }], series = [{ key, label, color?, dashed?, points?, plan? }] (first series shows its
+points; plan: true = a plan line, thin 1 px in the strong neutral, never a data-viz colour, rule 10.13; dashed = a dashed line, what a dash
+means on a line is still open, rule 10.13), band = { low, high, mid?, label } (keys into data; drawn as a white 16% band + dashed mid line), referenceKey/referenceLabel
 (dashed white line), zeroBased (default false — lines need not start at 0), endLabels (default true: each line is named at its end, D4;
 when the names collide or don't fit, a vertical legend sits on the end side of the plot instead; a legendPosition turns them off), format, tooltip, valueTicks. Every
 series up to 12 has its own colour (keep it to 8 where you can: guidance); the 13th and later draw in the "Other" grey with one legend entry. Hover anywhere picks the nearest point; ← → move it with the keyboard.
 Missing data (2.0.7, item 14): a missing value (null / undefined) breaks the line; a value with no neighbours is drawn as a dot so it never
 disappears; the tooltip says "No data" there. connectGaps (default false) joins across the gap with a dotted bridge, so it never reads as data.
 references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines). forecastFrom (rule 10.13) = the last actual point, "today"
-(a data index or label): every line keeps its colour and is dashed after it, a "Today" marker stands on the time axis there, and the legend,
-tooltip ("Forecast") and table ("(forecast)") name the forecast part.
+(a data index or label): a "Today" line stands there and a faint "Actual" zone lies behind the past points (only when there are points on
+both sides); every line stays solid; the tooltip says "Actual" and the table marks those rows "(actual)".
 `function LineChart(props)`
 
 ### AreaChart
