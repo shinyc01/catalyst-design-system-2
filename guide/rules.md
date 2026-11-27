@@ -297,7 +297,7 @@ The focus ring: rule 11.5; target size: rule 3.9; tooltips: rule 14.11.
 | `--color-state-pressed` | white 5 | pressed, always (below rest and hover) |
 | `--color-state-selected` | white 10, white label | selected / current: nav item, header item (current page), nav-tree row, selected segment, selected list row; hovering it brightens it to hover |
 
-Hover is the most visible step; pressed sits below hover, never equal to it.
+Hover is the most visible step; pressed sits below hover, never equal to it. Pressed always sinks toward the canvas: white fills dim (primary 100 → 75 → 60), dark fills drop to 5. So hover brightens a dark fill but dims a white one, which can't get brighter (decided Nov 27).
 
 | State | Rule |
 |---|---|
