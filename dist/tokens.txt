@@ -399,7 +399,6 @@
 --blur-glass: var(--blur-80) | [data-glass="lite"]: var(--blur-10)
 --blur-glass-soft: var(--blur-40) | [data-glass="lite"]: var(--blur-10)
 --blur-glass-softer: var(--blur-20) | [data-glass="lite"]: var(--blur-10)
---drop-shadow-floating: 0 4px 8px 0 var(--color-shadow-floating)
 --elevation-1: 0 4px 8px 0 var(--color-shadow-elevation-1)
 --elevation-2: 0 8px 12px -1px var(--color-shadow-elevation-2)
 --elevation-3: 0 12px 16px -2px var(--color-shadow-elevation-3)
@@ -429,7 +428,6 @@
 --size-badge-s: var(--size-control-xs) | spacious: var(--size-control-xs) | compact: var(--size-control-xs)
 --size-badge-m: var(--size-control-s) | spacious: var(--size-control-s) | compact: var(--size-control-s)
 --size-badge-l: var(--size-control-m) | spacious: var(--size-control-m) | compact: var(--size-control-m)
---font-size-caption: var(--font-size-s) | spacious: var(--font-size-s) | compact: var(--font-size-s)
 --font-size-s: 0.75rem/1rem | spacious: 0.875rem/1.25rem | compact: 0.6875rem/0.875rem
 --font-size-m: 0.875rem/1.25rem | spacious: 1rem/1.5rem | compact: 0.75rem/1rem
 --font-size-l: 1rem/1.5rem | spacious: 1.125rem/1.625rem | compact: 0.875rem/1.25rem
@@ -498,8 +496,9 @@
 --span-10: calc(10 * var(--layout-col) + 9 * var(--page-gap)) | .ifs-page--wide: calc(10 * var(--layout-col) + 9 * var(--page-gap))
 --span-11: calc(11 * var(--layout-col) + 10 * var(--page-gap)) | .ifs-page--wide: calc(11 * var(--layout-col) + 10 * var(--page-gap))
 --span-12: calc(12 * var(--layout-col) + 11 * var(--page-gap)) | .ifs-page--wide: calc(12 * var(--layout-col) + 11 * var(--page-gap))
+--layout-large-panel-width: 37.5rem
 --region-panel: var(--layout-panel-width)
---region-panel-l: var(--layout-modal-width-l)
+--region-panel-l: var(--layout-large-panel-width)
 --region-map-bar: 46.625rem
 --bp-map-overlay: 1100px
 --bp-map-sheet: 720px
@@ -513,7 +512,7 @@
 --slot-top-r: var(--slot-inset) | .ifs-slots.has-right: calc(var(--slot-inset) + var(--region-panel) + var(--page-gap))
 --slot-bottom-r: calc(var(--slot-inset) + var(--slot-fab) + var(--page-gap)) | .ifs-slots.has-right: calc(var(--slot-inset) + var(--region-panel) + var(--page-gap))
 --slot-legend-w: 210px
---map-glass: var(--color-surface-overlay) | [data-base-map="dark"]: var(--color-surface-map-glass) | forced-colors: active [data-base-map]: Canvas
+--map-glass: var(--color-surface-overlay) | [data-base-map="dark"]: var(--color-surface-map-glass) | .ifs-slots:not([data-base-map]):not(:not(html)[data-base-map] *): var(--color-surface-overlay) | forced-colors: active [data-base-map]: Canvas
 --motion-duration-0: 0ms
 --motion-duration-50: 50ms
 --motion-duration-100: 100ms
@@ -1229,8 +1228,8 @@
 --element-button-primary-border-pressed → --color-border-soft
 --element-button-primary-border-disabled → --color-border-transparent
 --element-button-secondary-fill-default → --color-background-neutral-soft
---element-button-secondary-fill-hover → --color-background-neutral
---element-button-secondary-fill-pressed → --color-background-neutral-softer
+--element-button-secondary-fill-hover → --color-state-hover
+--element-button-secondary-fill-pressed → --color-state-pressed
 --element-button-secondary-fill-disabled → --color-background-neutral-softer
 --element-button-secondary-border-default → --color-border-soft
 --element-button-secondary-border-hover → --color-border-strong
@@ -1289,7 +1288,7 @@
 --element-cooper-insight-fill-base → --color-cooper-insight
 --element-cooper-insight-fill-inverse → --color-cooper-insight-inverse
 --element-header-item-fill-default → --color-background-transparent
---element-header-item-fill-hover → --color-background-neutral
+--element-header-item-fill-hover → --color-state-hover
 --element-header-item-fill-pressed → --color-state-pressed
 --element-header-item-fill-active → --color-state-selected
 --element-header-item-fill-disabled → --color-background-transparent
@@ -1302,8 +1301,8 @@
 --element-dropdown-fill-active → --color-background-neutral
 --element-dropdown-fill-disabled → --color-background-neutral-softer
 --element-toggle-off-fill-default → --color-background-neutral-soft
---element-toggle-off-fill-hover → --color-background-neutral
---element-toggle-off-fill-pressed → --color-background-neutral-softer
+--element-toggle-off-fill-hover → --color-state-hover
+--element-toggle-off-fill-pressed → --color-state-pressed
 --element-toggle-off-fill-disabled → --color-background-neutral-softer
 --element-checkbox-off-border-default → --color-border-control
 --element-checkbox-off-border-hover → --color-border-control-hover
@@ -1354,7 +1353,7 @@
 --overlay-screen-medium → --color-overlay-screen
 --overlay-screen-strong → --color-overlay-screen-strong
 --element-button-ghost-fill-default → --color-background-transparent
---element-button-ghost-fill-hover → --color-background-neutral
+--element-button-ghost-fill-hover → --color-state-hover
 --element-button-ghost-fill-pressed → --color-state-pressed
 --element-button-ghost-fill-disabled → --color-background-transparent
 --element-button-ghost-border-default → --color-border-transparent
@@ -1371,8 +1370,8 @@
 --element-button-circular-border-pressed → --color-border-soft
 --element-button-circular-border-disabled → --color-border-softer
 --element-chips-off-fill-default → --color-background-neutral-soft
---element-chips-off-fill-hover → --color-background-neutral
---element-chips-off-fill-pressed → --color-background-neutral-softer
+--element-chips-off-fill-hover → --color-state-hover
+--element-chips-off-fill-pressed → --color-state-pressed
 --element-chips-off-fill-disabled → --color-background-neutral-soft
 --element-chips-off-border-default → --color-border-soft
 --element-chips-off-border-hover → --color-border-strong
@@ -1384,18 +1383,18 @@
 --element-chips-on-fill-disabled → --color-background-neutral-soft
 --element-segmented-control-off-fill-default → --color-background-transparent
 --element-segmented-control-off-fill-hover → --color-state-hover
---element-segmented-control-off-fill-pressed → --color-background-neutral-softer
+--element-segmented-control-off-fill-pressed → --color-state-pressed
 --element-segmented-control-off-fill-disabled → --color-background-transparent
 --element-segmented-control-on-fill-default → --color-background-neutral
 --element-segmented-control-on-fill-hover → --color-state-hover
---element-segmented-control-on-fill-pressed → --color-background-neutral-softer
+--element-segmented-control-on-fill-pressed → --color-state-pressed
 --element-segmented-control-on-fill-disabled → --color-background-transparent
 --element-segmented-control-on-border-default → --color-border-soft
 --element-segmented-control-on-border-hover → --color-border
 --element-segmented-control-on-border-pressed → --color-border-softer
 --element-segmented-control-on-border-disabled → --color-border-soft
 --element-button-draw-bar-fill-default → --color-background-transparent
---element-button-draw-bar-fill-hover → --color-background-neutral
+--element-button-draw-bar-fill-hover → --color-state-hover
 --element-button-draw-bar-fill-pressed → --color-state-pressed
 --element-button-draw-bar-fill-disabled → --color-background-transparent
 --element-map-pin-fill-default → --color-icon-softer
@@ -1637,7 +1636,8 @@
 --type-display-s → --font-size-display-s
 --type-display-m → --font-size-display-m
 --type-display-l → --font-size-display-l
---type-caption → --font-size-caption
+--type-caption → --font-size-s
+--font-size-caption → --font-size-s
 --control-h-s → --size-control-s
 --control-h-m → --size-control-m
 --control-h-l → --size-control-l
@@ -1900,3 +1900,4 @@
 --color-shadow-card-rest (unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them)
 --color-shadow-card-hover (unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them)
 --drop-shadow-elevation-1 (differs from --elevation-1 (10% vs 25%); unused in the kit)
+--drop-shadow-floating (same value as --elevation-1; unused by kit components (decision C1, Nov 23))

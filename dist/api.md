@@ -206,7 +206,7 @@ own reply; Menu items), onMenu (plain ⋯ button instead of a menu), state hover
 Figma: comment-input-atom (2290:15642) + comment-input-molecule (1660:10933, when `avatar` is passed).
 Props: mode text|voice|cooper (value/defaultMode/onModeChange — switching never clears the draft), value / defaultValue /
 onChange(text), onSubmit(text) (Enter or send; clears the draft), placeholder (defaults per mode: "Add a comment" /
-"Say a comment" / "Working on your comment…" while generating), generating (Cooper drafting → send becomes stop),
+"Say a comment" / "Drafting your comment…" while generating), generating (Cooper drafting → send becomes stop),
 onStop, avatar = Avatar props of the current user (molecule), disabled, autoFocus, state (gallery: multi).
 @-mentions: mentionables = [{ name, role, avatar }] turns on the picker — typing "@" + letters lists the matching people
 below the field (↑/↓ move, Enter/Tab pick, Esc drops the "@…"); picking inserts "@Name " and calls onMention(person).
@@ -659,7 +659,8 @@ Figma: chart-column (9862:12468) — one measure across few or time-ordered cate
 Props: data = [{ label, value, reference?, plan?, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick),
 references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines), forecastFrom (rule 10.13, as LineChart) = the last
 actual point (a data index or label): a "Today" line after that column and a faint "Actual" zone behind the past columns (only when there
-are columns on both sides); the tooltip says "Actual" and the table marks those rows "(actual)". Bars stay solid in the series colour:
+are columns on both sides); the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix rename
+the words, rule 11.8). Bars stay solid in the series colour:
 forecast is the default and unmarked. plan: <number> on a datum = the plan value, a short line across that bar in the strong neutral
 (in the legend, tooltip and table as "Plan"; planLabel renames it; the value axis includes it).
 Deprecated (2.0.8, until 3.0): forecast: true on a datum draws a normal solid bar (without forecastFrom, Today stands before the first
@@ -688,8 +689,8 @@ references = [{ value, label }] (rule 10.13): vertical dashed lines, labelled at
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-grouped-column (9862:13445) — series side by side per category; every series is drawn, 4 or fewer read best (rule 10.9); consistent series order + legend.
-Props: data = [{ label, [series.key]: number, reference?, delta?, details? }], series = [{ key, label, color? }] (capped at 4: a 5th and
-more are left out of the plot, kept in the table view, with a console warning; use a stacked column or small multiples), referenceKey (default 'reference') +
+Props: data = [{ label, [series.key]: number, reference?, delta?, details? }], series = [{ key, label, color? }] (every series is drawn
+(item 7, Nov 25); 4 or fewer read best: guidance, not a cap; a stacked column or small multiples when there are many), referenceKey (default 'reference') +
 referenceLabel, references = [{ value, label }] (rule 10.13), format, tooltip, valueTicks. + shell props. Bars stay at least 4 px wide with the 1 px card-colour gap (D8).
 `function GroupedColumnChart(props)`
 
@@ -723,7 +724,8 @@ Missing data (2.0.7, item 14): a missing value (null / undefined) breaks the lin
 disappears; the tooltip says "No data" there. connectGaps (default false) joins across the gap with a dotted bridge, so it never reads as data.
 references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines). forecastFrom (rule 10.13) = the last actual point, "today"
 (a data index or label): a "Today" line stands there and a faint "Actual" zone lies behind the past points (only when there are points on
-both sides); every line stays solid; the tooltip says "Actual" and the table marks those rows "(actual)".
+both sides); every line stays solid; the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel,
+actualSuffix rename the words, rule 11.8).
 `function LineChart(props)`
 
 ### AreaChart
@@ -2059,10 +2061,10 @@ colour token — overrides color; with fill on a light colour set --bar-ink to -
 **Tier:** Component
 **In handovers:** placed 15× (Value) · usual: state=default-1 (40%)
 Figma: vertical-bar-chart-item (key c06b1d19…; Patterns copy 12:107877). A stacked column of bar-chart-items
-(2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the focus-outer ring.
+(2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (ring-gap black + white; not focus, rule 11.5).
 Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
-active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state active (forced).
+active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works).
 `function VerticalBarChartItem({ segments = [{ value: 1, color: 1 }], value, max, height = 200, width = 104, active, defaultActive = false, onActiveChange, onClick, state, label, className, style, ...rest })`
 
 ### useDocuments
