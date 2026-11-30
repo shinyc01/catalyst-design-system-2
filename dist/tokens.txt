@@ -1,4 +1,4 @@
-# CSS custom properties (Dark mode). Names: every token starts with its type word (--color-*, --space-*, --size-*, --radius-*, --font-*, --motion-*).
+# CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass) are not listed.
 # Spacing scale: --space-100 = 4px, 200 = 8px, 400 = 16px, 600 = 24px. Components use colour roles only (--color-*), never --palette-*.
 --color-surface-primary: var(--palette-core-0)
 --color-surface-secondary: var(--palette-white-alpha-5)
@@ -90,6 +90,8 @@
 --color-ring-gap: var(--palette-core-0)
 --focus-ring: 0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer)
 --focus-ring-inset: inset 0 0 0 var(--border-width-200) var(--color-focus-outer)
+--focus-ring-offset: 0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer)
+--focus-ring-offset-s: 0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-200) + var(--border-width-400)) var(--color-focus-outer)
 --color-background-neutral-soft: var(--palette-white-alpha-10)
 --color-background-neutral: var(--palette-white-alpha-15)
 --color-background-accent-black-strong: var(--palette-core-0)
@@ -306,7 +308,7 @@
 --color-data-viz-band: var(--palette-white-alpha-16)
 --color-data-viz-baseline: var(--palette-white-alpha-30)
 --color-data-viz-actual-zone: var(--palette-white-alpha-5)
---effect-data-viz-dim: brightness(0.45) saturate(0.7)
+--color-data-viz-dim-filter: brightness(0.45) saturate(0.7)
 --size-data-viz-bar-min: 4px
 --size-data-viz-group-gap-min: 8px
 --color-background-skeleton: var(--color-background-neutral-soft)
@@ -333,18 +335,18 @@
 --color-cooper-art-violet: var(--palette-cooper-art-violet)
 --white-500: var(--palette-white-alpha-50)
 --white-alpha-50: var(--palette-white-alpha-50)
---table-col-primary-min: 15rem
---table-col-primary-max: 30rem
---table-col-short-min: 7.5rem
---table-col-short-max: 12.5rem
---table-col-user-min: 10rem
---table-col-user-max: 15rem
---table-col-number-min: 6rem
---table-col-number-max: 10rem
---table-col-date: 8.5rem
---table-col-check: 2.75rem
---table-col-action: 3rem
---table-col-flex-min: clamp(0px, (1rem - 16px) * 100, 10rem)
+--layout-table-col-primary-min: 15rem
+--layout-table-col-primary-max: 30rem
+--layout-table-col-short-min: 7.5rem
+--layout-table-col-short-max: 12.5rem
+--layout-table-col-user-min: 10rem
+--layout-table-col-user-max: 15rem
+--layout-table-col-number-min: 6rem
+--layout-table-col-number-max: 10rem
+--layout-table-col-date: 8.5rem
+--layout-table-col-check: 2.75rem
+--layout-table-col-action: 3rem
+--layout-table-col-flex-min: clamp(0px, (1rem - 16px) * 100, 10rem)
 --layout-global-header-height: 3rem
 --layout-sidebar-width: 15rem
 --layout-panel-width: 23.75rem
@@ -352,7 +354,6 @@
 --layout-panel-width-collapsed: 5.25rem
 --border-width-0: 0px
 --border-width-100: 1px
---border-width-150: 1.5px
 --border-width-200: 2px
 --border-width-300: 3px
 --border-width-400: 4px
@@ -361,7 +362,6 @@
 --border-width-emphasis: var(--border-width-400)
 --radius-0: 0px
 --radius-100: 4px
---radius-150: 6px
 --radius-200: 8px
 --radius-300: 12px
 --radius-full: 1000px
@@ -408,23 +408,23 @@
 --elevation-floating-shadow: var(--elevation-2)
 --elevation-modal-shadow: var(--elevation-3)
 --elevation-floating-filter: drop-shadow(0 8px 12px var(--color-shadow-elevation-2))
---inner-shadow-map-highlight-resolved: inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved)
---inner-shadow-map-highlight-critical: inset 0 0 12px 7px var(--color-shadow-map-highlight-critical)
---inner-shadow-map-highlight-moderate: inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate)
---inner-shadow-map-highlight-cooper: inset 0 0 12px 7px var(--color-shadow-map-highlight-cooper)
---inner-shadow-map-highlight-evaluated: inset 0 0 12px 7px var(--color-shadow-map-highlight-evaluated)
---inner-shadow-map-highlight-grey: inset 0 0 12px 7px var(--color-shadow-map-highlight-grey)
---drop-shadow-pin: 0 0 10px 0 var(--color-shadow-pin)
---drop-shadow-pin-filter: drop-shadow(0 0 10px var(--color-shadow-pin))
---drop-shadow-pin-xs: 0 0 5px 0 var(--color-shadow-pin)
---drop-shadow-pin-glow: 0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft)
---drop-shadow-pin-glow-selected: 0 0 10px var(--color-shadow-soft)
---drop-shadow-map-pin-filter: drop-shadow(0 0 3.6px var(--color-shadow-floating))
---drop-shadow-map-pin-opened-filter: drop-shadow(0 0 5px var(--color-shadow-floating))
---drop-shadow-cursor: 0 1px 4px var(--color-shadow-cursor)
---drop-shadow-risk: 0 4px 24px var(--color-shadow-softer)
---drop-shadow-cooper-fab: 0 0 3.55px 0 var(--color-cooper-fab-shadow)
---drop-shadow-cooper-fab-filter: drop-shadow(0 0 1.8px var(--color-cooper-fab-shadow))
+--shadow-map-highlight-resolved: inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved)
+--shadow-map-highlight-critical: inset 0 0 12px 7px var(--color-shadow-map-highlight-critical)
+--shadow-map-highlight-moderate: inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate)
+--shadow-map-highlight-cooper: inset 0 0 12px 7px var(--color-shadow-map-highlight-cooper)
+--shadow-map-highlight-evaluated: inset 0 0 12px 7px var(--color-shadow-map-highlight-evaluated)
+--shadow-map-highlight-grey: inset 0 0 12px 7px var(--color-shadow-map-highlight-grey)
+--shadow-pin: 0 0 10px 0 var(--color-shadow-pin)
+--shadow-pin-filter: drop-shadow(0 0 10px var(--color-shadow-pin))
+--shadow-pin-xs: 0 0 5px 0 var(--color-shadow-pin)
+--shadow-pin-glow: 0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft)
+--shadow-pin-glow-selected: 0 0 10px var(--color-shadow-soft)
+--shadow-map-pin-filter: drop-shadow(0 0 3.6px var(--color-shadow-floating))
+--shadow-map-pin-opened-filter: drop-shadow(0 0 5px var(--color-shadow-floating))
+--shadow-cursor: 0 1px 4px var(--color-shadow-cursor)
+--shadow-risk: 0 4px 24px var(--color-shadow-softer)
+--shadow-cooper-fab: 0 0 3.55px 0 var(--color-cooper-fab-shadow)
+--shadow-cooper-fab-filter: drop-shadow(0 0 1.8px var(--color-cooper-fab-shadow))
 --size-badge-s: var(--size-control-xs) | spacious: var(--size-control-xs) | compact: var(--size-control-xs)
 --size-badge-m: var(--size-control-s) | spacious: var(--size-control-s) | compact: var(--size-control-s)
 --size-badge-l: var(--size-control-m) | spacious: var(--size-control-m) | compact: var(--size-control-m)
@@ -447,72 +447,46 @@
 --size-nav-row: 2.5rem | spacious: 2.75rem | compact: 2.25rem
 --size-table-row: 3.25rem | spacious: 4rem | compact: 2.5rem
 --size-table-header: 2rem | spacious: 2.5rem | compact: 1.5rem
---table-header-pad-top: var(--space-0) | spacious: var(--space-0) | compact: var(--space-0)
---table-header-pad-bottom: var(--space-0) | spacious: var(--space-0) | compact: var(--space-0)
---density-scale: 1.05 | spacious: 1.2 | compact: 0.95
+--space-table-header-top: var(--space-0) | spacious: var(--space-0) | compact: var(--space-0)
+--space-table-header-bottom: var(--space-0) | spacious: var(--space-0) | compact: var(--space-0)
+--layout-density-scale: 1.05 | spacious: 1.2 | compact: 0.95
 --size-data-viz-row: 6.25rem | spacious: 7.25rem | compact: 5.25rem
---size-data-viz-card: calc(3 * var(--size-data-viz-row) + 2 * var(--page-gap)) | spacious: calc(3 * var(--size-data-viz-row) + 2 * var(--page-gap)) | compact: calc(3 * var(--size-data-viz-row) + 2 * var(--page-gap))
---size-data-viz-card-large: calc(2 * var(--size-data-viz-card) + var(--page-gap)) | spacious: calc(2 * var(--size-data-viz-card) + var(--page-gap)) | compact: calc(2 * var(--size-data-viz-card) + var(--page-gap))
---bp-sm: 600px
---bp-md: 1024px
---bp-lg: 1440px
---bp-xl: 1920px
+--size-data-viz-card: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | spacious: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | compact: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap))
+--size-data-viz-card-large: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | spacious: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | compact: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap))
+--layout-bp-sm: 600px
+--layout-bp-md: 1024px
+--layout-bp-lg: 1440px
+--layout-bp-xl: 1920px
 --layout-columns: 4 | min-width:600px: 8 | min-width:1024px: 12 | @container content (max-width:63.9375rem) .ifs-grid: 8 | @container content (max-width:37.4375rem) .ifs-grid: 4
---page-margin: var(--space-400) | min-width:600px: var(--space-600) | min-width:1920px: var(--space-700)
---page-gap: var(--space-400) | min-width:1440px: var(--space-500) | min-width:1920px: var(--space-700)
---float-inset: var(--page-margin)
+--layout-page-margin: var(--space-400) | min-width:600px: var(--space-600) | min-width:1920px: var(--space-700)
+--layout-page-gap: var(--space-400) | min-width:1440px: var(--space-500) | min-width:1920px: var(--space-700) | @container content (max-width:89.9375rem) .ifs-app-shell__main > *: var(--space-400) | @container content (min-width:90rem) and (max-width:119.9375rem) .ifs-app-shell__main > *: var(--space-500) | @container content (min-width:120rem) .ifs-app-shell__main > *: var(--space-700)
+--layout-float-inset: var(--layout-page-margin)
 --layout-max-content-width: 100rem
 --layout-max-content-width-wide: 140rem
---region-panel-min: 20rem
---region-panel-max: 50vw
---region-sidenav: var(--layout-sidebar-width)
---region-rail: var(--layout-rail-width)
---bp-header-steps: 68.75rem
---bp-header-rows: 45rem
+--layout-region-panel-min: 20rem
+--layout-region-panel-max: 50cqw
+--layout-region-sidenav: var(--layout-sidebar-width)
+--layout-region-rail: var(--layout-rail-width)
+--layout-bp-header-steps: 68.75rem
+--layout-bp-header-rows: 45rem
 --layout-header-title-mid: 15rem
 --layout-header-title-min: 10rem
 --layout-content-min: 50rem
 --layout-popover-width: 20rem
 --layout-modal-width-m: 27.5rem
 --layout-modal-width-l: 37.5rem
---menu-width-s: 12.5rem
---menu-width-l: var(--layout-popover-width)
+--layout-menu-width-s: 12.5rem
+--layout-menu-width-l: var(--layout-popover-width)
 --layout-chat-width-max: 45rem
---cooper-compact-end: var(--float-inset)
---cooper-compact-bottom: calc(var(--float-bottom, 0px) + var(--float-inset))
---layout-content: calc(min(100cqw, var(--layout-max-content-width) + 2 * var(--page-margin)) - 2 * var(--page-margin)) | .ifs-page--wide: calc(min(100cqw, var(--layout-max-content-width-wide) + 2 * var(--page-margin)) - 2 * var(--page-margin))
+--layout-content: calc(min(100cqw, var(--layout-max-content-width) + 2 * var(--layout-page-margin)) - 2 * var(--layout-page-margin)) | .ifs-page--wide: calc(min(100cqw, var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin)) - 2 * var(--layout-page-margin))
 --layout-inset: calc((100cqw - var(--layout-content)) / 2) | .ifs-page--wide: calc((100cqw - var(--layout-content)) / 2)
---layout-col: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--page-gap)) / var(--layout-columns)) | .ifs-page--wide: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--page-gap)) / var(--layout-columns))
---panel-cols: 3 | max-width:1439px: 4
---span-1: calc(1 * var(--layout-col) + 0 * var(--page-gap)) | .ifs-page--wide: calc(1 * var(--layout-col) + 0 * var(--page-gap))
---span-2: calc(2 * var(--layout-col) + 1 * var(--page-gap)) | .ifs-page--wide: calc(2 * var(--layout-col) + 1 * var(--page-gap))
---span-3: calc(3 * var(--layout-col) + 2 * var(--page-gap)) | .ifs-page--wide: calc(3 * var(--layout-col) + 2 * var(--page-gap))
---span-4: calc(4 * var(--layout-col) + 3 * var(--page-gap)) | .ifs-page--wide: calc(4 * var(--layout-col) + 3 * var(--page-gap))
---span-5: calc(5 * var(--layout-col) + 4 * var(--page-gap)) | .ifs-page--wide: calc(5 * var(--layout-col) + 4 * var(--page-gap))
---span-6: calc(6 * var(--layout-col) + 5 * var(--page-gap)) | .ifs-page--wide: calc(6 * var(--layout-col) + 5 * var(--page-gap))
---span-7: calc(7 * var(--layout-col) + 6 * var(--page-gap)) | .ifs-page--wide: calc(7 * var(--layout-col) + 6 * var(--page-gap))
---span-8: calc(8 * var(--layout-col) + 7 * var(--page-gap)) | .ifs-page--wide: calc(8 * var(--layout-col) + 7 * var(--page-gap))
---span-9: calc(9 * var(--layout-col) + 8 * var(--page-gap)) | .ifs-page--wide: calc(9 * var(--layout-col) + 8 * var(--page-gap))
---span-10: calc(10 * var(--layout-col) + 9 * var(--page-gap)) | .ifs-page--wide: calc(10 * var(--layout-col) + 9 * var(--page-gap))
---span-11: calc(11 * var(--layout-col) + 10 * var(--page-gap)) | .ifs-page--wide: calc(11 * var(--layout-col) + 10 * var(--page-gap))
---span-12: calc(12 * var(--layout-col) + 11 * var(--page-gap)) | .ifs-page--wide: calc(12 * var(--layout-col) + 11 * var(--page-gap))
+--layout-col: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns)) | .ifs-page--wide: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns))
 --layout-large-panel-width: 37.5rem
---region-panel: var(--layout-panel-width)
---region-panel-l: var(--layout-large-panel-width)
---region-map-bar: 46.625rem
---bp-map-overlay: 1100px
---bp-map-sheet: 720px
---slot-inset: var(--float-inset)
---slot-top: var(--slot-inset) | .ifs-slots.has-exit: calc(var(--slot-inset) + var(--size-control-m) + var(--page-gap))
---slot-tools: calc(var(--size-control-m) + var(--space-150))
---slot-fab: var(--size-48)
---slot-left-w: var(--region-panel) | .ifs-slots.has-left-l: var(--region-panel-l)
---slot-l: calc(var(--slot-inset) + var(--slot-tools) + var(--page-gap)) | .ifs-slots.has-left: calc(var(--slot-inset) + var(--slot-tools) + var(--page-gap) + var(--slot-left-w) + var(--page-gap)) | max-width:719px .ifs-slots.has-left: calc(var(--slot-inset) + var(--slot-tools) + var(--page-gap))
---slot-r: var(--slot-inset) | .ifs-slots.has-right: calc(var(--slot-inset) + var(--region-panel) + var(--page-gap)) | max-width:1099px .ifs-slots.has-right: var(--slot-inset)
---slot-top-r: var(--slot-inset) | .ifs-slots.has-right: calc(var(--slot-inset) + var(--region-panel) + var(--page-gap))
---slot-bottom-r: calc(var(--slot-inset) + var(--slot-fab) + var(--page-gap)) | .ifs-slots.has-right: calc(var(--slot-inset) + var(--region-panel) + var(--page-gap))
---slot-legend-w: 210px
---map-glass: var(--color-surface-overlay) | [data-base-map="dark"]: var(--color-surface-map-glass) | .ifs-slots:not([data-base-map]):not(:not(html)[data-base-map] *): var(--color-surface-overlay) | forced-colors: active [data-base-map]: Canvas
+--layout-region-panel: var(--layout-panel-width)
+--layout-region-panel-l: var(--layout-large-panel-width)
+--layout-region-map-bar: 46.625rem
+--layout-bp-map-overlay: 1100px
+--layout-bp-map-sheet: 720px
 --motion-duration-0: 0ms
 --motion-duration-50: 50ms
 --motion-duration-100: 100ms
@@ -1126,10 +1100,6 @@
 .t-heading-h4-medium
 .t-heading-h4-upper
 .t-label-l-upper
-.fx-elevation-1
-.fx-elevation-2
-.fx-elevation-3
-.fx-floating
 .fx-blur-light
 .fx-blur-medium
 .fx-blur-strong
@@ -1713,6 +1683,59 @@
 --elevation-elevation-3-primary → --elevation-3
 --drop-shadow-elevation-2 → --elevation-2
 --drop-shadow-elevation-3 → --elevation-3
+--page-margin → --layout-page-margin
+--page-gap → --layout-page-gap
+--float-inset → --layout-float-inset
+--region-panel → --layout-region-panel
+--region-panel-l → --layout-region-panel-l
+--region-panel-min → --layout-region-panel-min
+--region-panel-max → --layout-region-panel-max
+--region-sidenav → --layout-region-sidenav
+--region-rail → --layout-region-rail
+--region-map-bar → --layout-region-map-bar
+--menu-width-s → --layout-menu-width-s
+--menu-width-l → --layout-menu-width-l
+--table-col-primary-min → --layout-table-col-primary-min
+--table-col-primary-max → --layout-table-col-primary-max
+--table-col-short-min → --layout-table-col-short-min
+--table-col-short-max → --layout-table-col-short-max
+--table-col-user-min → --layout-table-col-user-min
+--table-col-user-max → --layout-table-col-user-max
+--table-col-number-min → --layout-table-col-number-min
+--table-col-number-max → --layout-table-col-number-max
+--table-col-date → --layout-table-col-date
+--table-col-check → --layout-table-col-check
+--table-col-action → --layout-table-col-action
+--table-col-flex-min → --layout-table-col-flex-min
+--table-header-pad-top → --space-table-header-top
+--table-header-pad-bottom → --space-table-header-bottom
+--density-scale → --layout-density-scale
+--bp-sm → --layout-bp-sm
+--bp-md → --layout-bp-md
+--bp-lg → --layout-bp-lg
+--bp-xl → --layout-bp-xl
+--bp-header-steps → --layout-bp-header-steps
+--bp-header-rows → --layout-bp-header-rows
+--bp-map-overlay → --layout-bp-map-overlay
+--bp-map-sheet → --layout-bp-map-sheet
+--inner-shadow-map-highlight-resolved → --shadow-map-highlight-resolved
+--inner-shadow-map-highlight-critical → --shadow-map-highlight-critical
+--inner-shadow-map-highlight-moderate → --shadow-map-highlight-moderate
+--inner-shadow-map-highlight-cooper → --shadow-map-highlight-cooper
+--inner-shadow-map-highlight-evaluated → --shadow-map-highlight-evaluated
+--inner-shadow-map-highlight-grey → --shadow-map-highlight-grey
+--drop-shadow-pin → --shadow-pin
+--drop-shadow-pin-filter → --shadow-pin-filter
+--drop-shadow-pin-xs → --shadow-pin-xs
+--drop-shadow-pin-glow → --shadow-pin-glow
+--drop-shadow-pin-glow-selected → --shadow-pin-glow-selected
+--drop-shadow-map-pin-filter → --shadow-map-pin-filter
+--drop-shadow-map-pin-opened-filter → --shadow-map-pin-opened-filter
+--drop-shadow-cursor → --shadow-cursor
+--drop-shadow-risk → --shadow-risk
+--drop-shadow-cooper-fab → --shadow-cooper-fab
+--drop-shadow-cooper-fab-filter → --shadow-cooper-fab-filter
+--effect-data-viz-dim → --color-data-viz-dim-filter
 --gaps-gap-0 → --space-0
 --gaps-gap-50 → --space-50
 --gaps-gap-100 → --space-100
@@ -1899,5 +1922,11 @@
 --color-data-viz-sequential-cyan-9 → --color-data-viz-sequential-azure-9
 --color-shadow-card-rest (unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them)
 --color-shadow-card-hover (unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them)
+--border-width-150 (a step with no role; the avatar rim is 1 (SP4, Nov 30); removed in 3.0)
+--radius-150 (a step with no role, used nowhere (SP4, Nov 30); removed in 3.0)
 --drop-shadow-elevation-1 (differs from --elevation-1 (10% vs 25%); unused in the kit)
 --drop-shadow-floating (same value as --elevation-1; unused by kit components (decision C1, Nov 23))
+.fx-elevation-1 (unused; level 1 has no blur (rule 4.2); use the surface's own elevation role; removed in 3.0 (SP5, Nov 30))
+.fx-elevation-2 (unused; use --elevation-floating on the surface; removed in 3.0 (SP5, Nov 30))
+.fx-elevation-3 (unused; use --elevation-modal on the surface; removed in 3.0 (SP5, Nov 30))
+.fx-floating (unused, reads the deprecated --drop-shadow-floating; removed in 3.0 (SP5, Nov 30))

@@ -565,7 +565,7 @@ label (the progress meter's accessible name, default "Progress").
 **Tier:** Component
 **In handovers:** placed 18× (Plan) · usual: Dashed true 89%
 Figma: line-atom (4440:32650)
-Props: dashed (3/5 dash — median, reference lines; what a dash means on a data line is still open, rule 10.13), orientation horizontal|vertical. Fills its parent's width (or height).
+Props: dashed (3/5 dash — median, reference lines; a dash on a data line is the person's choice, never a meaning the kit assigns, rule 10.13), orientation horizontal|vertical. Fills its parent's width (or height).
 `function DataVizLine({ dashed = false, orientation = 'horizontal', className, ...rest })`
 
 ### DataVizIndicator
@@ -630,7 +630,8 @@ Header (items 9 and 11, Nov 25): title (H4, --color-text) with an optional one-l
 (onEditWithCooper; false hides it; inside ⋯ on cards under 416 px), ⋯ (Move, then menuItems), actions] · Chart / Table switch (icon-only
 SegmentedControl M, when onViewChange is set; `view` = 'chart' | 'table') · Evidence button (onCooper; always visible). A chart's own
 control (header.segments, e.g. Year / Quarter) stays first. description = screen-reader text for the chart (aria-describedby; also at the
-top of the table view); never shown on the card (showing it is a user setting, USER-SETTINGS row 11, open).
+top of the table view); never shown on the card (WCAG 1.1.1 is met by it and the table view; the visible "show descriptions" setting was
+removed Nov 30).
 movable (default true): drag from the header and keyboard move (Space / arrows / Space / Esc; useCardMove), with onMove, onMoveEnd,
 onDragEnd. menuItems = the screen's real extra ⋯ items (Menu items: download, full screen, remove from dashboard …).
 hideControls hides the switch and Evidence (no data to switch or explain: loading, empty, error, no results; D9).
@@ -692,6 +693,10 @@ Figma: chart-grouped-column (9862:13445) — series side by side per category; e
 Props: data = [{ label, [series.key]: number, reference?, delta?, details? }], series = [{ key, label, color? }] (every series is drawn
 (item 7, Nov 25); 4 or fewer read best: guidance, not a cap; a stacked column or small multiples when there are many), referenceKey (default 'reference') +
 referenceLabel, references = [{ value, label }] (rule 10.13), format, tooltip, valueTicks. + shell props. Bars stay at least 4 px wide with the 1 px card-colour gap (D8).
+DV-N1 (Nov 30, rule 10.13; off unless the screen sets them): forecastFrom = the last actual point (an index or a label), as ColumnChart: a
+"Today" line after that group and a faint "Actual" zone behind the past groups (only with groups on both sides); the tooltip says "Actual"
+and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix). plan: <number> on a datum = the plan, one short line
+across the whole group in the strong neutral (3 px, a little wider than the group; "Plan" in the legend, tooltip and table; planLabel).
 `function GroupedColumnChart(props)`
 
 ### StackedColumnChart
@@ -702,6 +707,9 @@ Series stack bottom → top in series order (most important first, on the baseli
 (fewer read better: 5 or fewer recommended). 1 px card-colour gap between segments (--border-width-default, WCAG 1.4.11); only the outer end of the whole column is rounded.
 Props: data = [{ label, [series.key]: number, color?, delta?, details? }], series = [{ key, label, color? }], format, tooltip, valueTicks,
 references = [{ value, label }] (rule 10.13). + shell props.
+DV-N1 (Nov 30, rule 10.13; off unless the screen sets it): forecastFrom = the last actual point (an index or a label), as ColumnChart: a
+"Today" line after that column and a faint "Actual" zone behind the past columns (only with columns on both sides); the tooltip says
+"Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix).
 levels (2.0.7, rule 10.7 "groups with levels inside"): each column is a group and the series are its levels (baseline first). The group
 takes a dark slot (data[i].color: 1 · 3 · 5 · 7 · 9 · 11 or a family name; default the i-th dark slot) and its levels take that family's
 sequential ramp from step 2 (= the slot) upwards: up to 4 levels every other step (2 · 4 · 6 · 8), 5–8 every step (2 … 9), past 8 the
@@ -714,9 +722,11 @@ tooltip and table name each level.
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-line (9863:11650) — change over time; every line solid in its series colour, forecast is the default and unmarked
 (rule 10.13, decided Nov 27); optional peer band + dashed median.
-Props: data = [{ label, [series.key]: number, … }], series = [{ key, label, color?, dashed?, points?, plan? }] (first series shows its
-points; plan: true = a plan line, thin 1 px in the strong neutral, never a data-viz colour, rule 10.13; dashed = a dashed line, what a dash
-means on a line is still open, rule 10.13), band = { low, high, mid?, label } (keys into data; drawn as a white 16% band + dashed mid line), referenceKey/referenceLabel
+Props: data = [{ label, [series.key]: number, … }], series = [{ key, label, color?, dashed?, points?, plan? }] (A34, Nov 30: no points by
+default; points: true shows a series' points; on hover every line shows its point at the hovered position, where the tooltip reads; a lone
+value still shows as a dot. plan: true = a plan line, thin 1 px in the strong neutral, never a data-viz colour, rule 10.13. dashed = a
+dashed line: the person's choice (charts are customisable), never a meaning the kit assigns; every line is solid by default and the kit
+never dashes a data line itself, A33, rule 10.13), band = { low, high, mid?, label } (keys into data; drawn as a white 16% band + dashed mid line), referenceKey/referenceLabel
 (dashed white line), zeroBased (default false — lines need not start at 0), endLabels (default true: each line is named at its end, D4;
 when the names collide or don't fit, a vertical legend sits on the end side of the plot instead; a legendPosition turns them off), format, tooltip, valueTicks. Every
 series up to 12 has its own colour (keep it to 8 where you can: guidance); the 13th and later draw in the "Other" grey with one legend entry. Hover anywhere picks the nearest point; ← → move it with the keyboard.
@@ -732,7 +742,7 @@ actualSuffix rename the words, rule 11.8).
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-area (9863:12167) — cumulative volume over time; zero-based; series fill fades from 45% to 0 of its colour.
-Props: as LineChart (zeroBased defaults to true; points hidden unless series.points).
+Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34).
 `function AreaChart(props)`
 
 ### PieChart
@@ -1127,6 +1137,12 @@ The required marker (rule 14.4, decided Nov 26): an asterisk the component draws
 Hidden from screen readers, which hear "required" from the control's native `required` / `aria-required`.
 `function RequiredMark() { return <span className="ifs-field__required" aria-hidden="true">*</span>; }`
 
+### FieldErrorIcon
+**Tier:** Component
+IS-6 (Nov 30; rules 7.1, 9.3, 9.14): a field error shows the danger icon (status-error-filled, 16) before its message, never colour
+alone. Decorative (aria-hidden): the message is the text. Shared by the field shells (TextField, TextArea, the select family, PhoneField).
+`function FieldErrorIcon() { return <IFS.Icon name="status-error-filled" size={16} className="ifs-field__error-icon" />; }`
+
 ### TextField
 **Tier:** Component
 **In handovers:** placed 30× (Value, Build, Explore) · usual: size m (32) 93%
@@ -1440,7 +1456,7 @@ Props:
     activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time }] }] (newest first)
   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
-  open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --float-inset in,
+  open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,
   floating level; rule 3.18) | contained (the same, absolute in the nearest positioned ancestor) | static (in flow — gallery, AppShell panel), title ("Activity"), recordLabel ("framework", for copy),
   onOpenVersion(v), onCompare(v, baseline), onDuplicate(v), onRestore(v) (after the confirm modal), onRename(v, title, previous),
   defaultExpanded (version ids), defaultRename { id, value, error } (gallery states).
@@ -1562,16 +1578,18 @@ Examples (read before using any component below — shows the data shapes props 
 ───────────────────────────── cursor-atom ─────────────────────────────
 Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill.
 Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"),
-  x / y (px; when given the cursor is absolutely positioned and glides between positions), label (accessible name).
+  x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion
+  jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (accessible name).
 Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma.
-`function CollaboratorCursor({ user = 1, name, x, y, className, style, ...rest })`
+`function CollaboratorCursor({ user = 1, name, x, y, wander, className, style, ...rest })`
 
 ### LiveCursors
 **Tier:** Pattern helper
 ───────────────────────────── LiveCursors ─────────────────────────────
 Pattern component: layer over a canvas that shows the cursors of the other people who are online.
 Props: users [{ id, name, avatar: { type } | user }], simulate (default true: each cursor wanders between random points,
-  like a remote user moving; pass positions instead to drive them from real presence data), positions { [id]: { x, y } }, interval (ms).
+  like a remote user moving, gliding 1.4 s between them: a demo-only exception, rule 5.1; pass positions instead to drive them from real
+  presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y } }, interval (ms, simulate only).
 The current user never sees their own cursor (inferred).
 `function LiveCursors({ users = [], simulate = true, positions, interval = 1400, className, style })`
 
@@ -1655,7 +1673,7 @@ Pattern component: modal-organism "Remove this collaborator?": person card (avat
 
 ### collaborationUser
 **Tier:** Pattern helper
-`const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;  // ───────────────────────────── cursor-atom ───────────────────────────── // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill. // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"), //   x / y (px; when given the cursor is absolutely positioned and glides between positions), label (accessible name). // Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma. const DARK_TEXT = []; // G2 (Nov 25): every collaboration colour takes white text (≥ 4.5:1), so no cursor uses dark text function CollaboratorCursor({ user = 1, name, x, y, className, style, ...rest })`
+`const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;  // ───────────────────────────── cursor-atom ───────────────────────────── // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill. // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"), //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion //   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (accessible name). // Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma. const DARK_TEXT = []; // G2 (Nov 25): every collaboration colour takes white text (≥ 4.5:1), so no cursor uses dark text function CollaboratorCursor({ user = 1, name, x, y, wander, c`
 
 ## patterns-comments
 
@@ -1991,7 +2009,7 @@ messages / defaultMessages / onMessagesChange ([{ id, role:'user'|'cooper', text
 onHistory, historyOpen, speed (ms per streamed word, default 40; 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom),
 fullInset (space around the full panel; default the page margin, the same inset as Explore's map tools, rule 13.3; Nov 20), title / defaultTitle / onTitleChange, onNewChat,
 apiRef receives { send(question), setSize(size) } — e.g. bottom-sheet prompt chips send straight into the chat.
-`function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultMode = 'voice', onModeChange, messages, defaultMessages = [], onMessagesChange, answer, prompts = ['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?'], onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--float-inset)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className })`
+`function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultMode = 'voice', onModeChange, messages, defaultMessages = [], onMessagesChange, answer, prompts = ['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?'], onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--layout-float-inset)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className })`
 
 ### 
 **Tier:** Pattern helper
@@ -2170,7 +2188,7 @@ SegmentedControl M Rationale | Peer benchmark, then the tab:
   Peer benchmark = PeerBenchmark props (`benchmark`; null/{ empty: true} → empty state, tab stays selectable).
 Props: open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,
 tab / defaultTab ('rationale') / onTabChange, title, floating (slide-in animation), className, style.
-Placement is the screen's job: it floats top-end, one --float-inset in (C4, Nov 23: the page margin, below the header; components.md Evidence rule 2).
+Placement is the screen's job: it floats top-end, one --layout-float-inset in (C4, Nov 23: the page margin, below the header; components.md Evidence rule 2).
 `function EvidenceChainDrawer({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange, rationale = [], benchmark, title = 'Evidence chain', floating = true, className, style })`
 
 ### evidenceZone
@@ -2213,7 +2231,7 @@ Pattern: SideNavTree — navigation-panel-organism (sidebar-organism View=Expand
 folder tree, as the Plan stage draws it (Patterns 244:120655). Same shell as IFS.SideNav (title H4 in sentence case + collapse).
 Tree row: 32px, padding 8/8/8/4, caret (folders) + chat-folder 16 + Body/M/medium label; children indent 18px with a
 hairline guide. The open path (folders above the current row) gets a --color-border-soft outline; the current row also the
---color-state-selected fill (hover --color-state-hover, pressed --color-state-pressed; rule 7.1). Sections (e.g. "Ad hoc plans") = NavSubtitle + flat rows.
+--color-state-selected fill and the 1 px 40% start-edge line (Q1; hover --color-state-hover, pressed --color-state-pressed; rule 7.1). Sections (e.g. "Ad hoc plans") = NavSubtitle + flat rows.
 Props: title, tree [{ id, label, folder (default: has children), children: [...] }], sections [{ label, action, items: [{ id, label }] }],
 value / defaultValue / onSelect(id, item), expanded / defaultExpanded (ids) / onExpandedChange,
 collapsed / defaultCollapsed / onCollapsedChange.
@@ -2310,7 +2328,7 @@ searchSuggestions (strings for the Cooper search list), findColumn(query) → Pr
 Preview sidebar for "table with preview" (Figma uses panel-organism): record ID, Details (navigates), ✕ closes.
 The table stays fully interactive while it is open; a new preview replaces the current one.
 Props: id (record code), onDetails, onClose, children (preview content), width (default 380).
-`function RecordPreview({ id, onDetails, onClose, children, width = 'var(--region-panel)', className })`
+`function RecordPreview({ id, onDetails, onClose, children, width = 'var(--layout-region-panel)', className })`
 
 ### DataTable
 **Tier:** Pattern helper
@@ -2536,7 +2554,7 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 82× (Build, Value, Command, Explore, Plan) · usual: State=Default (54%)
 Figma: single-select-list-molecule (445715ff…, 153:62054) of single-select-list-atom (1e822b07…, 153:61939), Size S (32):
-4px padding, radius 4, elevation-2 fill, --color-border-soft, --blur-80; rows Body/M/medium --color-text-soft, hover = button secondary hover.
+4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 60; SP6, Nov 30), --color-border-soft, --blur-80; rows Body/M/medium --color-text-soft, hover = button secondary hover.
 A dropdown of commands anchored to a trigger. Rendered at the end of <body> (Floating), so no scrolling or blurred parent clips it.
 Props: items = [{ label, icon, shortcut (Figma show-shortcut), description (Figma description line), danger, disabled, reason (tooltip on
 a disabled item), selected (check), prefix (node before the label), items (submenu), keepOpen, onClick(item, event), hidden }

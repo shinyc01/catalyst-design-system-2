@@ -30,7 +30,7 @@ The Catalyst word list (rule 8.43). Terms are settled; a definition with "confir
 | alternative changed | Status: the plan uses a different alternative than requested. | swapped, option changed | Optimizer status. | 8.43 | not yet (product owner) |
 | as requested | Status: no change from the request. | unchanged, original, baseline | "Requested" is the scenario name. | 8.43 | not yet (product owner) |
 | spend forecast | The planned spend of an alternative by year. | cash flow, spend profile, burn | — | 8.43 | not yet (product owner) |
-| capex / opex | Capital and operating expenditure. | CAPEX, CapEx, OPEX, OpEx, capital costs (in labels) | "capex" in running text, "Capex" to start a label. Demo measure names keep their source spelling. | 8.9 | yes |
+| capex / opex | Capital and operating expenditure. | CAPEX, CapEx, OPEX, OpEx, capital costs (in labels) | "capex" in running text, "Capex" to start a label. Names people entered keep their spelling (rule 8.9). | 8.9 | yes |
 | total investment cost | Capex plus opex over the life of an alternative. | TIC, total cost of ownership | Spell it out (rule 8.34). | 8.43 | not yet (product owner) |
 | milestone | A dated point in an alternative's schedule. | checkpoint, deliverable | — | 8.43 | not yet (product owner) |
 | stage | A step in an investment's life cycle, such as Concept or Approved. | phase, state, status (for stages) | Stage names as entered. | 8.43 | not yet (product owner) |
