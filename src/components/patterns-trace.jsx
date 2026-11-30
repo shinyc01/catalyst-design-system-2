@@ -115,15 +115,15 @@ function IssueSolution({ title, description, recommended, onSelect, onUndo, undo
       {recommended && <IFS.Icon name="cooper-system-icon" variant="Insight" size={12} className="ifs-trc-solution__cooper" />}
       <span className="ifs-trc-solution__text">
         <span className={cx('ifs-trc-solution__title', recommended && 'ifs-trc-solution__title--cooper')}>{title}</span>
-        {description && <span id={`${uid}-desc`} className="ifs-trc-solution__desc" aria-hidden={onSelect ? 'true' : undefined}>{description}</span>}
+        {description && <span className="ifs-trc-solution__desc">{description}</span>}
       </span>
       {onSelect && <span id={`${uid}-apply`} hidden>Apply.</span>}
     </span>
   );
   return (
     <IFS.ContentCard className={cx('ifs-trc-solution', recommended && 'ifs-trc-solution--recommended', onUndo && 'ifs-trc-solution--applied', className)}
-      title={text} onClick={onSelect} state={state} /* WCAG 2.5.3 (audit Nov 30): named by its title alone; "Apply" and the description are its description */
-      aria-label={onSelect && typeof title === 'string' ? title : undefined} aria-describedby={onSelect ? [`${uid}-apply`, description && `${uid}-desc`].filter(Boolean).join(' ') : undefined}
+      title={text} onClick={onSelect} state={state} /* WCAG 2.5.3 (audit Nov 30): no hand-made name; it is the visible text (the title, then the description), and "Apply" is its description */
+      aria-describedby={onSelect ? `${uid}-apply` : undefined}
       iconButton={onUndo ? { icon: 'arrow-back-up', label: undoLabel, onClick: onUndo } : undefined} {...rest} />
   );
 }
