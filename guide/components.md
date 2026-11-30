@@ -345,7 +345,7 @@ Use: The avatar face (initials colour, image, Cooper); building block.
 Use: A person or Cooper anywhere in the UI (header user menu, cards, comments).
 
 ### cursor-atom · `CollaboratorCursor`, `LiveCursors`
-Use: Live multiplayer cursor with name label; one stable colour per user (rule 10.1).
+Use: Live multiplayer cursor with name label; one stable colour per user (rule 10.1). Real positions (`positions`, or `x` / `y`) follow each update in 100 ms; `simulate` (made-up movement) glides 1.4 s, for demos only (rule 5.1).
 
 ### content-card-organism · `ContentCard`
 Use: Every content card (content, selectable, settings, link, media; rule 14.8); vary it with props. M in primary areas, dashboards and full-width lists; S nested in drawers, side panels, popovers and dense lists. Short info beside the title ("9d left", a count, a date) goes in `meta`, not the description (rule 14.17).

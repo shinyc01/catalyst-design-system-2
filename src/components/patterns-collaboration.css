@@ -11,7 +11,8 @@
 .ifs-cursor--cooper .ifs-cursor__pill{gap:var(--space-100)}
 .ifs-cursor__visual{position:absolute;inset:0;width:100%;height:100%}
 .ifs-cursor__cooper{position:relative;flex:none}
-.ifs-cursor--placed{position:absolute;left:0;top:0;transition:transform 1.4s cubic-bezier(.45,.05,.35,1);will-change:transform} /* ltr: canvas coordinates. M3 pattern exception: the collaborator cursor glides 1.4s (named in the pattern); M4 snaps it */
+.ifs-cursor--placed{position:absolute;left:0;top:0;transition:transform var(--motion-duration-100) var(--motion-ease-standard);will-change:transform} /* ltr: canvas coordinates. MP1 (Nov 30): a real position follows each presence update in 100 ms (short smoothing, under ~260 ms lag); reduced motion jumps (motion.css) */
+.ifs-cursor--wander{transition-duration:1.4s;transition-timing-function:cubic-bezier(.45,.05,.35,1)} /* MP1: demo only (LiveCursors simulate): the made-up wander glides 1.4 s on its own curve, the one exception in rule 5.1 */
 .ifs-cursor--u1{--cu:var(--color-collaboration-user-1)} .ifs-cursor--u2{--cu:var(--color-collaboration-user-2)} .ifs-cursor--u3{--cu:var(--color-collaboration-user-3)}
 .ifs-cursor--u4{--cu:var(--color-collaboration-user-4)} .ifs-cursor--u5{--cu:var(--color-collaboration-user-5)} .ifs-cursor--u6{--cu:var(--color-collaboration-user-6)}
 .ifs-cursor--u7{--cu:var(--color-collaboration-user-7)} .ifs-cursor--u8{--cu:var(--color-collaboration-user-8)} .ifs-cursor--u9{--cu:var(--color-collaboration-user-9)}

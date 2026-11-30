@@ -274,6 +274,7 @@ Reduced motion: rule 9.11.
 | 300 | the tooltip's pointer wait (keyboard focus shows it at once) |
 
 - Closing is one step faster than opening, except push panels (200 both ways). Opening surfaces move 2; snackbars and notifications slide 16 from the end side; drawers slide from their edge. Tab changes: rows swap at once, the table height glides; push panels animate their width. Cooper's grow-from-the-orb (90%) is a Cooper pattern exception. Snackbar timing: rule 14.12.
+- **Collaborator cursors (MP1, decided Nov 30; Liveblocks, tldraw perfect-cursors):** a real cursor position follows each presence update with `--motion-duration-100` (updates arrive every 16–100 ms; short smoothing keeps the lag under about 260 ms); reduced motion jumps. The 1.4 s wander on its own curve is only `LiveCursors simulate` (made-up movement for demos and galleries): a demo-only exception, never for real presence data.
 - Never animates: the focus ring, numbers (they never count up) and chart data, page changes.
 - Reduced motion: rule 9.11.
 - Built in the kit: enters, exits (`IFS.useExit(open, ms)` keeps a closing surface mounted with `.is-leaving`), the table-height glide when rows change, push-panel width (AppShell fires one resize at the end so maps and canvases redraw once). Not built yet: the chevron turn and the side-nav fold width; and three exits: the compact Cooper chat, the Evidence drawer and the floating bar open with motion but close at once.
@@ -282,7 +283,7 @@ Reduced motion: rule 9.11.
 
 ## 6. Iconography and imagery
 
-Icon drawing rules (grid, stroke, metaphor, naming), the small-visuals language and empty-state art are open (section 15).
+Icon drawing rules (grid, stroke, metaphor, naming), the small-visuals language and empty-state art come in phase 2 (NQ1, section 15).
 
 Images: alt text is rule 9.22; no text inside images is part of rule 11.8.
 
@@ -654,7 +655,7 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 - Light theme: `color-scheme` and `IFS.setTheme` are in; the Light values come right after phase 1.
 - `FormCard`: "a form on a page" (components.md) vs a card built like a dialog; settle the wording.
 - Cooper orb gap: 12 or 24.
-- Icons and small visuals: icon drawing rules (grid, stroke, metaphor, naming, how to add an icon), one visual language for small visuals (the loader, step icons, status icons) and empty-state art (rule 6; when, and who draws them, is not decided).
+- Icons and small visuals: icon drawing rules (grid, stroke, metaphor, naming, how to add an icon), one visual language for small visuals (the loader, step icons, status icons) and empty-state art (rule 6). Phase 2 (NQ1, decided Nov 30); 2.0.8 keeps today's look. Who draws it is decided then, by availability (one option: an AI first pass the owner refines).
 - Map data credit.
 - Cooper's limits (rule 8.66): legal to confirm whether the EU AI Act (transparency for AI systems that interact with people) needs its own notice beyond the standing line and the first-open card; the first-open card needs a Figma component.
 - Rating Cooper's answers (rule 8.67): icons and a Figma component before the kit builds it (not in the kit yet).

@@ -21,16 +21,17 @@ const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;
 // ───────────────────────────── cursor-atom ─────────────────────────────
 // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill.
 // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"),
-//   x / y (px; when given the cursor is absolutely positioned and glides between positions), label (accessible name).
+//   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion
+//   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (accessible name).
 // Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma.
 const DARK_TEXT = []; // G2 (Nov 25): every collaboration colour takes white text (≥ 4.5:1), so no cursor uses dark text
-function CollaboratorCursor({ user = 1, name, x, y, className, style, ...rest }) {
+function CollaboratorCursor({ user = 1, name, x, y, wander, className, style, ...rest }) {
   const cooper = user === 'cooper';
   const n = cooper ? 9 : Math.min(16, Math.max(1, +user || 1));
   const placed = x != null || y != null;
   return (
     <span role="img" aria-label={`${cooper ? 'Cooper' : name}'s cursor`} {...rest}
-      className={ccx('ifs-cursor', `ifs-cursor--u${n}`, cooper && 'ifs-cursor--cooper', DARK_TEXT.includes(n) && !cooper && 'ifs-cursor--dark', placed && 'ifs-cursor--placed', className)}
+      className={ccx('ifs-cursor', `ifs-cursor--u${n}`, cooper && 'ifs-cursor--cooper', DARK_TEXT.includes(n) && !cooper && 'ifs-cursor--dark', placed && 'ifs-cursor--placed', placed && wander && 'ifs-cursor--wander', className)}
       style={placed ? { transform: `translate(${x || 0}px, ${y || 0}px)`, ...style } : style}>
       <IFS.Icon name="cursor-pointer" size={16} className="ifs-cursor__pointer" />
       <span className="ifs-cursor__pill">
@@ -45,7 +46,8 @@ function CollaboratorCursor({ user = 1, name, x, y, className, style, ...rest })
 // ───────────────────────────── LiveCursors ─────────────────────────────
 // Pattern component: layer over a canvas that shows the cursors of the other people who are online.
 // Props: users [{ id, name, avatar: { type } | user }], simulate (default true: each cursor wanders between random points,
-//   like a remote user moving; pass positions instead to drive them from real presence data), positions { [id]: { x, y } }, interval (ms).
+//   like a remote user moving, gliding 1.4 s between them: a demo-only exception, rule 5.1; pass positions instead to drive them from real
+//   presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y } }, interval (ms, simulate only).
 // The current user never sees their own cursor (inferred).
 function LiveCursors({ users = [], simulate = true, positions, interval = 1400, className, style }) {
   const ref = React.useRef(null);
@@ -71,7 +73,7 @@ function LiveCursors({ users = [], simulate = true, positions, interval = 1400, 
     <div ref={ref} className={ccx('ifs-live-cursors', className)} style={style} aria-label="People on this framework now">
       {users.map(u => at[u.id] && <CollaboratorCursor key={u.id} name={u.name}
         user={u.user || (u.cooper ? 'cooper' : collaborationUser(u.avatar && u.avatar.type))} x={at[u.id].x} y={at[u.id].y}
-        style={{ transitionDuration: `${interval}ms` }} />)}
+        {...(positions ? null : { wander: true, style: { transitionDuration: `${interval}ms` } })} />)}
     </div>
   );
 }

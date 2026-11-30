@@ -40,3 +40,5 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Shape lifted chart card (SP3, rule 4.2) | level 3 shadow, no blur | level 3 shadow, white 5 fill + glass blur 80, top layer | add the blur to the card's drag state |
 | Shape level 2 fill (SP6, rule 4.2) | menus and select lists on `surface/elevation-2` (grey 600); popover on `elevation-1` | every level 2 surface on `surface/elevation-1` (black 60) + blur 80, the snackbar and drawer too | rebind menus, select lists, date picker, snackbar and drawer fills to `surface/elevation-1` |
 | Shape effect classes (SP5) | elevation 1 / 2 / 3 effect styles | `.fx-elevation-*`, `.fx-floating` deprecated until 3.0 | none (the effect styles stay; the classes were code-only) |
+| Motion and Iconography old frames (A35) | the Motion page "Motion Specs" frames (×2) and the old Icon Rules frame `2929:15712` | rules 5.1 and 6.1 | move them to the archive page; only the current frames stay |
+| Motion collaborator cursor (MP1, rule 5.1) | — | real positions follow each update in 100 ms; the 1.4 s wander is demo-only | note it on the Motion frame |
