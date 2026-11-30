@@ -96,7 +96,7 @@
 .wb-frame--ghost .ifs-dv-header__drag{display:inline-flex}
 .wb-frame--ghost .ifs-dv-header{padding-inline-start:var(--space-100)}
 
-.wb-board{--wb-gap:var(--page-gap) /* widgets are dashboard cards: a page gap apart, like the Value dashboard (rule 3.14, Nov 20) */;position:relative;display:flex;flex-direction:column;gap:var(--space-stack);min-width:0}
+.wb-board{--wb-gap:var(--layout-page-gap) /* widgets are dashboard cards: a page gap apart, like the Value dashboard (rule 3.14, Nov 20) */;position:relative;display:flex;flex-direction:column;gap:var(--space-stack);min-width:0}
 .wb-board--dragging,.wb-board--dragging *{cursor:grabbing !important;user-select:none}
 .wb-board--resizing,.wb-board--resizing *{cursor:ew-resize !important;user-select:none}
 .wb-section{display:flex;flex-direction:column;gap:var(--space-stack);min-width:0}
@@ -125,7 +125,7 @@
 .wb-size-option__bars i.is-on{background:var(--color-text-softer)}
 .wb-size-option__bars.is-selected i.is-on{background:var(--color-background-accent-blue-strong)}
 
-.wb-drawer{width:var(--region-panel);max-width:100%} /* standard panel width (Nov 19, was 400) */
+.wb-drawer{width:var(--layout-region-panel);max-width:100%} /* standard panel width (Nov 19, was 400) */
 .wb-drawer__desc{margin:0 0 var(--space-stack);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
 .wb-drawer__search{margin-bottom:var(--space-stack)}
 .wb-drawer__list{display:flex;flex-direction:column;gap:var(--space-200)}

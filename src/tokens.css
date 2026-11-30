@@ -257,7 +257,7 @@
 --color-data-viz-actual-zone:var(--palette-white-alpha-5); /* 2.0.8, rule 10.13 (Nov 27): the faint zone behind the past periods, labelled "Actual", ending at the Today line */
 /* D5: on hover the other marks dim, darkened toward the card and never made transparent, so gridlines never show through (Nov 24).
    Mirrored in patterns-documents.css (MapPinDot dimmed: color-mix 45% toward black, brightness only); change both together (T4-15). */
---effect-data-viz-dim:brightness(0.45) saturate(0.7);
+--color-data-viz-dim-filter:brightness(0.45) saturate(0.7);
 /* Item 7 (Nov 25): the smallest a grouped bar and the gap between groups may get before the plot scrolls sideways (chart geometry, px, rule 11.3) */
 --size-data-viz-bar-min:4px;--size-data-viz-group-gap-min:8px;
 /* Purpose roles added Nov 23 night (C3 P1: no raw colours in components). Same Dark values as the raw ones they replace. */
@@ -285,12 +285,12 @@
 
 /* 5. Measurements (the spacing scale and the size ruler live in foundations/spacing.css) */
 /* Table column widths by content type (reserved: rule 3.22 cites them for screens; no kit component reads them yet) */
---table-col-primary-min:15rem;--table-col-primary-max:30rem;--table-col-short-min:7.5rem;--table-col-short-max:12.5rem;
---table-col-user-min:10rem;--table-col-user-max:15rem;--table-col-number-min:6rem;--table-col-number-max:10rem;
---table-col-date:8.5rem;--table-col-check:2.75rem;--table-col-action:3rem;
+--layout-table-col-primary-min:15rem;--layout-table-col-primary-max:30rem;--layout-table-col-short-min:7.5rem;--layout-table-col-short-max:12.5rem;
+--layout-table-col-user-min:10rem;--layout-table-col-user-max:15rem;--layout-table-col-number-min:6rem;--layout-table-col-number-max:10rem;
+--layout-table-col-date:8.5rem;--layout-table-col-check:2.75rem;--layout-table-col-action:3rem;
 /* Minimum width of flexible table columns (160). For now only when the user's text size is larger than the default
    (0 at 16px, so tables look as designed); from 18px up it is the full 10rem and the table scrolls sideways. */
---table-col-flex-min:clamp(0px, (1rem - 16px) * 100, 10rem);
+--layout-table-col-flex-min:clamp(0px, (1rem - 16px) * 100, 10rem);
 /* Fixed layout regions */
 --layout-global-header-height:3rem;--layout-sidebar-width:15rem;
 --layout-panel-width:23.75rem;--layout-rail-width:3rem;--layout-panel-width-collapsed:5.25rem;
@@ -344,25 +344,25 @@
 /* the level's shadow without its hairline, for a surface that draws its own edge (chat bar, prompt button, map cluster, nav overlay, dragged items) */
 --elevation-floating-shadow:var(--elevation-2);--elevation-modal-shadow:var(--elevation-3);
 --elevation-floating-filter:drop-shadow(0 8px 12px var(--color-shadow-elevation-2)); /* level 2 (--elevation-2) as a filter, for shapes with an arrow (tooltip); a filter has no spread, so the -1 is dropped */
---inner-shadow-map-highlight-resolved:inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved);
---inner-shadow-map-highlight-critical:inset 0 0 12px 7px var(--color-shadow-map-highlight-critical);
---inner-shadow-map-highlight-moderate:inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate);
---inner-shadow-map-highlight-cooper:inset 0 0 12px 7px var(--color-shadow-map-highlight-cooper);
---inner-shadow-map-highlight-evaluated:inset 0 0 12px 7px var(--color-shadow-map-highlight-evaluated);
---inner-shadow-map-highlight-grey:inset 0 0 12px 7px var(--color-shadow-map-highlight-grey);
+--shadow-map-highlight-resolved:inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved);
+--shadow-map-highlight-critical:inset 0 0 12px 7px var(--color-shadow-map-highlight-critical);
+--shadow-map-highlight-moderate:inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate);
+--shadow-map-highlight-cooper:inset 0 0 12px 7px var(--color-shadow-map-highlight-cooper);
+--shadow-map-highlight-evaluated:inset 0 0 12px 7px var(--color-shadow-map-highlight-evaluated);
+--shadow-map-highlight-grey:inset 0 0 12px 7px var(--color-shadow-map-highlight-grey);
 /* Pin, cursor and glow shadows: Figma effects with no elevation level (map and document pins, the collaborator cursor, the risk pill,
    the Cooper button). filter:drop-shadow() takes no spread, so pins that draw their shadow as a filter use the -filter tokens. */
---drop-shadow-pin:0 0 10px 0 var(--color-shadow-pin);
---drop-shadow-pin-filter:drop-shadow(0 0 10px var(--color-shadow-pin));
---drop-shadow-pin-xs:0 0 5px 0 var(--color-shadow-pin); /* the XS dot pin */
---drop-shadow-pin-glow:0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft); /* the pole dot */
---drop-shadow-pin-glow-selected:0 0 10px var(--color-shadow-soft);
---drop-shadow-map-pin-filter:drop-shadow(0 0 3.6px var(--color-shadow-floating)); /* Figma DROP_SHADOW 7.2 */
---drop-shadow-map-pin-opened-filter:drop-shadow(0 0 5px var(--color-shadow-floating));
---drop-shadow-cursor:0 1px 4px var(--color-shadow-cursor); /* the collaborator cursor label */
---drop-shadow-risk:0 4px 24px var(--color-shadow-softer); /* the risk pill */
---drop-shadow-cooper-fab:0 0 3.55px 0 var(--color-cooper-fab-shadow); /* effect style cooper/fab/shadow */
---drop-shadow-cooper-fab-filter:drop-shadow(0 0 1.8px var(--color-cooper-fab-shadow)); /* the same on the small sphere art */
+--shadow-pin:0 0 10px 0 var(--color-shadow-pin);
+--shadow-pin-filter:drop-shadow(0 0 10px var(--color-shadow-pin));
+--shadow-pin-xs:0 0 5px 0 var(--color-shadow-pin); /* the XS dot pin */
+--shadow-pin-glow:0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft); /* the pole dot */
+--shadow-pin-glow-selected:0 0 10px var(--color-shadow-soft);
+--shadow-map-pin-filter:drop-shadow(0 0 3.6px var(--color-shadow-floating)); /* Figma DROP_SHADOW 7.2 */
+--shadow-map-pin-opened-filter:drop-shadow(0 0 5px var(--color-shadow-floating));
+--shadow-cursor:0 1px 4px var(--color-shadow-cursor); /* the collaborator cursor label */
+--shadow-risk:0 4px 24px var(--color-shadow-softer); /* the risk pill */
+--shadow-cooper-fab:0 0 3.55px 0 var(--color-cooper-fab-shadow); /* effect style cooper/fab/shadow */
+--shadow-cooper-fab-filter:drop-shadow(0 0 1.8px var(--color-cooper-fab-shadow)); /* the same on the small sphere art */
 }
 
 /* Text styles — one class per style; values come from the semantic tokens in src/foundations/typography.css.
@@ -414,13 +414,13 @@
 .fx-blur-light{backdrop-filter:blur(var(--blur-10))}
 .fx-blur-medium{backdrop-filter:blur(var(--blur-glass-soft))}
 .fx-blur-strong{backdrop-filter:blur(var(--blur-glass))}
-.fx-cooper-fab-shadow{box-shadow:var(--drop-shadow-cooper-fab)}
-.fx-map-highlight-resolved{box-shadow:var(--inner-shadow-map-highlight-resolved)}
-.fx-map-highlight-critical{box-shadow:var(--inner-shadow-map-highlight-critical)}
-.fx-map-highlight-moderate{box-shadow:var(--inner-shadow-map-highlight-moderate)}
-.fx-map-highlight-cooper{box-shadow:var(--inner-shadow-map-highlight-cooper)}
-.fx-map-highlight-evaluated{box-shadow:var(--inner-shadow-map-highlight-evaluated)}
-.fx-map-highlight-grey{box-shadow:var(--inner-shadow-map-highlight-grey)}
+.fx-cooper-fab-shadow{box-shadow:var(--shadow-cooper-fab)}
+.fx-map-highlight-resolved{box-shadow:var(--shadow-map-highlight-resolved)}
+.fx-map-highlight-critical{box-shadow:var(--shadow-map-highlight-critical)}
+.fx-map-highlight-moderate{box-shadow:var(--shadow-map-highlight-moderate)}
+.fx-map-highlight-cooper{box-shadow:var(--shadow-map-highlight-cooper)}
+.fx-map-highlight-evaluated{box-shadow:var(--shadow-map-highlight-evaluated)}
+.fx-map-highlight-grey{box-shadow:var(--shadow-map-highlight-grey)}
 
 /* Base */
 *,*::before,*::after{box-sizing:border-box}
@@ -457,13 +457,13 @@ html,body{margin:0;background:var(--color-surface-page);color:var(--color-text);
   /* One height ladder (A1, Nov 23): every component height is a step; rows (tabs, nav rows, table rows and header) keep their own tokens */
   --size-control-xs:1.25rem;--size-control-s:1.5rem;--size-control-m:2rem;--size-control-l:2.5rem;--size-control-xl:3rem;
   --size-tab-m:2.25rem;--size-tab-l:2.5rem;--size-nav-row:2.5rem;
-  --size-table-row:3.25rem;--size-table-header:2rem;--table-header-pad-top:var(--space-0);--table-header-pad-bottom:var(--space-0);
-  --density-scale:1.05;
+  --size-table-row:3.25rem;--size-table-header:2rem;--space-table-header-top:var(--space-0);--space-table-header-bottom:var(--space-0);
+  --layout-density-scale:1.05;
   /* Dashboard row unit (Nov 25): the height of the dashboard stat card (M, description inline, --space-inset all round and title → value)
      = 100; a default chart card = 3 rows + 2 page gaps = 332 at a 16 gap (340 / 364 at the 20 / 32 gaps from 1440 / 1920 px), so stat cards stacked
      beside a chart line up at every breakpoint; a large card = 2 default cards + the page gap (replaces item 6's S-inline unit). */
-  --size-data-viz-row:6.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--page-gap));
-  --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--page-gap));
+  --size-data-viz-row:6.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap));
+  --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--layout-page-gap));
 }
 
 /* Spacious = 16px body, one notch up */
@@ -474,13 +474,13 @@ html,body{margin:0;background:var(--color-surface-page);color:var(--color-text);
   --font-size-display-s:2.25rem/2.75rem;--font-size-display-m:2.5rem/3rem;--font-size-display-l:3rem/3.5rem;
   --size-control-xs:1.5rem;--size-control-s:1.75rem;--size-control-m:2.25rem;--size-control-l:2.75rem;--size-control-xl:3.25rem;
   --size-tab-m:2.5rem;--size-tab-l:3rem;--size-nav-row:2.75rem;
-  --size-table-row:4rem;--size-table-header:2.5rem;--table-header-pad-top:var(--space-0);--table-header-pad-bottom:var(--space-0);
-  --density-scale:1.2;
+  --size-table-row:4rem;--size-table-header:2.5rem;--space-table-header-top:var(--space-0);--space-table-header-bottom:var(--space-0);
+  --layout-density-scale:1.2;
   /* Dashboard row unit (Nov 25): the height of the dashboard stat card (M, description inline, --space-inset all round and title → value)
      = 116; a default chart card = 3 rows + 2 page gaps = 380 at a 16 gap (388 / 412 at the 20 / 32 gaps from 1440 / 1920 px), so stat cards stacked
      beside a chart line up at every breakpoint; a large card = 2 default cards + the page gap (replaces item 6's S-inline unit). */
-  --size-data-viz-row:7.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--page-gap));
-  --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--page-gap));
+  --size-data-viz-row:7.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap));
+  --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--layout-page-gap));
 }
 
 /* Compact = 12px body */
@@ -491,13 +491,13 @@ html,body{margin:0;background:var(--color-surface-page);color:var(--color-text);
   --font-size-display-s:1.75rem/2.25rem;--font-size-display-m:2rem/2.5rem;--font-size-display-l:2.5rem/3rem;
   --size-control-xs:1.25rem;--size-control-s:1.5rem /* Nov 19: 24, the WCAG 2.2 minimum target (was 20) */;--size-control-m:1.75rem;--size-control-l:2rem;--size-control-xl:2.5rem;
   --size-tab-m:2rem;--size-tab-l:2.25rem;--size-nav-row:2.25rem;
-  --size-table-row:2.5rem;--size-table-header:1.5rem;--table-header-pad-top:var(--space-0);--table-header-pad-bottom:var(--space-0);
-  --density-scale:0.95;
+  --size-table-row:2.5rem;--size-table-header:1.5rem;--space-table-header-top:var(--space-0);--space-table-header-bottom:var(--space-0);
+  --layout-density-scale:0.95;
   /* Dashboard row unit (Nov 25): the height of the dashboard stat card (M, description inline, --space-inset all round and title → value)
      = 84; a default chart card = 3 rows + 2 page gaps = 284 at a 16 gap (292 / 316 at the 20 / 32 gaps from 1440 / 1920 px), so stat cards stacked
      beside a chart line up at every breakpoint; a large card = 2 default cards + the page gap (replaces item 6's S-inline unit). */
-  --size-data-viz-row:5.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--page-gap));
-  --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--page-gap));
+  --size-data-viz-row:5.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap));
+  --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--layout-page-gap));
 }
 
 /* G3 (Nov 25; every blur, Nov 27): lite glass (USER-SETTINGS row 12): every glass blur (100, 80, 40, 20) becomes 10; fills unchanged.

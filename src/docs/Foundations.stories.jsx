@@ -217,7 +217,7 @@ function SizesPage() {
 // ---------- Layout ----------
 function LayoutPage() {
   const { media, base: baseDecl } = css();
-  const keys = ['--layout-columns', '--page-margin', '--page-gap'];
+  const keys = ['--layout-columns', '--layout-page-margin', '--layout-page-gap'];
   const steps = [0, ...new Set(media.filter(m => keys.includes(m.name)).map(m => m.min))].sort((a, b) => a - b);
   // value at each breakpoint: the last @media block at or below it, else the base value
   const cs = getComputedStyle(document.documentElement);

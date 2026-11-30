@@ -41,10 +41,14 @@ export function modeOf(ctx) {
   return parts.length ? parts.join(' ') : null;
 }
 
+// Local helpers (K-N1, Nov 30; rule 11.6): custom properties a foundation file uses for its own layout maths (map slots, column spans,
+// the side-column span, the compact Cooper chat's spot, map glass). They are not tokens, so tokens.txt and tokens.json leave them out.
+export const LOCAL = /^--(slot-|span-|panel-cols$|cooper-compact-|map-glass$)/;
 // name -> { value (first declaration), ctx, modes: { mode: value } }
 export function tokenTable(cssList) {
   const t = new Map();
   for (const css of cssList) for (const d of customProps(css)) {
+    if (LOCAL.test(d.name)) continue;
     const mode = modeOf(d.ctx);
     if (!t.has(d.name)) { t.set(d.name, { value: d.value, base: mode, modes: {} }); continue; }
     const e = t.get(d.name);

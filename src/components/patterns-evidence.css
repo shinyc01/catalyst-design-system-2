@@ -1,5 +1,5 @@
 /* Patterns › Evidence Chain — source card, evidence sections, peer benchmark and the Evidence chain drawer.
-   Tokens only; raw values carry a "raw in Figma" note. */
+   Tokens only; where Figma differs, see guide/figma-differences.md. */
 
 /* ================= source-card (fafdbabd…; Patterns copies 12:192927, 31:74307, 31:74839) ================= */
 .ifs-source-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-200);box-sizing:border-box;width:100%;

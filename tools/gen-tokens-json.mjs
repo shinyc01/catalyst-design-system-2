@@ -16,7 +16,7 @@ const rd = f => readFileSync(join(root, f), 'utf8');
 const FILES = ['src/foundations/palette.css', 'src/tokens.css', 'src/foundations/spacing.css', 'src/foundations/motion.css', 'src/foundations/layout.css', 'src/foundations/typography.css'];
 const rows = rd('tools/figma/rename-map.tsv').trim().split('\n').slice(1).map(l => l.split('\t'));
 const figOf = new Map(rows.filter(r => /^--/.test(r[4]) && /\//.test(r[3]) && !/^\(/.test(r[3])).map(r => [r[4], r[3]]));
-const TYPES = ['border-width', 'z-index', 'font-size', 'font-weight', 'font-tracking', 'font-family', 'inner-shadow', 'drop-shadow'];
+const TYPES = ['border-width', 'z-index', 'font-size', 'font-weight', 'font-tracking', 'font-family', 'drop-shadow']; // drop-shadow: the two deprecated-in-place names
 // P6 (Nov 27): a code-only colour (no Figma path) nests like its Figma siblings: under the longest Figma group its name starts with
 // (--color-text-link -> color.text.link, --color-border-input-strong -> color.border.input.strong), the rest one key. The data-viz
 // roles follow the Figma data-viz/categorical/N pattern: color.data-viz.categorical.1, .sequential.violet.1, .diverging.negative-3.
@@ -33,12 +33,12 @@ const pathOf = n => { const f = figOf.get(n); if (f) return f.split('/').map(s =
   const s = n.slice(2); const t = TYPES.find(t => s.startsWith(t + '-')) || s.split('-')[0]; return [t, s.slice(t.length + 1) || '$root']; };
 // $type (T3-6): counts are numbers; *-filter tokens hold a CSS drop-shadow() filter, not a DTCG shadow, so they get no $type and say so in
 // $extensions; the focus rings are box-shadows; calc() layout names are dimensions.
-const NUMBER = /^--(layout-columns|panel-cols|motion-end|z-index|density-scale)/;
-const isFilter = n => /-filter$|^--effect-/.test(n);
+const NUMBER = /^--(layout-columns|layout-density-scale|motion-end|z-index)/;
+const isFilter = n => /-filter$/.test(n);
 const CSS_ONLY = { '--font-numeric': 'font-variant-numeric' }; // no DTCG type; the CSS property it feeds
 const typeOf = (n, v) => isFilter(n) ? undefined : NUMBER.test(n) ? 'number' : /^--focus-ring/.test(n) ? 'shadow' : /^--(color|palette)-/.test(n) ? 'color' : /^--motion-duration|^--motion-loop/.test(n) ? 'duration' : /^--motion-ease/.test(n) ? 'cubicBezier'
   : /^--font-family/.test(n) ? 'fontFamily' : /^--font-weight/.test(n) ? 'fontWeight' : /^--elevation|shadow/.test(n) ? 'shadow' : /^--font-numeric$/.test(n) ? undefined
-  : /^--font-(display|heading|body|label|code)-[a-z0-9-]+$/.test(n) && !/-(tracking|weight)$/.test(n) ? 'typography' : /(px|rem|ch|%)$/.test(v) || /^--(space|size|radius|border-width|font-tracking|layout|page|float|region|table-col|cooper-compact|span-|slot-)/.test(n) || /^(calc|min|max|clamp)\(/.test(v) ? 'dimension' : undefined;
+  : /^--font-(display|heading|body|label|code)-[a-z0-9-]+$/.test(n) && !/-(tracking|weight)$/.test(n) ? 'typography' : /(px|rem|ch|%)$/.test(v) || /^--(space|size|radius|border-width|font-tracking|layout)/.test(n) || /^(calc|min|max|clamp)\(/.test(v) ? 'dimension' : undefined;
 const out = {};
 const put = (p, tok) => { let o = out; for (const k of p.slice(0, -1)) { if (o[k] && o[k].$value !== undefined) o[k] = { $root: o[k] }; o = o[k] = o[k] || {}; }
   const last = p[p.length - 1]; if (o[last] && o[last].$value === undefined) o[last].$root = tok; else o[last] = tok; };

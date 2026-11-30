@@ -13,10 +13,10 @@
 .ifs-cpin:focus-visible{box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),var(--focus-ring)}
 .ifs-cpin__avatars{display:flex;align-items:center}
 .ifs-cpin__avatars > * + *{margin-inline-start:calc(-1 * var(--space-200))}
-.ifs-cpin--open{width:21.6875rem;padding:var(--space-300);border-radius:var(--size-20) var(--size-20) var(--size-20) var(--radius-mark) /* the open comment pin: 20 round corners and a 2 mark corner (shape, raw in Figma) */;z-index:1}
-.ifs-cpin--open .ifs-cpin__avatars{gap:var(--space-150) /* raw in Figma */}
+.ifs-cpin--open{width:21.6875rem;padding:var(--space-300);border-radius:var(--size-20) var(--size-20) var(--size-20) var(--radius-mark) /* the open comment pin: 20 round corners and a 2 mark corner (shape) */;z-index:1}
+.ifs-cpin--open .ifs-cpin__avatars{gap:var(--space-150)}
 .ifs-cpin--open .ifs-cpin__avatars > * + *{margin-inline-start:0}
-.ifs-cpin__body{display:flex;flex-direction:column;gap:var(--space-150) /* raw in Figma */;width:100%;min-width:0}
+.ifs-cpin__body{display:flex;flex-direction:column;gap:var(--space-150);width:100%;min-width:0}
 .ifs-cpin__title{display:flex;align-items:center;gap:var(--space-200);min-height:var(--size-20)}
 .ifs-cpin__name{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 .ifs-cpin__time,.ifs-cpin__replies{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
@@ -42,14 +42,14 @@
 .ifs-cdcard__avatars > * + *{margin-inline-start:calc(-1 * var(--space-200))}
 .ifs-cdcard__meta{display:flex;align-items:center;gap:var(--space-stack)}
 .ifs-cdcard__dot{width:var(--size-8);height:var(--size-8);border-radius:50%;background:var(--color-background-accent-blue-strong);flex:none}
-.ifs-cdcard__buttons{display:none;align-items:center;gap:var(--space-150) /* raw in Figma */;align-self:flex-start}
+.ifs-cdcard__buttons{display:none;align-items:center;gap:var(--space-150);align-self:flex-start}
 .ifs-cdcard:hover .ifs-cdcard__buttons,.ifs-cdcard:focus-within .ifs-cdcard__buttons,.ifs-cdcard[data-state] .ifs-cdcard__buttons,
 .ifs-cdcard--selected .ifs-cdcard__buttons,.ifs-cdcard--menu .ifs-cdcard__buttons{display:flex}
 .ifs-cdcard:hover .ifs-cdcard__meta,.ifs-cdcard:focus-within .ifs-cdcard__meta,.ifs-cdcard[data-state=hover] .ifs-cdcard__meta,.ifs-cdcard[data-state=selected] .ifs-cdcard__meta,
 .ifs-cdcard--selected .ifs-cdcard__meta,.ifs-cdcard--menu .ifs-cdcard__meta{display:none}
 .ifs-cdcard[data-state=focus] .ifs-cdcard__buttons{display:none}
-.ifs-cdcard__comment{display:flex;flex-direction:column;gap:var(--space-150) /* raw in Figma */;min-width:0}
-.ifs-cdcard__where{display:flex;align-items:center;gap:var(--space-150) /* raw in Figma */;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
+.ifs-cdcard__comment{display:flex;flex-direction:column;gap:var(--space-150);min-width:0}
+.ifs-cdcard__where{display:flex;align-items:center;gap:var(--space-150);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
 .ifs-cdcard__bullet{width:var(--size-4);height:var(--size-4);border-radius:50%;background:var(--color-icon-disabled);flex:none}
 .ifs-cdcard__title{display:flex;align-items:center;gap:var(--space-200);min-height:var(--size-20)}
 .ifs-cdcard__name{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */

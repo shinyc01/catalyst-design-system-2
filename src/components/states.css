@@ -68,7 +68,7 @@
 .ifs-fta__orb{position:relative;display:block;width:var(--size-32);height:var(--size-32);flex:none}
 /* cooper-visual-icon "sphere" is drawn on an 18x16 box with the 16px disc at x≈0.56 */
 .ifs-fta__sphere{position:absolute;left:-0.06875rem;top:0;width:var(--size-36) !important;height:var(--size-32) !important;overflow:visible; /* ltr: icon art offset */
-  filter:var(--drop-shadow-cooper-fab-filter)}
+  filter:var(--shadow-cooper-fab-filter)}
 .ifs-fta:disabled .ifs-fta__sphere{filter:grayscale(1) /* LUMINOSITY blend in Figma */}
 .ifs-fta__mark{position:absolute;left:var(--size-8);top:var(--size-8)} /* ltr: icon art offset */
 .ifs-fta__dot{position:absolute;left:var(--size-24);top:0} /* ltr: icon art offset */
@@ -125,7 +125,7 @@
 .ifs-bottom-sheet__context{display:flex;align-items:center;gap:var(--space-200)}
 .ifs-bottom-sheet__context-title{color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap}
 .ifs-bottom-sheet__buttons{display:flex;align-items:center;gap:var(--space-150)}
-.ifs-coverage{display:flex;align-items:center;gap:var(--space-250) /* raw in Figma */;width:11.875rem;flex:0 1 11.875rem;min-width:6rem;box-sizing:border-box;padding:var(--space-100);border-radius:var(--radius-control)}
+.ifs-coverage{display:flex;align-items:center;gap:var(--space-250);width:11.875rem;flex:0 1 11.875rem;min-width:6rem;box-sizing:border-box;padding:var(--space-100);border-radius:var(--radius-control)}
 .ifs-coverage .ifs-progress{flex:1 1 auto;width:auto}
 .ifs-coverage__value{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)}
 .ifs-bottom-sheet__map{display:flex;align-items:center;gap:var(--space-400);min-width:0;flex:0 1 auto}
@@ -133,7 +133,7 @@
 .ifs-bottom-sheet__fields > *,.ifs-bottom-sheet__map > :not(.ifs-bottom-sheet__fields){flex:none}
 .ifs-map-field{display:flex;flex-direction:column;gap:var(--space-100)}
 .ifs-map-field__label{padding-inline-start:var(--space-150);color:var(--color-text-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap}
-.ifs-map-field__row{display:flex;align-items:center;gap:var(--space-50) /* raw in Figma */;height:var(--size-16)}
+.ifs-map-field__row{display:flex;align-items:center;gap:var(--space-50);height:var(--size-16)}
 .ifs-map-field__value{padding:0 var(--space-150);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:nowrap}
 .ifs-bottom-sheet__divider{width:var(--border-width-default);height:var(--size-20);margin:0 var(--space-50);background:var(--color-border);flex:none}
 .ifs-bottom-sheet__tools{display:flex;align-items:center;gap:var(--space-100)}

@@ -348,10 +348,10 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
 
   // Primary (name) column is medium, every other cell regular: the column with primary: true, else the first text/description/custom column.
   const primaryKey = (columns.find(c => c.primary) || columns.find(c => !c.type || ['text', 'description', 'custom'].includes(c.type)) || {}).key;
-  // Columns keep a minimum width (Nov 19, reflow / 400% zoom): flexible columns never squash below --table-col-short-min;
+  // Columns keep a minimum width (Nov 19, reflow / 400% zoom): flexible columns never squash below --layout-table-col-short-min;
   // when the card is narrower than the columns need, the table scrolls sideways inside its card instead. Fixed widths are in rem.
-  const flexCol = fr => `minmax(max(var(--table-col-short-min), var(--table-col-flex-min)), ${fr})`; // 120, or 160 when the user enlarges text
-  const cols = columns.map(c => c.width == null ? flexCol('1fr') : typeof c.width === 'number' ? `calc(${c.width / 16}rem * var(--density-scale))`
+  const flexCol = fr => `minmax(max(var(--layout-table-col-short-min), var(--layout-table-col-flex-min)), ${fr})`; // 120, or 160 when the user enlarges text
+  const cols = columns.map(c => c.width == null ? flexCol('1fr') : typeof c.width === 'number' ? `calc(${c.width / 16}rem * var(--layout-density-scale))`
     : /^\d*\.?\d+fr$/.test(String(c.width).trim()) ? flexCol(String(c.width).trim()) : c.width).join(' ');
   const groupOf = typeof groupBy === 'function' ? groupBy : groupBy ? r => r[groupBy] : null;
   const groups = [];

@@ -42,3 +42,54 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Shape effect classes (SP5) | elevation 1 / 2 / 3 effect styles | `.fx-elevation-*`, `.fx-floating` deprecated until 3.0 | none (the effect styles stay; the classes were code-only) |
 | Motion and Iconography old frames (A35) | the Motion page "Motion Specs" frames (×2) and the old Icon Rules frame `2929:15712` | rules 5.1 and 6.1 | move them to the archive page; only the current frames stay |
 | Motion collaborator cursor (MP1, rule 5.1) | — | real positions follow each update in 100 ms; the 1.4 s wander is demo-only | note it on the Motion frame |
+
+## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
+
+Where Figma has a raw, unbound number or colour and the kit uses the nearest token (these were `/* raw in Figma */` markers in the code until Nov 30). In the Figma pass, bind each to the kit's token, or leave it and keep the row.
+
+| Kit file · selector | Kit value (the token it reads) | Note |
+|---|---|---|
+| `activity.css` · `.ifs-composer--multi .ifs-composer__row` | `padding:var(--size-14) var(--space-400) 0` | 14 |
+| `activity.css` · `.ifs-comment-edit__field` | `padding:var(--size-14) var(--space-400)` | 14 |
+| `activity.css` · `.ifs-file-card__tile` | `background:radial-gradient(circle at 30% 20%,var(--color-background-accent-purple-glow),transparent 70%)` | blurred "Lights" group |
+| `canvas.css` · `.ifs-node-card--solid:hover` | `background:linear-gradient(135deg,var(--color-background-sheen-from),var(--color-background-sheen-to))` |  |
+| `canvas.css` · `.ifs-canvas` | `background-image:radial-gradient(circle,var(--color-background-neutral-softer) 1.4px,transparent 1.6px)` | pattern dot |
+| `charts.css` · `.ifs-dv-header__drag` | `color:var(--color-icon-handle)` |  |
+| `charts.css` · `.ifs-chart__refline` | `stroke:var(--color-data-viz-reference)` |  |
+| `charts.css` · `.ifs-evidence__seg::before` | `background:repeating-linear-gradient(90deg,var(--seg) 0 2px,transparent 2px 4px)` | dot spacing |
+| `data.css` · `.ifs-avatar__base::before` | `background:linear-gradient(180deg,var(--color-background-sheen),var(--color-background-transparent))` |  |
+| `data.css` · `.ifs-avatar__base::after` | `background:linear-gradient(0deg,var(--color-background-neutral-strong),var(--color-background-neutral-stronger))` |  |
+| `data.css` · `.ifs-avatar--cooper` | `--av-fill:radial-gradient(circle at 35% 30%,var(--color-cooper-art-light) 0,var(--color-cooper-art-pink) 22%,var(--color-cooper-art-copper) 55%,var(--color-cooper-art-violet) 120%)` |  |
+| `extras.css` · `.ifs-phone__flag` | `border-radius:var(--size-1)` |  |
+| `navigation.css` · `.ifs-tab` | `gap:var(--space-150)` |  |
+| `navigation.css` · `.ifs-step` | `gap:var(--space-150)` |  |
+| `navigation.css` · `.ifs-canvas-column` | `padding:0 var(--space-500)` |  |
+| `navigation.css` · `.ifs-canvas-column__inner` | `gap:var(--space-150)` |  |
+| `navigation.css` · `.ifs-navbar` | `gap:var(--space-500)` |  |
+| `navigation.css` · `.ifs-navbar__left` | `gap:var(--space-600)` |  |
+| `navigation.css` · `.ifs-navbar__item` | `padding:var(--space-150) var(--space-250)` |  |
+| `patterns-activity.css` · `.ifs-compare-dd__field` | `box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-on-overlay)` |  |
+| `patterns-activity.css` · `.ifs-compare-header__label` | `color:var(--color-text-on-solid-softer)` | (#ffffff @ 75%) |
+| `patterns-approval.css` · `.ifs-ivi__axis` | `min-width:23px` | grows to the widest tick (F-30) |
+| `patterns-approval.css` · `.ifs-ivi__axis` | `padding-bottom:var(--space-600)` |  |
+| `patterns-approval.css` · `.ifs-split-button` | `gap:var(--size-1)` |  |
+| `patterns-comments.css` · `.ifs-cpin--open` | `border-radius:var(--size-20) var(--size-20) var(--size-20) var(--radius-mark)` |  |
+| `patterns-comments.css` · `.ifs-cpin--open .ifs-cpin__avatars` | `gap:var(--space-150)` |  |
+| `patterns-comments.css` · `.ifs-cpin__body` | `gap:var(--space-150)` |  |
+| `patterns-comments.css` · `.ifs-cdcard__buttons` | `gap:var(--space-150)` |  |
+| `patterns-comments.css` · `.ifs-cdcard__comment` | `gap:var(--space-150)` |  |
+| `patterns-comments.css` · `.ifs-cdcard__where` | `gap:var(--space-150)` |  |
+| `patterns-documents.css` · `.ifs-pin-pole__label` | `-webkit-text-stroke:var(--border-width-selected) var(--color-border-pin-label)` | 1px OUTSIDE text stroke |
+| `patterns-documents.css` · `.ifs-pin-pole__label` | `text-shadow:0 0 4px var(--color-shadow-label)` |  |
+| `patterns-nav-bar.css` · `.ifs-home-row-card__rank` | `padding:var(--size-18) var(--space-400)` | 18 |
+| `patterns-nav-bar.css` · `.ifs-nav-tree__children` | `padding-inline-start:var(--size-18)` |  |
+| `patterns-table.css` · `.ifs-data-table--ranked .ifs-table__th:first-child` | `padding-inline-start:calc(var(--space-50) + var(--size-24) + var(--space-100))` | 2px cell pad + 24px pin + 4px gap |
+| `selection.css` · `.ifs-select--xl .ifs-select__trigger` | `box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)` |  |
+| `selection.css` · `.ifs-segmented__item:hover` | `--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)` |  |
+| `states.css` · `.ifs-coverage` | `gap:var(--space-250)` |  |
+| `states.css` · `.ifs-map-field__row` | `gap:var(--space-50)` |  |
+| `src/gallery/patterns-evidence.jsx` · `SCOPE_COLORS` | data-viz categorical 1 · 3 · 5 · 7 | Figma's peer-benchmark scope bars are raw hex; rose 8 matched a token exactly |
+
+## Token renames for the Figma pass (K-N1, decided Nov 30; rule 11.6)
+
+Every token starts with a type word from one list. The code moved 53 names (old names stay as aliases until 3.0); the Figma variables and effect styles that exist should take the same names. The full list is `tools/figma/rename-map.tsv` (rows marked "rename (type word, K-N1)": old Figma path → new Figma path, old CSS → new CSS). Main ones: `page/margin` → `layout/page-margin`, `page/gap` → `layout/page-gap`, `float-inset` → `layout/float-inset`, the menu widths `layout/menu-width-s|l` (not in the 2.0 file yet; Flexy used this path), the region, table-column and breakpoint names under `layout/…` (code-only today), the effect styles `drop-shadow/*` and `inner-shadow/*` → `shadow/*`, `effect/data-viz/dim` → `color/data-viz/dim-filter`. Local helpers (`--slot-*`, `--span-*`, `--panel-cols`, `--cooper-compact-*`, `--map-glass`) are not tokens and have no Figma variable.

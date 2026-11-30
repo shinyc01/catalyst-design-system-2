@@ -66,11 +66,11 @@ button.ifs-avatar__base{cursor:pointer}
 .ifs-avatar__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* "color": 1.3px inner rim, white 100% → 0% top to bottom at 40% */
 .ifs-avatar__base::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--border-width-default) /* the rim: 1 (SP4, Nov 30; was 1.5) */;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,var(--color-background-sheen),var(--color-background-transparent)) /* raw in Figma */;
+  background:linear-gradient(180deg,var(--color-background-sheen),var(--color-background-transparent));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 /* "gradient": soft-light highlight on the top half, blurred */
 .ifs-avatar__base::after{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:-4%;height:50%;z-index:1;pointer-events:none;opacity:.8;mix-blend-mode:soft-light;
-  background:linear-gradient(0deg,var(--color-background-neutral-strong),var(--color-background-neutral-stronger)) /* raw in Figma */;filter:blur(calc(var(--av) * .135))}
+  background:linear-gradient(0deg,var(--color-background-neutral-strong),var(--color-background-neutral-stronger));filter:blur(calc(var(--av) * .135))}
 /* hover / pressed overlay ("hoverLight") */
 .ifs-avatar__overlay{position:absolute;inset:0;border-radius:inherit;z-index:1;background:transparent;pointer-events:none}
 
@@ -94,7 +94,7 @@ button.ifs-avatar__base{cursor:pointer}
 .ifs-avatar--image .ifs-avatar__base,.ifs-avatar--cooper .ifs-avatar__base{--edge:0 0 0 var(--border-width-default) var(--color-border)}
 .ifs-avatar--image .ifs-avatar__base::after{display:none}
 /* Cooper avatar: Figma draws a multi-gradient sphere image; approximated */
-.ifs-avatar--cooper{--av-fill:radial-gradient(circle at 35% 30%,var(--color-cooper-art-light) 0,var(--color-cooper-art-pink) 22%,var(--color-cooper-art-copper) 55%,var(--color-cooper-art-violet) 120%) /* raw in Figma */}
+.ifs-avatar--cooper{--av-fill:radial-gradient(circle at 35% 30%,var(--color-cooper-art-light) 0,var(--color-cooper-art-pink) 22%,var(--color-cooper-art-copper) 55%,var(--color-cooper-art-violet) 120%)}
 .ifs-avatar--cooper .ifs-avatar__base{background:var(--av-fill)}
 .ifs-avatar--awaiting .ifs-avatar__base{background:transparent;color:var(--color-text);border:var(--border-width-default) dashed var(--color-border-strong)}
 .ifs-avatar--awaiting .ifs-avatar__base::after,.ifs-avatar--inactive .ifs-avatar__base::after,.ifs-avatar--loading .ifs-avatar__base::after{display:none}
@@ -124,7 +124,7 @@ button.ifs-avatar__base:active .ifs-avatar__overlay,.ifs-avatar__base[data-state
   height:var(--size-24);margin:0;border:0;padding-block:var(--space-100);padding-inline:var(--space-100) var(--space-200);
   border-radius:var(--radius-pill);background:var(--color-surface-secondary);color:var(--color-text);white-space:nowrap;
   backdrop-filter:blur(var(--blur-glass-softer));-webkit-backdrop-filter:blur(var(--blur-glass-softer)) /* Figma background blur 20 */;
-  box-shadow:var(--stroke),var(--ring),var(--drop-shadow-risk);
+  box-shadow:var(--stroke),var(--ring),var(--shadow-risk);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium: statuses are sentence case */
 button.ifs-risk{cursor:pointer}
 button.ifs-risk:hover,.ifs-risk[data-state=hover]{background:var(--color-state-hover);--stroke:0 0 0 var(--border-width-default) var(--color-border-soft)}
@@ -274,7 +274,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table__row--selected{box-shadow:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
 .ifs-table__row--clickable:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* table-header-molecule (1440:5904) */
-.ifs-table__th{display:flex;align-items:center;gap:var(--space-200);min-width:0;box-sizing:border-box;height:var(--size-table-header);padding:var(--table-header-pad-top) var(--space-table-x) var(--table-header-pad-bottom); /* header text centred in the fixed header height (Flexy, accepted Nov 19) */
+.ifs-table__th{display:flex;align-items:center;gap:var(--space-200);min-width:0;box-sizing:border-box;height:var(--size-table-header);padding:var(--space-table-header-top) var(--space-table-x) var(--space-table-header-bottom); /* header text centred in the fixed header height (Flexy, accepted Nov 19) */
   color:var(--color-text-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap} /* Label/M/medium: column headers in sentence case, body size (2.0.1 review) */
 .ifs-table__th:hover,.ifs-table__th[data-state=hover]{color:var(--color-text-soft)}
 .ifs-table__th--right{justify-content:flex-end}

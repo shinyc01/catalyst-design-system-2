@@ -658,7 +658,7 @@ const slotLen = (el, expr) => { // resolve a CSS length (tokens, calc) to px ins
   const p = document.createElement('div'); p.style.cssText = `position:absolute;visibility:hidden;inline-size:${expr}`;
   el.appendChild(p); const w = p.getBoundingClientRect().width; p.remove(); return w;
 };
-const slotSheet = () => window.innerWidth < (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bp-map-sheet')) || 0);
+const slotSheet = () => window.innerWidth < (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--layout-bp-map-sheet')) || 0);
 const setVar = (el, k, v) => { if (el.style.getPropertyValue(k) !== v) el.style.setProperty(k, v); };
 // placeMapSlots(el): place the top and bottom bars of one `.ifs-slots` container now (normally the kit does this for you)
 function placeMapSlots(el) {
@@ -677,7 +677,7 @@ function placeMapSlots(el) {
   }
   const bot = el.querySelector(':scope > .ifs-slot-bottom > *');
   if (!bot || slotSheet()) { el.classList.remove('has-bottom-x'); return; }
-  const want = bot.classList.contains('ifs-slot-fill') ? slotLen(el, 'var(--region-map-bar)') : Math.max(bot.getBoundingClientRect().width, bot.scrollWidth);
+  const want = bot.classList.contains('ifs-slot-fill') ? slotLen(el, 'var(--layout-region-map-bar)') : Math.max(bot.getBoundingClientRect().width, bot.scrollWidth);
   const s0 = slotLen(el, 'var(--slot-l)'), e0 = slotLen(el, 'var(--slot-bottom-r)');
   const w = Math.min(want, W - s0 - e0);
   el.classList.add('has-bottom-x');

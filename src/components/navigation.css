@@ -11,7 +11,7 @@
   outline:none;box-shadow:var(--focus-ring)}
 
 /* ---------- SideNav: navigation-panel-organism ---------- */
-.ifs-sidenav{box-sizing:border-box;display:flex;flex-direction:column;width:var(--region-sidenav);height:100%;
+.ifs-sidenav{box-sizing:border-box;display:flex;flex-direction:column;width:var(--layout-region-sidenav);height:100%;
   padding:var(--space-300);background:var(--color-surface-primary);
   box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft);overflow-y:auto}
 :where([dir="rtl"]) .ifs-sidenav{box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft)} /* rtl: one-side border mirrors */
@@ -27,7 +27,7 @@
 .ifs-sidenav__slot{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-300) 0;min-height:0}
 .ifs-sidenav__content + .ifs-sidenav__slot{padding-top:0}
 /* View=Collapsed: 48px wide, only the expand button */
-.ifs-sidenav--collapsed{width:var(--region-rail)}
+.ifs-sidenav--collapsed{width:var(--layout-region-rail)}
 .ifs-sidenav--collapsed .ifs-sidenav__title{padding:var(--space-100) 0 0}
 
 /* ---------- navigation-panel-atom ---------- */
@@ -80,7 +80,7 @@
 
 /* ---------- Tabs: tab-organism + tab ---------- */
 .ifs-tabs{display:flex;align-items:stretch;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft);overflow-x:auto;scrollbar-width:none}
-.ifs-tab{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-150) /* raw in Figma */;flex:none;
+.ifs-tab{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-150);flex:none;
   margin:0;border:0;background:transparent;cursor:pointer;white-space:nowrap;color:var(--color-text-soft);
   --line:transparent;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--line);transition:color var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-tab--m{height:var(--size-tab-m);padding:0 var(--space-200);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
@@ -122,7 +122,7 @@
 .ifs-stepper{display:flex;align-items:center;margin:0;padding:0;list-style:none}
 /* stepper-molecule: fixed w128, hug height (branch); page-header's stepper fills 352 with 4 × 88 */
 .ifs-stepper > li{flex:0 0 8rem;min-width:0;display:flex}
-.ifs-step{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-150) /* raw in Figma */;flex:1;min-width:0;
+.ifs-step{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-150);flex:1;min-width:0;
   padding:var(--space-100);border-radius:var(--radius-control)}
 .ifs-step__text{display:flex;align-items:center;gap:var(--space-100);min-width:0;color:var(--color-text);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
@@ -164,9 +164,9 @@
   background:var(--color-surface-elevation-1);backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
 [dir="rtl"] .ifs-canvas-header__columns{direction:ltr} /* ltr: the columns line up with the canvas, which keeps LTR coordinates */
 .ifs-canvas-column{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:var(--space-200);flex:1 1 0;min-width:0;
-  height:var(--size-26);padding:0 var(--space-500) /* raw in Figma */;box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft)} /* ltr: column edge inside the LTR canvas header */
+  height:var(--size-26);padding:0 var(--space-500);box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft)} /* ltr: column edge inside the LTR canvas header */
 .ifs-canvas-column:last-child{box-shadow:none}
-.ifs-canvas-column__inner{display:flex;align-items:center;gap:var(--space-150) /* raw in Figma */;padding:var(--space-100);min-width:0}
+.ifs-canvas-column__inner{display:flex;align-items:center;gap:var(--space-150);padding:var(--space-100);min-width:0}
 .ifs-canvas-column__label{color:var(--color-text-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* zoom ruler: 1px top border + an 8px tick vector (raw vector in Figma; ticks approximated) */
@@ -175,16 +175,16 @@
 
 /* ---------- NavBar: global-header + nav-bar-page-atom ---------- */
 /* fixed 48: app chrome (A1 fixed sizes) */
-.ifs-navbar{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--space-500) /* raw in Figma */;
+.ifs-navbar{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--space-500);
   width:100%;height:var(--size-48);padding:var(--space-200) var(--space-300);
   background:var(--color-surface-overlay);box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft);
   backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
-.ifs-navbar__left{display:flex;align-items:center;gap:var(--space-600) /* raw in Figma */;min-width:0}
+.ifs-navbar__left{display:flex;align-items:center;gap:var(--space-600);min-width:0}
 .ifs-navbar__logo{display:flex;align-items:center;flex:none;height:1.875rem;color:var(--color-text)}
 .ifs-navbar__logo-fallback{display:inline-flex;align-items:center;width:9.75rem;height:1.875rem;font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking);white-space:nowrap} /* Heading/H3: wordmark fallback */
 .ifs-navbar__list{display:flex;align-items:center;gap:var(--space-200);margin:0;padding:0;list-style:none}
 .ifs-navbar__item{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--space-100);height:var(--size-control-m);
-  padding:var(--space-150) var(--space-250) /* raw in Figma */;margin:0;border:0;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap;
+  padding:var(--space-150) var(--space-250);margin:0;border:0;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap;
   background:var(--color-background-transparent);color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-navbar__item[aria-current=page]{background-color:var(--color-state-selected)} /* rule 7.1: current 10, hover 15 (also on the current page), pressed 5 */
@@ -201,7 +201,7 @@
 
 /* ---------- PageHeader: page-header ---------- */
 .ifs-page-header{position:relative;z-index:0;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-100);
-  width:100%;padding:var(--space-100) var(--page-margin) /* a bar of controls: its height follows the tallest part + 4 top and bottom (rule 3.4): 50 / 46 / 42 with a stepper, 36 / 32 / 32 without; sides line up with the page content */}
+  width:100%;padding:var(--space-100) var(--layout-page-margin) /* a bar of controls: its height follows the tallest part + 4 top and bottom (rule 3.4): 50 / 46 / 42 with a stepper, 36 / 32 / 32 without; sides line up with the page content */}
 /* Fill, divider and --blur-10 live on a pseudo layer: backdrop-filter on the header itself would make it the containing
    block of position:fixed descendants (popovers, modals opened from its actions) and clip them. */
 .ifs-page-header::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -282,18 +282,18 @@
 .ifs-app-shell__content{flex:1 1 0;min-width:0;min-height:0;overflow:auto}
 .ifs-app-shell__panel{flex:none;display:flex;min-height:0}
 /* Below md (1024): the side nav keeps a rail-wide column and expands over the content */
-.ifs-app-shell--nav-overlay{grid-template-columns:var(--region-rail) minmax(0,1fr)}
-.ifs-app-shell--nav-overlay .ifs-app-shell__side{width:var(--region-rail);z-index:4}
+.ifs-app-shell--nav-overlay{grid-template-columns:var(--layout-region-rail) minmax(0,1fr)}
+.ifs-app-shell--nav-overlay .ifs-app-shell__side{width:var(--layout-region-rail);z-index:4}
 .ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed){position:absolute;inset-block:0;inset-inline-start:0;
   box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft),var(--elevation-floating-shadow)} /* C1 level 2: over the content, no scrim */
 :where([dir="rtl"]) .ifs-app-shell--nav-overlay .ifs-app-shell__side > :not(.ifs-sidenav--collapsed){box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft),var(--elevation-floating-shadow)} /* rtl: one-side border mirrors */
 /* Push panel with no room (below md): a rail; it expands over the content, which keeps a rail's width free */
-.ifs-app-shell--panel-rail .ifs-app-shell__content{margin-inline-end:var(--region-rail)}
+.ifs-app-shell--panel-rail .ifs-app-shell__content{margin-inline-end:var(--layout-region-rail)}
 .ifs-app-shell--panel-rail .ifs-app-shell__panel{position:absolute;inset-block:0;inset-inline-end:0;z-index:2;box-shadow:var(--elevation-floating-shadow)} /* C1 level 2; the panel draws its own edge */
 .ifs-app-shell--panel-rail .ifs-app-shell__panel,.ifs-app-shell--panel-rail .ifs-app-shell__panel > .ifs-panel{max-width:100%} /* expanded over a narrow content area (below 380): never wider than it (F-29, WCAG 1.4.10) */
 /* Over panel (evidence chain, activity, Cooper full chat): over the end of the content, no scrim, the page stays usable */
-/* C4: an over panel floats one --float-inset in from the edges of the content area (so below the header and above the bottom sheet); C1 level 2 */
-.ifs-app-shell--panel-over .ifs-app-shell__panel{position:absolute;inset-block:var(--float-inset);inset-inline-end:var(--float-inset);z-index:var(--z-index-floating);max-width:calc(100% - 2 * var(--float-inset));box-shadow:var(--elevation-floating)}
+/* C4: an over panel floats one --layout-float-inset in from the edges of the content area (so below the header and above the bottom sheet); C1 level 2 */
+.ifs-app-shell--panel-over .ifs-app-shell__panel{position:absolute;inset-block:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-floating);max-width:calc(100% - 2 * var(--layout-float-inset));box-shadow:var(--elevation-floating)}
 .ifs-app-shell__bottom{flex:none}
 
 /* Stepper icons: the success icon's green becomes the completed white 75% (S3); the check reads as a cut-out */

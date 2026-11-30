@@ -6,7 +6,7 @@ import { IFS } from './registry.js';
 // They take spacing tokens only, so screens never write their own `display:flex; gap` or a raw px gap.
 
 // gap: a role (density-aware) or a step of the --space-* scale. Nothing else.
-const GAP_ROLES = { inset: '--space-inset', stack: '--space-stack', section: '--space-section', 'page-gap': '--page-gap' };
+const GAP_ROLES = { inset: '--space-inset', stack: '--space-stack', section: '--space-section', 'page-gap': '--layout-page-gap' };
 const GAP_STEPS = ['0', '50', '100', '150', '200', '250', '300', '400', '500', '600', '700', '800', '900', '1000', '1100'];
 const ALIGN = { start: 'flex-start', center: 'center', end: 'flex-end', stretch: 'stretch', baseline: 'baseline' };
 const JUSTIFY = { start: 'flex-start', center: 'center', end: 'flex-end', between: 'space-between' };

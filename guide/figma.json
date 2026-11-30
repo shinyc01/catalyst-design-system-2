@@ -321,7 +321,7 @@
    "Not built: Schedule publish (309:55377, 313:61635), Edit / Publish now from scheduled, Collaboration frame 157:119094, Strategy Framework list after publishing 309:55262"
   ] },
   "Confidence, trace & readiness": { "source": "Patterns › page 12:121114; sections System confidence 30:72980, Trace report 12:175763, Readiness Evaluation 12:192947", "consolidated": [
-   "sidebar-organism (9e6ee63e) with a custom slot → Panel (collapsed = Panel expanded=false, --region-rail)",
+   "sidebar-organism (9e6ee63e) with a custom slot → Panel (collapsed = Panel expanded=false, --layout-region-rail)",
    "nested content-card holding gate rows → plain list",
    "tab (04fe5ad605) → Tabs",
    "tableHeader / tableCell (9c9ffe32 / 4f4be618) in readiness sections → ReadinessFacts",

@@ -171,7 +171,7 @@
 /* Name cell: pin / drag lead, optional icon, name + code */
 .ifs-data-table__name{display:flex;align-items:center;gap:var(--space-100);min-width:0;flex:1}
 .ifs-data-table--ranked .ifs-table__td:first-child{padding-inline-start:var(--space-50)}
-.ifs-data-table--ranked .ifs-table__th:first-child{padding-inline-start:calc(var(--space-50) + var(--size-24) + var(--space-100)) /* raw in Figma: 2px cell pad + 24px pin + 4px gap */}
+.ifs-data-table--ranked .ifs-table__th:first-child{padding-inline-start:calc(var(--space-50) + var(--size-24) + var(--space-100)) /* 2px cell pad + 24px pin + 4px gap */}
 .ifs-data-table__lead{position:relative;display:flex;align-items:center;flex:none}
 .ifs-data-table__handle{position:absolute;inset-inline-end:100%;margin-inline-end:var(--space-50);display:inline-flex;align-items:center;justify-content:center;width:var(--size-target-min);height:var(--size-target-min) /* 24 box; the icon stays where it was */;color:var(--color-icon-softer);cursor:grab;touch-action:none}
 .ifs-data-table__icon{flex:none;color:var(--color-icon)}

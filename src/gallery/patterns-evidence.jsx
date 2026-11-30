@@ -32,7 +32,7 @@ export default IFS_GALLERY;
     { title: 'Decisions', items: DECISIONS },
     { title: 'Considered but not included', items: CONSIDERED },
   ];
-  // Figma bars are raw hex (no variables); rose-8 matches a token exactly, the rest are raw in Figma.
+  // Figma draws these bars in raw hex (no variables); the kit uses the nearest data-viz roles (guide/figma-differences.md).
   const SCOPE_COLORS = { a: 'var(--color-data-viz-categorical-1)', b: 'var(--color-data-viz-categorical-3)', c: 'var(--color-data-viz-categorical-5)', d: 'var(--color-data-viz-categorical-7)' }; // categorical slots (rule 10.7; were a light rose and three raw Figma hexes)
   const BENCHMARK = {
     description: 'Peer benchmark supports the current idea context. Similar ideas for aging feeder renewal most often cover 5–10 feeders, use a $3M–$6M early cost range, and are assigned a 12–18 month action window.',

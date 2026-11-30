@@ -26,7 +26,7 @@ You are adding components to a React code kit that must match the Figma **IFS De
 7. Take a `get_screenshot` of the set (enableBase64Response true, maxDimension ~1400) as the visual target.
 8. Implement with tokens only: variable `a/b/c` → `var(--a-b-c)`.
    - A missing variable becomes `var(--name, #hex)`; list it in your reply.
-   - A raw unbound Figma value is fine with a `/* raw in Figma */` comment.
+   - A raw unbound Figma value: use the nearest token and add a row to `guide/figma-differences.md` (no marker in the code; rule 11.1).
    - Icons: `<IFS.Icon name="…" size={16}/>` using Figma icon names (spec `inst` "system-plus / size=24" → "system-plus"). Check the name exists in `src/icons.js`.
 9. Make interactive parts really work: controlled + uncontrolled, keyboard, `:focus-visible` ring, disabled.
 10. Add the gallery grid: `IFS_GALLERY.push({ name: '<ComponentName>', figma: '<figma-name> (<node id>)', render })`, showing every variant and state. The gallery file starts like the others: `import React from 'react'; import { IFS } from '../components/index.js'; const IFS_GALLERY = []; export default IFS_GALLERY;`.

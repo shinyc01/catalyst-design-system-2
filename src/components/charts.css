@@ -4,10 +4,10 @@
 .ifs-dv-bar{--dv-c:var(--color-data-viz-categorical-1);display:flex;align-items:center;justify-content:center;gap:var(--space-250);box-sizing:border-box;
   min-width:0;min-height:var(--size-32);padding:var(--space-200);border-radius:var(--radius-control);
   background:var(--dv-c);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
-.ifs-dv-bar--out-of-focus{filter:var(--effect-data-viz-dim)} /* D5: hover keeps the full colour, the others darken (never transparent) */
+.ifs-dv-bar--out-of-focus{filter:var(--color-data-viz-dim-filter)} /* D5: hover keeps the full colour, the others darken (never transparent) */
 .ifs-dv-bar--background{background:var(--color-background-neutral-soft)}
 .ifs-dv-bar .ifs-dv-value--primary{color:var(--dv-ink,var(--color-text))} /* G2 #18: white or black by contrast with the bar (DataVizBar) */
-.ifs-dv-bar--out-of-focus{filter:none;background:color-mix(in srgb,var(--dv-c) 45%,var(--color-background-accent-black-strong))} /* A11Y M1: only the fill darkens (as --effect-data-viz-dim, brightness .45), not its text */
+.ifs-dv-bar--out-of-focus{filter:none;background:color-mix(in srgb,var(--dv-c) 45%,var(--color-background-accent-black-strong))} /* A11Y M1: only the fill darkens (as --color-data-viz-dim-filter, brightness .45), not its text */
 .ifs-dv-bar--out-of-focus .ifs-dv-value{color:var(--color-text)} /* white on the darkened fill (4.5:1 or more) */
 
 /* ================= grouped-bar-molecule (4457:37362) ================= */
@@ -56,7 +56,7 @@
 .ifs-dv-legend__icon{flex:none;color:var(--color-icon-softer)}
 .ifs-dv-legend__value{flex:none;color:var(--color-text);font-variant-numeric:var(--font-numeric)}
 .ifs-dv-legend--hover .ifs-dv-legend__name{color:var(--color-text)}
-.ifs-dv-legend--out-of-hover .ifs-dv-legend__swatch{filter:var(--effect-data-viz-dim)} /* D5: dimmed like the marks, not transparent */
+.ifs-dv-legend--out-of-hover .ifs-dv-legend__swatch{filter:var(--color-data-viz-dim-filter)} /* D5: dimmed like the marks, not transparent */
 /* Legend: the entries of one chart */
 .ifs-legend{display:flex;min-width:0}
 .ifs-legend--inline{flex-wrap:wrap;justify-content:center;column-gap:var(--space-500)}
@@ -74,7 +74,7 @@
 .ifs-dv-header__controls{display:contents} /* the organism keeps its one-row layout; the chart card makes this the title row */
 .ifs-dv-header__left{flex-wrap:wrap}
 .ifs-dv-header__left > .ifs-dv-header__subtitle{flex-basis:100%} /* organism: the subtitle on its own line under the title */
-.ifs-dv-header__drag{display:none;color:var(--color-icon-handle) /* raw in Figma */;cursor:grab}
+.ifs-dv-header__drag{display:none;color:var(--color-icon-handle);cursor:grab}
 .ifs-dv-header__hover{display:flex;align-items:center;gap:var(--space-200);opacity:0;pointer-events:none}
 .ifs-dv-header__divider{width:var(--border-width-default);height:var(--size-20);margin:0 var(--space-50);background:var(--color-border)}
 /* Hover row: real hover / keyboard focus of the header or its card, or forced (data-state=hover) */
@@ -200,7 +200,7 @@
 /* Rule 10.13 (decided Nov 27): bars and lines always solid; the past periods sit on a faint "Actual" zone that ends at the Today line;
    plan = a line across the bar in the strong neutral (stroke set in charts.jsx) */
 .ifs-chart__actual-zone{fill:var(--color-data-viz-actual-zone)}
-.ifs-chart__mark--dim{filter:var(--effect-data-viz-dim)} /* the other marks darken, never transparent, so gridlines never show through */
+.ifs-chart__mark--dim{filter:var(--color-data-viz-dim-filter)} /* the other marks darken, never transparent, so gridlines never show through */
 .ifs-chart__end-label{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);fill:var(--color-text-soft)} /* D4: line names at the line ends */
 .ifs-chart__point--on{stroke:var(--color-surface-page);stroke-width:2}
 .ifs-chart__cell--on{stroke:var(--color-data-viz-reference);stroke-width:1.5}
@@ -214,7 +214,7 @@
 .ifs-chart__grid{stroke:var(--color-border);stroke-width:var(--border-width-default)} /* D3: solid 1 px, the default border role; horizontal only */
 .ifs-chart__baseline{stroke:var(--color-border-strong);stroke-width:var(--border-width-default)} /* D3: the zero line, one step stronger */
 .ifs-chart__guide{stroke:var(--color-border);stroke-dasharray:2 4}
-.ifs-chart__refline{stroke:var(--color-data-viz-reference) /* raw in Figma */;stroke-width:1.5;stroke-dasharray:4 4}
+.ifs-chart__refline{stroke:var(--color-data-viz-reference);stroke-width:1.5;stroke-dasharray:4 4}
 .ifs-chart__refline--thin{stroke-width:1}
 /* Rule 10.13 (Nov 26): reference lines (budget cap, target, threshold) 1 px dashed in the strong border role, never a data-viz colour, labelled
    at the line end in Body/S (decided Nov 26: line-end labels, rule 10.11); the "Today" line on a time axis is the same role, solid */
@@ -256,7 +256,7 @@
 .ifs-evidence__seg--approve{--seg:var(--color-background-success-strong)}
 /* inactive bands: thin dotted line in the band's system colour (Figma: 2px frame of dots) */
 .ifs-evidence__seg::before{content:"";position:absolute;left:0;right:0;top:17px;height:2px; /* ltr: evidence scale reads left to right */
-  background:repeating-linear-gradient(90deg,var(--seg) 0 2px,transparent 2px 4px) /* raw in Figma: dot spacing */} /* ltr: brand gradient art, fixed in both directions */
+  background:repeating-linear-gradient(90deg,var(--seg) 0 2px,transparent 2px 4px) /* dot spacing */} /* ltr: brand gradient art, fixed in both directions */
 .ifs-evidence__seg--on::before{top:14px;height:8px;border-radius:var(--radius-pill);background:var(--seg)}
 .ifs-evidence__marker{position:absolute;top:-9px;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%)}
 .ifs-evidence__value{color:var(--color-text);font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking);font-variant-numeric:var(--font-numeric)} /* Label/L/medium */

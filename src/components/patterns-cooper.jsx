@@ -756,7 +756,7 @@ const genericAnswer = q => ({
 // apiRef receives { send(question), setSize(size) } — e.g. bottom-sheet prompt chips send straight into the chat.
 function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultMode = 'voice', onModeChange, messages, defaultMessages = [], onMessagesChange,
   answer, prompts = ['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?'],
-  onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--float-inset)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className }) {
+  onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--layout-float-inset)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className }) {
   const [sz, setSz] = useCtl(size, defaultSize, onSizeChange);
   // C4 (Nov 23): the orb turns into the chat. While the chat is open the orb and the prompt chips hide (display, not visibility,
   // so the orb's blur goes too): html[data-cooper-chat] in patterns-cooper.css.
@@ -771,7 +771,7 @@ function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultM
   const [input, setInput] = React.useState('');
   const [files, setFiles] = React.useState([]);
   const [pos, setPos] = React.useState(null);
-  const [width, setWidth] = React.useState(null); // null = the standard panel width (--region-panel, 380; Nov 19, was 450) until the user drags to resize
+  const [width, setWidth] = React.useState(null); // null = the standard panel width (--layout-region-panel, 380; Nov 19, was 450) until the user drags to resize
   const msgsRef = React.useRef(msgs); msgsRef.current = msgs;
   const timers = React.useRef([]);
   const scrollRef = React.useRef();
@@ -845,7 +845,7 @@ function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultM
   };
   const resizeFull = e => {
     const panel = e.currentTarget.closest('.ifs-chat-panel');
-    const min = cooperPx(panel, '--region-panel'), max = cooperPx(panel, '--layout-chat-width-max'); // 380 and 720 (rule 3.17), rem so they follow the text size
+    const min = cooperPx(panel, '--layout-region-panel'), max = cooperPx(panel, '--layout-chat-width-max'); // 380 and 720 (rule 3.17), rem so they follow the text size
     const start = e.clientX, w0 = width ?? (panel?.getBoundingClientRect().width || min);
     const move = ev => setWidth(Math.min(max, Math.max(min, w0 + (start - ev.clientX))));
     const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
@@ -871,7 +871,7 @@ function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultM
     </div>
   );
   const panel = <ChatFullPanel {...common} prompts={prompts} onPrompt={q => send(q, [])} onResize={() => { setSz('compact'); onHistory && historyOpen && onHistory(false); }}
-    onHistory={onHistory ? () => onHistory(!historyOpen) : undefined} historyOpen={historyOpen} onResizeStart={resizeFull} style={{ width: width ?? 'var(--region-panel)', height: '100%' }} />;
+    onHistory={onHistory ? () => onHistory(!historyOpen) : undefined} historyOpen={historyOpen} onResizeStart={resizeFull} style={{ width: width ?? 'var(--layout-region-panel)', height: '100%' }} />;
   return (
     <div className={IFS.cx('ifs-cooper-float', 'ifs-cooper-fade', className)} style={{ top: fullInset, insetInlineEnd: fullInset, bottom: fullInset }}>
       {renderPanel ? renderPanel(panel) : panel}

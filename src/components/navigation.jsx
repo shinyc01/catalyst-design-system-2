@@ -401,8 +401,8 @@ function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
     const el = ref.current; if (!el) return undefined;
     const read = () => {
       const w = el.getBoundingClientRect().width;
-      // fold widths from the tokens (--bp-header-steps 1100, --bp-header-rows 720; rem, so they follow the user's text size)
-      setSize(w >= Math.max(headerLen(el, '--bp-header-steps'), needWide.current) ? 'wide' : w >= Math.max(headerLen(el, '--bp-header-rows'), needRow.current) ? 'mid' : 'narrow');
+      // fold widths from the tokens (--layout-bp-header-steps 1100, --layout-bp-header-rows 720; rem, so they follow the user's text size)
+      setSize(w >= Math.max(headerLen(el, '--layout-bp-header-steps'), needWide.current) ? 'wide' : w >= Math.max(headerLen(el, '--layout-bp-header-rows'), needRow.current) ? 'mid' : 'narrow');
       setCentered(true);
     };
     read();
@@ -621,7 +621,7 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
       setSize(shellSizeOf(w));
       const cs = getComputedStyle(el);
       const min = cssPx(cs.getPropertyValue('--layout-content-min'), 800);
-      const nav = cssPx(cs.getPropertyValue('--region-sidenav'), 240);
+      const nav = cssPx(cs.getPropertyValue('--layout-region-sidenav'), 240);
       const p = panelRef.current ? panelRef.current.getBoundingClientRect().width : 0;
       setRoomy(!p || w - nav - p >= min);
     };
@@ -662,7 +662,7 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
   // Over panel: outside click / Esc → onPanelClose.
   useShellDismiss(panelRef, over && !!onPanelClose, React.useCallback(() => onPanelClose && onPanelClose(), [onPanelClose]));
 
-  // C4 (Nov 23): floating surfaces (floating drawer, over panels, Cooper chat) sit one --float-inset below the page header and
+  // C4 (Nov 23): floating surfaces (floating drawer, over panels, Cooper chat) sit one --layout-float-inset below the page header and
   // above the bottom sheet. AppShell measures both and sets --float-top / --float-bottom (px from the window edges) on the
   // shell and on <html>, so surfaces rendered in a portal read them too.
   const headRef = React.useRef(null), bottomRef = React.useRef(null);

@@ -72,7 +72,7 @@
 .ifs-node-card--user{width:280px;min-height:5.375rem}
 /* Hover / drag: Figma adds a 20% linear gradient (#000 → #666) over the fill. */
 .ifs-node-card--solid:hover,.ifs-node-card--solid[data-state=hover],.ifs-node-card--solid.ifs-node-card--drag{
-  background:linear-gradient(135deg,var(--color-background-sheen-from),var(--color-background-sheen-to)) /* raw in Figma */,var(--nc-fill);--nc-stroke:var(--color-border-soft)}
+  background:linear-gradient(135deg,var(--color-background-sheen-from),var(--color-background-sheen-to)),var(--nc-fill);--nc-stroke:var(--color-border-soft)}
 .ifs-node-card:not(.ifs-node-card--solid):hover,.ifs-node-card:not(.ifs-node-card--solid)[data-state=hover],.ifs-node-card:not(.ifs-node-card--solid).ifs-node-card--drag{
   --nc-fill:var(--color-state-hover)}
 .ifs-node-card:not(.ifs-node-card--solid):not(.ifs-node-card--drag):active,.ifs-node-card:not(.ifs-node-card--solid)[data-state=pressed]{--nc-fill:var(--color-state-pressed)} /* rule 7.1 (T4-13) */
@@ -152,7 +152,7 @@
 /* ---------- map-pin-teardrop (43:2020) ---------- */ /* px on purpose: map pins are map geometry and keep their size at any text size */
 .ifs-map-pin{--pin:var(--color-icon-map-pin-neutral);--pin-border:var(--color-icon-map-pin-neutral) /* G2 option B (Nov 25) */;--pin-bw:var(--border-width-default) /* B1: Figma 0.72 snaps to 1 */;
   position:relative;display:inline-block;width:25px;height:31px;margin:0;padding:0;border:0;background:none;cursor:pointer;
-  filter:var(--drop-shadow-map-pin-filter)}
+  filter:var(--shadow-map-pin-filter)}
 .ifs-map-pin--error{--pin:var(--color-icon-map-pin-danger);--pin-border:var(--color-icon-map-pin-danger)} /* G2 option B (Nov 25) */
 .ifs-map-pin--warning{--pin:var(--color-icon-warning);--pin-border:var(--color-icon-warning)}
 .ifs-map-pin--success{--pin:var(--color-icon-success);--pin-border:var(--color-icon-success)} /* C1: the five status words */
@@ -164,10 +164,10 @@
   display:flex;align-items:center;justify-content:center;color:var(--color-icon)}
 .ifs-map-pin__circle--dot::after{content:"";width:15.5px;height:15.5px;border-radius:50%;background:var(--color-surface-overlay-inverse);margin:var(--size-1) 0 0 0;
   box-shadow:0 0 0 var(--border-width-default) var(--pin)}
-.ifs-map-pin--selected{width:27px;height:33px;--pin-bw:var(--border-width-selected);filter:var(--drop-shadow-pin-filter)}
+.ifs-map-pin--selected{width:27px;height:33px;--pin-bw:var(--border-width-selected);filter:var(--shadow-pin-filter)}
 .ifs-map-pin--selected .ifs-map-pin__shape{left:2px;top:2.5px} /* ltr: map pin art */
 .ifs-map-pin--selected .ifs-map-pin__circle{left:3.5px;top:4px} /* ltr: map pin art */
-.ifs-map-pin--opened{filter:var(--drop-shadow-map-pin-opened-filter)}
+.ifs-map-pin--opened{filter:var(--shadow-map-pin-opened-filter)}
 .ifs-map-pin--dimmed{opacity:.5}
 .ifs-map-pin:focus-visible{outline:none}
 .ifs-map-pin:focus-visible .ifs-map-pin__shape{box-shadow:var(--focus-ring)}
@@ -176,7 +176,7 @@
 /* Figma: --color-surface-primary + --color-surface-canvas + a pattern of 4px white-5% dots (scaled 0.7, ≈20px grid). */
 .ifs-canvas{position:relative;isolation:isolate /* its own stacking context (rule 4.2) */;overflow:hidden;box-sizing:border-box;width:100%;height:100%;min-height:200px;outline:none;cursor:grab;touch-action:none; /* px: canvas area */
   background-color:var(--color-surface-primary);
-  background-image:radial-gradient(circle,var(--color-background-neutral-softer) 1.4px,transparent 1.6px) /* raw in Figma: pattern dot */,
+  background-image:radial-gradient(circle,var(--color-background-neutral-softer) 1.4px,transparent 1.6px) /* pattern dot */,
     linear-gradient(var(--color-surface-canvas),var(--color-surface-canvas));
   background-size:var(--dot-size,20px) var(--dot-size,20px),100% 100%;
   background-position:var(--dot-x,0) var(--dot-y,0),0 0}

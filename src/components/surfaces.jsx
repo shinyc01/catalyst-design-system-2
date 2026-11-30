@@ -225,7 +225,7 @@ function SurfToastItem({ t }) {
   );
 }
 // C3 (Nov 23): snackbars sit top-end, below the page or Explore header (never over the nav bar or the header), one page margin
-// from the window edge (--float-inset in CSS). floatTop() = the bottom of the lowest visible header, in px from the window top.
+// from the window edge (--layout-float-inset in CSS). floatTop() = the bottom of the lowest visible header, in px from the window top.
 const FLOAT_HEADERS = '.ifs-page-header, .ifs-explore-header, .ifs-page-top__heading, .ifs-navbar';
 function floatTop() {
   if (typeof document === 'undefined') return 0;

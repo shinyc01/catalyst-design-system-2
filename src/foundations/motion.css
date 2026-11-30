@@ -26,8 +26,8 @@
 @keyframes ifs-drop{from{opacity:0;transform:translateY(calc(-1 * var(--motion-distance-2)))}}   /* menus, select lists, popovers: a 2px drop */
 @keyframes ifs-rise{from{opacity:0;transform:translateY(var(--motion-distance-2))}}               /* modal: a 2px rise */
 @keyframes ifs-arrive{from{opacity:0;transform:translateX(calc(var(--motion-distance-16) * var(--motion-end)))}} /* snackbars, notifications */
-@keyframes ifs-slide-in-end{from{transform:translateX(calc((100% + var(--float-inset)) * var(--motion-end)))}}   /* drawers: fully from their edge */
-@keyframes ifs-slide-in-start{from{transform:translateX(calc((100% + var(--float-inset)) * -1 * var(--motion-end)))}}
+@keyframes ifs-slide-in-end{from{transform:translateX(calc((100% + var(--layout-float-inset)) * var(--motion-end)))}}   /* drawers: fully from their edge */
+@keyframes ifs-slide-in-start{from{transform:translateX(calc((100% + var(--layout-float-inset)) * -1 * var(--motion-end)))}}
 
 /* Opening small surfaces (M3): 100 enter; the tooltip fades only (its 300 pointer wait is the component's delay) and shows at once on keyboard focus.
    Closing: see below (IFS.useExit keeps a closing surface mounted with .is-leaving). */
@@ -44,8 +44,8 @@
    the modal and its scrim fade in 100; drawers and over panels slide back to their edge in 100. The tooltip closes at once. */
 @keyframes ifs-fade-out{to{opacity:0}}
 @keyframes ifs-leave-end{to{opacity:0;transform:translateX(calc(var(--motion-distance-16) * var(--motion-end)))}}
-@keyframes ifs-slide-out-end{to{transform:translateX(calc((100% + var(--float-inset)) * var(--motion-end)))}}
-@keyframes ifs-slide-out-start{to{transform:translateX(calc((100% + var(--float-inset)) * -1 * var(--motion-end)))}}
+@keyframes ifs-slide-out-end{to{transform:translateX(calc((100% + var(--layout-float-inset)) * var(--motion-end)))}}
+@keyframes ifs-slide-out-start{to{transform:translateX(calc((100% + var(--layout-float-inset)) * -1 * var(--motion-end)))}}
 .ifs-floating.is-leaving,.ifs-popover.is-leaving{animation:ifs-fade-out var(--motion-duration-50) var(--motion-ease-exit) forwards}
 .ifs-snackbar-stack > .is-leaving{animation:ifs-leave-end var(--motion-duration-50) var(--motion-ease-exit) forwards}
 .ifs-modal.is-leaving,.ifs-overlay.is-leaving{animation:ifs-fade-out var(--motion-duration-100) var(--motion-ease-exit) forwards}

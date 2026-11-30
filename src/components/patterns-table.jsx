@@ -389,7 +389,7 @@ function ColumnSettings({ columns = [], onChange, suggestions = [], onAdd, findC
 // Preview sidebar for "table with preview" (Figma uses panel-organism): record ID, Details (navigates), ✕ closes.
 // The table stays fully interactive while it is open; a new preview replaces the current one.
 // Props: id (record code), onDetails, onClose, children (preview content), width (default 380).
-function RecordPreview({ id, onDetails, onClose, children, width = 'var(--region-panel)', className }) {
+function RecordPreview({ id, onDetails, onClose, children, width = 'var(--layout-region-panel)', className }) {
   return (
     <aside className={ptCx('ifs-record-preview', className)} style={{ width: IFS.remOf(width) }} aria-label={`Preview ${id || ''}`}>
       <div className="ifs-record-preview__header">

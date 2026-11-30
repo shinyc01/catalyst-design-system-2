@@ -15,128 +15,128 @@
    --bp-* tokens are for JS and docs and the media queries repeat the numbers.
    ========================================================================== */
 :root{
-  --bp-sm:600px;--bp-md:1024px;--bp-lg:1440px;--bp-xl:1920px; /* reserved: JS and docs tokens (CSS can't read tokens in @media) */
-  --layout-columns:4;--page-margin:var(--space-400);--page-gap:var(--space-400);
-  --float-inset:var(--page-margin); /* C4: floating panels, the snackbar stack and map slots sit one page margin in, below the header, above the bottom sheet, from the window edge */
+  --layout-bp-sm:600px;--layout-bp-md:1024px;--layout-bp-lg:1440px;--layout-bp-xl:1920px; /* reserved: JS and docs tokens (CSS can't read tokens in @media) */
+  --layout-columns:4;--layout-page-margin:var(--space-400);--layout-page-gap:var(--space-400);
+  --layout-float-inset:var(--layout-page-margin); /* C4: floating panels, the snackbar stack and map slots sit one page margin in, below the header, above the bottom sheet, from the window edge */
   --layout-max-content-width:100rem; /* 1600: the page content cap (rule 3.15; moved here from tokens.css, audit run 2 T2-20) */
   --layout-max-content-width-wide:140rem; /* 2240: the cap of .ifs-page--wide (rule 3.15, 2.0.7) */
   /* Regions: min / default / max. Push the content at md and up; overlay below md. */
-  --region-panel-min:20rem;--region-panel-max:50cqw; /* LP2 (Nov 30): half the content area (cqw = AppShell main, beside the side nav; 600 at 1440 with the side nav), not half the window; outside a shell it falls back to the window */
-  --region-sidenav:var(--layout-sidebar-width);--region-rail:var(--layout-rail-width);
-  --bp-header-steps:68.75rem; /* thin PageHeader below 1100 of its own width: the stepper leaves the bar for a popover (rule 12.3); rem, so it follows the user's text size */
-  --bp-header-rows:45rem; /* below 720: two rows (rule 12.3) */
+  --layout-region-panel-min:20rem;--layout-region-panel-max:50cqw; /* LP2 (Nov 30): half the content area (cqw = AppShell main, beside the side nav; 600 at 1440 with the side nav), not half the window; outside a shell it falls back to the window */
+  --layout-region-sidenav:var(--layout-sidebar-width);--layout-region-rail:var(--layout-rail-width);
+  --layout-bp-header-steps:68.75rem; /* thin PageHeader below 1100 of its own width: the stepper leaves the bar for a popover (rule 12.3); rem, so it follows the user's text size */
+  --layout-bp-header-rows:45rem; /* below 720: two rows (rule 12.3) */
   --layout-header-title-mid:15rem; /* between the two: the title counts up to 240 when checking if one row still fits */
   --layout-header-title-min:10rem; /* thin PageHeader title: never narrower than this (or its own text) before the header moves to two rows (rule 12.3; Nov 20, was a raw 10rem) */
   --layout-content-min:50rem; /* narrowest page area beside a pushed panel before the side nav folds to its rail (Nov 19: 800px = 50rem, so 1440 with a 380 panel keeps the nav open) */
   /* Overlay widths */
   --layout-popover-width:20rem;--layout-modal-width-m:27.5rem;--layout-modal-width-l:37.5rem;
   /* Menus: two widths (2.0.3). S for action menus (Carbon 180–288, Material 112–280); L = the popover width, for items with descriptions */
-  --menu-width-s:12.5rem;--menu-width-l:var(--layout-popover-width);
-  /* Cooper: the full chat can be dragged from the panel width (--region-panel, 380) up to 720 (rule 3.17); the compact window opens from the orb's spot: --float-inset from the end, above the bottom sheet (C4) */
-  --layout-chat-width-max:45rem;--cooper-compact-end:var(--float-inset);--cooper-compact-bottom:calc(var(--float-bottom, 0px) + var(--float-inset)); /* C4: the compact chat opens from the orb's spot (its bottom-end corner where the orb's was), above the bottom sheet */
+  --layout-menu-width-s:12.5rem;--layout-menu-width-l:var(--layout-popover-width);
+  /* Cooper: the full chat can be dragged from the panel width (--layout-region-panel, 380) up to 720 (rule 3.17); the compact window opens from the orb's spot: --layout-float-inset from the end, above the bottom sheet (C4) */
+  --layout-chat-width-max:45rem;--cooper-compact-end:var(--layout-float-inset);--cooper-compact-bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset)); /* C4: the compact chat opens from the orb's spot (its bottom-end corner where the orb's was), above the bottom sheet */
 }
-@media (min-width:600px){:root{--layout-columns:8;--page-margin:var(--space-600)}}
+@media (min-width:600px){:root{--layout-columns:8;--layout-page-margin:var(--space-600)}}
 @media (min-width:1024px){:root{--layout-columns:12}}
-@media (min-width:1440px){:root{--page-gap:var(--space-500)}}
-@media (min-width:1920px){:root{--page-margin:var(--space-700);--page-gap:var(--space-700)}}
+@media (min-width:1440px){:root{--layout-page-gap:var(--space-500)}}
+@media (min-width:1920px){:root{--layout-page-margin:var(--space-700);--layout-page-gap:var(--space-700)}}
 
 /* ---------- Column width (for page regions and the review overlay) ---------- */
 :root{
-  --layout-content:calc(min(100cqw, var(--layout-max-content-width) + 2 * var(--page-margin)) - 2 * var(--page-margin)); /* cqw = the content area (AppShell main) */
+  --layout-content:calc(min(100cqw, var(--layout-max-content-width) + 2 * var(--layout-page-margin)) - 2 * var(--layout-page-margin)); /* cqw = the content area (AppShell main) */
   --layout-inset:calc((100cqw - var(--layout-content)) / 2); /* content-area edge to the grid edge (reserved: for screens; no kit component reads it yet) */
-  --layout-col:calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--page-gap)) / var(--layout-columns));
+  --layout-col:calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns));
   --panel-cols:3; /* side columns that are part of the page (.ifs-span-panel): 3 columns, 4 below 1440 */
   /* --span-1…12: reserved for screens (column spans on the page grid); no kit component reads them yet */
-  --span-1:calc(1 * var(--layout-col) + 0 * var(--page-gap));--span-2:calc(2 * var(--layout-col) + 1 * var(--page-gap));--span-3:calc(3 * var(--layout-col) + 2 * var(--page-gap));--span-4:calc(4 * var(--layout-col) + 3 * var(--page-gap));--span-5:calc(5 * var(--layout-col) + 4 * var(--page-gap));--span-6:calc(6 * var(--layout-col) + 5 * var(--page-gap));--span-7:calc(7 * var(--layout-col) + 6 * var(--page-gap));--span-8:calc(8 * var(--layout-col) + 7 * var(--page-gap));--span-9:calc(9 * var(--layout-col) + 8 * var(--page-gap));--span-10:calc(10 * var(--layout-col) + 9 * var(--page-gap));--span-11:calc(11 * var(--layout-col) + 10 * var(--page-gap));--span-12:calc(12 * var(--layout-col) + 11 * var(--page-gap));
+  --span-1:calc(1 * var(--layout-col) + 0 * var(--layout-page-gap));--span-2:calc(2 * var(--layout-col) + 1 * var(--layout-page-gap));--span-3:calc(3 * var(--layout-col) + 2 * var(--layout-page-gap));--span-4:calc(4 * var(--layout-col) + 3 * var(--layout-page-gap));--span-5:calc(5 * var(--layout-col) + 4 * var(--layout-page-gap));--span-6:calc(6 * var(--layout-col) + 5 * var(--layout-page-gap));--span-7:calc(7 * var(--layout-col) + 6 * var(--layout-page-gap));--span-8:calc(8 * var(--layout-col) + 7 * var(--layout-page-gap));--span-9:calc(9 * var(--layout-col) + 8 * var(--layout-page-gap));--span-10:calc(10 * var(--layout-col) + 9 * var(--layout-page-gap));--span-11:calc(11 * var(--layout-col) + 10 * var(--layout-page-gap));--span-12:calc(12 * var(--layout-col) + 11 * var(--layout-page-gap));
 }
 @media (max-width:1439px){:root{--panel-cols:4}}
 /* LP3 (Nov 30): inside AppShell the page gap and --panel-cols follow the CONTENT AREA (container "content", like the columns, rule 3.16); the
    page margin stays on the window. The @media rules above are the fallback outside a shell. The children of the container take them
    (a container query can't style the container itself), and everything inside inherits. */
-@container content (max-width:89.9375rem){.ifs-app-shell__main > *{--page-gap:var(--space-400);--panel-cols:4}}
-@container content (min-width:90rem) and (max-width:119.9375rem){.ifs-app-shell__main > *{--page-gap:var(--space-500);--panel-cols:3}}
-@container content (min-width:120rem){.ifs-app-shell__main > *{--page-gap:var(--space-700);--panel-cols:3}}
+@container content (max-width:89.9375rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-400);--panel-cols:4}}
+@container content (min-width:90rem) and (max-width:119.9375rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-500);--panel-cols:3}}
+@container content (min-width:120rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-700);--panel-cols:3}}
 
 /* ---------- Page container (Nov 19): the page margin on all four sides (16 / 24 / 32 by width), content capped at 1600 and
    centred, blocks a page gap apart. Wrap each page's content in it, inside AppShell; docked panels sit outside it. ---------- */
-.ifs-page{box-sizing:border-box;width:100%;max-width:calc(var(--layout-max-content-width) + 2 * var(--page-margin));margin-inline:auto;
-  padding:var(--page-margin);display:flex;flex-direction:column;gap:var(--page-gap);min-width:0}
+.ifs-page{box-sizing:border-box;width:100%;max-width:calc(var(--layout-max-content-width) + 2 * var(--layout-page-margin));margin-inline:auto;
+  padding:var(--layout-page-margin);display:flex;flex-direction:column;gap:var(--layout-page-gap);min-width:0}
 /* Wide pages (BENCHMARK F9, decided Nov 26; built 2.0.7): data screens (tables, dashboards, maps) use the width of a large screen; content
    capped at --layout-max-content-width-wide (2240) instead of 1600. Text-led pages stay on .ifs-page. */
-.ifs-page--wide{max-width:calc(var(--layout-max-content-width-wide) + 2 * var(--page-margin));
+.ifs-page--wide{max-width:calc(var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin));
   /* the grid inside a wide page follows the 2240 cap (custom properties resolve where they are declared, so they are redeclared here; T2-5) */
-  --layout-content:calc(min(100cqw, var(--layout-max-content-width-wide) + 2 * var(--page-margin)) - 2 * var(--page-margin));
+  --layout-content:calc(min(100cqw, var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin)) - 2 * var(--layout-page-margin));
   --layout-inset:calc((100cqw - var(--layout-content)) / 2);
-  --layout-col:calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--page-gap)) / var(--layout-columns));
-  --span-1:calc(1 * var(--layout-col) + 0 * var(--page-gap));--span-2:calc(2 * var(--layout-col) + 1 * var(--page-gap));--span-3:calc(3 * var(--layout-col) + 2 * var(--page-gap));--span-4:calc(4 * var(--layout-col) + 3 * var(--page-gap));--span-5:calc(5 * var(--layout-col) + 4 * var(--page-gap));--span-6:calc(6 * var(--layout-col) + 5 * var(--page-gap));--span-7:calc(7 * var(--layout-col) + 6 * var(--page-gap));--span-8:calc(8 * var(--layout-col) + 7 * var(--page-gap));--span-9:calc(9 * var(--layout-col) + 8 * var(--page-gap));--span-10:calc(10 * var(--layout-col) + 9 * var(--page-gap));--span-11:calc(11 * var(--layout-col) + 10 * var(--page-gap));--span-12:calc(12 * var(--layout-col) + 11 * var(--page-gap));}
+  --layout-col:calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns));
+  --span-1:calc(1 * var(--layout-col) + 0 * var(--layout-page-gap));--span-2:calc(2 * var(--layout-col) + 1 * var(--layout-page-gap));--span-3:calc(3 * var(--layout-col) + 2 * var(--layout-page-gap));--span-4:calc(4 * var(--layout-col) + 3 * var(--layout-page-gap));--span-5:calc(5 * var(--layout-col) + 4 * var(--layout-page-gap));--span-6:calc(6 * var(--layout-col) + 5 * var(--layout-page-gap));--span-7:calc(7 * var(--layout-col) + 6 * var(--layout-page-gap));--span-8:calc(8 * var(--layout-col) + 7 * var(--layout-page-gap));--span-9:calc(9 * var(--layout-col) + 8 * var(--layout-page-gap));--span-10:calc(10 * var(--layout-col) + 9 * var(--layout-page-gap));--span-11:calc(11 * var(--layout-col) + 10 * var(--layout-page-gap));--span-12:calc(12 * var(--layout-col) + 11 * var(--layout-page-gap));}
 
 /* ---------- Panels: fixed sizes (hybrid). Cards and page regions use the columns; panels and overlays use this list ----------
-     side panel / drawer   380   (min 320, max half the content area)   --region-panel
-     large panel           600   (Study)                 --region-panel-l
+     side panel / drawer   380   (min 320, max half the content area)   --layout-region-panel
+     large panel           600   (Study)                 --layout-region-panel-l
      modal                 440 / 600                     --layout-modal-width-m / -l
      popover               320                           --layout-popover-width
    Docked panels sit flush against the content-area edge. Floating panels on a map sit in slots (below). */
 :root{--layout-large-panel-width:37.5rem; /* 600: Figma layout/large-panel-width (Study) */
-  --region-panel:var(--layout-panel-width);--region-panel-l:var(--layout-large-panel-width)}
+  --layout-region-panel:var(--layout-panel-width);--layout-region-panel-l:var(--layout-large-panel-width)}
 
 /* ---------- Map slots (2.0.3, Nov 19): one panel per side, bars between them, nothing overlaps ----------
    On the map container (.ifs-slots). Agreed rules: one panel per side (opening another replaces it), centre bars between the
    panels, no legend on the map, Cooper button in the end-bottom corner.
      .ifs-slot-tools / .ifs-slot-tools-bottom   map rail and tool bar, start corners
-     .ifs-slot-left     start slot, one at a time: Hierarchy, Study library, Search results (--region-panel) or Study (--region-panel-l: add .has-left-l)
-     .ifs-slot-right    end slot, one at a time: details, trace report, evidence chain, Cooper window (--region-panel)
+     .ifs-slot-left     start slot, one at a time: Hierarchy, Study library, Search results (--layout-region-panel) or Study (--layout-region-panel-l: add .has-left-l)
+     .ifs-slot-right    end slot, one at a time: details, trace report, evidence chain, Cooper window (--layout-region-panel)
      .ifs-slot-top      selected bar, or the draw bar while drawing: centred on the whole map; a panel only nudges it aside, a page gap away
                         (.has-top-x + --slot-top-x); when it can't fit between the panels (.has-top-start) it starts at the start panel's edge
                         and the start panel moves down below it (Nov 19)
-     .ifs-slot-bottom   horizon bar (.ifs-slot-fill: up to --region-map-bar): same rule as the top bar, shrinks to the space between panels
+     .ifs-slot-bottom   horizon bar (.ifs-slot-fill: up to --layout-region-map-bar): same rule as the top bar, shrinks to the space between panels
                         when it's wider; snackbars stack above it
      .ifs-slot-popover  the Layers popover, beside the bottom tool bar (--layout-popover-width)
      .ifs-slot-fab      Cooper button, end-bottom corner
      .ifs-slot-exit     "Exit map preview" (arriving from Build), start-top corner above everything: add .has-exit
-   State on .ifs-slots: .has-left (+ .has-left-l), .has-right, .has-exit. Centre bars are at most --region-map-bar wide.
+   State on .ifs-slots: .has-left (+ .has-left-l), .has-right, .has-exit. Centre bars are at most --layout-region-map-bar wide.
    No map minimum (Nov 19). Narrow: below 1100 the end panel overlays the map (it closes on outside click / Esc; the top and bottom bars still clear it);
-   below 720 panels become a bottom sheet. CSS can't read tokens in @media, so --bp-map-overlay / --bp-map-sheet repeat the numbers for JS. */
+   below 720 panels become a bottom sheet. CSS can't read tokens in @media, so --layout-bp-map-overlay / --layout-bp-map-sheet repeat the numbers for JS. */
 :root{
-  --region-map-bar:46.625rem; /* 746px. Centre map bars (selected, draw, horizon) are at most this wide; the horizon fills it (Figma Explore horizon bar 746) */
-  --bp-map-overlay:1100px;--bp-map-sheet:720px; /* reserved: JS and docs copies of the @media numbers */
+  --layout-region-map-bar:46.625rem; /* 746px. Centre map bars (selected, draw, horizon) are at most this wide; the horizon fills it (Figma Explore horizon bar 746) */
+  --layout-bp-map-overlay:1100px;--layout-bp-map-sheet:720px; /* reserved: JS and docs copies of the @media numbers */
 }
 /* C2 (Nov 23): the map slots are their own stacking context with local layers 1 tools and bars · 2 panels · 3 popover · 4 exit,
    so a modal scrim covers map panels. No raw z-index above 9. */
-.ifs-slots{isolation:isolate;--slot-inset:var(--float-inset) /* C4 */ /* every slot sits this far in from the map's edges: tops, bottoms and the end edge line up */;
-  --slot-top:var(--slot-inset);--slot-tools:calc(var(--size-control-m) + var(--space-150));--slot-fab:var(--size-48);--slot-left-w:var(--region-panel);
-  --slot-l:calc(var(--slot-inset) + var(--slot-tools) + var(--page-gap));--slot-r:var(--slot-inset)}
-.ifs-slots.has-left-l{--slot-left-w:var(--region-panel-l)}
-.ifs-slots.has-exit{--slot-top:calc(var(--slot-inset) + var(--size-control-m) + var(--page-gap))}
-.ifs-slots.has-left{--slot-l:calc(var(--slot-inset) + var(--slot-tools) + var(--page-gap) + var(--slot-left-w) + var(--page-gap))}
-.ifs-slots.has-right{--slot-r:calc(var(--slot-inset) + var(--region-panel) + var(--page-gap))}
+.ifs-slots{isolation:isolate;--slot-inset:var(--layout-float-inset) /* C4 */ /* every slot sits this far in from the map's edges: tops, bottoms and the end edge line up */;
+  --slot-top:var(--slot-inset);--slot-tools:calc(var(--size-control-m) + var(--space-150));--slot-fab:var(--size-48);--slot-left-w:var(--layout-region-panel);
+  --slot-l:calc(var(--slot-inset) + var(--slot-tools) + var(--layout-page-gap));--slot-r:var(--slot-inset)}
+.ifs-slots.has-left-l{--slot-left-w:var(--layout-region-panel-l)}
+.ifs-slots.has-exit{--slot-top:calc(var(--slot-inset) + var(--size-control-m) + var(--layout-page-gap))}
+.ifs-slots.has-left{--slot-l:calc(var(--slot-inset) + var(--slot-tools) + var(--layout-page-gap) + var(--slot-left-w) + var(--layout-page-gap))}
+.ifs-slots.has-right{--slot-r:calc(var(--slot-inset) + var(--layout-region-panel) + var(--layout-page-gap))}
 .ifs-slot-left{position:absolute;z-index:2;display:flex;top:var(--slot-top);bottom:var(--slot-inset);
-  inset-inline-start:calc(var(--slot-inset) + var(--slot-tools) + var(--page-gap));width:var(--slot-left-w);max-width:calc(100% - 2 * var(--slot-inset))}
+  inset-inline-start:calc(var(--slot-inset) + var(--slot-tools) + var(--layout-page-gap));width:var(--slot-left-w);max-width:calc(100% - 2 * var(--slot-inset))}
 .ifs-slot-right{position:absolute;z-index:2;display:flex;top:var(--slot-top);bottom:var(--slot-inset);inset-inline-end:var(--slot-inset);
-  width:var(--region-panel);max-width:calc(100% - 2 * var(--slot-inset))}
+  width:var(--layout-region-panel);max-width:calc(100% - 2 * var(--slot-inset))}
 .ifs-slot-left > *,.ifs-slot-right > *{flex:1;min-width:0;max-height:100%}
 .ifs-slot-top,.ifs-slot-bottom{position:absolute;z-index:1;inset-inline-start:var(--slot-l);inset-inline-end:var(--slot-r);display:flex;justify-content:center;pointer-events:none}
-.ifs-slot-top > *,.ifs-slot-bottom > *{pointer-events:auto;max-width:min(100%, var(--region-map-bar))}
-.ifs-slot-top > .ifs-slot-fill,.ifs-slot-bottom > .ifs-slot-fill{flex:0 1 var(--region-map-bar);min-width:0}
+.ifs-slot-top > *,.ifs-slot-bottom > *{pointer-events:auto;max-width:min(100%, var(--layout-region-map-bar))}
+.ifs-slot-top > .ifs-slot-fill,.ifs-slot-bottom > .ifs-slot-fill{flex:0 1 var(--layout-region-map-bar);min-width:0}
 /* A floating bar in a slot is already centred by the slot: its slide-in only moves it up, so it ends on the shared edge */
 .ifs-slot-top > .ifs-floating-bar,.ifs-slot-bottom > .ifs-floating-bar{animation-name:ifs-slot-bar-in}
 @keyframes ifs-slot-bar-in{from{opacity:0;transform:translateY(var(--space-150))}to{opacity:1;transform:none}}
 .ifs-slots{--slot-top-r:var(--slot-inset)}
-.ifs-slots.has-right{--slot-top-r:calc(var(--slot-inset) + var(--region-panel) + var(--page-gap))} /* the top bar always clears the end panel, even when it overlays the map */
+.ifs-slots.has-right{--slot-top-r:calc(var(--slot-inset) + var(--layout-region-panel) + var(--layout-page-gap))} /* the top bar always clears the end panel, even when it overlays the map */
 .ifs-slot-top{top:var(--slot-top);inset-inline-start:var(--slot-l);inset-inline-end:var(--slot-top-r)} /* without the app's measurement: centred in the gap */
 /* The app measures the bar: centred on the whole map, nudged just clear of a panel (a page gap away) — never re-centred in the gap (Nov 19) */
 .ifs-slots.has-top-x .ifs-slot-top{inset-inline-start:var(--slot-top-x);inset-inline-end:auto;justify-content:flex-start}
 /* The bar can't fit between the panels at all: the bar lines up with the start panel's edge and sits above it, the panel moves down.
    The app sets .has-top-start and --slot-top-h (the bar's measured height). */
-.ifs-slots.has-top-start .ifs-slot-top{inset-inline-start:calc(var(--slot-inset) + var(--slot-tools) + var(--page-gap));inset-inline-end:var(--slot-top-r);justify-content:flex-start}
-.ifs-slots.has-top-start .ifs-slot-left{top:calc(var(--slot-top) + var(--slot-top-h, var(--space-0)) + var(--page-gap))}
+.ifs-slots.has-top-start .ifs-slot-top{inset-inline-start:calc(var(--slot-inset) + var(--slot-tools) + var(--layout-page-gap));inset-inline-end:var(--slot-top-r);justify-content:flex-start}
+.ifs-slots.has-top-start .ifs-slot-left{top:calc(var(--slot-top) + var(--slot-top-h, var(--space-0)) + var(--layout-page-gap))}
 .ifs-slot-bottom{bottom:var(--slot-inset)}
 /* Bottom bar (horizon), same rule as the top bar (Nov 19): centred on the whole map, nudged a page gap clear of open panels and the
    Cooper button; when it's wider than the space between them it shrinks to that space. The app measures it (.has-bottom-x, --slot-bottom-x / -w). */
-.ifs-slots{--slot-bottom-r:calc(var(--slot-inset) + var(--slot-fab) + var(--page-gap))}
-.ifs-slots.has-right{--slot-bottom-r:calc(var(--slot-inset) + var(--region-panel) + var(--page-gap))}
+.ifs-slots{--slot-bottom-r:calc(var(--slot-inset) + var(--slot-fab) + var(--layout-page-gap))}
+.ifs-slots.has-right{--slot-bottom-r:calc(var(--slot-inset) + var(--layout-region-panel) + var(--layout-page-gap))}
 .ifs-slots.has-bottom-x .ifs-slot-bottom{inset-inline-start:var(--slot-bottom-x);inset-inline-end:auto;width:var(--slot-bottom-w);justify-content:flex-start}
 .ifs-slots.has-bottom-x .ifs-slot-bottom > .ifs-slot-fill{flex:1 1 auto}
-.ifs-slots:not(.has-right) .ifs-slot-bottom{inset-inline-end:calc(var(--slot-inset) + var(--slot-fab) + var(--page-gap))} /* clear the Cooper button */
+.ifs-slots:not(.has-right) .ifs-slot-bottom{inset-inline-end:calc(var(--slot-inset) + var(--slot-fab) + var(--layout-page-gap))} /* clear the Cooper button */
 /* Map tools in the start corners, on the same edges as the slots */
 .ifs-slot-tools,.ifs-slot-tools-bottom{position:absolute;z-index:1;inset-inline-start:var(--slot-inset)}
 .ifs-slot-tools{top:var(--slot-top)}
@@ -149,15 +149,15 @@
 /* Map legend corner (kept for other canvases; the Explore map shows no legend: its key lives in the Layers popover, Nov 19) */
 .ifs-slots{--slot-legend-w:210px /* map legend width (layout geometry) */}
 .ifs-slot-legend{position:absolute;z-index:1;inset-inline-end:var(--slot-inset);bottom:var(--slot-inset);width:var(--slot-legend-w);max-width:calc(100% - 2 * var(--slot-inset))}
-.ifs-slots.has-legend .ifs-slot-bottom{inset-inline-end:calc(var(--slot-inset) + var(--slot-legend-w) + var(--page-gap))}
-@media (max-width:1099px){ /* = --bp-map-overlay: the end panel sits over the map; centre bars no longer make room for it */
+.ifs-slots.has-legend .ifs-slot-bottom{inset-inline-end:calc(var(--slot-inset) + var(--slot-legend-w) + var(--layout-page-gap))}
+@media (max-width:1099px){ /* = --layout-bp-map-overlay: the end panel sits over the map; centre bars no longer make room for it */
   .ifs-slots.has-right{--slot-r:var(--slot-inset)}
   .ifs-slot-right{z-index:3}
 }
-@media (max-width:719px){ /* = --bp-map-sheet: panels become a bottom sheet (half the map) */
-  .ifs-slots.has-left{--slot-l:calc(var(--slot-inset) + var(--slot-tools) + var(--page-gap))}
+@media (max-width:719px){ /* = --layout-bp-map-sheet: panels become a bottom sheet (half the map) */
+  .ifs-slots.has-left{--slot-l:calc(var(--slot-inset) + var(--slot-tools) + var(--layout-page-gap))}
   .ifs-slot-left,.ifs-slot-right{inset-inline:var(--slot-inset);width:auto;max-width:none;top:auto;height:50%}
-  .ifs-slots.has-left .ifs-slot-bottom,.ifs-slots.has-right .ifs-slot-bottom{bottom:calc(50% + var(--slot-inset) + var(--page-gap))}
+  .ifs-slots.has-left .ifs-slot-bottom,.ifs-slots.has-right .ifs-slot-bottom{bottom:calc(50% + var(--slot-inset) + var(--layout-page-gap))}
   .ifs-slots.has-left .ifs-slot-fab,.ifs-slots.has-right .ifs-slot-fab{display:none} /* the sheet covers the bottom tool bar and the Cooper corner */
 }
 
@@ -165,7 +165,7 @@
    .ifs-grid on the page or a page region; children take .ifs-span-N (default: full width).
    At 8 columns (600–1023) quarters become halves and anything wider than half goes full width;
    at 4 columns (< 600) everything is full width. */
-.ifs-grid{display:grid;grid-template-columns:repeat(var(--layout-columns),minmax(0,1fr));gap:var(--page-gap);min-width:0;align-items:stretch}
+.ifs-grid{display:grid;grid-template-columns:repeat(var(--layout-columns),minmax(0,1fr));gap:var(--layout-page-gap);min-width:0;align-items:stretch}
 .ifs-grid > *{grid-column:1 / -1;min-width:0}
 .ifs-grid > .ifs-span-1{grid-column:span 1}.ifs-grid > .ifs-span-2{grid-column:span 2}.ifs-grid > .ifs-span-3{grid-column:span 3}
 .ifs-grid > .ifs-span-4{grid-column:span 4}.ifs-grid > .ifs-span-5{grid-column:span 5}.ifs-grid > .ifs-span-6{grid-column:span 6}

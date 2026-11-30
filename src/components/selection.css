@@ -27,7 +27,7 @@
 .ifs-select--xl .ifs-select__trigger{
   height:var(--size-control-xl);gap:var(--space-200);padding-block:var(--space-inset-nested);padding-inline:var(--space-200) var(--space-inset-nested);
   border-radius:var(--radius-control);background:var(--color-background-input);
-  box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* raw in Figma */;
+  box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));
 }
 .ifs-select--xl .ifs-select__field{height:calc(var(--size-control-xl) - 2 * var(--space-inset-nested)) /* fills the trigger: 40 / 36 / 32 inside 52 / 48 / 40 */;padding:0 var(--space-250);border-radius:var(--radius-control);background:var(--color-surface-primary)}
@@ -68,7 +68,7 @@
 
 /* ---------- Dropdown list (single-select-list-molecule 153:62054 / multiple-select-list-molecule 3273:33695) ---------- */
 .ifs-select__list{
-  position:absolute;inset-inline-start:0;inset-inline-end:0;min-width:var(--menu-width-s);z-index:var(--z-index-popover);
+  position:absolute;inset-inline-start:0;inset-inline-end:0;min-width:var(--layout-menu-width-s);z-index:var(--z-index-popover);
   display:flex;flex-direction:column;box-sizing:border-box;max-height:12.25rem;overflow-y:auto;overscroll-behavior:contain;
   padding:var(--space-100);border-radius:var(--radius-floating);
   background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass */;box-shadow:var(--elevation-floating);
@@ -134,7 +134,7 @@
 .ifs-segmented--icon .ifs-segmented__item{padding:0;gap:0}
 .ifs-segmented--icon.ifs-segmented--m .ifs-segmented__item{width:calc(var(--size-control-m) - 2 * var(--space-50));height:calc(var(--size-control-m) - 2 * var(--space-50))}
 .ifs-segmented--icon.ifs-segmented--s .ifs-segmented__item{width:var(--size-control-s)}
-.ifs-segmented__item:hover,.ifs-segmented__item[data-state=hover]{--fill:var(--color-state-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover) /* raw in Figma */}
+.ifs-segmented__item:hover,.ifs-segmented__item[data-state=hover]{--fill:var(--color-state-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)}
 .ifs-segmented__item:active,.ifs-segmented__item[data-state=pressed]{--fill:var(--color-state-pressed);--stroke:0 0 0 0 transparent;color:var(--color-text-softer)}
 .ifs-segmented__item.is-selected{--fill:var(--color-state-selected)} /* its 40% outline (rest, hover and pressed) is the G2 block below (decided Nov 26) */
 .ifs-segmented__item.is-selected:hover,.ifs-segmented__item.is-selected[data-state=hover]{--fill:var(--color-state-hover)}
@@ -262,8 +262,8 @@
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass)); /* effect --blur-80 */
   scrollbar-width:thin;scrollbar-color:var(--color-background-neutral) transparent;
 }
-.ifs-menu__list--s{width:var(--menu-width-s)}
-.ifs-menu__list--l{width:var(--menu-width-l)}
+.ifs-menu__list--s{width:var(--layout-menu-width-s)}
+.ifs-menu__list--l{width:var(--layout-menu-width-l)}
 .ifs-menu__title{flex:none;display:flex;align-items:center;height:calc(var(--size-control-s) + var(--space-100));padding:var(--space-100) var(--space-200);color:var(--color-text-soft);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 .ifs-menu__divider{flex:none;height:var(--border-width-default);margin:var(--space-100) 0;background:var(--color-border-soft)}

@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rows = readFileSync(join(root, 'tools/figma/rename-map.tsv'), 'utf8').trim().split('\n').slice(1).map(l => l.split('\t'));
 const isName = s => /^--[a-z0-9-]+$/.test(s || '');
 // Old → new. Skipped: the held colours (unchanged), Figma-only rows, and the margins / gutters folders
-// (their aliases keep their own fixed values, so they are not the same as --page-margin / --page-gap).
+// (their aliases keep their own fixed values, so they are not the same as --layout-page-margin / --layout-page-gap).
 export const MAP = new Map();
 for (const r of rows) {
   const [, , oldCss, , newCss, kind] = r;

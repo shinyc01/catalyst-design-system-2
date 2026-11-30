@@ -447,9 +447,9 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
         editing={editing === r.id} onStartEdit={() => setEditing(r.id)} onCancel={() => setEditing(null)} onSave={saveNote(r)} onDelete={() => deleteNote(r)} /> },
     ...(full ? [
       { key: 'comment', title: 'Comment', type: 'custom', render: r => r.comment ? <span className="ifs-apc__text">{r.comment}</span> : null },
-      { key: 'lastNotified', title: 'Last notified', type: 'custom', width: 'calc(var(--table-col-short-min) * var(--density-scale))',
+      { key: 'lastNotified', title: 'Last notified', type: 'custom', width: 'calc(var(--layout-table-col-short-min) * var(--layout-density-scale))',
         render: r => r.lastNotified ? <span className="ifs-table__ellipsis">{r.lastNotified}</span> : null },
-      { key: 'action', title: <span className="ifs-sr-only">Actions</span>, type: 'custom', align: 'right', width: 'calc(var(--table-col-short-max) * var(--density-scale))',
+      { key: 'action', title: <span className="ifs-sr-only">Actions</span>, type: 'custom', align: 'right', width: 'calc(var(--layout-table-col-short-max) * var(--layout-density-scale))',
         render: r => {
           const status = r.status === 'revisions' ? 'rejected' : (r.status || 'empty');
           const pushedLeft = r.pushedAt ? apcHours(r.pushedAt, now, pushCooldownHours) : 0;

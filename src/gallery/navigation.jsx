@@ -229,7 +229,7 @@ export default IFS_GALLERY;
             sideNav={<SideNav title="Value" items={valueNav} defaultValue="active" />}
             header={<PageHeader title="Q1 2026 Strategy Framework" />}
             panel={<IFS.Panel title="Readiness evaluation"><div className="t-body-m-regular">Panel content</div></IFS.Panel>}>
-            <div style={{ padding: "var(--page-margin)" }}><div className="ifs-grid">{[1, 2, 3, 4].map(i => <IFS.StatCard key={i} className="ifs-span-3" title={`Metric ${i}`} value="1,621" />)}</div></div>
+            <div style={{ padding: "var(--layout-page-margin)" }}><div className="ifs-grid">{[1, 2, 3, 4].map(i => <IFS.StatCard key={i} className="ifs-span-3" title={`Metric ${i}`} value="1,621" />)}</div></div>
           </AppShell>
         </section>
         <section aria-label="Over panel" style={{ width: w, border: '1px solid var(--color-border-soft)' }}>
@@ -237,7 +237,7 @@ export default IFS_GALLERY;
             navBar={<NavBar defaultValue="value" user={{ initials: 'JP', name: 'J. Parker' }} />}
             header={<PageHeader title="Ideas (row preview: over)" />}
             panel={row ? <IFS.RecordPreview id={row} onClose={() => setRow(null)}><div className="t-body-m-regular">Details of {row}</div></IFS.RecordPreview> : null}>
-            <IFS.Stack gap="100" style={{ padding: 'var(--page-margin)' }}>
+            <IFS.Stack gap="100" style={{ padding: 'var(--layout-page-margin)' }}>
               {['ID-1042', 'ID-1043', 'ID-1044', 'ID-1045'].map(id => <IFS.Button key={id} type="secondary" size="m" onClick={() => setRow(id)}>Open {id}</IFS.Button>)}
             </IFS.Stack>
           </AppShell>

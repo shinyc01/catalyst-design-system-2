@@ -222,7 +222,7 @@ const PA_APPROVAL_SUGGESTIONS = ['Who hasn’t responded yet?', 'Who requested c
 //     activity: [{ id, name, avatar (Avatar props), type: 'comment'|'action'|'auto-action', role, text, time }] }] (newest first)
 //   approvals — ApprovalChain steps; undefined = record has no approval chain (no segmented control); [] = empty state.
 //   view / defaultView ('versions'|'approvals') / onViewChange, query / defaultQuery / onQueryChange (the smart search),
-//   open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --float-inset in,
+//   open / defaultOpen / onOpenChange (✕, outside click, Esc), layout overlay (fixed, an over panel: no scrim, one --layout-float-inset in,
 //   floating level; rule 3.18) | contained (the same, absolute in the nearest positioned ancestor) | static (in flow — gallery, AppShell panel), title ("Activity"), recordLabel ("framework", for copy),
 //   onOpenVersion(v), onCompare(v, baseline), onDuplicate(v), onRestore(v) (after the confirm modal), onRename(v, title, previous),
 //   defaultExpanded (version ids), defaultRename { id, value, error } (gallery states).

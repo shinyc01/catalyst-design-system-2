@@ -37,7 +37,7 @@ Every component is `IFS.<Name>` (for example `IFS.Button`, `IFS.DataTable`); `IF
 | Heights `--size-control-xs` · `s` · `m` · `l` · `xl` | 24 · 28 · 36 · 44 · 52 | 20 · 24 · 32 · 40 · 48 | 20 · 24 · 28 · 32 · 40 |
 | Container padding (`--space-inset`) | 20 | 16 | 12 |
 | Table row (`--size-table-row`) | 64 | 52 | 40 |
-| Fixed table columns (`--density-scale`) | 1.2 | 1.05 | 0.95 |
+| Fixed table columns (`--layout-density-scale`) | 1.2 | 1.05 | 0.95 |
 
 Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
 
@@ -245,7 +245,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Gradients follow the colour layers (CG1, decided Nov 30; new rule 1.3): every gradient stop reads a colour role, never a primitive. The kit already did (the Cooper glow, Cooper button, sheen and Cooper art roles, or the role of what the gradient shows), so no new `--color-gradient-*` role is needed and nothing changes on screen; the stop roles of each Figma gradient style are listed in `guide/figma-differences.md` for the Figma pass. Light = Dark until the Light pass.
     - Rule 2.3: `Label/M/UPPER` is a retired Figma style until 3.0 (old frames keep rendering; never on new work); the code has no style, token or class for it (TP1, decided Nov 30).
     - A card's title row is at least the s step, 28 / 24 / 24, with or without its S icon button (LP1, decided Nov 30; `ContentCard`, was 20; rule 3.5). No new token.
-    - The panel and drawer maximum (`--region-panel-max`) is half the content area, not half the window: 600 at 1440 with the side nav (LP2, decided Nov 30; rule 3.17).
+    - The panel and drawer maximum (`--layout-region-panel-max`) is half the content area, not half the window: 600 at 1440 with the side nav (LP2, decided Nov 30; rule 3.17).
     - Inside `AppShell` the page gap (16 / 20 / 32) and the side-column span (`--panel-cols`, 3 or 4) follow the content area, like the columns; the page margin stays on the window (LP3, decided Nov 30; rule 3.16). At 1440 with the side nav the content area is 1200, so cards sit 16 apart (were 20).
     - Rule 4.1 and the `--border-width-emphasis` comment name what the 4 px stroke is for: the drag outline, the Cooper ring (what Cooper is working on or suggesting; its full rule waits for the Cooper interaction review) and the selected ring; "comment-pin focus" is gone (SP1, decided Nov 30). No change on screen.
     - A lifted or keyboard-picked chart card sits on the top layer (`--z-index-max`, like every dragged item; was the snackbar band) and its white 5 fill becomes glass (`--blur-glass`, the level 3 look), so the cards under it no longer show through sharply (SP3, decided Nov 30; rule 4.2).
@@ -259,6 +259,9 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Line charts draw no points by default (`series.points` turns them on; the first series showed them); on hover every line shows its point at the hovered position, and a lone value still shows as a dot (A34, decided Nov 30; rule 10.6).
     - `series.dashed` stays: a dash on a data line is the person's choice; every line is solid by default and the kit never assigns a dash (A33, decided Nov 30; rule 10.13).
     - Narrow chart cards, about 240 (DV-N2, decided Nov 30; rules 10.5, 10.6, 10.13): a line chart's end-side legend goes below when it would leave the plot under half the card; the tooltip sits above the mark when neither side has room (it sat over the mark); the "Actual" label is dropped when the zone is narrow (it dropped into the plot), and the tooltip and table still say Actual.
+    - Token names follow one type-word list (K-N1, decided Nov 30; rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus (primitives: palette). 53 names moved: layout `--layout-page-margin`, `--layout-page-gap`, `--layout-float-inset`, `--layout-region-*`, `--layout-menu-width-s|l`, `--layout-table-col-*`, `--layout-density-scale`, `--layout-bp-*`; shadows `--shadow-*`; `--space-table-header-top|bottom`; `--color-data-viz-dim-filter`. The kit, gallery and demo use the new names; `tools/figma/rename-map.tsv` has the Figma renames. Local helpers (`--slot-*`, `--span-*`, `--panel-cols`, `--cooper-compact-*`, `--map-glass`) left `dist/tokens.txt` and `tokens.json`: they are not tokens.
+    - One record of where Figma and the kit differ, `guide/figma-differences.md` (K-N2, decided Nov 30; rule 11.1): the 40 `raw in Figma` markers (39 in the component CSS, 1 in the gallery) left the code for its list, and it lists the Nov 30 decisions the Figma pass still has to draw. Rule 11.1: a raw value is only geometry with a comment saying what it is.
+    - `guide/release.md`: 2.0.8 ships on the owner's sign-off of the Nov 30 review; 2.1.0 = phase 1 done, Dec 4; SemVer from 2.1.0 (KP2, decided Nov 30).
   - **Deprecated** (until 3.0)
     - `--color-shadow-card-rest`, `--color-shadow-card-hover`: unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them. Values unchanged (listed with the old names in tokens.txt; decided Nov 27).
     - `ColumnChart forecast: true` on a datum: draws a normal solid bar; without `forecastFrom`, Today stands before the first one.
@@ -269,6 +272,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `--font-size-caption` (retired: Caption = Small) → `--font-size-s`, now with the old names, like `--type-caption`.
     - `--border-width-150` (1.5) and `--radius-150` (6): steps with no role (SP4, decided Nov 30); listed with the old names in tokens.txt.
     - The effect classes `.fx-elevation-1`, `.fx-elevation-2`, `.fx-elevation-3` and `.fx-floating`: unused (`.fx-elevation-1` even blurred level 1); use the surface's elevation role (SP5, decided Nov 30); tokens.txt lists them with the old names.
+    - The 53 old names of K-N1 (Nov 30): `--page-margin`, `--page-gap`, `--float-inset`, `--region-*`, `--menu-width-s|l`, `--table-col-*`, `--table-header-pad-top|bottom`, `--density-scale`, `--bp-*`, `--drop-shadow-*` (except the two already deprecated), `--inner-shadow-*`, `--effect-data-viz-dim`: aliases of the new names until 3.0, listed with the old names in tokens.txt.
   - **Removed**
     - The forecast hatch and the outlined plan bar (rule 10.13, Nov 26) are no longer drawn; the `outline` and `hatch` legend and tooltip swatch shapes are gone with them (only these charts used them).
     - The visible "show chart descriptions" user setting (USER-SETTINGS row 11; Nov 30): not a WCAG requirement, since the screen-reader `description` and the table view are the text alternative (WCAG 1.1.1); both stay. It was documented only, never built.
