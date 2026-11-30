@@ -54,6 +54,10 @@
 .ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]{--fill:var(--color-state-selected)}
 .ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]:hover{--fill:var(--color-state-hover)}
 .ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]:active{--fill:var(--color-state-pressed)}
+/* Q1 (Nov 30): the second "on" cue (WCAG 1.4.11: the 10 fill alone is 1.21:1): a straight 1 px 40% line along the bottom edge, a
+   background layer clipped by the corners like the field bottom line (forms.css); it stays on hover and press (3.81:1 on the fill) */
+.ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
+  background-repeat:no-repeat;background-size:100% var(--border-width-default);background-position:center bottom}
 .ifs-icon-button--ghost{color:var(--color-icon-soft)}
 
 /* Accent (Cooper): 60% of cooper/button/fill + two radial gradients.

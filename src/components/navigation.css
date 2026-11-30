@@ -39,11 +39,18 @@
 .ifs-nav-item__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-nav-item .ifs-icon{color:var(--color-icon-soft)}
 /* rule 7.1: current 10 with a white label; hover 15 (also on the current item); pressed 5 */
-.ifs-nav-item[aria-current=page],.ifs-nav-item--active{background:var(--color-state-selected);color:var(--color-text)}
-.ifs-nav-item:hover,.ifs-nav-item[data-state=hover]{background:var(--color-state-hover);color:var(--color-text)}
-.ifs-nav-item:active,.ifs-nav-item[data-state=pressed]{background:var(--color-state-pressed);color:var(--color-text)}
+.ifs-nav-item[aria-current=page],.ifs-nav-item--active{background-color:var(--color-state-selected);color:var(--color-text)}
+.ifs-nav-item:hover,.ifs-nav-item[data-state=hover]{background-color:var(--color-state-hover);color:var(--color-text)}
+.ifs-nav-item:active,.ifs-nav-item[data-state=pressed]{background-color:var(--color-state-pressed);color:var(--color-text)}
 .ifs-nav-item:hover .ifs-icon,.ifs-nav-item[data-state=hover] .ifs-icon,
 .ifs-nav-item[aria-current=page] .ifs-icon,.ifs-nav-item--active .ifs-icon{color:var(--color-icon)}
+/* Q1 (Nov 30): the second "current" cue (WCAG 1.4.11: the 10 fill alone is 1.21:1): a straight 1 px 40% line on the start edge, a
+   background layer clipped by the corners like the field bottom line (forms.css); it stays on hover and press (3.81:1 on the fill).
+   Nav items, nav bar items (here) and nav-tree rows (patterns-nav-bar.css); tool toggles take it on the bottom edge (button.css). */
+.ifs-nav-item[aria-current=page],.ifs-nav-item--active,.ifs-navbar__item[aria-current=page]{
+  background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
+  background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
+:is(.ifs-nav-item[aria-current=page],.ifs-nav-item--active,.ifs-navbar__item[aria-current=page]):dir(rtl){background-position:100% 0}
 .ifs-nav-item:disabled,.ifs-nav-item[aria-disabled=true]{background:transparent;color:var(--color-text-disabled);cursor:not-allowed}
 .ifs-nav-item:disabled .ifs-icon,.ifs-nav-item[aria-disabled=true] .ifs-icon{color:var(--color-icon-disabled)}
 /* Child: corner arrow, gap 2 */
@@ -180,9 +187,9 @@
   padding:var(--space-150) var(--space-250) /* raw in Figma */;margin:0;border:0;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap;
   background:var(--color-background-transparent);color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
-.ifs-navbar__item[aria-current=page]{background:var(--color-state-selected)} /* rule 7.1: current 10, hover 15 (also on the current page), pressed 5 */
-.ifs-navbar__item:hover,.ifs-navbar__item[data-state=hover]{background:var(--color-state-hover)}
-.ifs-navbar__item:active,.ifs-navbar__item[data-state=pressed]{background:var(--color-state-pressed);color:var(--color-text-soft)}
+.ifs-navbar__item[aria-current=page]{background-color:var(--color-state-selected)} /* rule 7.1: current 10, hover 15 (also on the current page), pressed 5 */
+.ifs-navbar__item:hover,.ifs-navbar__item[data-state=hover]{background-color:var(--color-state-hover)}
+.ifs-navbar__item:active,.ifs-navbar__item[data-state=pressed]{background-color:var(--color-state-pressed);color:var(--color-text-soft)}
 .ifs-navbar__item:disabled,.ifs-navbar__item[aria-disabled=true]{background:var(--color-background-transparent);color:var(--color-text-disabled);cursor:not-allowed}
 .ifs-navbar__actions{display:flex;align-items:center;gap:var(--space-200);flex:none}
 .ifs-navbar__buttons{display:flex;align-items:center;gap:var(--space-100)}
@@ -295,6 +302,6 @@
 /* Forced colours (rule 9.13): the current page shows as Highlight. Repeated here because the rest rules above have the same
    specificity as the _core.css list and load later. */
 @media (forced-colors: active){
-  .ifs-nav-item[aria-current=page],.ifs-nav-item--active,.ifs-navbar__item[aria-current=page]{background-color:Highlight;color:HighlightText;forced-color-adjust:none}
+  .ifs-nav-item[aria-current=page],.ifs-nav-item--active,.ifs-navbar__item[aria-current=page]{background-color:Highlight;background-image:none;color:HighlightText;forced-color-adjust:none}
   :is(.ifs-nav-item[aria-current=page],.ifs-nav-item--active,.ifs-navbar__item[aria-current=page]) .ifs-icon{color:HighlightText}
 }

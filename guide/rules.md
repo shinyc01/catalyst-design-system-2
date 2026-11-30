@@ -31,6 +31,7 @@ Palettes, colour roles and their names: rule 11.6; contrast targets: rule 9.14; 
 - Selected (cards, table rows): a 2 outline (`--border-width-selected`, rule 4.1) in the selected colour (`--color-border-strong`).
 - Badges are read-only; clickable values are chips.
 1.2 **Cooper orange is attribution only,** never severity.
+1.3 **Gradients follow the colour layers** (CG1, decided Nov 30): primitives → colour roles → the gradient. Every gradient stop (CSS gradients, SVG `<stop>`, and the Figma gradient styles) reads a colour role, never a primitive or a raw value, so a gradient changes with the theme like every other colour. Use the gradient's own role where it has one (the Cooper glow `--color-cooper-glow-*`, the Cooper button `--color-cooper-button-*`, the card sheen `--color-background-sheen*`, the Cooper art `--color-cooper-art-*`, the file-tile glow `--color-background-accent-purple-glow`), else the role of what the gradient shows (the Cooper text gradient: `--color-cooper-text` → `--color-text`; a fade: the surface role → `--color-background-transparent`; an area fill: its series colour). Add a `--color-gradient-*` role (Figma `color/gradient/*`) only where a gradient would otherwise read a primitive. Dark values are today's look; Light = Dark until the Light pass (L01). The stop roles of each Figma gradient style: [figma-differences.md](figma-differences.md).
 
 ---
 
@@ -309,7 +310,7 @@ Hover is the most visible step; pressed sits below hover, never equal to it. Pre
 | Default | the family's rest fill |
 | Hover | `--color-state-hover` (15), or `--color-state-strong-hover` (20) on a rest fill of 15; white fills 75% (`--color-background-neutral-stronger-hover`) |
 | Pressed | `--color-state-pressed` (5), always; white fills 60% |
-| Selected | `--color-state-selected` (10) with a white label (nav items, segments, list rows), or white + `--color-border-selected` (chip, checkbox, radio, switch on); hovering a selected item brightens it, never dims it |
+| Selected | `--color-state-selected` (10) with a white label (nav items, segments, list rows), or white + `--color-border-selected` (chip, checkbox, radio, switch on); hovering a selected item brightens it, never dims it. **Second cue (Q1, decided Nov 30; WCAG 1.4.11, the 10 fill alone is 1.21:1):** the current nav item, nav bar item and nav-tree row, and an on tool toggle (map and canvas tools, the Cooper history toggle), also draw a straight 1 px 40% line (`--color-border-strong`) on the start edge (tool toggles: along the bottom), a background layer clipped by the corners like the field bottom line; it stays on hover and press (3.81:1 on the fill, 4.58 on the page) |
 | Focus | the ring only (rule 11.5); no fill change |
 | Disabled | its own disabled fill, never the rest fill (5%: `--color-background-neutral-softer`, `-softer-inverse` on tertiary); text and icon `--color-text-disabled` / `--color-icon-disabled`; no hover; a tooltip says why (rule 9.10) |
 | Loading | keeps its size; data shows a skeleton, an action shows the loader (`system-loader`) in place of its icon (`Button loading`); `aria-busy`; not clickable |

@@ -177,6 +177,11 @@
 --color-shadow-map-highlight-resolved:var(--palette-success-500-alpha-40);--color-shadow-map-highlight-critical:var(--palette-danger-500-alpha-40);
 --color-shadow-map-highlight-moderate:var(--palette-warning-500-alpha-40);--color-shadow-map-highlight-cooper:var(--palette-cooper-500-alpha-40);
 --color-shadow-map-highlight-evaluated:var(--palette-info-500-alpha-40);--color-shadow-map-highlight-grey:var(--palette-core-330-alpha-40);
+/* Gradient stops (CG1, Nov 30; rule 1.3): every gradient reads roles, never primitives. Gradients with their own stop roles: the Cooper glow
+   (--color-cooper-glow-*), the Cooper button (--color-cooper-button-*), the card sheen (--color-background-sheen, -sheen-from, -sheen-to),
+   the Cooper art (--color-cooper-art-*), the file-tile glow (--color-background-accent-purple-glow); the others read the role of what they
+   show (text, surface, series). A --color-gradient-* role is added only where a gradient would otherwise read a primitive (none today).
+   Light = Dark until the Light pass. */
 /* Cooper / AI (its own role group, like status) */
 --color-cooper-text:var(--palette-cooper-450); /* C4: was #c87941 (4.28:1); cooper 450 is a code-only step (new for Figma) */
 --color-cooper-icon:var(--palette-cooper-500);

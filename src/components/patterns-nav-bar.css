@@ -111,15 +111,19 @@
 .ifs-nav-tree__caret{flex:none;display:inline-flex;width:var(--size-12);height:var(--size-12)}
 .ifs-nav-tree__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-nav-tree__row.is-path{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);color:var(--color-text)}
-.ifs-nav-tree__row.is-current{background:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 10, hover 15, pressed 5 */
-.ifs-nav-tree__row:hover{background:var(--color-state-hover);color:var(--color-text)}
-.ifs-nav-tree__row:active{background:var(--color-state-pressed);color:var(--color-text)}
+.ifs-nav-tree__row.is-current{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 10, hover 15, pressed 5 */
+.ifs-nav-tree__row:hover{background-color:var(--color-state-hover);color:var(--color-text)}
+.ifs-nav-tree__row:active{background-color:var(--color-state-pressed);color:var(--color-text)}
+/* Q1 (Nov 30): the second "current" cue, the start-edge line of the nav item (navigation.css) */
+.ifs-nav-tree__row.is-current{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
+  background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
+.ifs-nav-tree__row.is-current:dir(rtl){background-position:100% 0}
 .ifs-nav-tree__row.is-current:has(.ifs-nav-tree__caret){box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-nav-tree__row.is-path .ifs-icon,.ifs-nav-tree__row.is-current .ifs-icon,.ifs-nav-tree__row:hover .ifs-icon{color:var(--color-icon)}
 .ifs-nav-tree__row:focus-visible,.ifs-nav-tree__row.is-current:has(.ifs-nav-tree__caret):focus-visible{outline:none;box-shadow:var(--focus-ring)} /* the ring wins over the current edge (audit round 4 H1) */
 
 /* Forced colours (rule 9.13): the current tree row shows as Highlight (same reason as navigation.css). */
 @media (forced-colors: active){
-  .ifs-nav-tree__row.is-current{background-color:Highlight;color:HighlightText;forced-color-adjust:none}
+  .ifs-nav-tree__row.is-current{background-color:Highlight;background-image:none;color:HighlightText;forced-color-adjust:none}
   .ifs-nav-tree__row.is-current .ifs-icon{color:HighlightText}
 }

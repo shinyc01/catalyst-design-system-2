@@ -1,0 +1,26 @@
+# Figma and the kit: where they differ
+
+The coded kit and the prototypes built on it are the source of truth (direction, Nov 30); the Figma file "Catalyst Design System 2.0" is a reference. This is the one record of where Figma and the kit differ, to pull up for a future audit or the Figma pass (rule 11.1). The code carries no markers for these; add a row here instead.
+
+Columns: where in the kit · what Figma has · what the kit does · why or what to do in Figma.
+
+## Gradient stops (CG1, decided Nov 30; rule 1.3)
+
+Every gradient in the kit reads colour roles. Figma's gradient paint styles read primitives; in the Figma pass, bind each style's stops to the kit's roles below (Light = Dark until the Light pass).
+
+| Gradient (kit) | Stops (roles) |
+|---|---|
+| Cooper button (`button.css`) | `--color-cooper-button-rim-center` → `-rim`; `--color-cooper-button-glow` (`-hover`, `-pressed`) → `-glow-edge`; over `--color-cooper-button-shade` |
+| Cooper glass glow (`patterns-cooper.css`, `states.css` Cooper bar) | `--color-cooper-glow-center` → `--color-cooper-glow-edge` |
+| Cooper text and ring (Cooper chip, Cooper titles, Cooper card and field rings) | `--color-cooper-text` → `--color-text` |
+| Cooper chat fade (`patterns-cooper.css`) | transparent → `--color-cooper-insight-strong` |
+| Cooper avatar art (`data.css`) | `--color-cooper-art-light` → `-pink` → `-copper` → `-violet` |
+| Card sheen (canvas node cards on hover / drag) | `--color-background-sheen-from` → `--color-background-sheen-to` |
+| Avatar rim | `--color-background-sheen` → `--color-background-transparent` |
+| Avatar loading | `--color-background-neutral-strong` → `--color-background-neutral-stronger` |
+| File tile art (`activity.css`) | `--color-background-accent-purple-glow` → transparent, over `--color-background-neutral` |
+| Command list primary card stroke (`HomeRowCard`) | `--color-border-on-solid` → `--color-cooper-border` |
+| Empty and status state media (`states.css`) | `--color-background-accent-grey-strong` → `--color-background-transparent`; success / warning: transparent → `--color-background-accent-dark-green-strong` / `-dark-amber-strong` |
+| Circular menu sector (`extras.css`) | `--color-background-accent-purple-strong` → `--color-background-accent-purple` |
+| Cooper progress text shimmer | `--color-text-softer` → `--color-text` → `--color-text-softer` |
+| Area chart fill | the series colour, 45% → 0 |
