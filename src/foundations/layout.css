@@ -10,8 +10,8 @@
      lg     1440–1919     12          24            20   (review: 24 felt too big)
      xl     1920+         12          32            32
 
-   Content is capped at --layout-max-content-width (1600) and centred (rule 3.15). The wide token (2240) is unused
-   and undecided (guide/rules.md §15 Open). CSS can't read custom properties in @media, so the
+   Content is capped at --layout-max-content-width (1600) and centred (rule 3.15); wide pages (.ifs-page--wide, data screens)
+   use --layout-max-content-width-wide (2240; rule 3.15, 2.0.7). CSS can't read custom properties in @media, so the
    --bp-* tokens are for JS and docs and the media queries repeat the numbers.
    ========================================================================== */
 :root{
@@ -70,7 +70,8 @@
      modal                 440 / 600                     --layout-modal-width-m / -l
      popover               320                           --layout-popover-width
    Docked panels sit flush against the content-area edge. Floating panels on a map sit in slots (below). */
-:root{--region-panel:var(--layout-panel-width);--region-panel-l:var(--layout-modal-width-l)}
+:root{--layout-large-panel-width:37.5rem; /* 600: Figma layout/large-panel-width (Study) */
+  --region-panel:var(--layout-panel-width);--region-panel-l:var(--layout-large-panel-width)}
 
 /* ---------- Map slots (2.0.3, Nov 19): one panel per side, bars between them, nothing overlaps ----------
    On the map container (.ifs-slots). Agreed rules: one panel per side (opening another replaces it), centre bars between the

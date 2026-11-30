@@ -583,7 +583,8 @@ measure/type	(type size h1)	--type-h1	font/size/h1	--font-size-h1	CSS rename		0	
 measure/type	(type size display-s)	--type-display-s	font/size/display-s	--font-size-display-s	CSS rename		0	size/line-height pair per density
 measure/type	(type size display-m)	--type-display-m	font/size/display-m	--font-size-display-m	CSS rename		0	size/line-height pair per density
 measure/type	(type size display-l)	--type-display-l	font/size/display-l	--font-size-display-l	CSS rename		0	size/line-height pair per density
-measure/type	(type size caption)	--type-caption	font/size/caption	--font-size-caption	CSS rename		0	retired: = font/size/s
+measure/type	(type size caption)	--type-caption	font/size/s	--font-size-s	CSS rename		0	retired: = font/size/s (Nov 30: points straight at --font-size-s)
+measure/type	font/size/caption	--font-size-caption	font/size/s	--font-size-s	CSS rename		0	retired: Caption = Small; moved from tokens.css to the old names (audit Nov 30)
 measure/type	control/height-s	--control-h-s	size/control-s	--size-control-s	rename		22	A1 ladder
 measure/type	control/height-m	--control-h-m	size/control-m	--size-control-m	rename		17	A1 ladder
 measure/type	control/height-l	--control-h-l	size/control-l	--size-control-l	rename		8	A1 ladder

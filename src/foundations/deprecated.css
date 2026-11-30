@@ -496,7 +496,8 @@
 --type-display-s:var(--font-size-display-s);
 --type-display-m:var(--font-size-display-m);
 --type-display-l:var(--font-size-display-l);
---type-caption:var(--font-size-caption);
+--type-caption:var(--font-size-s);
+--font-size-caption:var(--font-size-s);
 --control-h-s:var(--size-control-s);
 --control-h-m:var(--size-control-m);
 --control-h-l:var(--size-control-l);

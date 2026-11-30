@@ -133,7 +133,7 @@ Exceptions (H3 inside a container): the Trace report issue title (the issue is t
 | xl | 52 | 48 | 40 | `Select` XL trigger (its inner field fills it minus `--space-inset-nested`: 40 / 36 / 32), Cooper history search |
 
 Rows keep their own tokens: tabs `--size-tab-m` 40 / 36 / 32 and `--size-tab-l` 48 / 40 / 36; nav rows `--size-nav-row` 44 / 40 / 36; table rows and header (rule 3.7).
-3.6 **Fixed sizes (not on the ladder, the same in every density):** app chrome (nav bar 48, side nav, rail, Cooper button), avatars and media, chart and map geometry, calendar dates. Everything else with a height is on the ladder (rule 3.5) or a row token.
+3.6 **Fixed sizes (not on the ladder, the same in every density):** app chrome (nav bar 48, side nav, rail, Cooper button), avatars and media, chart and map geometry, calendar dates, the legacy `FileCard` (42). Everything else with a height is on the ladder (rule 3.5) or a row token.
 3.7 **Tables:** rows `--size-table-row` 64 / 52 / 40, content centred; header `--size-table-header` 40 / 32 / 24, text centred, no vertical padding; cells have no top/bottom padding; hairline row separators at most. One density per table. Every table, including ranked and approval-chain tables, sits in the one table card (`.ifs-table-card`, `--radius-card` 4, `--color-surface-secondary` fill).
 3.8 **Menus, dropdowns and popovers:** 4 (`--space-100`) from the trigger and 4 inside the list, every density; tooltips also sit 4 from their trigger. Item height = ladder m (large lists l, rule 3.5). `Menu` width s 200 (actions) or l 320 (items with descriptions).
 3.9 **Target size: nothing clickable is smaller than 24 × 24** (`--size-target-min`, WCAG 2.5.8):

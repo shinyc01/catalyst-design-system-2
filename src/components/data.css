@@ -28,9 +28,9 @@
 .ifs-badge--false{height:var(--size-20);padding:var(--space-100) var(--space-150);color:var(--color-text-soft);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
 .ifs-badge--loading{padding:0}
-.ifs-badge--loading.ifs-badge--l{width:var(--size-36);height:var(--size-28)}
-.ifs-badge--loading.ifs-badge--m{width:4.875rem;height:var(--size-24)}
-.ifs-badge--loading.ifs-badge--s{width:4.375rem;height:var(--size-20)}
+.ifs-badge--loading.ifs-badge--l{width:var(--size-36);height:var(--size-badge-l)}
+.ifs-badge--loading.ifs-badge--m{width:4.875rem;height:var(--size-badge-m)}
+.ifs-badge--loading.ifs-badge--s{width:4.375rem;height:var(--size-badge-s)} /* heights follow the badge sizes in every density (audit Nov 30) */
 .ifs-badge .ifs-status-indicator{width:var(--size-4);height:var(--size-4)}
 
 /* ================= StatusIndicator — status-indicator-atom (789:39211) ================= */
@@ -295,7 +295,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* table-filter-atom (1440:5932) */
 .ifs-table-filter{position:relative;flex:none} /* a standard ghost IconButton S (Nov 19); the applied dot sits on it */
 .ifs-table-filter--applied{color:var(--color-icon)}
-.ifs-table-filter--applied::after{content:"";position:absolute;right:1.5px;top:1.5px;width:3px;height:3px;border-radius:50%;background:var(--color-background-accent-purple-strong);box-shadow:0 0 0 var(--border-width-default) var(--color-surface-primary)} /* ltr: badge offset on icon art */
+.ifs-table-filter--applied::after{content:"";position:absolute;right:1.5px;top:1.5px;width:var(--size-3);height:var(--size-3);border-radius:50%;background:var(--color-background-accent-purple-strong);box-shadow:0 0 0 var(--border-width-default) var(--color-surface-primary)} /* ltr: badge offset on icon art; 1.5px is geometry (half a pixel step on the icon art, no token) */
 /* table-cell-atom (1440:5941) */
 .ifs-table__td{display:flex;align-items:center;gap:var(--space-200);min-width:0;box-sizing:border-box;padding:0 var(--space-table-x); /* no top/bottom padding: the row height sets it (Flexy, accepted Nov 19) */
   color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);font-variant-numeric:var(--font-numeric)} /* Body/M/regular */
