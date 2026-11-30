@@ -24,3 +24,10 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Circular menu sector (`extras.css`) | `--color-background-accent-purple-strong` → `--color-background-accent-purple` |
 | Cooper progress text shimmer | `--color-text-softer` → `--color-text` → `--color-text-softer` |
 | Area chart fill | the series colour, 45% → 0 |
+
+## Decisions Nov 30 where the kit and Figma differ
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Typography `Label/M/UPPER` (TP1, rule 2.3) | a style, still used (4,584 uses) | gone (no style, token or class) | keep it as a retired style until 3.0; mark it retired, never on new work |
+| Typography paragraph spacing (TP2, rule 2.13) | 8 on Body L / M / S and Label/S/medium | 0 (spacing tokens do it) | set paragraph spacing to 0 |

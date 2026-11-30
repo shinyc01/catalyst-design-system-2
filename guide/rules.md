@@ -61,7 +61,7 @@ Palettes, colour roles and their names: rule 11.6; contrast targets: rule 9.14; 
 | Label/S/medium (in-chart data labels only, rule 2.7, 10.11; 2.0.6; reference and Today labels are Body/S/regular) | Small | 500 | +0.1 |
 | Code/M/regular · Code/M/medium · Code/S/regular (mono) | Body · Body · Small | 400 · 500 · 400 | 0 |
 
-Retired classes still work and render as: Code regular / medium → Code/M; Label/M/semibold, Label/S/UPPER, Caption UPPER, Body/M/medium, Heading/H4/medium → Label/M/medium; Label/L/semibold → H4; Body/L/medium → Label/L/medium. Caption semibold UPPER, H3 uppercase, H4 upper, Label/L upper → Label/M/medium; `.t-display` → Display/M. Label/M/UPPER is removed (style, tokens and class).
+Retired classes still work and render as: Code regular / medium → Code/M; Label/M/semibold, Label/S/UPPER, Caption UPPER, Body/M/medium, Heading/H4/medium → Label/M/medium; Label/L/semibold → H4; Body/L/medium → Label/L/medium. Caption semibold UPPER, H3 uppercase, H4 upper, Label/L upper → Label/M/medium; `.t-display` → Display/M. Label/M/UPPER is gone from the code (no style tokens, no class, nothing uppercase but avatar initials and abbreviations); in Figma it stays as a retired style until 3.0, so old frames keep rendering: never apply it to new work (TP1, decided Nov 30).
 2.4 **Pick the style by role:**
 
 | Role | Style |

@@ -58,7 +58,7 @@
   --font-body-s-regular-weight:var(--font-weight-regular);--font-body-s-regular-tracking:var(--font-tracking-plus-01);
   --font-body-s-regular:var(--font-body-s-regular-weight) var(--font-size-s) var(--font-family-text);
 
-  /* Labels — names, key values, controls, sub-section titles. Label/M/UPPER removed in 2.0.3: nothing is uppercase except avatar initials and abbreviations */
+  /* Labels — names, key values, controls, sub-section titles. Label/M/UPPER removed from the code in 2.0.3 (a retired Figma style until 3.0, rule 2.3): nothing is uppercase except avatar initials and abbreviations */
   --font-label-l-medium-weight:var(--font-weight-medium);--font-label-l-medium-tracking:var(--font-tracking-minus-015);
   --font-label-l-medium:var(--font-label-l-medium-weight) var(--font-size-l) var(--font-family-text);
   --font-label-m-medium-weight:var(--font-weight-medium);--font-label-m-medium-tracking:var(--font-tracking-0);
