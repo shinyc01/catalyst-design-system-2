@@ -57,7 +57,9 @@
 .ifs-field--area .ifs-field__control:focus-within{--ring:var(--focus-ring)}
 /* Error */
 .ifs-field--error .ifs-field__control,.ifs-field--error .ifs-field__control:hover{--fill:var(--color-background-input);--border:var(--color-border-danger)}
-.ifs-field--error .ifs-field__desc{color:var(--color-text-danger)}
+.ifs-field--error .ifs-field__desc{display:flex;align-items:flex-start;gap:var(--space-100);color:var(--color-text-danger)}
+/* IS-6 (Nov 30): the danger icon (16) before the error message, centred on its first line (rules 7.1, 9.3, 9.14) */
+.ifs-field__error-icon{flex:none;margin-block:calc((1lh - var(--size-16)) / 2)}
 /* Disabled */
 .ifs-field--disabled .ifs-field__label,.ifs-field--disabled:hover .ifs-field__label{color:var(--color-text-disabled)}
 .ifs-field--disabled .ifs-field__control,.ifs-field--disabled .ifs-field__control:hover{--fill:var(--color-background-neutral-softer);--border:var(--color-border-input-disabled);cursor:not-allowed;color:var(--color-icon-disabled)}
@@ -76,10 +78,8 @@
 .ifs-field--cooper.ifs-field--m .ifs-field__control{--ring:0 0 0 var(--border-width-default) var(--color-ring-gap)}
 .ifs-field--cooper.ifs-field--m .ifs-field__control::after{inset:calc(-1 * var(--size-2));padding:var(--border-width-default);border-radius:calc(var(--radius-control) + var(--size-2))}
 /* Cooper, focus (S1): the gradient ring stays; the focus ring (--focus-ring widths and colours) is drawn just outside it */
-.ifs-field--cooper .ifs-field__control:focus-within{--ring:0 0 0 var(--border-width-selected) var(--color-ring-gap),
-  0 0 0 calc(var(--border-width-emphasis) + var(--border-width-selected)) var(--color-focus-inner),0 0 0 calc(var(--border-width-emphasis) + var(--border-width-emphasis)) var(--color-focus-outer)}
-.ifs-field--cooper.ifs-field--m .ifs-field__control:focus-within{--ring:0 0 0 var(--border-width-default) var(--color-ring-gap),
-  0 0 0 calc(2 * var(--border-width-default) + var(--border-width-selected)) var(--color-focus-inner),0 0 0 calc(2 * var(--border-width-default) + var(--border-width-emphasis)) var(--color-focus-outer)}
+.ifs-field--cooper .ifs-field__control:focus-within{--ring:0 0 0 var(--border-width-selected) var(--color-ring-gap),var(--focus-ring-offset)} /* IP4: outside the 4 px Cooper ring */
+.ifs-field--cooper.ifs-field--m .ifs-field__control:focus-within{--ring:0 0 0 var(--border-width-default) var(--color-ring-gap),var(--focus-ring-offset-s)} /* IP4: outside the 2 px M ring */
 
 /* ---------- Search ---------- */
 .ifs-search{

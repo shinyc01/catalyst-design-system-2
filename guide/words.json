@@ -269,7 +269,7 @@
         "OpEx",
         "capital costs (in labels)"
       ],
-      "notes": "\"capex\" in running text, \"Capex\" to start a label. Demo measure names keep their source spelling.",
+      "notes": "\"capex\" in running text, \"Capex\" to start a label. Names people entered keep their spelling (rule 8.9).",
       "rule": "8.9",
       "confirmed": true
     },

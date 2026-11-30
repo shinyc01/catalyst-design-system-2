@@ -162,11 +162,11 @@ function Snackbar({ title, children, secondaryAction, primaryAction, onClose, sh
 // - with an action (Undo …): shown at least 10 s (TOAST_ACTION_MIN, or `duration` when longer); after that it never closes on time alone: it
 //   closes on the user's next command elsewhere (a click on a control, an edit, a navigation; IFS.toast.command() for app-level ones). While
 //   the user does nothing it stays. Moving focus, Tab, F6, scrolling and clicks on empty space are not commands.
-// - without an action: closes after `duration`, kept within 5–7 s (default 6 s).
+// - without an action: closes after `duration`, kept within 5–7 s (default 5 s; #26, decided Nov 30, was 6).
 // - hover or keyboard focus holds either kind; `duration: 0` = sticky. One action snackbar at a time: a new one replaces the previous (its
 //   action stays reachable through the screen's own undo, e.g. Ctrl+Z / history).
 const TOAST_ACTION_MIN = 10000; // ms, G5: the guaranteed time an action snackbar stays
-const TOAST_INFO = 6000, TOAST_INFO_MIN = 5000, TOAST_INFO_MAX = 7000; // ms, G5: a snackbar without an action (5–7 s, default 6)
+const TOAST_INFO = 5000, TOAST_INFO_MIN = 5000, TOAST_INFO_MAX = 7000; // ms, G5: a snackbar without an action (5–7 s, default 5 since Nov 30, #26)
 const surfToasts = { list: [], subs: new Set(), seq: 0 };
 const surfToastEmit = () => surfToasts.subs.forEach(f => f(surfToasts.list));
 // M3: a dismissed snackbar fades and slides 16 out to the end side in 50 (.is-leaving), then leaves the stack.

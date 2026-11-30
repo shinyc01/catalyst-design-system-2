@@ -292,7 +292,7 @@ Use: Rule 14.12.
 
 ### snackbar-organism · `Snackbar`
 Use: Rule 14.12; show one with `IFS.toast`. Placement: the one top-end stack, rule 4.2 (one page margin in, below the header, 8 apart, newest on top).
-Timing (rule 14.12, G5): with an action at least 10 s, then until the user's next command elsewhere; without one 6 s; hover and focus hold it; one action snackbar at a time. A pattern that renders its own Snackbar uses `IFS.useSnackbarTiming({ action, duration, onClose })`. No live role of its own: `IFS.toast` announces it (rule 9.19).
+Timing (rule 14.12, G5): with an action at least 10 s, then until the user's next command elsewhere (a click on a control, an edit, a navigation); without one 5 s by default (5–7 s); hover and focus hold it; one action snackbar at a time. A pattern that renders its own Snackbar uses `IFS.useSnackbarTiming({ action, duration, onClose })`. No live role of its own: `IFS.toast` announces it (rule 9.19).
 Motion: slides in 16 from the end side over 100; closes with a fade and 16 back to the end side in 50 (rule 5.1).
 
 ## Surfaces

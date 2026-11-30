@@ -76,7 +76,7 @@ function useSelectField({ size, label, description, error, required, disabled, a
     <div className={cx('ifs-field', 'ifs-field--select', `ifs-field--${size === 'xl' ? 'l' : size}`, error && 'ifs-field--error', disabled && 'ifs-field--disabled', className)} style={style}>
       {showLabel && <div className="ifs-field__title"><span className="ifs-field__label" id={labelId} onClick={focus}>{label}{required && <IFS.RequiredMark />}</span></div>}
       {root}
-      {showDesc && <p className="ifs-field__desc" id={descId}>{msg}</p>}
+      {showDesc && <p className="ifs-field__desc" id={descId}>{error && <IFS.FieldErrorIcon />}{msg}</p>}
     </div>);
   return { aria, wrap, rootClass: shell ? undefined : className, rootStyle: shell ? undefined : style };
 }

@@ -111,6 +111,10 @@
    clipped lists and scroll areas. The ring never transitions; forced colours get an outline (components/_core.css). */
 --focus-ring:0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer);
 --focus-ring-inset:inset 0 0 0 var(--border-width-200) var(--color-focus-outer);
+/* IP4 (Nov 30; rule 7.3): the same ring drawn outside another ring, so no component writes it out: -offset outside a 4 px ring (the Cooper
+   field L and the Cooper comment composer: gap 4–6, blue 6–8), -offset-s outside a 2 px one (the Cooper field M: 2–4, 4–6) */
+--focus-ring-offset:0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer);
+--focus-ring-offset-s:0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-200) + var(--border-width-400)) var(--color-focus-outer);
 /* Fills: neutral (softer · soft · base · strong · stronger), status and accent (soft · base · strong), purpose roles */
 --color-background-neutral-soft:var(--palette-white-alpha-10);
 --color-background-neutral:var(--palette-white-alpha-15);

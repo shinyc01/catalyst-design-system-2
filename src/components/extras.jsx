@@ -301,7 +301,7 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
         </div>
         {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
-      {msg != null && <p className="ifs-field__desc" id={`${fid}-desc`}>{msg}</p>}
+      {msg != null && <p className="ifs-field__desc" id={`${fid}-desc`}>{error && <IFS.FieldErrorIcon />}{msg}</p>}
     </div>
   );
 }

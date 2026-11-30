@@ -12,6 +12,10 @@ function useFormsValue(value, defaultValue, onChange) {
   return [current, set];
 }
 
+// IS-6 (Nov 30; rules 7.1, 9.3, 9.14): a field error shows the danger icon (status-error-filled, 16) before its message, never colour
+// alone. Decorative (aria-hidden): the message is the text. Shared by the field shells (TextField, TextArea, the select family, PhoneField).
+function FieldErrorIcon() { return <IFS.Icon name="status-error-filled" size={16} className="ifs-field__error-icon" />; }
+
 // The required marker (rule 14.4, decided Nov 26): an asterisk the component draws after the label, never typed into the label text.
 // Hidden from screen readers, which hear "required" from the control's native `required` / `aria-required`.
 function RequiredMark() { return <span className="ifs-field__required" aria-hidden="true">*</span>; }
@@ -29,7 +33,7 @@ function FormsFieldShell({ kind, size, label, hint, description, error, disabled
         </div>
       )}
       {children}
-      {msg != null && <p className="ifs-field__desc" id={`${id}-desc`}>{msg}</p>}
+      {msg != null && <p className="ifs-field__desc" id={`${id}-desc`}>{error && <FieldErrorIcon />}{msg}</p>}
     </div>
   );
 }
@@ -200,5 +204,5 @@ function Switch({ size = 'm', checked, defaultChecked = false, onChange, disable
   );
 }
 
-Object.assign(IFS, { RequiredMark, TextField, TextArea, Search, Checkbox, Radio, RadioGroup, Switch });
-export { RequiredMark, TextField, TextArea, Search, Checkbox, Radio, RadioGroup, Switch };
+Object.assign(IFS, { RequiredMark, FieldErrorIcon, TextField, TextArea, Search, Checkbox, Radio, RadioGroup, Switch });
+export { RequiredMark, FieldErrorIcon, TextField, TextArea, Search, Checkbox, Radio, RadioGroup, Switch };

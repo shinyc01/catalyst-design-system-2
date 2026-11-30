@@ -115,12 +115,11 @@
 .ifs-composer--multi .ifs-composer__input{margin:0}
 .ifs-composer--multi .ifs-composer__inner > .ifs-composer__buttons{justify-content:flex-end;padding:var(--space-200)}
 /* Cooper mode, not focus: white-base fill, 1px ring-gap (B1: Figma 1.5 snaps to 1) + 3px gradient ring (cooper text → white). Attribution only. */
-/* T3-5 (Nov 26): the 200 / 300 / 400 widths below are ring geometry (the Cooper ring and the --focus-ring layers drawn outside it), not
-   strokes, so they stay on the width steps; no stroke role fits them. */
+/* T3-5 (Nov 26): the 300 width below is ring geometry (the Cooper ring), not a stroke, so it stays on the width step; no stroke role fits it.
+   The focus ring outside it is --focus-ring-offset (IP4, Nov 30). */
 .ifs-composer--cooper{--cooper-ring-out:calc(var(--border-width-default) + var(--border-width-300));background:var(--color-background-accent-white-soft);box-shadow:0 0 0 var(--border-width-default) var(--color-ring-gap)}
 /* Cooper mode, focus (S1): the gradient ring stays; the focus ring (--focus-ring widths and colours) is drawn just outside it */
-.ifs-composer--cooper:focus-within{box-shadow:0 0 0 var(--border-width-default) var(--color-ring-gap),
-  0 0 0 calc(var(--cooper-ring-out) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--cooper-ring-out) + var(--border-width-400)) var(--color-focus-outer)}
+.ifs-composer--cooper:focus-within{box-shadow:0 0 0 var(--border-width-default) var(--color-ring-gap),var(--focus-ring-offset)} /* IP4: outside the 4 px Cooper ring (--cooper-ring-out) */
 .ifs-composer--cooper::after{content:"";position:absolute;inset:calc(-1 * var(--cooper-ring-out));padding:var(--border-width-300);border-radius:inherit;pointer-events:none;
   background:linear-gradient(225deg,var(--color-cooper-text),var(--color-text));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
