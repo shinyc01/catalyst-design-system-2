@@ -85,15 +85,17 @@
 --color-border-danger:var(--palette-danger-500);
 --color-border-warning:var(--palette-warning-500);
 --color-border-accent-grey:var(--palette-grey-1000);
+--color-border-accent-blue:var(--palette-info-500); /* Nov 30: was the held --border-blue */
 --color-border-selected:var(--palette-core-1000);
 --color-border-transparent:var(--palette-white-alpha-0);
 --color-border-softer:var(--palette-white-alpha-5);
 --color-border-input:var(--palette-white-alpha-10);
---color-border-input-hover:var(--palette-white-alpha-20);
+--color-border-input-hover:var(--palette-white-alpha-40); /* Nov 30: 20 → 40, so hover reads apart from the rest border */
 --color-border-input-focus:var(--palette-white-alpha-55);
 --color-border-input-disabled:var(--palette-white-alpha-5);
 --color-border-input-strong:var(--palette-white-alpha-30); /* G2 C3 (Nov 25): the field's bottom line */
 --color-border-input-strong-hover:var(--palette-white-alpha-40);
+--color-border-control-pressed:var(--palette-white-alpha-15); /* Nov 30: checkbox and radio off, pressed (was two held names) */
 --color-border-control:var(--palette-white-alpha-60);
 --color-border-control-hover:var(--palette-white-alpha-85); /* S2 (Nov 24): checkbox and radio off border hover (was border-strong 40, which dimmed it); no white-alpha-80 primitive, so 85 */
 --color-border-selected-hover:var(--palette-white-alpha-75); /* S2 (Nov 24): was 85, moves with neutral-stronger-hover (radio on) */
@@ -266,11 +268,9 @@
 --color-cooper-art-light:var(--palette-core-1000);--color-cooper-art-pink:var(--palette-cooper-art-pink);--color-cooper-art-copper:var(--palette-cooper-art-copper);--color-cooper-art-violet:var(--palette-cooper-art-violet); /* Cooper avatar artwork */
 
 /* Held (Nov 23): these colours would change a Dark value if folded onto a role; they keep their names and values until the phase 2 component review
-   (values read the same primitives, so nothing changes). The three circular-button fills left with CircularButton D3 (2.0.7): they are
+   (values read the same primitives, so nothing changes). --border-blue and the checkbox and radio off pressed borders left the list Nov 30
+   (--color-border-accent-blue, --color-border-control-pressed; the old names are deprecated aliases until 3.0). The three circular-button fills left with CircularButton D3 (2.0.7): they are
    deprecated aliases of --color-background-neutral-strong / -strong-hover / --color-state-pressed until 3.0 (deprecated.css, T2-4). */
---border-blue:var(--palette-info-500);
---element-checkbox-off-border-pressed:var(--palette-white-alpha-15);
---element-radiobutton-off-border-pressed:var(--palette-white-alpha-15);
 --white-500:var(--palette-white-alpha-50);
 --white-alpha-50:var(--palette-white-alpha-50);
 

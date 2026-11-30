@@ -52,7 +52,7 @@ colour	border/black	--border-black	color/border/on-solid-dark	--color-border-on-
 colour	border/accent-cooper	--border-accent-cooper	color/cooper/border	--color-cooper-border	rename	same	3	
 colour	border/accent-purple	--border-accent-purple	color/border/accent/purple	--color-border-accent-purple	rename	same	3	
 colour	border/info	--border-info	color/border/info	--color-border-info	rename (type word)	same	0	
-colour	border/blue	--border-blue	border/blue	--border-blue	held (unchanged)	would change Dark: see RENAME-MAP §4	0	held for the values / states round
+colour	border/blue	--border-blue	color/border/accent/blue	--color-border-accent-blue	rename (Nov 30)	same	0	new role, same value (Flexy, Nov 30)
 colour	border/success	--border-success	color/border/success	--color-border-success	rename (type word)	same	0	
 colour	border/danger	--border-danger	color/border/danger	--color-border-danger	rename (type word)	same	1	
 colour	border/warning	--border-warning	color/border/warning	--color-border-warning	rename (type word)	same	0	
@@ -163,7 +163,7 @@ colour	element/toggle/off/fill/pressed	--element-toggle-off-fill-pressed	color/b
 colour	element/toggle/off/fill/disabled	--element-toggle-off-fill-disabled	color/background/neutral/softer	--color-background-neutral-softer	merge	same	1	LIGHT DIFFERS: rgba(0,0,0,0.05) (group rgba(0,0,0,0.1), role rgba(80,66,125,0.1)) S2 Nov 24: role swap
 colour	element/checkbox/off/border/default	--element-checkbox-off-border-default	color/border/control	--color-border-control	merge	same	3	
 colour	element/checkbox/off/border/hover	--element-checkbox-off-border-hover	color/border/control-hover	--color-border-control-hover	merge	same	2	S2 Nov 24: role swap
-colour	element/checkbox/off/border/pressed	--element-checkbox-off-border-pressed	element/checkbox/off/border/pressed	--element-checkbox-off-border-pressed	held (unchanged)	would change Dark: see RENAME-MAP §4	1	held for the values / states round
+colour	element/checkbox/off/border/pressed	--element-checkbox-off-border-pressed	color/border/control/pressed	--color-border-control-pressed	merge (Nov 30)	same	1	checkbox and radio share one role (Flexy, Nov 30)
 colour	element/checkbox/off/border/disabled	--element-checkbox-off-border-disabled	color/border/soft	--color-border-soft	merge	same	2	
 colour	element/checkbox/on/fill/default	--element-checkbox-on-fill-default	color/background/neutral/stronger	--color-background-neutral-stronger	merge	same	3	
 colour	element/checkbox/on/fill/hover	--element-checkbox-on-fill-hover	color/background/neutral/stronger/hover	--color-background-neutral-stronger-hover	merge	same	2	
@@ -179,7 +179,7 @@ colour	element/toggle/on/fill/pressed	--element-toggle-on-fill-pressed	color/bac
 colour	element/toggle/on/fill/disabled	--element-toggle-on-fill-disabled	color/background/neutral/soft	--color-background-neutral-soft	merge	same	1	
 colour	element/radiobutton/off/border/default	--element-radiobutton-off-border-default	color/border/control	--color-border-control	merge	same	1	
 colour	element/radiobutton/off/border/hover	--element-radiobutton-off-border-hover	color/border/control-hover	--color-border-control-hover	merge	same	1	S2 Nov 24: role swap
-colour	element/radiobutton/off/border/pressed	--element-radiobutton-off-border-pressed	element/radiobutton/off/border/pressed	--element-radiobutton-off-border-pressed	held (unchanged)	would change Dark: see RENAME-MAP §4	1	held for the values / states round
+colour	element/radiobutton/off/border/pressed	--element-radiobutton-off-border-pressed	color/border/control/pressed	--color-border-control-pressed	merge (Nov 30)	same	1	checkbox and radio share one role (Flexy, Nov 30)
 colour	element/radiobutton/off/border/disabled	--element-radiobutton-off-border-disabled	color/border/soft	--color-border-soft	merge	same	1	S2 Nov 24: role swap
 colour	element/radiobutton/on/fill/default	--element-radiobutton-on-fill-default	color/background/neutral/stronger	--color-background-neutral-stronger	merge	same	1	
 colour	element/radiobutton/on/fill/hover	--element-radiobutton-on-fill-hover	color/background/neutral/stronger/hover	--color-background-neutral-stronger-hover	merge	same	1	
