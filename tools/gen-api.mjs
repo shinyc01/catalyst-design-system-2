@@ -123,7 +123,7 @@ const allClasses = [...css.matchAll(/^\.((?:t|fx)-[a-z0-9-]+)\{[^\n]*/gm)];
 // a class with "/* deprecated: … */" on its line (SP5, Nov 30) is listed with the old names
 const classes = allClasses.filter(m => !/\/\* deprecated: /.test(m[0])).map(m => `.${m[1]}`);
 const depClasses = allClasses.filter(m => /\/\* deprecated: /.test(m[0])).map(m => `.${m[1]} (${m[0].match(/\/\* deprecated: ([^*]*)\*\//)[1].trim()})`);
-const depPairs = customProps(readFileSync(join(fdir, 'deprecated.css'), 'utf8')).map(d => [d.name, (d.value.match(/^var\((--[a-z0-9-]+)\)$/) || [])[1]]).filter(d => d[1]);
+const depPairs = [...new Map(customProps(readFileSync(join(fdir, 'deprecated.css'), 'utf8')).map(d => [d.name, (d.value.match(/^var\((--[a-z0-9-]+)\)$/) || [])[1]]).filter(d => d[1]))]; // one line per old name (--page-gap is declared in two scopes, TK-2)
 const depMap = new Map(depPairs);
 const finalOf = n => { const seen = new Set(); while (depMap.has(n) && !seen.has(n)) { seen.add(n); n = depMap.get(n); } return n; }; // never point at another old name
 const deprecated = [...depPairs.map(([a, b]) => `${a} → ${finalOf(b)}`), ...[...inPlaceDep].map(([a, why]) => `${a} (${why})`), ...depClasses];
