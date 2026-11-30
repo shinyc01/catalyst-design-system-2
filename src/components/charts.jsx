@@ -134,6 +134,23 @@ function useBox(fixedH) {
   return [ref, box];
 }
 
+// The chart card's outer width and its content width (inside the inset), for layout fallbacks that depend on the card, not the plot (DV-N2).
+function useCardWidth(ref) {
+  const [w, setW] = React.useState({ outer: 0, content: 0 });
+  React.useLayoutEffect(() => {
+    const card = ref.current && ref.current.closest('.ifs-dv-card');
+    if (!card) return undefined;
+    const read = () => { const cs = getComputedStyle(card), outer = card.getBoundingClientRect().width;
+      const content = card.clientWidth - (parseFloat(cs.paddingInlineStart) || 0) - (parseFloat(cs.paddingInlineEnd) || 0);
+      setW(o => (o.outer === outer && o.content === content ? o : { outer, content })); };
+    read();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(read); ro.observe(card);
+    return () => ro.disconnect();
+  }, []);
+  return w;
+}
+
 let dvUid = 0;
 const useUid = p => { const r = React.useRef(null); if (r.current == null) r.current = `${p}-${++dvUid}`; return r.current; };
 
@@ -204,7 +221,7 @@ function DataVizGroupedBar({ type = 'horizontal', progress = false, values = [],
 }
 
 // Figma: line-atom (4440:32650)
-// Props: dashed (3/5 dash — median, reference lines; what a dash means on a data line is still open, rule 10.13), orientation horizontal|vertical. Fills its parent's width (or height).
+// Props: dashed (3/5 dash — median, reference lines; a dash on a data line is the person's choice, never a meaning the kit assigns, rule 10.13), orientation horizontal|vertical. Fills its parent's width (or height).
 function DataVizLine({ dashed = false, orientation = 'horizontal', className, ...rest }) {
   return <span role="presentation" className={IFS.cx('ifs-dv-line', `ifs-dv-line--${orientation}`, dashed && 'ifs-dv-line--dashed', className)} {...rest} />;
 }
@@ -381,7 +398,8 @@ const VIEW_OPTIONS = [{ value: 'chart', icon: 'chart', label: 'Chart' }, { value
 // (onEditWithCooper; false hides it; inside ⋯ on cards under 416 px), ⋯ (Move, then menuItems), actions] · Chart / Table switch (icon-only
 // SegmentedControl M, when onViewChange is set; `view` = 'chart' | 'table') · Evidence button (onCooper; always visible). A chart's own
 // control (header.segments, e.g. Year / Quarter) stays first. description = screen-reader text for the chart (aria-describedby; also at the
-// top of the table view); never shown on the card (showing it is a user setting, USER-SETTINGS row 11, open).
+// top of the table view); never shown on the card (WCAG 1.1.1 is met by it and the table view; the visible "show descriptions" setting was
+// removed Nov 30).
 // movable (default true): drag from the header and keyboard move (Space / arrows / Space / Esc; useCardMove), with onMove, onMoveEnd,
 // onDragEnd. menuItems = the screen's real extra ⋯ items (Menu items: download, full screen, remove from dashboard …).
 // hideControls hides the switch and Evidence (no data to switch or explain: loading, empty, error, no results; D9).
@@ -546,14 +564,18 @@ function ChartTip({ anchor, box, tip, plotRef }) {
     const endX = anchor.x1 + TIP_GAP, startX = anchor.x0 - TIP_GAP - w;
     const fitsEnd = endX + w <= box.w, fitsStart = startX >= 0;
     let left;
-    if (rtl) left = fitsStart ? startX : fitsEnd ? endX : (anchor.x0 > box.w - anchor.x1 ? startX : endX);
-    else left = fitsEnd ? endX : fitsStart ? startX : (box.w - anchor.x1 >= anchor.x0 ? endX : startX);
+    // DV-N2 (Nov 30, rule 10.6): when neither side has room (a narrow card, ~240), the tooltip sits above the mark, centred on it, so it
+    // is never over the mark
+    const above = !fitsEnd && !fitsStart;
+    if (above) left = (anchor.x0 + anchor.x1) / 2 - w / 2;
+    else if (rtl) left = fitsStart ? startX : endX;
+    else left = fitsEnd ? endX : startX;
     // kept inside the card (the plot may be shorter than a tooltip with many rows)
     const plot = plotRef && plotRef.current, card = plot && plot.closest('.ifs-dv-card');
     const pr = plot && plot.getBoundingClientRect(), cr = card && card.getBoundingClientRect();
     const minTop = cr ? Math.min(0, cr.top - pr.top + TIP_GAP) : 0, maxTop = (cr ? cr.bottom - pr.top - TIP_GAP : box.h) - h;
-    const top = Math.max(minTop, Math.min(anchor.y - TIP_GAP, maxTop));
-    // when neither side has room (a narrow card), it still stays inside the card (rule 10.6), so the page never scrolls sideways
+    const top = Math.max(minTop, Math.min(above ? anchor.y - TIP_GAP - h : anchor.y - TIP_GAP, maxTop));
+    // and inside the card sideways (rule 10.6), so the page never scrolls sideways
     if (cr) left = Math.max(cr.left - pr.left + TIP_GAP, Math.min(left, cr.right - pr.left - TIP_GAP - w));
     // and inside the window (audit run 2 L1: at 200% text the card can be wider than the viewport)
     if (pr && typeof document !== 'undefined') { const vw = document.documentElement.clientWidth;
@@ -902,11 +924,13 @@ function todayOf(data, forecastFrom) {
 // The words are props (rule 11.8, whole strings for translation): actualLabel ('Actual'), todayLabel ('Today') and actualSuffix ('(actual)',
 // the table and screen-reader mark on past rows) on ColumnChart, LineChart and AreaChart.
 // The actual zone and the Today line. x = the Today line's x; top = the top of the label row (the zone reaches up behind "Actual").
-function ActualZone({ L, x, top, measure, lineH, label = 'Actual', todayLabel = 'Today' }) {
+// DV-N2 (Nov 30, rule 10.13): when the zone is too narrow for "Actual" beside "Today", the label is dropped (the tooltip and table still
+// say Actual); it never drops into the plot.
+function ActualZone({ L, x, top, measure, label = 'Actual', todayLabel = 'Today' }) {
   const todayHalf = measure(todayLabel) / 2, fits = measure(label) + 8 <= x - todayHalf - 4 - L.x0;
   return <g aria-hidden="true">
     <rect x={L.x0} y={top} width={Math.max(0, x - L.x0)} height={Math.max(0, L.yB - top)} className="ifs-chart__actual-zone" />
-    <text x={L.x0 + 4} y={fits ? L.yT - 6 : L.yT + lineH} className="ifs-chart__ref-label">{label}</text>
+    {fits && <text x={L.x0 + 4} y={L.yT - 6} className="ifs-chart__ref-label">{label}</text>}
   </g>;
 }
 function TodayLine({ L, x, label = 'Today' }) {
@@ -965,7 +989,7 @@ function ColumnChart(props) {
     <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length}>
       <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick}
         describe={i => `${data[i].label}${suffix(i)}: ${format(data[i].value)}${planOf(data[i]) != null ? `, ${planLabel} ${format(planOf(data[i]))}` : ''}`}>
-        {split && <ActualZone L={L} x={todayX} top={L.yT - padT} measure={p.measure} lineH={lineH} label={actualLabel} todayLabel={todayLabel} />}
+        {split && <ActualZone L={L} x={todayX} top={L.yT - padT} measure={p.measure} label={actualLabel} todayLabel={todayLabel} />}
         <YAxis L={L} ticks={ticks} format={format} />
         {data.map((d, i) => {
           const y0 = L.y(0), y1 = L.y(d.value), on = p.active === i, pv = planOf(d);
@@ -1068,39 +1092,56 @@ const warnOnce = (k, msg) => { if (!dvWarned.has(k)) { dvWarned.add(k); if (type
 // Props: data = [{ label, [series.key]: number, reference?, delta?, details? }], series = [{ key, label, color? }] (every series is drawn
 // (item 7, Nov 25); 4 or fewer read best: guidance, not a cap; a stacked column or small multiples when there are many), referenceKey (default 'reference') +
 // referenceLabel, references = [{ value, label }] (rule 10.13), format, tooltip, valueTicks. + shell props. Bars stay at least 4 px wide with the 1 px card-colour gap (D8).
+// DV-N1 (Nov 30, rule 10.13; off unless the screen sets them): forecastFrom = the last actual point (an index or a label), as ColumnChart: a
+// "Today" line after that group and a faint "Actual" zone behind the past groups (only with groups on both sides); the tooltip says "Actual"
+// and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix). plan: <number> on a datum = the plan, one short line
+// across the whole group in the strong neutral (3 px, a little wider than the group; "Plan" in the legend, tooltip and table; planLabel).
 function GroupedColumnChart(props) {
-  const { data = [], referenceKey = 'reference', referenceLabel = 'Peer median', format = defaultFormat, tooltip, valueTicks } = props;
+  const { data = [], referenceKey = 'reference', referenceLabel = 'Peer median', planLabel = 'Plan', format = defaultFormat, tooltip, valueTicks, forecastFrom,
+    actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)' } = props;
   const all = props.series || [];
   const series = all; // item 7 (Nov 25): every series and group is drawn; 4 series is guidance, not a cap
   const p = usePlot(props);
   const hasRef = data.some(d => d[referenceKey] != null);
+  const hasPlan = data.some(d => planOf(d) != null);
   const refs = refList(props.references);
-  const vals = finite([...data.flatMap(d => [...series.map(s => valOf(d, s)), d[referenceKey]]), ...refs.map(r => Number(r.value))]);
+  const fi = forecastFrom != null ? todayOf(data, forecastFrom) : null;
+  const split = fi != null && fi < data.length - 1; // the Today line and the zone need past and future groups
+  const isAct = i => fi != null && i <= fi;
+  const suffix = i => (isAct(i) ? ` ${actualSuffix}` : '');
+  const padT = split ? Math.round(p.px * 1.34) : 0; // room for "Today" and "Actual" above the plot
+  const vals = finite([...data.flatMap(d => [...series.map(s => valOf(d, s)), d[referenceKey], planOf(d)]), ...refs.map(r => Number(r.value))]);
   const ticks = scaleTicks(Math.min(0, ...vals), Math.max(0, ...vals), valueTicks);
-  const L0 = catLayout(p, data.length, ticks, format);
+  const L0 = catLayout(p, data.length, ticks, format, 0, padT);
   const k = Math.max(1, series.length);
   // bars keep --size-data-viz-bar-min and groups --size-data-viz-group-gap-min; when that doesn't fit, the plot scrolls sideways
   const groupMin = k * p.barMin + (k - 1) * GAP_MARK, need = data.length * (groupMin + p.groupGap);
   const scrolls = need > L0.x1 - L0.x0 + 1;
-  const L = scrolls ? catLayout({ ...p, W: L0.x0 + need + 4 }, data.length, ticks, format) : L0;
+  const L = scrolls ? catLayout({ ...p, W: L0.x0 + need + 4 }, data.length, ticks, format, 0, padT) : L0;
   const gw = Math.max(groupMin, Math.min(L.band * 0.69, k * 56, L.band - p.groupGap));
   const bw = Math.max(p.barMin, (gw - GAP_MARK * (k - 1)) / k);
   const sx = x => x - (scrolls ? p.sl : 0); // content x → plot x
   const legend = { active: p.series, onActive: p.setSeries,
-    items: [...series.map((s, i) => ({ key: s.key, label: s.label, color: s.color ?? i + 1 })), hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, ...refLegend(refs)] };
-  const table = seriesTable(data, all, format, [...(hasRef ? [{ key: referenceKey, label: referenceLabel }] : []), ...refColumns(refs, format)]);
+    items: [...series.map((s, i) => ({ key: s.key, label: s.label, color: s.color ?? i + 1 })), hasPlan && { label: planLabel, color: PLAN_INK, shape: 'line' }, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, ...refLegend(refs)] };
+  const table = seriesTable(data.map((d, i) => (isAct(i) ? { ...d, label: `${d.label}${suffix(i)}` } : d)), all, format, [...(hasPlan ? [{ key: '__plan', label: planLabel, value: d => (planOf(d) != null ? format(planOf(d)) : IFS.format.empty()) }] : []),
+    ...(hasRef ? [{ key: referenceKey, label: referenceLabel }] : []), ...refColumns(refs, format)]);
   const shown = catShown(data.map(d => d.label), L.band, p.measure);
   const a = p.active != null ? data[p.active] : null;
-  const top = a ? Math.max(0, ...finite(series.map(s => valOf(a, s)))) : 0;
+  const top = a ? Math.max(0, ...finite([...series.map(s => valOf(a, s)), planOf(a)])) : 0;
+  const po = a && planOf(a) != null ? PLAN_OVER : 0;
   const tf = tipFormat(props, format);
-  const tip = a && { anchor: { x0: sx(L.cx(p.active) - gw / 2), x1: sx(L.cx(p.active) + gw / 2), y: L.y(top) },
-    content: tipFrom(a, { title: a.label, items: [...series.map((s, i) => ({ label: s.label, value: tf(valOf(a, s)), color: s.color ?? i + 1, shape: 'square' })), ...(a[referenceKey] != null ? [{ label: referenceLabel, value: tf(a[referenceKey]), color: WHITE, shape: 'line' }] : [])] }, tooltip, p.active) };
+  const tip = a && { anchor: { x0: sx(L.cx(p.active) - gw / 2 - po), x1: sx(L.cx(p.active) + gw / 2 + po), y: L.y(top) },
+    content: tipFrom(a, { title: a.label, ...(isAct(p.active) && { value: actualLabel }), items: [...series.map((s, i) => ({ label: s.label, value: tf(valOf(a, s)), color: s.color ?? i + 1, shape: 'square' })),
+      ...(planOf(a) != null ? [{ label: planLabel, value: tf(planOf(a)), color: PLAN_INK, shape: 'line' }] : []),
+      ...(a[referenceKey] != null ? [{ label: referenceLabel, value: tf(a[referenceKey]), color: WHITE, shape: 'line' }] : [])] }, tooltip, p.active) };
+  const todayX = split ? L.x0 + L.band * (fi + 1) : null; // between the last actual group and the first future one
   const pick = x => (x < L.x0 || !data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((x - L.x0) / L.band))));
   return (
     <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length || !series.length}>
       <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick}
         scroll={scrolls ? { start: L.x0, width: L.x1 + 4, reveal: i => [L.cx(i) - gw / 2, L.cx(i) + gw / 2] } : null}
-        fixed={<YAxis L={L} ticks={ticks} format={format} part="labels" />} describe={i => `${data[i].label}: ${series.map(s => `${s.label} ${format(valOf(data[i], s))}`).join(', ')}`}>
+        fixed={<YAxis L={L} ticks={ticks} format={format} part="labels" />} describe={i => `${data[i].label}${suffix(i)}: ${series.map(s => `${s.label} ${format(valOf(data[i], s))}`).join(', ')}${planOf(data[i]) != null ? `, ${planLabel} ${format(planOf(data[i]))}` : ''}`}>
+        {split && <ActualZone L={L} x={todayX} top={L.yT - padT} measure={p.measure} label={actualLabel} todayLabel={todayLabel} />}
         <YAxis L={L} ticks={ticks} format={format} part={scrolls ? 'lines' : 'all'} />
         {data.map((d, i) => {
           const on = p.active === i, gx = L.cx(i) - gw / 2;
@@ -1111,11 +1152,14 @@ function GroupedColumnChart(props) {
                 return <path key={s.key} d={barPath(gx + j * (bw + GAP_MARK), y1, bw, y0 - y1, v >= 0 ? 'top' : 'bottom')} fill={colorOf(s, j)} className={markCls(p, on, s.key)} />;
               })}
               {d[referenceKey] != null && <rect x={gx - 6} y={L.y(d[referenceKey]) - 1} width={gw + 12} height={2} fill={WHITE} className={markCls(p, on)} />}
+              {planOf(d) != null && <line x1={gx - PLAN_OVER} x2={gx + gw + PLAN_OVER} y1={L.y(planOf(d))} y2={L.y(planOf(d))} stroke={PLAN_INK} strokeWidth={PLAN_W}
+                className={IFS.cx(markCls(p, on), 'ifs-chart__plan')} />}
               {shown(i) && <text x={L.cx(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{d.label}</text>}
             </g>
           );
         })}
         <RefLines refs={refs} L={L} />
+        {split && <TodayLine L={L} x={todayX} label={todayLabel} />}
       </Plot>
     </ChartShell>
   );
@@ -1126,6 +1170,9 @@ function GroupedColumnChart(props) {
 // (fewer read better: 5 or fewer recommended). 1 px card-colour gap between segments (--border-width-default, WCAG 1.4.11); only the outer end of the whole column is rounded.
 // Props: data = [{ label, [series.key]: number, color?, delta?, details? }], series = [{ key, label, color? }], format, tooltip, valueTicks,
 // references = [{ value, label }] (rule 10.13). + shell props.
+// DV-N1 (Nov 30, rule 10.13; off unless the screen sets it): forecastFrom = the last actual point (an index or a label), as ColumnChart: a
+// "Today" line after that column and a faint "Actual" zone behind the past columns (only with columns on both sides); the tooltip says
+// "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix).
 // levels (2.0.7, rule 10.7 "groups with levels inside"): each column is a group and the series are its levels (baseline first). The group
 // takes a dark slot (data[i].color: 1 · 3 · 5 · 7 · 9 · 11 or a family name; default the i-th dark slot) and its levels take that family's
 // sequential ramp from step 2 (= the slot) upwards: up to 4 levels every other step (2 · 4 · 6 · 8), 5–8 every step (2 … 9), past 8 the
@@ -1138,7 +1185,7 @@ const groupFamily = (c, i) => {
   return Number.isFinite(n) && n >= 1 ? LEVEL_FAMILIES[Math.floor(((n - 1) % SLOTS) / 2)] : LEVEL_FAMILIES[i % LEVEL_FAMILIES.length];
 };
 function StackedColumnChart(props) {
-  const { data = [], format = defaultFormat, tooltip, valueTicks, levels = false } = props;
+  const { data = [], format = defaultFormat, tooltip, valueTicks, levels = false, forecastFrom, actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)' } = props;
   const all = props.series || [];
   const refs = refList(props.references);
   // up to 8 segments + "Other"; with levels the 9th level and later fold (the ramp has 8 steps from step 2)
@@ -1152,25 +1199,32 @@ function StackedColumnChart(props) {
   const keyColor = (s, j, i) => (s.members ? 'other' : levels ? fillOf(s, j, i) : s.color ?? j + 1);
   const totals = data.map(d => series.reduce((t, s) => t + Math.max(0, valOf(d, s) || 0), 0));
   const ticks = scaleTicks(0, Math.max(0, ...totals, ...finite(refs.map(r => Number(r.value)))), valueTicks);
-  const L = catLayout(p, data.length, ticks, format);
+  const fi = forecastFrom != null ? todayOf(data, forecastFrom) : null;
+  const split = fi != null && fi < data.length - 1; // the Today line and the zone need past and future columns
+  const isAct = i => fi != null && i <= fi;
+  const suffix = i => (isAct(i) ? ` ${actualSuffix}` : '');
+  const padT = split ? Math.round(p.px * 1.34) : 0; // room for "Today" and "Actual" above the plot
+  const L = catLayout(p, data.length, ticks, format, 0, padT);
   const bw = Math.max(4, Math.min(L.band * 0.55, 64));
+  const todayX = split ? L.x0 + L.band * (fi + 1) : null; // between the last actual column and the first future one
   const legendCol = p.active != null ? p.active : 0;
   const legend = { active: levels ? undefined : p.series, onActive: levels ? undefined : p.setSeries,
     items: [...series.map((s, i) => ({ key: s.key, label: s.label, color: keyColor(s, i, legendCol) })), ...refLegend(refs)] };
-  const table = seriesTable(data, all, format, [{ key: 'total', label: 'Total', value: d => format(all.reduce((t, s) => t + (d[s.key] || 0), 0)) }, ...refColumns(refs, format)]);
+  const table = seriesTable(data.map((d, i) => (isAct(i) ? { ...d, label: `${d.label}${suffix(i)}` } : d)), all, format, [{ key: 'total', label: 'Total', value: d => format(all.reduce((t, s) => t + (d[s.key] || 0), 0)) }, ...refColumns(refs, format)]);
   const shown = catShown(data.map(d => d.label), L.band, p.measure);
   const a = p.active != null ? data[p.active] : null;
   const tf = tipFormat(props, format);
   const tip = a && { anchor: { x0: L.cx(p.active) - bw / 2, x1: L.cx(p.active) + bw / 2, y: L.y(totals[p.active]) },
     // named segments top to bottom, then "Other" with its total and each folded series under it (no swatch)
-    content: tipFrom(a, { title: a.label, value: `Total ${tf(totals[p.active])}`, items: [
+    content: tipFrom(a, { title: a.label, value: isAct(p.active) ? `${actualLabel} · Total ${tf(totals[p.active])}` : `Total ${tf(totals[p.active])}`, items: [
       ...series.map((s, j) => ({ s, j })).filter(({ s }) => !s.members).map(({ s, j }) => ({ label: s.label, value: tf(valOf(a, s)), color: keyColor(s, j, p.active), shape: 'square' })).reverse(),
       ...series.filter(s => s.members).flatMap(s => [{ label: 'Other', value: tf(valOf(a, s)), color: 'other', shape: 'square' },
         ...s.members.map(k => ({ label: (all.find(x => x.key === k) || {}).label, value: tf(a[k]), sub: true }))])] }, tooltip, p.active) };
   const pick = x => (x < L.x0 || !data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((x - L.x0) / L.band))));
   return (
     <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length || !series.length}>
-      <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick} describe={i => `${data[i].label}: total ${tf(totals[i])}; ${series.map(s => (s.members ? `Other ${tf(valOf(data[i], s))}: ${s.members.map(k => `${(all.find(x => x.key === k) || {}).label} ${tf(data[i][k])}`).join(', ')}` : `${s.label} ${tf(valOf(data[i], s))}`)).join('; ')}`}>
+      <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick} describe={i => `${data[i].label}${suffix(i)}: total ${tf(totals[i])}; ${series.map(s => (s.members ? `Other ${tf(valOf(data[i], s))}: ${s.members.map(k => `${(all.find(x => x.key === k) || {}).label} ${tf(data[i][k])}`).join(', ')}` : `${s.label} ${tf(valOf(data[i], s))}`)).join('; ')}`}>
+        {split && <ActualZone L={L} x={todayX} top={L.yT - padT} measure={p.measure} label={actualLabel} todayLabel={todayLabel} />}
         <YAxis L={L} ticks={ticks} format={format} />
         {data.map((d, i) => {
           const on = p.active === i;
@@ -1188,6 +1242,7 @@ function StackedColumnChart(props) {
           );
         })}
         <RefLines refs={refs} L={L} />
+        {split && <TodayLine L={L} x={todayX} label={todayLabel} />}
       </Plot>
     </ChartShell>
   );
@@ -1199,9 +1254,11 @@ const linePath = pts => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join
 
 // Figma: chart-line (9863:11650) — change over time; every line solid in its series colour, forecast is the default and unmarked
 // (rule 10.13, decided Nov 27); optional peer band + dashed median.
-// Props: data = [{ label, [series.key]: number, … }], series = [{ key, label, color?, dashed?, points?, plan? }] (first series shows its
-// points; plan: true = a plan line, thin 1 px in the strong neutral, never a data-viz colour, rule 10.13; dashed = a dashed line, what a dash
-// means on a line is still open, rule 10.13), band = { low, high, mid?, label } (keys into data; drawn as a white 16% band + dashed mid line), referenceKey/referenceLabel
+// Props: data = [{ label, [series.key]: number, … }], series = [{ key, label, color?, dashed?, points?, plan? }] (A34, Nov 30: no points by
+// default; points: true shows a series' points; on hover every line shows its point at the hovered position, where the tooltip reads; a lone
+// value still shows as a dot. plan: true = a plan line, thin 1 px in the strong neutral, never a data-viz colour, rule 10.13. dashed = a
+// dashed line: the person's choice (charts are customisable), never a meaning the kit assigns; every line is solid by default and the kit
+// never dashes a data line itself, A33, rule 10.13), band = { low, high, mid?, label } (keys into data; drawn as a white 16% band + dashed mid line), referenceKey/referenceLabel
 // (dashed white line), zeroBased (default false — lines need not start at 0), endLabels (default true: each line is named at its end, D4;
 // when the names collide or don't fit, a vertical legend sits on the end side of the plot instead; a legendPosition turns them off), format, tooltip, valueTicks. Every
 // series up to 12 has its own colour (keep it to 8 where you can: guidance); the 13th and later draw in the "Other" grey with one legend entry. Hover anywhere picks the nearest point; ← → move it with the keyboard.
@@ -1251,6 +1308,11 @@ function LineChart(props) {
   const lastV = s => { for (let i = data.length - 1; i >= 0; i--) { const v = valOf(data[i], s); if (v != null) return v; } return -Infinity; };
   const legendSeries = series.map((s, i) => ({ ...s, _c: s.color ?? i + 1 })).filter(s => !s.group).sort((x, y) => lastV(y) - lastV(x))
     .concat(series.some(s => s.group) ? [{ key: '__other', label: 'Other', _c: 'other' }] : []);
+  // DV-N2 (Nov 30, rule 10.5): the end-side legend moves below when it would leave the plot under half the card (a narrow card, ~240);
+  // the list takes at most half the content width, its rows are swatch 16 + gap 8 + the label, and the stack gap sits between
+  const cw = useCardWidth(p.ref);
+  const besideW = Math.min(cw.content / 2, Math.max(0, ...legendSeries.map(s => p.measure(s.label))) + 24);
+  const legendBelow = !lab && !props.legendPosition && cw.outer > 0 && cw.content - besideW - p.px < cw.outer / 2;
   // the tooltip and screen-reader text list the series by value at that x, highest first, so the rows sit in the order of the points
   const byValueAt = d => series.map((s, i) => ({ s, i, v: valOf(d, s) })).sort((x, y) => (y.v ?? -Infinity) - (x.v ?? -Infinity));
   const ticks = lab ? lab.ticks : range(series);
@@ -1281,7 +1343,7 @@ function LineChart(props) {
   const keys = refLegend(refs);
   // names at the line ends when they fit; when they collide, a vertical legend on the end side of the plot (like the pie / donut list)
   const legend = lab ? (keys.length ? { items: [], extra: keys.map(k => <LegendSwatch key={k.key} layout="inline" label={k.label} color={k.color} shape={k.shape} />) } : null)
-    : { beside: true, layout: 'row', active: p.series, onActive: p.setSeries, items: [
+    : { beside: !legendBelow, layout: legendBelow ? 'inline' : 'row', active: p.series, onActive: p.setSeries, items: [
     ...legendSeries.map(s => ({ key: s.key, label: s.label, color: s.plan ? PLAN_INK : s._c, shape: area && !s.plan ? 'square' : shape(s), fc: area || s.key === '__other' ? undefined : series.findIndex(x => x.key === s.key) })),
     band && { label: band.label, color: 'band' },
     referenceKey && { label: referenceLabel, color: WHITE, shape: 'dashed' }, ...keys] };
@@ -1305,7 +1367,7 @@ function LineChart(props) {
     <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length || !series.length}>
       <Plot p={p} label={props.title} tip={tip} n={n} pick={pick}
         describe={i => `${data[i].label}${isAct(i) ? ` ${actualSuffix}` : ''}: ${byValueAt(data[i]).map(({ s, v }) => `${s.label} ${tv(v)}`).join(', ')}`}>
-        {split && <ActualZone L={L} x={X(fi)} top={L.yT - padT} measure={p.measure} lineH={lineH} label={actualLabel} todayLabel={todayLabel} />}
+        {split && <ActualZone L={L} x={X(fi)} top={L.yT - padT} measure={p.measure} label={actualLabel} todayLabel={todayLabel} />}
         <YAxis L={L} ticks={ticks} format={format} />
         {data.map((d, i) => (shown(i) ? <text key={i} x={X(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{d.label}</text> : null))}
         {split && <TodayLine L={L} x={X(fi)} label={todayLabel} />}
@@ -1326,7 +1388,7 @@ function LineChart(props) {
               {pr.lines.map((ln, j) => <path key={j} d={linePath(ln.pts)} fill="none" stroke={ink(s, k)} strokeWidth={s.plan ? 1 : 2} strokeLinejoin="round" strokeLinecap="round" className="ifs-chart__line"
                 strokeDasharray={ln.kind === 'bridge' ? (fc ? FC_BRIDGE : '2 4') : fc ? FC_DASH[k % FC_DASH.length] : s.dashed ? '6 4' : undefined} />)}
               {fc ? pts(s).map(([x, y], i) => <FcPoint key={i} kind={FC_SHAPES[k % FC_SHAPES.length]} x={x} y={y} />)
-                : <>{(s.points ?? (k === 0 && !area && !s.plan)) && pts(s).map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={ink(s, k)} />)}
+                : <>{s.points && pts(s).map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={ink(s, k)} />)}
                   {pr.dots.map(q => <circle key={`dot${q.i}`} cx={q.x} cy={q.y} r={3} fill={ink(s, k)} />)}</>}
             </g>
           );
@@ -1348,7 +1410,7 @@ function LineChart(props) {
 }
 
 // Figma: chart-area (9863:12167) — cumulative volume over time; zero-based; series fill fades from 45% to 0 of its colour.
-// Props: as LineChart (zeroBased defaults to true; points hidden unless series.points).
+// Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34).
 function AreaChart(props) {
   return <LineChart zeroBased {...props} area />;
 }
