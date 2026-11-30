@@ -11,6 +11,7 @@
 --color-surface-elevation-2: var(--palette-grey-600) | prefers-reduced-transparency: reduce: var(--color-surface-elevation-2-solid)
 --color-surface-elevation-1-solid: var(--palette-core-0)
 --color-surface-elevation-2-solid: var(--palette-core-165)
+--color-surface-secondary-solid: var(--palette-core-50)
 --color-surface-elevation-3: var(--palette-white-alpha-10)
 --color-surface-canvas: var(--palette-white-alpha-5)
 --color-surface-page: var(--palette-core-0)
@@ -116,6 +117,7 @@
 --color-background-input: var(--palette-white-alpha-10)
 --color-background-transparent: var(--palette-black-alpha-0)
 --color-background-neutral-strong: var(--palette-white-alpha-20)
+--color-background-size-option-on: var(--palette-core-600)
 --color-background-neutral-strong-hover: var(--palette-white-alpha-30)
 --color-state-hover: var(--palette-white-alpha-15)
 --color-state-strong-hover: var(--palette-white-alpha-20)
@@ -419,6 +421,7 @@
 --shadow-pin-xs: 0 0 5px 0 var(--color-shadow-pin)
 --shadow-pin-glow: 0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft)
 --shadow-pin-glow-selected: 0 0 10px var(--color-shadow-soft)
+--shadow-pin-label: 0 0 4px var(--color-shadow-label)
 --shadow-map-pin-filter: drop-shadow(0 0 3.6px var(--color-shadow-floating))
 --shadow-map-pin-opened-filter: drop-shadow(0 0 5px var(--color-shadow-floating))
 --shadow-cursor: 0 1px 4px var(--color-shadow-cursor)
@@ -451,8 +454,8 @@
 --space-table-header-bottom: var(--space-0) | spacious: var(--space-0) | compact: var(--space-0)
 --layout-density-scale: 1.05 | spacious: 1.2 | compact: 0.95
 --size-data-viz-row: 6.25rem | spacious: 7.25rem | compact: 5.25rem
---size-data-viz-card: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | spacious: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | compact: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap))
---size-data-viz-card-large: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | spacious: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | compact: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap))
+--size-data-viz-card: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | spacious: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | compact: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | .ifs-app-shell__main > *: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap))
+--size-data-viz-card-large: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | spacious: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | compact: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | .ifs-app-shell__main > *: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap))
 --layout-bp-sm: 600px
 --layout-bp-md: 1024px
 --layout-bp-lg: 1440px
@@ -480,7 +483,7 @@
 --layout-chat-width-max: 45rem
 --layout-content: calc(min(100cqw, var(--layout-max-content-width) + 2 * var(--layout-page-margin)) - 2 * var(--layout-page-margin)) | .ifs-page--wide: calc(min(100cqw, var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin)) - 2 * var(--layout-page-margin))
 --layout-inset: calc((100cqw - var(--layout-content)) / 2) | .ifs-page--wide: calc((100cqw - var(--layout-content)) / 2)
---layout-col: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns)) | .ifs-page--wide: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns))
+--layout-col: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns)) | :is(.ifs-app-shell__main > *,.ifs-app-shell__main .ifs-grid): calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns)) | .ifs-page--wide: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns))
 --layout-large-panel-width: 37.5rem
 --layout-region-panel: var(--layout-panel-width)
 --layout-region-panel-l: var(--layout-large-panel-width)

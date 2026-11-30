@@ -1,6 +1,6 @@
 # Catalyst Design System 2.0.7 — word list
 
-Generated from `words.json` by `tools/gen-words.mjs` (2026-11-26); edit the JSON, not this file. Rules: [rules.md](rules.md) section 8 (rule 8.9 is the summary, rule 8.43 how to use this list).
+Generated from `words.json` by `tools/gen-words.mjs` (2026-11-30); edit the JSON, not this file. Rules: [rules.md](rules.md) section 8 (rule 8.9 is the summary, rule 8.43 how to use this list).
 
 The Catalyst word list (rule 8.43). Terms are settled; a definition with "confirmed": false is a draft waiting for a product owner pass. A term's definition doubles as its hint-tooltip text (rule 8.49).
 

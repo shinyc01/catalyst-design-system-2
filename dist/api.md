@@ -33,8 +33,8 @@ IFS.format: one way to show money, numbers, percentages, dates, times and fiscal
 Rules and examples: guide/rules.md (section 8). Built on Intl, so it follows the locale; en-US is the default.
 
 IFS.format.money(v, { compact = 'auto', decimals, unit, sign, currency = 'USD', locale })
-  compact 'auto' (default): under $10,000 in full ("$8,450"), then K / M / B with 3 significant digits
-  ("$860K", "$19.4M", "$3.04B"). compact false: "$19,400,000". unit 'K' | 'M' | 'B' fixes the scale for a column
+  compact 'auto' (default): under $10,000 in full ("$8,450"), then K / M / B / T with 3 significant digits
+  ("$860K", "$19.4M", "$3.04B"). compact false: "$19,400,000". unit 'K' | 'M' | 'B' | 'T' fixes the scale for a column
   ("$0.6M" next to "$12.4M"; up to 1 decimal, decimals: 1 gives "$5.0M" for a table column). Negative: "−$1.8M" (true minus sign).
   sign 'always' (for changes): "+$1.3M", "−$0.6M", "$0".
 IFS.format.number(v, { compact = false, decimals, unit, sign, locale })      → "1,621", compact "19.4K", unit "5.1 min"
@@ -67,8 +67,8 @@ IFS.format.fyDates(fy, { startMonth })                                      → 
 IFS.format.configure({ locale, currency, fyStartMonth, weekStartsOn, empty, accounting, compactStyle }) → set the defaults once per app.
   accounting (F2, a user setting, default false): finance values show negatives in parentheses "($1.8M)" instead of "−$1.8M";
   money(v, { accounting: true }) does it for one value (exports, statement-style print views).
-  compactStyle (F3, an organisation setting): 'auto' (default) = K / M / B in every English locale (en-GB, en-IN, en-AU …),
-  other languages their own CLDR forms ("4,8 Mrd. $"); 'kmb' = K / M / B in every language; 'locale' = CLDR everywhere.
+  compactStyle (F3, an organisation setting): 'auto' (default) = K / M / B / T in every English locale (en-GB, en-IN, en-AU …),
+  other languages their own CLDR forms ("4,8 Mrd. $"); 'kmb' = K / M / B / T in every language; 'locale' = CLDR everywhere.
   fyStartMonth (F4) is an admin system setting, read once at start.
   fyStartMonth is 1–12 (default 1 = January; 10 = an October–September year). empty is what a missing
   value shows (default "—"). Every function returns `empty` for null, undefined, '' or NaN.
@@ -726,7 +726,7 @@ Props: data = [{ label, [series.key]: number, … }], series = [{ key, label, co
 default; points: true shows a series' points; on hover every line shows its point at the hovered position, where the tooltip reads; a lone
 value still shows as a dot. plan: true = a plan line, thin 1 px in the strong neutral, never a data-viz colour, rule 10.13. dashed = a
 dashed line: the person's choice (charts are customisable), never a meaning the kit assigns; every line is solid by default and the kit
-never dashes a data line itself, A33, rule 10.13), band = { low, high, mid?, label } (keys into data; drawn as a white 16% band + dashed mid line), referenceKey/referenceLabel
+never dashes a data line itself, A33, rule 10.13), band = { low, high, mid?, label } (the peer range, rule 10.13: keys into data; drawn as a --color-data-viz-band band + a dashed mid line in the peer-median colour), referenceKey/referenceLabel
 (dashed white line), zeroBased (default false — lines need not start at 0), endLabels (default true: each line is named at its end, D4;
 when the names collide or don't fit, a vertical legend sits on the end side of the plot instead; a legendPosition turns them off), format, tooltip, valueTicks. Every
 series up to 12 has its own colour (keep it to 8 where you can: guidance); the 13th and later draw in the "Other" grey with one legend entry. Hover anywhere picks the nearest point; ← → move it with the keyboard.
@@ -845,7 +845,7 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 363× (Explore, Build, Command, Plan, Value) · usual: Color white 84% · Size s (20) 64%
 Figma: badge-atom (83:52162)
-Props: color white|black|red|green|orange|info|false|loading (Figma "False" = no fill, sentence-case Label/M/medium caption; info = black fill
+Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|false|loading (Figma "False" = no fill, sentence-case Label/M/medium caption; info = black fill
 with --color-text-info + --color-icon-info, as the Patterns source-card draws it), borderless (drops the black badge's --color-border edge —
 the library's Black variant has that stroke hidden), size l|m|s (default s since 2.0.7, rule 14.15; was m), iconLeft / iconRight (icon names; Figma default shows system-star-favourite on the left),
 indicator = status-indicator state (show-indicator), avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
@@ -1210,7 +1210,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### Stack
 **Tier:** Layout primitive
 Stack — children top to bottom (block axis). Like Atlassian Stack, Polaris BlockStack, Primer Stack, Carbon Stack.
-Props: gap inset|stack|section|page-gap or a --space-* step "0"…"1100" (default "stack"; anything else warns and uses "stack"),
+Props: gap inset|stack|section|page-gap|inset-l|table-x|inset-nested or a --space-* step "0"…"1100" (default "stack"; anything else warns and uses "stack"),
 align start|center|end|stretch (cross axis, default stretch), justify start|center|end|between (main axis, default start),
 as (element, default div), className, style, any other HTML attribute (role, aria-*, onClick…).
 `const Stack = React.forwardRef(function Stack({ as, gap, align, justify, className, style, children, ...rest }, ref)`
@@ -2073,13 +2073,15 @@ defect = MapPinDefect props (symbol=defect), state default|selected (forced, gal
 Figma: bar-chart-item (key 44fcce06…; Patterns copy 12:107849). One filled segment of a bar chart.
 Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
 colour token — overrides color; with fill on a light colour set --bar-ink to --color-text-inverse), number (Figma bool, show the label, default true), children = label (default "40%").
+A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
+the screen keeps the value in its tooltip (`title`) and table.
 `function BarChartItem({ color = 1, fill, number = true, children = '40%', className, style, ...rest })`
 
 ### VerticalBarChartItem
 **Tier:** Component
 **In handovers:** placed 15× (Value) · usual: state=default-1 (40%)
 Figma: vertical-bar-chart-item (key c06b1d19…; Patterns copy 12:107877). A stacked column of bar-chart-items
-(2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (ring-gap black + white; not focus, rule 11.5).
+(2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (ring-gap black + white; not focus, rule 7.3).
 Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
 active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works).
@@ -2577,7 +2579,7 @@ Figma: single-select-organism (3273:26820) = single-select-atom (789:18085) + si
 Props: options (strings or {value,label,icon,disabled}; {divider:true} draws a separator; {action:true,label,icon,danger,onClick} is a
 command row such as "Remove" (danger = red) that runs onClick and closes without selecting), value/defaultValue/onChange(value, option), open/defaultOpen/onOpenChange,
 size s|m|l|xl, label (m / l: drawn above the field and names it, with the * when required; xl: prefix; s: text, audit final H1),
-description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
+description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it, and shows at s too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
 iconLeft, clearable (Figma show-remove-select, default true), loading, error (true, or a string shown under the field), required (rule 14.4: * after the visible label + aria-required),
 disabled, listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
 `function Select(props) { return <SelectBase {...props} multi={false} />; }`
@@ -2796,7 +2798,7 @@ Hook form: const show = useSnackbar(); show({ title: 'Saved' })
 **Tier:** Component
 The one snackbar timing (rule 14.12), for IFS.toast and any pattern that shows its own Snackbar (Documents feedback):
 useSnackbarTiming({ action, duration, onClose }) → handlers to spread on the snackbar's wrapper (hover / focus hold it).
-`function useSnackbarTiming({ action, duration, onClose })`
+`function useSnackbarTiming({ action, duration, onClose, order })`
 
 ### Overlay
 **Tier:** Component

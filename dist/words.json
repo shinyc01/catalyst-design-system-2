@@ -1,6 +1,6 @@
 {
   "version": "2.0.7",
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "about": "The Catalyst word list (rule 8.43). Terms are settled; a definition with \"confirmed\": false is a draft waiting for a product owner pass. A term's definition doubles as its hint-tooltip text (rule 8.49).",
   "settings": [
     {

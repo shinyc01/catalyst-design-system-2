@@ -427,7 +427,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <div onPointerDown={jump} title="Mini-map (not a Figma component)" style={{ position: 'relative', width: mw, height: mh, overflow: 'hidden', cursor: 'pointer',
         borderRadius: 'var(--radius-floating)', background: 'var(--color-background-neutral-soft-inverse)', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft), var(--elevation-1)',
         backdropFilter: 'blur(var(--blur-glass))' }}>
-        {NODES.map(n => <span key={n.id} style={{ position: 'absolute', left: n.x * scale, top: n.y * scale, width: W * scale, height: H * scale, borderRadius: 1,
+        {NODES.map(n => <span key={n.id} style={{ position: 'absolute', left: n.x * scale, top: n.y * scale, width: W * scale, height: H * scale, borderRadius: 'var(--radius-mark)',
           background: 'var(--color-border-strong)' }} />)}
         <span style={{ position: 'absolute', left: vp.x, top: vp.y, width: vp.w, height: vp.h, boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-selected)', borderRadius: 'var(--radius-mark)' }} />
       </div>
@@ -454,7 +454,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
             </div>
             <div style={{ position: 'absolute', insetInlineEnd: 16, top: 16 }}>
               <MapToolbar onAction={a => { if (a === 'zoom-in') api.current.zoomBy(1.2); if (a === 'zoom-out') api.current.zoomBy(1 / 1.2); }} />
-            </div>
   // … cut; full example in src/gallery/canvas.jsx
 ```
 
@@ -540,7 +539,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <div onPointerDown={jump} title="Mini-map (not a Figma component)" style={{ position: 'relative', width: mw, height: mh, overflow: 'hidden', cursor: 'pointer',
         borderRadius: 'var(--radius-floating)', background: 'var(--color-background-neutral-soft-inverse)', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft), var(--elevation-1)',
         backdropFilter: 'blur(var(--blur-glass))' }}>
-        {NODES.map(n => <span key={n.id} style={{ position: 'absolute', left: n.x * scale, top: n.y * scale, width: W * scale, height: H * scale, borderRadius: 1,
+        {NODES.map(n => <span key={n.id} style={{ position: 'absolute', left: n.x * scale, top: n.y * scale, width: W * scale, height: H * scale, borderRadius: 'var(--radius-mark)',
           background: 'var(--color-border-strong)' }} />)}
         <span style={{ position: 'absolute', left: vp.x, top: vp.y, width: vp.w, height: vp.h, boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-selected)', borderRadius: 'var(--radius-mark)' }} />
       </div>
@@ -567,7 +566,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
             </div>
             <div style={{ position: 'absolute', insetInlineEnd: 16, top: 16 }}>
               <MapToolbar onAction={a => { if (a === 'zoom-in') api.current.zoomBy(1.2); if (a === 'zoom-out') api.current.zoomBy(1 / 1.2); }} />
-            </div>
   // … cut; full example in src/gallery/canvas.jsx
 ```
 
@@ -847,7 +845,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'Avatar', figma: 'avatar-atom (260:17144), avatar-organism (260:19923)', render: () => <>
     {[undefined, 'hover', 'pressed', 'focus'].map(s => (
-      <Row key={s || 'default'} label={s || 'default'} style={{ gap: 22 }}>
+      <Row key={s || 'default'} label={s || 'default'} style={{ gap: 'var(--space-600)' }}>
         {types.map(t => <Avatar key={t} type={t} initials="UN" state={s} onClick={() => {}} label={t} />)}
       </Row>
     ))}
@@ -1796,7 +1794,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 
 ### CollaboratorCursor
 ```jsx
-  IFS_GALLERY.push({ name: 'CollaboratorCursor', figma: 'cursor-atom (55:1645)', render: () => <div style={{ ...canvasBg, display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: '20px 28px' }}>
+  IFS_GALLERY.push({ name: 'CollaboratorCursor', figma: 'cursor-atom (55:1645)', render: () => <div style={{ ...canvasBg, display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: 'var(--space-500) var(--space-700)' }}>
     {Array.from({ length: 16 }, (_, i) => <IFS.CollaboratorCursor key={i} user={i + 1} name={`User ${i + 1}`} />)}
     <IFS.CollaboratorCursor user="cooper" />
   </div> });
@@ -1848,7 +1846,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'RoleFilter', figma: 'icon-button + multiple-select-list-molecule [patterns] (12:11259)', render: () => {
     const [v, setV] = React.useState([]);
     return <Row label={v.length ? v.join(', ') : 'All roles'} style={{ minHeight: 230, alignItems: 'flex-start' }}>
-      <div style={{ marginInlineStart: 180 }}><IFS.RoleFilter roles={ROLES} value={v} onChange={setV} /></div></Row>;
+      <div style={{ marginInlineStart: 180 /* gallery room beside the row label (layout geometry) */ }}><IFS.RoleFilter roles={ROLES} value={v} onChange={setV} /></div></Row>;
   } });
 ```
 
@@ -2261,7 +2259,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     {['danger', 'warning', 'neutral'].map(st => <React.Fragment key={st}>
       {[['out-of-hover', 'out of hover'], [undefined, 'default'], ['highlight', 'higlight=yes'], ['selected', 'selected']].map(([s, l]) => (
         (s === 'highlight' && st === 'neutral') ? null :
-        <Row key={l} label={`${st} · ${l}`} style={{ gap: 28, minHeight: 56 }}>
+        <Row key={l} label={`${st} · ${l}`} style={{ gap: 'var(--space-700)', minHeight: 56 }}>
           {['l', 'm'].map(z => <MapPinDot key={z} size={z} status={st} highlight={s === 'highlight'} state={s === 'highlight' ? undefined : s} />)}
           <MapPinDot size="m" type="icon" status={st} highlight={s === 'highlight'} state={s === 'highlight' ? undefined : s} />
           {['s', 'xs'].map(z => <MapPinDot key={z} size={z} status={st} highlight={s === 'highlight' && z === 's'} state={s === 'highlight' ? undefined : s} />)}
@@ -2846,7 +2844,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     ))}
     <Row label="open: down / up" style={{ alignItems: 'flex-start', height: 520 }}>
       <div style={{ width: 384 }}><Select size="l" defaultOpen label="Owner" listTitle="Suggested" options={OPTS} defaultValue={3} /></div>
-      <div style={{ width: 384, marginTop: 460 }}><Select size="l" defaultOpen listPosition="up" label="Reviewer" listTitle="Suggested" options={OPTS} /></div>
+      <div style={{ width: 384, marginTop: 460 /* gallery room for the list that opens upwards (layout geometry) */ }}><Select size="l" defaultOpen listPosition="up" label="Reviewer" listTitle="Suggested" options={OPTS} /></div>
       <div style={{ width: 240 }}><Select size="m" defaultOpen label="Approver" listSize="l" options={[...OPTS.slice(0, 3), { value: 'x', label: 'Disabled option', disabled: true }]} defaultValue={2} /></div>
     </Row>
     <Row label="divider + action" style={{ alignItems: 'flex-start', height: 240 }}>
@@ -3037,7 +3035,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <FtaButton stroke={st} indicator={false} />
       </Row>
     ))}
-    <Row label="hover tooltip"><div style={{ paddingTop: 36 }}><FtaButton /></div></Row>
+    <Row label="hover tooltip"><div style={{ paddingTop: 'var(--space-800)' }}><FtaButton /></div></Row>
   </> });
 ```
 
@@ -3153,7 +3151,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     </>;
   }
 
-  const Seg = () => <div className="t-body-m-regular" style={{ height: 28, borderRadius: 6, background: 'var(--color-surface-secondary)', color: 'var(--color-text-softer)', display: 'flex', alignItems: 'center', padding: '0 var(--space-200)' }}>segmented-control slot</div>;
+  const Seg = () => <div className="t-body-m-regular" style={{ height: 28, borderRadius: 'var(--radius-control)', background: 'var(--color-surface-secondary)', color: 'var(--color-text-softer)', display: 'flex', alignItems: 'center', padding: '0 var(--space-200)' }}>segmented-control slot</div>;
   const Tabs = () => <div className="t-body-m-regular" style={{ height: 40, color: 'var(--color-text-softer)', display: 'flex', alignItems: 'center', boxShadow: 'inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)' }}>tab-organism slot</div>;
 ```
 
@@ -3180,7 +3178,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     </>;
   }
 
-  const Seg = () => <div className="t-body-m-regular" style={{ height: 28, borderRadius: 6, background: 'var(--color-surface-secondary)', color: 'var(--color-text-softer)', display: 'flex', alignItems: 'center', padding: '0 var(--space-200)' }}>segmented-control slot</div>;
+  const Seg = () => <div className="t-body-m-regular" style={{ height: 28, borderRadius: 'var(--radius-control)', background: 'var(--color-surface-secondary)', color: 'var(--color-text-softer)', display: 'flex', alignItems: 'center', padding: '0 var(--space-200)' }}>segmented-control slot</div>;
   const Tabs = () => <div className="t-body-m-regular" style={{ height: 40, color: 'var(--color-text-softer)', display: 'flex', alignItems: 'center', boxShadow: 'inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)' }}>tab-organism slot</div>;
 ```
 
