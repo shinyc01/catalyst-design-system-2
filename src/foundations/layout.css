@@ -158,7 +158,7 @@
   .ifs-slots.has-left{--slot-l:calc(var(--slot-inset) + var(--slot-tools) + var(--layout-page-gap))}
   .ifs-slot-left,.ifs-slot-right{inset-inline:var(--slot-inset);width:auto;max-width:none;top:auto;height:50%}
   .ifs-slots.has-left .ifs-slot-bottom,.ifs-slots.has-right .ifs-slot-bottom{bottom:calc(50% + var(--slot-inset) + var(--layout-page-gap))}
-  .ifs-slots.has-left .ifs-slot-fab,.ifs-slots.has-right .ifs-slot-fab{display:none} /* the sheet covers the bottom tool bar and the Cooper corner */
+  .ifs-slots.has-left :is(.ifs-slot-fab,.ifs-slot-tools-bottom),.ifs-slots.has-right :is(.ifs-slot-fab,.ifs-slot-tools-bottom){display:none} /* the sheet covers the bottom tool bar and the Cooper corner, so they leave the Tab order too (WCAG 2.4.11; final check A11Y H11) */
 }
 
 /* ---------- 12-column grid: cards and page columns snap to it ----------

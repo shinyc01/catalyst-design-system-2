@@ -125,6 +125,7 @@
 .ifs-dv-card--movable:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-dv-card--movable:is(.is-lifted,.is-picked){z-index:var(--z-index-max) /* SP3 (Nov 30): the top layer, like every dragged item */;box-shadow:var(--elevation-modal-shadow) /* rule 4.2: dragged items are level 3 */,0 0 0 var(--border-width-default) var(--color-border-strong);
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* SP3: its white 5 fill becomes glass (the level 3 look), so the cards under it no longer show through sharply */
+@media (prefers-reduced-transparency: reduce){.ifs-dv-card--movable:is(.is-lifted,.is-picked){background:var(--color-surface-secondary-solid)}} /* A11Y H2 (Nov 30): no blur, so an opaque fill */
 .ifs-dv-card--movable.is-picked{box-shadow:var(--elevation-modal-shadow),var(--focus-ring)}
 .ifs-dv-card--movable.is-lifted{transition:none}
 .ifs-dv-card--movable.is-lifted .ifs-dv-header{cursor:grabbing}
@@ -198,7 +199,7 @@
 .ifs-chart__scroll--more-start.ifs-chart__scroll--more-end{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--size-24),#000 calc(100% - var(--size-24)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--size-24),#000 calc(100% - var(--size-24)),transparent)} /* ltr: chart geometry */
 .ifs-chart__mark{transition:filter var(--motion-duration-50) var(--motion-ease-standard)}
 /* Rule 10.13 (decided Nov 27): bars and lines always solid; the past periods sit on a faint "Actual" zone that ends at the Today line;
-   plan = a line across the bar in the strong neutral (stroke set in charts.jsx) */
+   plan = a line across the bar in the strong neutral with a 1 px card-colour edge (strokes set in charts.jsx) */
 .ifs-chart__actual-zone{fill:var(--color-data-viz-actual-zone)}
 .ifs-chart__mark--dim{filter:var(--color-data-viz-dim-filter)} /* the other marks darken, never transparent, so gridlines never show through */
 .ifs-chart__end-label{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);fill:var(--color-text-soft)} /* D4: line names at the line ends */
@@ -283,6 +284,7 @@
   /* rule 10.13: the actual zone may disappear; the Today line and its label, the "Actual" label (ref-label above) and the plan line stay CanvasText */
   .ifs-chart svg .ifs-chart__actual-zone{fill:none}
   .ifs-chart svg .ifs-chart__plan{stroke:CanvasText}
+  .ifs-chart svg .ifs-chart__plan-edge{stroke:Canvas} /* the plan line's card-colour edge (final check A11Y M3) */
   .ifs-chart svg .ifs-chart__fc-point{fill:CanvasText;stroke:none}
   .ifs-chart svg .ifs-chart__fc-point--stroke{fill:none;stroke:CanvasText;stroke-width:var(--border-width-selected)}
   .ifs-chart svg .ifs-chart__gauge-arc{fill:CanvasText;stroke:CanvasText}

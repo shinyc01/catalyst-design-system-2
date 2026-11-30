@@ -18,10 +18,17 @@
   padding:var(--space-100) var(--space-200);border-radius:var(--radius-control);cursor:pointer;color:var(--color-text-soft)}
 .ifs-compare-list__label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
-.ifs-compare-list__item.is-active{background:var(--color-state-selected)} /* rule 7.1: a selected list row is 10, brightens on hover */
-.ifs-compare-list__item:hover{background:var(--color-state-hover)}
-.ifs-compare-list__item:active{background:var(--color-state-pressed)}
-.ifs-compare-list__item.is-selected{color:var(--color-text)} /* inferred: Figma draws no selected row */
+.ifs-compare-list__item.is-selected{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: a selected list row is 10 with a white label (Figma draws no selected row) */
+/* Q1 (Nov 30; final check M-13): the selected row gets the second cue, the start-edge line of the nav item (navigation.css) */
+.ifs-compare-list__item.is-selected{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
+  background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
+.ifs-compare-list__item.is-selected:dir(rtl){background-position:100% 0}
+.ifs-compare-list__item:hover{background-color:var(--color-state-hover);color:var(--color-text)}
+/* The keyboard-active option (aria-activedescendant; focus stays on the combobox) = hover plus the inset focus ring, white label (rule 7.1,
+   as select options; final check A11Y H6) */
+.ifs-compare-list__item.is-active{background-color:var(--color-state-hover);color:var(--color-text);box-shadow:var(--focus-ring-inset)}
+.ifs-compare-list__item:active{background-color:var(--color-state-pressed)}
+@media (forced-colors: active){.ifs-compare-list__item.is-selected{background-image:none}}
 .ifs-compare-list__item.is-disabled{cursor:default;color:var(--color-text-disabled);background:none}
 
 /* ================= compare-dropdown (Patterns 52:82756) ================= */

@@ -87,6 +87,7 @@
 .ifs-modal{display:flex;flex-direction:column;width:var(--layout-modal-width-m);min-width:min(var(--layout-popover-width),100%);max-width:min(var(--layout-modal-width-l),100%);max-height:85vh;
   border-radius:var(--radius-floating);background:var(--color-surface-secondary);color:var(--color-text);
   box-shadow:var(--elevation-modal) /* C1 level 3 */;backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));outline:none}
+@media (prefers-reduced-transparency: reduce){.ifs-modal{background:var(--color-surface-secondary-solid)}} /* A11Y H2 (Nov 30): no blur, so the solid twin; content under the scrim no longer shows through */
 .ifs-modal__header{display:flex;align-items:center;gap:var(--space-stack);flex:none;padding:var(--space-inset-l) /* inset-l on all four sides, every part (Nov 19) */;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
 .ifs-modal__header .ifs-surface__title{flex:1 1 auto;color:var(--color-text)}
 .ifs-modal__body{display:flex;flex-direction:column;gap:var(--space-stack);flex:1 1 auto;min-height:0;overflow:auto;padding:var(--space-inset-l)}

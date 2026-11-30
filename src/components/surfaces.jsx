@@ -165,6 +165,7 @@ function Snackbar({ title, children, secondaryAction, primaryAction, onClose, sh
 // - without an action: closes after `duration`, kept within 5–7 s (default 5 s; #26, decided Nov 30, was 6).
 // - hover or keyboard focus holds either kind; `duration: 0` = sticky. One action snackbar at a time: a new one replaces the previous (its
 //   action stays reachable through the screen's own undo, e.g. Ctrl+Z / history).
+// - Esc closes the newest snackbar, focus stays where it is (A11Y H4, Nov 30).
 const TOAST_ACTION_MIN = 10000; // ms, G5: the guaranteed time an action snackbar stays
 const TOAST_INFO = 5000, TOAST_INFO_MIN = 5000, TOAST_INFO_MAX = 7000; // ms, G5: a snackbar without an action (5–7 s, default 5 since Nov 30, #26)
 const surfToasts = { list: [], subs: new Set(), seq: 0 };
@@ -190,20 +191,32 @@ function listenForCommands() {
   document.addEventListener('change', e => { if (outside(e.target)) surfToastCommand(); }, true);
   window.addEventListener('popstate', surfToastCommand);
   window.addEventListener('hashchange', surfToastCommand);
+  // A11Y H4 (Nov 30; rules 9.6, 14.12): Esc closes the newest snackbar and leaves focus where it is. A surface that handles Esc itself
+  // (modal, drawer, menu, popover) stops it first, so it closes that surface, not the snackbar.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.defaultPrevented || !toastEscStack.length) return;
+    toastEscStack.reduce((a, b) => (b.order > a.order ? b : a)).close();
+  });
 }
+const toastEscStack = []; // the open snackbars: { order, close }; the highest order is the newest
+let toastOrder = 0; // one counter for IFS.toast and patterns' own snackbars, so "newest" holds across both
 // The one snackbar timing (rule 14.12), for IFS.toast and any pattern that shows its own Snackbar (Documents feedback):
 // useSnackbarTiming({ action, duration, onClose }) → handlers to spread on the snackbar's wrapper (hover / focus hold it).
-function useSnackbarTiming({ action, duration, onClose }) {
+function useSnackbarTiming({ action, duration, onClose, order }) {
   const ms = duration === 0 ? 0 : action ? Math.max(TOAST_ACTION_MIN, duration || 0)
     : Math.min(TOAST_INFO_MAX, Math.max(TOAST_INFO_MIN, duration || TOAST_INFO)); // no action: 5–7 s whatever is passed (rule 14.12)
   const [held, setHeld] = React.useState(false);
   const left = React.useRef(ms), armed = React.useRef(false), heldRef = React.useRef(false), closeRef = React.useRef(onClose);
   heldRef.current = held; closeRef.current = onClose;
+  const orderRef = React.useRef(null);
+  if (orderRef.current == null) orderRef.current = order != null ? order : ++toastOrder;
   React.useEffect(() => {
     listenForCommands();
     const f = () => { if (armed.current && !heldRef.current) closeRef.current && closeRef.current(); };
     toastCommandSubs.add(f);
-    return () => { toastCommandSubs.delete(f); };
+    const esc = { order: orderRef.current, close: () => closeRef.current && closeRef.current() };
+    toastEscStack.push(esc);
+    return () => { toastCommandSubs.delete(f); const i = toastEscStack.indexOf(esc); if (i >= 0) toastEscStack.splice(i, 1); };
   }, []);
   React.useEffect(() => {
     if (held || !ms || armed.current) return undefined;
@@ -215,9 +228,9 @@ function useSnackbarTiming({ action, duration, onClose }) {
 }
 function SurfToastItem({ t }) {
   const close = () => surfDismissToast(t.id);
-  const hold = useSnackbarTiming({ action: hasAction(t), duration: t.duration, onClose: close });
+  const hold = useSnackbarTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order });
   const wrap = a => a && { ...a, onClick: e => { a.onClick && a.onClick(e); close(); } };
-  const { id, duration, description, leaving, announce, ...props } = t;
+  const { id, order, duration, description, leaving, announce, ...props } = t;
   return (
     <div className={leaving ? 'is-leaving' : undefined} {...hold}>
       <Snackbar {...props} primaryAction={wrap(t.primaryAction)} secondaryAction={wrap(t.secondaryAction)} onClose={close}>{description}</Snackbar>
@@ -278,7 +291,7 @@ function surfToast(opts) {
   const action = hasAction(opts);
   const duration = opts.duration;
   if (action) surfToasts.list.filter(t => hasAction(t) && !t.leaving).forEach(t => surfDismissToast(t.id)); // one action snackbar at a time
-  surfToasts.list = [{ ...opts, duration, id }, ...surfToasts.list];
+  surfToasts.list = [{ ...opts, duration, id, order: ++toastOrder }, ...surfToasts.list];
   surfToastEmit();
   // Announce the text of the title and description, whatever they are (a string or JSX); `announce` overrides it (rule 9.19).
   const title = textOf(opts.title), desc = textOf(opts.description);

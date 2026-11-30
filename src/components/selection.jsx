@@ -56,12 +56,13 @@ const norm = o => (o && typeof o === 'object') ? (o.divider ? { ...o, disabled: 
 
 // Field shell for the select family (audit final H1, rules 8.46 / 14.4 / 9.19): at size m / l a `label` is drawn above the control
 // (with the * marker when required) and names it; a description, or an error string in its place, sits below and is linked with
-// aria-describedby (m / l / xl). xl keeps its label prefix and s its label text. Without a shell the control renders as before.
+// aria-describedby (m / l / xl; at s only an error string, with its icon). xl keeps its label prefix and s its label text. Without a shell the control renders as before.
 function useSelectField({ size, label, description, error, required, disabled, ariaLabel, labelledBy, focus, className, style }) {
   const labelId = useUid('ifs-select-label'), descId = useUid('ifs-select-desc');
   const msg = typeof error === 'string' && error ? error : description;
   const showLabel = (size === 'm' || size === 'l') && label != null;
-  const showDesc = size !== 's' && msg != null;
+  // s draws no description, but an error string always shows, with the error icon (final check A11Y H7, IS-6: never colour alone)
+  const showDesc = size !== 's' ? msg != null : typeof error === 'string' && !!error;
   const shell = showLabel || showDesc;
   useEffect(() => {
     if (label == null && !ariaLabel && !labelledBy && typeof console !== 'undefined')
@@ -73,7 +74,7 @@ function useSelectField({ size, label, description, error, required, disabled, a
     ...(showDesc ? { 'aria-describedby': descId } : {}),
   };
   const wrap = root => !shell ? root : (
-    <div className={cx('ifs-field', 'ifs-field--select', `ifs-field--${size === 'xl' ? 'l' : size}`, error && 'ifs-field--error', disabled && 'ifs-field--disabled', className)} style={style}>
+    <div className={cx('ifs-field', 'ifs-field--select', `ifs-field--${size === 'xl' ? 'l' : size === 's' ? 'm' : size}`, error && 'ifs-field--error', disabled && 'ifs-field--disabled', className)} style={style}>
       {showLabel && <div className="ifs-field__title"><span className="ifs-field__label" id={labelId} onClick={focus}>{label}{required && <IFS.RequiredMark />}</span></div>}
       {root}
       {showDesc && <p className="ifs-field__desc" id={descId}>{error && <IFS.FieldErrorIcon />}{msg}</p>}
@@ -251,7 +252,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
 // Props: options (strings or {value,label,icon,disabled}; {divider:true} draws a separator; {action:true,label,icon,danger,onClick} is a
 // command row such as "Remove" (danger = red) that runs onClick and closes without selecting), value/defaultValue/onChange(value, option), open/defaultOpen/onOpenChange,
 // size s|m|l|xl, label (m / l: drawn above the field and names it, with the * when required; xl: prefix; s: text, audit final H1),
-// description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
+// description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it, and shows at s too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
 // iconLeft, clearable (Figma show-remove-select, default true), loading, error (true, or a string shown under the field), required (rule 14.4: * after the visible label + aria-required),
 // disabled, listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
 function Select(props) { return <SelectBase {...props} multi={false} />; }

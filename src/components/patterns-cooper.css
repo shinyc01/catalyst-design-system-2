@@ -204,9 +204,15 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* folder-item / chat-history-card / chat-reminder-card / search-chat-history-card share the row look */
 .ifs-hrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--space-150);width:100%;min-height:var(--size-32);padding:var(--space-100) var(--space-200);
   border-radius:var(--radius-control);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft);cursor:pointer;position:relative}
-.ifs-hrow--active,.ifs-hrow--selected{background:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 10, hover 15, pressed 5 */
-.ifs-hrow:hover,.ifs-hrow[data-state=hover]{background:var(--color-state-hover);color:var(--color-text)}
-.ifs-hrow:active{background:var(--color-state-pressed)}
+.ifs-hrow--active,.ifs-hrow--selected{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 10, hover 15, pressed 5 */
+.ifs-hrow:hover,.ifs-hrow[data-state=hover]{background-color:var(--color-state-hover);color:var(--color-text)}
+.ifs-hrow:active{background-color:var(--color-state-pressed)}
+/* Q1 (Nov 30; final check A11Y H5 and M-13): the current and the selected history row get the second cue, the start-edge line of the nav item
+   (navigation.css); it stays on hover and press. Forced colours: Highlight, like the current nav item. */
+.ifs-hrow--active,.ifs-hrow--selected{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
+  background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
+:is(.ifs-hrow--active,.ifs-hrow--selected):dir(rtl){background-position:100% 0}
+@media (forced-colors: active){:is(.ifs-hrow--active,.ifs-hrow--selected){background-color:Highlight;background-image:none;color:HighlightText;forced-color-adjust:none}}
 .ifs-hrow:focus-visible{box-shadow:var(--focus-ring)}
 /* The row's main action is one real button stretched over the row; ⋯ and the rename actions are its siblings, above it (no button inside a
    button, audit final A11Y M4). The ring is drawn on the row. */

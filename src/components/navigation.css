@@ -180,7 +180,10 @@
   background:var(--color-surface-overlay);box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft);
   backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
 .ifs-navbar__left{display:flex;align-items:center;gap:var(--space-600);min-width:0}
-.ifs-navbar__logo{display:flex;align-items:center;flex:none;height:1.875rem;color:var(--color-text)}
+.ifs-navbar__logo{display:flex;align-items:center;flex:0 1 auto;min-width:0;height:1.875rem;color:var(--color-text)}
+/* Final check A11Y H8 (Nov 30; WCAG 1.4.10, 2.5.8): in a narrow window (below about 355) the wordmark shrinks (it keeps its proportions), so
+   the collapsed stage menu never runs into the action buttons; at full width it never shrinks */
+.ifs-navbar__logo > .ifs-logo{flex:0 1 auto;min-width:0;max-width:100%}
 .ifs-navbar__logo-fallback{display:inline-flex;align-items:center;width:9.75rem;height:1.875rem;font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking);white-space:nowrap} /* Heading/H3: wordmark fallback */
 .ifs-navbar__list{display:flex;align-items:center;gap:var(--space-200);margin:0;padding:0;list-style:none}
 .ifs-navbar__item{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--space-100);height:var(--size-control-m);

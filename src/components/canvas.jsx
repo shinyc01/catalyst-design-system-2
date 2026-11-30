@@ -345,6 +345,37 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
       setV({ zoom: z, x: (r.width - width * z) / 2 - x * z, y: (r.height - height * z) / 2 - y * z });
     },
   }), [setV, zoomAt]);
+  // A canvas that a panel covers completely (an `over` Cooper panel or a trace drawer in a narrow window) is `inert`: its nodes and tools
+  // leave the Tab order, so focus never lands on something hidden (WCAG 2.4.11; rules 9.15, 13.11; final check A11Y H11, Nov 30).
+  // Probed at nine points whenever the canvas resizes or the page around it changes; the canvas's own changes (panning) are skipped.
+  React.useEffect(() => {
+    const node = el.current;
+    if (!node || typeof MutationObserver === 'undefined' || !document.elementFromPoint) return undefined;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      if (!node.isConnected) return;
+      const r = node.getBoundingClientRect();
+      node.removeAttribute('inert'); // probe the canvas itself, not what is under it
+      let seen = false, probed = 0; // only points inside the window count; a canvas scrolled out of view is never made inert
+      for (const fx of [0.1, 0.5, 0.9]) for (const fy of [0.1, 0.5, 0.9]) {
+        const x = r.left + r.width * fx, y = r.top + r.height * fy;
+        if (seen || x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) continue;
+        probed++;
+        const top = document.elementFromPoint(x, y);
+        if (top && node.contains(top)) seen = true;
+      }
+      if (probed && !seen) node.setAttribute('inert', '');
+    };
+    const later = () => { if (!raf) raf = requestAnimationFrame(check); };
+    const mo = new MutationObserver(list => { if (list.some(m => !node.contains(m.target))) later(); });
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] });
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(later) : null;
+    if (ro) ro.observe(node);
+    window.addEventListener('resize', later);
+    later();
+    return () => { mo.disconnect(); if (ro) ro.disconnect(); window.removeEventListener('resize', later); if (raf) cancelAnimationFrame(raf); };
+  }, []);
   React.useEffect(() => {
     const node = el.current; if (!node) return;
     const onWheel = e => {

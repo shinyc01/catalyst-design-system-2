@@ -573,7 +573,9 @@ function ChartTip({ anchor, box, tip, plotRef }) {
     // kept inside the card (the plot may be shorter than a tooltip with many rows)
     const plot = plotRef && plotRef.current, card = plot && plot.closest('.ifs-dv-card');
     const pr = plot && plot.getBoundingClientRect(), cr = card && card.getBoundingClientRect();
-    const minTop = cr ? Math.min(0, cr.top - pr.top + TIP_GAP) : 0, maxTop = (cr ? cr.bottom - pr.top - TIP_GAP : box.h) - h;
+    // Above the mark it may rise past the card's top edge, up to the window, so it never covers the hovered points (final check
+    // A11Y M2, Nov 30; rule 10.6)
+    const minTop = above && pr ? TIP_GAP - pr.top : cr ? Math.min(0, cr.top - pr.top + TIP_GAP) : 0, maxTop = (cr ? cr.bottom - pr.top - TIP_GAP : box.h) - h;
     const top = Math.max(minTop, Math.min(above ? anchor.y - TIP_GAP - h : anchor.y - TIP_GAP, maxTop));
     // and inside the card sideways (rule 10.6), so the page never scrolls sideways
     if (cr) left = Math.max(cr.left - pr.left + TIP_GAP, Math.min(left, cr.right - pr.left - TIP_GAP - w));
@@ -913,6 +915,15 @@ function RefLines({ refs, L, x0 = L.x0, x1 = L.x1 }) {
 // stay CanvasText (charts.css).
 const PLAN_INK = 'var(--color-text)'; // the strong neutral text colour (white in Dark)
 const PLAN_W = 3, PLAN_OVER = 4; // px: chart geometry, the plan line's thickness and how far it reaches past each side of the bar
+// The plan line carries a 1 px card-colour edge on each side (the chart gap, rule 10.9), so it stays visible over the light slots
+// (final check A11Y M3, Nov 30: white on slot 4 alone is 1.31:1)
+const PLAN_EDGE = 'var(--color-border-chart-gap)';
+function PlanLine({ x1, x2, y, className }) {
+  return <>
+    <line x1={x1} x2={x2} y1={y} y2={y} stroke={PLAN_EDGE} strokeWidth={PLAN_W + 2} className={IFS.cx(className, 'ifs-chart__plan-edge')} />
+    <line x1={x1} x2={x2} y1={y} y2={y} stroke={PLAN_INK} strokeWidth={PLAN_W} className={IFS.cx(className, 'ifs-chart__plan')} />
+  </>;
+}
 // "Today" = the last actual point: forecastFrom (an index or a label); without it, the datum before the first `forecast: true` one (deprecated).
 function todayOf(data, forecastFrom) {
   const raw = typeof forecastFrom === 'number' ? forecastFrom : forecastFrom != null ? data.findIndex(d => d.label === forecastFrom) : -1;
@@ -997,8 +1008,7 @@ function ColumnChart(props) {
             <g key={i}>
               <path d={barPath(L.cx(i) - bw / 2, Math.min(y0, y1), bw, Math.abs(y0 - y1), contiguous ? 'none' : d.value >= 0 ? 'top' : 'bottom')} fill={fill} className={markCls(p, on)} />
               {d.reference != null && <rect x={L.cx(i) - bw / 2 - 6} y={L.y(d.reference) - 1} width={bw + 12} height={2} fill={WHITE} className={markCls(p, on)} />}
-              {pv != null && <line x1={L.cx(i) - bw / 2 - PLAN_OVER} x2={L.cx(i) + bw / 2 + PLAN_OVER} y1={L.y(pv)} y2={L.y(pv)} stroke={PLAN_INK} strokeWidth={PLAN_W}
-                className={IFS.cx(markCls(p, on), 'ifs-chart__plan')} />}
+              {pv != null && <PlanLine x1={L.cx(i) - bw / 2 - PLAN_OVER} x2={L.cx(i) + bw / 2 + PLAN_OVER} y={L.y(pv)} className={markCls(p, on)} />}
               {shown(i) && <text x={L.cx(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{d.label}</text>}
             </g>
           );
@@ -1152,8 +1162,7 @@ function GroupedColumnChart(props) {
                 return <path key={s.key} d={barPath(gx + j * (bw + GAP_MARK), y1, bw, y0 - y1, v >= 0 ? 'top' : 'bottom')} fill={colorOf(s, j)} className={markCls(p, on, s.key)} />;
               })}
               {d[referenceKey] != null && <rect x={gx - 6} y={L.y(d[referenceKey]) - 1} width={gw + 12} height={2} fill={WHITE} className={markCls(p, on)} />}
-              {planOf(d) != null && <line x1={gx - PLAN_OVER} x2={gx + gw + PLAN_OVER} y1={L.y(planOf(d))} y2={L.y(planOf(d))} stroke={PLAN_INK} strokeWidth={PLAN_W}
-                className={IFS.cx(markCls(p, on), 'ifs-chart__plan')} />}
+              {planOf(d) != null && <PlanLine x1={gx - PLAN_OVER} x2={gx + gw + PLAN_OVER} y={L.y(planOf(d))} className={markCls(p, on)} />}
               {shown(i) && <text x={L.cx(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{d.label}</text>}
             </g>
           );

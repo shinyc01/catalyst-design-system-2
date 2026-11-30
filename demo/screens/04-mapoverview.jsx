@@ -120,15 +120,16 @@ function ScreenMapoverview({ bp, height }) {
         </>}
         bottom={<BottomSheet type="value" left={<DocumentsContext controller={docs} />}
           prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} onPrompt={p => toast(p)} onCooper={() => toast('Cooper')} />}>
-        <div style={{ position: 'relative', height: '100%' }}>
-          <CanvasBackground apiRef={api} view={view} onViewChange={setView} aria-label="Strategy framework map" style={{ position: 'absolute', inset: 0 }}
-            overlay={<div style={{ position: 'absolute', insetInlineStart: 'var(--layout-page-margin)', bottom: 'var(--space-300)' }}>
-              <ValueMapButton type="shape" defaultSelected="fit" onFit={() => api.current && api.current.fit({ x: 300, y: -150, width: 1950, height: 1500 })}
-                onExpand={() => toast('Expand all')} onCollapse={() => toast('Collapse all')} />
-            </div>}>
+        {/* The trace report sits in the map's end slot (rule 13.11): beside the map when wide, over it below 1100, a bottom sheet below 720 */}
+        <div className={IFS.cx('ifs-slots', shown && 'has-right')} style={{ position: 'relative', height: '100%' }}>
+          <CanvasBackground apiRef={api} view={view} onViewChange={setView} aria-label="Strategy framework map" style={{ position: 'absolute', inset: 0 }}>
             <MapovTree />
           </CanvasBackground>
-          {shown && <div style={{ position: 'absolute', top: 'var(--space-300)', insetInlineEnd: 'var(--layout-page-margin)', width: 'var(--layout-region-panel)' }}>
+          <div className="ifs-slot-tools-bottom">
+            <ValueMapButton type="shape" defaultSelected="fit" onFit={() => api.current && api.current.fit({ x: 300, y: -150, width: 1950, height: 1500 })}
+              onExpand={() => toast('Expand all')} onCollapse={() => toast('Collapse all')} />
+          </div>
+          {shown && <div className="ifs-slot-right">
             <MapovTrace key={run} TraceReport={TraceReport} useIssueReport={useIssueReport}
               onDone={() => { setShown(false); toast('All issues resolved'); }}
               onUndo={() => { setShown(false); toast('Change undone'); }} />
@@ -144,7 +145,7 @@ function ScreenMapoverview({ bp, height }) {
 
 function MapovTrace({ TraceReport, useIssueReport, onDone, onUndo }) {
   const c = useIssueReport({ issues: mapovIssues, kinds: IFS.TRACE_KINDS, onResolvedAll: onDone });
-  return <TraceReport controller={c} onUndo={onUndo} style={{ width: 'var(--layout-region-panel)' }} />;
+  return <TraceReport controller={c} onUndo={onUndo} />;
 }
 
 SCREENS.push({ id: 'mapoverview', name: 'Map · Error detail (trace report)', Comp: ScreenMapoverview });
