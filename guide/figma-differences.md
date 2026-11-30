@@ -31,3 +31,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 |---|---|---|---|
 | Typography `Label/M/UPPER` (TP1, rule 2.3) | a style, still used (4,584 uses) | gone (no style, token or class) | keep it as a retired style until 3.0; mark it retired, never on new work |
 | Typography paragraph spacing (TP2, rule 2.13) | 8 on Body L / M / S and Label/S/medium | 0 (spacing tokens do it) | set paragraph spacing to 0 |
+| Layout page margins (LP4, rule 3.13) | only the lg pair (24 / 20) | every breakpoint (xs 16 / 16 … xl 32 / 32) | add xl 32 / 32 and md 24 / 16 (the 1280 check frame); mark xs and sm code-only |
+| Layout card title row (LP1, rule 3.5) | Flexy's `control/card-title-row` 32 / 28 / 24 (a suggestion, not in the 2.0 file) | minimum `--size-control-s` 28 / 24 / 24, no new token | bind the card title row to `size/control-s`; don't add the Flexy variable |
+| Layout panel maximum (LP2, rule 3.17) | — | half the content area (600 at 1440 with the side nav) | note it on the Layout page if a frame shows a panel maximum |
+| Layout page gap beside a pushed panel (LP3, rule 3.16) | frames use the window breakpoint | the gap and side-column span follow the content area | frames with a pushed panel use the gap of the content area's width |

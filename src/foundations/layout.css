@@ -1,7 +1,7 @@
 /* ==========================================================================
    Layout & grid (Catalyst Design System 2.0.3). Rules: guide/rules.md §3 (layout), §12 (page headers), §13 (map slots)
    Matches the standard (Material 3, Atlassian, Fluent 2, Carbon, Primer, Polaris). Cards on columns, panels at fixed sizes, map slots.
-   Margins and gutters follow SCREEN WIDTH only, never density.
+   Margins follow SCREEN WIDTH; inside AppShell the gutter and --panel-cols follow the CONTENT AREA (LP3, Nov 30); never density.
 
      name   width        columns   page margin   gutter (gap between cards)
      xs     < 600          4          16            16
@@ -21,7 +21,7 @@
   --layout-max-content-width:100rem; /* 1600: the page content cap (rule 3.15; moved here from tokens.css, audit run 2 T2-20) */
   --layout-max-content-width-wide:140rem; /* 2240: the cap of .ifs-page--wide (rule 3.15, 2.0.7) */
   /* Regions: min / default / max. Push the content at md and up; overlay below md. */
-  --region-panel-min:20rem;--region-panel-max:50vw;
+  --region-panel-min:20rem;--region-panel-max:50cqw; /* LP2 (Nov 30): half the content area (cqw = AppShell main, beside the side nav; 600 at 1440 with the side nav), not half the window; outside a shell it falls back to the window */
   --region-sidenav:var(--layout-sidebar-width);--region-rail:var(--layout-rail-width);
   --bp-header-steps:68.75rem; /* thin PageHeader below 1100 of its own width: the stepper leaves the bar for a popover (rule 12.3); rem, so it follows the user's text size */
   --bp-header-rows:45rem; /* below 720: two rows (rule 12.3) */
@@ -50,6 +50,12 @@
   --span-1:calc(1 * var(--layout-col) + 0 * var(--page-gap));--span-2:calc(2 * var(--layout-col) + 1 * var(--page-gap));--span-3:calc(3 * var(--layout-col) + 2 * var(--page-gap));--span-4:calc(4 * var(--layout-col) + 3 * var(--page-gap));--span-5:calc(5 * var(--layout-col) + 4 * var(--page-gap));--span-6:calc(6 * var(--layout-col) + 5 * var(--page-gap));--span-7:calc(7 * var(--layout-col) + 6 * var(--page-gap));--span-8:calc(8 * var(--layout-col) + 7 * var(--page-gap));--span-9:calc(9 * var(--layout-col) + 8 * var(--page-gap));--span-10:calc(10 * var(--layout-col) + 9 * var(--page-gap));--span-11:calc(11 * var(--layout-col) + 10 * var(--page-gap));--span-12:calc(12 * var(--layout-col) + 11 * var(--page-gap));
 }
 @media (max-width:1439px){:root{--panel-cols:4}}
+/* LP3 (Nov 30): inside AppShell the page gap and --panel-cols follow the CONTENT AREA (container "content", like the columns, rule 3.16); the
+   page margin stays on the window. The @media rules above are the fallback outside a shell. The children of the container take them
+   (a container query can't style the container itself), and everything inside inherits. */
+@container content (max-width:89.9375rem){.ifs-app-shell__main > *{--page-gap:var(--space-400);--panel-cols:4}}
+@container content (min-width:90rem) and (max-width:119.9375rem){.ifs-app-shell__main > *{--page-gap:var(--space-500);--panel-cols:3}}
+@container content (min-width:120rem){.ifs-app-shell__main > *{--page-gap:var(--space-700);--panel-cols:3}}
 
 /* ---------- Page container (Nov 19): the page margin on all four sides (16 / 24 / 32 by width), content capped at 1600 and
    centred, blocks a page gap apart. Wrap each page's content in it, inside AppShell; docked panels sit outside it. ---------- */
@@ -65,7 +71,7 @@
   --span-1:calc(1 * var(--layout-col) + 0 * var(--page-gap));--span-2:calc(2 * var(--layout-col) + 1 * var(--page-gap));--span-3:calc(3 * var(--layout-col) + 2 * var(--page-gap));--span-4:calc(4 * var(--layout-col) + 3 * var(--page-gap));--span-5:calc(5 * var(--layout-col) + 4 * var(--page-gap));--span-6:calc(6 * var(--layout-col) + 5 * var(--page-gap));--span-7:calc(7 * var(--layout-col) + 6 * var(--page-gap));--span-8:calc(8 * var(--layout-col) + 7 * var(--page-gap));--span-9:calc(9 * var(--layout-col) + 8 * var(--page-gap));--span-10:calc(10 * var(--layout-col) + 9 * var(--page-gap));--span-11:calc(11 * var(--layout-col) + 10 * var(--page-gap));--span-12:calc(12 * var(--layout-col) + 11 * var(--page-gap));}
 
 /* ---------- Panels: fixed sizes (hybrid). Cards and page regions use the columns; panels and overlays use this list ----------
-     side panel / drawer   380   (min 320, max 50%)      --region-panel
+     side panel / drawer   380   (min 320, max half the content area)   --region-panel
      large panel           600   (Study)                 --region-panel-l
      modal                 440 / 600                     --layout-modal-width-m / -l
      popover               320                           --layout-popover-width

@@ -128,7 +128,7 @@ Exceptions (H3 inside a container): the Trace report issue title (the issue is t
 | Step | Spacious | Comfortable | Compact | Used by |
 |---|---|---|---|---|
 | xs | 24 | 20 | 20 | badge S |
-| s | 28 | 24 | 24 | control S (incl. the small icon button square), chips, `CooperChip`, `RoleSelect`, badge M, the Explore map-bar search |
+| s | 28 | 24 | 24 | control S (incl. the small icon button square), chips, `CooperChip`, `RoleSelect`, badge M, the Explore map-bar search, the minimum of a card's title row (`ContentCard`, with or without its S icon button; LP1, decided Nov 30) |
 | m | 36 | 32 | 28 | control M, badge L, prompts M, search, Smart Search, popover search, phone picker, checkbox and radio rows, nav tree rows, the search card, menu and list items |
 | l | 44 | 40 | 32 | control L, prompts L, `Pager`, large list items |
 | xl | 52 | 48 | 40 | `Select` XL trigger (its inner field fills it minus `--space-inset-nested`: 40 / 36 / 32), Cooper history search |
@@ -153,22 +153,22 @@ Rows keep their own tokens: tabs `--size-tab-m` 40 / 36 / 32 and `--size-tab-l` 
 Cards on the page grid use `.ifs-grid` (rule 3.14). Components keep their own CSS.
 3.13 **Breakpoints and page grid, by screen width.** Designs use a 1440 × 810 desktop reference frame, and are checked in a second frame at 1280 × 720 (Nov 26: a 1920 screen at 150% Windows scaling, and close to 1366 × 768 laptops): nothing may clip, overlap or need a sideways scroll there that doesn't at 1440.
 
-| Name | Width | Columns | `--page-margin` | `--page-gap` (gutter) |
+| Name | Width | Columns | `--page-margin` (by window) | `--page-gap` (gutter; by content area, rule 3.16) |
 |---|---|---|---|---|
 | xs | < 600 | 4 | 16 | 16 |
 | sm | 600–1023 | 8 | 24 | 16 |
 | md | 1024–1439 | 12 | 24 | 16 |
 | lg | 1440–1919 | 12 | 24 | 20 |
 | xl | 1920+ | 12 | 32 | 32 |
-3.14 **Cards and page regions snap to columns:** `.ifs-grid` with `.ifs-span-N`; `.ifs-span-panel` / `.ifs-span-rest` for a side column that is part of the page (3 columns, 4 below 1440; Command's right column is one of these, on columns). Below 1024 quarters become halves and wider spans go full width; below 600 everything is full width. Content inside a card follows the card, not the grid. Cards on a page are `page-gap` apart.
+3.14 **Cards and page regions snap to columns:** `.ifs-grid` with `.ifs-span-N`; `.ifs-span-panel` / `.ifs-span-rest` for a side column that is part of the page (3 columns, 4 when the content area is below 1440 (rule 3.16); Command's right column is one of these, on columns). Below 1024 quarters become halves and wider spans go full width; below 600 everything is full width. Content inside a card follows the card, not the grid. Cards on a page are `page-gap` apart.
 3.15 **Page container:** wrap each page's content in `.ifs-page`. It has the page margin on all four sides (top and bottom match the sides: 16 / 24 / 32 by width), caps content at `--layout-max-content-width` (1600), centres it, and spaces blocks a page gap apart. Docked panels sit outside it. **Wide pages (Nov 26, 2.0.7):** tables, dashboards and maps add `.ifs-page--wide`, which caps content at `--layout-max-content-width-wide` (2240) instead, so data screens use a large screen's width; text-led pages (forms, settings, documents, Cooper answers) keep the 1600 cap.
-3.16 **The grid follows the content area** (beside the side nav and any pushed panel). A pushed panel shrinks it and the columns step down (12 → 8 → 4) like a smaller screen. An `over` panel or overlay (floating Cooper chat, evidence chain, popover, modal) never changes the grid.
+3.16 **The grid follows the content area** (beside the side nav and any pushed panel). A pushed panel shrinks it and the columns step down (12 → 8 → 4) like a smaller screen; the page gap (16 / 20 / 32) and the side-column span (`--panel-cols`) step with the content area too, while the page margin stays on the window (LP3, decided Nov 30; a container query on AppShell's content area; outside a shell the window is the content area). An `over` panel or overlay (floating Cooper chat, evidence chain, popover, modal) never changes the grid.
 3.17 **Fixed widths:**
 
 | Surface | Width | Token |
 |---|---|---|
 | Side nav / rail | 240 / 48 | `--region-sidenav` / `--region-rail` |
-| Side panel, drawer, widgets drawer | 380 (min 320, max 50%) | `--region-panel` |
+| Side panel, drawer, widgets drawer | 380 (min 320, max half the content area: 600 at 1440 with the side nav; LP2, decided Nov 30) | `--region-panel` |
 | Cooper full chat | 380 by default; resizable by drag from 380 to 720 | `--region-panel` … `--layout-chat-width-max` |
 | Large panel (Study) | 600 | `--region-panel-l` |
 | Popover (default; never under 160; wider only at `--layout-modal-width-m` 440 or `-l` 600), collaborators panel, Layers popover | 320 | `--layout-popover-width` |
@@ -643,9 +643,8 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 - Map: details panel in two columns or stacked; Build → map preview entry; the folded Study rail looks poor.
 - ApprovalChain timeline vs ApprovalChainTable: both kept; revisit.
 - Sizes not yet on tokens: table filter popover (240), risk pill heights, ApprovalChainPanel collapsed rail (84 vs 48), fixed heights (Cooper compact chat 360, history 400).
-- Round 1 sizing, still in progress: card title row (height), pattern heights; `Counter` height (not on the ladder yet).
+- Round 1 sizing, still in progress: pattern heights; `Counter` height (not on the ladder yet).
 - Auto-reminder interval "N days" (Collaboration rule 8, Approval chain rule 8): a Figma placeholder; per tenant, not decided.
-- The grid CSS reads the window width for page margin, gap and `--panel-cols`; check it against rule 3.16.
 - RTL conversion to logical properties is gradual (rule 11.4).
 - RTL first pass (2.0.4, Nov 20): `node tools/check-direction.mjs` is at 0 (was 165); CSS and inline styles use start/end, the rest is marked `ltr:`. Switch with `IFS.setDirection('rtl')`. Left: JS geometry (canvas and map, WidgetBoard drag, sliders and zoom, column resize, popover and tooltip placement) and charts per family.
 - Should live cursors appear on framework canvases at all (`LiveCursors` is invented)?

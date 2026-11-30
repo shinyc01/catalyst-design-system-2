@@ -12,7 +12,7 @@
              --space-stack    16 / 12 /  8  gap between blocks inside a container
              --space-section  40 / 32 / 24  gap between the sections of a page
              --space-inset-nested 6 / 6 / 4  a control nested in a control: the Select XL trigger around its field (Nov 24)
-   3. Page   --page-margin and --page-gap follow SCREEN WIDTH, not density: see foundations/layout.css.
+   3. Page   --page-margin follows SCREEN WIDTH and --page-gap the content area (LP3), not density: see foundations/layout.css.
 
    Which to use: a role for containers and the gaps between blocks; a fixed scale step only inside parts
    that already scale by their own height (controls, chips, nav bar and side nav, chart geometry,
