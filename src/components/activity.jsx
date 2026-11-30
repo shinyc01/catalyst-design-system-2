@@ -360,7 +360,7 @@ function CommentMentionMenu({ people = [], query = '', activeIndex = 0, onPick, 
 // Figma: comment-input-atom (2290:15642) + comment-input-molecule (1660:10933, when `avatar` is passed).
 // Props: mode text|voice|cooper (value/defaultMode/onModeChange — switching never clears the draft), value / defaultValue /
 // onChange(text), onSubmit(text) (Enter or send; clears the draft), placeholder (defaults per mode: "Add a comment" /
-// "Say a comment" / "Working on your comment…" while generating), generating (Cooper drafting → send becomes stop),
+// "Say a comment" / "Drafting your comment…" while generating), generating (Cooper drafting → send becomes stop),
 // onStop, avatar = Avatar props of the current user (molecule), disabled, autoFocus, state (gallery: multi).
 // @-mentions: mentionables = [{ name, role, avatar }] turns on the picker — typing "@" + letters lists the matching people
 // below the field (↑/↓ move, Enter/Tab pick, Esc drops the "@…"); picking inserts "@Name " and calls onMention(person).
@@ -413,7 +413,7 @@ function CommentComposer({ mode, defaultMode = 'text', onModeChange, value, defa
   };
   const cooper = m === 'cooper';
   const has = (text || '').trim().length > 0;
-  const ph = placeholder || (cooper && generating ? 'Working on your comment…' : m === 'voice' ? 'Say a comment' : 'Add a comment');
+  const ph = placeholder || (cooper && generating ? 'Drafting your comment…' : m === 'voice' ? 'Say a comment' : 'Add a comment');
   const submit = () => { if (!has || disabled || generating) return; onSubmit && onSubmit(text.trim()); setText(''); ref.current && ref.current.focus(); };
   const switchMode = next => { setM(next); ref.current && ref.current.focus(); };
   const sendBtn = cooper && generating
@@ -440,8 +440,8 @@ function CommentComposer({ mode, defaultMode = 'text', onModeChange, value, defa
           {cooper && <IFS.IconButton icon="cooper-system-icon" iconVariant="Insight" label="Leave Cooper mode" type="ghost" size="s"
             className="ifs-composer__cooper" onClick={() => switchMode('text')} />}
           <textarea ref={ref} rows={1} className="ifs-composer__input" value={text} placeholder={ph} disabled={disabled} autoFocus={autoFocus}
-            aria-label={rest['aria-label'] || 'Comment'} role={mentionables ? 'combobox' : undefined} aria-autocomplete={mentionables ? 'list' : undefined}
-            aria-expanded={mentionables ? open : undefined} aria-controls={mentionables && open ? listId : undefined}
+            aria-label={rest['aria-label'] || 'Comment'} /* no role="combobox": a textarea may not take it (ARIA in HTML; audit round 4 L6); the open mention list is reached by aria-controls / aria-activedescendant */
+            aria-autocomplete={mentionables ? 'list' : undefined} aria-controls={mentionables && open ? listId : undefined}
             aria-activedescendant={mentionables && open ? `${listId}-${ai}` : undefined}
             onChange={e => setText(e.target.value)} onKeyDown={onKeyDown} />
           {!multi && buttons}

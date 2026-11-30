@@ -146,7 +146,7 @@ export default IFS_GALLERY;
         <div style={{ width: 352 }}><IFS.Stepper current={step} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l }))} /></div>
       </IFS.Inline>}
       actions={<>
-        <IFS.Button type="secondary" size="s" iconLeft="users-group">3/5</IFS.Button>
+        <IFS.CollaboratorsButton accepted={3} invited={5} />
         <IFS.IconButton icon="system-comment" label="Comments" type="secondary" size="s" />
         {actions}
       </>} />;

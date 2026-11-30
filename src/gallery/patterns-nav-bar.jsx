@@ -49,23 +49,24 @@ export default IFS_GALLERY;
     { id: 6, title: 'Harbor feeders · Underground cable refurbishment', badge: 'Explore', description: '4 salt-exposed cable sections flagged ahead of storm season', cpv: '$9.8M', vc: '1,583 V/$K', priority: 'critical' },
   ];
   const metricsOf = d => [{ value: d.cpv, label: 'CPV' }, { value: d.vc, label: 'V/C' }];
+  const card = d => ({ title: d.title, badge: d.badge, description: d.description }); // only real props reach the card (audit round 4 L3: no data keys on the DOM)
 
   IFS_GALLERY.push({ name: 'HomeRowCard', figma: 'home-row-card-organism [patterns] (244:117301)', render: () => {
     const d = DECISIONS[0], e = DECISIONS[1];
     const box = { width: 1036 };
     return (
       <IFS.Stack gap="300">
-        <Row label="Primary" top><div style={box}><HomeRowCard type="primary" rank={1} {...d} metrics={metricsOf(d)} media={<MiniMap />} onOpen={() => toast(`Opening ${d.title}`)} /></div></Row>
-        <Row label="Primary hover" top><div style={box}><HomeRowCard type="primary" rank={1} {...d} metrics={metricsOf(d)} media={<MiniMap />} state="hover" /></div></Row>
-        <Row label="Primary focus" top><div style={box}><HomeRowCard type="primary" rank={1} {...d} metrics={metricsOf(d)} media={<MiniMap />} state="focus" /></div></Row>
+        <Row label="Primary" top><div style={box}><HomeRowCard type="primary" rank={1} {...card(d)} metrics={metricsOf(d)} media={<MiniMap />} onOpen={() => toast(`Opening ${d.title}`)} /></div></Row>
+        <Row label="Primary hover" top><div style={box}><HomeRowCard type="primary" rank={1} {...card(d)} metrics={metricsOf(d)} media={<MiniMap />} state="hover" onOpen={() => {}} /></div></Row>
+        <Row label="Primary focus" top><div style={box}><HomeRowCard type="primary" rank={1} {...card(d)} metrics={metricsOf(d)} media={<MiniMap />} state="focus" onOpen={() => {}} /></div></Row>
         <Row label="Primary loading" top><div style={box}><HomeRowCard type="primary" rank={1} metrics={metricsOf(d)} loading /></div></Row>
-        <Row label="Secondary"><div style={box}><HomeRowCard rank={2} {...e} metrics={metricsOf(e)} onOpen={() => toast(`Opening ${e.title}`)} /></div></Row>
-        <Row label="Secondary hover"><div style={box}><HomeRowCard rank={2} {...e} metrics={metricsOf(e)} state="hover" /></div></Row>
-        <Row label="Secondary focus"><div style={box}><HomeRowCard rank={2} {...e} metrics={metricsOf(e)} state="focus" /></div></Row>
+        <Row label="Secondary"><div style={box}><HomeRowCard rank={2} {...card(e)} metrics={metricsOf(e)} onOpen={() => toast(`Opening ${e.title}`)} /></div></Row>
+        <Row label="Secondary hover"><div style={box}><HomeRowCard rank={2} {...card(e)} metrics={metricsOf(e)} state="hover" onOpen={() => {}} /></div></Row>
+        <Row label="Secondary focus"><div style={box}><HomeRowCard rank={2} {...card(e)} metrics={metricsOf(e)} state="focus" onOpen={() => {}} /></div></Row>
         <Row label="Secondary loading"><div style={box}><HomeRowCard rank={2} metrics={metricsOf(e)} loading /></div></Row>
-        <Row label="Live alert"><div style={box}><HomeRowCard rank={3} {...e} liveAlert={{ type: 'storm', state: 'confirmed', label: 'Storm warning' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
-        <Row label="Collaboration"><div style={box}><HomeRowCard rank={4} {...e} collaboration={{ initials: 'AS', type: 'blue', size: 's' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
-        <Row label="No metrics"><div style={box}><HomeRowCard rank={5} {...e} onOpen={() => {}} /></div></Row>
+        <Row label="Live alert"><div style={box}><HomeRowCard rank={3} {...card(e)} liveAlert={{ type: 'storm', state: 'confirmed', label: 'Storm warning' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
+        <Row label="Collaboration"><div style={box}><HomeRowCard rank={4} {...card(e)} collaboration={{ initials: 'AS', type: 'blue', size: 's' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
+        <Row label="No metrics"><div style={box}><HomeRowCard rank={5} {...card(e)} onOpen={() => {}} /></div></Row>
       </IFS.Stack>
     );
   } });

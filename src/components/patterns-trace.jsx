@@ -108,19 +108,22 @@ function useIssueReport({ issues = [], kinds = CONFIDENCE_KINDS, gates = [], def
 // Props: title, description, recommended, onSelect (click applies it), onUndo (shows the arrow-back-up icon-button;
 // Figma "the cancel button appears on hover"), undoLabel, loading (Figma uploading state, 40px; the one skeleton look, L1), state (gallery: hover).
 function IssueSolution({ title, description, recommended, onSelect, onUndo, undoLabel = 'Cancel', loading, state, className, ...rest }) {
+  const uid = React.useId();
   if (loading) return <div role="img" className={cx('ifs-trc-solution--loading', 'ifs-sk', className)} aria-busy="true" aria-label="Uploading" {...rest} />; // A11Y M5: a label needs a role
   const text = (
     <span className="ifs-trc-solution__body">
       {recommended && <IFS.Icon name="cooper-system-icon" variant="Insight" size={12} className="ifs-trc-solution__cooper" />}
       <span className="ifs-trc-solution__text">
         <span className={cx('ifs-trc-solution__title', recommended && 'ifs-trc-solution__title--cooper')}>{title}</span>
-        {description && <span className="ifs-trc-solution__desc">{description}</span>}
+        {description && <span id={`${uid}-desc`} className="ifs-trc-solution__desc" aria-hidden={onSelect ? 'true' : undefined}>{description}</span>}
       </span>
+      {onSelect && <span id={`${uid}-apply`} hidden>Apply.</span>}
     </span>
   );
   return (
     <IFS.ContentCard className={cx('ifs-trc-solution', recommended && 'ifs-trc-solution--recommended', onUndo && 'ifs-trc-solution--applied', className)}
-      title={text} onClick={onSelect} state={state} aria-label={onSelect ? `${title}, apply` : undefined} /* WCAG 2.5.3: the visible title first */
+      title={text} onClick={onSelect} state={state} /* WCAG 2.5.3 (audit Nov 30): named by its title alone; "Apply" and the description are its description */
+      aria-label={onSelect && typeof title === 'string' ? title : undefined} aria-describedby={onSelect ? [`${uid}-apply`, description && `${uid}-desc`].filter(Boolean).join(' ') : undefined}
       iconButton={onUndo ? { icon: 'arrow-back-up', label: undoLabel, onClick: onUndo } : undefined} {...rest} />
   );
 }

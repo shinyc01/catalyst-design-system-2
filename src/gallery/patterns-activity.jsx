@@ -203,7 +203,7 @@ export default IFS_GALLERY;
           <div style={{ position: 'relative' }}>
             <IFS.PageHeader title={title} onBack={onBack} backLabel="Back to Value frameworks" onTitleMenu={() => setMenu(!menu)} status={<IFS.Indicator type={status.type} size="xs">{status.label}</IFS.Indicator>}
               views={<IFS.SegmentedControl size="s" defaultValue="map" options={[{ value: 'grid', iconLeft: 'overview' }, { value: 'map', iconLeft: 'node-map' }, { value: 'compare', iconLeft: 'compare' }]} />}
-              actions={draft ? <><IFS.Button type="secondary" size="s" iconLeft="users-group">1/1</IFS.Button><IFS.Button type="primary" size="s">Review</IFS.Button></> : <IFS.CooperChip />} />
+              actions={draft ? <><IFS.CollaboratorsButton accepted={1} invited={1} /><IFS.Button type="primary" size="s">Review</IFS.Button></> : <IFS.CooperChip />} />
             {draft && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
               <IFS.Stepper steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /></div>}
             {menu && <div style={{ position: 'absolute', insetInlineStart: 120, top: 40, zIndex: 5 }}>

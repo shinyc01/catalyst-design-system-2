@@ -197,7 +197,7 @@ export default IFS_GALLERY;
                 status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
                 views={<IFS.SegmentedControl size="s" defaultValue="map" aria-label="View" options={[{ value: 'grid', iconLeft: 'node-map', ariaLabel: 'Node map' }, { value: 'map', iconLeft: 'map-view-2d', ariaLabel: 'Map' }, { value: 'flow', iconLeft: 'map-views', ariaLabel: 'Map views' }]} />}
                 actions={<IFS.Inline as="span" gap="300" align="center">
-                  <IFS.Inline as="span" gap="100"><IFS.Button type="tertiary" size="s" iconLeft="users-group">5/5</IFS.Button>
+                  <IFS.Inline as="span" gap="100"><IFS.CollaboratorsButton accepted={5} invited={5} />
                     <IFS.CommentButton hasNew={unreadAny} aria-pressed={panel} data-state={panel ? 'pressed' : undefined}
                       onClick={() => { setPanel(!panel); setDraft(null); }} /></IFS.Inline>
                   <IFS.Button type="primary" size="s">Review</IFS.Button></IFS.Inline>} />

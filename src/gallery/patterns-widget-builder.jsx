@@ -226,7 +226,7 @@ export default IFS_GALLERY;
             status={<IFS.Indicator type="purple" size="xs">Refining</IFS.Indicator>}
             views={<div style={{ width: 360 }}><IFS.Stepper current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} /></div>}
             actions={<>
-              <IFS.Button type="secondary" size="s" iconLeft="users-group">3/5</IFS.Button>
+              <IFS.CollaboratorsButton accepted={3} invited={5} />
               <IFS.IconButton icon="system-comment" label="Comments" type="secondary" size="s" />
               <IFS.Button type="secondary" size="s">Dismiss</IFS.Button>
               <IFS.Button type="primary" size="s">Send for approval</IFS.Button>
@@ -271,7 +271,7 @@ export default IFS_GALLERY;
           header={<IFS.PageHeader title="Weekly portfolio outcomes" id="Edition 11" onBack={() => {}} backLabel="Back to Reports" onTitleMenu={() => {}}
             status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
             actions={<>
-              <IFS.Button type="secondary" size="s" iconLeft="users-group">3/5</IFS.Button>
+              <IFS.CollaboratorsButton accepted={3} invited={5} />
               <IFS.Button type="secondary" size="s">Set up rules</IFS.Button>
               <IFS.Button type="secondary" size="s">Export</IFS.Button>
               <IFS.Button type="primary" size="s">Publish</IFS.Button>

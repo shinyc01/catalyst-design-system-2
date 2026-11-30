@@ -79,8 +79,9 @@ function HomeRowCard({ type = 'secondary', rank, title, badge, description, metr
         : <><span className="ifs-home-row-card__value">{m.value}</span><span className="ifs-home-row-card__label">{m.label}</span></>}
     </div>
   ));
-  const arrow = <IFS.IconButton icon="arrow-right" type="secondary" size="s" label={openLabel} disabled={loading}
-    onClick={e => { e.stopPropagation(); onOpen && onOpen(); }} tabIndex={interactive ? -1 : undefined} />;
+  // audit round 4 L2: no arrow without onOpen; with it, the arrow is pointer-only and hidden from screen readers (the stretched button is the action)
+  const arrow = (onOpen || loading) ? <IFS.IconButton icon="arrow-right" type="secondary" size="s" label={openLabel} disabled={loading}
+    onClick={e => { e.stopPropagation(); onOpen && onOpen(); }} tabIndex={interactive ? -1 : undefined} aria-hidden={interactive ? 'true' : undefined} /> : null;
 
   return (
     <div className={cx('ifs-home-row-card', `ifs-home-row-card--${primary ? 'primary' : 'secondary'}`, loading && 'ifs-home-row-card--loading ifs-sk', className)}

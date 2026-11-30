@@ -14,7 +14,7 @@ export default IFS_GALLERY;
   const triggerStates = [
     ['default', {}], ['hover', { state: 'hover' }], ['focus', { state: 'focus' }], ['open', { state: 'open' }],
     ['loading', { loading: true, defaultValue: 1 }], ['filled', { defaultValue: 1 }], ['overflow', { defaultValue: 9 }],
-    ['error', { error: true }], ['error text + description (m / l / xl)', { error: 'Select a type' }], ['description', { description: 'Sets who approves it next.' }],
+    ['error', { error: 'Select an option' }], ['error text + description (m / l / xl)', { error: 'Select a type' }], ['description', { description: 'Sets who approves it next.' }],
     ['disabled', { disabled: true }], ['required (rule 14.4)', { required: true }],
   ];
 
@@ -39,7 +39,7 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'MultiSelect', figma: 'multiple-select-organism (3273:33904) · multiple-select-atom (3200:7897) · multiple-select-list-atom (3273:32692)', render: () => <>
     {[['default', {}], ['hover', { state: 'hover' }], ['focus', { state: 'focus' }], ['open', { state: 'open' }],
       ['loading', { loading: true, defaultValue: [1, 2, 3] }], ['filled', { defaultValue: [1, 2, 3] }], ['overflow', { defaultValue: [1, 2, 3, 4, 5, 6, 7, 8] }],
-      ['error', { error: true }], ['disabled', { disabled: true }]].map(([n, p]) => (
+      ['error', { error: 'Select at least one option' }], ['disabled', { disabled: true }]].map(([n, p]) => (
       <Row key={n} label={n}>
         {sizes.map(z => <div key={z} style={{ width: z === 's' ? 120 : 340 }}><MultiSelect size={z} label="Label" options={OPTS} {...p} /></div>)}
       </Row>
@@ -50,7 +50,7 @@ export default IFS_GALLERY;
   </> });
 
   IFS_GALLERY.push({ name: 'Combobox', figma: 'signle-combobox-organism (3375:5415)', render: () => <>
-    {[['default', {}], ['hover', { state: 'hover' }], ['filled', { defaultValue: 2 }], ['error', { error: true }], ['loading', { loading: true }], ['disabled', { disabled: true }], ['required (rule 14.4)', { required: true }]].map(([n, p]) => (
+    {[['default', {}], ['hover', { state: 'hover' }], ['filled', { defaultValue: 2 }], ['error', { error: 'Select an option' }], ['loading', { loading: true }], ['disabled', { disabled: true }], ['required (rule 14.4)', { required: true }]].map(([n, p]) => (
       <Row key={n} label={n}>{['m', 'l', 'xl'].map(z => <div key={z} style={{ width: 300 }}><Combobox size={z} label="Label" options={OPTS} {...p} /></div>)}</Row>
     ))}
     <Row label="open: results / no results / searching" style={{ alignItems: 'flex-start', height: 230 }}>

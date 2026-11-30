@@ -119,7 +119,7 @@ export default IFS_GALLERY;
       <IFS.AppShell height={900}
         navBar={<IFS.NavBar stages={STAGES} defaultValue="value" hasNotifications user={{ initials: user, name: user }} />}
         sideNav={<IFS.SideNav title="Value" defaultCollapsed items={[{ id: 'review', label: 'Review' }]} defaultValue="review" />}
-        header={<IFS.PageHeader title="Copy of Q1 2026 Enterprise…" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop} status={status}
+        header={<IFS.PageHeader title="Copy of Q1 2026 Enterprise Value Framework" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop} status={status}
           views={<div style={{ width: 344 }}><IFS.Stepper steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={stage} /></div>}
           actions={actions} />}
         bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file', onClick: noop }} prompts={['Explain me the value impact', 'Evaluate publish risk']} />}>
@@ -141,7 +141,7 @@ export default IFS_GALLERY;
     const c = useIssueReport({ issues: CONF_ISSUES, gates: GATES });
     return <Screen label="System confidence">
       <ReviewShell status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
-        actions={<><IFS.Button type="tertiary" size="s" iconLeft="users-group">3/5</IFS.Button><IFS.CommentButton />
+        actions={<><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton />
           <IFS.Button type="primary" size="s" onClick={() => { if (!c.allResolved) { const n = c.showFirstOpen(); IFS.announce && IFS.announce(IFS.format.plural(n, { one: '# item needs attention before sending', other: '# items need attention before sending' })); return; } IFS.toast({ title: 'Sent for approval' }); }}>Send for approval</IFS.Button></>}
         panel={<div style={{ height: '100%' }}><SystemConfidence controller={c} onEvidence={noop} /></div>} />
     </Screen>;
@@ -167,9 +167,9 @@ export default IFS_GALLERY;
       <IFS.AppShell height={900}
         navBar={<IFS.NavBar stages={STAGES} defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />}
         sideNav={<IFS.SideNav title="Value" defaultCollapsed items={[{ id: 'map', label: 'Map' }]} defaultValue="map" />}
-        header={<><IFS.PageHeader title="Copy of Q2 2026 Strategy…" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop} status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
+        header={<><IFS.PageHeader title="Copy of Q2 2026 Strategy Framework" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop} status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
           views={<div style={{ width: 344 }}><IFS.Stepper steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={1} /></div>}
-          actions={<><IFS.Button type="tertiary" size="s" iconLeft="users-group">1/1</IFS.Button><IFS.CommentButton /><IFS.Button type="primary" size="s" disabled={shown}>Review</IFS.Button></>} />
+          actions={<><IFS.CollaboratorsButton accepted={1} invited={1} /><IFS.CommentButton /><IFS.Button type="primary" size="s" disabled={shown}>Review</IFS.Button></>} />
           <IFS.CanvasHeader columns={COLS} /></>}
         bottom={<IFS.BottomSheet type="value" documents={{ label: '3 documents', icon: 'system-file', onClick: noop }} onUpload={noop} prompts={['Walk me through this framework', "What hasn’t been updated in a while?"]} />}>
         <div style={{ position: 'relative', height: '100%' }}>
@@ -226,7 +226,7 @@ export default IFS_GALLERY;
       : <IFS.Panel title="Readiness evaluation" expanded={false} onExpandedChange={setExp} dot={blocked ? 'error' : undefined} />}</div>;
     return <Screen label="Readiness evaluation">
       <ReviewShell stage={3} user="IG" status={ind} panel={panel}
-        actions={<><IFS.Button type="tertiary" size="s" iconLeft="users-group">3/5</IFS.Button><IFS.CommentButton />
+        actions={<><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton />
           <IFS.Button type="tertiary" size="s">Approval chain</IFS.Button>
           <IFS.SplitButton disabled={status !== 'pending'} onClick={() => { setStatus('approved'); IFS.toast({ title: 'Framework approved' }); }}
             items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => { setStatus('revision'); IFS.toast({ title: 'Revisions requested', description: 'Sent back to Jordan Price. They see your comment in the activity log.' }); } }]}>Approve</IFS.SplitButton></>} />

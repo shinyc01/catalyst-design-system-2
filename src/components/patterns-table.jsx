@@ -374,7 +374,7 @@ function ColumnSettings({ columns = [], onChange, suggestions = [], onAdd, findC
         </>}
         <div className="ifs-column-settings__label ifs-column-settings__label--cooper"><IFS.Icon name="cooper-system-icon" variant="Insight" size={12} />Suggested by Cooper</div>
         <div className="ifs-column-settings__list">
-          {shownSuggestions.length === 0 && <div className="ifs-column-settings__none">No matching column. Try describing the value you need.</div>}
+          {shownSuggestions.length === 0 && <div className="ifs-column-settings__none">{found && q ? `No columns match “${q}”` /* rule 8.51: name the search */ : 'No matching column. Try describing the value you need.'}</div>}
           {shownSuggestions.map(s => (
             <IFS.ContentCard key={s.key} size="s" title={<span className="ifs-column-settings__name"><IFS.Icon name="system-drag-and-drop" size={16} className="ifs-column-settings__handle" />{s.title}</span>}
               iconButton={{ icon: 'system-plus', label: `Add ${s.title}`, onClick: () => { onAdd && onAdd(s); setFound(null); setQ(''); } }} />

@@ -10,7 +10,7 @@ const filteringRows = [
     collab: { label: 'View reply', avatar: { initials: 'IG', type: 'purple' }, who: 'I. Garcia', what: 'Replied to your question on outage history', when: '2h ago' }, keywords: ['Northgate', 'Substation', 'Replacement'] },
   { id: 'i2', name: 'Ridgeview Village Backup Tie to Feeder 5', program: true, status: { type: 'blue', label: 'New' }, horizon: 'FY30–FY50', modified: 'Jul 23, 2026', date: '2026-07-23', keywords: ['Feeder'] },
   { id: 'i3', name: 'Cedar Park Feeder Hardening Program', program: true, status: { type: 'gray', label: 'Deferred' }, horizon: 'FY29–FY39', modified: 'Apr 29, 2026', date: '2026-04-29',
-    collab: { label: 'Provide asset health', avatar: { initials: 'MR', type: 'orange' }, who: 'M. Ridderikhoff', what: 'Asked for the asset health score', when: '1h ago' }, keywords: ['Feeder'] },
+    collab: { label: 'Provide asset health', avatar: { initials: 'MR', type: 'orange' }, who: 'M. Rivera', what: 'Asked for the asset health score', when: '1h ago' }, keywords: ['Feeder'] },
   { id: 'i4', name: 'Southern Feeder Replacement — Circuit 17C', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY34–FY41', modified: 'Mar 11, 2026', date: '2026-03-11', keywords: ['Feeder', 'Replacement'] },
   { id: 'i5', name: 'Elmwood Feeder 2 Underground Cable Renewal', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY34–FY36', modified: 'Feb 9, 2026', date: '2026-02-09', keywords: ['Feeder'] },
   { id: 'i6', name: 'West Corridor Protection Relay Upgrade', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY30–FY32', modified: 'May 18, 2026', date: '2026-05-18',
@@ -87,13 +87,9 @@ function ScreenFiltering({ bp, height }) {
     { key: 'modified', title: 'Modified', width: 136, sortable: true, sortValue: r => new Date(`${r.date}T00:00`).getTime() },
     { key: 'collab', title: 'Collaboration', width: 240, type: 'custom', filter: filterCol('collab'),
       render: r => r.collab && (
-        <Tooltip type="top" arrow="left" content={`${r.collab.who} · ${r.collab.what} · ${r.collab.when}`}>
-          <Badge color="black" size="m" avatar={r.collab.avatar} role="button" tabIndex={0} aria-label={r.collab.label} style={{ cursor: 'pointer' }}
-            onClick={e => { e.stopPropagation(); toast(`Opening “${r.collab.label}” on ${r.name}`); }}
-            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toast(`Opening “${r.collab.label}” on ${r.name}`); } }}>
-            {r.collab.label}
-          </Badge>
-        </Tooltip>
+        // the kit's CollaborationBadge: a real button named "{label} from {name}" (rule 9.21, WCAG 2.5.3; audit Nov 30)
+        <IFS.CollaborationBadge label={r.collab.label} avatar={r.collab.avatar} request={{ name: r.collab.who, time: r.collab.when, text: r.collab.what }}
+          onOpen={() => toast(`Opening “${r.collab.label}” on ${r.name}`)} />
       ) },
   ];
 

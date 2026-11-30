@@ -110,21 +110,21 @@ function BarChartItem({ color = 1, fill, number = true, children = '40%', classN
 }
 
 // Figma: vertical-bar-chart-item (key c06b1d19…; Patterns copy 12:107877). A stacked column of bar-chart-items
-// (2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the focus-outer ring.
+// (2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (ring-gap black + white; not focus, rule 11.5).
 // Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 // value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
-// active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state active (forced).
+// active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works).
 function VerticalBarChartItem({ segments = [{ value: 1, color: 1 }], value, max, height = 200, width = 104, active, defaultActive = false, onActiveChange,
   onClick, state, label, className, style, ...rest }) {
   const [act, setAct] = useCtl(active, defaultActive, onActiveChange);
   const interactive = !!(onActiveChange || onClick);
   const Tag = interactive ? 'button' : 'div';
-  const isAct = state === 'active' || act;
+  const isAct = state === 'selected' || state === 'active' || act;
   const share = value != null && max ? Math.max(0, Math.min(1, value / max)) : 1;
   return (
     <Tag type={interactive ? 'button' : undefined} role={!interactive && label ? 'img' : undefined} /* A11Y M5: a labelled bar is an image */ aria-pressed={interactive ? !!isAct : undefined} aria-label={label}
       onClick={interactive ? e => { setAct(!act, e); onClick && onClick(e); } : undefined}
-      className={cx('ifs-vbar', isAct && 'ifs-vbar--active', className)} style={{ width, height, ...style }} {...rest}>
+      className={cx('ifs-vbar', isAct && 'ifs-vbar--selected', className)} style={{ width, height, ...style }} {...rest}>
       <span style={{ flex: `${1 - share} 1 0` }} aria-hidden="true" />
       {segments.map((s, i) => (
         <BarChartItem key={i} color={s.color || 1} fill={s.fill} number={s.label != null} style={{ '--seg': s.value * share }}>{s.label}</BarChartItem>

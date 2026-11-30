@@ -61,10 +61,10 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'VerticalBarChartItem', figma: 'vertical-bar-chart-item (c06b1d19) [patterns] (12:107877)', render: () => {
     const [act, setAct] = React.useState(false);
-    return <Row label="default-1 · default-2 · active · click" style={{ gap: 'var(--space-700)', alignItems: 'flex-end' }}>
+    return <Row label="default-1 · default-2 · selected · click" style={{ gap: 'var(--space-700)', alignItems: 'flex-end' }}>
       <VerticalBarChartItem segments={[{ value: 147, color: 7 }, { value: 20, color: 8 }, { value: 25, color: 8 }]} />
       <VerticalBarChartItem segments={[{ value: 20, color: 8 }, { value: 117, color: 8 }, { value: 28, color: 7 }, { value: 25, color: 8 }]} />
-      <VerticalBarChartItem state="active" segments={[{ value: 32, color: 3 }, { value: 21, color: 2 }, { value: 20, color: 5 }, { value: 117, color: 4 }]} />
+      <VerticalBarChartItem state="selected" segments={[{ value: 32, color: 3 }, { value: 21, color: 2 }, { value: 20, color: 5 }, { value: 117, color: 4 }]} />
       <VerticalBarChartItem active={act} onActiveChange={setAct} label="FY27" value={1.6} max={2.5}
         segments={[{ value: 1, fill: 'var(--color-data-viz-categorical-7)' }]} />
     </Row>;
@@ -248,10 +248,10 @@ export default IFS_GALLERY;
       <div style={shell} aria-label={label}>
         <IFS.NavBar defaultValue="build" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />
         <div style={{ position: 'relative' }}>
-          <IFS.PageHeader title="Southern Feeder Replacem…" id="INV-2025-0842" onBack={() => {}} backLabel="Back to Investments" onTitleMenu={() => {}}
+          <IFS.PageHeader title="Southern Feeder Replacement" id="INV-2025-0842" onBack={() => {}} backLabel="Back to Investments" onTitleMenu={() => {}}
             status={<IFS.Indicator type="purple" size="xs">Refining</IFS.Indicator>}
             actions={<>
-              <IFS.Inline as="span" gap="100"><IFS.Button type="tertiary" size="s" iconLeft="users-group">3/5</IFS.Button><IFS.CommentButton /></IFS.Inline>
+              <IFS.Inline as="span" gap="100"><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton /></IFS.Inline>
               <IFS.Inline as="span" gap="200"><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for approval</IFS.Button></IFS.Inline>
             </>} />
           <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>

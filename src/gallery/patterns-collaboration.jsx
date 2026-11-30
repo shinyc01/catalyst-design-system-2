@@ -26,7 +26,7 @@ export default IFS_GALLERY;
   ];
   const RECENT = [DIRECTORY[5], DIRECTORY[6]];
   const ROLES = ['Asset manager', 'Planning engineer', 'Field team lead', 'Planning manager', 'Cost estimator'];
-  const BRIEF = () => 'Q1 Strategy Framework needs regulatory sign-off on 3 points:\n\n1. Reliability stays above SB-901 30% floor at 40%. No conflict with filed 2023 GRC commitments.\n\n2. Environmental +3pp strengthens SB-100 trajectory alignment.\n\n3. WTRM v1 is a new model; its methodology mirrors WDRM already approved in D.22-08-013.\n\nI cannot see live pre-filing discussions. If there’s something in your channel that conflicts, flag it.\n\nConfidence (regulatory): medium';
+  const BRIEF = () => 'Q1 Strategy Framework needs regulatory sign-off on 3 points:\n\n1. Reliability stays above the Whistler reliability standard’s 30% floor at 40%. No conflict with filed 2023 GRC commitments.\n\n2. Environmental +3pp strengthens SB-100 trajectory alignment.\n\n3. WTRM v1 is a new model; its methodology mirrors WDRM already approved in D.22-08-013.\n\nI cannot see live pre-filing discussions. If there’s something in your channel that conflicts, flag it.\n\nConfidence (regulatory): medium';
   const ago = h => Date.now() - h * HOUR;
   const joined = (p, online) => ({ ...p, status: 'joined', access: 'editor', online, brief: BRIEF(), notifiedAt: ago(72) });
   const waiting = (p, h) => ({ ...p, status: 'awaiting', access: 'editor', brief: BRIEF(), notifiedAt: ago(h) });

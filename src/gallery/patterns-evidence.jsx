@@ -171,7 +171,7 @@ export default IFS_GALLERY;
     );
   }
 
-  function BuildScreen({ label, title = 'Southern Feeder Replacem…', recordTitle, initialKey = null, benchmark = BENCHMARK, initialTab, demo }) {
+  function BuildScreen({ label, title = 'Southern Feeder Replacement', recordTitle, initialKey = null, benchmark = BENCHMARK, initialTab, demo }) {
     const chain = useChain(initialKey);
     const [tab, setTab] = React.useState(initialTab || 'rationale');
     return (
@@ -181,7 +181,7 @@ export default IFS_GALLERY;
           <IFS.PageHeader title={title} id="INV-2025-0842" onBack={noop} backLabel="Back to Investments" onTitleMenu={noop}
             status={<IFS.Indicator type="purple" size="xs">Shaping</IFS.Indicator>}
             actions={<>
-              <IFS.Inline as="span" gap="100"><IFS.Button type="tertiary" size="s" iconLeft="users-group">3/5</IFS.Button><IFS.CommentButton /></IFS.Inline>
+              <IFS.Inline as="span" gap="100"><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton /></IFS.Inline>
               <IFS.Inline as="span" gap="200"><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for review</IFS.Button></IFS.Inline>
             </>} />
           <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
@@ -279,11 +279,11 @@ export default IFS_GALLERY;
           <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)', boxShadow: 'inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft)' }}><IFS.ArrowButton label="Open navigation" /></div>
           <div style={{ display: 'grid', gridTemplateRows: '40px 1fr 40px', minHeight: 0, minWidth: 0 }}>
             <div style={{ position: 'relative' }}>
-              <IFS.PageHeader title="Copy of Q1 2026 Enterprise…" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop}
+              <IFS.PageHeader title="Copy of Q1 2026 Enterprise Value Framework" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop}
                 status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
                 views={<IFS.Inline as="span" gap="50">{[['node-map', 'Node map'], ['map-view-2d', 'Map'], ['map-views', 'Map views']].map(([i, l]) => <IFS.IconButton key={i} icon={i} label={l} type="ghost" size="s" />)}</IFS.Inline>}
                 actions={<>
-                  <IFS.Inline as="span" gap="100"><IFS.Button type="tertiary" size="s" iconLeft="users-group">3/5</IFS.Button><IFS.CommentButton /></IFS.Inline>
+                  <IFS.Inline as="span" gap="100"><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton /></IFS.Inline>
                   <IFS.Button type="primary" size="s" disabled>Send for approval</IFS.Button>
                 </>} />
               <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
@@ -343,7 +343,7 @@ export default IFS_GALLERY;
       <DemoBar>
         <IFS.SegmentedControl size="s" value={enough ? 'y' : 'n'} onChange={x => setEnough(x === 'y')} options={[{ value: 'n', label: 'Too few comparable ideas' }, { value: 'y', label: 'Enough to benchmark' }]} />
       </DemoBar>
-      <BuildScreen key={String(enough)} label="Northgate Cluster, peer benchmark" title="Northgate Cluster · 7 aging…" recordTitle="Northgate Cluster"
+      <BuildScreen key={String(enough)} label="Northgate Cluster, peer benchmark" title="Northgate Cluster · 7 aging feeders replacement" recordTitle="Northgate Cluster"
         initialKey="overview" initialTab="benchmark" benchmark={enough ? BENCHMARK : null} />
     </>;
   } });

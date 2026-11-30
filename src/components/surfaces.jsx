@@ -349,7 +349,7 @@ function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpan
   const ex = IFS.useExit(isOpen, '--motion-duration-100'); // M3: drawers slide out in 100
   if (!inline && !ex.mounted) return null;
   const panel = (
-    <aside ref={ref} role="dialog" aria-modal={!inline && overlay !== 'none' ? 'true' : undefined} aria-labelledby={titleId} tabIndex={-1}
+    <div ref={ref} role="dialog" /* a div, not aside: aside may not take role dialog (axe aria-allowed-role) */ aria-modal={!inline && overlay !== 'none' ? 'true' : undefined} aria-labelledby={titleId} tabIndex={-1}
       className={IFS.cx('ifs-drawer', `ifs-drawer--${side}`, !inline && 'ifs-drawer--floating', !inline && ex.leaving && 'is-leaving', !isExp && 'ifs-drawer--collapsed', className)}
       style={{ height, ...style }}>
       <div className="ifs-drawer__header">
@@ -366,7 +366,7 @@ function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpan
         {segmented}
       </div>}
       <div className="ifs-drawer__content ifs-scroll">{children}</div>
-    </aside>
+    </div>
   );
   if (inline || overlay === 'none') return panel;
   return <><Overlay type={overlay} onClick={() => setOpen(false)} />{panel}</>;

@@ -144,7 +144,7 @@ function FromTo({ v, direction }) {
     </span>
   );
 }
-const trLabels = () => ({ name: IFS.term('investment', { capital: true }), type: 'Type', total: 'Total value', change: 'Value change', ratio: 'Value / cost ratio' });
+const trLabels = () => ({ name: IFS.term('investment', { capital: true }), type: 'Type', total: 'Total value', change: 'Value change', ratio: 'Value / cost ratio', end: 'Actions' });
 
 // Figma: table-review (12:122378, key 8bd2618e; IFS DS now publishes it as "review-investment-table") — the grouped investment
 // table on review screens: Investment, Type (white badge), Total value (from → to), Value change (▲/▼), Value / cost ratio (from → to).
@@ -163,7 +163,7 @@ function TableReview({ rows = [], defaultCollapsed = [], labels, onFilter, sort,
         {r.change.direction && <IFS.Icon name={r.change.direction === 'down' ? 'arrow-caret-down-filled' : 'arrow-caret-up-filled'} size={12} />}{r.change.value}
       </span>) : null },
     { key: 'ratio', title: L.ratio, align: 'right', sortable: true, sortValue: r => apNum(r.ratio && r.ratio.to), render: r => <FromTo v={r.ratio} direction={r.change && r.change.direction} /> },
-    { key: '_end', title: '', width: 48, render: () => null },
+    { key: '_end', title: <span className="ifs-sr-only">{L.end}</span>, width: 48, render: () => null }, // the end column: a screen-reader-only header (axe empty-table-header; audit Nov 30)
   ];
   return (
     <div className={apCx('ifs-table-card', 'ifs-table-review', className)} {...rest}>

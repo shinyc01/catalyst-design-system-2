@@ -664,7 +664,7 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 
 Rules 2.x, 3.1–3.9, 8.x and 9.x kept their numbers. Every other rule moved. New in 2.0.6: 11.7 (releases); old section 10 Open → section 15. The old 11.x data-viz numbers in the right-hand columns existed only in the 2.0.6 draft (the v2.0.5 tag has no section 11).
 
-New or rewritten in 2.0.7 (no number moved): new 8.33–8.71, 9.20–9.27, 10.13, 11.8; rewritten 7.1 (one state pattern), 8.1–8.6, 8.14, 14.1, 14.4.
+New or rewritten in 2.0.7 (no number moved): new 8.33–8.71, 9.20–9.27, 10.13, 11.8; rewritten 2.9, 2.12, 3.5, 7.1 (one state pattern), 8.1–8.6, 8.9, 8.10, 8.12, 8.14, 8.21, 8.24, 9.10, 9.19, 10.7, 10.8, 10.11, 10.12, 14.1, 14.2, 14.4, 14.6, 14.11, 14.15, 14.17.
 
 | Old | New | Old | New | Old | New |
 |---|---|---|---|---|---|

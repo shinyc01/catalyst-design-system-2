@@ -135,8 +135,9 @@ function Tabs({ items = [], value, defaultValue, onChange, size = 'm', className
     const enabled = items.filter(i => !i.disabled);
     const idx = enabled.findIndex(i => i.value === current);
     let next = null;
-    if (e.key === 'ArrowRight') next = enabled[(idx + 1) % enabled.length];
-    else if (e.key === 'ArrowLeft') next = enabled[(idx - 1 + enabled.length) % enabled.length];
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'; // the tabs run the other way in right-to-left, so Left and Right swap
+    if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) next = enabled[(idx + 1) % enabled.length];
+    else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) next = enabled[(idx - 1 + enabled.length) % enabled.length];
     else if (e.key === 'Home') next = enabled[0];
     else if (e.key === 'End') next = enabled[enabled.length - 1];
     if (!next) return;

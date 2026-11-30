@@ -343,7 +343,8 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
       console.warn('IFS.SegmentedControl: a counted control becomes a Select below 600 and takes its name from aria-label or aria-labelledby; pass one (WCAG 4.1.2)');
   }, []);
   const onKeyDown = (e, i) => {
-    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'; // Left and Right swap in right-to-left
+    const dir = { ArrowRight: rtl ? -1 : 1, ArrowDown: 1, ArrowLeft: rtl ? 1 : -1, ArrowUp: -1 }[e.key];
     if (!dir) return;
     e.preventDefault();
     for (let k = 1; k <= opts.length; k++) {
@@ -447,7 +448,8 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
   };
   const onKeyDown = e => {
     const d = focusInView;
-    const map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'; // the week runs the other way in right-to-left, so Left and Right swap
+    const map = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, ArrowUp: -7, ArrowDown: 7 };
     let next = null;
     if (map[e.key] != null) next = addDays(d, map[e.key]);
     else if (e.key === 'PageUp' || e.key === 'PageDown') { const n = e.key === 'PageUp' ? -1 : 1; next = new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate())); }
