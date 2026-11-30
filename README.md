@@ -218,17 +218,40 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `IFS.setOrgGlass('full' | 'lite')`: the organisation's lite glass default (decided Nov 27, rule 4.2); `IFS.setGlass` stays the person's own choice, which wins (`null` goes back to the organisation's), the same pattern as good vs bad colours.
     - Glass blur roles `--blur-glass-strong` (100), `--blur-glass-soft` (40), `--blur-glass-softer` (20), next to `--blur-glass` (80): every backdrop blur above 10 reads one.
     - Role `--color-text-placeholder` (`--color-text-softer`; `--color-text-soft` on hover surfaces): every field placeholder reads it (rule 8.46).
+    - Roles `--color-border-accent-blue` (info 500, was the held `--border-blue`) and `--color-border-control-pressed` (white 15, the checkbox and radio off border when pressed; was two held names), same values (Nov 30).
+    - `--layout-large-panel-width` (600, Figma `layout/large-panel-width`); `--region-panel-l` reads it, same value (it reused the modal width).
+    - `ColumnChart`, `LineChart` and `AreaChart` `actualLabel`, `todayLabel` and `actualSuffix`: the words "Actual", "Today" and "(actual)" as whole strings, ready for translation (rule 11.8).
   - **Changed**
     - Rule 10.13 actual / plan / forecast (decided Nov 27, replaces the Nov 26 hatch / outline / dash): our software is for planning, so forecast is the default and unmarked; bars and lines are always solid in the series colour. `LineChart forecastFrom` no longer dashes the lines after Today and drops the "Forecast" legend key; the tooltip of a past period says "Actual" and the table marks past rows "(actual)" instead of future rows "(forecast)". Rule 8.40's status-mark examples follow.
     - Lite glass (`data-glass="lite"`) lowers every glass blur to 10, not just 80: the blur 100, 40 and 20 surfaces too (the Cooper button on hover, buttons, the pager, step tooltips, canvas tools, file tiles, pins, the strong scrim, the risk status pill, the circular menu hub); fills stay the same (decided Nov 27, USER-SETTINGS row 12).
     - Placeholders on hover surfaces (a hovered or focused card or row; the grey 600 menus, select lists, popovers, the calendar and column filter) use `--color-text-soft`: 5.91:1 on a hovered card in a card (was 3.31), 6.53 on grey 600 (was 3.68; WCAG 1.4.3, decided Nov 27).
     - `dist/tokens.json`: the code-only colour keys nest like their Figma paths (`color.text-link` → `color.text.link`, `color.border-input-strong` → `color.border.input.strong`, `color.data-viz-categorical-1` → `color.data-viz.categorical.1`); CSS names don't change.
+    - Field hover border `--color-border-input-hover` 20 → 40, so hover reads apart from the rest border (Nov 30). It shows on popover search, `RoleSelect` and select-list rows; text fields draw their 30 → 40 bottom line, unchanged.
+    - Rule 4.2: glass over light content (a photo, a document preview, an embedded page) uses the solid twin (Nov 27). Rule 8.24: no danger button; the confirm and the specific verb do the job (Nov 27).
+    - The selected documents bar (`VerticalBarChartItem` active) draws a selected ring on the ring-gap black, not the focus blue (rule 11.5); `state="selected"` forces it (`"active"` still works).
+    - `Tabs`, `SegmentedControl` and `Calendar`: Left and Right swap in right-to-left.
+    - `HomeRowCard` shows no Open arrow without `onOpen`; with it, the arrow is pointer-only and hidden from screen readers (the stretched button is the action).
+    - Loading badges take the badge heights in every density (`--size-badge-l|m|s`); ring offsets read `--size-*`, not stroke roles.
+    - A map container (`.ifs-slots`) that declares no base map gets the black 85 map glass (rule 4.2); `.ifs-canvas` is its own stacking context.
+    - Reduced motion: the moved chart card snaps too; the lists name the real classes (switch knob, progress bar), not every class that contains "switch" or "progress".
+    - `ColumnChart`'s plan legend key is a flat line, like the plan mark and its tooltip row. The chart header's Evidence button is named "Evidence chain" (the kit's one name). In forced colours the `connectGaps` bridge is sparse dots, a pattern no series uses (rule 9.13).
+    - Table tooltips use the one 300 pointer wait (the column header and collaboration tooltips had 200 and 300 of their own).
+    - Kit strings: the Cooper comment composer says "Drafting your comment…" (rule 8.71); the column search with no results says `No columns match “{query}”` (rule 8.51).
   - **Deprecated** (until 3.0)
     - `--color-shadow-card-rest`, `--color-shadow-card-hover`: unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them. Values unchanged (listed with the old names in tokens.txt; decided Nov 27).
     - `ColumnChart forecast: true` on a datum: draws a normal solid bar; without `forecastFrom`, Today stands before the first one.
     - `ColumnChart plan: true` (the boolean): draws a normal solid bar; pass the plan value instead (`plan: <number>`).
     - `ColumnChart forecastLabel`: ignored.
+    - `--border-blue` → `--color-border-accent-blue`; `--element-checkbox-off-border-pressed` and `--element-radiobutton-off-border-pressed` → `--color-border-control-pressed` (Nov 30; listed with the old names in tokens.txt).
+    - `--drop-shadow-floating`: the same value as `--elevation-1` and unused by kit components (decision C1, Nov 23); listed with the old names in tokens.txt.
+    - `--font-size-caption` (retired: Caption = Small) → `--font-size-s`, now with the old names, like `--type-caption`.
+  - **Removed**
     - The forecast hatch and the outlined plan bar (rule 10.13, Nov 26) are no longer drawn; the `outline` and `hatch` legend and tooltip swatch shapes are gone with them (only these charts used them).
+  - **Fixed**
+    - High Contrast shows the current nav item, nav-bar item and nav-tree row in `Highlight` (Nov 27). `--drop-shadow-elevation-1` (deprecated in place) is listed with the old names in tokens.txt (Nov 27).
+    - 11 old `element-*` hover and pressed names point straight at `--color-state-hover` / `--color-state-pressed`, the state tokens they mean (same values; release policy: each old name points at its current name).
+    - Accessibility (audit Nov 30): `Drawer` is a `div` dialog (`aside` may not take that role); trace solution cards are named by their title, with "Apply" and the description as their description (WCAG 2.5.3); the review table's end column has a screen-reader header; the comment composer's textarea drops `role="combobox"` and keeps `aria-controls` / `aria-activedescendant`; a movable chart card without a string title warns (rule 9.23); the filtering demo uses `CollaborationBadge` and the gallery uses `CollaboratorsButton`, with full page titles and error messages.
+    - Demo and gallery data: made-up names and a made-up standard in place of a real-sounding person and a real law (rule 8.32).
 
 Version 1.0 (the original IFS DS kit, 12px body) is pinned at commit `f75244d` of `shinyc01/new-cl-design-system` (`ifs-kit/`).
 

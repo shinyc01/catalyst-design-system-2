@@ -8,7 +8,7 @@ Decided Nov 25, 2026 (G7). One page: what each kind of release may change, how l
 |---|---|---|
 | 2.0.6 | Nov 25 | The remaining foundations: data viz, forced colours, contrast, glass, keyboard and focus, status messages, fonts, this policy |
 | 2.0.7 | Nov 26 | G9 content foundations and the components (CircularButton D3, line-chart gaps, legend position …) |
-| 2.0.8 | unreleased | The foundations cleaned up (Nov 27: rule 10.13 actual / plan / forecast; lite glass lowers every blur, set by the organisation with a personal override; placeholders on hover surfaces pass 4.5:1; the card shadow colours deprecated in Dark; tokens.json colour keys nested like Figma; …) |
+| 2.0.8 | unreleased | The foundations cleaned up (Nov 27: rule 10.13 actual / plan / forecast; lite glass lowers every blur, set by the organisation with a personal override; placeholders on hover surfaces pass 4.5:1; the card shadow colours deprecated in Dark; tokens.json colour keys nested like Figma; Nov 30: field hover edge 20 → 40, `--color-border-accent-blue` and `--color-border-control-pressed` replace three held names, the old names deprecated; the Nov 30 audit fixes; …) |
 | 2.1.0 | Nov 27 | Phase 1 done; the first release judged by this policy |
 
 ## Semantic versioning, from 2.1.0
