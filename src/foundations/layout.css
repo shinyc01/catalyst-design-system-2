@@ -200,7 +200,9 @@
    declare what it is ("undeclared") gets the mismatched glass, black 85; only a map that declares it matches the theme gets black 40. */
 [data-base-map]{--map-glass:var(--color-surface-overlay)}
 [data-base-map="dark"]{--map-glass:var(--color-surface-map-glass)} /* Dark theme; the Light counterpart (a light map) comes with L01 */
-:not(html)[data-base-map] :is(.ifs-floating-bar,.ifs-map-cluster,.ifs-chat-panel:not(.ifs-cooper-dock > .ifs-chat-panel),.ifs-popover,.ifs-snackbar){background-color:var(--map-glass)}
+/* A map container (.ifs-slots) that declares nothing, itself or on a container around it, is undeclared too: black 85 (rule 4.2; audit Nov 30) */
+.ifs-slots:not([data-base-map]):not(:not(html)[data-base-map] *){--map-glass:var(--color-surface-overlay)}
+:is(:not(html)[data-base-map],.ifs-slots) :is(.ifs-floating-bar,.ifs-map-cluster,.ifs-chat-panel:not(.ifs-cooper-dock > .ifs-chat-panel),.ifs-popover,.ifs-snackbar){background-color:var(--map-glass)}
 /* On <html> (IFS.setBaseMap) it reaches only the snackbar stack, which lives outside the map container; other popovers and menus on the
    page keep their own glass. */
 html[data-base-map] .ifs-snackbar-stack .ifs-snackbar{background-color:var(--map-glass)}

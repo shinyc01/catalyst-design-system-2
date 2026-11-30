@@ -246,7 +246,7 @@ function CollaborationBadge({ label, avatar, request, count, onOpen, className }
   );
   if (!request) return badge;
   return (
-    <IFS.Tooltip type="top" arrow="left" delay={200} content={
+    <IFS.Tooltip type="top" arrow="left" content={
       <span className="ifs-collab-tip">
         <span className="ifs-collab-tip__head">
           <IFS.Avatar size="m" {...(request.avatar || avatar)} />
@@ -302,7 +302,7 @@ function TruncatedText({ children, mode = 'end', className, tooltip = true }) {
     return () => ro && ro.disconnect();
   }, [full, mode]);
   const text = <span ref={ref} className={ptCx('ifs-truncate', `ifs-truncate--${mode}`, className)} tabIndex={cut ? 0 : undefined}>{shown}</span>;
-  return cut && tooltip ? <IFS.Tooltip content={full} delay={300}>{text}</IFS.Tooltip> : text;
+  return cut && tooltip ? <IFS.Tooltip content={full}>{text}</IFS.Tooltip> : text;
 }
 
 // ───────────────────────────── Table toolbar ─────────────────────────────

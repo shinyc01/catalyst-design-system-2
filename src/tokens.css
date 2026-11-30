@@ -319,7 +319,7 @@
 --blur-glass-soft:var(--blur-40);
 --blur-glass-softer:var(--blur-20);
 --drop-shadow-elevation-1:/* deprecated: differs from --elevation-1 (10% vs 25%); unused in the kit */0 4px 8px 0 var(--palette-black-alpha-10);
---drop-shadow-floating:0 4px 8px 0 var(--color-shadow-floating);
+--drop-shadow-floating:/* deprecated: same value as --elevation-1; unused by kit components (decision C1, Nov 23) */0 4px 8px 0 var(--color-shadow-floating);
 --elevation-1:0 4px 8px 0 var(--color-shadow-elevation-1);
 --elevation-2:0 8px 12px -1px var(--color-shadow-elevation-2);
 --elevation-3:0 12px 16px -2px var(--color-shadow-elevation-3); /* the shadow colours are roles (--color-shadow-elevation-*), so Light can retheme them (C3) */

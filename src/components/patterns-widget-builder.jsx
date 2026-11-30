@@ -448,7 +448,7 @@ function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, 
     setDrag(nd);
     if (t) {
       const onLine = t.line.o === 'h' ? Math.abs(y - t.line.y) < 6 : Math.abs(x - t.line.x) < 6;
-      timer.current = setTimeout(() => setDrag(cur => cur && sameTarget(cur.target, t) ? { ...cur, preview: true } : cur), onLine ? 0 : IFS.motionMs('--motion-duration-300', 300));
+      timer.current = setTimeout(() => setDrag(cur => cur && sameTarget(cur.target, t) ? { ...cur, preview: true } : cur), onLine ? 0 : IFS.motionMs('--motion-duration-300', 300)); // a wait, not an animation: the same 300 as the tooltip's pointer wait, so the drop preview shows only once the pointer rests on a target (rule 5.1)
     }
   }, [layout]); // eslint-disable-line react-hooks/exhaustive-deps
 

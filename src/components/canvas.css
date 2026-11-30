@@ -174,7 +174,7 @@
 
 /* ---------- canvas-background (1395:196712) ---------- */
 /* Figma: --color-surface-primary + --color-surface-canvas + a pattern of 4px white-5% dots (scaled 0.7, ≈20px grid). */
-.ifs-canvas{position:relative;overflow:hidden;box-sizing:border-box;width:100%;height:100%;min-height:200px;outline:none;cursor:grab;touch-action:none; /* px: canvas area */
+.ifs-canvas{position:relative;isolation:isolate /* its own stacking context (rule 4.2) */;overflow:hidden;box-sizing:border-box;width:100%;height:100%;min-height:200px;outline:none;cursor:grab;touch-action:none; /* px: canvas area */
   background-color:var(--color-surface-primary);
   background-image:radial-gradient(circle,var(--color-background-neutral-softer) 1.4px,transparent 1.6px) /* raw in Figma: pattern dot */,
     linear-gradient(var(--color-surface-canvas),var(--color-surface-canvas));

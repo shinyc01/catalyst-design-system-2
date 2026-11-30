@@ -68,13 +68,13 @@
 .ifs-field--cooper .ifs-field__control,.ifs-field--cooper .ifs-field__control:hover,.ifs-field--cooper .ifs-field__control:focus-within{
   --fill:var(--color-background-input);--border:var(--color-border-input);--ring:0 0 0 var(--border-width-selected) var(--color-ring-gap)}
 .ifs-field--cooper .ifs-field__control::after{
-  content:"";position:absolute;inset:calc(-1 * var(--border-width-emphasis));padding:var(--border-width-selected);border-radius:calc(var(--radius-control) + var(--border-width-emphasis));pointer-events:none;
+  content:"";position:absolute;inset:calc(-2 * var(--size-2)) /* offset 4 (a size, not a stroke role) */;padding:var(--border-width-selected);border-radius:calc(var(--radius-control) + 2 * var(--size-2));pointer-events:none;
   background:linear-gradient(272deg,var(--color-cooper-text) -8%,var(--color-text) 99%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
 }
 .ifs-field--cooper.ifs-field--m .ifs-field__control{--ring:0 0 0 var(--border-width-default) var(--color-ring-gap)}
-.ifs-field--cooper.ifs-field--m .ifs-field__control::after{inset:calc(-2 * var(--border-width-default));padding:var(--border-width-default);border-radius:calc(var(--radius-control) + 2 * var(--border-width-default))}
+.ifs-field--cooper.ifs-field--m .ifs-field__control::after{inset:calc(-1 * var(--size-2));padding:var(--border-width-default);border-radius:calc(var(--radius-control) + var(--size-2))}
 /* Cooper, focus (S1): the gradient ring stays; the focus ring (--focus-ring widths and colours) is drawn just outside it */
 .ifs-field--cooper .ifs-field__control:focus-within{--ring:0 0 0 var(--border-width-selected) var(--color-ring-gap),
   0 0 0 calc(var(--border-width-emphasis) + var(--border-width-selected)) var(--color-focus-inner),0 0 0 calc(var(--border-width-emphasis) + var(--border-width-emphasis)) var(--color-focus-outer)}

@@ -209,6 +209,7 @@ Docked panels sit flush against the content-area edge; the page beside them keep
 | `--border-width-emphasis` | 4 | the drag outline |
 
 - Nested shape: an inner radius = outer radius − padding, never below `--radius-control`.
+- Circles are geometry (`border-radius:50%`: dots, knobs, pins); pill shapes use `--radius-pill`.
 - Odd widths in Figma snap to 1. The focus ring is `--focus-ring`, 2 + 2 (rule 11.5).
 4.2 **Elevation and layers.** Four elevation levels:
 
@@ -243,7 +244,7 @@ Docked panels sit flush against the content-area edge; the page beside them keep
 | Level / surface | Material | Fill | Blur |
 |---|---|---|---|
 | 0 page, 1 raised (cards, docked panels) | solid | the surface role | none |
-| 2 floating (popover, menu, tooltip, snackbar, floating bar, floating drawer, Cooper chat) | glass | its surface role | `--blur-glass` (80) |
+| 2 floating (popover, menu, select list, date picker, tooltip, snackbar, floating bar and floating drawer, form card, map panels, Cooper chat and button: the level 2 list above; map panels take map glass and the Cooper button its own blur, rows below) | glass | its surface role | `--blur-glass` (80) |
 | Nav bar and page header | glass | its role | 10 |
 | Glass controls (buttons, pager, step tooltips, canvas tools, file tiles, pins; the strong scrim) · the risk status pill and circular menu hub · the Cooper button on hover | glass | its role | `--blur-glass-soft` (40) · `--blur-glass-softer` (20) · `--blur-glass-strong` (100) |
 | Map glass (floating bar, map tools, Cooper panel, map popovers, snackbar over a map) | glass | `--color-surface-map-glass` (black 40) on a map that matches the theme; `--color-surface-overlay` (black 85) on one that doesn't (light street map or imagery in Dark) | `--blur-glass` |
@@ -270,16 +271,18 @@ Reduced motion: rule 9.11.
 | 200 | opening large surfaces (modal, drawer, over panel, Cooper chat); size and layout changes (table height, push panels, progress, a deleted row, widget re-flow) |
 | 300 | the tooltip's pointer wait (keyboard focus shows it at once) |
 
-- Closing is one step faster than opening. Opening surfaces move 2; snackbars and notifications slide 16 from the end side; drawers slide from their edge. Tab changes: rows swap at once, the table height glides; push panels animate their width. Cooper's grow-from-the-orb (90%) is a Cooper pattern exception. Snackbar timing: rule 14.12.
+- Closing is one step faster than opening, except push panels (200 both ways). Opening surfaces move 2; snackbars and notifications slide 16 from the end side; drawers slide from their edge. Tab changes: rows swap at once, the table height glides; push panels animate their width. Cooper's grow-from-the-orb (90%) is a Cooper pattern exception. Snackbar timing: rule 14.12.
 - Never animates: the focus ring, numbers (they never count up) and chart data, page changes.
 - Reduced motion: rule 9.11.
-- Built in the kit: enters, exits (`IFS.useExit(open, ms)` keeps a closing surface mounted with `.is-leaving`), the table-height glide when rows change, push-panel width (AppShell fires one resize at the end so maps and canvases redraw once). Not built yet: the chevron turn and the side-nav fold width.
+- Built in the kit: enters, exits (`IFS.useExit(open, ms)` keeps a closing surface mounted with `.is-leaving`), the table-height glide when rows change, push-panel width (AppShell fires one resize at the end so maps and canvases redraw once). Not built yet: the chevron turn and the side-nav fold width; and three exits: the compact Cooper chat, the Evidence drawer and the floating bar open with motion but close at once.
 
 ---
 
 ## 6. Iconography and imagery
 
 Icon drawing rules (grid, stroke, metaphor, naming), the small-visuals language and empty-state art are open (section 15).
+
+Images: alt text is rule 9.22; no text inside images is part of rule 11.8.
 
 6.1 **Icons** are drawn at 12, 16 or 24 in every density (no scaling); the size follows the component's size: `Button` S 12, M and L 16; `IconButton` 16 at every size; 16 in dense rows; 12 in badges and chips; 24 only for standalone icons. Every expand/collapse and dropdown caret is 16; trend arrows next to numbers stay small.
 6.2 **Icon-only controls are always `IconButton`** (ghost S by default): select clear ×, table filter, node-card Open / Delete / Save / Cancel, compare clear, answer-field cancel / save, popover search clear, the timeline phase toggle (caret `IconButton` S; the phase name is plain text). Drag grips are 16 in a 24 box and use the ghost-button hover fill. The focus ring applies where the handle is keyboard-focusable (table row and column-settings handles); the node-card grip is pointer-only (the card itself takes keyboard focus).
@@ -646,10 +649,11 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 - RTL first pass (2.0.4, Nov 20): `node tools/check-direction.mjs` is at 0 (was 165); CSS and inline styles use start/end, the rest is marked `ltr:`. Switch with `IFS.setDirection('rtl')`. Left: JS geometry (canvas and map, WidgetBoard drag, sliders and zoom, column resize, popover and tooltip placement) and charts per family.
 - Should live cursors appear on framework canvases at all (`LiveCursors` is invented)?
 - Data viz: Light values (with L01). The legend control in the widget builder's chart editor is phase 2. Visible chart descriptions (a user setting): placement on the card when on. States and focus are rules 11.5 and 7.1 (S1–S3, Nov 24); loading, empty and error states are rules 7.2, 8.23 and 13.12 (L1–L4, Nov 24).
-- Motion still to build (rule 5.1): the chevron turn and the side-nav fold width.
+- Motion still to build (rule 5.1): the chevron turn and the side-nav fold width; the exits of the compact Cooper chat, the Evidence drawer and the floating bar (they close with no motion).
 - Light theme: `color-scheme` and `IFS.setTheme` are in; the Light values come right after phase 1.
 - `FormCard`: "a form on a page" (components.md) vs a card built like a dialog; settle the wording.
 - Cooper orb gap: 12 or 24.
+- Icons and small visuals: icon drawing rules (grid, stroke, metaphor, naming, how to add an icon), one visual language for small visuals (the loader, step icons, status icons) and empty-state art (rule 6; when, and who draws them, is not decided).
 - Map data credit.
 - Cooper's limits (rule 8.66): legal to confirm whether the EU AI Act (transparency for AI systems that interact with people) needs its own notice beyond the standing line and the first-open card; the first-open card needs a Figma component.
 - Rating Cooper's answers (rule 8.67): icons and a Figma component before the kit builds it (not in the kit yet).
