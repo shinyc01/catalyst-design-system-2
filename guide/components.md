@@ -51,7 +51,6 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Layout spacing in a screen | `Stack`, `Inline` | hand-written flex + gap |
 | Comment on a canvas object | `CommentPin` → `CommentThread` | `Tooltip` |
 
-
 ## Action
 
 Family note: `button` and `icon-button` have no atom/molecule split. `circular-button-molecule` is a building block of `circular-button-organism`. Icon-button presets (`-notification`, `-comment`, `-arrow`, `-filter`) are ready-made icon buttons with an indicator dot.
@@ -179,6 +178,7 @@ Use: Choosing one option from a list. Empty, it shows nothing: no default placeh
 Don't: 2–5 options that should all be visible — use `segmented-control-organism`; long lists the user needs to type into — use `signle-combobox-organism`.
 
 Field shell (2.0.7, final audit H1; also `MultiSelect`, `Combobox`, `DatePicker`): `label` shows above the field at m / l (prefix at xl, placeholder text at s), `required` draws the *; `description` or an `error` string sits under it at m / l / xl, linked with `aria-describedby` (at s only an `error` string, with its icon: final check Nov 30); a console warning when there is no `label`, `aria-label` or `aria-labelledby`. The list's `aria-controls` is set only while open.
+
 ### multiple-select-atom · `MultiSelect`
 Use: The closed multi-select field showing chips + "+N"; part of `multiple-select-organism`.
 
@@ -209,6 +209,7 @@ Notes: `iconOnly` (2.0.6) shows each option's icon only, 16 in a square segment,
 Don't: More than 5 options — use `single-select-organism`.
 
 Narrow (2.0.7, rule 14.6): with counters it becomes a `Select` ("Label (count)") below 600; `narrowSelect` turns this on or off (`DataTable` passes `false` and keeps its own pair). Every option needs `label` or `ariaLabel` (console warning otherwise). States: rule 7.1 (selected 10 with its 40% outline, hover 15, pressed 5; the outline stays on hover and press).
+
 ### chips · `Chip`
 Use: A clickable token for one value. Selection chip = an applied filter value, removable with ✕. Suggestion chip = a fire-once next action or prompt, no ✕, no checked state. Group logic: rule 14.5.
 Don't: Read-only labels (→ badge).
@@ -276,10 +277,10 @@ Use: The whole trail, only where a screen truly needs it; going up one level is 
 
 ### pagination-organism · `Pager`
 Use: A record pager for item-by-item content (Trace report). Never for tables (rule 14.6).
+Notes (2.0.7): `item` (default "issue") names what it pages: buttons "Previous {item}" / "Next {item}", and a screen-reader count "{Item} 1 of 2" (the visible "1 / 2" is hidden from it).
 
 ## Feedback
 
-Notes (2.0.7): `item` (default "issue") names what it pages: buttons "Previous {item}" / "Next {item}", and a screen-reader count "{Item} 1 of 2" (the visible "1 / 2" is hidden from it).
 ### tooltip-organism · `Tooltip`
 Use: A short non-interactive label on hover and focus (text, status, date, avatar, metadata), 4 from its trigger, `--z-index-tooltip` above toasts. Rules 14.11, 9.2.
 Motion: fades in over 100 after the 300 pointer wait; at once on keyboard focus; closes at once (rule 5.1) after a 100 grace once the pointer has left the trigger and the bubble.
@@ -372,6 +373,7 @@ Use: A version entry with change list.
 Use: An uploaded document.
 
 With `onClick` (2.0.7, final audit M4) the open action is one button stretched over the card, the actions its siblings; the loading card is `role="img"` ("Loading {name}").
+
 ### stat-capital-flow-card · `StatCard compare`
 Use: Capital-flow metric.
 
@@ -391,6 +393,7 @@ Use: Draggable node in a side list, dropped onto the canvas.
 Use: The node on the framework/map canvas — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).
 
 Structure (2.0.7, final audit M4): selecting is one `aria-pressed` button stretched over the card (`.ifs-node-card__main`, named by the title or person); Open, Delete, the checkbox and edit buttons are its siblings. The skeleton is `role="img"`.
+
 ### approval-chain-timeline · `ApprovalChain`
 Use: One step in the display-only approval history in `ActivityPanel` (rule 14.9).
 
@@ -459,9 +462,9 @@ Build charts from the base atoms and a core chart type inside `DataVizCard` + `D
 
 Base (building blocks; atoms/molecules) and chart containers:
 
-With `onClick` (2.0.7, final audit M4) the title is the one button, stretched over the card; the actions are its siblings.
 ### data-viz-card-organism · `DataVizCard`
 Use: The card that holds any chart on a dashboard; Drag for dashboard edit mode.
+With `onClick` (2.0.7, final audit M4) the title is the one button, stretched over the card; the actions are its siblings.
 Anatomy (`variant="chart"`, drawn by every core chart; rule 10.2): inset on all four sides, stack gap between header · plot · legend. Header (items 9 and 11, Nov 25): `title` (H4, `--color-text`) with an optional one-line `subtitle` (Body/M, `--color-text-soft`, ellipsis + full text on hover) under it · the chart's own control · [hover / focus: Edit with Cooper (its own button on cards 416 px and wider; the first ⋯ item below that), ⋯ (Move, then `menuItems`), `actions`] · Chart / Table switch (icon-only `SegmentedControl` M, when `onViewChange` is set) · Evidence button (always visible). The 6-dot drag handle sits in the start inset on hover / keyboard focus; the title never moves. `description` is screen-reader text (`aria-describedby`, and the top of the table view), never shown on the card (with the table view it is the text alternative, WCAG 1.1.1; there is no visible setting, removed Nov 30).
 Moving (item 9, `movable`, default true): drag from the whole header (grab cursor, 4 px threshold, buttons excluded; `onDragEnd({ dx, dy })`); keyboard: the card is a tab stop, Space picks it up, arrows move one grid step (`onMove({ col, row })`), Space drops, Esc cancels (`onMoveEnd({ col, row, cancelled })`); "Move" in ⋯ does the same; every step is announced. Where the card lands is the dashboard pattern's job (phase 2).
 Size (rule 10.3): `size` default (`--size-data-viz-card`, 3 dashboard rows + 2 page gaps: 380 / 332 / 284 at a 16 gap) | large (2 default cards + the page gap); the plot fills what is left (and the subtitle line when there is none). `autoHeight` for the `height` escape hatch; `bare` fills its frame. `legendPlacement` below | beside (pie, donut). `hideControls` hides the switch and Evidence (no data, rule 10.10).
@@ -491,13 +494,13 @@ Notes: `shape` (2.0.6) matches the mark: square (bars, areas, slices, cells, def
 Use: One bar; Background = the meter track. `color` = a categorical slot (default 1); hover keeps the colour, Out of focus darkens it (never transparent, rule 10.6).
 
 ### grouped-bar-molecule · `DataVizGroupedBar`
-Use: Grouped bars: compare 2–3 series across the same categories; Progress=True = meter bar against a max. Segments take the categorical slots 1, 2, 3 … in order.
+Use: Grouped bars: compare series across the same categories (4 or fewer read best, rule 10.9); Progress=True = meter bar against a max. Segments take the categorical slots 1, 2, 3 … in order.
 
 ### donut-chart-atom · `DonutChart`
 Use: Building block of `DonutChart` (share of a whole); legend and labels: rule 10.5.
 
 ### radar-chart-atom
-Use: Comparing 3–6 options across 5–8 criteria; hover dims other polygons to 15%.
+Use: Comparing 3–6 options across 5–8 criteria; hover darkens the other polygons, never transparent (rule 10.6).
 
 ### progress-bar-molecule · `ProgressBar`
 Use: Linear progress for measurable work (uploads, steps).
@@ -530,7 +533,7 @@ Notes: A phase row expands and collapses with a caret `IconButton` S; the phase 
 Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (rule 10.10; `state`, `onRetry`, `onClearFilters`), and the props `title`, `subtitle`, `description` (screen-reader only), `size` (default | large), `valueTicks` (2–8 value-axis intervals, default 4), `view` / `onViewChange`, `onCooper`, `onEditWithCooper`, `actions`, `menuItems`, `movable` / `onMove` / `onMoveEnd` / `onDragEnd`, `bare`, `height` (escape hatch), `legendPosition` (2.0.7: `below` | `beside`; unset = the type's default, rule 10.5). Column, bar, grouped, stacked, line and area charts take `references = [{ value, label }]`: dashed `--color-border-strong` lines labelled at the end, in the legend and the table (rule 10.13). Give the same entity the same `color` on every chart of a screen (rule 10.12). Series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other", rule 10.7). Types with no kit component: box plot, radar, treemap.
 
 ### chart-column · `ColumnChart`
-Use: One measure across few or time-ordered categories ("which is biggest"); zero-based, one colour (slot 1). Legend only with a reference or plan (one series = no legend); the radius sits on the end away from the baseline. Bars are always solid: forecast is the default and unmarked (rule 10.13, decided Nov 27). `forecastFrom` (the last actual point, index or label, as `LineChart`) draws a "Today" line after that column and a faint "Actual" zone behind the past columns; the tooltip says "Actual" and the table marks those rows "(actual)" (the words are props, whole strings for translation: `actualLabel`, `todayLabel`, `actualSuffix`). `plan: <number>` on a datum draws the plan as a short line across that bar in the strong neutral (`--color-text`), named "Plan" in the legend (target key), tooltip and table; the value axis includes it. Deprecated: `forecast: true` and `plan: true` (both draw a normal solid bar; without `forecastFrom`, Today stands before the first `forecast` datum) and `forecastLabel`.
+Use: One measure across few or time-ordered categories ("which is biggest"); zero-based, one colour (slot 1). Legend only with a reference or plan (one series = no legend); the radius sits on the end away from the baseline. Bars are always solid: forecast is the default and unmarked (rule 10.13, decided Nov 27). `forecastFrom` (the last actual point, index or label, as `LineChart`) draws a "Today" line after that column and a faint "Actual" zone behind the past columns; the tooltip says "Actual" and the table marks those rows "(actual)" (the words are props, whole strings for translation: `actualLabel`, `todayLabel`, `actualSuffix`). `plan: <number>` on a datum draws the plan as a short line across that bar in the strong neutral (`--color-text`), named "Plan" in the legend (a flat line key), tooltip and table; the value axis includes it. Deprecated: `forecast: true` and `plan: true` (both draw a normal solid bar; without `forecastFrom`, Today stands before the first `forecast` datum) and `forecastLabel`.
 
 ### chart-bar · `BarChart`
 Use: Horizontal bars for many categories, long labels or rankings (sort biggest → smallest). Also the answer when column labels would need rotating (rule 10.4).
@@ -631,7 +634,7 @@ Use: Explore tab only: base + map controls.
 ## Content States (pattern page)
 
 ### empty-state-organism · `EmptyState`
-Use: A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: rule 7.2; copy: rule 8.22. Errors (L3): a load failure shows `cause="error"` (section) in the frame of the region that failed, `size="full"` only when the whole page has nothing; partial data keeps its content with a warning `Alert` above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look is restyled with Flexy's icon and small-visual exploration (no look decided yet, so not in 2.0.7).
+Use: A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: rule 7.2; copy: rule 8.22. Errors (L3): a load failure shows `cause="error"` (section) in the frame of the region that failed, `size="full"` only when the whole page has nothing; partial data keeps its content with a warning `Alert` above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (NQ1, rules section 15); 2.0.8 keeps today's look.
 
 ### Skeleton · `Skeleton`, `LoadingRegion`
 Use: One skeleton look for every loading variant (L1, Nov 24): static shapes on `--color-background-skeleton` (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on `--motion-loop-pulse` (1.6 s, linear); no shimmer. The class is `.ifs-sk`; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. `Skeleton` only for an owning component without a Loading variant; `LoadingRegion` around the component that owns the async data. Which indicator, when: rule 8.23.
@@ -727,7 +730,7 @@ Use: Map hierarchy level slider.
 ## Other pattern pages
 
 ### log-in-form-pattern
-Use: The auth form: SSO first, "OR sign in with email", email + password, Forgot password / Remember me, Sign in, footer links.
+Use: The auth form: SSO first, "or sign in with email", email + password, Forgot password / Remember me, Sign in, footer links.
 
 ### home-row-card-organism, stat-cards-row, review-investment-table, review-data-visualisation · `HomeRowCard`, `StatCardsRow`, `TableReview`, `InvestmentValueImpact`
 Use: Ready-made Home and Review screen sections.
@@ -735,7 +738,6 @@ Use: Ready-made Home and Review screen sections.
 ## Icons
 
 215 icon component sets plus 22 standalone icon components. Names are kebab-case, prefixed by family: `arrow-*` (arrow-left, arrow-chevron-down, arrow-trend-up …), `chat-*` (chat-folder, chat-microphone-voice …), and so on. Almost every set has one variant axis `size` with values from `24 | 16 | 12` (94 sets have 24/16 only; the rest also 12). Exceptions: one set with `State=[Default|Insight|Smart search]`, one with `Type=[strong|medium|low]`. Sizes: rule 6.1. Names: `dist/icons.txt`.
-
 
 ## Layout (code only, not Figma components)
 
@@ -769,13 +771,13 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Nav bar
 
 **For:** the Level 1 bar that switches between stages, and what each stage brings: its own sidebar (or none), header, content and bottom sheet. On every product screen.
-**Parts:** `NavBar` (logo, stage tabs `NavBarItem`, search / settings / notifications, avatar; collapse: rule 12.7) · per stage: Command and the Build library no sidebar; Value `SideNav`; Plan `SideNavTree` (folder tree + "Ad hoc plans" with ＋); Explore no sidebar, `ExploreHeader` under the bar; Build and Plan entity steps also dock the System confidence panel on the right, open at the start (rule 3.18); Explore a 48 right-panel rail. Content: Command = `PageTop` (Cooper eyebrow, H2 greeting, Tabs with counts, SmartSearch), "Decisions to review" + `SegmentedControl` S, the ranked `HomeRowCard` list, a right column with Cooper's results, milestone `ProgressBar` and `Calendar` (rule 3.14); Value = `PageTop` + the standard `DataTable` (tabs and search in `PageTop`, outside the card); Build = `PageTop` with `Tabs` L (Idea Pad / Investments) + the ranked `DataTable` with the segmented filter; Explore = map with `MapPinDot` clusters, `MapToolbar` (views top start, default view bottom start), `FtaButton`; Plan = title, description and owner, planning-cycle cards, `StatCardsRow`, affected-area map. Bottom: `BottomSheet` by rule 14.18, with two screen-specific prompts; Explore none.
+**Parts:** `NavBar` (logo, stage tabs `NavBarItem`, search / settings / notifications, avatar; collapse: rule 12.7) · per stage: Command and the Build library no sidebar; Value `SideNav`; Plan `SideNavTree` (folder tree + "Ad hoc plans" with ＋); Explore no sidebar, `ExploreHeader` under the bar; Build and Plan entity steps also dock the System confidence panel on the right, open at the start (rule 3.18); Explore a 48 right-panel rail. Content: Command = `PageTop` (Cooper eyebrow, H2 greeting, Tabs with counts, SmartSearch), "Decisions to review" + `SegmentedControl` M, the ranked `HomeRowCard` list, a right column with Cooper's results, milestone `ProgressBar` and `Calendar` (rule 3.14); Value = `PageTop` + the standard `DataTable` (tabs and search in `PageTop`, outside the card); Build = `PageTop` with `Tabs` L (Idea Pad / Investments) + the ranked `DataTable` with the segmented filter; Explore = map with `MapPinDot` clusters, `MapToolbar` (views top start, default view bottom start), `FtaButton`; Plan = title, description and owner, planning-cycle cards, `StatCardsRow`, affected-area map. Bottom: `BottomSheet` by rule 14.18, with two screen-specific prompts; Explore none.
 **Rules:**
 1. One bar on every screen (rule 3.20): logo at the start, actions at the end, exactly one stage active.
 2. Stage order is fixed: Command, Value, Explore, Build, Plan, Results.
 3. Sidebar: rule 14.19; without one the content takes the full width.
-4. Switching a stage changes the whole shell below the bar. The active tab gets the header-item active fill.
-5. Sidebar rows: Value picks a section (title and table change). Plan: a row selects that plan and expands its folder; the caret toggles a folder without selecting; the open path is outlined, the current folder filled. `arrow-bar-left` / `-right` collapse and expand the sidebar.
+4. Switching a stage changes the whole shell below the bar. The current tab: the selected fill and the 1 px start line (rule 7.1).
+5. Sidebar rows: Value picks a section (title and table change). Plan: a row selects that plan and expands its folder; the caret toggles a folder without selecting; the open path is outlined, the current folder gets the selected fill and the 1 px start line (rule 7.1). `arrow-bar-left` / `-right` collapse and expand the sidebar.
 6. The hamburger list (rule 12.7) opens 4 under the button; picking a stage closes it.
 7. Command list: `HomeRowCard` is the one card on all four tabs (My works / Decisions / Conversations / Following); the tabs change the list. Only the top card is Primary (gradient stroke, media); the rest Secondary. Metrics CPV and V/C; titles and descriptions truncate to one line. States: default, hover (`--color-surface-raised-hover` fill), pressed (`--color-surface-raised-pressed`), focus (focus ring); below 600 it stacks (rank and text, the title on up to 2 lines, the metrics beneath, the media art hidden, the arrow last), loading (skeleton bars, no media, arrow disabled). The priority segmented control filters the list; nothing at a priority shows the all-done empty state. Opening a decision goes to the stage on its badge.
 
@@ -922,7 +924,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Evidence chain
 
 **For:** Cooper's glass box: the sources and reasoning behind one value Cooper filled in, and how sure Cooper is. On every field, block or card Cooper wrote; not for human content or as a document viewer.
-**Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16; in a card header via `DataVizCard header.slot` or `ContentCard iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` S full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `EmptyState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph; optional info `Badge`) · `evidenceZone(value)`.
+**Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16; in a card header via `DataVizCard header.slot` or `ContentCard iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` M full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `EmptyState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph; optional info `Badge`) · `evidenceZone(value)`.
 **Rules:**
 1. The trigger shows wherever Cooper-written content exists, at every confidence level (never hidden because confidence is high).
 2. From a card: the drawer floats over the content area top-end, one `--layout-float-inset` (the page margin, rule 3.18) in from the page header, the end edge and the bottom sheet; the screen places it (`Drawer floating` uses the same inset). Another card's button switches the chain; the same button, ✕ or Esc closes it and focus returns. From System confidence: it opens in the panel's place, below the nav bar, over the page header, ending one `--layout-float-inset` above the bottom sheet. One chain at a time; its trigger shows as expanded.

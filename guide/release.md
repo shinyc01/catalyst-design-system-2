@@ -8,12 +8,12 @@ Decided Nov 25, 2026 (G7). One page: what each kind of release may change, how l
 |---|---|---|
 | 2.0.6 | Nov 25 | The remaining foundations: data viz, forced colours, contrast, glass, keyboard and focus, status messages, fonts, this policy |
 | 2.0.7 | Nov 26 | G9 content foundations and the components (CircularButton D3, line-chart gaps, legend position …) |
-| 2.0.8 | on the owner's sign-off of the Nov 30 foundation review (KP2) | The foundations cleaned up (Nov 27: rule 10.13 actual / plan / forecast; lite glass lowers every blur, set by the organisation with a personal override; placeholders on hover surfaces pass 4.5:1; the card shadow colours deprecated in Dark; tokens.json colour keys nested like Figma; Nov 30: field hover edge 20 → 40, `--color-border-accent-blue` and `--color-border-control-pressed` replace three held names, the old names deprecated; the Nov 30 audit fixes; …); Nov 30 decisions: the 1 px current / on line, level 2 dark glass, the field error icon, the focus ring as rule 7.3, the content-area page gap, chart narrow-card fallbacks, `forecastFrom` on stacked and grouped columns, token names under one type-word list |
+| 2.0.8 | on the owner's sign-off of the Nov 30 foundation review (KP2) | The foundations cleaned up (Nov 27: rule 10.13 actual / plan / forecast; lite glass lowers every blur, set by the organisation with a personal override; placeholders on hover surfaces pass 4.5:1; the card shadow colours deprecated in Dark; tokens.json colour keys nested like Figma; Nov 30: field hover edge 20 → 40, `--color-border-accent-blue` and `--color-border-control-pressed` replace three held names, the old names deprecated; the Nov 30 audit fixes; …); Nov 30 decisions: the 1 px current / on line, level 2 dark glass, the field error icon, the focus ring as rule 7.3, the content-area page gap, chart narrow-card fallbacks, `forecastFrom` on stacked and grouped columns, token names under one type-word list (full list: README › 2.0.8) |
 | 2.1.0 | Dec 4 | Phase 1 done; the first release judged by this policy (SemVer from here; KP2, decided Nov 30) |
 
 ## Semantic versioning, from 2.1.0
 
-Releases before 2.1.0 (2.0.0–2.0.6, and 2.0.7) are foundation-building and are not judged by this policy: they changed values and removed things in patch numbers.
+Releases before 2.1.0 (2.0.0–2.0.6, 2.0.7 and 2.0.8) are foundation-building and are not judged by this policy: they changed values and removed things in patch numbers.
 
 | Kind | Example | May change |
 |---|---|---|

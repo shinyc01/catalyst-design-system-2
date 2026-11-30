@@ -1267,7 +1267,7 @@ const linePath = pts => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join
 // default; points: true shows a series' points; on hover every line shows its point at the hovered position, where the tooltip reads; a lone
 // value still shows as a dot. plan: true = a plan line, thin 1 px in the strong neutral, never a data-viz colour, rule 10.13. dashed = a
 // dashed line: the person's choice (charts are customisable), never a meaning the kit assigns; every line is solid by default and the kit
-// never dashes a data line itself, A33, rule 10.13), band = { low, high, mid?, label } (keys into data; drawn as a white 16% band + dashed mid line), referenceKey/referenceLabel
+// never dashes a data line itself, A33, rule 10.13), band = { low, high, mid?, label } (the peer range, rule 10.13: keys into data; drawn as a --color-data-viz-band band + a dashed mid line in the peer-median colour), referenceKey/referenceLabel
 // (dashed white line), zeroBased (default false — lines need not start at 0), endLabels (default true: each line is named at its end, D4;
 // when the names collide or don't fit, a vertical legend sits on the end side of the plot instead; a legendPosition turns them off), format, tooltip, valueTicks. Every
 // series up to 12 has its own colour (keep it to 8 where you can: guidance); the 13th and later draw in the "Other" grey with one legend entry. Hover anywhere picks the nearest point; ← → move it with the keyboard.

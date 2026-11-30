@@ -42,6 +42,13 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Shape effect classes (SP5) | elevation 1 / 2 / 3 effect styles | `.fx-elevation-*`, `.fx-floating` deprecated until 3.0 | none (the effect styles stay; the classes were code-only) |
 | Motion and Iconography old frames (A35) | the Motion page "Motion Specs" frames (×2) and the old Icon Rules frame `2929:15712` | rules 5.1 and 6.1 | move them to the archive page; only the current frames stay |
 | Motion collaborator cursor (MP1, rule 5.1) | — | real positions follow each update in 100 ms; the 1.4 s wander is demo-only | note it on the Motion frame |
+| States current / on second cue (Q1, rule 7.1) | likely the 10 fill only (not checked in Figma) | a 1 px 40% start-edge line on the current nav item, nav bar item, nav-tree row, selected list row and Cooper history rows; a bottom line on an on tool toggle | add the line to those variants |
+| Field error icon (IS-6, rule 7.1) | likely the message only (not checked in Figma) | `status-error-filled` (16) before the message, on every field shell and at size s of the select family | add the icon to the error variants |
+| Focus ring offset (IP4, rule 7.3) | likely written out per component (not checked in Figma) | `--focus-ring-offset` / `-offset-s`, the ring outside a 4 or 2 px ring | add the effect styles |
+| Line chart hover points (A34, rule 10.6) | likely points on the first series only (not checked in Figma) | no points by default; every line shows its point at the hovered position | update the line chart frames |
+| Narrow chart card fallbacks (DV-N2, rules 10.5, 10.6, 10.13) | likely not drawn (not checked in Figma) | legend below, tooltip above the mark (it may rise past the card), "Actual" dropped in a card about 240 wide | add a narrow card frame |
+| Snackbar timing (#26, rule 14.12) | likely 6 s in the notes (not checked in Figma) | 5 s by default without an action (5–7 s); Esc closes the newest | update the snackbar notes |
+| Live cursors (`LiveCursors`, Collaboration pattern; closed Nov 30, rules section 15) | no component | a decided code-only component: cursors show on framework canvases | add a cursor-layer component, or note it as code-only |
 
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 

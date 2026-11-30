@@ -3,8 +3,8 @@ import { IFS } from './registry.js';
 // Rules and examples: guide/rules.md (section 8). Built on Intl, so it follows the locale; en-US is the default.
 //
 // IFS.format.money(v, { compact = 'auto', decimals, unit, sign, currency = 'USD', locale })
-//   compact 'auto' (default): under $10,000 in full ("$8,450"), then K / M / B with 3 significant digits
-//   ("$860K", "$19.4M", "$3.04B"). compact false: "$19,400,000". unit 'K' | 'M' | 'B' fixes the scale for a column
+//   compact 'auto' (default): under $10,000 in full ("$8,450"), then K / M / B / T with 3 significant digits
+//   ("$860K", "$19.4M", "$3.04B"). compact false: "$19,400,000". unit 'K' | 'M' | 'B' | 'T' fixes the scale for a column
 //   ("$0.6M" next to "$12.4M"; up to 1 decimal, decimals: 1 gives "$5.0M" for a table column). Negative: "−$1.8M" (true minus sign).
 //   sign 'always' (for changes): "+$1.3M", "−$0.6M", "$0".
 // IFS.format.number(v, { compact = false, decimals, unit, sign, locale })      → "1,621", compact "19.4K", unit "5.1 min"
@@ -37,8 +37,8 @@ import { IFS } from './registry.js';
 // IFS.format.configure({ locale, currency, fyStartMonth, weekStartsOn, empty, accounting, compactStyle }) → set the defaults once per app.
 //   accounting (F2, a user setting, default false): finance values show negatives in parentheses "($1.8M)" instead of "−$1.8M";
 //   money(v, { accounting: true }) does it for one value (exports, statement-style print views).
-//   compactStyle (F3, an organisation setting): 'auto' (default) = K / M / B in every English locale (en-GB, en-IN, en-AU …),
-//   other languages their own CLDR forms ("4,8 Mrd. $"); 'kmb' = K / M / B in every language; 'locale' = CLDR everywhere.
+//   compactStyle (F3, an organisation setting): 'auto' (default) = K / M / B / T in every English locale (en-GB, en-IN, en-AU …),
+//   other languages their own CLDR forms ("4,8 Mrd. $"); 'kmb' = K / M / B / T in every language; 'locale' = CLDR everywhere.
 //   fyStartMonth (F4) is an admin system setting, read once at start.
 //   fyStartMonth is 1–12 (default 1 = January; 10 = an October–September year). empty is what a missing
 //   value shows (default "—"). Every function returns `empty` for null, undefined, '' or NaN.
@@ -82,7 +82,7 @@ function scaled(v, { compact, decimals, unit, sign, locale = config.locale, base
     return s.replace(/(\d)(?!.*\d)/, `$1${unit}`); // unit right after the last digit: "$0.6M", "−$1.2M"
   }
   const auto = compact === 'auto' ? Math.abs(n) >= 1e4 : !!compact;
-  // F3: K / M / B in English (and everywhere with compactStyle 'kmb'), with the locale's own digits and symbols.
+  // F3: K / M / B / T in English (and everywhere with compactStyle 'kmb'), with the locale's own digits and symbols.
   const kmb = config.compactStyle === 'kmb' || (config.compactStyle !== 'locale' && /^en\b/i.test(locale));
   if (auto && kmb && Math.abs(n) >= 1e3) {
     let u = Math.abs(n) >= 1e12 ? 'T' : Math.abs(n) >= 1e9 ? 'B' : Math.abs(n) >= 1e6 ? 'M' : 'K';

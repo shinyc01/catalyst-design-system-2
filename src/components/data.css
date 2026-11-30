@@ -274,7 +274,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table__row--selected{box-shadow:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
 .ifs-table__row--clickable:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* table-header-molecule (1440:5904) */
-.ifs-table__th{display:flex;align-items:center;gap:var(--space-200);min-width:0;box-sizing:border-box;height:var(--size-table-header);padding:var(--space-table-header-top) var(--space-table-x) var(--space-table-header-bottom); /* header text centred in the fixed header height (Flexy, accepted Nov 19) */
+.ifs-table__th{display:flex;align-items:center;gap:var(--space-200);min-width:0;box-sizing:border-box;height:var(--size-table-header);padding:var(--space-table-header-top) var(--space-table-x) var(--space-table-header-bottom); /* header text centred in the fixed header height (accepted Nov 19) */
   color:var(--color-text-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap} /* Label/M/medium: column headers in sentence case, body size (2.0.1 review) */
 .ifs-table__th:hover,.ifs-table__th[data-state=hover]{color:var(--color-text-soft)}
 .ifs-table__th--right{justify-content:flex-end}
@@ -297,7 +297,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table-filter--applied{color:var(--color-icon)}
 .ifs-table-filter--applied::after{content:"";position:absolute;right:1.5px;top:1.5px;width:var(--size-3);height:var(--size-3);border-radius:50%;background:var(--color-background-accent-purple-strong);box-shadow:0 0 0 var(--border-width-default) var(--color-surface-primary)} /* ltr: badge offset on icon art; 1.5px is geometry (half a pixel step on the icon art, no token) */
 /* table-cell-atom (1440:5941) */
-.ifs-table__td{display:flex;align-items:center;gap:var(--space-200);min-width:0;box-sizing:border-box;padding:0 var(--space-table-x); /* no top/bottom padding: the row height sets it (Flexy, accepted Nov 19) */
+.ifs-table__td{display:flex;align-items:center;gap:var(--space-200);min-width:0;box-sizing:border-box;padding:0 var(--space-table-x); /* no top/bottom padding: the row height sets it (accepted Nov 19) */
   color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);font-variant-numeric:var(--font-numeric)} /* Body/M/regular */
 /* Align=Right (Text, Text + description, Counter, Text + counter, Number): content and text end-aligned */
 .ifs-table__td--primary{font-weight:var(--font-label-m-medium-weight)} /* name / primary column keeps Label/M/medium; other cells are Body/M/regular */

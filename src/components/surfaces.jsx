@@ -163,7 +163,7 @@ function Snackbar({ title, children, secondaryAction, primaryAction, onClose, sh
 //   closes on the user's next command elsewhere (a click on a control, an edit, a navigation; IFS.toast.command() for app-level ones). While
 //   the user does nothing it stays. Moving focus, Tab, F6, scrolling and clicks on empty space are not commands.
 // - without an action: closes after `duration`, kept within 5–7 s (default 5 s; #26, decided Nov 30, was 6).
-// - hover or keyboard focus holds either kind; `duration: 0` = sticky. One action snackbar at a time: a new one replaces the previous (its
+// - hover or keyboard focus holds either kind (there is no sticky snackbar: `duration` stays within the range; final check M-14). One action snackbar at a time: a new one replaces the previous (its
 //   action stays reachable through the screen's own undo, e.g. Ctrl+Z / history).
 // - Esc closes the newest snackbar, focus stays where it is (A11Y H4, Nov 30).
 const TOAST_ACTION_MIN = 10000; // ms, G5: the guaranteed time an action snackbar stays
@@ -203,7 +203,7 @@ let toastOrder = 0; // one counter for IFS.toast and patterns' own snackbars, so
 // The one snackbar timing (rule 14.12), for IFS.toast and any pattern that shows its own Snackbar (Documents feedback):
 // useSnackbarTiming({ action, duration, onClose }) → handlers to spread on the snackbar's wrapper (hover / focus hold it).
 function useSnackbarTiming({ action, duration, onClose, order }) {
-  const ms = duration === 0 ? 0 : action ? Math.max(TOAST_ACTION_MIN, duration || 0)
+  const ms = action ? Math.max(TOAST_ACTION_MIN, duration || 0)
     : Math.min(TOAST_INFO_MAX, Math.max(TOAST_INFO_MIN, duration || TOAST_INFO)); // no action: 5–7 s whatever is passed (rule 14.12)
   const [held, setHeld] = React.useState(false);
   const left = React.useRef(ms), armed = React.useRef(false), heldRef = React.useRef(false), closeRef = React.useRef(onClose);
