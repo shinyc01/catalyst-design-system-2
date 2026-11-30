@@ -652,7 +652,7 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 - RTL conversion to logical properties is gradual (rule 11.4).
 - RTL first pass (2.0.4, Nov 20): `node tools/check-direction.mjs` is at 0 (was 165); CSS and inline styles use start/end, the rest is marked `ltr:`. Switch with `IFS.setDirection('rtl')`. Left: JS geometry (canvas and map, WidgetBoard drag, sliders and zoom, column resize, popover and tooltip placement) and charts per family.
 - Should live cursors appear on framework canvases at all (`LiveCursors` is invented)?
-- Data viz: Light values (with L01). The legend control in the widget builder's chart editor is phase 2. States and focus are rules 11.5 and 7.1 (S1–S3, Nov 24); loading, empty and error states are rules 7.2, 8.23 and 13.12 (L1–L4, Nov 24).
+- Data viz: Light values (with L01). The legend control in the widget builder's chart editor is phase 2. Component review: in a narrow chart card (about 240) the title truncates beside the Chart / Table switch (DV-N2, Nov 30). States and focus are rules 11.5 and 7.1 (S1–S3, Nov 24); loading, empty and error states are rules 7.2, 8.23 and 13.12 (L1–L4, Nov 24).
 - Motion still to build (rule 5.1): the chevron turn and the side-nav fold width; the exits of the compact Cooper chat, the Evidence drawer and the floating bar (they close with no motion).
 - Light theme: `color-scheme` and `IFS.setTheme` are in; the Light values come right after phase 1.
 - `FormCard`: "a form on a page" (components.md) vs a card built like a dialog; settle the wording.
