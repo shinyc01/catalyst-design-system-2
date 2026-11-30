@@ -19,9 +19,9 @@
 --color-surface-map-glass:var(--palette-black-alpha-40); /* G3 (Nov 25): glass on a map that matches the theme (dark map in Dark); a mismatched map (light street, imagery) uses --color-surface-overlay */
 --color-surface-primary-inverse:var(--palette-core-1000);
 --color-surface-overlay-inverse:var(--palette-white-alpha-85);
---color-surface-elevation-1:var(--palette-black-alpha-60);
+--color-surface-elevation-1:var(--palette-black-alpha-80); /* H1 (owner, Nov 30): black 80 so level 2 text passes over light content (white buttons, light chart slots), full and lite glass */
 --color-surface-elevation-2:var(--palette-grey-600); /* SP6 (Nov 30): no longer a level 2 fill (every level 2 surface is the --color-surface-elevation-1 glass); left on the grey tooltip and the progress-ring track */
---color-surface-elevation-1-solid:var(--palette-core-0); /* G3: solid twins for reduced transparency (black 60 on black) */
+--color-surface-elevation-1-solid:var(--palette-core-0); /* G3: solid twins for reduced transparency (black 80 on black) */
 --color-surface-elevation-2-solid:var(--palette-core-165); /* grey 600 on black */
 --color-surface-secondary-solid:var(--palette-core-50); /* A11Y H2 (Nov 30): white 5 on black, the solid twin of the modal and a lifted or picked chart card under reduced transparency */
 --color-surface-elevation-3:var(--palette-white-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
@@ -34,10 +34,10 @@
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
 --color-text-soft:var(--palette-core-750);
---color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.37 on menus (the black 60 glass, SP6; 5.04 on the old grey 600), 4.57 on a hovered card in a card (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
+--color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.37 on menus (the level 2 glass over the page, SP6; 5.04 on the old grey 600), 4.57 on a hovered card in a card (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-300);
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.64 on a card in a card, with the input fill); hover surfaces (a hovered card or row,
-   level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the black 60 glass), as select lists already did (G2 #11). */
+   level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */
 --color-text-focus:var(--palette-info-300);
 --color-text-accent-purple:var(--palette-purple-450); /* C4: was #8366f7 (3.56:1); purple 450 is a code-only step (new for Figma) */
