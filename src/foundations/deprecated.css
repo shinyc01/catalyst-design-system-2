@@ -627,6 +627,11 @@
 --drop-shadow-cooper-fab-filter:var(--shadow-cooper-fab-filter);
 --effect-data-viz-dim:var(--color-data-viz-dim-filter);
 }
+/* Tokens that LP3 sets again inside AppShell (foundations/layout.css): their old names follow the same selector, so they give the
+   content-area value there too (final check TK-2, Nov 30) */
+.ifs-app-shell__main > *{
+--page-gap:var(--layout-page-gap);
+}
 /* Older aliases (gaps, paddings, margins, gutters, spacing folders), kept with their own values */
 /* Old names, kept only so existing prototypes keep working. Don't use them in new code. */
 :root{

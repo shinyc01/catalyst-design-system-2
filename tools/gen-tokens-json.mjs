@@ -30,13 +30,17 @@ const colourPath = n => { const m = n.match(SEQ); if (m) GROUPS.set(`--color-dat
   return best ? [...GROUPS.get(best), n.slice(best.length + 1)] : null; };
 const pathOf = n => { const f = figOf.get(n); if (f) return f.split('/').map(s => s.replace(/[{}.$]/g, '-'));
   const c = n.startsWith('--color-') && colourPath(n); if (c) return c;
-  const s = n.slice(2); const t = TYPES.find(t => s.startsWith(t + '-')) || s.split('-')[0]; return [t, s.slice(t.length + 1) || '$root']; };
+  const s = n.slice(2);
+  // final check TK-21 (Nov 30): font families nest under font (font.family.text, like font.size / font.weight) and the blink loop under motion.loop
+  if (s.startsWith('font-family-')) return ['font', 'family', s.slice('font-family-'.length)];
+  if (s === 'motion-loop-blink') return ['motion', 'loop', 'blink'];
+  const t = TYPES.find(t => s.startsWith(t + '-')) || s.split('-')[0]; return [t, s.slice(t.length + 1) || '$root']; };
 // $type (T3-6): counts are numbers; *-filter tokens hold a CSS drop-shadow() filter, not a DTCG shadow, so they get no $type and say so in
 // $extensions; the focus rings are box-shadows; calc() layout names are dimensions.
 const NUMBER = /^--(layout-columns|layout-density-scale|motion-end|z-index)/;
 const isFilter = n => /-filter$/.test(n);
 const CSS_ONLY = { '--font-numeric': 'font-variant-numeric' }; // no DTCG type; the CSS property it feeds
-const typeOf = (n, v) => isFilter(n) ? undefined : NUMBER.test(n) ? 'number' : /^--focus-ring/.test(n) ? 'shadow' : /^--(color|palette)-/.test(n) ? 'color' : /^--motion-duration|^--motion-loop/.test(n) ? 'duration' : /^--motion-ease/.test(n) ? 'cubicBezier'
+const typeOf = (n, v) => isFilter(n) ? undefined : NUMBER.test(n) ? 'number' : /^--focus-ring/.test(n) ? 'shadow' : /^--(color|palette|white)-/.test(n) ? 'color' /* --white-*: the two held colours (rule 11.6; TK-21) */ : /^--motion-duration|^--motion-loop/.test(n) ? 'duration' : /^--motion-ease/.test(n) ? 'cubicBezier'
   : /^--font-family/.test(n) ? 'fontFamily' : /^--font-weight/.test(n) ? 'fontWeight' : /^--elevation|shadow/.test(n) ? 'shadow' : /^--font-numeric$/.test(n) ? undefined
   : /^--font-(display|heading|body|label|code)-[a-z0-9-]+$/.test(n) && !/-(tracking|weight)$/.test(n) ? 'typography' : /(px|rem|ch|%)$/.test(v) || /^--(space|size|radius|border-width|font-tracking|layout)/.test(n) || /^(calc|min|max|clamp)\(/.test(v) ? 'dimension' : undefined;
 const out = {};
@@ -44,8 +48,11 @@ const put = (p, tok) => { let o = out; for (const k of p.slice(0, -1)) { if (o[k
   const last = p[p.length - 1]; if (o[last] && o[last].$value === undefined) o[last].$root = tok; else o[last] = tok; };
 const ref = v => v.replace(/var\((--[a-z0-9-]+)\)/g, (_, n) => `{${pathOf(n).filter(s => s !== '$root').join('.')}}`);
 const seen = new Map();
+// A token written as "--name:/* deprecated: … */value" in tokens.css is deprecated in place (no alias: its value differs): it keeps its
+// path and gets $deprecated with the reason, as tokens.txt lists it with the old names (final check TK-16, Nov 30)
+const inPlaceDep = new Map([...rd('src/tokens.css').matchAll(/^(--[a-z0-9-]+):\/\* deprecated: ([^*]*)\*\//gm)].map(m => [m[1], m[2].trim()]));
 for (const [n, e] of tokenTable(FILES.map(rd))) {
-  const t = typeOf(n, e.value), tok = { $value: ref(e.value), ...(t ? { $type: t } : {}) };
+  const t = typeOf(n, e.value), tok = { $value: ref(e.value), ...(t ? { $type: t } : {}), ...(inPlaceDep.has(n) ? { $deprecated: `${inPlaceDep.get(n).replace(/^./, c => c.toUpperCase())}.` } : {}) };
   const modes = Object.entries(e.modes), ext = {};
   if (modes.length) ext.modes = Object.fromEntries(modes.map(([m, v]) => [m, ref(v)]));
   if (isFilter(n)) ext.css = 'filter';
@@ -59,7 +66,9 @@ const dep = rd('src/foundations/deprecated.css');
 let nd = 0;
 const depMap = new Map(customProps(dep).map(d => [d.name, (d.value.match(/^var\((--[a-z0-9-]+)\)$/) || [])[1]]).filter(d => d[1]));
 const finalOf = n => { const seen = new Set(); while (depMap.has(n) && !seen.has(n)) { seen.add(n); n = depMap.get(n); } return n; }; // straight to a current name
+const depDone = new Set(); // an alias declared in two scopes (--page-gap also on the AppShell children, TK-2) is one token
 for (const d of customProps(dep)) {
+  if (depDone.has(d.name)) continue; depDone.add(d.name);
   const m = [, d.name, finalOf((d.value.match(/^var\((--[a-z0-9-]+)\)$/) || [])[1])]; if (!m[2]) continue;
   const target = `{${pathOf(m[2]).filter(s => s !== '$root').join('.')}}`;
   put(['deprecated', m[1].slice(2)], { $value: target, $deprecated: `Use ${target} (CSS ${m[2]}). Old name ${m[1]} is removed in 3.0.` }); nd++;
@@ -75,4 +84,4 @@ const broken = [];
 walk(out, s => { for (const [, p] of s.matchAll(/\{([^{}]+)\}/g)) { const n = nodeAt(p); if (!n || n.$value === undefined) broken.push(p); } return s; });
 if (broken.length) { console.error(`tokens.json: ${broken.length} references don't resolve: ${[...new Set(broken)].slice(0, 20).join(', ')}`); process.exit(1); }
 writeFileSync(join(root, 'dist/tokens.json'), JSON.stringify({ $description: 'Catalyst Design System 2.0 tokens, DTCG-style (the 2025.10 file structure: groups, $value, $type, {alias} references, $deprecated, $extensions). Values are CSS strings (e.g. "1rem", "50ms", the CSS font shorthand, calc()), not 2025.10 value objects: lenient importers (Tokens Studio, Style Dictionary) read it as is; a strict 2025.10 importer needs a value transform. Colours are Dark mode. CSS name = the path with "." -> "-" (deprecated: the CSS name as given).', ...out }, null, 1) + '\n');
-console.log(`tokens.json: ${seen.size} tokens, ${nd} deprecated, every reference resolves`);
+console.log(`tokens.json: ${seen.size} tokens, ${nd} deprecated aliases + ${inPlaceDep.size} deprecated in place, every reference resolves`);

@@ -141,7 +141,7 @@ export default IFS_GALLERY;
       <div onPointerDown={jump} title="Mini-map (not a Figma component)" style={{ position: 'relative', width: mw, height: mh, overflow: 'hidden', cursor: 'pointer',
         borderRadius: 'var(--radius-floating)', background: 'var(--color-background-neutral-soft-inverse)', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft), var(--elevation-1)',
         backdropFilter: 'blur(var(--blur-glass))' }}>
-        {NODES.map(n => <span key={n.id} style={{ position: 'absolute', left: n.x * scale, top: n.y * scale, width: W * scale, height: H * scale, borderRadius: 1,
+        {NODES.map(n => <span key={n.id} style={{ position: 'absolute', left: n.x * scale, top: n.y * scale, width: W * scale, height: H * scale, borderRadius: 'var(--radius-mark)',
           background: 'var(--color-border-strong)' }} />)}
         <span style={{ position: 'absolute', left: vp.x, top: vp.y, width: vp.w, height: vp.h, boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-selected)', borderRadius: 'var(--radius-mark)' }} />
       </div>

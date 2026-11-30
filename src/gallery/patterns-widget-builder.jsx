@@ -32,7 +32,7 @@ export default IFS_GALLERY;
           <span style={{ color: 'var(--color-text-soft)' }}>{k}</span><span style={{ textAlign: 'right' }}>{v}</span>
         </IFS.Inline>
       ))}
-      {note && <div style={{ borderTop: '1px solid var(--color-border-soft)', marginTop: 'var(--space-150)', paddingTop: 'var(--space-250)' }}>
+      {note && <div style={{ borderTop: 'var(--border-width-default) solid var(--color-border-soft)', marginTop: 'var(--space-150)', paddingTop: 'var(--space-250)' }}>
         <div className="t-body-l-regular" style={{ color: 'var(--color-text-soft)' }}>{note[0]}</div>
         <div className="t-body-l-regular">{note[1]}</div>
       </div>}

@@ -18,6 +18,7 @@
 
 :root{
   /* Letter-spacing primitives (Figma "letter-spacing/letter-spacing-*"; --05 = -0.5px, 03 = +0.3px) */
+  /* reserved (Figma steps, not read by the kit yet; final check TK-27): --font-tracking-minus-06, --font-tracking-plus-02, --font-tracking-plus-03 */
   --font-tracking-minus-06:-0.6px;--font-tracking-minus-05:-0.5px;
   --font-tracking-minus-03:-0.3px;--font-tracking-minus-02:-0.2px;
   --font-tracking-minus-015:-0.15px;--font-tracking-minus-01:-0.1px;

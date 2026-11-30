@@ -6,7 +6,7 @@ import { IFS } from './registry.js';
 // They take spacing tokens only, so screens never write their own `display:flex; gap` or a raw px gap.
 
 // gap: a role (density-aware) or a step of the --space-* scale. Nothing else.
-const GAP_ROLES = { inset: '--space-inset', stack: '--space-stack', section: '--space-section', 'page-gap': '--layout-page-gap' };
+const GAP_ROLES = { inset: '--space-inset', stack: '--space-stack', section: '--space-section', 'page-gap': '--layout-page-gap', 'inset-l': '--space-inset-l', 'table-x': '--space-table-x', 'inset-nested': '--space-inset-nested' }; // final check TK-33: every spacing role
 const GAP_STEPS = ['0', '50', '100', '150', '200', '250', '300', '400', '500', '600', '700', '800', '900', '1000', '1100'];
 const ALIGN = { start: 'flex-start', center: 'center', end: 'flex-end', stretch: 'stretch', baseline: 'baseline' };
 const JUSTIFY = { start: 'flex-start', center: 'center', end: 'flex-end', between: 'space-between' };
@@ -39,7 +39,7 @@ function renderLayout(who, dir, { as: Tag = 'div', gap = 'stack', align, justify
 }
 
 // Stack — children top to bottom (block axis). Like Atlassian Stack, Polaris BlockStack, Primer Stack, Carbon Stack.
-// Props: gap inset|stack|section|page-gap or a --space-* step "0"…"1100" (default "stack"; anything else warns and uses "stack"),
+// Props: gap inset|stack|section|page-gap|inset-l|table-x|inset-nested or a --space-* step "0"…"1100" (default "stack"; anything else warns and uses "stack"),
 // align start|center|end|stretch (cross axis, default stretch), justify start|center|end|between (main axis, default start),
 // as (element, default div), className, style, any other HTML attribute (role, aria-*, onClick…).
 const Stack = React.forwardRef(function Stack({ as, gap, align, justify, className, style, children, ...rest }, ref) {

@@ -101,7 +101,7 @@ function ScreenCooper({ bp, height }) {
             ))}
           </CanvasBackground>
           {chat === 'full' && <div style={{ position: 'absolute', top: 'var(--space-300)', insetInlineEnd: 'var(--layout-page-margin)', maxWidth: 'calc(100% - 2 * var(--layout-page-margin))' /* 320 reflow (audit round 4 H5) */ }}>
-            <ChatFullPanel {...panelProps} onResize={() => setChat('compact')} style={{ width: 'var(--layout-region-panel)', height: 688, maxHeight: 'calc(100% - 24px)' }} />
+            <ChatFullPanel {...panelProps} onResize={() => setChat('compact')} style={{ width: 'var(--layout-region-panel)', height: 688, maxHeight: 'calc(100% - 2 * var(--layout-float-inset))' }} />
           </div>}
           {chat === 'compact' && <div style={{ position: 'absolute', bottom: 'var(--space-300)', insetInlineEnd: 'var(--layout-page-margin)' }}>
             <ChatCompactPanel {...panelProps} onResize={() => setChat('full')} />

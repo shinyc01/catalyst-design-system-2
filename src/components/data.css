@@ -46,7 +46,7 @@
 
 /* ================= Avatar — avatar-atom (260:17144) + avatar-organism (260:19923) ================= */
 .ifs-avatar{position:relative;display:inline-flex;flex:none;width:var(--av);height:var(--av);vertical-align:middle}
-.ifs-avatar--xxs{--av:var(--size-16);--av-status:0.4rem}
+.ifs-avatar--xxs{--av:var(--size-16);--av-status:var(--size-6)} /* on the size ruler (final check TK-25; was 0.4rem, 6.4) */
 .ifs-avatar--xs{--av:var(--size-20);--av-status:var(--size-8)}
 .ifs-avatar--s{--av:var(--size-24);--av-status:var(--size-8)}
 .ifs-avatar--m{--av:var(--size-32);--av-status:var(--size-10)}
@@ -261,7 +261,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
   .ifs-table-card__filter > .ifs-table-card__filter-narrow{display:flex;width:100%}
 }
 .ifs-table{display:flex;flex-direction:column;gap:var(--space-100);min-width:0;
-  overflow-x:auto;padding:var(--size-4);margin:calc(-1 * var(--size-4))} /* scrolls sideways when the columns' minimum widths don't fit; the 4px padding keeps row focus rings (--focus-ring, 4 out) visible */
+  overflow-x:auto;padding:var(--space-100);margin:calc(-1 * var(--space-100))} /* scrolls sideways when the columns' minimum widths don't fit; the 4px padding keeps row focus rings (--focus-ring, 4 out) visible */
 .ifs-table > *{min-width:min-content}
 /* content-row-molecule (4835:3501) */
 .ifs-table__row{display:grid;grid-template-columns:var(--cols);align-items:center;border-radius:var(--radius-control);min-width:min-content} /* rows widen to the column minimums, so fills and hover cover the whole row */

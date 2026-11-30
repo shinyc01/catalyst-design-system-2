@@ -34,7 +34,7 @@ export default IFS_GALLERY;
   const types = ['awaiting', 'black', 'red', 'dark-orange', 'orange', 'yellow', 'brown', 'dark-blue', 'blue', 'light-blue', 'green', 'lime', 'dark-purple', 'purple', 'light-purple', 'dark-pink', 'light-pink', 'cooper', 'inactive'];
   IFS_GALLERY.push({ name: 'Avatar', figma: 'avatar-atom (260:17144), avatar-organism (260:19923)', render: () => <>
     {[undefined, 'hover', 'pressed', 'focus'].map(s => (
-      <Row key={s || 'default'} label={s || 'default'} style={{ gap: 22 }}>
+      <Row key={s || 'default'} label={s || 'default'} style={{ gap: 'var(--space-600)' }}>
         {types.map(t => <Avatar key={t} type={t} initials="UN" state={s} onClick={() => {}} label={t} />)}
       </Row>
     ))}

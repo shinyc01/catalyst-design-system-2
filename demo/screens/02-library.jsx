@@ -69,7 +69,7 @@ function ScreenLibrary({ bp, height }) {
           onSelect={goValueNav} />}
         bottom={<BottomSheet prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} cooperIndicator={false}
           onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
-        <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--pg-gap)', paddingBottom: 'var(--pg-gap)' }}>
+        <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--layout-page-gap)', paddingBottom: 'var(--layout-page-gap)' }}>
           <DataTable variant="standard" rows={rows} onRowsChange={setRows} filterTabs={libraryTabs}
             pageTop={{ title: 'Strategy framework', description: 'Published, archived, and draft strategy frameworks',
               actions: <Button type="secondary" size="m" iconLeft="system-pencil-plus" onClick={() => toast('Create strategy framework')}>Create</Button> }}

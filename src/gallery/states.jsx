@@ -66,7 +66,7 @@ export default IFS_GALLERY;
         <FtaButton stroke={st} indicator={false} />
       </Row>
     ))}
-    <Row label="hover tooltip"><div style={{ paddingTop: 36 }}><FtaButton /></div></Row>
+    <Row label="hover tooltip"><div style={{ paddingTop: 'var(--space-800)' }}><FtaButton /></div></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'PromptButton', figma: 'prompt-button (67:2937)', render: () => <>

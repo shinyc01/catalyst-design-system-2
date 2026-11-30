@@ -55,6 +55,7 @@ if (!main) { /* imported as a module */ } else if (args[0] === '--codemod') {
     for (const m of readFileSync(f, 'utf8').matchAll(reFam)) { const k = `sequential-${m[1]}-* (${f.split('/').slice(-2).join('/')})`; hits[k] = (hits[k] || 0) + 1; }
   console.log(Object.keys(hits).length ? hits : 'no old token names in components, gallery or demo screens');
 } else {
+  const LP3_SCOPED = ['--layout-page-gap']; // new names that layout.css sets again on .ifs-app-shell__main > * (LP3)
   // Aliases are declared on every density container too, so an old density-dependent name (--type-m, --control-h-m,
   // --text-body-m-regular) resolves at the nearest data-density, exactly like the new one.
   const legacy = readFileSync(join(root, 'tools/figma/legacy-spacing-aliases.css'), 'utf8').trim();
@@ -66,6 +67,11 @@ if (!main) { /* imported as a module */ } else if (args[0] === '--codemod') {
    Not here: the 2 colours held (they keep their old names and values until they are decided). */
 :root,[data-density]{
 ${lines.join('\n')}
+}
+/* Tokens that LP3 sets again inside AppShell (foundations/layout.css): their old names follow the same selector, so they give the
+   content-area value there too (final check TK-2, Nov 30) */
+.ifs-app-shell__main > *{
+${[...MAP].filter(([, n]) => LP3_SCOPED.includes(finalName(n))).map(([o, n]) => `${o}:var(${finalName(n)});`).join('\n')}
 }
 /* Older aliases (gaps, paddings, margins, gutters, spacing folders), kept with their own values */
 ${legacy}

@@ -134,7 +134,7 @@ export default IFS_GALLERY;
     draft: ['gray', 'Draft'], shaping: ['gray', 'Shaping'], pending: ['orange', 'Pending approval'], revisions: ['red', 'Needs revision'],
     ready: ['blue', 'Ready to publish'], active: ['green', 'Active'],
   };
-  const Screen = ({ children }) => <div style={{ position: 'relative', width: 1440, height: 900, maxWidth: '100%', overflow: 'hidden', border: '1px solid var(--color-border-soft)' }}>{children}</div>;
+  const Screen = ({ children }) => <div style={{ position: 'relative', width: 1440, height: 900, maxWidth: '100%', overflow: 'hidden', border: 'var(--border-width-default) solid var(--color-border-soft)' }}>{children}</div>;
   const Demo = ({ children }) => <div className="g-row" style={{ gap: 'var(--space-200)', flexWrap: 'wrap' }}><span className="g-label t-body-m-regular">demo</span>{children}</div>;
 
   function Header({ status, step, actions }) {

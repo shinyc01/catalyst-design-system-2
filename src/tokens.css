@@ -24,13 +24,13 @@
 --color-surface-elevation-1-solid:var(--palette-core-0); /* G3: solid twins for reduced transparency (black 60 on black) */
 --color-surface-elevation-2-solid:var(--palette-core-165); /* grey 600 on black */
 --color-surface-secondary-solid:var(--palette-core-50); /* A11Y H2 (Nov 30): white 5 on black, the solid twin of the modal and a lifted or picked chart card under reduced transparency */
---color-surface-elevation-3:var(--palette-white-alpha-10);
+--color-surface-elevation-3:var(--palette-white-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-surface-canvas:var(--palette-white-alpha-5);
 --color-surface-page:var(--palette-core-0);
 --color-surface-raised:var(--palette-white-alpha-5);
 --color-surface-raised-hover:var(--palette-white-alpha-15);
 --color-surface-raised-pressed:var(--palette-white-alpha-10);
---color-surface-row:var(--palette-white-alpha-5);
+--color-surface-row:var(--palette-white-alpha-5); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
 --color-text-soft:var(--palette-core-750);
@@ -38,12 +38,12 @@
 --color-text-disabled:var(--palette-core-300);
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.64 on a card in a card, with the input fill); hover surfaces (a hovered card or row,
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the black 60 glass), as select lists already did (G2 #11). */
---color-text-placeholder:var(--color-text-softer);
+--color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */
 --color-text-focus:var(--palette-info-300);
 --color-text-accent-purple:var(--palette-purple-450); /* C4: was #8366f7 (3.56:1); purple 450 is a code-only step (new for Figma) */
---color-text-inverse:var(--palette-core-0);
---color-text-soft-inverse:var(--palette-core-300);
---color-text-softer-inverse:var(--palette-core-550);
+--color-text-inverse:var(--palette-core-0); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-text-soft-inverse:var(--palette-core-300); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-text-softer-inverse:var(--palette-core-550); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-text-disabled-inverse:var(--palette-core-750);
 --color-text-info:var(--palette-info-300);
 --color-text-link:var(--color-text-info); /* C1 (Nov 23): links have their own role (blue = info only); same value for now. Reserved: no kit component draws a link yet */
@@ -60,9 +60,9 @@
 --color-icon-disabled:var(--palette-core-300);
 --color-icon-focus:var(--palette-info-300);
 --color-icon-accent-purple:var(--palette-purple-500);
---color-icon-inverse:var(--palette-core-0);
---color-icon-soft-inverse:var(--palette-core-300);
---color-icon-softer-inverse:var(--palette-core-550);
+--color-icon-inverse:var(--palette-core-0); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-icon-soft-inverse:var(--palette-core-300); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-icon-softer-inverse:var(--palette-core-550); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-icon-disabled-inverse:var(--palette-core-750);
 --color-icon-info:var(--palette-info-300);
 --color-icon-success:var(--palette-success-500);
@@ -75,18 +75,18 @@
 --color-border-soft:var(--palette-white-alpha-10);
 --color-border:var(--palette-white-alpha-20);
 --color-border-strong:var(--palette-white-alpha-40);
---color-border-soft-inverse:var(--palette-black-alpha-10);
---color-border-inverse:var(--palette-black-alpha-20);
---color-border-strong-inverse:var(--palette-black-alpha-40);
+--color-border-soft-inverse:var(--palette-black-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-border-inverse:var(--palette-black-alpha-20); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-border-strong-inverse:var(--palette-black-alpha-40); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-on-solid:var(--palette-core-1000);
 --color-border-on-solid-dark:var(--palette-core-0);
 --color-border-accent-purple:var(--palette-purple-500);
---color-border-info:var(--palette-info-300);
---color-border-success:var(--palette-success-500);
+--color-border-info:var(--palette-info-300); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-border-success:var(--palette-success-500); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-danger:var(--palette-danger-500);
---color-border-warning:var(--palette-warning-500);
---color-border-accent-grey:var(--palette-grey-1000);
---color-border-accent-blue:var(--palette-info-500); /* Nov 30: was the held --border-blue */
+--color-border-warning:var(--palette-warning-500); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-border-accent-grey:var(--palette-grey-1000); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-border-accent-blue:var(--palette-info-500); /* reserved (Figma role): not read by the kit yet (final check TK-27); Nov 30: was the held --border-blue */
 --color-border-selected:var(--palette-core-1000);
 --color-border-transparent:var(--palette-white-alpha-0);
 --color-border-softer:var(--palette-white-alpha-5);
@@ -135,12 +135,13 @@
 --color-background-neutral-soft-inverse:var(--palette-black-alpha-10);
 --color-background-neutral-softer-inverse:var(--palette-black-alpha-5); /* S2 (Nov 24): tertiary button disabled (its own fill, not the rest fill) */
 --color-background-danger-strong:var(--palette-danger-500);
---color-background-danger-strong-hover:var(--palette-danger-400);
---color-background-danger-strong-pressed:var(--palette-danger-600);
---color-background-danger-strong-disabled:var(--palette-danger-800);
+--color-background-danger-strong-hover:var(--palette-danger-400); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-background-danger-strong-pressed:var(--palette-danger-600); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-background-danger-strong-disabled:var(--palette-danger-800); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-input:var(--palette-white-alpha-10);
 --color-background-transparent:var(--palette-black-alpha-0);
 --color-background-neutral-strong:var(--palette-white-alpha-20);
+--color-background-size-option-on:var(--palette-core-600); /* the "on" bars of the widget builder Resize S / M / L options (#999, the text-softer grey; final check TK-9, Nov 30) */
 --color-background-neutral-strong-hover:var(--palette-white-alpha-30); /* D3 (2.0.7): CircularButton hover, white 30 (the same step as the field line) */
 /* One state pattern (decided Nov 26, 2.0.7; rule 7.1): every interactive component on the neutral fills keeps only its own rest fill and
    takes its hover, pressed and current fills from these four. White-fill controls (primary, chip and switch on, checkbox, radio) keep the
@@ -149,8 +150,8 @@
 --color-state-strong-hover:var(--palette-white-alpha-20); /* hover when the rest fill is already 15 */
 --color-state-pressed:var(--palette-white-alpha-5); /* pressed, always */
 --color-state-selected:var(--palette-white-alpha-10); /* selected / current (nav item, header item, nav-tree row, selected segment), with a white label */
---color-background-info-soft:var(--palette-info-500-alpha-10);
---color-background-info:var(--palette-info-500-alpha-25);
+--color-background-info-soft:var(--palette-info-500-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-background-info:var(--palette-info-500-alpha-25); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-accent-purple-soft:var(--palette-purple-500-alpha-10);
 --color-background-accent-purple:var(--palette-purple-500-alpha-25);
 --color-background-accent-black-soft:var(--palette-black-alpha-5);
@@ -194,8 +195,8 @@
 --color-cooper-background-strong:var(--palette-cooper-500);
 --color-cooper-background-stronger:var(--palette-cooper-600); /* G2 (Nov 25): the Cooper comment pin, so its white text passes */
 --color-cooper-logo:var(--palette-core-1000);
---color-cooper-logo-soft:var(--palette-white-alpha-50);
---color-cooper-logo-softer:var(--palette-white-alpha-10);
+--color-cooper-logo-soft:var(--palette-white-alpha-50); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-cooper-logo-softer:var(--palette-white-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-cooper-insight-strong:var(--palette-black-alpha-85);
 --color-cooper-insight:var(--palette-black-alpha-10);
 --color-cooper-insight-inverse:var(--palette-white-alpha-5);
@@ -203,20 +204,20 @@
 --color-cooper-background:var(--palette-cooper-500-alpha-25);
 --color-cooper-glow-center:var(--palette-cooper-500-alpha-20);
 --color-cooper-glow-edge:var(--palette-black-alpha-20);
---color-cooper-speaking-center:var(--palette-purple-500-alpha-48);
---color-cooper-speaking-edge:var(--palette-black-alpha-24);
---color-cooper-button-fill:var(--palette-black-alpha-60);
---color-cooper-button-fill-pressed:var(--palette-black-alpha-60);
+--color-cooper-speaking-center:var(--palette-purple-500-alpha-48); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-cooper-speaking-edge:var(--palette-black-alpha-24); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-cooper-button-fill:var(--palette-black-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-cooper-button-fill-pressed:var(--palette-black-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-cooper-button-glow:var(--palette-cooper-500);
 --color-cooper-button-glow-hover:var(--palette-cooper-500);
 --color-cooper-button-glow-pressed:var(--palette-cooper-700);
 --color-cooper-button-glow-edge:var(--palette-black-alpha-0);
 --color-cooper-button-rim:var(--palette-purple-150-alpha-25);
 --color-cooper-button-rim-center:var(--palette-black-alpha-0);
---color-cooper-highlight-purple-strong:var(--palette-purple-700-alpha-24);
---color-cooper-highlight-purple:var(--palette-purple-700-alpha-60);
---color-cooper-highlight-edge:var(--palette-black-alpha-60);
---color-cooper-fab-rim:var(--palette-core-1000);
+--color-cooper-highlight-purple-strong:var(--palette-purple-700-alpha-24); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-cooper-highlight-purple:var(--palette-purple-700-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-cooper-highlight-edge:var(--palette-black-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-cooper-fab-rim:var(--palette-core-1000); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-cooper-fab-shadow:var(--palette-purple-300);
 /* Collaboration users */
 --color-collaboration-user-1:var(--palette-collaboration-user-1);--color-collaboration-user-2:var(--palette-collaboration-user-2);--color-collaboration-user-3:var(--palette-collaboration-user-3);--color-collaboration-user-4:var(--palette-collaboration-user-4);--color-collaboration-user-5:var(--palette-collaboration-user-5);
@@ -292,7 +293,8 @@
 /* Minimum width of flexible table columns (160). For now only when the user's text size is larger than the default
    (0 at 16px, so tables look as designed); from 18px up it is the full 10rem and the table scrolls sideways. */
 --layout-table-col-flex-min:clamp(0px, (1rem - 16px) * 100, 10rem);
-/* Fixed layout regions */
+/* Fixed layout regions: the Figma names. Components read the region names --layout-region-sidenav, -panel, -rail, -panel-l (layout.css, rule 3.17),
+   which point at these; each region gets one name at 3.0, the other an alias (final check TK-28, Nov 30) */
 --layout-global-header-height:3rem;--layout-sidebar-width:15rem;
 --layout-panel-width:23.75rem;--layout-rail-width:3rem;--layout-panel-width-collapsed:5.25rem;
 --border-width-0:0px;--border-width-100:1px;--border-width-200:2px;--border-width-300:3px;--border-width-400:4px;
@@ -308,6 +310,7 @@
    card 4 (every card, table card) · floating 8 (popover, menu, snackbar, alert, modal, drawer, floating bar, form card, comment thread) ·
    floating-l 12 (Cooper chat and agent window) · pill (chips, badges, avatars, switch, counters). Nested: outer radius − padding, never below control. */
 --radius-mark:var(--radius-50);--radius-control:var(--radius-100);--radius-card:var(--radius-100);--radius-floating:var(--radius-200);--radius-floating-l:var(--radius-300);--radius-pill:var(--radius-full);
+/* reserved (Figma roles, not read by the kit yet; final check TK-27): --z-index-base, --z-index-sticky, --z-index-panels, --z-index-selection-overlay */
 --z-index-base:0;--z-index-sticky:50;--z-index-panels:100;--z-index-floating:200;--z-index-popover:300;
 --z-index-selection-overlay:400;--z-index-modal-overlay:500;--z-index-modal:600;--z-index-toast:700;--z-index-tooltip:800;--z-index-max:999;
 /* Layers (C2, Nov 23): floating 200 Cooper chat and button, floating drawer, over panels, floating bar, other people's cursors · popover 300
@@ -358,6 +361,7 @@
 --shadow-pin-xs:0 0 5px 0 var(--color-shadow-pin); /* the XS dot pin */
 --shadow-pin-glow:0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft); /* the pole dot */
 --shadow-pin-glow-selected:0 0 10px var(--color-shadow-soft);
+--shadow-pin-label:0 0 4px var(--color-shadow-label); /* the pin pole label glow (final check TK-7, Nov 30: was written in patterns-documents.css) */
 --shadow-map-pin-filter:drop-shadow(0 0 3.6px var(--color-shadow-floating)); /* Figma DROP_SHADOW 7.2 */
 --shadow-map-pin-opened-filter:drop-shadow(0 0 5px var(--color-shadow-floating));
 --shadow-cursor:0 1px 4px var(--color-shadow-cursor); /* the collaborator cursor label */
@@ -461,7 +465,7 @@ html,body{margin:0;background:var(--color-surface-page);color:var(--color-text);
   --size-table-row:3.25rem;--size-table-header:2rem;--space-table-header-top:var(--space-0);--space-table-header-bottom:var(--space-0);
   --layout-density-scale:1.05;
   /* Dashboard row unit (Nov 25): the height of the dashboard stat card (M, description inline, --space-inset all round and title → value)
-     = 100; a default chart card = 3 rows + 2 page gaps = 332 at a 16 gap (340 / 364 at the 20 / 32 gaps from 1440 / 1920 px), so stat cards stacked
+     = 100; a default chart card = 3 rows + 2 page gaps = 332 at a 16 gap (340 / 364 at the 20 / 32 gaps of a 1440 / 1920 px content area: inside AppShell the gap follows the content area, LP3, and layout.css works the height out again there), so stat cards stacked
      beside a chart line up at every breakpoint; a large card = 2 default cards + the page gap (replaces item 6's S-inline unit). */
   --size-data-viz-row:6.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap));
   --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--layout-page-gap));
@@ -478,7 +482,7 @@ html,body{margin:0;background:var(--color-surface-page);color:var(--color-text);
   --size-table-row:4rem;--size-table-header:2.5rem;--space-table-header-top:var(--space-0);--space-table-header-bottom:var(--space-0);
   --layout-density-scale:1.2;
   /* Dashboard row unit (Nov 25): the height of the dashboard stat card (M, description inline, --space-inset all round and title → value)
-     = 116; a default chart card = 3 rows + 2 page gaps = 380 at a 16 gap (388 / 412 at the 20 / 32 gaps from 1440 / 1920 px), so stat cards stacked
+     = 116; a default chart card = 3 rows + 2 page gaps = 380 at a 16 gap (388 / 412 at the 20 / 32 gaps of a 1440 / 1920 px content area: inside AppShell the gap follows the content area, LP3, and layout.css works the height out again there), so stat cards stacked
      beside a chart line up at every breakpoint; a large card = 2 default cards + the page gap (replaces item 6's S-inline unit). */
   --size-data-viz-row:7.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap));
   --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--layout-page-gap));
@@ -495,7 +499,7 @@ html,body{margin:0;background:var(--color-surface-page);color:var(--color-text);
   --size-table-row:2.5rem;--size-table-header:1.5rem;--space-table-header-top:var(--space-0);--space-table-header-bottom:var(--space-0);
   --layout-density-scale:0.95;
   /* Dashboard row unit (Nov 25): the height of the dashboard stat card (M, description inline, --space-inset all round and title → value)
-     = 84; a default chart card = 3 rows + 2 page gaps = 284 at a 16 gap (292 / 316 at the 20 / 32 gaps from 1440 / 1920 px), so stat cards stacked
+     = 84; a default chart card = 3 rows + 2 page gaps = 284 at a 16 gap (292 / 316 at the 20 / 32 gaps of a 1440 / 1920 px content area: inside AppShell the gap follows the content area, LP3, and layout.css works the height out again there), so stat cards stacked
      beside a chart line up at every breakpoint; a large card = 2 default cards + the page gap (replaces item 6's S-inline unit). */
   --size-data-viz-row:5.25rem;--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap));
   --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--layout-page-gap));

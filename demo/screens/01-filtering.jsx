@@ -106,7 +106,7 @@ function ScreenFiltering({ bp, height }) {
           onSearch={() => toast('Search')} onSettings={() => toast('Settings')} onNotifications={() => toast('Notifications')} />}
         bottom={<BottomSheet prompts={['Brief me', 'What needs my input first?']} cooperIndicator={false}
           onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
-        <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--pg-gap)', paddingBottom: 'var(--pg-gap)' }}>
+        <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--layout-page-gap)', paddingBottom: 'var(--layout-page-gap)' }}>
           <PageTop title="Build"
             actions={<IFS.Menu label="Create" align="end" onSelect={it => toast(`Create ${it.label.toLowerCase()}`)}
               items={[{ label: 'Idea', icon: 'system-bulb' }, { label: 'Program', icon: 'system-briefcase' }]}

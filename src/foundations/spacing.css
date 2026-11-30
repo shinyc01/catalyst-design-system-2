@@ -34,6 +34,7 @@
   --size-22:1.375rem;--size-24:1.5rem;--size-26:1.625rem;--size-28:1.75rem;--size-32:2rem;--size-36:2.25rem;--size-40:2.5rem;
   --size-target-min:var(--size-24); /* smallest click / tap area (WCAG 2.5.8 AA): every clickable thing is at least 24 x 24 */
   --size-44:2.75rem;--size-48:3rem;--size-52:3.25rem;--size-56:3.5rem;--size-60:3.75rem;--size-64:4rem;--size-68:4.25rem;
+  /* reserved (Figma steps, not read by the kit yet; final check TK-27): --size-68, --size-76 */
   --size-72:4.5rem;--size-76:4.75rem;--size-80:5rem;--size-1000:1000px;
 
 }

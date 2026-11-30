@@ -61,7 +61,7 @@
 
 /* ---------- resize-handle (key 190c6106…) ---------- */
 .ifs-resize-handle{position:relative;display:inline-block;width:var(--size-22);height:var(--size-64);color:var(--white-500)}
-.ifs-resize-handle__bar{position:absolute;left:var(--size-10);top:0;width:3px;height:100%;border-radius:var(--radius-pill);background:currentColor} /* ltr: resize handle art */
+.ifs-resize-handle__bar{position:absolute;left:var(--size-10);top:0;width:var(--size-3);height:100%;border-radius:var(--radius-pill);background:currentColor} /* ltr: resize handle art */
 .ifs-resize-handle__arrow{position:absolute;top:calc(50% - var(--size-6))}
 .ifs-resize-handle__arrow--left{left:-3px} /* ltr: resize handle art */
 .ifs-resize-handle__arrow--right{right:-3px} /* ltr: resize handle art */
@@ -122,7 +122,7 @@
 /* ⋮ menu (single-select-list visuals) with the Resize S / M / L submenu */
 .wb-size-option__bars{display:flex;gap:var(--space-50)}
 .wb-size-option__bars i{display:block;width:1.875rem;height:var(--size-14);border-radius:var(--radius-mark);background:var(--color-background-neutral)}
-.wb-size-option__bars i.is-on{background:var(--color-text-softer)}
+.wb-size-option__bars i.is-on{background:var(--color-background-size-option-on)} /* a fill role (final check TK-9, was a text role); same #999 */
 .wb-size-option__bars.is-selected i.is-on{background:var(--color-background-accent-blue-strong)}
 
 .wb-drawer{width:var(--layout-region-panel);max-width:100%} /* standard panel width (Nov 19, was 400) */

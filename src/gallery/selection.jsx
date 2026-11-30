@@ -27,7 +27,7 @@ export default IFS_GALLERY;
     ))}
     <Row label="open: down / up" style={{ alignItems: 'flex-start', height: 520 }}>
       <div style={{ width: 384 }}><Select size="l" defaultOpen label="Owner" listTitle="Suggested" options={OPTS} defaultValue={3} /></div>
-      <div style={{ width: 384, marginTop: 460 }}><Select size="l" defaultOpen listPosition="up" label="Reviewer" listTitle="Suggested" options={OPTS} /></div>
+      <div style={{ width: 384, marginTop: 460 /* gallery room for the list that opens upwards (layout geometry) */ }}><Select size="l" defaultOpen listPosition="up" label="Reviewer" listTitle="Suggested" options={OPTS} /></div>
       <div style={{ width: 240 }}><Select size="m" defaultOpen label="Approver" listSize="l" options={[...OPTS.slice(0, 3), { value: 'x', label: 'Disabled option', disabled: true }]} defaultValue={2} /></div>
     </Row>
     <Row label="divider + action" style={{ alignItems: 'flex-start', height: 240 }}>

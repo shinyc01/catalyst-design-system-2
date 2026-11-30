@@ -33,7 +33,7 @@
 .ifs-ivi__plot-col{display:flex;flex-direction:column;gap:var(--space-stack);flex:1 1 auto;min-width:0;padding-top:var(--space-150)}
 .ifs-ivi__plot{position:relative;height:200px}
 .ifs-ivi__lines{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;opacity:.5}
-.ifs-ivi__line{height:var(--border-width-default);background:repeating-linear-gradient(to right,var(--color-border) 0 3px,transparent 3px 8px)} /* Figma dash 3/5 */ /* ltr: brand gradient art, fixed in both directions */
+.ifs-ivi__line{height:var(--border-width-default);background:repeating-linear-gradient(to right,var(--color-border) 0 3px,transparent 3px 8px)} /* Figma dash 3/5 */ /* ltr: dash pattern */
 .ifs-ivi__line:last-child{background:var(--color-border)}
 .ifs-ivi__bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:var(--space-50);padding:0 var(--space-100)}
 .ifs-ivi__bars > .ifs-tooltip-anchor{display:flex;align-items:flex-end;flex:1 1 0;min-width:0;height:100%}

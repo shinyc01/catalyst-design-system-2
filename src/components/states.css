@@ -53,13 +53,13 @@
 .ifs-fta{--ring:0 0 0 0 transparent;position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;
   margin:0;padding:0;border:0;cursor:pointer;border-radius:var(--radius-pill);background:transparent;box-shadow:var(--ring)}
 /* fixed 48: the Cooper button is app chrome (A1 fixed sizes) */
-.ifs-fta--stroke{--edge:var(--color-border-soft);--blur:var(--blur-10);width:var(--size-48);height:var(--size-48);padding:var(--space-200);
+.ifs-fta--stroke{--edge:var(--color-border-soft);--fta-blur:var(--blur-10);width:var(--size-48);height:var(--size-48);padding:var(--space-200);
   background:
     radial-gradient(ellipse 90% 140% at 15% 100%,var(--color-cooper-glow-center),var(--color-cooper-glow-edge)) /* geometry from gradientTransform, approx. */,
     var(--color-cooper-insight);
   box-shadow:inset 0 0 0 var(--border-width-default) var(--edge),var(--ring);
-  backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))}
-.ifs-fta--stroke:hover,.ifs-fta--stroke[data-state=hover]{--edge:var(--color-border);--blur:var(--blur-glass-strong)}
+  backdrop-filter:blur(var(--fta-blur));-webkit-backdrop-filter:blur(var(--fta-blur))}
+.ifs-fta--stroke:hover,.ifs-fta--stroke[data-state=hover]{--edge:var(--color-border);--fta-blur:var(--blur-glass-strong)}
 .ifs-fta--stroke:active,.ifs-fta--stroke[data-state=pressed]{background:
     radial-gradient(ellipse 90% 140% at 15% 100%,var(--color-cooper-glow-center),var(--color-cooper-glow-edge)),
     var(--color-cooper-insight-strong)}
@@ -117,7 +117,7 @@
 /* Narrow (Nov 19): the prompts hide; the Cooper button stays */
 @container (max-width:719px){.ifs-bottom-sheet__prompts{display:none}}
 /* Sideways scroll when space runs out (no visible bar); 4px inner padding keeps focus rings (--focus-ring, 4 out) unclipped */
-.ifs-bottom-sheet__scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:var(--size-4);margin:calc(-1 * var(--size-4))}
+.ifs-bottom-sheet__scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:var(--space-100);margin:calc(-1 * var(--space-100))} /* a spacing step (final check TK-24) */
 .ifs-bottom-sheet__scroller::-webkit-scrollbar{display:none}
 .ifs-bottom-sheet__left{display:flex;align-items:center;gap:var(--space-300);flex:0 1 auto}
 .ifs-bottom-sheet__left > *{flex:none}
@@ -139,9 +139,9 @@
 .ifs-bottom-sheet__tools{display:flex;align-items:center;gap:var(--space-100)}
 
 /* zoom-slider-atom (3275:483): 20 ticks 4px apart, the current one 16px tall with a marker */
-.ifs-zoom{position:relative;display:inline-flex;align-items:center;gap:var(--size-3);width:80px;height:16px;padding:0 var(--space-50);box-sizing:border-box;cursor:pointer} /* px: map zoom scale geometry */
+.ifs-zoom{position:relative;display:inline-flex;align-items:center;gap:var(--size-3);width:var(--size-80);height:var(--size-16);padding:0 var(--space-50);box-sizing:border-box;cursor:pointer} /* map zoom scale geometry on size tokens (final check TK-23) */
 .ifs-zoom:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-mark)}
-.ifs-zoom__tick{width:var(--border-width-default);height:8px;flex:none;background:var(--color-border-selected)}
+.ifs-zoom__tick{width:var(--border-width-default);height:var(--size-8);flex:none;background:var(--color-border-selected)}
 .ifs-zoom__tick.is-after{background:var(--color-border)}
-.ifs-zoom__tick.is-current{height:16px}
+.ifs-zoom__tick.is-current{height:var(--size-16)}
 .ifs-zoom__marker{position:absolute;top:-3px;width:4px;height:4px;margin-left:calc(-0.5 * var(--size-3)) /* marker geometry: half its stem (1.5), on a size token (SP4, Nov 30; was --border-width-150) */;background:var(--color-icon);clip-path:polygon(0 0,100% 0,50% 100%)} /* ltr: zoom marker placed by JS; click reads clientX */

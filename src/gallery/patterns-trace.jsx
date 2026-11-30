@@ -11,7 +11,7 @@ export default IFS_GALLERY;
   const Row = ({ label, children }) => <div className="g-row" style={{ alignItems: 'flex-start' }}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const W = ({ children, w = 340 }) => <div style={{ width: w }}>{children}</div>;
   const STAGES = ['Command', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
-  const Screen = ({ children, label }) => <div aria-label={label} style={{ position: 'relative', width: 1440, height: 900, maxWidth: '100%', overflow: 'hidden', border: '1px solid var(--color-border-soft)', background: 'var(--color-surface-primary)' }}>{children}</div>;
+  const Screen = ({ children, label }) => <div aria-label={label} style={{ position: 'relative', width: 1440, height: 900, maxWidth: '100%', overflow: 'hidden', border: 'var(--border-width-default) solid var(--color-border-soft)', background: 'var(--color-surface-primary)' }}>{children}</div>;
   const Demo = ({ children }) => <IFS.Inline gap="200" align="center" wrap className="t-body-m-regular" style={{ color: 'var(--color-text-soft)', margin: '0 0 var(--space-200)' }}>{children}</IFS.Inline>;
 
   /* ---------------- data ---------------- */

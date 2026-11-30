@@ -89,7 +89,7 @@ function ScreenDashboard({ bp, height }) {
         sideNav={<SideNav title="Value" items={dashboardNav} value={nav} onSelect={id => (id === 'active' ? setNav(id) : goValueNav(id))} />}
         header={header}
         bottom={<BottomSheet prompts={['Generate Cooper from chart', 'Compare to best practice']} onPrompt={l => toast(l)} onCooper={() => toast('Cooper')} />}>
-        <IFS.Stack gap="page-gap" style={{ boxSizing: 'border-box', width: '100%', maxWidth: 'calc(var(--layout-max-content-width-wide) + 2 * var(--pg-margin))' /* a dashboard: the wide cap (rule 3.15) */, margin: '0 auto', padding: 'var(--pg-gap) var(--pg-margin)' }}>
+        <IFS.Stack gap="page-gap" style={{ boxSizing: 'border-box', width: '100%', maxWidth: 'calc(var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin))' /* a dashboard: the wide cap (rule 3.15) */, margin: '0 auto', padding: 'var(--layout-page-gap) var(--layout-page-margin)' }}>
           <div className="ifs-grid">{dashboardStats.map(c => <StatCard key={c.title} size="m" className="ifs-span-3" {...c} />)}</div>
 
           <DataVizCard title="Portfolio under this framework"

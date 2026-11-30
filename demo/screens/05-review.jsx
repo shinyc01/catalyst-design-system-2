@@ -116,12 +116,12 @@ function ScreenReview({ bp, height }) {
         }>
         <div style={{ display: 'flex', height: '100%', minHeight: 0 }}>
           <div className="ifs-scroll" style={{ flex: '1 1 0', minWidth: 0, overflow: 'auto' }}>
-            <IFS.Stack gap="page-gap" style={{ boxSizing: 'border-box', width: '100%', maxWidth: 'calc(var(--layout-max-content-width) + 2 * var(--pg-margin))', margin: '0 auto', padding: 'var(--pg-gap) var(--pg-margin)' }}>
+            <IFS.Stack gap="page-gap" style={{ boxSizing: 'border-box', width: '100%', maxWidth: 'calc(var(--layout-max-content-width) + 2 * var(--layout-page-margin))', margin: '0 auto', padding: 'var(--layout-page-gap) var(--layout-page-margin)' }}>
               <IFS.Stack gap="200">
                 <span className="t-heading-h2-medium" style={{ color: 'var(--color-text)' }}>Executive summary</span>
                 <span className="t-label-m-medium" style={{ color: 'var(--color-text-soft)' }}>Applying this change increases Reliability influence by 18%, decreases Safety influence by 7%, and changes the value of 876 {IFS.term('investment', { count: 876 })}.</span>
               </IFS.Stack>
-              <StatCardsRow cards={reviewStats} style={{ gap: 'var(--pg-gap)' }} />
+              <StatCardsRow cards={reviewStats} style={{ gap: 'var(--layout-page-gap)' }} />
               <Tabs aria-label="Review views" value={tab} onChange={setTab} items={[{ value: 'impact', label: 'Portfolio impact' }, { value: 'alignment', label: 'Strategic alignment' }]} />
               {tab === 'impact' ? <>
                 <InvestmentValueImpact metrics={reviewMetrics} bins={reviewBins} legend={reviewLegend} max={250} ticks={6}

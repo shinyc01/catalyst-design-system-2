@@ -500,16 +500,16 @@ measure/type	gaps/gap-1000	--gaps-gap-1000	space/1000	--space-1000	remove (alias
 measure/type	paddings/padding-1000	--paddings-padding-1000	space/1000	--space-1000	remove (alias stays)		0	
 measure/type	gaps/gap-1100	--gaps-gap-1100	space/1100	--space-1100	remove (alias stays)		0	
 measure/type	paddings/padding-1100	--paddings-padding-1100	space/1100	--space-1100	remove (alias stays)		0	
-measure/type	margins/layout-margin-xs	--margins-layout-margin-xs	page/margin	--page-margin	remove (alias stays)		0	alias keeps its fixed value
-measure/type	gutters/gutter-xs	--gutters-gutter-xs	page/gap	--page-gap	remove (alias stays)		0	alias keeps its fixed value
-measure/type	margins/layout-margin-sm	--margins-layout-margin-sm	page/margin	--page-margin	remove (alias stays)		0	alias keeps its fixed value
-measure/type	gutters/gutter-sm	--gutters-gutter-sm	page/gap	--page-gap	remove (alias stays)		0	alias keeps its fixed value
-measure/type	margins/layout-margin-md	--margins-layout-margin-md	page/margin	--page-margin	remove (alias stays)		0	alias keeps its fixed value
-measure/type	gutters/gutter-md	--gutters-gutter-md	page/gap	--page-gap	remove (alias stays)		0	alias keeps its fixed value
-measure/type	margins/layout-margin-lg	--margins-layout-margin-lg	page/margin	--page-margin	remove (alias stays)		0	alias keeps its fixed value
-measure/type	gutters/gutter-lg	--gutters-gutter-lg	page/gap	--page-gap	remove (alias stays)		0	alias keeps its fixed value
-measure/type	margins/layout-margin-xl	--margins-layout-margin-xl	page/margin	--page-margin	remove (alias stays)		0	alias keeps its fixed value
-measure/type	gutters/gutter-xl	--gutters-gutter-xl	page/gap	--page-gap	remove (alias stays)		0	alias keeps its fixed value
+measure/type	margins/layout-margin-xs	--margins-layout-margin-xs	layout/page-margin	--layout-page-margin	remove (alias stays)		0	alias keeps its fixed value
+measure/type	gutters/gutter-xs	--gutters-gutter-xs	layout/page-gap	--layout-page-gap	remove (alias stays)		0	alias keeps its fixed value
+measure/type	margins/layout-margin-sm	--margins-layout-margin-sm	layout/page-margin	--layout-page-margin	remove (alias stays)		0	alias keeps its fixed value
+measure/type	gutters/gutter-sm	--gutters-gutter-sm	layout/page-gap	--layout-page-gap	remove (alias stays)		0	alias keeps its fixed value
+measure/type	margins/layout-margin-md	--margins-layout-margin-md	layout/page-margin	--layout-page-margin	remove (alias stays)		0	alias keeps its fixed value
+measure/type	gutters/gutter-md	--gutters-gutter-md	layout/page-gap	--layout-page-gap	remove (alias stays)		0	alias keeps its fixed value
+measure/type	margins/layout-margin-lg	--margins-layout-margin-lg	layout/page-margin	--layout-page-margin	remove (alias stays)		0	alias keeps its fixed value
+measure/type	gutters/gutter-lg	--gutters-gutter-lg	layout/page-gap	--layout-page-gap	remove (alias stays)		0	alias keeps its fixed value
+measure/type	margins/layout-margin-xl	--margins-layout-margin-xl	layout/page-margin	--layout-page-margin	remove (alias stays)		0	alias keeps its fixed value
+measure/type	gutters/gutter-xl	--gutters-gutter-xl	layout/page-gap	--layout-page-gap	remove (alias stays)		0	alias keeps its fixed value
 measure/type	spacing/card	--spacing-card	space/inset	--space-inset	remove (alias stays)		0	
 measure/type	spacing/card-compact	--spacing-card-compact	space/stack	--space-stack	remove (alias stays)		0	
 measure/type	spacing/card-gap	--spacing-card-gap	space/stack	--space-stack	remove (alias stays)		0	
@@ -599,7 +599,7 @@ measure/type	badge/height-s	--badge-h-s	size/badge-s	--size-badge-s	rename		1	= 
 measure/type	badge/height-m	--badge-h-m	size/badge-m	--size-badge-m	rename		1	= size/control-s (A1)
 measure/type	badge/height-l	--badge-h-l	size/badge-l	--size-badge-l	rename		1	= size/control-m (A1)
 measure/type	size/target-min	--target-min	size/target-min	--size-target-min	CSS rename		15	
-measure/type	layout/side-panel-width	--layout-side-panel-width	layout/panel-width	--layout-panel-width	rename		0	--region-panel stays as the layout helper
+measure/type	layout/side-panel-width	--layout-side-panel-width	layout/panel-width	--layout-panel-width	rename		0	--layout-region-panel stays as the layout helper (K-N1)
 measure/type	layout/side-panel-collapsed-width	--layout-side-panel-collapsed-width	layout/panel-width-collapsed	--layout-panel-width-collapsed	rename		1	
 measure/type	layout/modal-width	--overlay-width-m	layout/modal-width-m	--layout-modal-width-m	rename		3	
 measure/type	layout/modal-width-l	--overlay-width-l	layout/modal-width-l	--layout-modal-width-l	rename		2	
@@ -672,7 +672,7 @@ measure/type	(new, C1)		elevation/floating-filter	--elevation-floating-filter	ne
 measure/type	(new, C1)		elevation/raised	--elevation-raised	new role			none: cards, docked panels
 measure/type	(new, C1)		elevation/floating	--elevation-floating	new role			elevation/2 + hairline: popover, menu, select list, date picker, tooltip, snackbar, floating bar and drawer, form card, map panels, Cooper chat and button
 measure/type	(new, C1)		elevation/modal	--elevation-modal	new role			elevation/3 + hairline, over the scrim; dragged items
-measure/type	(new, C4)		float-inset	--float-inset	new			= page/margin, below the header, above the bottom sheet, from the window edge
+measure/type	(new, C4)		layout/float-inset	--layout-float-inset	new			= page/margin, below the header, above the bottom sheet, from the window edge
 measure/type	motion/duration/instant	(none)	motion/duration/0	--motion-duration-0	add to code		0	M1
 measure/type	motion/duration/fast	(none)	motion/duration/100	--motion-duration-100	add to code		0	M1
 measure/type	motion/duration/moderate	(none)	motion/duration/200	--motion-duration-200	add to code		0	M1
@@ -744,4 +744,4 @@ measure/type	drop-shadow/cursor	--drop-shadow-cursor	shadow/cursor	--shadow-curs
 measure/type	drop-shadow/risk	--drop-shadow-risk	shadow/risk	--shadow-risk	rename (type word, K-N1)	same		Nov 30: one type-word list (rule 11.6); old name an alias until 3.0
 measure/type	drop-shadow/cooper-fab	--drop-shadow-cooper-fab	shadow/cooper-fab	--shadow-cooper-fab	rename (type word, K-N1)	same		Nov 30: one type-word list (rule 11.6); old name an alias until 3.0
 measure/type	drop-shadow/cooper-fab-filter	--drop-shadow-cooper-fab-filter	shadow/cooper-fab-filter	--shadow-cooper-fab-filter	rename (type word, K-N1)	same		Nov 30: one type-word list (rule 11.6); old name an alias until 3.0
-colour	effect/data-viz/dim	--effect-data-viz-dim	color/data-viz-dim-filter	--color-data-viz-dim-filter	rename (type word, K-N1)	same		Nov 30: one type-word list (rule 11.6); old name an alias until 3.0
+colour	effect/data-viz/dim	--effect-data-viz-dim	color/data-viz/dim-filter	--color-data-viz-dim-filter	rename (type word, K-N1)	same		Nov 30: one type-word list (rule 11.6); old name an alias until 3.0

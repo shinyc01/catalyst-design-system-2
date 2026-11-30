@@ -12,7 +12,7 @@
 
    Content is capped at --layout-max-content-width (1600) and centred (rule 3.15); wide pages (.ifs-page--wide, data screens)
    use --layout-max-content-width-wide (2240; rule 3.15, 2.0.7). CSS can't read custom properties in @media, so the
-   --bp-* tokens are for JS and docs and the media queries repeat the numbers.
+   --layout-bp-* tokens are for JS and docs and the media queries repeat the numbers.
    ========================================================================== */
 :root{
   --layout-bp-sm:600px;--layout-bp-md:1024px;--layout-bp-lg:1440px;--layout-bp-xl:1920px; /* reserved: JS and docs tokens (CSS can't read tokens in @media) */
@@ -56,6 +56,14 @@
 @container content (max-width:89.9375rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-400);--panel-cols:4}}
 @container content (min-width:90rem) and (max-width:119.9375rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-500);--panel-cols:3}}
 @container content (min-width:120rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-700);--panel-cols:3}}
+/* Final check (Nov 30; TK-1, TK-4): what is worked out from the page gap or the column count is worked out again where LP3 sets the gap
+   (and on each grid inside AppShell, which sets its own column count), so it follows the content area too: the chart card heights (rule 10.3:
+   3 dashboard rows + 2 page gaps, so stat cards stacked beside a chart line up) and the reserved --layout-col / --span-*. */
+.ifs-app-shell__main > *{--size-data-viz-card:calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap));
+  --size-data-viz-card-large:calc(2 * var(--size-data-viz-card) + var(--layout-page-gap))}
+:is(.ifs-app-shell__main > *,.ifs-app-shell__main .ifs-grid){
+  --layout-col:calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns));
+  --span-1:calc(1 * var(--layout-col) + 0 * var(--layout-page-gap));--span-2:calc(2 * var(--layout-col) + 1 * var(--layout-page-gap));--span-3:calc(3 * var(--layout-col) + 2 * var(--layout-page-gap));--span-4:calc(4 * var(--layout-col) + 3 * var(--layout-page-gap));--span-5:calc(5 * var(--layout-col) + 4 * var(--layout-page-gap));--span-6:calc(6 * var(--layout-col) + 5 * var(--layout-page-gap));--span-7:calc(7 * var(--layout-col) + 6 * var(--layout-page-gap));--span-8:calc(8 * var(--layout-col) + 7 * var(--layout-page-gap));--span-9:calc(9 * var(--layout-col) + 8 * var(--layout-page-gap));--span-10:calc(10 * var(--layout-col) + 9 * var(--layout-page-gap));--span-11:calc(11 * var(--layout-col) + 10 * var(--layout-page-gap));--span-12:calc(12 * var(--layout-col) + 11 * var(--layout-page-gap))}
 
 /* ---------- Page container (Nov 19): the page margin on all four sides (16 / 24 / 32 by width), content capped at 1600 and
    centred, blocks a page gap apart. Wrap each page's content in it, inside AppShell; docked panels sit outside it. ---------- */
@@ -119,7 +127,7 @@
 .ifs-slot-top > .ifs-slot-fill,.ifs-slot-bottom > .ifs-slot-fill{flex:0 1 var(--layout-region-map-bar);min-width:0}
 /* A floating bar in a slot is already centred by the slot: its slide-in only moves it up, so it ends on the shared edge */
 .ifs-slot-top > .ifs-floating-bar,.ifs-slot-bottom > .ifs-floating-bar{animation-name:ifs-slot-bar-in}
-@keyframes ifs-slot-bar-in{from{opacity:0;transform:translateY(var(--space-150))}to{opacity:1;transform:none}}
+@keyframes ifs-slot-bar-in{from{opacity:0;transform:translateY(var(--motion-distance-2))}to{opacity:1;transform:none}} /* a motion distance, so reduced motion zeroes it (final check TK-12; was --space-150) */
 .ifs-slots{--slot-top-r:var(--slot-inset)}
 .ifs-slots.has-right{--slot-top-r:calc(var(--slot-inset) + var(--layout-region-panel) + var(--layout-page-gap))} /* the top bar always clears the end panel, even when it overlays the map */
 .ifs-slot-top{top:var(--slot-top);inset-inline-start:var(--slot-l);inset-inline-end:var(--slot-top-r)} /* without the app's measurement: centred in the gap */

@@ -76,7 +76,7 @@ export default IFS_GALLERY;
   function MapScreen({ children, sheet, recCount = 4, onRecs, recSelected, sideCollapsed = true }) {
     const [view, setView] = React.useState({ x: 30, y: 0, zoom: 0.72 });
     return (
-      <div style={{ width: 1440, height: 900, maxWidth: '100%', border: '1px solid var(--color-border-soft)', overflow: 'hidden' }}>
+      <div style={{ width: 1440, height: 900, maxWidth: '100%', border: 'var(--border-width-default) solid var(--color-border-soft)', overflow: 'hidden' }}>
         <IFS.AppShell height={900}
           navBar={<IFS.NavBar stages={stages} defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />}
           sideNav={<IFS.SideNav title="Value" items={valueNav} defaultValue="active" defaultCollapsed={sideCollapsed} />}

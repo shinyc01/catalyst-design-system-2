@@ -39,7 +39,7 @@ export default IFS_GALLERY;
   const useCollab = preset => IFS.useCollaboration({ people: PRESETS[preset].people, suggested: PRESETS[preset].suggested, directory: DIRECTORY, recent: RECENT, roles: ROLES, brief: BRIEF });
 
   /* ---------------- components ---------------- */
-  IFS_GALLERY.push({ name: 'CollaboratorCursor', figma: 'cursor-atom (55:1645)', render: () => <div style={{ ...canvasBg, display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: '20px 28px' }}>
+  IFS_GALLERY.push({ name: 'CollaboratorCursor', figma: 'cursor-atom (55:1645)', render: () => <div style={{ ...canvasBg, display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: 'var(--space-500) var(--space-700)' }}>
     {Array.from({ length: 16 }, (_, i) => <IFS.CollaboratorCursor key={i} user={i + 1} name={`User ${i + 1}`} />)}
     <IFS.CollaboratorCursor user="cooper" />
   </div> });
@@ -76,7 +76,7 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'RoleFilter', figma: 'icon-button + multiple-select-list-molecule [patterns] (12:11259)', render: () => {
     const [v, setV] = React.useState([]);
     return <Row label={v.length ? v.join(', ') : 'All roles'} style={{ minHeight: 230, alignItems: 'flex-start' }}>
-      <div style={{ marginInlineStart: 180 }}><IFS.RoleFilter roles={ROLES} value={v} onChange={setV} /></div></Row>;
+      <div style={{ marginInlineStart: 180 /* gallery room beside the row label (layout geometry) */ }}><IFS.RoleFilter roles={ROLES} value={v} onChange={setV} /></div></Row>;
   } });
 
   IFS_GALLERY.push({ name: 'CollaboratorsPanel', figma: 'popover-organism Collaborators [patterns] (12:10231 / 12:10037 / 12:9653 / 12:9847)', render: () => {

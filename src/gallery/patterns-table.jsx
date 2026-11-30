@@ -286,7 +286,7 @@ export default IFS_GALLERY;
           views={<div style={{ width: 360 }}><IFS.Stepper current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} /></div>}
           actions={<><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for approval</IFS.Button></>} />}
         bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file' }} onUpload={() => {}} prompts={['Explain gaps in confidence', 'Draft value assessment']} />}>
-        <IFS.Stack gap="300" style={{ padding: '12px 60px' }}>
+        <IFS.Stack gap="300" style={{ padding: 'var(--space-300) var(--space-1000)' }}>
           <PageTop title="Investment details" description="Core investment details, context, and current status">
             <IFS.Tabs items={[{ value: 'g', label: 'General' }, { value: 'c', label: 'Cost and schedule' }, { value: 'r', label: 'Relationships' }]} defaultValue="r" />
           </PageTop>

@@ -14,7 +14,7 @@ export default IFS_GALLERY;
     {['danger', 'warning', 'neutral'].map(st => <React.Fragment key={st}>
       {[['out-of-hover', 'out of hover'], [undefined, 'default'], ['highlight', 'higlight=yes'], ['selected', 'selected']].map(([s, l]) => (
         (s === 'highlight' && st === 'neutral') ? null :
-        <Row key={l} label={`${st} · ${l}`} style={{ gap: 28, minHeight: 56 }}>
+        <Row key={l} label={`${st} · ${l}`} style={{ gap: 'var(--space-700)', minHeight: 56 }}>
           {['l', 'm'].map(z => <MapPinDot key={z} size={z} status={st} highlight={s === 'highlight'} state={s === 'highlight' ? undefined : s} />)}
           <MapPinDot size="m" type="icon" status={st} highlight={s === 'highlight'} state={s === 'highlight' ? undefined : s} />
           {['s', 'xs'].map(z => <MapPinDot key={z} size={z} status={st} highlight={s === 'highlight' && z === 's'} state={s === 'highlight' ? undefined : s} />)}
