@@ -68,15 +68,17 @@
 --color-border-danger: var(--palette-danger-500)
 --color-border-warning: var(--palette-warning-500)
 --color-border-accent-grey: var(--palette-grey-1000)
+--color-border-accent-blue: var(--palette-info-500)
 --color-border-selected: var(--palette-core-1000)
 --color-border-transparent: var(--palette-white-alpha-0)
 --color-border-softer: var(--palette-white-alpha-5)
 --color-border-input: var(--palette-white-alpha-10)
---color-border-input-hover: var(--palette-white-alpha-20)
+--color-border-input-hover: var(--palette-white-alpha-40)
 --color-border-input-focus: var(--palette-white-alpha-55)
 --color-border-input-disabled: var(--palette-white-alpha-5)
 --color-border-input-strong: var(--palette-white-alpha-30)
 --color-border-input-strong-hover: var(--palette-white-alpha-40)
+--color-border-control-pressed: var(--palette-white-alpha-15)
 --color-border-control: var(--palette-white-alpha-60)
 --color-border-control-hover: var(--palette-white-alpha-85)
 --color-border-selected-hover: var(--palette-white-alpha-75)
@@ -329,9 +331,6 @@
 --color-cooper-art-pink: var(--palette-cooper-art-pink)
 --color-cooper-art-copper: var(--palette-cooper-art-copper)
 --color-cooper-art-violet: var(--palette-cooper-art-violet)
---border-blue: var(--palette-info-500)
---element-checkbox-off-border-pressed: var(--palette-white-alpha-15)
---element-radiobutton-off-border-pressed: var(--palette-white-alpha-15)
 --white-500: var(--palette-white-alpha-50)
 --white-alpha-50: var(--palette-white-alpha-50)
 --table-col-primary-min: 15rem
@@ -1197,6 +1196,7 @@
 --border-accent-cooper → --color-cooper-border
 --border-accent-purple → --color-border-accent-purple
 --border-info → --color-border-info
+--border-blue → --color-border-accent-blue
 --border-success → --color-border-success
 --border-danger → --color-border-danger
 --border-warning → --color-border-warning
@@ -1307,6 +1307,7 @@
 --element-toggle-off-fill-disabled → --color-background-neutral-softer
 --element-checkbox-off-border-default → --color-border-control
 --element-checkbox-off-border-hover → --color-border-control-hover
+--element-checkbox-off-border-pressed → --color-border-control-pressed
 --element-checkbox-off-border-disabled → --color-border-soft
 --element-checkbox-on-fill-default → --color-background-neutral-stronger
 --element-checkbox-on-fill-hover → --color-background-neutral-stronger-hover
@@ -1322,6 +1323,7 @@
 --element-toggle-on-fill-disabled → --color-background-neutral-soft
 --element-radiobutton-off-border-default → --color-border-control
 --element-radiobutton-off-border-hover → --color-border-control-hover
+--element-radiobutton-off-border-pressed → --color-border-control-pressed
 --element-radiobutton-off-border-disabled → --color-border-soft
 --element-radiobutton-on-fill-default → --color-background-neutral-stronger
 --element-radiobutton-on-fill-hover → --color-background-neutral-stronger-hover
