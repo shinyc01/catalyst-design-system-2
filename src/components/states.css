@@ -144,4 +144,4 @@
 .ifs-zoom__tick{width:var(--border-width-default);height:8px;flex:none;background:var(--color-border-selected)}
 .ifs-zoom__tick.is-after{background:var(--color-border)}
 .ifs-zoom__tick.is-current{height:16px}
-.ifs-zoom__marker{position:absolute;top:-3px;width:4px;height:4px;margin-left:calc(-1 * var(--border-width-150)) /* marker geometry: half its stem, T3-5 */;background:var(--color-icon);clip-path:polygon(0 0,100% 0,50% 100%)} /* ltr: zoom marker placed by JS; click reads clientX */
+.ifs-zoom__marker{position:absolute;top:-3px;width:4px;height:4px;margin-left:calc(-0.5 * var(--size-3)) /* marker geometry: half its stem (1.5), on a size token (SP4, Nov 30; was --border-width-150) */;background:var(--color-icon);clip-path:polygon(0 0,100% 0,50% 100%)} /* ltr: zoom marker placed by JS; click reads clientX */

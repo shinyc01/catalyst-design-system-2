@@ -20,7 +20,7 @@
 --color-surface-primary-inverse:var(--palette-core-1000);
 --color-surface-overlay-inverse:var(--palette-white-alpha-85);
 --color-surface-elevation-1:var(--palette-black-alpha-60);
---color-surface-elevation-2:var(--palette-grey-600);
+--color-surface-elevation-2:var(--palette-grey-600); /* SP6 (Nov 30): no longer a level 2 fill (every level 2 surface is the --color-surface-elevation-1 glass); left on the grey tooltip and the progress-ring track */
 --color-surface-elevation-1-solid:var(--palette-core-0); /* G3: solid twins for reduced transparency (black 60 on black) */
 --color-surface-elevation-2-solid:var(--palette-core-165); /* grey 600 on black */
 --color-surface-elevation-3:var(--palette-white-alpha-10);
@@ -33,10 +33,10 @@
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
 --color-text-soft:var(--palette-core-750);
---color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 5.04 on menus, 4.57 on a hovered card in a card (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
+--color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.37 on menus (the black 60 glass, SP6; 5.04 on the old grey 600), 4.57 on a hovered card in a card (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-300);
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.64 on a card in a card, with the input fill); hover surfaces (a hovered card or row,
-   grey 600 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 6.53), as select lists already did (G2 #11). */
+   level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the black 60 glass), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer);
 --color-text-focus:var(--palette-info-300);
 --color-text-accent-purple:var(--palette-purple-450); /* C4: was #8366f7 (3.56:1); purple 450 is a code-only step (new for Figma) */
@@ -290,11 +290,14 @@
 /* Fixed layout regions */
 --layout-global-header-height:3rem;--layout-sidebar-width:15rem;
 --layout-panel-width:23.75rem;--layout-rail-width:3rem;--layout-panel-width-collapsed:5.25rem;
---border-width-0:0px;--border-width-100:1px;--border-width-150:1.5px;--border-width-200:2px;--border-width-300:3px;--border-width-400:4px;
+--border-width-0:0px;--border-width-100:1px;--border-width-200:2px;--border-width-300:3px;--border-width-400:4px;
+--border-width-150:/* deprecated: a step with no role; the avatar rim is 1 (SP4, Nov 30); removed in 3.0 */1.5px;
 /* Stroke roles (B1, Nov 23): default for every stroke, divider and edge; selected for selected cards and table rows (and pins,
-   slider drag); emphasis for the drag outline and comment-pin focus. Odd widths snap to 1. The focus ring is --focus-ring (200 + 400, S1). */
+   slider drag); emphasis (4) for the drag outline, the Cooper ring (what Cooper is working on or suggesting; its full rule waits for the
+   Cooper interaction review, phase 2) and the selected ring (SP1, Nov 30). Odd widths snap to 1. The focus ring is --focus-ring (200 + 400, S1). */
 --border-width-default:var(--border-width-100);--border-width-selected:var(--border-width-200);--border-width-emphasis:var(--border-width-400);
---radius-0:0px;--radius-100:4px;--radius-150:6px;--radius-200:8px;--radius-300:12px;--radius-full:1000px;
+--radius-0:0px;--radius-100:4px;--radius-200:8px;--radius-300:12px;--radius-full:1000px;
+--radius-150:/* deprecated: a step with no role, used nowhere (SP4, Nov 30); removed in 3.0 */6px;
 --radius-50:2px; /* marks (Figma radius/50) */
 /* Radius roles (B2, Nov 23): mark 2 (chart marks, tiny skeletons) · control 4 (every control at every size, segmented, menu items, tooltip, fields inside floating cards) ·
    card 4 (every card, table card) · floating 8 (popover, menu, snackbar, alert, modal, drawer, floating bar, form card, comment thread) ·
@@ -304,7 +307,7 @@
 --z-index-selection-overlay:400;--z-index-modal-overlay:500;--z-index-modal:600;--z-index-toast:700;--z-index-tooltip:800;--z-index-max:999;
 /* Layers (C2, Nov 23): floating 200 Cooper chat and button, floating drawer, over panels, floating bar, other people's cursors · popover 300
    popovers, menus, select lists, date pickers, notification tray · scrim 500 · modal 600 (and Cooper search) · toast 700 snackbars and
-   Documents feedback · tooltip 800 · max 999 Cooper's cursor, drag ghost, global loading. A host of its own layers (map slots, canvas)
+   Documents feedback · tooltip 800 · max 999 Cooper's cursor, drag ghost and every dragged or picked item (the lifted chart card, SP3), global loading. A host of its own layers (map slots, canvas)
    is a stacking context (isolation:isolate) and uses local steps 1–9 inside; no raw z-index above 9 anywhere else. */
 
 /* 3 + 4. Typography */
@@ -400,10 +403,10 @@
 .t-label-l-upper{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* -> Label/M/medium */
 
 /* Effect styles */
-.fx-elevation-1{box-shadow:var(--elevation-1);backdrop-filter:blur(var(--blur-glass))}
-.fx-elevation-2{box-shadow:var(--elevation-2);backdrop-filter:blur(var(--blur-glass))}
-.fx-elevation-3{box-shadow:var(--elevation-3);backdrop-filter:blur(var(--blur-glass))}
-.fx-floating{box-shadow:var(--drop-shadow-floating)}
+.fx-elevation-1{box-shadow:var(--elevation-1);backdrop-filter:blur(var(--blur-glass))} /* deprecated: unused; level 1 has no blur (rule 4.2); use the surface's own elevation role; removed in 3.0 (SP5, Nov 30) */
+.fx-elevation-2{box-shadow:var(--elevation-2);backdrop-filter:blur(var(--blur-glass))} /* deprecated: unused; use --elevation-floating on the surface; removed in 3.0 (SP5, Nov 30) */
+.fx-elevation-3{box-shadow:var(--elevation-3);backdrop-filter:blur(var(--blur-glass))} /* deprecated: unused; use --elevation-modal on the surface; removed in 3.0 (SP5, Nov 30) */
+.fx-floating{box-shadow:var(--drop-shadow-floating)} /* deprecated: unused, reads the deprecated --drop-shadow-floating; removed in 3.0 (SP5, Nov 30) */
 .fx-blur-light{backdrop-filter:blur(var(--blur-10))}
 .fx-blur-medium{backdrop-filter:blur(var(--blur-glass-soft))}
 .fx-blur-strong{backdrop-filter:blur(var(--blur-glass))}

@@ -35,3 +35,8 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Layout card title row (LP1, rule 3.5) | Flexy's `control/card-title-row` 32 / 28 / 24 (a suggestion, not in the 2.0 file) | minimum `--size-control-s` 28 / 24 / 24, no new token | bind the card title row to `size/control-s`; don't add the Flexy variable |
 | Layout panel maximum (LP2, rule 3.17) | — | half the content area (600 at 1440 with the side nav) | note it on the Layout page if a frame shows a panel maximum |
 | Layout page gap beside a pushed panel (LP3, rule 3.16) | frames use the window breakpoint | the gap and side-column span follow the content area | frames with a pushed panel use the gap of the content area's width |
+| Shape `border/width/emphasis` description (SP1, rule 4.1) | "drag outline and comment-pin focus" | the drag outline, the Cooper ring and the selected ring | rewrite the description |
+| Shape avatar rim (SP4) | 1.5 (`border-width/150`) | 1 | snap the avatar rim to 1; mark `border-width/150` and `radius/150` deprecated until 3.0 |
+| Shape lifted chart card (SP3, rule 4.2) | level 3 shadow, no blur | level 3 shadow, white 5 fill + glass blur 80, top layer | add the blur to the card's drag state |
+| Shape level 2 fill (SP6, rule 4.2) | menus and select lists on `surface/elevation-2` (grey 600); popover on `elevation-1` | every level 2 surface on `surface/elevation-1` (black 60) + blur 80, the snackbar and drawer too | rebind menus, select lists, date picker, snackbar and drawer fills to `surface/elevation-1` |
+| Shape effect classes (SP5) | elevation 1 / 2 / 3 effect styles | `.fx-elevation-*`, `.fx-floating` deprecated until 3.0 | none (the effect styles stay; the classes were code-only) |

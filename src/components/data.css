@@ -65,7 +65,7 @@ button.ifs-avatar__base{cursor:pointer}
 .ifs-avatar__name{position:relative;z-index:2}
 .ifs-avatar__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* "color": 1.3px inner rim, white 100% → 0% top to bottom at 40% */
-.ifs-avatar__base::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--border-width-150) /* ring geometry */;z-index:3;pointer-events:none;
+.ifs-avatar__base::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--border-width-default) /* the rim: 1 (SP4, Nov 30; was 1.5) */;z-index:3;pointer-events:none;
   background:linear-gradient(180deg,var(--color-background-sheen),var(--color-background-transparent)) /* raw in Figma */;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 /* "gradient": soft-light highlight on the top half, blurred */

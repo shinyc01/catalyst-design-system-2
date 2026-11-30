@@ -119,11 +119,14 @@ const table = tokenTable(cssFiles.map(f => readFileSync(f, 'utf8')));
 const inPlaceDep = new Map([...readFileSync(join(root, 'src/tokens.css'), 'utf8').matchAll(/^(--[a-z0-9-]+):\/\* deprecated: ([^*]*)\*\//gm)].map(m => [m[1], m[2].trim()]));
 const tokens = [...table].filter(([n]) => !inPlaceDep.has(n)).map(([n, e]) => `${n}: ${e.value}${Object.entries(e.modes).map(([m, v]) => ` | ${m}: ${v}`).join('')}`);
 const css = cssFiles.map(f => readFileSync(f, 'utf8')).join('\n');
-const classes = [...css.matchAll(/^\.((?:t|fx)-[a-z0-9-]+)\{/gm)].map(m => `.${m[1]}`);
+const allClasses = [...css.matchAll(/^\.((?:t|fx)-[a-z0-9-]+)\{[^\n]*/gm)];
+// a class with "/* deprecated: … */" on its line (SP5, Nov 30) is listed with the old names
+const classes = allClasses.filter(m => !/\/\* deprecated: /.test(m[0])).map(m => `.${m[1]}`);
+const depClasses = allClasses.filter(m => /\/\* deprecated: /.test(m[0])).map(m => `.${m[1]} (${m[0].match(/\/\* deprecated: ([^*]*)\*\//)[1].trim()})`);
 const depPairs = customProps(readFileSync(join(fdir, 'deprecated.css'), 'utf8')).map(d => [d.name, (d.value.match(/^var\((--[a-z0-9-]+)\)$/) || [])[1]]).filter(d => d[1]);
 const depMap = new Map(depPairs);
 const finalOf = n => { const seen = new Set(); while (depMap.has(n) && !seen.has(n)) { seen.add(n); n = depMap.get(n); } return n; }; // never point at another old name
-const deprecated = [...depPairs.map(([a, b]) => `${a} → ${finalOf(b)}`), ...[...inPlaceDep].map(([a, why]) => `${a} (${why})`)];
+const deprecated = [...depPairs.map(([a, b]) => `${a} → ${finalOf(b)}`), ...[...inPlaceDep].map(([a, why]) => `${a} (${why})`), ...depClasses];
 writeFileSync(join(root, 'dist/tokens.txt'), [
   '# CSS custom properties (Dark mode). Names: every token starts with its type word (--color-*, --space-*, --size-*, --radius-*, --font-*, --motion-*).',
   '# Spacing scale: --space-100 = 4px, 200 = 8px, 400 = 16px, 600 = 24px. Components use colour roles only (--color-*), never --palette-*.',

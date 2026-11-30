@@ -123,7 +123,8 @@
 .ifs-dv-card--movable .ifs-dv-header :is(button,[role=radio],a){cursor:pointer}
 .ifs-dv-card--movable{transition:transform var(--motion-duration-200) var(--motion-ease-standard)}
 .ifs-dv-card--movable:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.ifs-dv-card--movable:is(.is-lifted,.is-picked){z-index:var(--z-index-toast);box-shadow:var(--elevation-modal-shadow) /* rule 4.2: dragged items are level 3 */,0 0 0 var(--border-width-default) var(--color-border-strong)}
+.ifs-dv-card--movable:is(.is-lifted,.is-picked){z-index:var(--z-index-max) /* SP3 (Nov 30): the top layer, like every dragged item */;box-shadow:var(--elevation-modal-shadow) /* rule 4.2: dragged items are level 3 */,0 0 0 var(--border-width-default) var(--color-border-strong);
+  backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* SP3: its white 5 fill becomes glass (the level 3 look), so the cards under it no longer show through sharply */
 .ifs-dv-card--movable.is-picked{box-shadow:var(--elevation-modal-shadow),var(--focus-ring)}
 .ifs-dv-card--movable.is-lifted{transition:none}
 .ifs-dv-card--movable.is-lifted .ifs-dv-header{cursor:grabbing}

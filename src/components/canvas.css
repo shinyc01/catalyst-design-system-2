@@ -16,7 +16,7 @@
 
 /* ---------- node-button (1851:191153) ---------- */
 .ifs-node-actions{display:inline-flex;flex-direction:column;align-items:stretch;gap:var(--space-150);padding:var(--space-100);
-  border-radius:var(--radius-floating);background:var(--color-surface-elevation-2);
+  border-radius:var(--radius-floating);background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass */;
   box-shadow:var(--elevation-floating) /* C1 level 2 */;
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 .ifs-node-actions__item{display:flex;align-items:center;gap:0;height:var(--size-24);margin:0;padding:0;border:0;background:none;cursor:pointer;

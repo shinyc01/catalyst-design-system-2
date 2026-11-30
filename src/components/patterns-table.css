@@ -62,7 +62,7 @@
 /* ================= Column filter (single-select-list-molecule + chips) ================= */
 .ifs-column-filter{
   display:flex;flex-direction:column;box-sizing:border-box;border-radius:var(--radius-control);
-  background:var(--color-surface-elevation-2);box-shadow:var(--elevation-floating) /* C1 level 2 */;
+  background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass */;box-shadow:var(--elevation-floating) /* C1 level 2 */;
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass)); /* effect --blur-80 */
 }
 .ifs-column-filter__header{display:flex;align-items:center;gap:var(--space-100);min-height:2.375rem;box-sizing:border-box;
