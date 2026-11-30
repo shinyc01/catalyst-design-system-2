@@ -214,7 +214,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
 - **2.0.8** (unreleased).
   - **Added**
     - `ColumnChart forecastFrom` (the last actual point, as `LineChart`) and, on `ColumnChart`, `LineChart` and `AreaChart`, the actual zone: a faint zone behind the past periods, labelled "Actual", ending at the "Today" line; drawn only when the chart has past and future periods (rule 10.13). New role `--color-data-viz-actual-zone` (white 5).
-    - `ColumnChart plan: <number>` on a datum: the plan as a short line across the bar (3 px, a little wider than the bar) in the strong neutral `--color-text`, "Plan" in the legend (target key), tooltip and table; the value axis includes it. `LineChart` / `AreaChart` `plan: true` on a series: a thin 1 px line in the same neutral.
+    - `ColumnChart plan: <number>` on a datum: the plan as a short line across the bar (3 px, a little wider than the bar) in the strong neutral `--color-text`, "Plan" in the legend (a line key, like the mark), tooltip and table; the value axis includes it. `LineChart` / `AreaChart` `plan: true` on a series: a thin 1 px line in the same neutral.
     - `IFS.setOrgGlass('full' | 'lite')`: the organisation's lite glass default (decided Nov 27, rule 4.2); `IFS.setGlass` stays the person's own choice, which wins (`null` goes back to the organisation's), the same pattern as good vs bad colours.
     - Glass blur roles `--blur-glass-strong` (100), `--blur-glass-soft` (40), `--blur-glass-softer` (20), next to `--blur-glass` (80): every backdrop blur above 10 reads one.
     - Role `--color-text-placeholder` (`--color-text-softer`; `--color-text-soft` on hover surfaces): every field placeholder reads it (rule 8.46).

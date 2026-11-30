@@ -309,6 +309,8 @@ function useCardMove(ref, { enabled, title, onMove, onMoveEnd, onDragEnd }) {
   const [off, setOff] = React.useState([0, 0]);
   const offRef = React.useRef(off); offRef.current = off;
   const name = typeof title === 'string' ? title : 'Chart';
+  // rule 9.23: never "Chart" as a name; the move announcements need a string title (audit Nov 30)
+  React.useEffect(() => { if (enabled && typeof title !== 'string') warnOnce('move-title', 'IFS.DataVizCard: a movable card needs a string title; the move announcements fall back to "Chart" (rule 9.23)'); }, [enabled, typeof title]);
   const say = t => IFS.announce && IFS.announce(t);
   const pick = () => { if (!ref.current) return; setPicked(true); setOff([0, 0]); ref.current.focus({ preventScroll: true });
     say(`Picked up ${name}. Use the arrow keys to move it, Space to drop, Esc to cancel.`); };
@@ -420,7 +422,7 @@ function DataVizCard({ variant = 'organism', state, title, subtitle, description
           </> : undefined}
           viewSwitch={onViewChange && !hideControls ? <IFS.SegmentedControl iconOnly size="m" className="ifs-dv-header__view" aria-label="View as"
             options={VIEW_OPTIONS} value={view || 'chart'} onChange={onViewChange} /> : undefined}
-          slot={hideControls ? undefined : <IFS.EvidenceButton label="Ask Cooper about this chart" onClick={onCooper} />} />}
+          slot={hideControls ? undefined : <IFS.EvidenceButton onClick={onCooper} /* the kit's one name, "Evidence chain" (button.jsx) */ />} />}
         {description && <p id={descId} className="ifs-sr-only">{description}</p>}
         <div className={IFS.cx('ifs-dv-card__body', legend && legendPosition === 'beside' && 'ifs-dv-card__body--beside')}>
           {children}
@@ -510,6 +512,7 @@ function inkOn(fill, el) {
 // Canvas (CSS, charts.css), and line series are told apart by a dash style and a point shape each (legend swatches match). Heatmaps keep
 // their ramp and print each value. useForcedColors() follows the OS setting live.
 const FC_DASH = [undefined, '8 4', '2 3', '10 3 2 3', '4 4', '12 3 2 3 2 3'];
+const FC_BRIDGE = '1 6'; // the connectGaps bridge in forced colours: sparse dots, a pattern no series in FC_DASH uses (rule 9.13)
 const FC_SHAPES = ['circle', 'square', 'triangle', 'diamond', 'cross', 'ring'];
 const FC_KEY = 22; // px: the dash-and-shape key before a line's end label in forced colours (chart geometry)
 function useForcedColors() {
@@ -865,7 +868,7 @@ const tipFormat = (props, format) => props.tooltipFormat || (props.format ? form
 const tipFrom = (d, base, tooltip, i) => (tooltip ? tooltip(d, i) : { ...base, ...(d.delta && { delta: d.delta }), ...(d.details && { items: d.details }) });
 
 // Rule 10.13 (Nov 26; the convention: Carbon, Atlassian). Reference lines (budget cap, target, threshold): `references = [{ value, label }]`,
-// a 1 px dashed --color-border-strong line, labelled at its end (Label/S), listed in the legend and as a column of the table view, never a
+// a 1 px dashed --color-border-strong line, labelled at its end (Body/S/regular), listed in the legend and as a column of the table view, never a
 // data-viz colour. They widen the value axis so the line is always inside the plot.
 const REF_INK = 'var(--color-border-strong)';
 const refList = r => (Array.isArray(r) ? r : []).filter(x => x && x.value != null && Number.isFinite(Number(x.value)));
@@ -896,19 +899,20 @@ function todayOf(data, forecastFrom) {
   const first = data.findIndex(d => d && d.forecast);
   return first > 0 ? first - 1 : null;
 }
-const ACTUAL = 'Actual', TODAY = 'Today';
+// The words are props (rule 11.8, whole strings for translation): actualLabel ('Actual'), todayLabel ('Today') and actualSuffix ('(actual)',
+// the table and screen-reader mark on past rows) on ColumnChart, LineChart and AreaChart.
 // The actual zone and the Today line. x = the Today line's x; top = the top of the label row (the zone reaches up behind "Actual").
-function ActualZone({ L, x, top, measure, lineH }) {
-  const todayHalf = measure(TODAY) / 2, fits = measure(ACTUAL) + 8 <= x - todayHalf - 4 - L.x0;
+function ActualZone({ L, x, top, measure, lineH, label = 'Actual', todayLabel = 'Today' }) {
+  const todayHalf = measure(todayLabel) / 2, fits = measure(label) + 8 <= x - todayHalf - 4 - L.x0;
   return <g aria-hidden="true">
     <rect x={L.x0} y={top} width={Math.max(0, x - L.x0)} height={Math.max(0, L.yB - top)} className="ifs-chart__actual-zone" />
-    <text x={L.x0 + 4} y={fits ? L.yT - 6 : L.yT + lineH} className="ifs-chart__ref-label">{ACTUAL}</text>
+    <text x={L.x0 + 4} y={fits ? L.yT - 6 : L.yT + lineH} className="ifs-chart__ref-label">{label}</text>
   </g>;
 }
-function TodayLine({ L, x }) {
+function TodayLine({ L, x, label = 'Today' }) {
   return <g aria-hidden="true">
     <line x1={x} x2={x} y1={L.yT} y2={L.yB} className="ifs-chart__today" />
-    <text x={x} y={L.yT - 6} textAnchor="middle" className="ifs-chart__ref-label">{TODAY}</text>
+    <text x={x} y={L.yT - 6} textAnchor="middle" className="ifs-chart__ref-label">{label}</text>
   </g>;
 }
 const planOf = d => (d && typeof d.plan === 'number' && Number.isFinite(d.plan) ? d.plan : null); // plan: true (deprecated) = no plan line
@@ -919,7 +923,8 @@ const planOf = d => (d && typeof d.plan === 'number' && Number.isFinite(d.plan) 
 // Props: data = [{ label, value, reference?, plan?, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick),
 // references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines), forecastFrom (rule 10.13, as LineChart) = the last
 // actual point (a data index or label): a "Today" line after that column and a faint "Actual" zone behind the past columns (only when there
-// are columns on both sides); the tooltip says "Actual" and the table marks those rows "(actual)". Bars stay solid in the series colour:
+// are columns on both sides); the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix rename
+// the words, rule 11.8). Bars stay solid in the series colour:
 // forecast is the default and unmarked. plan: <number> on a datum = the plan value, a short line across that bar in the strong neutral
 // (in the legend, tooltip and table as "Plan"; planLabel renames it; the value axis includes it).
 // Deprecated (2.0.8, until 3.0): forecast: true on a datum draws a normal solid bar (without forecastFrom, Today stands before the first
@@ -927,7 +932,8 @@ const planOf = d => (d && typeof d.plan === 'number' && Number.isFinite(d.plan) 
 // color (categorical slot or data-viz token; default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.
 // Shell props (every chart): see ChartShell; among them legendPosition below | beside (2.0.7: where the legend sits; unset = the type's default, rule 10.5).
 function ColumnChart(props) {
-  const { data = [], valueLabel = 'Value', referenceLabel = 'Peer median', planLabel = 'Plan', color = 1, format = defaultFormat, tooltip, contiguous, valueTicks, forecastFrom } = props;
+  const { data = [], valueLabel = 'Value', referenceLabel = 'Peer median', planLabel = 'Plan', color = 1, format = defaultFormat, tooltip, contiguous, valueTicks, forecastFrom,
+    actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)' } = props;
   const refs = refList(props.references);
   const p = usePlot(props);
   const hasRef = data.some(d => d.reference != null);
@@ -935,14 +941,14 @@ function ColumnChart(props) {
   const fi = todayOf(data, forecastFrom);
   const split = fi != null && fi < data.length - 1; // the Today line and the zone need past and future columns
   const isAct = i => fi != null && i <= fi;
-  const suffix = i => (isAct(i) ? ` (${ACTUAL.toLowerCase()})` : '');
+  const suffix = i => (isAct(i) ? ` ${actualSuffix}` : '');
   const ticks = scaleTicks(Math.min(0, ...finite([...data.flatMap(d => [d.value, planOf(d)]), ...refs.map(r => Number(r.value))])), Math.max(0, ...finite([...data.flatMap(d => [d.value, d.reference, planOf(d)]), ...refs.map(r => Number(r.value))])), valueTicks);
   const lineH = p.px * 1.34;
   const padT = split ? Math.round(lineH) : 0; // room for "Today" and "Actual" above the plot
   const L = catLayout(p, data.length, ticks, format, 0, padT);
   const bw = contiguous ? Math.max(1, L.band - GAP_MARK) : Math.max(4, Math.min(L.band * 0.55, 64));
   const fill = dvColor(color, 0);
-  const legend = { items: [{ label: valueLabel, color }, hasPlan && { label: planLabel, target: true }, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, ...refLegend(refs)] };
+  const legend = { items: [{ label: valueLabel, color }, hasPlan && { label: planLabel, color: PLAN_INK, shape: 'line' } /* a flat line like the plan mark and its tooltip row */, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, ...refLegend(refs)] };
   const table = { columns: [{ key: 'label', title: contiguous ? 'Bin' : 'Category' }, { key: 'v', title: valueLabel }, hasPlan && { key: 'pl', title: planLabel }, hasRef && { key: 'r', title: referenceLabel },
     ...refs.map((r, i) => ({ key: `r${i}`, title: r.label || 'Reference' }))].filter(Boolean),
     rows: data.map((d, i) => Object.assign({ id: i, label: `${d.label}${suffix(i)}`, v: format(d.value), pl: planOf(d) != null ? format(planOf(d)) : IFS.format.empty(), r: d.reference != null ? format(d.reference) : IFS.format.empty() }, ...refRows(refs, format))) };
@@ -950,7 +956,7 @@ function ColumnChart(props) {
   const a = p.active != null ? data[p.active] : null;
   const tf = tipFormat(props, format);
   const tip = a && { anchor: { x0: L.cx(p.active) - bw / 2 - (planOf(a) != null ? PLAN_OVER : 0), x1: L.cx(p.active) + bw / 2 + (planOf(a) != null ? PLAN_OVER : 0), y: L.y(Math.max(a.value, 0, a.reference ?? 0, planOf(a) ?? 0)) },
-    content: tipFrom(a, { title: a.label, ...(isAct(p.active) && { value: ACTUAL }), items: [{ label: valueLabel, value: tf(a.value), color, shape: 'square' },
+    content: tipFrom(a, { title: a.label, ...(isAct(p.active) && { value: actualLabel }), items: [{ label: valueLabel, value: tf(a.value), color, shape: 'square' },
       ...(planOf(a) != null ? [{ label: planLabel, value: tf(planOf(a)), color: PLAN_INK, shape: 'line' }] : []),
       ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : [])] }, tooltip, p.active) };
   const pick = x => (x < L.x0 || !data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((x - L.x0) / L.band))));
@@ -959,7 +965,7 @@ function ColumnChart(props) {
     <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length}>
       <Plot p={p} label={props.title} tip={tip} n={data.length} pick={pick}
         describe={i => `${data[i].label}${suffix(i)}: ${format(data[i].value)}${planOf(data[i]) != null ? `, ${planLabel} ${format(planOf(data[i]))}` : ''}`}>
-        {split && <ActualZone L={L} x={todayX} top={L.yT - padT} measure={p.measure} lineH={lineH} />}
+        {split && <ActualZone L={L} x={todayX} top={L.yT - padT} measure={p.measure} lineH={lineH} label={actualLabel} todayLabel={todayLabel} />}
         <YAxis L={L} ticks={ticks} format={format} />
         {data.map((d, i) => {
           const y0 = L.y(0), y1 = L.y(d.value), on = p.active === i, pv = planOf(d);
@@ -974,7 +980,7 @@ function ColumnChart(props) {
           );
         })}
         <RefLines refs={refs} L={L} />
-        {split && <TodayLine L={L} x={todayX} />}
+        {split && <TodayLine L={L} x={todayX} label={todayLabel} />}
       </Plot>
     </ChartShell>
   );
@@ -1059,8 +1065,8 @@ const seriesTable = (data, series, format, extra = []) => ({
 const warnOnce = (k, msg) => { if (!dvWarned.has(k)) { dvWarned.add(k); if (typeof console !== 'undefined') console.warn(msg); } };
 
 // Figma: chart-grouped-column (9862:13445) — series side by side per category; every series is drawn, 4 or fewer read best (rule 10.9); consistent series order + legend.
-// Props: data = [{ label, [series.key]: number, reference?, delta?, details? }], series = [{ key, label, color? }] (capped at 4: a 5th and
-// more are left out of the plot, kept in the table view, with a console warning; use a stacked column or small multiples), referenceKey (default 'reference') +
+// Props: data = [{ label, [series.key]: number, reference?, delta?, details? }], series = [{ key, label, color? }] (every series is drawn
+// (item 7, Nov 25); 4 or fewer read best: guidance, not a cap; a stacked column or small multiples when there are many), referenceKey (default 'reference') +
 // referenceLabel, references = [{ value, label }] (rule 10.13), format, tooltip, valueTicks. + shell props. Bars stay at least 4 px wide with the 1 px card-colour gap (D8).
 function GroupedColumnChart(props) {
   const { data = [], referenceKey = 'reference', referenceLabel = 'Peer median', format = defaultFormat, tooltip, valueTicks } = props;
@@ -1203,10 +1209,11 @@ const linePath = pts => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join
 // disappears; the tooltip says "No data" there. connectGaps (default false) joins across the gap with a dotted bridge, so it never reads as data.
 // references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines). forecastFrom (rule 10.13) = the last actual point, "today"
 // (a data index or label): a "Today" line stands there and a faint "Actual" zone lies behind the past points (only when there are points on
-// both sides); every line stays solid; the tooltip says "Actual" and the table marks those rows "(actual)".
+// both sides); every line stays solid; the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel,
+// actualSuffix rename the words, rule 11.8).
 function LineChart(props) {
   const { data = [], band, referenceKey, referenceLabel = 'Peer median', zeroBased = false, format = defaultFormat, tooltip, area = false, valueTicks,
-    connectGaps = false, forecastFrom } = props;
+    connectGaps = false, forecastFrom, actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)' } = props;
   const endLabels = props.endLabels !== false && !props.legendPosition;
   const refs = refList(props.references);
   const all = props.series || [];
@@ -1279,7 +1286,7 @@ function LineChart(props) {
     band && { label: band.label, color: 'band' },
     referenceKey && { label: referenceLabel, color: WHITE, shape: 'dashed' }, ...keys] };
   const extra = [band && band.mid && { key: band.mid, label: band.label }, referenceKey && { key: referenceKey, label: referenceLabel }, ...refColumns(refs, format)].filter(Boolean);
-  const table = seriesTable(data.map((d, i) => (isAct(i) ? { ...d, label: `${d.label} (${ACTUAL.toLowerCase()})` } : d)), all, format, extra);
+  const table = seriesTable(data.map((d, i) => (isAct(i) ? { ...d, label: `${d.label} ${actualSuffix}` } : d)), all, format, extra);
   const shown = catShown(data.map(d => d.label), n > 1 ? step : L.x1 - L.x0, p.measure);
   const a = p.active != null ? data[p.active] : null;
   const s0 = series[0];
@@ -1287,7 +1294,7 @@ function LineChart(props) {
   const tf = tipFormat(props, format);
   const tv = v => (num(v) ? tf(v) : 'No data');
   const tip = a && s0 && { anchor: { x0: X(p.active) - 4, x1: X(p.active) + 4, y: L.y(Number.isFinite(topV) ? topV : ticks[0]) },
-    content: tipFrom(a, { title: a.label, ...(isAct(p.active) && { value: ACTUAL }), items: [
+    content: tipFrom(a, { title: a.label, ...(isAct(p.active) && { value: actualLabel }), items: [
       ...byValueAt(a).map(({ s, i, v }) => ({ label: s.label, value: tv(v), color: s.plan ? PLAN_INK : s.color ?? i + 1, shape: area && !s.plan ? 'square' : shape(s) })),
       ...(band && band.mid && a[band.mid] != null ? [{ label: band.label, value: `${tf(a[band.mid])} ± ${tf((a[band.high] - a[band.low]) / 2)}`, color: 'band', shape: 'square' }] : []),
       ...(referenceKey && a[referenceKey] != null ? [{ label: referenceLabel, value: tf(a[referenceKey]), color: WHITE, shape: 'dashed' }] : [])] }, tooltip, p.active) };
@@ -1297,11 +1304,11 @@ function LineChart(props) {
   return (
     <ChartShell {...shellProps(props)} legend={legend} table={table} isEmpty={!data.length || !series.length}>
       <Plot p={p} label={props.title} tip={tip} n={n} pick={pick}
-        describe={i => `${data[i].label}${isAct(i) ? ` (${ACTUAL.toLowerCase()})` : ''}: ${byValueAt(data[i]).map(({ s, v }) => `${s.label} ${tv(v)}`).join(', ')}`}>
-        {split && <ActualZone L={L} x={X(fi)} top={L.yT - padT} measure={p.measure} lineH={lineH} />}
+        describe={i => `${data[i].label}${isAct(i) ? ` ${actualSuffix}` : ''}: ${byValueAt(data[i]).map(({ s, v }) => `${s.label} ${tv(v)}`).join(', ')}`}>
+        {split && <ActualZone L={L} x={X(fi)} top={L.yT - padT} measure={p.measure} lineH={lineH} label={actualLabel} todayLabel={todayLabel} />}
         <YAxis L={L} ticks={ticks} format={format} />
         {data.map((d, i) => (shown(i) ? <text key={i} x={X(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{d.label}</text> : null))}
-        {split && <TodayLine L={L} x={X(fi)} />}
+        {split && <TodayLine L={L} x={X(fi)} label={todayLabel} />}
         {band && (() => { const up = pts(band.high), dn = pts(band.low).reverse(); return up.length ? <path d={`${linePath(up)}L${dn.map(q => q.join(',')).join('L')}Z`} fill={DV_SPECIAL.band} /> : null; })()}
         {band && band.mid && <path d={linePath(pts(band.mid))} fill="none" className="ifs-chart__refline" />}
         {area && series.map((s, k) => !s.plan && (
@@ -1317,7 +1324,7 @@ function LineChart(props) {
           return (
             <g key={s.key} className={dimS(s.key)}>
               {pr.lines.map((ln, j) => <path key={j} d={linePath(ln.pts)} fill="none" stroke={ink(s, k)} strokeWidth={s.plan ? 1 : 2} strokeLinejoin="round" strokeLinecap="round" className="ifs-chart__line"
-                strokeDasharray={ln.kind === 'bridge' ? '2 4' : fc ? FC_DASH[k % FC_DASH.length] : s.dashed ? '6 4' : undefined} />)}
+                strokeDasharray={ln.kind === 'bridge' ? (fc ? FC_BRIDGE : '2 4') : fc ? FC_DASH[k % FC_DASH.length] : s.dashed ? '6 4' : undefined} />)}
               {fc ? pts(s).map(([x, y], i) => <FcPoint key={i} kind={FC_SHAPES[k % FC_SHAPES.length]} x={x} y={y} />)
                 : <>{(s.points ?? (k === 0 && !area && !s.plan)) && pts(s).map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={ink(s, k)} />)}
                   {pr.dots.map(q => <circle key={`dot${q.i}`} cx={q.x} cy={q.y} r={3} fill={ink(s, k)} />)}</>}
