@@ -734,6 +734,7 @@ Use: The auth form: SSO first, "or sign in with email", email + password, Forgot
 
 ### home-row-card-organism, stat-cards-row, review-investment-table, review-data-visualisation · `HomeRowCard`, `StatCardsRow`, `TableReview`, `InvestmentValueImpact`
 Use: Ready-made Home and Review screen sections.
+Notes: `InvestmentValueImpact` below 320 px of card width shows its distribution as horizontal bars (`BarChart`), label and value always showing, in the loss / no change / gain colours (Q7, decided Dec 1); at 320 and wider, the seven columns.
 
 ## Icons
 
