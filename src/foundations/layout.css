@@ -56,6 +56,8 @@
 @container content (max-width:89.9375rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-400);--panel-cols:4}}
 @container content (min-width:90rem) and (max-width:119.9375rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-500);--panel-cols:3}}
 @container content (min-width:120rem){.ifs-app-shell__main > *{--layout-page-gap:var(--space-700);--panel-cols:3}}
+/* --layout-col and --span-1…12 are written out three times: :root, this AppShell rule and .ifs-page--wide. The formulas must stay the same
+   in all three (TD-12, Dec 1). */
 /* Final check (Nov 30; TK-1, TK-4): what is worked out from the page gap or the column count is worked out again where LP3 sets the gap
    (and on each grid inside AppShell, which sets its own column count), so it follows the content area too: the chart card heights (rule 10.3:
    3 dashboard rows + 2 page gaps, so stat cards stacked beside a chart line up) and the reserved --layout-col / --span-*. */
@@ -194,14 +196,15 @@
 /* Inside AppShell the grid follows the CONTENT AREA (container "content": beside the side nav and any docked panel), as decided
    Nov 18; the @media rules above are the fallback outside a shell. A container is never wider than the window, so these only narrow. */
 @container content (max-width:63.9375rem){
-  .ifs-grid{--layout-columns:8}
+  .ifs-app-shell__main > *{--layout-columns:8} /* on the content area's children, so the page-level --layout-col / --span-* follow it too;
+     every grid inside inherits it (TD-6, Dec 1) */
   .ifs-grid > .ifs-span-1,.ifs-grid > .ifs-span-2{grid-column:span 2}
   .ifs-grid > .ifs-span-3,.ifs-grid > .ifs-span-4{grid-column:span 4}
   .ifs-grid > [class*="ifs-span-"]:not(.ifs-span-1):not(.ifs-span-2):not(.ifs-span-3):not(.ifs-span-4){grid-column:1 / -1}
   .ifs-grid > .ifs-span-panel,.ifs-grid > .ifs-span-rest{grid-column:1 / -1}
 }
 @container content (max-width:37.4375rem){
-  .ifs-grid{--layout-columns:4}
+  .ifs-app-shell__main > *{--layout-columns:4}
   .ifs-grid > [class*="ifs-span-"]{grid-column:1 / -1}
 }
 

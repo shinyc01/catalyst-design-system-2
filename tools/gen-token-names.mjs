@@ -55,7 +55,10 @@ if (!main) { /* imported as a module */ } else if (args[0] === '--codemod') {
     for (const m of readFileSync(f, 'utf8').matchAll(reFam)) { const k = `sequential-${m[1]}-* (${f.split('/').slice(-2).join('/')})`; hits[k] = (hits[k] || 0) + 1; }
   console.log(Object.keys(hits).length ? hits : 'no old token names in components, gallery or demo screens');
 } else {
-  const LP3_SCOPED = ['--layout-page-gap']; // new names that layout.css sets again on .ifs-app-shell__main > * (LP3)
+  // New names that layout.css sets again on .ifs-app-shell__main > * (LP3) and that have an old name. layout.css also sets
+  // --size-data-viz-card / -large, --layout-col and --span-* (and --layout-columns, TD-6) there: they have no old name today, but if one of
+  // them is renamed, add it here so its alias follows the same selector (TK-2; TD-13, Dec 1).
+  const LP3_SCOPED = ['--layout-page-gap'];
   // Aliases are declared on every density container too, so an old density-dependent name (--type-m, --control-h-m,
   // --text-body-m-regular) resolves at the nearest data-density, exactly like the new one.
   const legacy = readFileSync(join(root, 'tools/figma/legacy-spacing-aliases.css'), 'utf8').trim();

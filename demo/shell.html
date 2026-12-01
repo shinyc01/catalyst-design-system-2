@@ -14,7 +14,7 @@
 <style>
 /* Layout-only CSS for this prototype. Tokens only. */
 html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);color:var(--color-text)}
-/* Page grid comes from the density tokens (Catalyst DS 2.0): --layout-page-margin / --layout-page-gap */
+/* Page grid comes from the layout tokens (Catalyst DS 2.0): --layout-page-margin follows the window, --layout-page-gap the content area */
 .app{position:relative;width:100%;height:100%;overflow:hidden}
 .density-help{color:var(--color-text-softer);margin:var(--space-100) 0 0}
 .pg-content{box-sizing:border-box;width:100%;max-width:calc(var(--layout-max-content-width) + 2 * var(--layout-page-margin));margin:0 auto;padding:var(--layout-page-margin);display:flex;flex-direction:column;gap:var(--layout-page-gap)}

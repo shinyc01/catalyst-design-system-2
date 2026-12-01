@@ -5,6 +5,7 @@
 //   anything else is the CSS name split at its type word.
 // - $value: a reference "{color.text.soft}" when the CSS is var(--x), else the CSS value (composite values stay CSS strings).
 // - Density (Spacious / Compact), breakpoint, RTL and state values: $extensions["com.ifs.catalyst"].modes. Dark is the only colour mode today.
+//   Values set again for a selector or container (AppShell's content area, the wide page): $extensions["com.ifs.catalyst"].scopes (TD-11, Dec 1).
 // - Every old name is a token with $deprecated (removed in 3.0) pointing at its new name.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -54,7 +55,12 @@ const inPlaceDep = new Map([...rd('src/tokens.css').matchAll(/^(--[a-z0-9-]+):\/
 for (const [n, e] of tokenTable(FILES.map(rd))) {
   const t = typeOf(n, e.value), tok = { $value: ref(e.value), ...(t ? { $type: t } : {}), ...(inPlaceDep.has(n) ? { $deprecated: `${inPlaceDep.get(n).replace(/^./, c => c.toUpperCase())}.` } : {}) };
   const modes = Object.entries(e.modes), ext = {};
-  if (modes.length) ext.modes = Object.fromEntries(modes.map(([m, v]) => [m, ref(v)]));
+  // modes = density, media and user settings; scopes = where a value is set again for a selector or container (AppShell, wide page;
+  // TD-11, Dec 1), so they don't read as density modes
+  const isScope = m => /^(\.|:is\(|@container)/.test(m);
+  const md = modes.filter(([m]) => !isScope(m)), sc = modes.filter(([m]) => isScope(m));
+  if (md.length) ext.modes = Object.fromEntries(md.map(([m, v]) => [m, ref(v)]));
+  if (sc.length) ext.scopes = Object.fromEntries(sc.map(([m, v]) => [m, ref(v)]));
   if (isFilter(n)) ext.css = 'filter';
   if (CSS_ONLY[n]) ext.css = CSS_ONLY[n];
   if (Object.keys(ext).length) tok.$extensions = { 'com.ifs.catalyst': ext };
@@ -71,7 +77,9 @@ for (const d of customProps(dep)) {
   if (depDone.has(d.name)) continue; depDone.add(d.name);
   const m = [, d.name, finalOf((d.value.match(/^var\((--[a-z0-9-]+)\)$/) || [])[1])]; if (!m[2]) continue;
   const target = `{${pathOf(m[2]).filter(s => s !== '$root').join('.')}}`;
-  put(['deprecated', m[1].slice(2)], { $value: target, $deprecated: `Use ${target} (CSS ${m[2]}). Old name ${m[1]} is removed in 3.0.` }); nd++;
+  // an old name whose target is itself deprecated in place has no replacement to point at (TD-10, Dec 1)
+  const why = inPlaceDep.has(m[2]) ? `Deprecated, no replacement; removed in 3.0 (it resolves to ${target}, CSS ${m[2]}, itself deprecated).` : `Use ${target} (CSS ${m[2]}). Old name ${m[1]} is removed in 3.0.`;
+  put(['deprecated', m[1].slice(2)], { $value: target, $deprecated: why }); nd++;
 }
 // T3-1: a reference to a node that became a group (a token that later got children, so it sits under $root) must name the $root token:
 // {color.text} -> {color.text.$root} (DTCG 2025.10 root tokens). Applied to every string: $value, $deprecated and the modes.

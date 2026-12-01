@@ -122,7 +122,7 @@
 /* ⋮ menu (single-select-list visuals) with the Resize S / M / L submenu */
 .wb-size-option__bars{display:flex;gap:var(--space-50)}
 .wb-size-option__bars i{display:block;width:1.875rem;height:var(--size-14);border-radius:var(--radius-mark);background:var(--color-background-neutral)}
-.wb-size-option__bars i.is-on{background:var(--color-background-size-option-on)} /* a fill role (final check TK-9, was a text role); same #999 */
+.wb-size-option__bars i.is-on{background:var(--color-background-size-option-selected)} /* a fill role (final check TK-9, was a text role); same #999 */
 .wb-size-option__bars.is-selected i.is-on{background:var(--color-background-accent-blue-strong)}
 
 .wb-drawer{width:var(--layout-region-panel);max-width:100%} /* standard panel width (Nov 19, was 400) */

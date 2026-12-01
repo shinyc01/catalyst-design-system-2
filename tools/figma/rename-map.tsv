@@ -5,7 +5,7 @@ colour	surface/tertiary-alpha	--surface-tertiary-alpha	color/surface/tertiary	--
 colour	surface/primary-alpha	--surface-primary-alpha	color/surface/overlay	--color-surface-overlay	rename	same	6	
 colour	surface/primary-inverse	--surface-primary-inverse	color/surface/primary-inverse	--color-surface-primary-inverse	rename (type word)	same	0	
 colour	surface/primary-inverse-alpha	--surface-primary-inverse-alpha	color/surface/overlay-inverse	--color-surface-overlay-inverse	rename	same	2	
-colour	background/elevation-1/primary (base)	--background-elevation-1-primary-base	color/surface/elevation-1	--color-surface-elevation-1	rename	same	14	
+colour	background/elevation-1/primary (base)	--background-elevation-1-primary-base	color/surface/elevation-1	--color-surface-elevation-1	rename	Dark black 60 → black 80 (H1, Nov 30; black 85 open, ASK)	14	
 colour	background/elevation-1/secondary	--background-elevation-1-secondary	color/background/neutral/soft	--color-background-neutral-soft	merge	same	36	
 colour	background/elevation-1/tertiary	--background-elevation-1-tertiary	color/background/neutral	--color-background-neutral	merge	same	18	
 colour	text/primary	--text-primary	color/text	--color-text	rename (type word)	same	210	
@@ -374,8 +374,8 @@ colour	shadow/elevation-1	--shadow-elevation-1	color/shadow/elevation-1	--color-
 colour	shadow/elevation-2	--shadow-elevation-2	color/shadow/elevation-2	--color-shadow-elevation-2	rename (type word)	same	0	
 colour	shadow/elevation-3	--shadow-elevation-3	color/shadow/elevation-3	--color-shadow-elevation-3	rename (type word)	same	0	
 colour	shadow/floating	--shadow-floating	color/shadow/floating	--color-shadow-floating	rename (type word)	same	0	
-colour	shadow/card-rest	--shadow-card-rest	color/shadow/card-rest	--color-shadow-card-rest	rename (type word)	same	0	Figma only (no CSS token today)
-colour	shadow/card-hover	--shadow-card-hover	color/shadow/card-hover	--color-shadow-card-hover	rename (type word)	same	0	Figma only (no CSS token today)
+colour	shadow/card-rest	--shadow-card-rest	color/shadow/card-rest	--color-shadow-card-rest	rename (type word)	same	0	CSS token since 2.0.x (deprecated in place for 3.0)
+colour	shadow/card-hover	--shadow-card-hover	color/shadow/card-hover	--color-shadow-card-hover	rename (type word)	same	0	CSS token since 2.0.x (deprecated in place for 3.0)
 colour	background/page	--background-page	color/surface/page	--color-surface-page	rename	same	1	
 colour	element/cooper/fab/rim	--element-cooper-fab-rim	color/cooper/fab/rim	--color-cooper-fab-rim	rename	same	0	
 colour	element/cooper/fab/shadow	--element-cooper-fab-shadow	color/cooper/fab/shadow	--color-cooper-fab-shadow	rename	same	1	
@@ -394,7 +394,7 @@ colour	element/card/state/border/drag	--element-card-state-border-drag	color/bor
 colour	element/card/state/border/disabled	--element-card-state-border-disabled	color/border/soft	--color-border-soft	merge	same	0	
 colour	element/counter/fill	--element-counter-fill	color/background/neutral/soft	--color-background-neutral-soft	merge	same	0	same Dark and Light value as the neutral soft fill; Figma only (no CSS token today)
 colour	element/badge/neutral/fill	--element-badge-neutral-fill	color/background/neutral/soft	--color-background-neutral-soft	merge	same	0	same Dark and Light value as the neutral soft fill; Figma only (no CSS token today)
-colour	element/table/row/fill	--element-table-row-fill	color/surface/row	--color-surface-row	purpose role	same	0	a row surface in a list or table (Figma only today); Figma only (no CSS token today)
+colour	element/table/row/fill	--element-table-row-fill	color/surface/row	--color-surface-row	purpose role	same	0	a row surface in a list or table; CSS token since 2.0.x (reserved: no component reads it yet)
 colour	element/prompt-button/fill	--element-prompt-button-fill	color/surface/raised	--color-surface-raised	merge	same	0	Figma only (no CSS token today); LIGHT DIFFERS: #f7f7f9 (group #ffffff, role #ffffff)
 colour	(new)		color/background/transparent	--color-background-transparent	new			Dark rgba(255,255,255,0) / Light rgba(0,0,0,0)
 colour	(new)		color/background/neutral/softer	--color-background-neutral-softer	new			Dark rgba(255,255,255,0.05) / Light rgba(80,66,125,0.05)
@@ -437,6 +437,8 @@ colour	(new)		color/state/hover	--color-state-hover	new		0	white 15, hover (rule
 colour	(new)		color/state/strong-hover	--color-state-strong-hover	new		0	white 20, hover on a rest fill of 15 (rule 7.1); T4-9
 colour	(new)		color/state/pressed	--color-state-pressed	new		0	white 5, pressed (rule 7.1); T4-9
 colour	(new)		color/state/selected	--color-state-selected	new		0	white 10, selected / current (rule 7.1); T4-9
+colour	(code only)		color/surface/secondary-solid	--color-surface-secondary-solid	new	#0d0d0d	2	code-only role (A11Y H2, Nov 30): the solid twin of the modal and a lifted chart card under reduced transparency; Figma has no reduced-transparency mode
+colour	(code only)	--color-background-size-option-on	color/background/size-option-selected	--color-background-size-option-selected	CSS rename	#999999	1	code-only role (TK-9, Nov 30): the widget builder size bars; renamed Dec 1 (TD-4, rule 11.6: never "on"); the old name is an alias until 3.0
 measure/type	size-ruler (master)/0	--size-ruler-master-0	size/0	--size-0	rename		0	
 measure/type	size-ruler (master)/0,5	--size-ruler-master-0-5	size/0-5	--size-0-5	rename		0	
 measure/type	size-ruler (master)/1	--size-ruler-master-1	size/1	--size-1	rename		0	
@@ -672,7 +674,7 @@ measure/type	(new, C1)		elevation/floating-filter	--elevation-floating-filter	ne
 measure/type	(new, C1)		elevation/raised	--elevation-raised	new role			none: cards, docked panels
 measure/type	(new, C1)		elevation/floating	--elevation-floating	new role			elevation/2 + hairline: popover, menu, select list, date picker, tooltip, snackbar, floating bar and drawer, form card, map panels, Cooper chat and button
 measure/type	(new, C1)		elevation/modal	--elevation-modal	new role			elevation/3 + hairline, over the scrim; dragged items
-measure/type	(new, C4)		layout/float-inset	--layout-float-inset	new			= page/margin, below the header, above the bottom sheet, from the window edge
+measure/type	(new, C4)		layout/float-inset	--layout-float-inset	new			= layout/page-margin, below the header, above the bottom sheet, from the window edge
 measure/type	motion/duration/instant	(none)	motion/duration/0	--motion-duration-0	add to code		0	M1
 measure/type	motion/duration/fast	(none)	motion/duration/100	--motion-duration-100	add to code		0	M1
 measure/type	motion/duration/moderate	(none)	motion/duration/200	--motion-duration-200	add to code		0	M1

@@ -30,7 +30,7 @@
 /* ================= indicator-atom (4440:32643) ================= */
 .ifs-dv-indicator{display:inline-block;flex:none;width:var(--size-8);height:var(--size-8);border-radius:50%;background:var(--dv-c)}
 .ifs-dv-indicator--selected{box-shadow:0 0 0 var(--border-width-default) var(--color-border-selected)}
-.ifs-dv-indicator--intended-target{width:var(--border-width-selected);height:var(--size-16);border-radius:var(--radius-mark);background:var(--color-icon)}
+.ifs-dv-indicator--intended-target{width:var(--size-2) /* a 2 px mark, not the selected stroke role (TD-14, Dec 1) */;height:var(--size-16);border-radius:var(--radius-mark);background:var(--color-icon)}
 
 /* ================= value-label-atom (4440:32611) — Label/M/medium ================= */
 .ifs-dv-value{display:inline-flex;align-items:center;justify-content:center;min-height:var(--size-20);white-space:nowrap;color:var(--color-text);
@@ -46,11 +46,11 @@
 .ifs-dv-legend--row{display:flex;width:100%}
 .ifs-dv-legend__swatch{flex:none;box-sizing:border-box;width:var(--size-16);height:var(--size-16);border-radius:var(--radius-control);background:var(--sw)}
 /* D4: the swatch matches the mark: square (bars, areas, slices, cells) · line / dashed line (lines) · dot (scatter) */
-.ifs-dv-legend__swatch--line{height:var(--border-width-selected);border-radius:0} /* px: chart geometry, the line's stroke */
+.ifs-dv-legend__swatch--line{height:var(--size-2);border-radius:0} /* px: chart geometry, the line's stroke */
 .ifs-dv-legend__swatch--dashed{height:2px;border-radius:0;background:repeating-linear-gradient(90deg,var(--sw) 0 4px,transparent 4px 6px)} /* px: the chart's 6 / 4 dash, scaled */ /* ltr: dash pattern */
 .ifs-dv-legend__swatch--dot{width:var(--size-8);height:var(--size-8);margin-inline:var(--space-100);border-radius:var(--radius-pill)}
 .ifs-dv-legend__swatch--neutral{background:var(--color-data-viz-neutral)}
-.ifs-dv-legend__target{flex:none;width:var(--border-width-selected);height:var(--size-16);border-radius:var(--radius-mark);background:var(--color-icon)}
+.ifs-dv-legend__target{flex:none;width:var(--size-2);height:var(--size-16);border-radius:var(--radius-mark);background:var(--color-icon)}
 .ifs-dv-legend__name{min-width:0;color:var(--color-text-soft);overflow:hidden;text-overflow:ellipsis}
 .ifs-dv-legend--row .ifs-dv-legend__name{flex:1 1 auto}
 .ifs-dv-legend__icon{flex:none;color:var(--color-icon-softer)}
@@ -183,7 +183,7 @@
 .ifs-dv-tooltip__dot{flex:none;width:var(--size-8);height:var(--size-8);border-radius:50%}
 /* D4 / D5: the tooltip rows use the legend's swatch shapes */
 .ifs-dv-tooltip__swatch{flex:none;width:var(--size-12);height:var(--size-12);border-radius:var(--radius-mark);background:var(--sw)}
-.ifs-dv-tooltip__swatch--line{height:var(--border-width-selected);border-radius:0} /* px: chart geometry */
+.ifs-dv-tooltip__swatch--line{height:var(--size-2);border-radius:0} /* px: chart geometry */
 .ifs-dv-tooltip__swatch--dashed{height:2px;border-radius:0;background:repeating-linear-gradient(90deg,var(--sw) 0 4px,transparent 4px 6px)} /* px: chart dash */ /* ltr: dash pattern */
 .ifs-dv-tooltip__swatch--dot{width:var(--size-8);height:var(--size-8);margin-inline:var(--space-50);border-radius:var(--radius-pill)}
 .ifs-dv-tooltip__name{flex:1;min-width:0;color:var(--color-text-soft)}
