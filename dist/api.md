@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.7, generated 2026-11-30. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.7, generated 2026-12-01. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -855,7 +855,7 @@ indicator = status-indicator state (show-indicator), avatar = Avatar props (show
 **Tier:** Component
 **In handovers:** placed 864× (Plan, Value, Build, Explore) · usual: Stroke false 92%
 Figma: status-indicator-atom (789:39211)
-Props: state default|error|success|cooper|warning|blue, stroke (Figma Stroke=True: a 1px --color-surface-primary ring; B1: Figma 1.5 snaps to 1).
+Props: state info|success|warning|danger|neutral (the status words, rule 1.1; the old words blue|error|default still work as aliases) or cooper, stroke (Figma Stroke=True: a 1px --color-surface-primary ring; B1: Figma 1.5 snaps to 1).
 C1 (Nov 23): the five status words info · success · warning · danger · neutral; the old words stay as aliases.
 `function StatusIndicator({ state = 'default', stroke, label, className, ...rest })`
 
@@ -873,7 +873,7 @@ onClick makes it a button with Figma Hover/Pressed/Focus states.
 **Tier:** Component
 **In handovers:** only inside other components (378×); don't place on its own
 Figma: status-risk-molecule (69:1729)
-Props: type success|warning|error|evaluated, state hover|focus (forced, gallery) , disabled, loading,
+Props: type success|warning|danger|info (the status words, rule 1.1; info = evaluated; the old words error|evaluated still work as aliases), state hover|focus (forced, gallery) , disabled, loading,
 children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk / evaluated), onClick → button.
 `function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, className, ...rest })`
 
@@ -881,7 +881,8 @@ children = label (defaults to Figma's: auto-resolved / moderate risk / critical 
 **Tier:** Component
 **In handovers:** placed 66× (Plan, Value) · usual: Type done 48% / in progress 45% · Right-section text 56% / status 38%
 Figma: status-readiness-molecule (1440:5273)
-Props: type done|warning|error|in-progress|active|loading (error = red, e.g. "Exceeded" in the Patterns file), children = label (Figma Label),
+Props: type success|warning|danger (the status words, rule 1.1; danger = red, e.g. "Exceeded" in the Patterns file) or in-progress|active|loading;
+the old words done|error still work as aliases, children = label (Figma Label),
 end = text at the end of the row (Right-section=Text; renamed from `right` in 2.0.7, rule 11.4: `right` still works, deprecated until 3.0)
 OR indicators = [{ type, label }] (Right-section=Status, XS indicators).
 `function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, className, ...rest })`
@@ -890,8 +891,8 @@ OR indicators = [{ type, label }] (Right-section=Status, XS indicators).
 **Tier:** Component
 **In handovers:** placed 138× (Value, Plan, Build) · usual: Size s 63% · Type blue 67%
 Figma: indicator-molecule (1074:180251)
-Props: type orange|green|red|blue|purple|gray|cooper|archive|loading (also the tone names warning|success|error|info|accent|neutral|disabled,
-same colours: 2.0.3), size s|xs, children = text,
+Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
+orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
 buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
 `function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, className, ...rest })`
 
@@ -930,7 +931,7 @@ table-sort-atom (1440:5921), table-filter-atom (1440:5932), group-row-molecule (
 Figma rule: tables show every row (no pagination). Filter with the `tabs` slot: the Figma table card puts a
 SegmentedControl there (prop "show-segmanted-control"); the canvas notes call it "tabs with counts".
 Props:
-  columns = [{ key, title, width ('1fr' | 240 | 'auto'), align left|center|right (Figma Align=Left|Right; the header follows its column), sortable, sortValue(row), primary (medium-weight name column; default the first text column),
+  columns = [{ key, title, width ('1fr' | 240 | 'auto'), align start|center|end (Figma Align=Left|Right; left|right still work as aliases; the header follows its column), sortable, sortValue(row), primary (medium-weight name column; default the first text column),
               type text|number|description|counter|badge|status|check|user|user-description|custom, render(row), filter: { applied, onClick },
               filterLabel (plain text for the filter button's name "Filter {filterLabel}" when title isn't a string; a console warning otherwise, audit round 4 H3) }]
     cell values by type: text → row[key]; number → row[key] (Figma Type=Number, right-aligned unless align is set); description → { text, description }; counter → { text, value, direction };
@@ -2074,7 +2075,9 @@ Figma: bar-chart-item (key 44fcce06…; Patterns copy 12:107849). One filled seg
 Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
 colour token — overrides color; with fill on a light colour set --bar-ink to --color-text-inverse), number (Figma bool, show the label, default true), children = label (default "40%").
 A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
-the screen keeps the value in its tooltip (`title`) and table.
+the screen keeps the value visible elsewhere: the chart's table view, or a `.ifs-bar-values` line under the row, which shows in a narrow
+content area (A11Y H4, Dec 1; a `title` alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so
+widths follow the data. The fit is checked against the padded room (--bar-pad), so dropping the padding never flips it back.
 `function BarChartItem({ color = 1, fill, number = true, children = '40%', className, style, ...rest })`
 
 ### VerticalBarChartItem
@@ -2556,7 +2559,7 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 82× (Build, Value, Command, Explore, Plan) · usual: State=Default (54%)
 Figma: single-select-list-molecule (445715ff…, 153:62054) of single-select-list-atom (1e822b07…, 153:61939), Size S (32):
-4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 60; SP6, Nov 30), --color-border-soft, --blur-80; rows Body/M/medium --color-text-soft, hover = button secondary hover.
+4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 80; SP6 and H1, Nov 30), --color-border-soft, --blur-80; rows Body/M/medium --color-text-soft, hover = button secondary hover.
 A dropdown of commands anchored to a trigger. Rendered at the end of <body> (Floating), so no scrolling or blurred parent clips it.
 Props: items = [{ label, icon, shortcut (Figma show-shortcut), description (Figma description line), danger, disabled, reason (tooltip on
 a disabled item), selected (check), prefix (node before the label), items (submenu), keepOpen, onClick(item, event), hidden }

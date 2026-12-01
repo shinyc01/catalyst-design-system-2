@@ -1,4 +1,4 @@
-# CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass) are not listed.
+# CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass), the run-time properties the kit sets from JS (--float-top, --float-bottom, --chat-bottom-h) and the --ifs-form-card-max-h override hook are not listed (rule 11.6).
 # Spacing scale: --space-100 = 4px, 200 = 8px, 400 = 16px, 600 = 24px. Components use colour roles only (--color-*), never --palette-*.
 --color-surface-primary: var(--palette-core-0)
 --color-surface-secondary: var(--palette-white-alpha-5)
@@ -117,7 +117,7 @@
 --color-background-input: var(--palette-white-alpha-10)
 --color-background-transparent: var(--palette-black-alpha-0)
 --color-background-neutral-strong: var(--palette-white-alpha-20)
---color-background-size-option-on: var(--palette-core-600)
+--color-background-size-option-selected: var(--palette-core-600)
 --color-background-neutral-strong-hover: var(--palette-white-alpha-30)
 --color-state-hover: var(--palette-white-alpha-15)
 --color-state-strong-hover: var(--palette-white-alpha-20)
@@ -460,7 +460,7 @@
 --layout-bp-md: 1024px
 --layout-bp-lg: 1440px
 --layout-bp-xl: 1920px
---layout-columns: 4 | min-width:600px: 8 | min-width:1024px: 12 | @container content (max-width:63.9375rem) .ifs-grid: 8 | @container content (max-width:37.4375rem) .ifs-grid: 4
+--layout-columns: 4 | min-width:600px: 8 | min-width:1024px: 12 | @container content (max-width:63.9375rem) .ifs-app-shell__main > *: 8 | @container content (max-width:37.4375rem) .ifs-app-shell__main > *: 4
 --layout-page-margin: var(--space-400) | min-width:600px: var(--space-600) | min-width:1920px: var(--space-700)
 --layout-page-gap: var(--space-400) | min-width:1440px: var(--space-500) | min-width:1920px: var(--space-700) | @container content (max-width:89.9375rem) .ifs-app-shell__main > *: var(--space-400) | @container content (min-width:90rem) and (max-width:119.9375rem) .ifs-app-shell__main > *: var(--space-500) | @container content (min-width:120rem) .ifs-app-shell__main > *: var(--space-700)
 --layout-float-inset: var(--layout-page-margin)
@@ -1490,8 +1490,8 @@
 --shadow-elevation-2 → --color-shadow-elevation-2
 --shadow-elevation-3 → --color-shadow-elevation-3
 --shadow-floating → --color-shadow-floating
---shadow-card-rest → --color-shadow-card-rest
---shadow-card-hover → --color-shadow-card-hover
+--shadow-card-rest (deprecated, no replacement; removed in 3.0)
+--shadow-card-hover (deprecated, no replacement; removed in 3.0)
 --background-page → --color-surface-page
 --element-cooper-fab-rim → --color-cooper-fab-rim
 --element-cooper-fab-shadow → --color-cooper-fab-shadow
@@ -1532,6 +1532,7 @@
 --data-viz-data-8 → --color-data-viz-sequential-violet-1
 --data-viz-data-9 → --color-data-viz-other
 --data-viz-data-10 → --color-data-viz-other
+--color-background-size-option-on → --color-background-size-option-selected
 --size-ruler-master-0 → --size-0
 --size-ruler-master-0-5 → --size-0-5
 --size-ruler-master-1 → --size-1
@@ -1567,13 +1568,13 @@
 --size-ruler-master-1000 → --size-1000
 --border-widths-border-0 → --border-width-0
 --border-widths-border-100 → --border-width-100
---border-widths-border-150 → --border-width-150
+--border-widths-border-150 (deprecated, no replacement; removed in 3.0)
 --border-widths-border-200 → --border-width-200
 --border-widths-border-300 → --border-width-300
 --border-widths-border-400 → --border-width-400
 --radius-radius-0 → --radius-0
 --radius-radius-100 → --radius-100
---radius-radius-150 → --radius-150
+--radius-radius-150 (deprecated, no replacement; removed in 3.0)
 --radius-radius-200 → --radius-200
 --radius-radius-300 → --radius-300
 --radius-radius-full → --radius-full
