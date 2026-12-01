@@ -1494,10 +1494,10 @@ review card: chart header, metric strip (dividers between), a caption, a distrib
 Props: title, metrics = [{ title, value, direction up|down, tone danger|success }], description,
 bins = [{ label, value, tone loss|unchanged|gain, step 3|4|5 (colour depth), color (override) }], max (axis top, default 250),
 ticks (axis count, default 6), legend = Legend items [{ label, color, value }] (false hides), button (DataVizHeader right button),
-format(bin) → tooltip text, onBinClick(bin, i), valueOf(bin) → the count the bar view writes (default bin.value).
+format(bin) → tooltip text, onBinClick(bin, i), barValue(bin) → the count the bar view writes (default bin.value).
 Below 320 px of card width (Q7, decided Dec 1) the seven thin columns don't fit: the chart turns into horizontal bars (IFS.BarChart, bare),
 each with its label and value always showing, in the same loss / no change / gain colours; the legend stays.
-`function InvestmentValueImpact({ title = `${IFS.term('investment', { capital: true })} value impact`, metrics = iviMetrics(), description = `Value change measured as % of each ${IFS.term('investment')}’s total value (NPV) under the proposed framework, compared with the current one.`, bins = IVI_BINS, max = 250, ticks = 6, legend = IVI_LEGEND, button, format, onBinClick, valueOf, className, ...rest })`
+`function InvestmentValueImpact({ title = `${IFS.term('investment', { capital: true })} value impact`, metrics = iviMetrics(), description = `Value change measured as % of each ${IFS.term('investment')}’s total value (NPV) under the proposed framework, compared with the current one.`, bins = IVI_BINS, max = 250, ticks = 6, legend = IVI_LEGEND, button, format, onBinClick, barValue, className, ...rest })`
 
 ### TableReview
 **Tier:** Component
