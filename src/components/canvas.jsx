@@ -24,22 +24,21 @@ function useCanvasValue(value, defaultValue, onChange) {
 
 /* ------------------------------------------------------------------------------------------ */
 // Figma: value-map-button (2590:20612)
-// Floating vertical overlay on the Value Framework canvas. Fit = view action (zoom to show all);
-// Expand all / Collapse all = structure actions on the whole tree.
-// Props: type shape|input (Figma Type=Shape: Collapse + Expand + Fit; Type=Input: Fit only),
-// selected fit|expand|collapse (Figma Selected; the last applied action shows pressed), defaultSelected,
-// onSelect(action), onFit, onExpand, onCollapse. Fit = button Ghost size M (32) in a fixed 32x32 frame.
+// Floating vertical overlay on the Value Framework canvas: plain buttons in a box (Q4, decided Dec 1). Fit = view command (zoom to show
+// all); Expand all / Collapse all = structure commands on the whole tree. They are commands, not modes: no selected or pressed state and no
+// aria-pressed (after a pan or a node expand, an "on" button would be a wrong value), and not a segmented control. The map's pick-one
+// selection tools (MapToolbar lasso / select area) keep their on state.
+// Props: type shape|input (Figma Type=Shape: Collapse + Expand + Fit; Type=Input: Fit only), onFit, onExpand, onCollapse.
+// Fit = button Ghost size M (32) in a fixed 32x32 frame. Deprecated (2.0.8, until 3.0): selected, defaultSelected and onSelect are ignored
+// (Figma's Selected variant is no longer drawn).
 function ValueMapButton({ type = 'shape', selected, defaultSelected, onSelect, onFit, onExpand, onCollapse, className, ...rest }) {
-  const [sel, setSel] = useCanvasValue(selected, defaultSelected, onSelect);
-  const run = (a, fn) => () => { setSel(a); if (fn) fn(); };
   return (
-    <div role="toolbar" aria-orientation="vertical" aria-label="Map view" className={IFS.cx('ifs-map-cluster', className)} {...rest}>
+    <div role="group" aria-label="Map view" className={IFS.cx('ifs-map-cluster', className)} {...rest}>
       {type === 'shape' && <>
-        <IFS.IconButton size="m" icon="node" label="Collapse all" state={sel === 'collapse' ? 'pressed' : undefined} aria-pressed={sel === 'collapse'} onClick={run('collapse', onCollapse)} />
-        <IFS.IconButton size="m" icon="ecosystem" label="Expand all" state={sel === 'expand' ? 'pressed' : undefined} aria-pressed={sel === 'expand'} onClick={run('expand', onExpand)} />
+        <IFS.IconButton size="m" icon="node" label="Collapse all" onClick={onCollapse} />
+        <IFS.IconButton size="m" icon="ecosystem" label="Expand all" onClick={onExpand} />
       </>}
-      <IFS.Button type="ghost" size="m" className={IFS.cx('ifs-map-cluster__fit', type === 'shape' && sel !== 'fit' && 'ifs-map-cluster__fit--idle')}
-        state={sel === 'fit' ? 'pressed' : undefined} aria-pressed={type === 'shape' ? sel === 'fit' : undefined} onClick={run('fit', onFit)}>Fit</IFS.Button>
+      <IFS.Button type="ghost" size="m" className={IFS.cx('ifs-map-cluster__fit', type === 'shape' && 'ifs-map-cluster__fit--idle')} onClick={onFit}>Fit</IFS.Button>
     </div>
   );
 }

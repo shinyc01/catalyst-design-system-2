@@ -89,7 +89,7 @@ function ScreenCooper({ bp, height }) {
         <div style={{ position: 'relative', height: '100%' }}>
           <CanvasBackground apiRef={api} view={view} onViewChange={setView} aria-label="Strategy framework map" style={{ position: 'absolute', inset: 0 }}
             overlay={<div style={{ position: 'absolute', insetInlineStart: 'var(--layout-page-margin)', bottom: 'var(--space-300)' }}>
-              <ValueMapButton type="shape" defaultSelected="fit" onFit={fit} onExpand={() => toast('Expand all')} onCollapse={() => toast('Collapse all')} />
+              <ValueMapButton type="shape" onFit={fit} onExpand={() => toast('Expand all')} onCollapse={() => toast('Collapse all')} />
             </div>}>
             {cooperNodes.map(([t, title, count], i) => (
               <div key={t} style={{ position: 'absolute', left: i * COOPER_NODE_STEP, top: 0, width: COOPER_NODE_W }}>

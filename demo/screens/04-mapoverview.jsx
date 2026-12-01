@@ -126,7 +126,7 @@ function ScreenMapoverview({ bp, height }) {
             <MapovTree />
           </CanvasBackground>
           <div className="ifs-slot-tools-bottom">
-            <ValueMapButton type="shape" defaultSelected="fit" onFit={() => api.current && api.current.fit({ x: 300, y: -150, width: 1950, height: 1500 })}
+            <ValueMapButton type="shape" onFit={() => api.current && api.current.fit({ x: 300, y: -150, width: 1950, height: 1500 })}
               onExpand={() => toast('Expand all')} onCollapse={() => toast('Collapse all')} />
           </div>
           {shown && <div className="ifs-slot-right">
