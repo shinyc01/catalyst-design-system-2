@@ -211,6 +211,7 @@
 .ifs-calendar__date.is-last{color:var(--color-text-softer)}
 .ifs-calendar__date.is-next{color:var(--color-text-soft)}
 .ifs-calendar__date.is-today{color:var(--color-text-info)}
+.ifs-calendar__date.is-today:not(.is-endpoint):not(:disabled):hover,.ifs-calendar__date.is-today:not(.is-endpoint)[data-state=hover]{color:var(--color-text)} /* Q1 (Dec 1): the hovered today date turns white, as hovered menu items do (blue on hover 15 over level 2 was 4.32 over white) */
 .ifs-calendar__date:hover,.ifs-calendar__date[data-state=hover]{--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-calendar__date.is-selected{--fill:var(--color-state-selected)}
 .ifs-calendar__date:not(.is-endpoint):not(:disabled):hover,.ifs-calendar__date:not(.is-endpoint)[data-state=hover]{--fill:var(--color-state-hover)} /* rule 7.1: hover 15 with the 40% stroke; a selected day brightens (T4-11) */
@@ -289,7 +290,7 @@
 .ifs-menu__item:disabled .ifs-menu__icon{color:var(--color-icon-disabled)}
 .ifs-menu__item:hover .ifs-menu__description,.ifs-menu__item[data-state=hover] .ifs-menu__description{color:var(--color-text-soft)} /* G2 #12 (Nov 25): steps up on the hover fill */
 /* G2 #11 (Nov 25) + P3 (Nov 27): placeholders on hover surfaces use text-soft (rule 9.14). Hover surfaces: the level 2 overlays (menus, select
-   lists, popovers, the calendar, the column filter; softer was 3.68 on the old grey 600 with the input fill; soft is 10.9 on the black 80 glass over the page, re-checked Dec 1) and a hovered or focused card or row (a hovered card
+   lists, popovers, the calendar, the column filter; softer was 3.68 on the old grey 600 with the input fill; soft is 10.9 on the black 85 glass over the page (Q1, Dec 1; the same at 80: over the page the glass is black either way)) and a hovered or focused card or row (a hovered card
    in a card: 3.31). They set the placeholder role, so every ::placeholder that reads --color-text-placeholder steps up (5.91 / 6.53). */
 :is(.ifs-floating,.ifs-popover,.ifs-menu__list,.ifs-select__list,.ifs-calendar,.ifs-datepicker__popover--apply,.ifs-column-filter,.ifs-role-select__list,.ifs-role-filter__list,.ifs-phone__menu,.ifs-node-actions),
 :is(.ifs-version__card,.ifs-version-card,.ifs-apc__note--editable,.ifs-table__row--clickable,.ifs-collab-row--clickable,.ifs-notification--clickable,.ifs-readiness-section:not(.is-open),

@@ -5,7 +5,7 @@ colour	surface/tertiary-alpha	--surface-tertiary-alpha	color/surface/tertiary	--
 colour	surface/primary-alpha	--surface-primary-alpha	color/surface/overlay	--color-surface-overlay	rename	same	6	
 colour	surface/primary-inverse	--surface-primary-inverse	color/surface/primary-inverse	--color-surface-primary-inverse	rename (type word)	same	0	
 colour	surface/primary-inverse-alpha	--surface-primary-inverse-alpha	color/surface/overlay-inverse	--color-surface-overlay-inverse	rename	same	2	
-colour	background/elevation-1/primary (base)	--background-elevation-1-primary-base	color/surface/elevation-1	--color-surface-elevation-1	rename	Dark black 60 → black 80 (H1, Nov 30; black 85 open, ASK)	14	
+colour	background/elevation-1/primary (base)	--background-elevation-1-primary-base	color/surface/elevation-1	--color-surface-elevation-1	rename	Dark black 60 → black 85 (H1 Nov 30 took it to 80; Q1, decided Dec 1: 85)	14	
 colour	background/elevation-1/secondary	--background-elevation-1-secondary	color/background/neutral/soft	--color-background-neutral-soft	merge	same	36	
 colour	background/elevation-1/tertiary	--background-elevation-1-tertiary	color/background/neutral	--color-background-neutral	merge	same	18	
 colour	text/primary	--text-primary	color/text	--color-text	rename (type word)	same	210	
