@@ -1050,7 +1050,8 @@ function HistogramChart({ values, bins = 10, binWidth, binFormat, data, valueLab
 }
 
 // Figma: chart-bar (9862:12961) — horizontal bars for many categories, long labels or rankings (sort biggest → smallest).
-// Props: as ColumnChart + sort (true = biggest first), labelWidth (category column, default 96). Values are labelled at the bar end.
+// Props: as ColumnChart + sort (true = biggest first), labelWidth (category column, default 96; 'auto' = the widest label). Values are labelled at the bar end.
+// color on a datum (a data-viz colour, as `color`) colours that bar only (2.0.8, Q7: the impact-distribution bars keep loss / no change / gain).
 // references = [{ value, label }] (rule 10.13): vertical dashed lines, labelled at their top end.
 function BarChart(props) {
   const { valueLabel = 'Value', referenceLabel = 'Peer median', color = 1, format = defaultFormat, tooltip, sort = false, labelWidth = 96 } = props;
@@ -1060,7 +1061,8 @@ function BarChart(props) {
   const hasRef = data.some(d => d.reference != null);
   const max = Math.max(0, ...finite([...data.flatMap(d => [d.value, d.reference]), ...refs.map(r => Number(r.value))]));
   const valW = Math.max(0, ...data.map(d => p.measure(format(d.value)))) + 12;
-  const x0 = labelWidth + 8, x1 = p.W - valW, yT = refs.some(r => r.label) ? Math.round(p.px * 1.34 + 8) : 4, yB = p.H - 4;
+  const lw = labelWidth === 'auto' ? Math.ceil(Math.max(0, ...data.map(d => p.measure(d.label)))) : labelWidth;
+  const x0 = lw + 8, x1 = p.W - valW, yT = refs.some(r => r.label) ? Math.round(p.px * 1.34 + 8) : 4, yB = p.H - 4;
   const row = (yB - yT) / Math.max(1, data.length), bh = Math.max(4, Math.min(26, row * 0.57));
   const X = v => x0 + (max ? (Math.max(0, v) / max) * (x1 - x0) : 0);
   const cy = i => yT + row * (i + 0.5);
@@ -1072,7 +1074,7 @@ function BarChart(props) {
   const a = p.active != null ? data[p.active] : null;
   const tf = tipFormat(props, format);
   const tip = a && { anchor: { x0, x1: X(Math.max(a.value, a.reference ?? 0)) + valW - 12, y: cy(p.active) - bh / 2 },
-    content: tipFrom(a, { title: a.label, items: [{ label: valueLabel, value: tf(a.value), color, shape: 'square' }, ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : [])] }, tooltip, p.active) };
+    content: tipFrom(a, { title: a.label, items: [{ label: valueLabel, value: tf(a.value), color: a.color != null ? a.color : color, shape: 'square' }, ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : [])] }, tooltip, p.active) };
   const pick = (x, y) => (!data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((y - yT) / row))));
   const every = row < p.px * 1.3 ? Math.ceil((p.px * 1.3) / Math.max(1, row)) : 1;
   return (
@@ -1084,7 +1086,7 @@ function BarChart(props) {
           return (
             <g key={i}>
               {show && <text x={0} y={cy(i)} dy="0.35em" className="ifs-chart__axis">{d.label}</text>}
-              <path d={barPath(x0, cy(i) - bh / 2, Math.max(0, X(d.value) - x0), bh, 'right')} fill={fill} className={markCls(p, on)} />
+              <path d={barPath(x0, cy(i) - bh / 2, Math.max(0, X(d.value) - x0), bh, 'right')} fill={d.color != null ? dvColor(d.color, i) : fill} className={markCls(p, on)} />
               {show && <text x={X(d.value) + 8} y={cy(i)} dy="0.35em" className="ifs-chart__value">{format(d.value)}</text>}
               {d.reference != null && <rect x={X(d.reference) - 1} y={cy(i) - bh / 2 - 4} width={2} height={bh + 8} fill={WHITE} className={markCls(p, on)} />}
             </g>

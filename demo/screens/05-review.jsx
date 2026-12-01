@@ -124,7 +124,7 @@ function ScreenReview({ bp, height }) {
               <StatCardsRow cards={reviewStats} style={{ gap: 'var(--layout-page-gap)' }} />
               <Tabs aria-label="Review views" value={tab} onChange={setTab} items={[{ value: 'impact', label: 'Portfolio impact' }, { value: 'alignment', label: 'Strategic alignment' }]} />
               {tab === 'impact' ? <>
-                <InvestmentValueImpact metrics={reviewMetrics} bins={reviewBins} legend={reviewLegend} max={250} ticks={6}
+                <InvestmentValueImpact metrics={reviewMetrics} bins={reviewBins} legend={reviewLegend} max={250} ticks={6} valueOf={b => b.n}
                   format={b => `${b.label}: about ${IFS.format.plural(b.n, { one: `# ${IFS.term('investment')}`, other: `# ${IFS.term('investment', { count: 2 })}` })}`} />
                 <TableReview rows={reviewRows} defaultCollapsed={['Unchanged']} onFilter={k => toast(`Filter ${k === 'name' ? 'Investment' : 'Type'}`)} />
               </> : (

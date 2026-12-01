@@ -69,6 +69,8 @@ const IVI_BINS = [
   { label: 'Minor gain', value: 101, tone: 'gain', step: 3 }, { label: 'Moderate gain', value: 93, tone: 'gain', step: 4 },
   { label: 'Major gain', value: 48, tone: 'gain', step: 5 },
 ];
+const IVI_BARS_BELOW = 320; // Q7 (Dec 1): card width (px) below which the columns become horizontal bars
+const IVI_BARS_HEIGHT = 232; // the bar view's plot height: 7 rows of 32 + 8, about the column view's 234
 const IVI_LEGEND = [
   { label: 'Loss', color: IVI_TONE.loss(5) }, { label: 'Unchanged', color: 'neutral' }, { label: 'Gain', color: IVI_TONE.gain(5) },
 ];
@@ -78,14 +80,26 @@ const IVI_LEGEND = [
 // Props: title, metrics = [{ title, value, direction up|down, tone danger|success }], description,
 // bins = [{ label, value, tone loss|unchanged|gain, step 3|4|5 (colour depth), color (override) }], max (axis top, default 250),
 // ticks (axis count, default 6), legend = Legend items [{ label, color, value }] (false hides), button (DataVizHeader right button),
-// format(bin) → tooltip text, onBinClick(bin, i).
+// format(bin) → tooltip text, onBinClick(bin, i), valueOf(bin) → the count the bar view writes (default bin.value).
+// Below 320 px of card width (Q7, decided Dec 1) the seven thin columns don't fit: the chart turns into horizontal bars (IFS.BarChart, bare),
+// each with its label and value always showing, in the same loss / no change / gain colours; the legend stays.
 function InvestmentValueImpact({ title = `${IFS.term('investment', { capital: true })} value impact`, metrics = iviMetrics(),
   description = `Value change measured as % of each ${IFS.term('investment')}’s total value (NPV) under the proposed framework, compared with the current one.`,
-  bins = IVI_BINS, max = 250, ticks = 6, legend = IVI_LEGEND, button, format, onBinClick, className, ...rest }) {
+  bins = IVI_BINS, max = 250, ticks = 6, legend = IVI_LEGEND, button, format, onBinClick, valueOf, className, ...rest }) {
+  const ref = React.useRef(null);
+  const [narrow, setNarrow] = React.useState(false);
+  React.useLayoutEffect(() => { // Q7: below 320 px of card width, horizontal bars
+    const el = ref.current; if (!el) return undefined;
+    const read = () => setNarrow(el.getBoundingClientRect().width < IVI_BARS_BELOW);
+    read();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(read); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const axis = Array.from({ length: ticks }, (_, i) => Math.round(max - (max / (ticks - 1)) * i));
   const tip = b => (format ? format(b) : `${b.label}: ${IFS.format.plural(b.value, { one: `# ${IFS.term('investment')}`, other: `# ${IFS.term('investment', { count: 2 })}` })}`);
   return (
-    <section className={apCx('ifs-ivi', className)} aria-label={typeof title === 'string' ? title : undefined} {...rest}>
+    <section ref={ref} className={apCx('ifs-ivi', narrow && 'ifs-ivi--bars', className)} aria-label={typeof title === 'string' ? title : undefined} {...rest}>
       <IFS.DataVizHeader title={title} button={button} draggable={false} />
       {metrics && metrics.length > 0 && (
         <div className="ifs-ivi__metrics">
@@ -104,6 +118,11 @@ function InvestmentValueImpact({ title = `${IFS.term('investment', { capital: tr
         </div>
       )}
       {description && <p className="ifs-ivi__text">{description}</p>}
+      {narrow ? (
+        <IFS.BarChart bare className="ifs-ivi__barchart" height={IVI_BARS_HEIGHT} labelWidth="auto" title={typeof title === 'string' ? title : undefined}
+          valueLabel={IFS.term('investment', { count: 2, capital: true })}
+          data={bins.map(b => ({ label: b.label, value: valueOf ? valueOf(b) : b.value, color: b.color || (IVI_TONE[b.tone] || IVI_TONE.unchanged)(b.step) }))} />
+      ) : (
       <div className="ifs-ivi__chart">
         <div className="ifs-ivi__axis" aria-hidden="true">{axis.map(v => <span key={v}>{v}</span>)}</div>
         <div className="ifs-ivi__plot-col">
@@ -127,6 +146,7 @@ function InvestmentValueImpact({ title = `${IFS.term('investment', { capital: tr
           <div className="ifs-ivi__labels" aria-hidden="true">{bins.map(b => <span key={b.label}>{b.label}</span>)}</div>
         </div>
       </div>
+      )}
       {legend && <IFS.Legend className="ifs-ivi__legend" items={legend} />}
     </section>
   );
