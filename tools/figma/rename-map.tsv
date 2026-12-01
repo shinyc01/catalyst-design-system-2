@@ -278,8 +278,8 @@ colour	element/cooper/button/glow-pressed	--element-cooper-button-glow-pressed	c
 colour	element/cooper/button/glow-edge	--element-cooper-button-glow-edge	color/cooper/button/glow-edge	--color-cooper-button-glow-edge	rename	same	1	
 colour	element/cooper/button/rim	--element-cooper-button-rim	color/cooper/button/rim	--color-cooper-button-rim	rename	same	1	
 colour	element/cooper/button/rim-center	--element-cooper-button-rim-center	color/cooper/button/rim-center	--color-cooper-button-rim-center	rename	same	1	
-colour	element/cooper/highlight/purple-strong	--element-cooper-highlight-purple-strong	color/cooper/highlight/purple/strong	--color-cooper-highlight-purple-strong	rename	same	0	
-colour	element/cooper/highlight/purple-base	--element-cooper-highlight-purple-base	color/cooper/highlight/purple	--color-cooper-highlight-purple	rename	same	0	
+colour	element/cooper/highlight/purple-strong	--element-cooper-highlight-purple-strong	color/cooper/highlight/purple	--color-cooper-highlight-purple	rename	same	0	Q8 (Dec 1): the 24% one takes the base name (names swapped, values kept)
+colour	element/cooper/highlight/purple-base	--element-cooper-highlight-purple-base	color/cooper/highlight/purple/strong	--color-cooper-highlight-purple-strong	rename	same	0	Q8 (Dec 1): the 60% one takes the strong name (names swapped, values kept)	
 colour	element/cooper/highlight/edge	--element-cooper-highlight-edge	color/cooper/highlight/edge	--color-cooper-highlight-edge	rename	same	0	
 colour	element/status/fade/danger	--element-status-fade-danger	color/background/transparent	--color-background-transparent	merge	same	0	
 colour	element/status/fade/warning	--element-status-fade-warning	color/background/transparent	--color-background-transparent	merge	same	1	

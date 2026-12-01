@@ -215,8 +215,8 @@
 --color-cooper-button-glow-edge:var(--palette-black-alpha-0);
 --color-cooper-button-rim:var(--palette-purple-150-alpha-25);
 --color-cooper-button-rim-center:var(--palette-black-alpha-0);
---color-cooper-highlight-purple-strong:var(--palette-purple-700-alpha-24); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
---color-cooper-highlight-purple:var(--palette-purple-700-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+--color-cooper-highlight-purple-strong:var(--palette-purple-700-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27). Q8 (Dec 1): names swapped, values kept, so strong is the stronger one (was 24%; the old --element-cooper-highlight-purple-base alias, 60%, now points here) */
+--color-cooper-highlight-purple:var(--palette-purple-700-alpha-24); /* reserved (Figma role): not read by the kit yet (final check TK-27). Q8 (Dec 1): names swapped, values kept (was 60%; the old --element-cooper-highlight-purple-strong alias, 24%, now points here) */
 --color-cooper-highlight-edge:var(--palette-black-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-cooper-fab-rim:var(--palette-core-1000); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-cooper-fab-shadow:var(--palette-purple-300);

@@ -281,8 +281,8 @@
 --element-cooper-button-glow-edge:var(--color-cooper-button-glow-edge);
 --element-cooper-button-rim:var(--color-cooper-button-rim);
 --element-cooper-button-rim-center:var(--color-cooper-button-rim-center);
---element-cooper-highlight-purple-strong:var(--color-cooper-highlight-purple-strong);
---element-cooper-highlight-purple-base:var(--color-cooper-highlight-purple);
+--element-cooper-highlight-purple-strong:var(--color-cooper-highlight-purple);
+--element-cooper-highlight-purple-base:var(--color-cooper-highlight-purple-strong);
 --element-cooper-highlight-edge:var(--color-cooper-highlight-edge);
 --element-status-fade-danger:var(--color-background-transparent);
 --element-status-fade-warning:var(--color-background-transparent);
