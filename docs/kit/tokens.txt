@@ -1,0 +1,1937 @@
+# CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass), the run-time properties the kit sets from JS (--float-top, --float-bottom, --chat-bottom-h) and the --ifs-form-card-max-h override hook are not listed (rule 11.6).
+# Spacing scale: --space-100 = 4px, 200 = 8px, 400 = 16px, 600 = 24px. Components use colour roles only (--color-*), never --palette-*.
+--color-surface-primary: var(--palette-core-0)
+--color-surface-secondary: var(--palette-white-alpha-5)
+--color-surface-tertiary: var(--palette-white-alpha-15)
+--color-surface-overlay: var(--palette-black-alpha-85) | prefers-reduced-transparency: reduce: var(--color-surface-primary)
+--color-surface-map-glass: var(--palette-black-alpha-40) | prefers-reduced-transparency: reduce: var(--color-surface-primary)
+--color-surface-primary-inverse: var(--palette-core-1000)
+--color-surface-overlay-inverse: var(--palette-white-alpha-85)
+--color-surface-elevation-1: var(--palette-black-alpha-85) | prefers-reduced-transparency: reduce: var(--color-surface-elevation-1-solid)
+--color-surface-elevation-2: var(--palette-grey-600) | prefers-reduced-transparency: reduce: var(--color-surface-elevation-2-solid)
+--color-surface-elevation-1-solid: var(--palette-core-0)
+--color-surface-elevation-2-solid: var(--palette-core-165)
+--color-surface-secondary-solid: var(--palette-core-50)
+--color-surface-elevation-3: var(--palette-white-alpha-10)
+--color-surface-canvas: var(--palette-white-alpha-5)
+--color-surface-page: var(--palette-core-0)
+--color-surface-raised: var(--palette-white-alpha-5)
+--color-surface-raised-hover: var(--palette-white-alpha-15)
+--color-surface-raised-pressed: var(--palette-white-alpha-10)
+--color-surface-row: var(--palette-white-alpha-5)
+--color-text: var(--palette-core-1000)
+--color-text-soft: var(--palette-core-750)
+--color-text-softer: var(--palette-core-600)
+--color-text-disabled: var(--palette-core-300)
+--color-text-placeholder: var(--color-text-softer)
+--color-text-focus: var(--palette-info-300)
+--color-text-accent-purple: var(--palette-purple-450)
+--color-text-inverse: var(--palette-core-0)
+--color-text-soft-inverse: var(--palette-core-300)
+--color-text-softer-inverse: var(--palette-core-550)
+--color-text-disabled-inverse: var(--palette-core-750)
+--color-text-info: var(--palette-info-300)
+--color-text-link: currentColor
+--color-text-success: var(--palette-success-500)
+--color-text-danger: var(--palette-danger-350)
+--color-text-warning: var(--palette-warning-500)
+--color-text-on-solid: var(--palette-core-1000)
+--color-text-on-solid-soft: var(--palette-white-alpha-85)
+--color-text-on-solid-dark: var(--palette-core-0)
+--color-icon: var(--palette-core-1000)
+--color-icon-soft: var(--palette-core-750)
+--color-icon-softer: var(--palette-core-550)
+--color-icon-disabled: var(--palette-core-300)
+--color-icon-focus: var(--palette-info-300)
+--color-icon-accent-purple: var(--palette-purple-500)
+--color-icon-inverse: var(--palette-core-0)
+--color-icon-soft-inverse: var(--palette-core-300)
+--color-icon-softer-inverse: var(--palette-core-550)
+--color-icon-disabled-inverse: var(--palette-core-750)
+--color-icon-info: var(--palette-info-300)
+--color-icon-success: var(--palette-success-500)
+--color-icon-danger: var(--palette-danger-500)
+--color-icon-map-pin-neutral: var(--palette-core-450)
+--color-icon-map-pin-danger: var(--palette-danger-550)
+--color-icon-warning: var(--palette-warning-500)
+--color-icon-completed: var(--palette-white-alpha-75)
+--color-border-soft: var(--palette-white-alpha-10)
+--color-border: var(--palette-white-alpha-20)
+--color-border-strong: var(--palette-white-alpha-40)
+--color-border-floating: var(--palette-core-200)
+--color-border-soft-inverse: var(--palette-black-alpha-10)
+--color-border-inverse: var(--palette-black-alpha-20)
+--color-border-strong-inverse: var(--palette-black-alpha-40)
+--color-border-on-solid: var(--palette-core-1000)
+--color-border-on-solid-dark: var(--palette-core-0)
+--color-border-accent-purple: var(--palette-purple-500)
+--color-border-info: var(--palette-info-300)
+--color-border-success: var(--palette-success-500)
+--color-border-danger: var(--palette-danger-500)
+--color-border-warning: var(--palette-warning-500)
+--color-border-accent-grey: var(--palette-grey-1000)
+--color-border-accent-blue: var(--palette-info-500)
+--color-border-selected: var(--palette-core-1000)
+--color-border-transparent: var(--palette-white-alpha-0)
+--color-border-softer: var(--palette-white-alpha-5)
+--color-border-input: var(--palette-white-alpha-10)
+--color-border-input-hover: var(--palette-white-alpha-40)
+--color-border-input-focus: var(--palette-white-alpha-55)
+--color-border-input-disabled: var(--palette-white-alpha-5)
+--color-border-input-strong: var(--palette-white-alpha-30)
+--color-border-input-strong-hover: var(--palette-white-alpha-40)
+--color-border-control-pressed: var(--palette-white-alpha-15)
+--color-border-control: var(--palette-white-alpha-60)
+--color-border-control-hover: var(--palette-white-alpha-85)
+--color-border-selected-hover: var(--palette-white-alpha-75)
+--color-border-selected-pressed: var(--palette-white-alpha-60)
+--color-border-selected-soft: var(--palette-white-alpha-50)
+--color-border-completed: var(--palette-white-alpha-75)
+--color-focus-inner: var(--palette-core-0)
+--color-focus-outer: var(--palette-info-400)
+--color-ring-gap: var(--palette-core-0)
+--focus-ring: 0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer)
+--focus-ring-inset: inset 0 0 0 var(--border-width-200) var(--color-focus-outer)
+--focus-ring-offset: 0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer)
+--focus-ring-offset-s: 0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-200) + var(--border-width-400)) var(--color-focus-outer)
+--color-background-neutral-soft: var(--palette-white-alpha-10)
+--color-background-neutral: var(--palette-white-alpha-15)
+--color-background-accent-black-strong: var(--palette-core-0)
+--color-background-accent-white-strong: var(--palette-core-1000)
+--color-background-accent-purple-strong: var(--palette-purple-500)
+--color-background-accent-blue-strong: var(--palette-info-400)
+--color-background-accent-dark-blue-strong: var(--palette-info-700)
+--color-background-accent-dark-purple-strong: var(--palette-purple-700)
+--color-background-accent-dark-green-strong: var(--palette-success-700)
+--color-background-accent-dark-red-strong: var(--palette-danger-850)
+--color-background-accent-dark-pink-strong: var(--palette-rose-700)
+--color-background-neutral-stronger: var(--palette-core-1000)
+--color-background-neutral-stronger-hover: var(--palette-white-alpha-75)
+--color-background-neutral-stronger-pressed: var(--palette-white-alpha-60)
+--color-background-neutral-softer: var(--palette-white-alpha-5)
+--color-background-neutral-soft-inverse: var(--palette-black-alpha-10)
+--color-background-neutral-softer-inverse: var(--palette-black-alpha-5)
+--color-background-danger-strong: var(--palette-danger-500)
+--color-background-danger-strong-hover: var(--palette-danger-400)
+--color-background-danger-strong-pressed: var(--palette-danger-600)
+--color-background-danger-strong-disabled: var(--palette-danger-800)
+--color-background-input: var(--palette-white-alpha-10)
+--color-background-transparent: var(--palette-black-alpha-0)
+--color-background-neutral-strong: var(--palette-white-alpha-20)
+--color-background-size-option-selected: var(--palette-core-600)
+--color-background-neutral-strong-hover: var(--palette-white-alpha-30)
+--color-state-hover: var(--palette-white-alpha-15)
+--color-state-strong-hover: var(--palette-white-alpha-20)
+--color-state-pressed: var(--palette-white-alpha-5)
+--color-state-selected: var(--palette-white-alpha-10)
+--color-background-info-soft: var(--palette-info-500-alpha-10)
+--color-background-info: var(--palette-info-500-alpha-25)
+--color-background-accent-purple-soft: var(--palette-purple-500-alpha-10)
+--color-background-accent-purple: var(--palette-purple-500-alpha-25)
+--color-background-accent-black-soft: var(--palette-black-alpha-5)
+--color-background-accent-black: var(--palette-black-alpha-10)
+--color-background-accent-white-soft: var(--palette-white-alpha-10)
+--color-background-accent-white: var(--palette-white-alpha-20)
+--color-background-danger-soft: var(--palette-danger-500-alpha-10)
+--color-background-success-soft: var(--palette-success-500-alpha-10)
+--color-background-warning-soft: var(--palette-warning-500-alpha-10)
+--color-background-info-strong: var(--palette-info-500)
+--color-background-success-strong: var(--palette-success-500)
+--color-background-warning-strong: var(--palette-warning-500)
+--color-background-track: var(--palette-black-alpha-60)
+--color-background-accent-grey-strong: var(--palette-grey-1000)
+--color-background-accent-dark-amber-strong: var(--palette-warning-700)
+--color-background-comment-pin: var(--palette-info-600)
+--color-overlay-element: var(--palette-white-alpha-20)
+--color-overlay-screen: var(--palette-black-alpha-30)
+--color-overlay-screen-strong: var(--palette-black-alpha-60)
+--color-shadow-elevation-1: var(--palette-black-alpha-25)
+--color-shadow-elevation-2: var(--palette-black-alpha-25)
+--color-shadow-elevation-3: var(--palette-black-alpha-35)
+--color-shadow-floating: var(--palette-black-alpha-25)
+--color-shadow-map-highlight-resolved: var(--palette-success-500-alpha-40)
+--color-shadow-map-highlight-critical: var(--palette-danger-500-alpha-40)
+--color-shadow-map-highlight-moderate: var(--palette-warning-500-alpha-40)
+--color-shadow-map-highlight-cooper: var(--palette-cooper-500-alpha-40)
+--color-shadow-map-highlight-evaluated: var(--palette-info-500-alpha-40)
+--color-shadow-map-highlight-grey: var(--palette-core-330-alpha-40)
+--color-cooper-text: var(--palette-cooper-450)
+--color-cooper-icon: var(--palette-cooper-500)
+--color-cooper-border: var(--palette-cooper-500)
+--color-cooper-background-strong: var(--palette-cooper-500)
+--color-cooper-background-stronger: var(--palette-cooper-600)
+--color-cooper-logo: var(--palette-core-1000)
+--color-cooper-logo-soft: var(--palette-white-alpha-50)
+--color-cooper-logo-softer: var(--palette-white-alpha-10)
+--color-cooper-insight-strong: var(--palette-black-alpha-85)
+--color-cooper-insight: var(--palette-black-alpha-10)
+--color-cooper-insight-inverse: var(--palette-white-alpha-5)
+--color-cooper-background-soft: var(--palette-cooper-500-alpha-10)
+--color-cooper-background: var(--palette-cooper-500-alpha-25)
+--color-cooper-glow-center: var(--palette-cooper-500-alpha-20)
+--color-cooper-glow-edge: var(--palette-black-alpha-20)
+--color-cooper-speaking-center: var(--palette-purple-500-alpha-48)
+--color-cooper-speaking-edge: var(--palette-black-alpha-24)
+--color-cooper-button-fill: var(--palette-black-alpha-60)
+--color-cooper-button-fill-pressed: var(--palette-black-alpha-60)
+--color-cooper-button-glow: var(--palette-cooper-500)
+--color-cooper-button-glow-hover: var(--palette-cooper-500)
+--color-cooper-button-glow-pressed: var(--palette-cooper-700)
+--color-cooper-button-glow-edge: var(--palette-black-alpha-0)
+--color-cooper-button-rim: var(--palette-purple-150-alpha-25)
+--color-cooper-button-rim-center: var(--palette-black-alpha-0)
+--color-cooper-highlight-purple-strong: var(--palette-purple-700-alpha-60)
+--color-cooper-highlight-purple: var(--palette-purple-700-alpha-24)
+--color-cooper-highlight-edge: var(--palette-black-alpha-60)
+--color-cooper-fab-rim: var(--palette-core-1000)
+--color-cooper-fab-shadow: var(--palette-purple-300)
+--color-collaboration-user-1: var(--palette-collaboration-user-1)
+--color-collaboration-user-2: var(--palette-collaboration-user-2)
+--color-collaboration-user-3: var(--palette-collaboration-user-3)
+--color-collaboration-user-4: var(--palette-collaboration-user-4)
+--color-collaboration-user-5: var(--palette-collaboration-user-5)
+--color-collaboration-user-6: var(--palette-collaboration-user-6)
+--color-collaboration-user-7: var(--palette-collaboration-user-7)
+--color-collaboration-user-8: var(--palette-collaboration-user-8)
+--color-collaboration-user-9: var(--palette-collaboration-user-9)
+--color-collaboration-user-10: var(--palette-collaboration-user-10)
+--color-collaboration-user-11: var(--palette-collaboration-user-11)
+--color-collaboration-user-12: var(--palette-collaboration-user-12)
+--color-collaboration-user-13: var(--palette-collaboration-user-13)
+--color-collaboration-user-14: var(--palette-collaboration-user-14)
+--color-collaboration-user-15: var(--palette-collaboration-user-15)
+--color-collaboration-user-16: var(--palette-core-0)
+--color-data-viz-categorical-1: var(--palette-data-viz-categorical-1)
+--color-data-viz-categorical-2: var(--palette-data-viz-categorical-2)
+--color-data-viz-categorical-3: var(--palette-data-viz-categorical-3)
+--color-data-viz-categorical-4: var(--palette-data-viz-categorical-4)
+--color-data-viz-categorical-5: var(--palette-data-viz-categorical-5)
+--color-data-viz-categorical-6: var(--palette-data-viz-categorical-6)
+--color-data-viz-categorical-7: var(--palette-data-viz-categorical-7)
+--color-data-viz-categorical-8: var(--palette-data-viz-categorical-8)
+--color-data-viz-categorical-9: var(--palette-data-viz-categorical-9)
+--color-data-viz-categorical-10: var(--palette-data-viz-categorical-10)
+--color-data-viz-categorical-11: var(--palette-data-viz-categorical-11)
+--color-data-viz-categorical-12: var(--palette-data-viz-categorical-12)
+--color-data-viz-other: var(--palette-core-400)
+--color-data-viz-sequential-1: var(--color-data-viz-sequential-violet-1)
+--color-data-viz-sequential-2: var(--color-data-viz-sequential-violet-2)
+--color-data-viz-sequential-3: var(--color-data-viz-sequential-violet-3)
+--color-data-viz-sequential-4: var(--color-data-viz-sequential-violet-4)
+--color-data-viz-sequential-5: var(--color-data-viz-sequential-violet-5)
+--color-data-viz-sequential-6: var(--color-data-viz-sequential-violet-6)
+--color-data-viz-sequential-7: var(--color-data-viz-sequential-violet-7)
+--color-data-viz-sequential-8: var(--color-data-viz-sequential-violet-8)
+--color-data-viz-sequential-9: var(--color-data-viz-sequential-violet-9)
+--color-data-viz-sequential-violet-1: var(--palette-data-viz-violet-1)
+--color-data-viz-sequential-violet-2: var(--palette-data-viz-violet-2)
+--color-data-viz-sequential-violet-3: var(--palette-data-viz-violet-3)
+--color-data-viz-sequential-violet-4: var(--palette-data-viz-violet-4)
+--color-data-viz-sequential-violet-5: var(--palette-data-viz-violet-5)
+--color-data-viz-sequential-violet-6: var(--palette-data-viz-violet-6)
+--color-data-viz-sequential-violet-7: var(--palette-data-viz-violet-7)
+--color-data-viz-sequential-violet-8: var(--palette-data-viz-violet-8)
+--color-data-viz-sequential-violet-9: var(--palette-data-viz-violet-9)
+--color-data-viz-sequential-indigo-1: var(--palette-data-viz-indigo-1)
+--color-data-viz-sequential-indigo-2: var(--palette-data-viz-indigo-2)
+--color-data-viz-sequential-indigo-3: var(--palette-data-viz-indigo-3)
+--color-data-viz-sequential-indigo-4: var(--palette-data-viz-indigo-4)
+--color-data-viz-sequential-indigo-5: var(--palette-data-viz-indigo-5)
+--color-data-viz-sequential-indigo-6: var(--palette-data-viz-indigo-6)
+--color-data-viz-sequential-indigo-7: var(--palette-data-viz-indigo-7)
+--color-data-viz-sequential-indigo-8: var(--palette-data-viz-indigo-8)
+--color-data-viz-sequential-indigo-9: var(--palette-data-viz-indigo-9)
+--color-data-viz-sequential-azure-1: var(--palette-data-viz-azure-1)
+--color-data-viz-sequential-azure-2: var(--palette-data-viz-azure-2)
+--color-data-viz-sequential-azure-3: var(--palette-data-viz-azure-3)
+--color-data-viz-sequential-azure-4: var(--palette-data-viz-azure-4)
+--color-data-viz-sequential-azure-5: var(--palette-data-viz-azure-5)
+--color-data-viz-sequential-azure-6: var(--palette-data-viz-azure-6)
+--color-data-viz-sequential-azure-7: var(--palette-data-viz-azure-7)
+--color-data-viz-sequential-azure-8: var(--palette-data-viz-azure-8)
+--color-data-viz-sequential-azure-9: var(--palette-data-viz-azure-9)
+--color-data-viz-sequential-teal-1: var(--palette-data-viz-teal-1)
+--color-data-viz-sequential-teal-2: var(--palette-data-viz-teal-2)
+--color-data-viz-sequential-teal-3: var(--palette-data-viz-teal-3)
+--color-data-viz-sequential-teal-4: var(--palette-data-viz-teal-4)
+--color-data-viz-sequential-teal-5: var(--palette-data-viz-teal-5)
+--color-data-viz-sequential-teal-6: var(--palette-data-viz-teal-6)
+--color-data-viz-sequential-teal-7: var(--palette-data-viz-teal-7)
+--color-data-viz-sequential-teal-8: var(--palette-data-viz-teal-8)
+--color-data-viz-sequential-teal-9: var(--palette-data-viz-teal-9)
+--color-data-viz-sequential-terracotta-1: var(--palette-data-viz-terracotta-1)
+--color-data-viz-sequential-terracotta-2: var(--palette-data-viz-terracotta-2)
+--color-data-viz-sequential-terracotta-3: var(--palette-data-viz-terracotta-3)
+--color-data-viz-sequential-terracotta-4: var(--palette-data-viz-terracotta-4)
+--color-data-viz-sequential-terracotta-5: var(--palette-data-viz-terracotta-5)
+--color-data-viz-sequential-terracotta-6: var(--palette-data-viz-terracotta-6)
+--color-data-viz-sequential-terracotta-7: var(--palette-data-viz-terracotta-7)
+--color-data-viz-sequential-terracotta-8: var(--palette-data-viz-terracotta-8)
+--color-data-viz-sequential-terracotta-9: var(--palette-data-viz-terracotta-9)
+--color-data-viz-sequential-rose-1: var(--palette-data-viz-rose-1)
+--color-data-viz-sequential-rose-2: var(--palette-data-viz-rose-2)
+--color-data-viz-sequential-rose-3: var(--palette-data-viz-rose-3)
+--color-data-viz-sequential-rose-4: var(--palette-data-viz-rose-4)
+--color-data-viz-sequential-rose-5: var(--palette-data-viz-rose-5)
+--color-data-viz-sequential-rose-6: var(--palette-data-viz-rose-6)
+--color-data-viz-sequential-rose-7: var(--palette-data-viz-rose-7)
+--color-data-viz-sequential-rose-8: var(--palette-data-viz-rose-8)
+--color-data-viz-sequential-rose-9: var(--palette-data-viz-rose-9)
+--color-data-viz-sequential-red-1: var(--palette-data-viz-red-1)
+--color-data-viz-sequential-red-2: var(--palette-data-viz-red-2)
+--color-data-viz-sequential-red-3: var(--palette-data-viz-red-3)
+--color-data-viz-sequential-red-4: var(--palette-data-viz-red-4)
+--color-data-viz-sequential-red-5: var(--palette-data-viz-red-5)
+--color-data-viz-sequential-red-6: var(--palette-data-viz-red-6)
+--color-data-viz-sequential-red-7: var(--palette-data-viz-red-7)
+--color-data-viz-sequential-red-8: var(--palette-data-viz-red-8)
+--color-data-viz-sequential-red-9: var(--palette-data-viz-red-9)
+--color-data-viz-sequential-green-1: var(--palette-data-viz-green-1)
+--color-data-viz-sequential-green-2: var(--palette-data-viz-green-2)
+--color-data-viz-sequential-green-3: var(--palette-data-viz-green-3)
+--color-data-viz-sequential-green-4: var(--palette-data-viz-green-4)
+--color-data-viz-sequential-green-5: var(--palette-data-viz-green-5)
+--color-data-viz-sequential-green-6: var(--palette-data-viz-green-6)
+--color-data-viz-sequential-green-7: var(--palette-data-viz-green-7)
+--color-data-viz-sequential-green-8: var(--palette-data-viz-green-8)
+--color-data-viz-sequential-green-9: var(--palette-data-viz-green-9)
+--color-data-viz-diverging-negative-3: var(--palette-data-viz-azure-2) | [data-diverging="red-green"]: var(--palette-data-viz-green-2)
+--color-data-viz-diverging-negative-2: var(--palette-data-viz-azure-4) | [data-diverging="red-green"]: var(--palette-data-viz-green-4)
+--color-data-viz-diverging-negative-1: var(--palette-data-viz-azure-6) | [data-diverging="red-green"]: var(--palette-data-viz-green-6)
+--color-data-viz-diverging-midpoint: var(--palette-core-750)
+--color-data-viz-diverging-positive-1: var(--palette-data-viz-rose-6) | [data-diverging="red-green"]: var(--palette-data-viz-red-6)
+--color-data-viz-diverging-positive-2: var(--palette-data-viz-rose-4) | [data-diverging="red-green"]: var(--palette-data-viz-red-4)
+--color-data-viz-diverging-positive-3: var(--palette-data-viz-rose-2) | [data-diverging="red-green"]: var(--palette-data-viz-red-2)
+--color-data-viz-neutral: var(--color-icon-softer)
+--color-data-viz-good: var(--color-icon-success)
+--color-data-viz-warning: var(--color-icon-warning)
+--color-data-viz-bad: var(--color-icon-danger)
+--color-data-viz-reference: var(--palette-core-1000)
+--color-data-viz-target: var(--palette-white-alpha-90)
+--color-data-viz-band: var(--palette-white-alpha-16)
+--color-data-viz-baseline: var(--palette-white-alpha-30)
+--color-data-viz-actual-zone: var(--palette-white-alpha-5)
+--color-data-viz-dim-filter: brightness(0.45) saturate(0.7)
+--size-data-viz-bar-min: 4px
+--size-data-viz-group-gap-min: 8px
+--color-background-skeleton: var(--color-background-neutral-soft)
+--color-background-sheen: var(--palette-white-alpha-40)
+--color-background-sheen-from: var(--palette-black-alpha-20)
+--color-background-sheen-to: var(--palette-core-400-alpha-20)
+--color-background-accent-purple-glow: var(--palette-indigo-400-alpha-25)
+--color-icon-handle: var(--palette-lavender-350)
+--color-border-chart-gap: var(--palette-core-60)
+--color-border-on-overlay: var(--palette-core-120)
+--color-border-soft-hover: var(--palette-white-alpha-8)
+--color-border-pin-label: var(--palette-slate-700)
+--color-shadow-label: var(--palette-black-alpha-70)
+--color-text-on-solid-softer: var(--palette-white-alpha-75)
+--color-shadow-soft: var(--palette-black-alpha-15)
+--color-shadow-softer: var(--palette-black-alpha-4)
+--color-shadow-cursor: var(--palette-black-alpha-16)
+--color-shadow-pin: var(--palette-slate-950-alpha-20)
+--color-cooper-button-shade: var(--palette-black-alpha-36)
+--color-cooper-button-fill-disabled: var(--palette-black-alpha-3)
+--color-cooper-art-light: var(--palette-core-1000)
+--color-cooper-art-pink: var(--palette-cooper-art-pink)
+--color-cooper-art-copper: var(--palette-cooper-art-copper)
+--color-cooper-art-violet: var(--palette-cooper-art-violet)
+--white-500: var(--palette-white-alpha-50)
+--white-alpha-50: var(--palette-white-alpha-50)
+--layout-table-col-primary-min: 15rem
+--layout-table-col-primary-max: 30rem
+--layout-table-col-short-min: 7.5rem
+--layout-table-col-short-max: 12.5rem
+--layout-table-col-user-min: 10rem
+--layout-table-col-user-max: 15rem
+--layout-table-col-number-min: 6rem
+--layout-table-col-number-max: 10rem
+--layout-table-col-date: 8.5rem
+--layout-table-col-check: 2.75rem
+--layout-table-col-action: 3rem
+--layout-table-col-flex-min: clamp(0px, (1rem - 16px) * 100, 10rem)
+--layout-global-header-height: 3rem
+--layout-sidebar-width: 15rem
+--layout-panel-width: 23.75rem
+--layout-rail-width: 3rem
+--layout-panel-width-collapsed: 5.25rem
+--border-width-0: 0px
+--border-width-100: 1px
+--border-width-200: 2px
+--border-width-300: 3px
+--border-width-400: 4px
+--border-width-default: var(--border-width-100)
+--border-width-selected: var(--border-width-200)
+--border-width-emphasis: var(--border-width-400)
+--radius-0: 0px
+--radius-100: 4px
+--radius-200: 8px
+--radius-300: 12px
+--radius-full: 1000px
+--radius-50: 2px
+--radius-mark: var(--radius-50)
+--radius-control: var(--radius-100)
+--radius-card: var(--radius-100)
+--radius-floating: var(--radius-200)
+--radius-floating-l: var(--radius-300)
+--radius-pill: var(--radius-full)
+--z-index-base: 0
+--z-index-sticky: 50
+--z-index-panels: 100
+--z-index-floating: 200
+--z-index-popover: 300
+--z-index-selection-overlay: 400
+--z-index-modal-overlay: 500
+--z-index-modal: 600
+--z-index-toast: 700
+--z-index-tooltip: 800
+--z-index-max: 999
+--font-family-display: "Inter", "Inter Fallback", sans-serif
+--font-family-text: "Inter", "Inter Fallback", sans-serif
+--font-family-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace
+--font-weight-regular: 400
+--font-weight-medium: 500
+--font-weight-semibold: 600
+--blur-100: 100px
+--blur-80: 80px
+--blur-40: 40px
+--blur-20: 20px
+--blur-10: 10px
+--blur-4: 4px
+--blur-glass-strong: var(--blur-100) | [data-glass="lite"]: var(--blur-10)
+--blur-glass: var(--blur-80) | [data-glass="lite"]: var(--blur-10)
+--blur-glass-soft: var(--blur-40) | [data-glass="lite"]: var(--blur-10)
+--blur-glass-softer: var(--blur-20) | [data-glass="lite"]: var(--blur-10)
+--elevation-1: 0 4px 8px 0 var(--color-shadow-elevation-1)
+--elevation-2: 0 8px 12px -1px var(--color-shadow-elevation-2)
+--elevation-3: 0 12px 16px -2px var(--color-shadow-elevation-3)
+--elevation-raised: none
+--elevation-floating: 0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow)
+--elevation-modal: 0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow)
+--elevation-floating-shadow: var(--elevation-2)
+--elevation-modal-shadow: var(--elevation-3)
+--elevation-floating-filter: drop-shadow(0 8px 12px var(--color-shadow-elevation-2))
+--shadow-map-highlight-resolved: inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved)
+--shadow-map-highlight-critical: inset 0 0 12px 7px var(--color-shadow-map-highlight-critical)
+--shadow-map-highlight-moderate: inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate)
+--shadow-map-highlight-cooper: inset 0 0 12px 7px var(--color-shadow-map-highlight-cooper)
+--shadow-map-highlight-evaluated: inset 0 0 12px 7px var(--color-shadow-map-highlight-evaluated)
+--shadow-map-highlight-grey: inset 0 0 12px 7px var(--color-shadow-map-highlight-grey)
+--shadow-pin: 0 0 10px 0 var(--color-shadow-pin)
+--shadow-pin-filter: drop-shadow(0 0 10px var(--color-shadow-pin))
+--shadow-pin-xs: 0 0 5px 0 var(--color-shadow-pin)
+--shadow-pin-glow: 0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft)
+--shadow-pin-glow-selected: 0 0 10px var(--color-shadow-soft)
+--shadow-pin-label: 0 0 4px var(--color-shadow-label)
+--shadow-map-pin-filter: drop-shadow(0 0 3.6px var(--color-shadow-floating))
+--shadow-map-pin-opened-filter: drop-shadow(0 0 5px var(--color-shadow-floating))
+--shadow-cursor: 0 1px 4px var(--color-shadow-cursor)
+--shadow-risk: 0 4px 24px var(--color-shadow-softer)
+--shadow-cooper-fab: 0 0 3.55px 0 var(--color-cooper-fab-shadow)
+--shadow-cooper-fab-filter: drop-shadow(0 0 1.8px var(--color-cooper-fab-shadow))
+--size-badge-s: var(--size-control-xs) | spacious: var(--size-control-xs) | compact: var(--size-control-xs)
+--size-badge-m: var(--size-control-s) | spacious: var(--size-control-s) | compact: var(--size-control-s)
+--size-badge-l: var(--size-control-m) | spacious: var(--size-control-m) | compact: var(--size-control-m)
+--font-size-s: 0.75rem/1rem | spacious: 0.875rem/1.25rem | compact: 0.6875rem/0.875rem
+--font-size-m: 0.875rem/1.25rem | spacious: 1rem/1.5rem | compact: 0.75rem/1rem
+--font-size-l: 1rem/1.5rem | spacious: 1.125rem/1.625rem | compact: 0.875rem/1.25rem
+--font-size-h3: 1.25rem/1.75rem | spacious: 1.375rem/1.75rem | compact: 1rem/1.5rem
+--font-size-h2: 1.5rem/2rem | spacious: 1.625rem/2rem | compact: 1.25rem/1.75rem
+--font-size-h1: 1.75rem/2.25rem | spacious: 2rem/2.5rem | compact: 1.5rem/2rem
+--font-size-display-s: 2rem/2.5rem | spacious: 2.25rem/2.75rem | compact: 1.75rem/2.25rem
+--font-size-display-m: 2.25rem/2.75rem | spacious: 2.5rem/3rem | compact: 2rem/2.5rem
+--font-size-display-l: 2.75rem/3.25rem | spacious: 3rem/3.5rem | compact: 2.5rem/3rem
+--size-control-xs: 1.25rem | spacious: 1.5rem | compact: 1.25rem
+--size-control-s: 1.5rem | spacious: 1.75rem | compact: 1.5rem
+--size-control-m: 2rem | spacious: 2.25rem | compact: 1.75rem
+--size-control-l: 2.5rem | spacious: 2.75rem | compact: 2rem
+--size-control-xl: 3rem | spacious: 3.25rem | compact: 2.5rem
+--size-tab-m: 2.25rem | spacious: 2.5rem | compact: 2rem
+--size-tab-l: 2.5rem | spacious: 3rem | compact: 2.25rem
+--size-nav-row: 2.5rem | spacious: 2.75rem | compact: 2.25rem
+--size-table-row: 3.25rem | spacious: 4rem | compact: 2.5rem
+--size-table-header: 2rem | spacious: 2.5rem | compact: 1.5rem
+--space-table-header-top: var(--space-0) | spacious: var(--space-0) | compact: var(--space-0)
+--space-table-header-bottom: var(--space-0) | spacious: var(--space-0) | compact: var(--space-0)
+--layout-density-scale: 1.05 | spacious: 1.2 | compact: 0.95
+--size-data-viz-row: 6.25rem | spacious: 7.25rem | compact: 5.25rem
+--size-data-viz-card: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | spacious: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | compact: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap)) | .ifs-app-shell__main > *: calc(3 * var(--size-data-viz-row) + 2 * var(--layout-page-gap))
+--size-data-viz-card-large: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | spacious: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | compact: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap)) | .ifs-app-shell__main > *: calc(2 * var(--size-data-viz-card) + var(--layout-page-gap))
+--layout-bp-sm: 600px
+--layout-bp-md: 1024px
+--layout-bp-lg: 1440px
+--layout-bp-xl: 1920px
+--layout-columns: 4 | min-width:600px: 8 | min-width:1024px: 12 | @container content (max-width:63.9375rem) .ifs-app-shell__main > *: 8 | @container content (max-width:37.4375rem) .ifs-app-shell__main > *: 4
+--layout-page-margin: var(--space-400) | min-width:600px: var(--space-600) | min-width:1920px: var(--space-700)
+--layout-page-gap: var(--space-400) | min-width:1440px: var(--space-500) | min-width:1920px: var(--space-700) | @container content (max-width:89.9375rem) .ifs-app-shell__main > *: var(--space-400) | @container content (min-width:90rem) and (max-width:119.9375rem) .ifs-app-shell__main > *: var(--space-500) | @container content (min-width:120rem) .ifs-app-shell__main > *: var(--space-700)
+--layout-float-inset: var(--layout-page-margin)
+--layout-max-content-width: 100rem
+--layout-max-content-width-wide: 140rem
+--layout-region-panel-min: 20rem
+--layout-region-panel-max: 50cqw
+--layout-region-sidenav: var(--layout-sidebar-width)
+--layout-region-rail: var(--layout-rail-width)
+--layout-bp-header-steps: 68.75rem
+--layout-bp-header-rows: 45rem
+--layout-header-title-mid: 15rem
+--layout-header-title-min: 10rem
+--layout-content-min: 50rem
+--layout-popover-width: 20rem
+--layout-modal-width-m: 27.5rem
+--layout-modal-width-l: 37.5rem
+--layout-menu-width-s: 12.5rem
+--layout-menu-width-l: var(--layout-popover-width)
+--layout-chat-width-max: 45rem
+--layout-content: calc(min(100cqw, var(--layout-max-content-width) + 2 * var(--layout-page-margin)) - 2 * var(--layout-page-margin)) | .ifs-page--wide: calc(min(100cqw, var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin)) - 2 * var(--layout-page-margin))
+--layout-inset: calc((100cqw - var(--layout-content)) / 2) | .ifs-page--wide: calc((100cqw - var(--layout-content)) / 2)
+--layout-col: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns)) | :is(.ifs-app-shell__main > *,.ifs-app-shell__main .ifs-grid): calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns)) | .ifs-page--wide: calc((var(--layout-content) - (var(--layout-columns) - 1) * var(--layout-page-gap)) / var(--layout-columns))
+--layout-large-panel-width: 37.5rem
+--layout-region-panel: var(--layout-panel-width)
+--layout-region-panel-l: var(--layout-large-panel-width)
+--layout-region-map-bar: 46.625rem
+--layout-bp-map-overlay: 1100px
+--layout-bp-map-sheet: 720px
+--motion-duration-0: 0ms
+--motion-duration-50: 50ms
+--motion-duration-100: 100ms
+--motion-duration-200: 200ms
+--motion-duration-300: 300ms
+--motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1)
+--motion-ease-enter: cubic-bezier(0, 0, 0.2, 1)
+--motion-ease-exit: cubic-bezier(0.4, 0, 1, 1)
+--motion-ease-linear: linear
+--motion-distance-2: 2px | prefers-reduced-motion:reduce: 0px
+--motion-distance-16: 16px | prefers-reduced-motion:reduce: 0px
+--motion-loop-spin: 1400ms
+--motion-loop-pulse: 1600ms
+--motion-loop-blink: 1000ms
+--motion-end: 1 | rtl: -1
+--palette-core-0: #000000
+--palette-core-50: #0d0d0d
+--palette-white-alpha-0: rgba(255,255,255,0)
+--palette-white-alpha-5: rgba(255,255,255,0.05)
+--palette-core-100: #1a1a1a
+--palette-white-alpha-10: rgba(255,255,255,0.1)
+--palette-core-150: #262626
+--palette-core-165: #2a2a2a
+--palette-white-alpha-15: rgba(255,255,255,0.15)
+--palette-core-200: #333333
+--palette-white-alpha-20: rgba(255,255,255,0.2)
+--palette-core-300: #4d4d4d
+--palette-white-alpha-30: rgba(255,255,255,0.3)
+--palette-core-400: #666666
+--palette-core-450: #737373
+--palette-white-alpha-40: rgba(255,255,255,0.4)
+--palette-core-500: #808080
+--palette-white-alpha-50: rgba(255,255,255,0.5)
+--palette-core-550: #8c8c8c
+--palette-white-alpha-55: rgba(255,255,255,0.55)
+--palette-core-600: #999999
+--palette-white-alpha-60: rgba(255,255,255,0.6)
+--palette-core-750: #cccccc
+--palette-white-alpha-75: rgba(255,255,255,0.75)
+--palette-core-850: #d9d9d9
+--palette-core-900: #f6f6f6
+--palette-white-alpha-85: rgba(255,255,255,0.85)
+--palette-white-alpha-90: rgba(255,255,255,0.9)
+--palette-white-alpha-16: rgba(255,255,255,0.16)
+--palette-core-1000: #ffffff
+--palette-black-alpha-0: rgba(0,0,0,0)
+--palette-grey-0: rgba(70,70,70,0)
+--palette-grey-600: rgba(70,70,70,0.6)
+--palette-grey-1000: #464646
+--palette-black-alpha-5: rgba(0,0,0,0.05)
+--palette-black-alpha-10: rgba(0,0,0,0.1)
+--palette-black-alpha-15: rgba(0,0,0,0.15)
+--palette-black-alpha-20: rgba(0,0,0,0.2)
+--palette-black-alpha-30: rgba(0,0,0,0.3)
+--palette-black-alpha-40: rgba(0,0,0,0.4)
+--palette-black-alpha-45: rgba(0,0,0,0.45)
+--palette-black-alpha-50: rgba(0,0,0,0.5)
+--palette-black-alpha-60: rgba(0,0,0,0.6)
+--palette-black-alpha-80: rgba(0,0,0,0.8)
+--palette-black-alpha-85: rgba(0,0,0,0.85)
+--palette-success-50: #ecf7ee
+--palette-success-100: #daf1dd
+--palette-success-150: #c7e9cc
+--palette-success-200: #b2e3ba
+--palette-success-300: #86d796
+--palette-success-400: #53ca73
+--palette-success-500: #2ebc5d
+--palette-success-500-alpha-0: rgba(46,188,93,0)
+--palette-success-500-alpha-10: rgba(46,188,93,0.1)
+--palette-success-600: #0c9844
+--palette-success-700: #077332
+--palette-success-700-alpha-0: rgba(7,115,50,0)
+--palette-success-800: #034c1f
+--palette-success-850: #013a15
+--palette-success-900: #01280c
+--palette-success-950: #001504
+--palette-danger-50: #feebe8
+--palette-danger-100: #fed8d3
+--palette-danger-150: #fbc4be
+--palette-danger-200: #fcb0a8
+--palette-danger-300: #fc867c
+--palette-danger-350: #ff6b51
+--palette-danger-400: #fa5a53
+--palette-danger-500: #ee3c3b
+--palette-danger-550: #e5001e
+--palette-danger-500-alpha-0: rgba(238,60,59,0)
+--palette-danger-500-alpha-10: rgba(238,60,59,0.1)
+--palette-danger-600: #c81b23
+--palette-danger-700: #9a0613
+--palette-danger-700-alpha-0: rgba(154,6,19,0)
+--palette-danger-800: #69020a
+--palette-danger-850: #510105
+--palette-danger-900: #390003
+--palette-danger-950: #210001
+--palette-warning-50: #fff7ed
+--palette-warning-100: #ffeeda
+--palette-warning-150: #ffe6c8
+--palette-warning-200: #fedeb5
+--palette-warning-300: #fece90
+--palette-warning-400: #febf68
+--palette-warning-500: #ffaf2e
+--palette-warning-500-alpha-0: rgba(255,175,46,0)
+--palette-warning-500-alpha-10: rgba(255,175,46,0.1)
+--palette-warning-600: #cf8a0e
+--palette-warning-700: #9c6708
+--palette-warning-800: #694403
+--palette-warning-800-alpha-0: rgba(105,68,3,0)
+--palette-warning-850: #513302
+--palette-warning-900: #372101
+--palette-warning-950: #1e1000
+--palette-info-50: #eaf2ff
+--palette-info-100: #d5e5fe
+--palette-info-150: #c1d9fe
+--palette-info-200: #acccfe
+--palette-info-300: #82b2fe
+--palette-info-400: #5999fd
+--palette-info-400-alpha-0: rgba(89,153,253,0)
+--palette-info-400-alpha-10: rgba(89,153,253,0.1)
+--palette-info-500: #2b7fff
+--palette-info-500-alpha-10: rgba(43,127,255,0.1)
+--palette-info-500-alpha-25: rgba(43,127,255,0.25)
+--palette-info-600: #0f63d9
+--palette-info-700: #0349a9
+--palette-info-800: #013074
+--palette-info-800-alpha-0: rgba(1,48,116,0)
+--palette-info-850: #01245b
+--palette-info-900: #001841
+--palette-info-950: #000b28
+--palette-purple-50: #f3f0fe
+--palette-purple-100: #e6e0fd
+--palette-purple-150: #dad1fd
+--palette-purple-200: #cdc2fc
+--palette-purple-300: #b5a3fa
+--palette-purple-400: #9c85f9
+--palette-purple-500: #8366f7
+--palette-purple-500-alpha-0: rgba(131,102,247,0)
+--palette-purple-500-alpha-10: rgba(131,102,247,0.1)
+--palette-purple-500-alpha-25: rgba(131,102,247,0.25)
+--palette-purple-600: #6952c6
+--palette-purple-700: #4f3d95
+--palette-purple-700-alpha-40: rgba(79,61,149,0.4)
+--palette-purple-800: #352964
+--palette-purple-850: #281f4c
+--palette-purple-900: #1b1433
+--palette-purple-950: #0e0a1b
+--palette-purple-950-alpha-4: rgba(14,10,27,0.04)
+--palette-purple-950-alpha-5: rgba(14,10,27,0.05)
+--palette-purple-950-alpha-10: rgba(14,10,27,0.1)
+--palette-purple-950-alpha-15: rgba(14,10,27,0.15)
+--palette-purple-950-alpha-20: rgba(14,10,27,0.2)
+--palette-purple-950-alpha-40: rgba(14,10,27,0.4)
+--palette-cooper-50: #f9f2ec
+--palette-cooper-100: #f4e4d9
+--palette-cooper-150: #eed7c6
+--palette-cooper-200: #e9c9b3
+--palette-cooper-300: #deaf8d
+--palette-cooper-400: #d39467
+--palette-cooper-500: #c87941
+--palette-cooper-500-alpha-0: rgba(200,121,65,0)
+--palette-cooper-500-alpha-10: rgba(200,121,65,0.1)
+--palette-cooper-500-alpha-25: rgba(200,121,65,0.25)
+--palette-cooper-600: #a06134
+--palette-cooper-700: #784927
+--palette-cooper-800: #50301a
+--palette-cooper-850: #3c2414
+--palette-cooper-900: #28180d
+--palette-cooper-950: #140c07
+--palette-lavender-25: #fcfbff
+--palette-lavender-50: #f7f7f9
+--palette-lavender-100: #f3f2f6
+--palette-lavender-200: #d7d4e9
+--palette-lavender-200-alpha-60: rgba(215,212,233,0.6)
+--palette-lavender-400: #9a97ab
+--palette-lavender-500: #625f78
+--palette-lavender-700: #45425a
+--palette-rose-50: #fff2fe
+--palette-rose-100: #f3d1f2
+--palette-rose-150: #ecbde9
+--palette-rose-200: #e8b0e5
+--palette-rose-300: #d598d2
+--palette-rose-400: #ba78b7
+--palette-rose-500: #9f579c
+--palette-rose-600: #843781
+--palette-rose-700: #691766
+--palette-rose-800: #541252
+--palette-rose-850: #450943
+--palette-rose-900: #350533
+--palette-rose-950: #210020
+--palette-muted-purple-50: #edeaf3
+--palette-muted-purple-100: #dad3e7
+--palette-muted-purple-150: #c6bcdb
+--palette-muted-purple-200: #afa2cd
+--palette-muted-purple-300: #8d82b4
+--palette-muted-purple-400: #6f6298
+--palette-muted-purple-500: #50427d
+--palette-muted-purple-500-alpha-5: rgba(80,66,125,0.05)
+--palette-muted-purple-500-alpha-10: rgba(80,66,125,0.1)
+--palette-muted-purple-500-alpha-15: rgba(80,66,125,0.15)
+--palette-muted-purple-500-alpha-20: rgba(80,66,125,0.2)
+--palette-muted-purple-500-alpha-40: rgba(80,66,125,0.4)
+--palette-muted-purple-600: #433374
+--palette-muted-purple-700: #32255f
+--palette-muted-purple-800: #221844
+--palette-muted-purple-850: #221844
+--palette-muted-purple-900: #17102e
+--palette-muted-purple-950: #0f0a1e
+--palette-steel-blue-50: #eef1f6
+--palette-steel-blue-100: #d6dce8
+--palette-steel-blue-150: #bcc6da
+--palette-steel-blue-200: #9caac9
+--palette-steel-blue-300: #7a88b1
+--palette-steel-blue-400: #5a6997
+--palette-steel-blue-500: #35466a
+--palette-steel-blue-600: #2d3c5c
+--palette-steel-blue-700: #25324d
+--palette-steel-blue-800: #1e2940
+--palette-steel-blue-850: #192236
+--palette-steel-blue-900: #131a29
+--palette-steel-blue-950: #0c111b
+--palette-teal-50: #ebf5f5
+--palette-teal-100: #d2e7e7
+--palette-teal-150: #b7d7d7
+--palette-teal-200: #94c2c2
+--palette-teal-300: #6fa9a9
+--palette-teal-400: #539191
+--palette-teal-500: #427d7d
+--palette-teal-600: #376868
+--palette-teal-700: #2d5555
+--palette-teal-800: #244444
+--palette-teal-850: #1e3a3a
+--palette-teal-900: #162c2c
+--palette-teal-950: #0f1d1d
+--palette-deep-green-50: #eaf5ef
+--palette-deep-green-100: #cfe8da
+--palette-deep-green-150: #b2d8c3
+--palette-deep-green-200: #8fc3a8
+--palette-deep-green-300: #68ab89
+--palette-deep-green-400: #4a936f
+--palette-deep-green-500: #28875f
+--palette-deep-green-600: #237a52
+--palette-deep-green-700: #1e6344
+--palette-deep-green-800: #184e36
+--palette-deep-green-850: #14422e
+--palette-deep-green-900: #103525
+--palette-deep-green-950: #0a2319
+--palette-fuchsia-50: #fdeaf7
+--palette-fuchsia-100: #fbcff0
+--palette-fuchsia-150: #f8b3e7
+--palette-fuchsia-200: #f58adb
+--palette-fuchsia-200-alpha-0: rgba(245,138,219,0)
+--palette-fuchsia-200-alpha-10: rgba(245,138,219,0.1)
+--palette-fuchsia-300: #f65ccb
+--palette-fuchsia-400: #f63dbf
+--palette-fuchsia-500: #f531b3
+--palette-fuchsia-600: #d81a9e
+--palette-fuchsia-700: #b10086
+--palette-fuchsia-800: #8c006f
+--palette-fuchsia-850: #6b004f
+--palette-fuchsia-900: #4a0037
+--palette-fuchsia-900-alpha-0: rgba(74,0,55,0)
+--palette-fuchsia-950: #2d001f
+--palette-violet-50: #f5e9ff
+--palette-violet-100: #e6ccff
+--palette-violet-150: #d7afff
+--palette-violet-200: #c992ff
+--palette-violet-300: #b46dff
+--palette-violet-400: #a14bff
+--palette-violet-500: #9c18fb
+--palette-violet-500-alpha-0: rgba(156,24,251,0)
+--palette-violet-500-alpha-10: rgba(156,24,251,0.1)
+--palette-violet-600: #8400e6
+--palette-violet-700: #6b00c2
+--palette-violet-800: #52009a
+--palette-violet-850: #3b0073
+--palette-violet-900: #25004d
+--palette-violet-900-alpha-0: rgba(37,0,77,0)
+--palette-violet-950: #140026
+--palette-electric-blue-50: #ebf0ff
+--palette-electric-blue-100: #d6e0ff
+--palette-electric-blue-150: #c2d1ff
+--palette-electric-blue-200: #a8bdff
+--palette-electric-blue-300: #7f9cff
+--palette-electric-blue-400: #557aff
+--palette-electric-blue-500: #3056ee
+--palette-electric-blue-500-alpha-0: rgba(48,86,238,0)
+--palette-electric-blue-500-alpha-10: rgba(48,86,238,0.1)
+--palette-electric-blue-600: #1e40d9
+--palette-electric-blue-700: #1736c0
+--palette-electric-blue-800: #0b249a
+--palette-electric-blue-850: #040081
+--palette-electric-blue-850-alpha-0: rgba(4,0,129,0)
+--palette-electric-blue-900: #05025d
+--palette-electric-blue-950: #03013b
+--palette-coral-orange-50: #fef0ec
+--palette-coral-orange-100: #fcddd6
+--palette-coral-orange-150: #fac7bc
+--palette-coral-orange-200: #f7ae9e
+--palette-coral-orange-300: #f48e76
+--palette-coral-orange-400: #f16b4f
+--palette-coral-orange-500: #ef5533
+--palette-coral-orange-500-alpha-0: rgba(239,85,51,0)
+--palette-coral-orange-500-alpha-10: rgba(239,85,51,0.1)
+--palette-coral-orange-600: #d73f20
+--palette-coral-orange-700: #b32f12
+--palette-coral-orange-800: #8f2207
+--palette-coral-orange-850: #811e00
+--palette-coral-orange-850-alpha-0: rgba(129,30,0,0)
+--palette-coral-orange-900: #5e1400
+--palette-coral-orange-950: #3a0b00
+--palette-cyan-50: #e6fbfd
+--palette-cyan-100: #ccf6fa
+--palette-cyan-150: #b3f0f6
+--palette-cyan-200: #80e6ef
+--palette-cyan-300: #4ddce7
+--palette-cyan-400: #1ad1e0
+--palette-cyan-500: #00b5ce
+--palette-cyan-500-alpha-0: rgba(0,181,206,0)
+--palette-cyan-500-alpha-10: rgba(0,181,206,0.1)
+--palette-cyan-600: #0090a6
+--palette-cyan-700: #006f82
+--palette-cyan-800: #005763
+--palette-cyan-800-alpha-0: rgba(0,87,99,0)
+--palette-cyan-850: #004652
+--palette-cyan-900: #003741
+--palette-cyan-950: #00252b
+--palette-lime-50: #f3fbe3
+--palette-lime-100: #e6f7c6
+--palette-lime-150: #d9f2a6
+--palette-lime-200: #cbef82
+--palette-lime-300: #b7e85a
+--palette-lime-400: #aee345
+--palette-lime-500: #a9d10a
+--palette-black-alpha-25: rgba(0,0,0,0.25)
+--palette-black-alpha-35: rgba(0,0,0,0.35)
+--palette-black-alpha-3: rgba(0,0,0,0.03)
+--palette-black-alpha-4: rgba(0,0,0,0.04)
+--palette-black-alpha-16: rgba(0,0,0,0.16)
+--palette-black-alpha-24: rgba(0,0,0,0.24)
+--palette-black-alpha-36: rgba(0,0,0,0.36)
+--palette-black-alpha-70: rgba(0,0,0,0.7)
+--palette-white-alpha-8: rgba(255,255,255,0.08)
+--palette-core-60: #0f0f0f
+--palette-core-120: #1f1f1f
+--palette-core-330-alpha-40: rgba(84,84,84,0.4)
+--palette-core-400-alpha-20: rgba(102,102,102,0.2)
+--palette-lavender-350: #9e9ea8
+--palette-slate-700: #2d3238
+--palette-slate-950-alpha-20: rgba(10,14,21,0.2)
+--palette-purple-150-alpha-25: rgba(218,209,253,0.25)
+--palette-purple-450: #9580f8
+--palette-purple-500-alpha-48: rgba(131,102,247,0.48)
+--palette-purple-700-alpha-24: rgba(79,61,149,0.24)
+--palette-purple-700-alpha-60: rgba(79,61,149,0.6)
+--palette-indigo-400-alpha-25: rgba(128,120,255,0.25)
+--palette-cooper-450: #d08a57
+--palette-cooper-500-alpha-20: rgba(200,121,65,0.2)
+--palette-cooper-500-alpha-40: rgba(200,121,65,0.4)
+--palette-collaboration-user-1: #a86515
+--palette-collaboration-user-2: #4c5a76
+--palette-collaboration-user-3: #188732
+--palette-collaboration-user-4: #5c77a2
+--palette-collaboration-user-5: #d222ab
+--palette-collaboration-user-6: #678000
+--palette-collaboration-user-7: #b75c47
+--palette-collaboration-user-8: #9a28f5
+--palette-collaboration-user-9: #854843
+--palette-collaboration-user-10: #3359e8
+--palette-collaboration-user-11: #925fc1
+--palette-collaboration-user-12: #db3240
+--palette-collaboration-user-13: #7b6400
+--palette-collaboration-user-14: #ac4bc9
+--palette-collaboration-user-15: #b3539d
+--palette-cooper-art-pink: #fbc4e6
+--palette-cooper-art-copper: #cd9579
+--palette-cooper-art-violet: #5a12bf
+--palette-success-500-alpha-40: rgba(46,188,93,0.4)
+--palette-danger-500-alpha-40: rgba(238,60,59,0.4)
+--palette-warning-500-alpha-40: rgba(255,175,46,0.4)
+--palette-info-500-alpha-40: rgba(43,127,255,0.4)
+--palette-data-viz-categorical-1: var(--palette-data-viz-violet-2)
+--palette-data-viz-categorical-2: #cfa8d4
+--palette-data-viz-categorical-3: var(--palette-data-viz-indigo-2)
+--palette-data-viz-categorical-4: #d6e1ff
+--palette-data-viz-categorical-5: var(--palette-data-viz-azure-2)
+--palette-data-viz-categorical-6: #92d2ed
+--palette-data-viz-categorical-7: var(--palette-data-viz-teal-2)
+--palette-data-viz-categorical-8: #7dc7bf
+--palette-data-viz-categorical-9: var(--palette-data-viz-terracotta-2)
+--palette-data-viz-categorical-10: #f3c1ac
+--palette-data-viz-categorical-11: var(--palette-data-viz-rose-2)
+--palette-data-viz-categorical-12: #fecad8
+--palette-data-viz-violet-1: #77517c
+--palette-data-viz-violet-2: #885b8f
+--palette-data-viz-violet-3: #976c9e
+--palette-data-viz-violet-4: #a67eac
+--palette-data-viz-violet-5: #b690bb
+--palette-data-viz-violet-6: #c5a2ca
+--palette-data-viz-violet-7: #d5b4da
+--palette-data-viz-violet-8: #e5c7e9
+--palette-data-viz-violet-9: #f5daf9
+--palette-data-viz-indigo-1: #526293
+--palette-data-viz-indigo-2: #5d70ab
+--palette-data-viz-indigo-3: #6d80b8
+--palette-data-viz-indigo-4: #7e90c5
+--palette-data-viz-indigo-5: #8fa0d2
+--palette-data-viz-indigo-6: #a1b1df
+--palette-data-viz-indigo-7: #b2c2ec
+--palette-data-viz-indigo-8: #c5d3fa
+--palette-data-viz-indigo-9: #dae4ff
+--palette-data-viz-azure-1: #1c6680
+--palette-data-viz-azure-2: #147594
+--palette-data-viz-azure-3: #3685a3
+--palette-data-viz-azure-4: #4f96b2
+--palette-data-viz-azure-5: #67a7c1
+--palette-data-viz-azure-6: #7eb8d0
+--palette-data-viz-azure-7: #95c9df
+--palette-data-viz-azure-8: #abdbef
+--palette-data-viz-azure-9: #c2ecfe
+--palette-data-viz-teal-1: #1b6962
+--palette-data-viz-teal-2: #01736b
+--palette-data-viz-teal-3: #2e847c
+--palette-data-viz-teal-4: #49958d
+--palette-data-viz-teal-5: #62a79f
+--palette-data-viz-teal-6: #79b9b1
+--palette-data-viz-teal-7: #91cbc4
+--palette-data-viz-teal-8: #a8ddd7
+--palette-data-viz-teal-9: #c0f0ea
+--palette-data-viz-terracotta-1: #8a4f34
+--palette-data-viz-terracotta-2: #9a5333
+--palette-data-viz-terracotta-3: #a96648
+--palette-data-viz-terracotta-4: #b8795d
+--palette-data-viz-terracotta-5: #c78c72
+--palette-data-viz-terracotta-6: #d69f88
+--palette-data-viz-terracotta-7: #e5b39d
+--palette-data-viz-terracotta-8: #f4c7b4
+--palette-data-viz-terracotta-9: #fedcce
+--palette-data-viz-rose-1: #884e5f
+--palette-data-viz-rose-2: #985368
+--palette-data-viz-rose-3: #a76578
+--palette-data-viz-rose-4: #b67789
+--palette-data-viz-rose-5: #c68a9a
+--palette-data-viz-rose-6: #d59dac
+--palette-data-viz-rose-7: #e4b0be
+--palette-data-viz-rose-8: #f3c4d0
+--palette-data-viz-rose-9: #fedae3
+--palette-data-viz-red-1: #875353
+--palette-data-viz-red-2: #a25a5a
+--palette-data-viz-red-3: #b26868
+--palette-data-viz-red-4: #c27777
+--palette-data-viz-red-5: #d38686
+--palette-data-viz-red-6: #e49695
+--palette-data-viz-red-7: #f5a5a4
+--palette-data-viz-red-8: #ffb9b8
+--palette-data-viz-red-9: #fed2d0
+--palette-data-viz-green-1: #456f4e
+--palette-data-viz-green-2: #458153
+--palette-data-viz-green-3: #549062
+--palette-data-viz-green-4: #63a070
+--palette-data-viz-green-5: #72af7f
+--palette-data-viz-green-6: #81bf8e
+--palette-data-viz-green-7: #91cf9d
+--palette-data-viz-green-8: #a1e0ad
+--palette-data-viz-green-9: #c8e8cd
+--space-0: 0rem
+--space-50: 0.125rem
+--space-100: 0.25rem
+--space-150: 0.375rem
+--space-200: 0.5rem
+--space-250: 0.625rem
+--space-300: 0.75rem
+--space-400: 1rem
+--space-500: 1.25rem
+--space-600: 1.5rem
+--space-700: 2rem
+--space-800: 2.5rem
+--space-900: 3rem
+--space-1000: 4rem
+--space-1100: 5rem
+--size-0: 0px
+--size-0-5: 0.5px
+--size-1: 1px
+--size-2: 2px
+--size-3: 3px
+--size-4: 0.25rem
+--size-6: 0.375rem
+--size-8: 0.5rem
+--size-10: 0.625rem
+--size-11: 0.6875rem
+--size-12: 0.75rem
+--size-14: 0.875rem
+--size-16: 1rem
+--size-18: 1.125rem
+--size-20: 1.25rem
+--size-22: 1.375rem
+--size-24: 1.5rem
+--size-26: 1.625rem
+--size-28: 1.75rem
+--size-32: 2rem
+--size-36: 2.25rem
+--size-40: 2.5rem
+--size-target-min: var(--size-24)
+--size-44: 2.75rem
+--size-48: 3rem
+--size-52: 3.25rem
+--size-56: 3.5rem
+--size-60: 3.75rem
+--size-64: 4rem
+--size-68: 4.25rem
+--size-72: 4.5rem
+--size-76: 4.75rem
+--size-80: 5rem
+--size-1000: 1000px
+--space-inset: var(--space-400) | spacious: var(--space-500) | compact: var(--space-300)
+--space-inset-l: var(--space-500) | spacious: var(--space-600) | compact: var(--space-400)
+--space-table-x: var(--space-400) | spacious: var(--space-500) | compact: var(--space-400)
+--space-stack: var(--space-300) | spacious: var(--space-400) | compact: var(--space-200)
+--space-section: var(--space-700) | spacious: var(--space-800) | compact: var(--space-600)
+--space-inset-nested: var(--space-150) | spacious: var(--space-150) | compact: var(--space-100)
+--font-tracking-minus-06: -0.6px
+--font-tracking-minus-05: -0.5px
+--font-tracking-minus-03: -0.3px
+--font-tracking-minus-02: -0.2px
+--font-tracking-minus-015: -0.15px
+--font-tracking-minus-01: -0.1px
+--font-tracking-0: 0px
+--font-tracking-plus-01: 0.1px
+--font-tracking-plus-02: 0.2px
+--font-tracking-plus-03: 0.3px
+--font-numeric: tabular-nums
+--font-measure: 75ch
+--font-display-l-weight: var(--font-weight-medium)
+--font-display-l-tracking: var(--font-tracking-minus-05)
+--font-display-l: var(--font-display-l-weight) var(--font-size-display-l) var(--font-family-display)
+--font-display-m-weight: var(--font-weight-medium)
+--font-display-m-tracking: var(--font-tracking-minus-05)
+--font-display-m: var(--font-display-m-weight) var(--font-size-display-m) var(--font-family-display)
+--font-display-s-weight: var(--font-weight-medium)
+--font-display-s-tracking: var(--font-tracking-minus-05)
+--font-display-s: var(--font-display-s-weight) var(--font-size-display-s) var(--font-family-display)
+--font-heading-h1-medium-weight: var(--font-weight-medium)
+--font-heading-h1-medium-tracking: var(--font-tracking-minus-03)
+--font-heading-h1-medium: var(--font-heading-h1-medium-weight) var(--font-size-h1) var(--font-family-text)
+--font-heading-h2-medium-weight: var(--font-weight-medium)
+--font-heading-h2-medium-tracking: var(--font-tracking-minus-02)
+--font-heading-h2-medium: var(--font-heading-h2-medium-weight) var(--font-size-h2) var(--font-family-text)
+--font-heading-h3-medium-weight: var(--font-weight-medium)
+--font-heading-h3-medium-tracking: var(--font-tracking-minus-01)
+--font-heading-h3-medium: var(--font-heading-h3-medium-weight) var(--font-size-h3) var(--font-family-text)
+--font-heading-h4-semibold-weight: var(--font-weight-semibold)
+--font-heading-h4-semibold-tracking: var(--font-tracking-0)
+--font-heading-h4-semibold: var(--font-heading-h4-semibold-weight) var(--font-size-l) var(--font-family-text)
+--font-body-l-regular-weight: var(--font-weight-regular)
+--font-body-l-regular-tracking: var(--font-tracking-minus-01)
+--font-body-l-regular: var(--font-body-l-regular-weight) var(--font-size-l) var(--font-family-text)
+--font-body-m-regular-weight: var(--font-weight-regular)
+--font-body-m-regular-tracking: var(--font-tracking-0)
+--font-body-m-regular: var(--font-body-m-regular-weight) var(--font-size-m) var(--font-family-text)
+--font-body-s-regular-weight: var(--font-weight-regular)
+--font-body-s-regular-tracking: var(--font-tracking-plus-01)
+--font-body-s-regular: var(--font-body-s-regular-weight) var(--font-size-s) var(--font-family-text)
+--font-label-l-medium-weight: var(--font-weight-medium)
+--font-label-l-medium-tracking: var(--font-tracking-minus-015)
+--font-label-l-medium: var(--font-label-l-medium-weight) var(--font-size-l) var(--font-family-text)
+--font-label-m-medium-weight: var(--font-weight-medium)
+--font-label-m-medium-tracking: var(--font-tracking-0)
+--font-label-m-medium: var(--font-label-m-medium-weight) var(--font-size-m) var(--font-family-text)
+--font-label-s-medium-weight: var(--font-weight-medium)
+--font-label-s-medium-tracking: var(--font-tracking-plus-01)
+--font-label-s-medium: var(--font-label-s-medium-weight) var(--font-size-s) var(--font-family-text)
+--font-code-m-regular-weight: var(--font-weight-regular)
+--font-code-m-regular-tracking: var(--font-tracking-0)
+--font-code-m-regular: var(--font-code-m-regular-weight) var(--font-size-m) var(--font-family-mono)
+--font-code-m-medium-weight: var(--font-weight-medium)
+--font-code-m-medium-tracking: var(--font-tracking-0)
+--font-code-m-medium: var(--font-code-m-medium-weight) var(--font-size-m) var(--font-family-mono)
+--font-code-s-regular-weight: var(--font-weight-regular)
+--font-code-s-regular-tracking: var(--font-tracking-0)
+--font-code-s-regular: var(--font-code-s-regular-weight) var(--font-size-s) var(--font-family-mono)
+
+# Text-style classes (Figma text styles) and effect classes
+.t-display-l
+.t-display-m
+.t-display-s
+.t-display
+.t-heading-h1-medium
+.t-heading-h2-medium
+.t-heading-h3-medium
+.t-heading-h4-semibold
+.t-body-l-regular
+.t-body-m-regular
+.t-body-s-regular
+.t-label-l-medium
+.t-label-m-medium
+.t-code-m-regular
+.t-code-m-medium
+.t-code-s-regular
+.t-numeric
+.t-measure
+.t-truncate
+.t-code-regular
+.t-code-medium
+.t-label-m-semibold
+.t-label-s-medium
+.t-label-s-upper
+.t-label-l-semibold
+.t-body-l-medium
+.t-caption-regular-upper
+.t-caption-semibold-upper
+.t-body-m-medium
+.t-heading-h3-uppercase
+.t-heading-h4-medium
+.t-heading-h4-upper
+.t-label-l-upper
+.fx-blur-light
+.fx-blur-medium
+.fx-blur-strong
+.fx-cooper-fab-shadow
+.fx-map-highlight-resolved
+.fx-map-highlight-critical
+.fx-map-highlight-moderate
+.fx-map-highlight-cooper
+.fx-map-highlight-evaluated
+.fx-map-highlight-grey
+
+# Deprecated names (still work until 3.0; use the name after the arrow)
+--surface-primary → --color-surface-primary
+--surface-secondary-alpha → --color-surface-secondary
+--surface-tertiary-alpha → --color-surface-tertiary
+--surface-primary-alpha → --color-surface-overlay
+--surface-primary-inverse → --color-surface-primary-inverse
+--surface-primary-inverse-alpha → --color-surface-overlay-inverse
+--background-elevation-1-primary-base → --color-surface-elevation-1
+--background-elevation-1-secondary → --color-background-neutral-soft
+--background-elevation-1-tertiary → --color-background-neutral
+--text-primary → --color-text
+--text-secondary → --color-text-soft
+--text-tertiary → --color-text-softer
+--text-disabled → --color-text-disabled
+--text-focus → --color-text-focus
+--text-accent-cooper → --color-cooper-text
+--text-accent-purple → --color-text-accent-purple
+--text-primary-inverse → --color-text-inverse
+--text-secondary-inverse → --color-text-soft-inverse
+--text-tertiary-inverse → --color-text-softer-inverse
+--text-disabled-inverse → --color-text-disabled-inverse
+--text-info → --color-text-info
+--text-success → --color-text-success
+--text-danger → --color-text-danger
+--text-warning → --color-text-warning
+--text-on-solid → --color-text-on-solid
+--text-on-solid-secondary → --color-text-on-solid-soft
+--text-on-solid-dark → --color-text-on-solid-dark
+--icon-primary → --color-icon
+--icon-secondary → --color-icon-soft
+--icon-tertiary → --color-icon-softer
+--icon-disabled → --color-icon-disabled
+--icon-focus → --color-icon-focus
+--icon-accent-cooper → --color-cooper-icon
+--icon-accent-purple → --color-icon-accent-purple
+--icon-primary-inverse → --color-icon-inverse
+--icon-secondary-inverse → --color-icon-soft-inverse
+--icon-tertiary-inverse → --color-icon-softer-inverse
+--icon-disabled-inverse → --color-icon-disabled-inverse
+--icon-info → --color-icon-info
+--icon-success → --color-icon-success
+--icon-danger → --color-icon-danger
+--icon-warning → --color-icon-warning
+--border-base → --color-border-soft
+--border-medium → --color-border
+--border-strong → --color-border-strong
+--border-base-inverse → --color-border-soft-inverse
+--border-medium-inverse → --color-border-inverse
+--border-strong-inverse → --color-border-strong-inverse
+--border-white → --color-border-on-solid
+--border-black → --color-border-on-solid-dark
+--border-accent-cooper → --color-cooper-border
+--border-accent-purple → --color-border-accent-purple
+--border-info → --color-border-info
+--border-blue → --color-border-accent-blue
+--border-success → --color-border-success
+--border-danger → --color-border-danger
+--border-warning → --color-border-warning
+--border-grey → --color-border-accent-grey
+--border-selected → --color-border-selected
+--focus-focus-inner → --color-focus-inner
+--focus-focus-outer → --color-focus-outer
+--background-elevation-2-primary-base → --color-surface-elevation-2
+--background-elevation-2-secondary → --color-background-neutral-soft
+--background-elevation-2-tertiary → --color-background-neutral
+--background-elevation-3-primary-base → --color-surface-elevation-3
+--background-elevation-3-secondary → --color-background-neutral-soft
+--background-elevation-3-tertiary → --color-background-neutral
+--background-solid-black → --color-background-accent-black-strong
+--background-solid-white → --color-background-accent-white-strong
+--background-solid-accent-cooper → --color-cooper-background-strong
+--background-solid-accent-purple → --color-background-accent-purple-strong
+--background-solid-blue → --color-background-accent-blue-strong
+--background-solid-dark-blue → --color-background-accent-dark-blue-strong
+--background-solid-dark-purple → --color-background-accent-dark-purple-strong
+--background-solid-dark-green → --color-background-accent-dark-green-strong
+--background-solid-dark-orange → --color-background-accent-dark-red-strong
+--background-solid-dark-pink → --color-background-accent-dark-pink-strong
+--element-button-primary-fill-default → --color-background-neutral-stronger
+--element-button-primary-fill-hover → --color-background-neutral-stronger-hover
+--element-button-primary-fill-pressed → --color-background-neutral-stronger-pressed
+--element-button-primary-fill-disabled → --color-background-neutral-soft
+--element-button-primary-border-default → --color-border-soft
+--element-button-primary-border-hover → --color-border-soft
+--element-button-primary-border-pressed → --color-border-soft
+--element-button-primary-border-disabled → --color-border-transparent
+--element-button-secondary-fill-default → --color-background-neutral-soft
+--element-button-secondary-fill-hover → --color-state-hover
+--element-button-secondary-fill-pressed → --color-state-pressed
+--element-button-secondary-fill-disabled → --color-background-neutral-softer
+--element-button-secondary-border-default → --color-border-soft
+--element-button-secondary-border-hover → --color-border-strong
+--element-button-secondary-border-pressed → --color-border-soft
+--element-button-secondary-border-disabled → --color-border-softer
+--element-button-tertiary-fill-default → --color-background-neutral-soft-inverse
+--element-button-tertiary-fill-hover → --color-state-hover
+--element-button-tertiary-fill-pressed → --color-state-pressed
+--element-button-tertiary-fill-disabled → --color-background-neutral-softer-inverse
+--element-button-tertiary-border-default → --color-border
+--element-button-tertiary-border-hover → --color-border-strong
+--element-button-tertiary-border-pressed → --color-border-soft
+--element-button-tertiary-border-disabled → --color-border
+--element-button-negative-fill-default → --color-background-danger-strong
+--element-button-negative-fill-hover → --color-background-danger-strong-hover
+--element-button-negative-fill-pressed → --color-background-danger-strong-pressed
+--element-button-negative-fill-disabled → --color-background-danger-strong-disabled
+--element-button-negative-border-default → --color-border-transparent
+--element-button-negative-border-hover → --color-border-transparent
+--element-button-negative-border-pressed → --color-border-transparent
+--element-button-negative-border-disabled → --color-border-transparent
+--element-input-fill-default → --color-background-input
+--element-input-fill-hover → --color-background-input
+--element-input-fill-typing → --color-background-input
+--element-input-fill-disabled → --color-background-neutral-softer
+--element-input-fill-danger → --color-background-input
+--element-input-border-default → --color-border-input
+--element-input-border-hover → --color-border-input-hover
+--element-input-border-typing → --color-border-input-focus
+--element-input-border-disabled → --color-border-input-disabled
+--element-input-border-danger → --color-border-danger
+--collaboration-user-1 → --color-collaboration-user-1
+--collaboration-user-2 → --color-collaboration-user-2
+--collaboration-user-3 → --color-collaboration-user-3
+--collaboration-user-4 → --color-collaboration-user-4
+--collaboration-user-5 → --color-collaboration-user-5
+--collaboration-user-6 → --color-collaboration-user-6
+--collaboration-user-7 → --color-collaboration-user-7
+--collaboration-user-8 → --color-collaboration-user-8
+--collaboration-user-9 → --color-collaboration-user-9
+--collaboration-user-10 → --color-collaboration-user-10
+--collaboration-user-11 → --color-collaboration-user-11
+--collaboration-user-12 → --color-collaboration-user-12
+--collaboration-user-13 → --color-collaboration-user-13
+--collaboration-user-14 → --color-collaboration-user-14
+--collaboration-user-15 → --color-collaboration-user-15
+--collaboration-user-16 → --color-collaboration-user-16
+--element-search-border-default → --color-border-input
+--element-search-border-hover → --color-border-input-hover
+--element-search-border-typing → --color-border-strong
+--element-search-border-disabled → --color-border-input-disabled
+--element-cooper-icon-white-1000 → --color-cooper-logo
+--element-cooper-icon-white-500 → --color-cooper-logo-soft
+--element-cooper-icon-white-100 → --color-cooper-logo-softer
+--element-cooper-insight-fill-strong → --color-cooper-insight-strong
+--element-cooper-insight-fill-base → --color-cooper-insight
+--element-cooper-insight-fill-inverse → --color-cooper-insight-inverse
+--element-header-item-fill-default → --color-background-transparent
+--element-header-item-fill-hover → --color-state-hover
+--element-header-item-fill-pressed → --color-state-pressed
+--element-header-item-fill-active → --color-state-selected
+--element-header-item-fill-disabled → --color-background-transparent
+--element-breadcrumb-border-default → --color-border-soft
+--element-breadcrumb-border-hover → --color-border-strong
+--element-breadcrumb-border-pressed → --color-border
+--element-breadcrumb-border-disabled → --color-border-softer
+--element-dropdown-fill-default → --color-background-neutral-soft
+--element-dropdown-fill-hover → --color-state-hover
+--element-dropdown-fill-active → --color-background-neutral
+--element-dropdown-fill-disabled → --color-background-neutral-softer
+--element-toggle-off-fill-default → --color-background-neutral-soft
+--element-toggle-off-fill-hover → --color-state-hover
+--element-toggle-off-fill-pressed → --color-state-pressed
+--element-toggle-off-fill-disabled → --color-background-neutral-softer
+--element-checkbox-off-border-default → --color-border-control
+--element-checkbox-off-border-hover → --color-border-control-hover
+--element-checkbox-off-border-pressed → --color-border-control-pressed
+--element-checkbox-off-border-disabled → --color-border-soft
+--element-checkbox-on-fill-default → --color-background-neutral-stronger
+--element-checkbox-on-fill-hover → --color-background-neutral-stronger-hover
+--element-checkbox-on-fill-pressed → --color-background-neutral-stronger-pressed
+--element-checkbox-on-fill-disabled → --color-background-neutral-soft
+--element-toggle-off-border-default → --color-border-soft
+--element-toggle-off-border-hover → --color-border-strong
+--element-toggle-off-border-pressed → --color-border-soft
+--element-toggle-off-border-disabled → --color-border-softer
+--element-toggle-on-fill-default → --color-background-neutral-stronger
+--element-toggle-on-fill-hover → --color-background-neutral-stronger-hover
+--element-toggle-on-fill-pressed → --color-background-neutral-stronger-pressed
+--element-toggle-on-fill-disabled → --color-background-neutral-soft
+--element-radiobutton-off-border-default → --color-border-control
+--element-radiobutton-off-border-hover → --color-border-control-hover
+--element-radiobutton-off-border-pressed → --color-border-control-pressed
+--element-radiobutton-off-border-disabled → --color-border-soft
+--element-radiobutton-on-fill-default → --color-background-neutral-stronger
+--element-radiobutton-on-fill-hover → --color-background-neutral-stronger-hover
+--element-radiobutton-on-fill-pressed → --color-background-neutral-stronger-pressed
+--element-radiobutton-on-fill-disabled → --color-background-neutral-soft
+--element-radiobutton-on-border-default → --color-border-selected
+--element-radiobutton-on-border-hover → --color-border-selected-hover
+--element-radiobutton-on-border-pressed → --color-border-selected-pressed
+--element-radiobutton-on-border-disabled → --color-border-soft
+--background-color-alpha-blue-base → --color-background-info-soft
+--background-color-alpha-blue-strong → --color-background-info
+--background-color-alpha-cooper-base → --color-cooper-background-soft
+--background-color-alpha-cooper-strong → --color-cooper-background
+--background-color-alpha-purple-base → --color-background-accent-purple-soft
+--background-color-alpha-purple-strong → --color-background-accent-purple
+--background-color-alpha-black-base → --color-background-accent-black-soft
+--background-color-alpha-black-strong → --color-background-accent-black
+--background-color-alpha-white-base → --color-background-accent-white-soft
+--background-color-alpha-white-strong → --color-background-accent-white
+--background-color-alpha-red-base → --color-background-danger-soft
+--background-color-alpha-green-base → --color-background-success-soft
+--background-color-alpha-warning-base → --color-background-warning-soft
+--background-system-info → --color-background-info-strong
+--background-system-success → --color-background-success-strong
+--background-system-danger → --color-background-danger-strong
+--background-system-warning → --color-background-warning-strong
+--overlay-element-light → --color-overlay-element
+--overlay-screen-medium → --color-overlay-screen
+--overlay-screen-strong → --color-overlay-screen-strong
+--element-button-ghost-fill-default → --color-background-transparent
+--element-button-ghost-fill-hover → --color-state-hover
+--element-button-ghost-fill-pressed → --color-state-pressed
+--element-button-ghost-fill-disabled → --color-background-transparent
+--element-button-ghost-border-default → --color-border-transparent
+--element-button-ghost-border-hover → --color-border-transparent
+--element-button-ghost-border-pressed → --color-border-transparent
+--element-button-ghost-border-disabled → --color-border-transparent
+--background-canvas-primary → --color-surface-canvas
+--element-button-circular-fill-default → --color-background-neutral-strong
+--element-button-circular-fill-hover → --color-background-neutral-strong-hover
+--element-button-circular-fill-pressed → --color-state-pressed
+--element-button-circular-fill-disabled → --color-background-neutral-soft
+--element-button-circular-border-default → --color-border-soft
+--element-button-circular-border-hover → --color-border-strong
+--element-button-circular-border-pressed → --color-border-soft
+--element-button-circular-border-disabled → --color-border-softer
+--element-chips-off-fill-default → --color-background-neutral-soft
+--element-chips-off-fill-hover → --color-state-hover
+--element-chips-off-fill-pressed → --color-state-pressed
+--element-chips-off-fill-disabled → --color-background-neutral-soft
+--element-chips-off-border-default → --color-border-soft
+--element-chips-off-border-hover → --color-border-strong
+--element-chips-off-border-pressed → --color-border-soft
+--element-chips-off-border-disabled → --color-border-softer
+--element-chips-on-fill-default → --color-background-neutral-stronger
+--element-chips-on-fill-hover → --color-background-neutral-stronger-hover
+--element-chips-on-fill-pressed → --color-background-neutral-stronger-pressed
+--element-chips-on-fill-disabled → --color-background-neutral-soft
+--element-segmented-control-off-fill-default → --color-background-transparent
+--element-segmented-control-off-fill-hover → --color-state-hover
+--element-segmented-control-off-fill-pressed → --color-state-pressed
+--element-segmented-control-off-fill-disabled → --color-background-transparent
+--element-segmented-control-on-fill-default → --color-background-neutral
+--element-segmented-control-on-fill-hover → --color-state-hover
+--element-segmented-control-on-fill-pressed → --color-state-pressed
+--element-segmented-control-on-fill-disabled → --color-background-transparent
+--element-segmented-control-on-border-default → --color-border-soft
+--element-segmented-control-on-border-hover → --color-border
+--element-segmented-control-on-border-pressed → --color-border-softer
+--element-segmented-control-on-border-disabled → --color-border-soft
+--element-button-draw-bar-fill-default → --color-background-transparent
+--element-button-draw-bar-fill-hover → --color-state-hover
+--element-button-draw-bar-fill-pressed → --color-state-pressed
+--element-button-draw-bar-fill-disabled → --color-background-transparent
+--element-map-pin-fill-default → --color-icon-softer
+--element-map-pin-fill-success → --color-icon-success
+--element-map-pin-fill-error → --color-icon-danger
+--element-map-pin-fill-warning → --color-icon-warning
+--element-map-pin-fill-info → --color-background-info-strong
+--element-map-pin-border-default → --color-icon-softer
+--element-map-pin-border-error → --color-icon-danger
+--element-map-pin-border-warning → --color-icon-warning
+--element-map-pin-border-active → --color-border-selected-soft
+--element-map-pin-overlay-error → --color-background-danger-soft
+--element-map-pin-overlay-warning → --color-background-warning-soft
+--element-segmented-control-container-fill → --color-background-track
+--element-cooper-glow-center → --color-cooper-glow-center
+--element-cooper-glow-edge → --color-cooper-glow-edge
+--element-cooper-speaking-center → --color-cooper-speaking-center
+--element-cooper-speaking-edge → --color-cooper-speaking-edge
+--element-cooper-button-fill → --color-cooper-button-fill
+--element-cooper-button-fill-pressed → --color-cooper-button-fill-pressed
+--element-cooper-button-glow → --color-cooper-button-glow
+--element-cooper-button-glow-hover → --color-cooper-button-glow-hover
+--element-cooper-button-glow-pressed → --color-cooper-button-glow-pressed
+--element-cooper-button-glow-edge → --color-cooper-button-glow-edge
+--element-cooper-button-rim → --color-cooper-button-rim
+--element-cooper-button-rim-center → --color-cooper-button-rim-center
+--element-cooper-highlight-purple-strong → --color-cooper-highlight-purple
+--element-cooper-highlight-purple-base → --color-cooper-highlight-purple-strong
+--element-cooper-highlight-edge → --color-cooper-highlight-edge
+--element-status-fade-danger → --color-background-transparent
+--element-status-fade-warning → --color-background-transparent
+--element-status-fade-success → --color-background-transparent
+--element-status-fade-cooper → --color-background-transparent
+--element-status-fade-purple → --color-background-transparent
+--element-status-fade-grey → --color-background-transparent
+--element-status-grey-band-start → --color-background-transparent
+--element-status-grey-band-light → --color-background-accent-white-strong
+--element-button-circular-hover-ring → --color-border-selected
+--data-viz-rose-data-1 → --color-data-viz-sequential-violet-9
+--data-viz-rose-data-2 → --color-data-viz-sequential-violet-7
+--data-viz-rose-data-3 → --color-data-viz-sequential-violet-6
+--data-viz-rose-data-4 → --color-data-viz-sequential-violet-4
+--data-viz-rose-data-5 → --color-data-viz-sequential-violet-2
+--data-viz-rose-data-6 → --color-data-viz-sequential-violet-1
+--data-viz-rose-data-7 → --color-data-viz-sequential-violet-1
+--data-viz-rose-data-8 → --color-data-viz-sequential-violet-1
+--data-viz-rose-data-9 → --color-data-viz-sequential-violet-1
+--data-viz-rose-data-10 → --color-data-viz-sequential-violet-1
+--data-viz-muted-purple-data-1 → --color-data-viz-sequential-violet-8
+--data-viz-muted-purple-data-2 → --color-data-viz-sequential-violet-6
+--data-viz-muted-purple-data-3 → --color-data-viz-sequential-violet-4
+--data-viz-muted-purple-data-4 → --color-data-viz-sequential-indigo-1
+--data-viz-muted-purple-data-5 → --color-data-viz-sequential-violet-1
+--data-viz-muted-purple-data-6 → --color-data-viz-sequential-violet-1
+--data-viz-muted-purple-data-7 → --color-data-viz-sequential-violet-1
+--data-viz-muted-purple-data-8 → --color-data-viz-sequential-azure-1
+--data-viz-muted-purple-data-9 → --color-data-viz-sequential-azure-1
+--data-viz-muted-purple-data-10 → --color-data-viz-sequential-azure-1
+--data-viz-teal-data-1 → --color-data-viz-sequential-teal-9
+--data-viz-teal-data-2 → --color-data-viz-sequential-teal-7
+--data-viz-teal-data-3 → --color-data-viz-sequential-teal-5
+--data-viz-teal-data-4 → --color-data-viz-sequential-teal-4
+--data-viz-teal-data-5 → --color-data-viz-sequential-teal-3
+--data-viz-teal-data-6 → --color-data-viz-sequential-teal-1
+--data-viz-teal-data-7 → --color-data-viz-sequential-teal-1
+--data-viz-teal-data-8 → --color-data-viz-sequential-teal-1
+--data-viz-teal-data-9 → --color-data-viz-sequential-teal-1
+--data-viz-teal-data-10 → --color-data-viz-sequential-teal-1
+--data-viz-steel-blue-data-1 → --color-data-viz-sequential-indigo-9
+--data-viz-steel-blue-data-2 → --color-data-viz-sequential-indigo-6
+--data-viz-steel-blue-data-3 → --color-data-viz-sequential-indigo-3
+--data-viz-steel-blue-data-4 → --color-data-viz-sequential-indigo-1
+--data-viz-steel-blue-data-5 → --color-data-viz-sequential-azure-1
+--data-viz-steel-blue-data-6 → --color-data-viz-sequential-azure-1
+--data-viz-steel-blue-data-7 → --color-data-viz-sequential-azure-1
+--data-viz-steel-blue-data-8 → --color-data-viz-sequential-azure-1
+--data-viz-steel-blue-data-9 → --color-data-viz-sequential-teal-1
+--data-viz-steel-blue-data-10 → --color-data-viz-sequential-teal-1
+--data-viz-deep-green-data-1 → --color-data-viz-sequential-green-9
+--data-viz-deep-green-data-2 → --color-data-viz-sequential-green-6
+--data-viz-deep-green-data-3 → --color-data-viz-sequential-green-5
+--data-viz-deep-green-data-4 → --color-data-viz-sequential-green-3
+--data-viz-deep-green-data-5 → --color-data-viz-sequential-green-2
+--data-viz-deep-green-data-6 → --color-data-viz-sequential-green-2
+--data-viz-deep-green-data-7 → --color-data-viz-sequential-green-1
+--data-viz-deep-green-data-8 → --color-data-viz-sequential-green-1
+--data-viz-deep-green-data-9 → --color-data-viz-sequential-green-1
+--data-viz-deep-green-data-10 → --color-data-viz-sequential-green-1
+--data-viz-alert-data-1 → --color-data-viz-sequential-red-9
+--data-viz-alert-data-2 → --color-data-viz-sequential-red-8
+--data-viz-alert-data-3 → --color-data-viz-sequential-red-6
+--data-viz-alert-data-4 → --color-data-viz-sequential-red-5
+--data-viz-alert-data-5 → --color-data-viz-sequential-red-4
+--data-viz-alert-data-6 → --color-data-viz-sequential-red-2
+--data-viz-alert-data-7 → --color-data-viz-sequential-red-1
+--data-viz-alert-data-8 → --color-data-viz-sequential-red-1
+--data-viz-alert-data-9 → --color-data-viz-sequential-red-1
+--data-viz-alert-data-10 → --color-data-viz-sequential-red-1
+--data-viz-violet-data-1 → --color-data-viz-sequential-violet-8
+--data-viz-violet-data-2 → --color-data-viz-sequential-violet-6
+--data-viz-violet-data-3 → --color-data-viz-sequential-violet-4
+--data-viz-violet-data-4 → --color-data-viz-sequential-violet-3
+--data-viz-violet-data-5 → --color-data-viz-sequential-violet-2
+--data-viz-violet-data-6 → --color-data-viz-sequential-violet-2
+--data-viz-violet-data-7 → --color-data-viz-sequential-violet-1
+--data-viz-violet-data-8 → --color-data-viz-sequential-violet-1
+--data-viz-violet-data-9 → --color-data-viz-sequential-violet-1
+--data-viz-violet-data-10 → --color-data-viz-sequential-violet-1
+--data-viz-cyan-data-1 → --color-data-viz-sequential-teal-9
+--data-viz-cyan-data-2 → --color-data-viz-sequential-teal-8
+--data-viz-cyan-data-3 → --color-data-viz-sequential-teal-7
+--data-viz-cyan-data-4 → --color-data-viz-sequential-teal-7
+--data-viz-cyan-data-5 → --color-data-viz-sequential-azure-5
+--data-viz-cyan-data-6 → --color-data-viz-sequential-azure-3
+--data-viz-cyan-data-7 → --color-data-viz-sequential-azure-1
+--data-viz-cyan-data-8 → --color-data-viz-sequential-teal-1
+--data-viz-cyan-data-9 → --color-data-viz-sequential-teal-1
+--data-viz-cyan-data-10 → --color-data-viz-sequential-teal-1
+--shadow-elevation-1 → --color-shadow-elevation-1
+--shadow-elevation-2 → --color-shadow-elevation-2
+--shadow-elevation-3 → --color-shadow-elevation-3
+--shadow-floating → --color-shadow-floating
+--shadow-card-rest (deprecated, no replacement; removed in 3.0)
+--shadow-card-hover (deprecated, no replacement; removed in 3.0)
+--background-page → --color-surface-page
+--element-cooper-fab-rim → --color-cooper-fab-rim
+--element-cooper-fab-shadow → --color-cooper-fab-shadow
+--element-card-state-fill-default → --color-surface-raised
+--element-card-state-fill-hover → --color-surface-raised-hover
+--element-card-state-fill-pressed → --color-surface-raised-pressed
+--element-card-state-fill-focus → --color-surface-raised
+--element-card-state-fill-selected → --color-surface-raised
+--element-card-state-fill-drag → --color-surface-raised-hover
+--element-card-state-fill-disabled → --color-background-neutral-softer
+--element-card-state-border-default → --color-border-soft
+--element-card-state-border-hover → --color-border
+--element-card-state-border-pressed → --color-border
+--element-card-state-border-selected → --color-border-strong
+--element-card-state-border-drag → --color-border-strong
+--element-card-state-border-disabled → --color-border-soft
+--element-counter-fill → --color-background-neutral-soft
+--element-badge-neutral-fill → --color-background-neutral-soft
+--element-table-row-fill → --color-surface-row
+--element-prompt-button-fill → --color-surface-raised
+--element-text-area-fill-typing → --color-background-input
+--element-text-area-border-default → --color-border-input
+--element-status-grey-center → --color-background-accent-grey-strong
+--element-status-tint-success → --color-background-accent-dark-green-strong
+--element-status-tint-warning → --color-background-accent-dark-amber-strong
+--data-viz-neutral → --color-data-viz-neutral
+--data-viz-reference → --color-data-viz-reference
+--data-viz-target → --color-data-viz-target
+--data-viz-band → --color-data-viz-band
+--data-viz-baseline → --color-data-viz-baseline
+--data-viz-data-1 → --color-data-viz-sequential-terracotta-2
+--data-viz-data-2 → --color-data-viz-sequential-terracotta-3
+--data-viz-data-3 → --color-data-viz-sequential-green-1
+--data-viz-data-4 → --color-data-viz-sequential-indigo-1
+--data-viz-data-5 → --color-data-viz-sequential-indigo-1
+--data-viz-data-6 → --color-data-viz-sequential-azure-3
+--data-viz-data-7 → --color-data-viz-sequential-terracotta-1
+--data-viz-data-8 → --color-data-viz-sequential-violet-1
+--data-viz-data-9 → --color-data-viz-other
+--data-viz-data-10 → --color-data-viz-other
+--color-background-size-option-on → --color-background-size-option-selected
+--size-ruler-master-0 → --size-0
+--size-ruler-master-0-5 → --size-0-5
+--size-ruler-master-1 → --size-1
+--size-ruler-master-2 → --size-2
+--size-ruler-master-3 → --size-3
+--size-ruler-master-4 → --size-4
+--size-ruler-master-6 → --size-6
+--size-ruler-master-8 → --size-8
+--size-ruler-master-10 → --size-10
+--size-ruler-master-11 → --size-11
+--size-ruler-master-12 → --size-12
+--size-ruler-master-14 → --size-14
+--size-ruler-master-16 → --size-16
+--size-ruler-master-18 → --size-18
+--size-ruler-master-20 → --size-20
+--size-ruler-master-22 → --size-22
+--size-ruler-master-24 → --size-24
+--size-ruler-master-26 → --size-26
+--size-ruler-master-28 → --size-28
+--size-ruler-master-32 → --size-32
+--size-ruler-master-36 → --size-36
+--size-ruler-master-40 → --size-40
+--size-ruler-master-44 → --size-44
+--size-ruler-master-48 → --size-48
+--size-ruler-master-52 → --size-52
+--size-ruler-master-56 → --size-56
+--size-ruler-master-60 → --size-60
+--size-ruler-master-64 → --size-64
+--size-ruler-master-68 → --size-68
+--size-ruler-master-72 → --size-72
+--size-ruler-master-76 → --size-76
+--size-ruler-master-80 → --size-80
+--size-ruler-master-1000 → --size-1000
+--border-widths-border-0 → --border-width-0
+--border-widths-border-100 → --border-width-100
+--border-widths-border-150 (deprecated, no replacement; removed in 3.0)
+--border-widths-border-200 → --border-width-200
+--border-widths-border-300 → --border-width-300
+--border-widths-border-400 → --border-width-400
+--radius-radius-0 → --radius-0
+--radius-radius-100 → --radius-100
+--radius-radius-150 (deprecated, no replacement; removed in 3.0)
+--radius-radius-200 → --radius-200
+--radius-radius-300 → --radius-300
+--radius-radius-full → --radius-full
+--z-index-z-base → --z-index-base
+--z-index-z-sticky → --z-index-sticky
+--z-index-z-panels → --z-index-panels
+--z-index-z-floating → --z-index-floating
+--z-index-z-popover → --z-index-popover
+--z-index-z-selection-overlay → --z-index-selection-overlay
+--z-index-z-modal-overlay → --z-index-modal-overlay
+--z-index-z-modal → --z-index-modal
+--z-index-z-toast → --z-index-toast
+--z-index-z-max → --z-index-max
+--font-weight-font-weight-regular → --font-weight-regular
+--font-weight-font-weight-medium → --font-weight-medium
+--font-weight-font-weight-semibold → --font-weight-semibold
+--letter-spacing-letter-spacing--06 → --font-tracking-minus-06
+--letter-spacing-letter-spacing--05 → --font-tracking-minus-05
+--letter-spacing-letter-spacing--03 → --font-tracking-minus-03
+--letter-spacing-letter-spacing--02 → --font-tracking-minus-02
+--letter-spacing-letter-spacing--015 → --font-tracking-minus-015
+--letter-spacing-letter-spacing--01 → --font-tracking-minus-01
+--letter-spacing-letter-spacing-0 → --font-tracking-0
+--letter-spacing-letter-spacing-01 → --font-tracking-plus-01
+--letter-spacing-letter-spacing-02 → --font-tracking-plus-02
+--letter-spacing-letter-spacing-03 → --font-tracking-plus-03
+--type-s → --font-size-s
+--type-m → --font-size-m
+--type-l → --font-size-l
+--type-h3 → --font-size-h3
+--type-h2 → --font-size-h2
+--type-h1 → --font-size-h1
+--type-display-s → --font-size-display-s
+--type-display-m → --font-size-display-m
+--type-display-l → --font-size-display-l
+--type-caption → --font-size-s
+--font-size-caption → --font-size-s
+--control-h-s → --size-control-s
+--control-h-m → --size-control-m
+--control-h-l → --size-control-l
+--tab-h-m → --size-tab-m
+--tab-h-l → --size-tab-l
+--nav-row-h → --size-nav-row
+--table-row-h → --size-table-row
+--table-header-h → --size-table-header
+--badge-h-s → --size-badge-s
+--badge-h-m → --size-badge-m
+--badge-h-l → --size-badge-l
+--target-min → --size-target-min
+--layout-side-panel-width → --layout-panel-width
+--layout-side-panel-collapsed-width → --layout-panel-width-collapsed
+--overlay-width-m → --layout-modal-width-m
+--overlay-width-l → --layout-modal-width-l
+--overlay-width-s → --layout-popover-width
+--text-display-l → --font-display-l
+--text-display-l-tracking → --font-display-l-tracking
+--text-display-l-weight → --font-display-l-weight
+--text-display-m → --font-display-m
+--text-display-m-tracking → --font-display-m-tracking
+--text-display-m-weight → --font-display-m-weight
+--text-display-s → --font-display-s
+--text-display-s-tracking → --font-display-s-tracking
+--text-display-s-weight → --font-display-s-weight
+--text-heading-h1-medium → --font-heading-h1-medium
+--text-heading-h1-medium-tracking → --font-heading-h1-medium-tracking
+--text-heading-h1-medium-weight → --font-heading-h1-medium-weight
+--text-heading-h2-medium → --font-heading-h2-medium
+--text-heading-h2-medium-tracking → --font-heading-h2-medium-tracking
+--text-heading-h2-medium-weight → --font-heading-h2-medium-weight
+--text-heading-h3-medium → --font-heading-h3-medium
+--text-heading-h3-medium-tracking → --font-heading-h3-medium-tracking
+--text-heading-h3-medium-weight → --font-heading-h3-medium-weight
+--text-heading-h4-semibold → --font-heading-h4-semibold
+--text-heading-h4-semibold-tracking → --font-heading-h4-semibold-tracking
+--text-heading-h4-semibold-weight → --font-heading-h4-semibold-weight
+--text-body-l-regular → --font-body-l-regular
+--text-body-l-regular-tracking → --font-body-l-regular-tracking
+--text-body-l-regular-weight → --font-body-l-regular-weight
+--text-body-m-regular → --font-body-m-regular
+--text-body-m-regular-tracking → --font-body-m-regular-tracking
+--text-body-m-regular-weight → --font-body-m-regular-weight
+--text-body-s-regular → --font-body-s-regular
+--text-body-s-regular-tracking → --font-body-s-regular-tracking
+--text-body-s-regular-weight → --font-body-s-regular-weight
+--text-label-l-medium → --font-label-l-medium
+--text-label-l-medium-tracking → --font-label-l-medium-tracking
+--text-label-l-medium-weight → --font-label-l-medium-weight
+--text-label-m-medium → --font-label-m-medium
+--text-label-m-medium-tracking → --font-label-m-medium-tracking
+--text-label-m-medium-weight → --font-label-m-medium-weight
+--text-code-m-regular → --font-code-m-regular
+--text-code-m-regular-tracking → --font-code-m-regular-tracking
+--text-code-m-regular-weight → --font-code-m-regular-weight
+--text-code-m-medium → --font-code-m-medium
+--text-code-m-medium-tracking → --font-code-m-medium-tracking
+--text-code-m-medium-weight → --font-code-m-medium-weight
+--text-code-s-regular → --font-code-s-regular
+--text-code-s-regular-tracking → --font-code-s-regular-tracking
+--text-code-s-regular-weight → --font-code-s-regular-weight
+--text-numeric → --font-numeric
+--text-measure → --font-measure
+--blur-faint → --blur-4
+--blur-light → --blur-10
+--blur-soft → --blur-20
+--blur-medium → --blur-40
+--blur-strong → --blur-80
+--blur-max → --blur-100
+--elevation-elevation-1-primary → --elevation-1
+--elevation-elevation-2-primary → --elevation-2
+--elevation-elevation-3-primary → --elevation-3
+--drop-shadow-elevation-2 → --elevation-2
+--drop-shadow-elevation-3 → --elevation-3
+--page-margin → --layout-page-margin
+--page-gap → --layout-page-gap
+--float-inset → --layout-float-inset
+--region-panel → --layout-region-panel
+--region-panel-l → --layout-region-panel-l
+--region-panel-min → --layout-region-panel-min
+--region-panel-max → --layout-region-panel-max
+--region-sidenav → --layout-region-sidenav
+--region-rail → --layout-region-rail
+--region-map-bar → --layout-region-map-bar
+--menu-width-s → --layout-menu-width-s
+--menu-width-l → --layout-menu-width-l
+--table-col-primary-min → --layout-table-col-primary-min
+--table-col-primary-max → --layout-table-col-primary-max
+--table-col-short-min → --layout-table-col-short-min
+--table-col-short-max → --layout-table-col-short-max
+--table-col-user-min → --layout-table-col-user-min
+--table-col-user-max → --layout-table-col-user-max
+--table-col-number-min → --layout-table-col-number-min
+--table-col-number-max → --layout-table-col-number-max
+--table-col-date → --layout-table-col-date
+--table-col-check → --layout-table-col-check
+--table-col-action → --layout-table-col-action
+--table-col-flex-min → --layout-table-col-flex-min
+--table-header-pad-top → --space-table-header-top
+--table-header-pad-bottom → --space-table-header-bottom
+--density-scale → --layout-density-scale
+--bp-sm → --layout-bp-sm
+--bp-md → --layout-bp-md
+--bp-lg → --layout-bp-lg
+--bp-xl → --layout-bp-xl
+--bp-header-steps → --layout-bp-header-steps
+--bp-header-rows → --layout-bp-header-rows
+--bp-map-overlay → --layout-bp-map-overlay
+--bp-map-sheet → --layout-bp-map-sheet
+--inner-shadow-map-highlight-resolved → --shadow-map-highlight-resolved
+--inner-shadow-map-highlight-critical → --shadow-map-highlight-critical
+--inner-shadow-map-highlight-moderate → --shadow-map-highlight-moderate
+--inner-shadow-map-highlight-cooper → --shadow-map-highlight-cooper
+--inner-shadow-map-highlight-evaluated → --shadow-map-highlight-evaluated
+--inner-shadow-map-highlight-grey → --shadow-map-highlight-grey
+--drop-shadow-pin → --shadow-pin
+--drop-shadow-pin-filter → --shadow-pin-filter
+--drop-shadow-pin-xs → --shadow-pin-xs
+--drop-shadow-pin-glow → --shadow-pin-glow
+--drop-shadow-pin-glow-selected → --shadow-pin-glow-selected
+--drop-shadow-map-pin-filter → --shadow-map-pin-filter
+--drop-shadow-map-pin-opened-filter → --shadow-map-pin-opened-filter
+--drop-shadow-cursor → --shadow-cursor
+--drop-shadow-risk → --shadow-risk
+--drop-shadow-cooper-fab → --shadow-cooper-fab
+--drop-shadow-cooper-fab-filter → --shadow-cooper-fab-filter
+--effect-data-viz-dim → --color-data-viz-dim-filter
+--gaps-gap-0 → --space-0
+--gaps-gap-50 → --space-50
+--gaps-gap-100 → --space-100
+--gaps-gap-150 → --space-150
+--gaps-gap-200 → --space-200
+--gaps-gap-250 → --space-250
+--gaps-gap-300 → --space-300
+--gaps-gap-400 → --space-400
+--gaps-gap-500 → --space-500
+--gaps-gap-600 → --space-600
+--gaps-gap-700 → --space-700
+--gaps-gap-800 → --space-800
+--gaps-gap-900 → --space-900
+--gaps-gap-1000 → --space-1000
+--gaps-gap-1100 → --space-1100
+--paddings-padding-0 → --space-0
+--paddings-padding-50 → --space-50
+--paddings-padding-100 → --space-100
+--paddings-padding-150 → --space-150
+--paddings-padding-200 → --space-200
+--paddings-padding-250 → --space-250
+--paddings-padding-300 → --space-300
+--paddings-padding-400 → --space-400
+--paddings-padding-500 → --space-500
+--paddings-padding-600 → --space-600
+--paddings-padding-700 → --space-700
+--paddings-padding-800 → --space-800
+--paddings-padding-900 → --space-900
+--paddings-padding-1000 → --space-1000
+--paddings-padding-1100 → --space-1100
+--margins-layout-margin-xs → --space-300
+--margins-layout-margin-sm → --space-400
+--margins-layout-margin-md → --space-500
+--margins-layout-margin-lg → --space-600
+--margins-layout-margin-xl → --space-800
+--gutters-gutter-xs → --space-300
+--gutters-gutter-sm → --space-400
+--gutters-gutter-md → --space-500
+--gutters-gutter-lg → --space-600
+--gutters-gutter-xl → --space-700
+--spacing-card → --space-inset
+--spacing-card-compact → --space-stack
+--spacing-card-gap → --space-stack
+--spacing-card-actions → --space-inset
+--spacing-card-text → --space-100
+--spacing-panel → --space-inset
+--spacing-panel-gap → --space-stack
+--spacing-modal → --space-inset-l
+--spacing-modal-gap → --space-stack
+--spacing-popover → --space-100
+--spacing-popover-content → --space-inset
+--spacing-form → --space-inset-l
+--spacing-form-field-gap → --space-stack
+--spacing-section → --space-section
+--spacing-section-lg → --space-section
+--spacing-table-cell-x → --space-table-x
+--spacing-table-header-x → --space-table-x
+--spacing-table-cell-y → --space-0
+--color-data-viz-rose-data-1 → --color-data-viz-sequential-violet-9
+--color-data-viz-rose-data-2 → --color-data-viz-sequential-violet-7
+--color-data-viz-rose-data-3 → --color-data-viz-sequential-violet-6
+--color-data-viz-rose-data-4 → --color-data-viz-sequential-violet-4
+--color-data-viz-rose-data-5 → --color-data-viz-sequential-violet-2
+--color-data-viz-rose-data-6 → --color-data-viz-sequential-violet-1
+--color-data-viz-rose-data-7 → --color-data-viz-sequential-violet-1
+--color-data-viz-rose-data-8 → --color-data-viz-sequential-violet-1
+--color-data-viz-rose-data-9 → --color-data-viz-sequential-violet-1
+--color-data-viz-rose-data-10 → --color-data-viz-sequential-violet-1
+--color-data-viz-muted-purple-data-1 → --color-data-viz-sequential-violet-8
+--color-data-viz-muted-purple-data-2 → --color-data-viz-sequential-violet-6
+--color-data-viz-muted-purple-data-3 → --color-data-viz-sequential-violet-4
+--color-data-viz-muted-purple-data-4 → --color-data-viz-sequential-indigo-1
+--color-data-viz-muted-purple-data-5 → --color-data-viz-sequential-violet-1
+--color-data-viz-muted-purple-data-6 → --color-data-viz-sequential-violet-1
+--color-data-viz-muted-purple-data-7 → --color-data-viz-sequential-violet-1
+--color-data-viz-muted-purple-data-8 → --color-data-viz-sequential-azure-1
+--color-data-viz-muted-purple-data-9 → --color-data-viz-sequential-azure-1
+--color-data-viz-muted-purple-data-10 → --color-data-viz-sequential-azure-1
+--color-data-viz-teal-data-1 → --color-data-viz-sequential-teal-9
+--color-data-viz-teal-data-2 → --color-data-viz-sequential-teal-7
+--color-data-viz-teal-data-3 → --color-data-viz-sequential-teal-5
+--color-data-viz-teal-data-4 → --color-data-viz-sequential-teal-4
+--color-data-viz-teal-data-5 → --color-data-viz-sequential-teal-3
+--color-data-viz-teal-data-6 → --color-data-viz-sequential-teal-1
+--color-data-viz-teal-data-7 → --color-data-viz-sequential-teal-1
+--color-data-viz-teal-data-8 → --color-data-viz-sequential-teal-1
+--color-data-viz-teal-data-9 → --color-data-viz-sequential-teal-1
+--color-data-viz-teal-data-10 → --color-data-viz-sequential-teal-1
+--color-data-viz-steel-blue-data-1 → --color-data-viz-sequential-indigo-9
+--color-data-viz-steel-blue-data-2 → --color-data-viz-sequential-indigo-6
+--color-data-viz-steel-blue-data-3 → --color-data-viz-sequential-indigo-3
+--color-data-viz-steel-blue-data-4 → --color-data-viz-sequential-indigo-1
+--color-data-viz-steel-blue-data-5 → --color-data-viz-sequential-azure-1
+--color-data-viz-steel-blue-data-6 → --color-data-viz-sequential-azure-1
+--color-data-viz-steel-blue-data-7 → --color-data-viz-sequential-azure-1
+--color-data-viz-steel-blue-data-8 → --color-data-viz-sequential-azure-1
+--color-data-viz-steel-blue-data-9 → --color-data-viz-sequential-teal-1
+--color-data-viz-steel-blue-data-10 → --color-data-viz-sequential-teal-1
+--color-data-viz-deep-green-data-1 → --color-data-viz-sequential-green-9
+--color-data-viz-deep-green-data-2 → --color-data-viz-sequential-green-6
+--color-data-viz-deep-green-data-3 → --color-data-viz-sequential-green-5
+--color-data-viz-deep-green-data-4 → --color-data-viz-sequential-green-3
+--color-data-viz-deep-green-data-5 → --color-data-viz-sequential-green-2
+--color-data-viz-deep-green-data-6 → --color-data-viz-sequential-green-2
+--color-data-viz-deep-green-data-7 → --color-data-viz-sequential-green-1
+--color-data-viz-deep-green-data-8 → --color-data-viz-sequential-green-1
+--color-data-viz-deep-green-data-9 → --color-data-viz-sequential-green-1
+--color-data-viz-deep-green-data-10 → --color-data-viz-sequential-green-1
+--color-data-viz-alert-data-1 → --color-data-viz-sequential-red-9
+--color-data-viz-alert-data-2 → --color-data-viz-sequential-red-8
+--color-data-viz-alert-data-3 → --color-data-viz-sequential-red-6
+--color-data-viz-alert-data-4 → --color-data-viz-sequential-red-5
+--color-data-viz-alert-data-5 → --color-data-viz-sequential-red-4
+--color-data-viz-alert-data-6 → --color-data-viz-sequential-red-2
+--color-data-viz-alert-data-7 → --color-data-viz-sequential-red-1
+--color-data-viz-alert-data-8 → --color-data-viz-sequential-red-1
+--color-data-viz-alert-data-9 → --color-data-viz-sequential-red-1
+--color-data-viz-alert-data-10 → --color-data-viz-sequential-red-1
+--color-data-viz-violet-data-1 → --color-data-viz-sequential-violet-8
+--color-data-viz-violet-data-2 → --color-data-viz-sequential-violet-6
+--color-data-viz-violet-data-3 → --color-data-viz-sequential-violet-4
+--color-data-viz-violet-data-4 → --color-data-viz-sequential-violet-3
+--color-data-viz-violet-data-5 → --color-data-viz-sequential-violet-2
+--color-data-viz-violet-data-6 → --color-data-viz-sequential-violet-2
+--color-data-viz-violet-data-7 → --color-data-viz-sequential-violet-1
+--color-data-viz-violet-data-8 → --color-data-viz-sequential-violet-1
+--color-data-viz-violet-data-9 → --color-data-viz-sequential-violet-1
+--color-data-viz-violet-data-10 → --color-data-viz-sequential-violet-1
+--color-data-viz-cyan-data-1 → --color-data-viz-sequential-teal-9
+--color-data-viz-cyan-data-2 → --color-data-viz-sequential-teal-8
+--color-data-viz-cyan-data-3 → --color-data-viz-sequential-teal-7
+--color-data-viz-cyan-data-4 → --color-data-viz-sequential-teal-7
+--color-data-viz-cyan-data-5 → --color-data-viz-sequential-azure-5
+--color-data-viz-cyan-data-6 → --color-data-viz-sequential-azure-3
+--color-data-viz-cyan-data-7 → --color-data-viz-sequential-azure-1
+--color-data-viz-cyan-data-8 → --color-data-viz-sequential-teal-1
+--color-data-viz-cyan-data-9 → --color-data-viz-sequential-teal-1
+--color-data-viz-cyan-data-10 → --color-data-viz-sequential-teal-1
+--color-data-viz-data-1 → --color-data-viz-sequential-terracotta-2
+--color-data-viz-data-2 → --color-data-viz-sequential-terracotta-3
+--color-data-viz-data-3 → --color-data-viz-sequential-green-1
+--color-data-viz-data-4 → --color-data-viz-sequential-indigo-1
+--color-data-viz-data-5 → --color-data-viz-sequential-indigo-1
+--color-data-viz-data-6 → --color-data-viz-sequential-azure-3
+--color-data-viz-data-7 → --color-data-viz-sequential-terracotta-1
+--color-data-viz-data-8 → --color-data-viz-sequential-violet-1
+--color-data-viz-data-9 → --color-data-viz-other
+--color-data-viz-data-10 → --color-data-viz-other
+--color-data-viz-sequential-orchid-1 → --color-data-viz-sequential-violet-1
+--color-data-viz-sequential-orchid-2 → --color-data-viz-sequential-violet-2
+--color-data-viz-sequential-orchid-3 → --color-data-viz-sequential-violet-3
+--color-data-viz-sequential-orchid-4 → --color-data-viz-sequential-violet-4
+--color-data-viz-sequential-orchid-5 → --color-data-viz-sequential-violet-5
+--color-data-viz-sequential-orchid-6 → --color-data-viz-sequential-violet-6
+--color-data-viz-sequential-orchid-7 → --color-data-viz-sequential-violet-7
+--color-data-viz-sequential-orchid-8 → --color-data-viz-sequential-violet-8
+--color-data-viz-sequential-orchid-9 → --color-data-viz-sequential-violet-9
+--color-data-viz-sequential-pink-1 → --color-data-viz-sequential-rose-1
+--color-data-viz-sequential-pink-2 → --color-data-viz-sequential-rose-2
+--color-data-viz-sequential-pink-3 → --color-data-viz-sequential-rose-3
+--color-data-viz-sequential-pink-4 → --color-data-viz-sequential-rose-4
+--color-data-viz-sequential-pink-5 → --color-data-viz-sequential-rose-5
+--color-data-viz-sequential-pink-6 → --color-data-viz-sequential-rose-6
+--color-data-viz-sequential-pink-7 → --color-data-viz-sequential-rose-7
+--color-data-viz-sequential-pink-8 → --color-data-viz-sequential-rose-8
+--color-data-viz-sequential-pink-9 → --color-data-viz-sequential-rose-9
+--color-data-viz-sequential-yellow-1 → --color-data-viz-sequential-terracotta-1
+--color-data-viz-sequential-yellow-2 → --color-data-viz-sequential-terracotta-2
+--color-data-viz-sequential-yellow-3 → --color-data-viz-sequential-terracotta-3
+--color-data-viz-sequential-yellow-4 → --color-data-viz-sequential-terracotta-4
+--color-data-viz-sequential-yellow-5 → --color-data-viz-sequential-terracotta-5
+--color-data-viz-sequential-yellow-6 → --color-data-viz-sequential-terracotta-6
+--color-data-viz-sequential-yellow-7 → --color-data-viz-sequential-terracotta-7
+--color-data-viz-sequential-yellow-8 → --color-data-viz-sequential-terracotta-8
+--color-data-viz-sequential-yellow-9 → --color-data-viz-sequential-terracotta-9
+--color-data-viz-sequential-cyan-1 → --color-data-viz-sequential-azure-1
+--color-data-viz-sequential-cyan-2 → --color-data-viz-sequential-azure-2
+--color-data-viz-sequential-cyan-3 → --color-data-viz-sequential-azure-3
+--color-data-viz-sequential-cyan-4 → --color-data-viz-sequential-azure-4
+--color-data-viz-sequential-cyan-5 → --color-data-viz-sequential-azure-5
+--color-data-viz-sequential-cyan-6 → --color-data-viz-sequential-azure-6
+--color-data-viz-sequential-cyan-7 → --color-data-viz-sequential-azure-7
+--color-data-viz-sequential-cyan-8 → --color-data-viz-sequential-azure-8
+--color-data-viz-sequential-cyan-9 → --color-data-viz-sequential-azure-9
+--color-shadow-card-rest (unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them)
+--color-shadow-card-hover (unused in Dark (level 1 has no shadow); revisit with Light mode; removed at 3.0 if Light doesn't need them)
+--border-width-150 (a step with no role; the avatar rim is 1 (SP4, Nov 30); removed in 3.0)
+--radius-150 (a step with no role, used nowhere (SP4, Nov 30); removed in 3.0)
+--drop-shadow-elevation-1 (differs from --elevation-1 (10% vs 25%); unused in the kit)
+--drop-shadow-floating (same value as --elevation-1; unused by kit components (decision C1, Nov 23))
+.fx-elevation-1 (unused; level 1 has no blur (rule 4.2); use the surface's own elevation role; removed in 3.0 (SP5, Nov 30))
+.fx-elevation-2 (unused; use --elevation-floating on the surface; removed in 3.0 (SP5, Nov 30))
+.fx-elevation-3 (unused; use --elevation-modal on the surface; removed in 3.0 (SP5, Nov 30))
+.fx-floating (unused, reads the deprecated --drop-shadow-floating; removed in 3.0 (SP5, Nov 30))

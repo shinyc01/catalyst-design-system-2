@@ -1,0 +1,14 @@
+/* Accessibility page: live samples. Kit tokens only; widths in rem are layout geometry. Logical properties. */
+.a-feature { display: flex; flex-direction: column; gap: var(--space-300); }
+.a-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-400); padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.a-stage__group { display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; }
+.a-stage__cap { font: var(--font-body-s-regular); color: var(--color-text-softer); }
+.a-stage__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-400); }
+.a-field { inline-size: min(100%, 16rem); }
+.a-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-300); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); }
+.a-settings__title { grid-column: 1 / -1; font: var(--font-label-m-medium); color: var(--color-text-soft); }
+.a-setting { display: flex; flex-direction: column; gap: var(--space-100); }
+.a-setting b { font: var(--font-label-m-medium); }
+.a-ex-action { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-200); }
+.a-ex-action__note { font: var(--font-body-s-regular); color: var(--color-text-softer); }
+.a-ex-text { margin: 0; font: var(--font-body-m-regular); color: var(--color-text); }

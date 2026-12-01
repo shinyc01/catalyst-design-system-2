@@ -1,0 +1,111 @@
+# Figma and the kit: where they differ
+
+The coded kit and the prototypes built on it are the source of truth (direction, Nov 30); the Figma file "Catalyst Design System 2.0" is a reference. This is the one record of where Figma and the kit differ, to pull up for a future audit or the Figma pass (rule 11.1). The code carries no markers for these; add a row here instead.
+
+Columns: where in the kit · what Figma has · what the kit does · why or what to do in Figma.
+
+## Gradient stops (CG1, decided Nov 30; rule 1.3)
+
+Every gradient in the kit reads colour roles. Figma's gradient paint styles read primitives; in the Figma pass, bind each style's stops to the kit's roles below (Light = Dark until the Light pass).
+
+| Gradient (kit) | Stops (roles) |
+|---|---|
+| Cooper button (`button.css`) | `--color-cooper-button-rim-center` → `-rim`; `--color-cooper-button-glow` (`-hover`, `-pressed`) → `-glow-edge`; over `--color-cooper-button-shade` |
+| Cooper glass glow (`patterns-cooper.css`, `states.css` Cooper bar) | `--color-cooper-glow-center` → `--color-cooper-glow-edge` |
+| Cooper text and ring (Cooper chip, Cooper titles, Cooper card and field rings) | `--color-cooper-text` → `--color-text` |
+| Cooper chat fade (`patterns-cooper.css`) | transparent → `--color-cooper-insight-strong` |
+| Cooper avatar art (`data.css`) | `--color-cooper-art-light` → `-pink` → `-copper` → `-violet` |
+| Card sheen (canvas node cards on hover / drag) | `--color-background-sheen-from` → `--color-background-sheen-to` |
+| Avatar rim | `--color-background-sheen` → `--color-background-transparent` |
+| Avatar loading | `--color-background-neutral-strong` → `--color-background-neutral-stronger` |
+| File tile art (`activity.css`) | `--color-background-accent-purple-glow` → transparent, over `--color-background-neutral` |
+| Command list primary card stroke (`HomeRowCard`) | `--color-border-on-solid` → `--color-cooper-border` |
+| Empty and status state media (`states.css`) | `--color-background-accent-grey-strong` → `--color-background-transparent`; success / warning: transparent → `--color-background-accent-dark-green-strong` / `-dark-amber-strong` |
+| Circular menu sector (`extras.css`) | `--color-background-accent-purple-strong` → `--color-background-accent-purple` |
+| Cooper progress text shimmer | `--color-text-softer` → `--color-text` → `--color-text-softer` |
+| Area chart fill | the series colour, 45% → 0 |
+
+## Decisions Nov 30 where the kit and Figma differ
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Typography `Label/M/UPPER` (TP1, rule 2.3) | a style, still used (4,584 uses) | gone (no style, token or class) | keep it as a retired style until 3.0; mark it retired, never on new work |
+| Typography paragraph spacing (TP2, rule 2.13) | 8 on Body L / M / S and Label/S/medium | 0 (spacing tokens do it) | set paragraph spacing to 0 |
+| Layout page margins (LP4, rule 3.13) | only the lg pair (24 / 20) | every breakpoint (xs 16 / 16 … xl 32 / 32) | add xl 32 / 32 and md 24 / 16 (the 1280 check frame); mark xs and sm code-only |
+| Layout card title row (LP1, rule 3.5) | Flexy's `control/card-title-row` 32 / 28 / 24 (a suggestion, not in the 2.0 file) | minimum `--size-control-s` 28 / 24 / 24, no new token | bind the card title row to `size/control-s`; don't add the Flexy variable |
+| Layout panel maximum (LP2, rule 3.17) | — | half the content area (600 at 1440 with the side nav) | note it on the Layout page if a frame shows a panel maximum |
+| Layout page gap beside a pushed panel (LP3, rule 3.16) | frames use the window breakpoint | the gap and side-column span follow the content area | frames with a pushed panel use the gap of the content area's width |
+| Shape `border/width/emphasis` description (SP1, rule 4.1) | "drag outline and comment-pin focus" | the drag outline, the Cooper ring and the selected ring | rewrite the description |
+| Shape avatar rim (SP4) | 1.5 (`border-width/150`) | 1 | snap the avatar rim to 1; mark `border-width/150` and `radius/150` deprecated until 3.0 |
+| Shape lifted chart card (SP3, rule 4.2) | level 3 shadow, no blur | level 3 shadow, white 5 fill + glass blur 80, top layer | add the blur to the card's drag state |
+| Shape level 2 fill (SP6, rule 4.2) | menus and select lists on `surface/elevation-2` (grey 600); popover on `elevation-1`; `surface/elevation-1` is black 60; the compare list on `surface/secondary` (white 5), the table search modal on black 5 | every level 2 surface on `surface/elevation-1` (black 85, Q1 Dec 1; was 80 from H1 Nov 30) + blur 80, the snackbar and drawer too, and the compare list and table search modal (A11Y H3, Dec 1) | set `surface/elevation-1` to `black/alpha-85` (Q1, decided Dec 1); rebind menus, select lists, date picker, snackbar, drawer, compare list and search modal fills to `surface/elevation-1` |
+| Level 2 edge (Q2, decided Dec 1; rule 4.2) | level 2 surfaces draw a white 10 (see-through) stroke or none | role `--color-border-floating` (`core/200`, #333333): a solid 1 px edge outside every level 2 glass surface, inside `--elevation-floating`, also on the Cooper chat, the agent window, history search and over panels (owner, Dec 1) | add the variable `color/border/floating` (→ `core/200`) and set it as the 1 px outside stroke of menus, popovers, select lists, date picker, snackbar, floating drawer and bar, form card, compare list, search modal, Cooper chat, agent window, Cooper history search and over panels |
+| Text links (Q3, decided Dec 1; rules 1.1, 8.14) | links drawn in blue | `--color-text-link` is `currentColor` (the colour of the text around it), underline always on | draw text links in the surrounding text colour with an underline; keep blue for info only |
+| Canvas view tools (Q4, decided Dec 1; `ValueMapButton`) | value-map-button has a Selected variant (the last action shows pressed) | plain buttons in a box, no selected or pressed state | stop using the Selected variant (retire it at 3.0); the map's selection tools keep their on state |
+| Cooper highlight names (Q8, decided Dec 1) | `cooper/highlight/purple-strong` is 24%, `purple-base` 60% (backwards) | names swapped, values kept: `--color-cooper-highlight-purple-strong` 60%, `--color-cooper-highlight-purple` 24%; the old `--element-cooper-highlight-*` aliases keep their original colour | swap the two variable names (bound layers keep their look) |
+| Shape effect classes (SP5) | elevation 1 / 2 / 3 effect styles | `.fx-elevation-*`, `.fx-floating` deprecated until 3.0 | none (the effect styles stay; the classes were code-only) |
+| Motion and Iconography old frames (A35) | the Motion page "Motion Specs" frames (×2) and the old Icon Rules frame `2929:15712` | rules 5.1 and 6.1 | move them to the archive page; only the current frames stay |
+| Motion collaborator cursor (MP1, rule 5.1) | — | real positions follow each update in 100 ms; the 1.4 s wander is demo-only | note it on the Motion frame |
+| States current / on second cue (Q1, rule 7.1) | likely the 10 fill only (not checked in Figma) | a 1 px 40% start-edge line on the current nav item, nav bar item, nav-tree row, selected list row and Cooper history rows; a bottom line on an on tool toggle | add the line to those variants |
+| Field error icon (IS-6, rule 7.1) | likely the message only (not checked in Figma) | `status-error-filled` (16) before the message, on every field shell and at size s of the select family | add the icon to the error variants |
+| Focus ring offset (IP4, rule 7.3) | likely written out per component (not checked in Figma) | `--focus-ring-offset` / `-offset-s`, the ring outside a 4 or 2 px ring | add the effect styles |
+| Line chart hover points (A34, rule 10.6) | likely points on the first series only (not checked in Figma) | no points by default; every line shows its point at the hovered position | update the line chart frames |
+| Narrow chart card fallbacks (DV-N2, rules 10.5, 10.6, 10.13) | likely not drawn (not checked in Figma) | legend below, tooltip above the mark (it may rise past the card), "Actual" dropped in a card about 240 wide | add a narrow card frame |
+| Snackbar timing (#26, rule 14.12) | likely 6 s in the notes (not checked in Figma) | 5 s by default without an action (5–7 s); Esc closes the newest | update the snackbar notes |
+| Reduced-transparency twin of the modal and lifted chart card (A11Y H2, Nov 30; rule 4.2) | no reduced-transparency mode | code-only role `--color-surface-secondary-solid` (#0d0d0d, white 5 on black) | none (Figma has no such mode); keep it code-only |
+| Widget builder size bars (TK-9, Nov 30; renamed Dec 1, TD-4) | likely a raw grey (not checked in Figma) | code-only role `--color-background-size-option-selected` (#999; the old `-on` name is an alias until 3.0) | bind the bars to the role if it is added as a variable, or keep it code-only |
+| Live cursors (`LiveCursors`, Collaboration pattern; closed Nov 30, rules section 15) | no component | a decided code-only component: cursors show on framework canvases | add a cursor-layer component, or note it as code-only |
+
+## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
+
+Where Figma has a raw, unbound number or colour and the kit uses the nearest token (these were `/* raw in Figma */` markers in the code until Nov 30). In the Figma pass, bind each to the kit's token, or leave it and keep the row.
+
+| Kit file · selector | Kit value (the token it reads) | Note |
+|---|---|---|
+| `activity.css` · `.ifs-composer--multi .ifs-composer__row` | `padding:var(--size-14) var(--space-400) 0` | 14 |
+| `activity.css` · `.ifs-comment-edit__field` | `padding:var(--size-14) var(--space-400)` | 14 |
+| `activity.css` · `.ifs-file-card__tile` | `background:radial-gradient(circle at 30% 20%,var(--color-background-accent-purple-glow),transparent 70%)` | blurred "Lights" group |
+| `canvas.css` · `.ifs-node-card--solid:hover` | `background:linear-gradient(135deg,var(--color-background-sheen-from),var(--color-background-sheen-to))` |  |
+| `canvas.css` · `.ifs-canvas` | `background-image:radial-gradient(circle,var(--color-background-neutral-softer) 1.4px,transparent 1.6px)` | pattern dot |
+| `charts.css` · `.ifs-dv-header__drag` | `color:var(--color-icon-handle)` |  |
+| `charts.css` · `.ifs-chart__refline` | `stroke:var(--color-data-viz-reference)` |  |
+| `charts.css` · `.ifs-evidence__seg::before` | `background:repeating-linear-gradient(90deg,var(--seg) 0 2px,transparent 2px 4px)` | dot spacing |
+| `data.css` · `.ifs-avatar__base::before` | `background:linear-gradient(180deg,var(--color-background-sheen),var(--color-background-transparent))` |  |
+| `data.css` · `.ifs-avatar__base::after` | `background:linear-gradient(0deg,var(--color-background-neutral-strong),var(--color-background-neutral-stronger))` |  |
+| `data.css` · `.ifs-avatar--cooper` | `--av-fill:radial-gradient(circle at 35% 30%,var(--color-cooper-art-light) 0,var(--color-cooper-art-pink) 22%,var(--color-cooper-art-copper) 55%,var(--color-cooper-art-violet) 120%)` |  |
+| `extras.css` · `.ifs-phone__flag` | `border-radius:var(--size-1)` |  |
+| `navigation.css` · `.ifs-tab` | `gap:var(--space-150)` |  |
+| `navigation.css` · `.ifs-step` | `gap:var(--space-150)` |  |
+| `navigation.css` · `.ifs-canvas-column` | `padding:0 var(--space-500)` |  |
+| `navigation.css` · `.ifs-canvas-column__inner` | `gap:var(--space-150)` |  |
+| `navigation.css` · `.ifs-navbar` | `gap:var(--space-500)` |  |
+| `navigation.css` · `.ifs-navbar__left` | `gap:var(--space-600)` |  |
+| `navigation.css` · `.ifs-navbar__item` | `padding:var(--space-150) var(--space-250)` |  |
+| `patterns-activity.css` · `.ifs-compare-dd__field` | `box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-on-overlay)` |  |
+| `patterns-activity.css` · `.ifs-compare-header__label` | `color:var(--color-text-on-solid-softer)` | (#ffffff @ 75%) |
+| `patterns-approval.css` · `.ifs-ivi__axis` | `min-width:23px` | grows to the widest tick (F-30) |
+| `patterns-approval.css` · `.ifs-ivi__axis` | `padding-bottom:var(--space-600)` |  |
+| `patterns-approval.css` · `.ifs-split-button` | `gap:var(--size-1)` |  |
+| `patterns-comments.css` · `.ifs-cpin--open` | `border-radius:var(--size-20) var(--size-20) var(--size-20) var(--radius-mark)` |  |
+| `patterns-comments.css` · `.ifs-cpin--open .ifs-cpin__avatars` | `gap:var(--space-150)` |  |
+| `patterns-comments.css` · `.ifs-cpin__body` | `gap:var(--space-150)` |  |
+| `patterns-comments.css` · `.ifs-cdcard__buttons` | `gap:var(--space-150)` |  |
+| `patterns-comments.css` · `.ifs-cdcard__comment` | `gap:var(--space-150)` |  |
+| `patterns-comments.css` · `.ifs-cdcard__where` | `gap:var(--space-150)` |  |
+| `patterns-documents.css` · `.ifs-pin-pole__label` | `-webkit-text-stroke:var(--border-width-selected) var(--color-border-pin-label)` | 1px OUTSIDE text stroke |
+| `patterns-documents.css` · `.ifs-pin-pole__label` | `text-shadow:var(--shadow-pin-label)` (`0 0 4px` `--color-shadow-label`) | the label glow; a shadow token since the final check (TK-7, Nov 30) |
+| `patterns-cooper.css` · `.ifs-msg-input--multi .ifs-msg-input__field` | `padding:var(--size-14) var(--space-400) var(--space-150)` | 14 (final check TK-24) |
+| `patterns-cooper.css` · `.ifs-cooper-msg__reasoning ul` | `padding-inline:var(--size-18) 0` | 18 (final check TK-24) |
+| `patterns-cooper.css` · `.ifs-chat-bar--multi .ifs-chat-bar__field` | `padding:var(--space-300) var(--size-14) 0` | 14 (final check TK-24) |
+| `patterns-nav-bar.css` · `.ifs-home-row-card__rank` | `padding:var(--size-18) var(--space-400)` | 18 |
+| `patterns-nav-bar.css` · `.ifs-nav-tree__children` | `padding-inline-start:var(--size-18)` |  |
+| `patterns-table.css` · `.ifs-data-table--ranked .ifs-table__th:first-child` | `padding-inline-start:calc(var(--space-50) + var(--size-24) + var(--space-100))` | 2px cell pad + 24px pin + 4px gap |
+| `selection.css` · `.ifs-select--xl .ifs-select__trigger` | `box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)` |  |
+| `selection.css` · `.ifs-segmented__item:hover` | `--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)` |  |
+| `states.css` · `.ifs-coverage` | `gap:var(--space-250)` |  |
+| `states.css` · `.ifs-map-field__row` | `gap:var(--space-50)` |  |
+| `src/gallery/patterns-evidence.jsx` · `SCOPE_COLORS` | data-viz categorical 1 · 3 · 5 · 7 | Figma's peer-benchmark scope bars are raw hex; rose 8 matched a token exactly |
+
+## Token renames for the Figma pass (K-N1, decided Nov 30; rule 11.6)
+
+Every token starts with a type word from one list. The code moved 53 names (old names stay as aliases until 3.0); the Figma variables and effect styles that exist should take the same names. The full list is `tools/figma/rename-map.tsv` (rows marked "rename (type word, K-N1)": old Figma path → new Figma path, old CSS → new CSS). Main ones: `page/margin` → `layout/page-margin`, `page/gap` → `layout/page-gap`, `float-inset` → `layout/float-inset`, the menu widths `layout/menu-width-s|l` (not in the 2.0 file yet; Flexy used this path), the region, table-column and breakpoint names under `layout/…` (code-only today), the effect styles `drop-shadow/*` and `inner-shadow/*` → `shadow/*`, `effect/data-viz/dim` → `color/data-viz/dim-filter`. Local helpers (`--slot-*`, `--span-*`, `--panel-cols`, `--cooper-compact-*`, `--map-glass`) are not tokens and have no Figma variable.

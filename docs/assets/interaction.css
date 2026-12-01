@@ -1,0 +1,34 @@
+/* Interaction page: the state ladder, live stages and samples. Kit tokens only; logical properties. */
+
+/* The state ladder: one row per family, one kit component per state */
+.d-ix-ladder { display: grid; grid-template-columns: 9rem repeat(5, minmax(0, 1fr)); gap: var(--space-100) var(--space-300); align-items: center; padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); overflow-x: auto; }
+.d-ix-ladder__h { font: var(--font-label-s-medium); color: var(--color-text-softer); padding-block-end: var(--space-200); }
+.d-ix-ladder__name { font: var(--font-label-m-medium); color: var(--color-text-soft); }
+.d-ix-ladder__name span { display: block; font: var(--font-body-s-regular); color: var(--color-text-softer); }
+.d-ix-ladder__cell { display: flex; align-items: center; min-block-size: var(--size-control-xl); min-inline-size: 0; }
+.d-ix-ladder__none { color: var(--color-text-softer); font: var(--font-body-s-regular); }
+
+/* Live stages */
+.d-ix-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-300) var(--space-400); padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.d-ix-stage--block { display: block; }
+.d-ix-stage--split { align-items: flex-start; gap: var(--space-600); }
+.d-ix-stage--split > * { flex: 1 1 16rem; min-inline-size: 0; }
+.d-ix-nav { max-inline-size: 16rem; border-radius: var(--radius-card); overflow: hidden; }
+.d-ix-card { display: flex; flex-direction: column; gap: var(--space-400); max-inline-size: 28rem; }
+.d-ix-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-300); }
+.d-ix-field { inline-size: 100%; max-inline-size: 22rem; }
+.d-ix-form { display: flex; flex-direction: column; gap: var(--space-400); inline-size: 100%; max-inline-size: 20rem; }
+.d-ix-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-300); }
+.d-ix-reason { font: var(--font-body-s-regular); color: var(--color-text-softer); }
+.d-ix-dash { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-300); inline-size: 100%; }
+.d-ix-dash > * { min-inline-size: 0; }
+.d-ix-dash--one { grid-template-columns: minmax(0, 1fr); }
+.d-ix-panel { display: flex; flex-direction: column; gap: var(--space-300); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); min-inline-size: 0; }
+.d-ix-panel b { font: var(--font-heading-h4-semibold); }
+
+@media (max-width: 719px) {
+  .d-ix-ladder { grid-template-columns: 7rem repeat(5, minmax(6.5rem, 1fr)); }
+  .d-ix-dash { grid-template-columns: minmax(0, 1fr); }
+}
+.d-table td.d-ix-wrap code { white-space: normal; overflow-wrap: anywhere; }
+.d-table td.d-ix-wrap { min-inline-size: 12rem; }

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape and depth – Foundations – Catalyst Design System</title>
+<meta name="description" content="Shape and depth in the Catalyst Design System 2.0: radius and stroke roles, elevation levels, materials, layers, rules, accessibility and tokens.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/shape.css">
+</head>
+<body data-root="../" data-page="shape">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav"></nav>
+<main class="d-main" id="main" tabindex="-1">
+<div class="d-content">
+
+  <!-- 1 · Header -->
+  <header class="d-head">
+    <div class="d-eyebrow">Foundations · Visual · 4 of 11</div>
+    <h1>Shape and depth</h1>
+    <p class="d-lead">Corners, strokes, shadows and layers tell people what kind of thing they’re looking at and how high it sits. Each is a small set of roles named by what the thing is.</p>
+    <div class="d-meta">
+      <span id="page-status"></span>
+      <span>Last updated Nov 30, 2026</span>
+      <a href="../kit/guide/rules.html#4-shape-and-depth" target="_blank" rel="noopener">Kit rules, section 4<span class="ifs-sr-only"> (opens in a new tab)</span></a>
+      <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <div data-dens-switch></div>
+  </header>
+
+  <!-- 2 · Principles -->
+  <section class="d-section" aria-labelledby="principles">
+    <h2 id="principles">Principles</h2>
+    <ul class="d-principles">
+      <li><b>One shape per role</b><span class="d-soft">The same kind of thing always has the same corner and stroke, so a role can change in one place.</span></li>
+      <li><b>The modal sits lighter</b><span class="d-soft">In Dark, the modal is lighter than what it covers. Level 2 is darker glass, told apart by its solid edge and shadow. Shadows and glass are for things that float.</span></li>
+      <li><b>Same in every density</b><span class="d-soft">Radius, borders, elevation, blur and layers never change with density. Switch it: only the room inside changes.</span></li>
+    </ul>
+  </section>
+
+  <!-- 3 · Shape -->
+  <section class="d-section" aria-labelledby="shape">
+    <h2 id="shape">Corners and strokes</h2>
+    <p class="d-soft">Six radius roles and three stroke widths. The tiles are drawn with the kit’s tokens; the row under them is the kit’s own components.</p>
+    <div class="d-ramp"><h3>Radius</h3><div class="d-tiles" id="radius-tiles"></div></div>
+    <div class="d-stage" data-sample data-density="comfortable" id="radius-kit"></div>
+    <div class="d-ramp"><h3>Stroke width</h3><div class="d-tiles" id="stroke-tiles"></div></div>
+    <div class="d-stage" data-sample data-density="comfortable" id="stroke-kit"></div>
+  </section>
+
+  <!-- 4 · Depth -->
+  <section class="d-section" aria-labelledby="depth">
+    <h2 id="depth">Elevation</h2>
+    <p class="d-soft">Four levels. Level 1 has no shadow: a card sits higher by its lighter fill. Levels 2 and 3 float, so they cast a shadow and carry a 1px edge, which keeps them visible on black. Level 2’s edge is solid, <code>--color-border-floating</code> (#333333), so it looks the same over light content; the modal keeps the soft edge. The samples are kit components in their natural state.</p>
+    <div data-dens-switch></div>
+    <div class="d-levels" data-sample data-density="comfortable" id="levels"></div>
+  </section>
+
+  <!-- 5 · How to use it -->
+  <section class="d-section" aria-labelledby="how-to-use">
+    <h2 id="how-to-use">How to use it</h2>
+    <div class="d-table-wrap">
+      <table class="d-table d-table--stack d-how">
+        <thead><tr><th scope="col">Role</th><th scope="col">Use it for</th><th scope="col">Token</th></tr></thead>
+        <tbody>
+          <tr><td>Mark, 2</td><td data-label="Use it for">Small marks.</td><td data-label="Token"><code>--radius-mark</code></td></tr>
+          <tr><td>Control, 4</td><td data-label="Use it for">Every control at every size, segmented controls, menu items, the tooltip. Multi-line fields inside floating cards (the comment composer and edit box, chat bubbles, chat input and chat bar once they hold more than one line; on one line they are pills).</td><td data-label="Token"><code>--radius-control</code></td></tr>
+          <tr><td>Card, 4</td><td data-label="Use it for">Every card, the table card.</td><td data-label="Token"><code>--radius-card</code></td></tr>
+          <tr><td>Floating, 8</td><td data-label="Use it for">Popover, menu list, select list, snackbar, alert, modal, drawer, floating bar, form card, comment thread.</td><td data-label="Token"><code>--radius-floating</code></td></tr>
+          <tr><td>Floating L, 12</td><td data-label="Use it for">Cooper chat and the agent window.</td><td data-label="Token"><code>--radius-floating-l</code></td></tr>
+          <tr><td>Pill</td><td data-label="Use it for">Chips, badges, avatars, switch, counters.</td><td data-label="Token"><code>--radius-pill</code></td></tr>
+          <tr><td>Default stroke, 1</td><td data-label="Use it for">Every stroke, divider and outline.</td><td data-label="Token"><code>--border-width-default</code></td></tr>
+          <tr><td>Selected stroke, 2</td><td data-label="Use it for">Selected cards and table rows, pins, slider drag.</td><td data-label="Token"><code>--border-width-selected</code></td></tr>
+          <tr><td>Emphasis stroke, 4</td><td data-label="Use it for">The drag outline, the Cooper ring (what Cooper is working on or suggesting) and the selected ring on canvas node cards and the lifted widget. Other cards and rows use the 2 outline.</td><td data-label="Token"><code>--border-width-emphasis</code></td></tr>
+          <tr><td>Ring gap, 3</td><td data-label="Use it for">The black gap inside the selected ring and the Cooper ring, on <code>--color-ring-gap</code>.</td><td data-label="Token"><code>--border-width-300</code></td></tr>
+          <tr><td>Level 0, page</td><td data-label="Use it for">The page.</td><td data-label="Token">—</td></tr>
+          <tr><td>Level 1, raised</td><td data-label="Use it for">Cards, docked panels. No shadow.</td><td data-label="Token"><code>--elevation-raised</code> (none)</td></tr>
+          <tr><td>Level 2, floating</td><td data-label="Use it for">Popover, menu, select list, date picker, tooltip, snackbar, floating bar and floating drawer, form card, map panels, Cooper chat and button.</td><td data-label="Token"><code>--elevation-floating</code> · <code>--color-border-floating</code></td></tr>
+          <tr><td>Level 3, modal</td><td data-label="Use it for">The modal (over the scrim) and dragged items.</td><td data-label="Token"><code>--elevation-modal</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="d-small d-softer"><code>--elevation-1</code>, <code>-2</code> and <code>-3</code> are the shadow primitives behind the levels. Their colours are roles (<code>--color-shadow-elevation-*</code>), so Light can set its own.</p>
+  </section>
+
+  <!-- 6 · Materials -->
+  <section class="d-section" aria-labelledby="materials">
+    <h2 id="materials">Materials</h2>
+    <p class="d-soft">Which surfaces are glass, and how much blur each gets. “Lighter is higher” applies to the modal: the level 3 modal’s white 5 glass over the scrim is lighter than what it covers. Level 2 is <span data-token-words="--color-surface-elevation-1">black 85</span> glass, darker than cards, so it is told apart by its solid edge and its shadow.</p>
+    <div class="d-table-wrap">
+      <table class="d-table d-table--stack">
+        <thead><tr><th scope="col">Level or surface</th><th scope="col">Material</th><th scope="col">Fill</th><th scope="col">Blur</th></tr></thead>
+        <tbody>
+          <tr><td>0 page, 1 raised (cards, docked panels)</td><td data-label="Material">Solid</td><td data-label="Fill">The surface role</td><td data-label="Blur">None</td></tr>
+          <tr><td>2 floating: popover, menu, select list, date picker and calendar, column filter, role and phone lists, node actions, compare list, table search modal, snackbar, floating bar, floating drawer, form card</td><td data-label="Material">Glass</td><td data-label="Fill">One look: the dark glass <code>--color-surface-elevation-1</code> (<span data-token-words="--color-surface-elevation-1">black 85</span>) with the solid edge <code>--color-border-floating</code></td><td data-label="Blur"><code>--blur-glass</code> (80)</td></tr>
+          <tr><td>2 floating: tooltip · Cooper chat and button · map panels</td><td data-label="Material">Solid · glass · glass</td><td data-label="Fill">Solid black · Cooper glass · map glass</td><td data-label="Blur">— · its own · <code>--blur-glass</code></td></tr>
+          <tr><td>Nav bar and page header</td><td data-label="Material">Glass</td><td data-label="Fill">Its role</td><td data-label="Blur">10</td></tr>
+          <tr><td>Glass controls (buttons, pager, step tooltips, canvas tools, file tiles, pins; the strong scrim)</td><td data-label="Material">Glass</td><td data-label="Fill">Its role</td><td data-label="Blur"><code>--blur-glass-soft</code> (40)</td></tr>
+          <tr><td>The risk status pill and the circular menu hub</td><td data-label="Material">Glass</td><td data-label="Fill">Its role</td><td data-label="Blur"><code>--blur-glass-softer</code> (20)</td></tr>
+          <tr><td>The Cooper button on hover</td><td data-label="Material">Glass</td><td data-label="Fill">Its role</td><td data-label="Blur"><code>--blur-glass-strong</code> (100)</td></tr>
+          <tr><td>Map glass: floating bar, map tools, Cooper panel, map popovers, a snackbar over a map</td><td data-label="Material">Glass</td><td data-label="Fill"><code>--color-surface-map-glass</code> (black 40) on a map that matches the theme; <code>--color-surface-overlay</code> (black 85) on one that doesn’t</td><td data-label="Blur"><code>--blur-glass</code> (80)</td></tr>
+          <tr><td>3 modal</td><td data-label="Material">Over the scrim</td><td data-label="Fill">Its role</td><td data-label="Blur">80</td></tr>
+          <tr><td>3 dragged items (a lifted or keyboard-picked chart card)</td><td data-label="Material">Glass</td><td data-label="Fill">Its own fill (the chart card’s white 5)</td><td data-label="Blur"><code>--blur-glass</code> (80)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7 · Layers -->
+  <section class="d-section" aria-labelledby="layers">
+    <h2 id="layers">Layers</h2>
+    <p class="d-soft">Every layer sits on a z-index band, lowest to highest.</p>
+    <div class="d-table-wrap">
+      <table class="d-table d-table--stack">
+        <thead><tr><th scope="col">Band</th><th scope="col">Value</th><th scope="col">Holds</th></tr></thead>
+        <tbody id="bands"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8 · Rules -->
+  <section class="d-section" aria-labelledby="rules">
+    <h2 id="rules">Rules</h2>
+    <div class="d-rules">
+
+      <article class="d-rule" aria-labelledby="use-the-radius-for-the-role">
+        <div class="d-rule__head"><h3 id="use-the-radius-for-the-role"><a class="d-anchor" href="#use-the-radius-for-the-role">Use the radius role for the thing</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-1" target="_blank" rel="noopener">rule 4.1</a></span></div>
+        <p class="d-soft">The corner comes from what the thing is, not its size: every control is 4 at every size, every card is 4, and everything that floats is 8. Mixed corners look accidental.</p>
+        <div class="d-pairs" data-pair="radius"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="keep-nested-corners-parallel">
+        <div class="d-rule__head"><h3 id="keep-nested-corners-parallel"><a class="d-anchor" href="#keep-nested-corners-parallel">Keep nested corners parallel</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-1" target="_blank" rel="noopener">rule 4.1</a></span></div>
+        <p class="d-soft">An inner radius is the outer radius minus the padding, never below <code>--radius-control</code>. A menu list (8) with 4 of padding holds items at 4.</p>
+        <div class="d-pairs" data-pair="nested"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="pills-and-circles">
+        <div class="d-rule__head"><h3 id="pills-and-circles"><a class="d-anchor" href="#pills-and-circles">Use the pill role for pills, 50% for circles</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-1" target="_blank" rel="noopener">rule 4.1</a></span></div>
+        <p class="d-soft">Circles are geometry: dots, knobs and pins use <code>border-radius: 50%</code>. Pill shapes, such as chips, badges and counters, use <code>--radius-pill</code>.</p>
+        <div class="d-rule__tokens"><code>--radius-pill</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="use-the-three-stroke-widths">
+        <div class="d-rule__head"><h3 id="use-the-three-stroke-widths"><a class="d-anchor" href="#use-the-three-stroke-widths">Use the three stroke widths</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-1" target="_blank" rel="noopener">rule 4.1</a> · <a href="../kit/guide/rules.html#r-7-3" target="_blank" rel="noopener">rule 7.3</a></span></div>
+        <p class="d-soft">One width per job: 1 for every stroke, 2 for selected, 4 for emphasis. The selected ring is only for canvas node cards and the lifted widget, which sit on busy canvases: a 3 gap (<code>--border-width-300</code> on <code>--color-ring-gap</code>), then the 4 ring. Every other selected card or row uses the 2 outline. Odd widths snap to 1, the avatar rim too, because half pixels render soft on standard screens. The focus ring is its own token, <code>--focus-ring</code>: a 2 gap and a 2 ring. The steps with no role, <code>--border-width-150</code> and <code>--radius-150</code>, are deprecated until 3.0.</p>
+        <div class="d-rule__tokens"><code>--border-width-default</code><code>--border-width-selected</code><code>--border-width-emphasis</code><code>--border-width-300</code><code>--focus-ring</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="shadows-only-for-floating">
+        <div class="d-rule__head"><h3 id="shadows-only-for-floating"><a class="d-anchor" href="#shadows-only-for-floating">Keep shadows for things that float</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a></span></div>
+        <p class="d-soft">Cards and docked panels are level 1 and have no shadow. Each floating surface takes its level’s role, which carries the edge and the shadow together, so never write them out in a component. Level 2’s edge is the solid <code>--color-border-floating</code>; level 3’s is the soft white 10.</p>
+        <div class="d-rule__tokens"><code>--elevation-raised</code><code>--elevation-floating</code><code>--elevation-modal</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="lift-dragged-items-to-the-top">
+        <div class="d-rule__head"><h3 id="lift-dragged-items-to-the-top"><a class="d-anchor" href="#lift-dragged-items-to-the-top">Lift dragged items to the top layer</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a></span></div>
+        <p class="d-soft">A dragged or keyboard-picked item, such as a lifted chart card, takes level 3, the highest shadow, and sits on the top band, <code>--z-index-max</code>. Its fill stays see-through but becomes glass, white 5 with the glass blur, so content under it doesn’t show through sharply. With reduced transparency it turns solid, <code>--color-surface-secondary-solid</code>. While it moves, its contrast isn’t checked: a drag is a short, passing state, so the card is checked at rest (a named exception).</p>
+        <div class="d-rule__tokens"><code>--elevation-modal</code><code>--z-index-max</code><code>--blur-glass</code><code>--color-surface-secondary-solid</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="put-every-layer-on-a-band">
+        <div class="d-rule__head"><h3 id="put-every-layer-on-a-band"><a class="d-anchor" href="#put-every-layer-on-a-band">Put every layer on a band</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a></span></div>
+        <p class="d-soft">One scale with no surprises. A host with layers of its own, such as map slots or a canvas, is a stacking context (<code>isolation: isolate</code>) with local steps 1–9. No raw z-index above 9.</p>
+        <div class="d-pairs" data-pair="z"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="one-glass-for-level-2">
+        <div class="d-rule__head"><h3 id="one-glass-for-level-2"><a class="d-anchor" href="#one-glass-for-level-2">Give every level 2 surface the same glass</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a></span></div>
+        <p class="d-soft">Popovers, menus, select lists, the date picker, the snackbar, the floating bar, the floating drawer, the form card, the compare list and the table search modal all use the dark glass, <code>--color-surface-elevation-1</code> (<span data-token-words="--color-surface-elevation-1">black 85</span>), with the 80 blur and a solid 1px edge, <code>--color-border-floating</code> (#333333). A see-through edge would vanish over light content; the solid one looks the same everywhere. At <span data-token-words="--color-surface-elevation-1">black 85</span> every text role passes even over solid white: softer 5.29, danger 5.36, the floating-bar danger badge 4.91, the selected today date 5.12. The hovered today date turns white (9.32). Three keep their own look: the tooltip is solid black, the Cooper chat and button use Cooper glass, and map panels use map glass.</p>
+        <div class="d-stage" data-sample data-density="comfortable" id="glass-sample"></div>
+        <div class="d-rule__tokens"><code>--color-surface-elevation-1</code><code>--color-border-floating</code><code>--blur-glass</code><code>--elevation-floating</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="go-solid-over-light-content">
+        <div class="d-rule__head"><h3 id="go-solid-over-light-content"><a class="d-anchor" href="#go-solid-over-light-content">Go solid over light content</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a></span></div>
+        <p class="d-soft">Glass sits over the dark app or a map. Over light content, such as a photo, a document or file preview, or an embedded page, a floating surface uses its solid twin. With little or no blur the light shows through: menu text drops to 3.19:1 and soft text to 1.99:1.</p>
+        <div class="d-rule__tokens"><code>--color-surface-elevation-2-solid</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="let-the-map-say-what-it-is">
+        <div class="d-rule__head"><h3 id="let-the-map-say-what-it-is"><a class="d-anchor" href="#let-the-map-say-what-it-is">Let each map say what it is</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a></span></div>
+        <p class="d-soft">The UI follows the light or dark setting, never the base map. Each map container declares its base map with <code>data-base-map="dark|light|imagery"</code>; <code>CanvasBackground baseMap</code> sets it on the canvas, and <code>IFS.setBaseMap(kind)</code> on <code>&lt;html&gt;</code> covers the snackbar stack. A map that declares nothing gets the safer, darker glass (black 85).</p>
+        <div class="d-rule__tokens"><code>--color-surface-map-glass</code><code>--color-surface-overlay</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="place-snackbars-top-end">
+        <div class="d-rule__head"><h3 id="place-snackbars-top-end"><a class="d-anchor" href="#place-snackbars-top-end">Place snackbars top-end, below the header</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a> · <a href="../kit/guide/rules.html#r-3-8" target="_blank" rel="noopener">rule 3.8</a></span></div>
+        <p class="d-soft">Snackbars form one stack, Documents feedback included: top-end, below the header, one page margin from the window edge, 8 apart, newest on top. They never cover the nav bar or the header; they may cover docked and map panels. Anchored surfaces (popover, menu, select list, tooltip) sit 4 from their trigger.</p>
+        <div class="d-rule__tokens"><code>--layout-float-inset</code><code>--z-index-toast</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="let-people-turn-glass-down">
+        <div class="d-rule__head"><h3 id="let-people-turn-glass-down"><a class="d-anchor" href="#let-people-turn-glass-down">Let people turn the glass down</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a></span></div>
+        <p class="d-soft">Lite glass (<code>data-glass="lite"</code>) drops every glass blur to 10 for low-end machines and remote desktops; fills stay the same. Any blur above 10 reads one of the four glass roles, so it follows. The organisation sets the default (<code>IFS.setOrgGlass('lite')</code>), and each person may override it (<code>IFS.setGlass('full' | 'lite')</code>, remembered).</p>
+        <div class="d-rule__tokens"><code>--blur-glass-strong</code><code>--blur-glass</code><code>--blur-glass-soft</code><code>--blur-glass-softer</code></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 9 · Accessibility -->
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <p class="d-soft">Catalyst meets <b>WCAG 2.2 AA</b>. For shape and depth that means:</p>
+    <ul class="d-list">
+      <li>The focus ring is one token, a 2 gap and a 2 ring, the same on every control, size and density. It meets WCAG 2.4.13.</li>
+      <li>A selected card or table row gets a 2 outline, so it is easy to find.</li>
+      <li>A see-through surface is measured over the lightest background it can sit on. A card being dragged is checked at rest, not while it moves.</li>
+      <li>With reduced transparency, glass switches to its solid twin (<code>--color-surface-elevation-1-solid</code>, <code>-2-solid</code>; the modal and a lifted chart card to <code>--color-surface-secondary-solid</code>; map glass and the overlay to <code>--color-surface-primary</code>) with no blur.</li>
+      <li>Without blur support the same fill is used; over the dark app it still passes.</li>
+      <li>In forced colours (Windows High Contrast), glass turns solid <code>Canvas</code> and strokes become outlines.</li>
+    </ul>
+    <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">4.2</a>, <a href="../kit/guide/rules.html#r-7-3" target="_blank" rel="noopener">7.3</a>, <a href="../kit/guide/rules.html#r-9-13" target="_blank" rel="noopener">9.13 and 9.14</a>. Glass contrast is measured on the <a href="colour.html#accessibility">Colour page</a>.</p>
+  </section>
+
+  <!-- 10 · Tokens -->
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens</h2>
+    <p class="d-soft">The shape and depth tokens in the kit. They are the same in every density. <a href="../tokens.html?section=shape">Open all shape tokens in the explorer</a>, including old names and what to use instead.</p>
+    <div id="tokens-groups" class="d-families"></div>
+  </section>
+
+  <!-- 11 · Related -->
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related components</h2>
+    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>.</p>
+    <div class="d-cards">
+      <div class="d-card"><b>Button, IconButton</b><span>Radius 4 at every size.</span></div>
+      <div class="d-card"><b>ContentCard, StatCard</b><span>Radius 4, level 1, no shadow.</span></div>
+      <div class="d-card"><b>Menu, Select, Popover</b><span>Radius 8, level 2 dark glass.</span></div>
+      <div class="d-card"><b>Tooltip</b><span>Radius 4, solid black, the tooltip band.</span></div>
+      <div class="d-card"><b>Snackbar</b><span>Radius 8, level 2, toast band.</span></div>
+      <div class="d-card"><b>Modal</b><span>Radius 8, level 3, over the scrim.</span></div>
+      <div class="d-card"><b>Chip, Badge, Avatar</b><span>Pills; the avatar rim is 1.</span></div>
+      <div class="d-card"><b>DataVizCard</b><span>Lifts to level 3 glass when dragged.</span></div>
+    </div>
+  </section>
+
+  <!-- 12 · Coming later -->
+  <section class="d-section" aria-labelledby="later">
+    <h2 id="later">Coming later</h2>
+    <ul class="d-list">
+      <li><b>The Cooper ring.</b> The 4 stroke marks what Cooper is working on or suggesting. Its full rule waits for the Cooper interaction review in phase 2.</li>
+      <li><b>Light mode.</b> Shadow colours are already roles. Light counterparts of the map glass come with the Light pass.</li>
+      <li>Map glass contrast was measured on stand-in maps; it is checked again on the product’s real map styles before release.</li>
+      <li><code>--border-width-150</code>, <code>--radius-150</code> and the <code>.fx-elevation-1|2|3</code> and <code>.fx-floating</code> classes are deprecated and removed at 3.0.</li>
+      <li><b>Figma pass.</b> Rewrite the emphasis stroke’s description; snap the avatar rim to 1; add the blur to the chart card’s drag state; move menus, select lists, the date picker, snackbar and drawer onto <code>surface/elevation-1</code>.</li>
+    </ul>
+  </section>
+
+  <footer class="d-foot">
+    <div><b>Changelog.</b> Dec 1, 2026 (2.0.8): level 2 glass is black 85 with a solid edge, <code>--color-border-floating</code>; “lighter is higher” is for the modal level (rule 4.2). Nov 30, 2026 (2.0.8): the 4 stroke is for the drag outline, the Cooper ring and the selected ring (rule 4.1); a lifted chart card goes to the top band with glass (rule 4.2); the avatar rim is 1, and the 1.5 stroke and 6 radius are deprecated (rule 4.1); the <code>.fx-elevation</code> classes are deprecated; every level 2 surface uses the dark glass (rule 4.2).</div>
+    <div id="kit-line"></div>
+    <div><a href="https://github.com/shinyc01/catalyst-design-system-2/issues" target="_blank" rel="noopener">Give feedback on this page</a></div>
+  </footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/shape.js"></script>
+</body>
+</html>

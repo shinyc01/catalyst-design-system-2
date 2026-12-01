@@ -1,0 +1,2 @@
+/* Tokens and system page. Kit tokens only. Logical properties. */
+.s-bar { display: block; block-size: var(--space-200); border-radius: var(--radius-mark); background: var(--color-text-soft); }

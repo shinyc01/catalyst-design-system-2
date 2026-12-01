@@ -1,0 +1,39 @@
+/* Content page: Write / Not lines, live stages, the formatter table and the word list. Kit tokens only; logical properties. */
+
+/* Write / Not: short text examples from the rule (icon + word, never colour alone) */
+.d-ct-say { display: flex; flex-direction: column; gap: var(--space-150); margin: 0; padding: var(--space-300) var(--space-400); list-style: none; border-radius: var(--radius-card); background: var(--color-surface-raised); max-inline-size: var(--font-measure); }
+.d-ct-say li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-200); align-items: baseline; }
+.d-ct-say__k { display: inline-flex; align-items: center; gap: var(--space-100); font: var(--font-label-s-medium); align-self: center; }
+.d-ct-say__k--do { color: var(--color-text-success); }
+.d-ct-say__k--dont { color: var(--color-text-danger); }
+.d-ct-say__t { color: var(--color-text); overflow-wrap: anywhere; }
+
+/* Live stages */
+.d-ct-stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-400) var(--space-600); padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.d-ct-stage--block { display: block; }
+.d-ct-stage--table { display: block; padding: 0; box-shadow: none; background: none; }
+.d-ct-field { inline-size: 100%; max-inline-size: 22rem; }
+.d-ct-col { display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; }
+.d-ct-col > span { font: var(--font-body-s-regular); color: var(--color-text-softer); }
+.d-ct-shortcut { display: flex; align-items: center; gap: var(--space-300); }
+.d-ct-cooper { max-inline-size: 36rem; }
+.d-ct-limits { inline-size: 100%; max-inline-size: 26rem; }
+.d-ct-card { inline-size: 100%; max-inline-size: 24rem; }
+.d-ct-snack { inline-size: 100%; max-inline-size: 26rem; }
+.d-ct-modal { inline-size: 100%; max-inline-size: 26rem; }
+.d-ct-modal .ifs-modal { inline-size: 100%; max-inline-size: 100%; }
+
+/* Formatter table: output column in the numeric style */
+.d-ct-out { font-variant-numeric: var(--font-numeric); white-space: nowrap; color: var(--color-text); }
+
+/* Word list */
+.d-ct-words__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-300) var(--space-400); margin-block-end: var(--space-400); }
+.d-ct-words__search { flex: 1 1 16rem; max-inline-size: 24rem; }
+.d-ct-words__count { font: var(--font-body-s-regular); color: var(--color-text-softer); }
+.d-ct-words .d-more + .d-more { margin-block-start: var(--space-400); }
+.d-ct-avoid { color: var(--color-text-soft); }
+.d-ct-term { font: var(--font-label-m-medium); white-space: nowrap; }
+
+@media (max-width: 719px) {
+  .d-ct-say li { grid-template-columns: minmax(0, 1fr); gap: var(--space-50); }
+}

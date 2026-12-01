@@ -59,6 +59,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
 | `guide/figma.json` | Figma keys, node ids and variant axes per component; pattern sources; Figma review items (Storybook warnings) |
 | `guide/tiers.json`, `guide/usage.json` | Data for the generators (component tiers; handover usage counts) |
 | `dist/api.md` | Every component's props (generated) |
+| `docs/` | The foundation docs website (https://shinyc01.github.io/catalyst-design-system-2/docs/): 11 foundation pages and the token explorer, with a synced copy of this kit in `docs/kit/`. Built outside this repo and copied in at each release; don't edit here |
 | `dist/icons.txt`, `dist/tokens.txt`, `dist/tokens.json` | Icon names; every token with its value, new names then deprecated aliases; the same as DTCG JSON (generated) |
 | `src/tokens.css`, `src/foundations/*.css` | Tokens: colour roles, type, spacing, layout, motion; primitives in `palette.css`, old names in `deprecated.css`; `tokens.css` also holds the `.t-*` text-style and `.fx-*` effect classes |
 | `src/icons.js` | `window.IFS_ICONS`: SVG markup per icon and size, exported from Figma |

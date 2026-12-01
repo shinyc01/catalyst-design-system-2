@@ -1,0 +1,29 @@
+/* Data visualisation page: chart grids and chart Do / Don't. Kit tokens only; widths in rem are layout geometry. Logical properties. */
+
+/* Charts sit on the page on their own: each core chart draws its own card, so nothing here frames them again. */
+.dv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--layout-page-gap); align-items: start; }
+.dv-grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: center; }
+/* Narrow cards: the kit's fallbacks start at about 240 wide (rules 10.5, 10.6, 10.13) */
+.dv-grid--narrow { grid-template-columns: repeat(auto-fill, 15rem); }
+.dv-fig { margin: 0; display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; }
+.dv-fig > figcaption { font: var(--font-body-s-regular); color: var(--color-text-softer); }
+
+/* Palette */
+.dv-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-300); margin: 0; padding: 0; list-style: none; }
+.dv-slot { display: flex; flex-direction: column; gap: var(--space-100); min-inline-size: 0; font: var(--font-body-s-regular); color: var(--color-text-soft); }
+.dv-slot i { display: grid; place-items: center; block-size: var(--size-control-xl); border-radius: var(--radius-control); font: var(--font-label-s-medium); font-style: normal; }
+.dv-slot b { font: var(--font-label-m-medium); color: var(--color-text); }
+.dv-ramps { display: flex; flex-direction: column; gap: var(--space-100); }
+.dv-ramp { display: grid; grid-template-columns: 6rem repeat(var(--n, 9), minmax(0, 1fr)); gap: var(--space-50); align-items: center; font: var(--font-body-s-regular); color: var(--color-text-soft); }
+.dv-ramp i { display: block; block-size: var(--size-24); border-radius: var(--radius-mark); }
+
+/* Do / Don't with charts: the chart card is the picture, so the stage adds no frame of its own. */
+.dv-dd { background: none; }
+.dv-dd .d-dd__stage { min-block-size: 0; padding: 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--layout-page-gap); background: none; box-shadow: none; }
+.dv-dd .d-dd__label { padding-inline: 0; }
+.dv-pairs--wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+
+@media (max-width: 719px) {
+  .dv-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dv-ramp { grid-template-columns: 4.5rem repeat(var(--n, 9), minmax(0, 1fr)); }
+}

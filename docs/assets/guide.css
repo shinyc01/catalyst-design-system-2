@@ -1,0 +1,21 @@
+/* Synced kit guides (kit/guide/*.html, made by tools/sync-kit.mjs): the rulebook and the other guide files as
+   plain reading pages. Kit tokens only; logical properties. */
+.d-guide { gap: var(--space-500); }
+.d-guide h1 { font: var(--font-heading-h1-medium); letter-spacing: var(--font-heading-h1-medium-tracking); }
+.d-guide h2 { font: var(--font-heading-h2-medium); letter-spacing: var(--font-heading-h2-medium-tracking); margin-block-start: var(--space-600); }
+.d-guide h3 { font: var(--font-heading-h3-medium); letter-spacing: var(--font-heading-h3-medium-tracking); margin-block-start: var(--space-400); }
+.d-guide h4 { font: var(--font-heading-h4-semibold); letter-spacing: var(--font-heading-h4-semibold-tracking); }
+.d-guide p, .d-guide li { color: var(--color-text-soft); overflow-wrap: anywhere; }
+.d-guide p code, .d-guide li code { white-space: normal; overflow-wrap: anywhere; }
+.d-guide b { color: var(--color-text); font-weight: var(--font-weight-medium); }
+.d-guide__src { font: var(--font-body-m-regular); color: var(--color-text-softer); }
+.d-guide__hr { inline-size: 100%; margin: 0; border: 0; block-size: var(--border-width-default); background: var(--color-border-soft); }
+/* One rule: its number is its anchor; the target rule (opened from a "rule x.y" link) gets the selected fill and start line (rule 7.1) */
+.d-guide__rule { padding-block: var(--space-200); padding-inline: var(--space-300); margin-inline: calc(-1 * var(--space-300)); border-radius: var(--radius-control); }
+.d-guide__rule:target { background: linear-gradient(var(--color-border-strong), var(--color-border-strong)) no-repeat, var(--color-state-selected); background-size: var(--border-width-default) 100%, auto; background-position: left center; }
+[dir="rtl"] .d-guide__rule:target { background-position: right center; }
+.d-guide__num { font: var(--font-label-m-medium); color: var(--color-text); text-decoration: none; margin-inline-end: var(--space-100); }
+.d-guide__num:hover { text-decoration: underline; }
+.d-guide__table td { vertical-align: top; color: var(--color-text-soft); }
+.d-guide__table th { white-space: normal; }
+@media (max-width: 1023px) { .d-guide__rule { padding-inline: var(--space-200); margin-inline: calc(-1 * var(--space-200)); } }

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started – Catalyst Design System</title>
+<meta name="description" content="Catalyst Design System 2.0 for IFS Copperleaf: foundations, tokens and rules for designers and builders.">
+<link rel="stylesheet" href="kit/ifs-ds.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="./" data-page="home">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav"></nav>
+<main class="d-main" id="main" tabindex="-1">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow">Get started</div>
+    <h1>Catalyst Design System 2.0</h1>
+    <p class="d-lead">The design system for IFS Copperleaf, enterprise investment planning software. It gives designers and builders one set of foundations, components and rules.</p>
+    <div class="d-meta"><span id="page-status"></span><span>Last updated Nov 30, 2026</span></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="what">
+    <h2 id="what">What Catalyst is</h2>
+    <p class="d-soft">Catalyst is built for dense, data-heavy planning screens: portfolios, investments, maps and dashboards. It has a dark theme by default and three densities (Spacious, Comfortable and Compact), so people can choose how much fits on screen.</p>
+    <p class="d-soft">The coded kit is the source of truth. The Figma library is the reference for designers. This site explains both in plain words, and every example on it is drawn by the kit itself.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="how-to-read">
+    <h2 id="how-to-read">How to read these docs</h2>
+    <ul class="d-list d-soft">
+      <li>Every foundation page has the same parts: principles, the scale, how to use it, rules, accessibility, tokens, related components and what’s coming later.</li>
+      <li>Each rule is a short heading that says what to do, then one line on why. Rules that are easy to break show a <b>Do</b> and a <b>Don’t</b> example.</li>
+      <li>The small “rule 1.1” link goes to the full rule in the kit’s rulebook, for builders who need every detail.</li>
+      <li>A <b>token</b> is a named design value, such as a colour or a spacing step. Its name, like <code>--color-text-soft</code>, is what you use in code and in Figma.</li>
+      <li>Status labels: <b>Stable</b> (ready to use), <b>In review</b>, <b>Coming next</b> (being written), <b>Later</b> (planned).</li>
+    </ul>
+  </section>
+
+  <section class="d-section" aria-labelledby="foundations">
+    <h2 id="foundations">Foundations</h2>
+    <div class="d-cards" id="foundation-cards"></div>
+  </section>
+
+  <section class="d-section" aria-labelledby="designers">
+    <h2 id="designers">For designers (Figma)</h2>
+    <p class="d-soft">Use the <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Catalyst Design System 2.0 Figma library</a>. Bind every colour, space and radius to a variable. A Figma variable path like <code>color/text/soft</code> is the same token as <code>--color-text-soft</code> in code.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="builders">
+    <h2 id="builders">For builders (kit)</h2>
+    <p class="d-soft">Load the kit’s <code>ifs-ds.css</code> and <code>ifs-ds.js</code>, then build screens from <code>IFS.*</code> components. Use the tokens through <code>var(--…)</code>, never raw values. The code and rules live in the <a href="https://github.com/shinyc01/catalyst-design-system-2" target="_blank" rel="noopener">kit on GitHub</a>.</p>
+    <pre class="d-code">&lt;link rel="stylesheet" href="ifs-ds.css"&gt;
+&lt;script src="ifs-ds.js"&gt;&lt;/script&gt;
+&lt;!-- then: IFS.Button, IFS.Badge, IFS.Chip … --&gt;</pre>
+  </section>
+
+  <section class="d-section" aria-labelledby="whats-new">
+    <h2 id="whats-new">What’s new</h2>
+    <ul class="d-list d-soft">
+      <li><b>2.0.8 (Nov 30, 2026, in review)</b>, the foundation clean-up. It ships once the owner signs it off. Gradients read colour roles only. “On” and “current” get a second cue. Every token name starts with one type word, and old names keep working until 3.0. Dec 1 decisions: level 2 glass is black 85 with a solid edge, text links take the colour of the text around them, canvas view tools are plain buttons.</li>
+      <li><b>2.1.0 (planned for Dec 4, 2026)</b>: phase 1 complete. From 2.1.0 the kit will follow semantic versioning.</li>
+    </ul>
+  </section>
+
+  <footer class="d-foot"><div id="kit-line"></div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="data/tokens.js"></script>
+<script src="kit/vendor/react.production.min.js"></script>
+<script src="kit/vendor/react-dom.production.min.js"></script>
+<script src="kit/ifs-ds.js"></script>
+<script src="assets/shell.js"></script>
+<script>
+(function () {
+  const { h, NAV, T, STATUS } = window.DOCS;
+  ReactDOM.createRoot(document.getElementById('page-status')).render(DOCS.status());
+  const f = NAV.find(g => g.title === 'Foundations').subs.flatMap(s => s.items);
+  document.getElementById('foundation-cards').innerHTML = f.map(it => it.built
+    ? `<a class="d-card" href="${it.href}"><b>${it.n} ${it.label}</b><span>${STATUS.label}</span></a>`
+    : `<div class="d-card"><b class="d-softer">${it.n} ${it.label}</b><span>Coming next</span></div>`).join('') +
+    `<a class="d-card" href="tokens.html"><b>Token explorer</b><span>${T.count} tokens · ${T.deprecatedCount} old names</span></a>`;
+  const k = T.kit || {};
+  document.getElementById('kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''}. Token values are generated from dist/tokens.json.`;
+})();
+</script>
+</body>
+</html>

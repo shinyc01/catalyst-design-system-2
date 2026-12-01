@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typography – Foundations – Catalyst Design System</title>
+<meta name="description" content="Typography in the Catalyst Design System 2.0: type scale per density, the 16 styles, picking a style by role, rules, accessibility and tokens.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/typography.css">
+</head>
+<body data-root="../" data-page="typography">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav"></nav>
+<main class="d-main" id="main" tabindex="-1">
+<div class="d-content">
+
+  <!-- 1 · Header -->
+  <header class="d-head">
+    <div class="d-eyebrow">Foundations · Visual · 2 of 11</div>
+    <h1>Typography</h1>
+    <p class="d-lead">Type tells people what each piece of text is. Catalyst uses one family, Inter, with 16 styles picked by role. Sizes follow the density the user picks.</p>
+    <div class="d-meta">
+      <span id="page-status"></span>
+      <span>Last updated Nov 30, 2026</span>
+      <a href="../kit/guide/rules.html#2-typography" target="_blank" rel="noopener">Kit rules, section 2<span class="ifs-sr-only"> (opens in a new tab)</span></a>
+      <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
+    </div>
+    <div data-dens-switch></div>
+  </header>
+
+  <!-- 2 · Principles -->
+  <section class="d-section" aria-labelledby="principles">
+    <h2 id="principles">Principles</h2>
+    <ul class="d-principles">
+      <li><b>Pick by role</b><span class="d-soft">The same kind of text always gets the same style, so people recognise its level at a glance.</span></li>
+      <li><b>Follow the density</b><span class="d-soft">Sizes change with Spacious, Comfortable or Compact. Weights, letter-spacing and case never do.</span></li>
+      <li><b>Readable first</b><span class="d-soft">Body size is the default for labels, statuses and table text. Small text is rare.</span></li>
+    </ul>
+  </section>
+
+  <!-- 3 · The scale -->
+  <section class="d-section" aria-labelledby="scale">
+    <h2 id="scale">The type scale</h2>
+    <p class="d-soft">Nine levels, each a size and line height. Every level has a value per density; Comfortable is the default. The samples below are drawn live from the kit, one per density.</p>
+    <div class="d-table-wrap">
+      <table class="d-table d-table--stack d-tscale">
+        <thead><tr><th scope="col">Level</th><th scope="col">Token</th><th scope="col">Spacious</th><th scope="col">Comfortable</th><th scope="col">Compact</th></tr></thead>
+        <tbody id="type-scale"></tbody>
+      </table>
+    </div>
+    <p class="d-small d-softer">Values are size / line height in px. Code uses rem, so text also grows with the browser’s text size.</p>
+  </section>
+
+  <!-- 4 · Styles -->
+  <section class="d-section" aria-labelledby="styles">
+    <h2 id="styles">The 16 styles</h2>
+    <p class="d-soft">A <b>style</b> is a level plus a weight and a letter-spacing. Screens use styles only, never a raw size. Switch the density to see each style change.</p>
+    <div data-dens-switch></div>
+    <div id="specimens"></div>
+    <details class="d-more">
+      <summary>Retired styles and what they draw as</summary>
+      <p class="d-soft">Old classes still work and draw as a current style, so old screens keep rendering. Don’t use them in new work.</p>
+      <div class="d-table-wrap">
+        <table class="d-table">
+          <thead><tr><th scope="col">Retired</th><th scope="col">Draws as</th></tr></thead>
+          <tbody>
+            <tr><td>Code regular · Code medium</td><td>Code/M</td></tr>
+            <tr><td>Label/M/semibold · Label/S/UPPER · Caption UPPER · Body/M/medium · Heading/H4/medium</td><td>Label/M/medium</td></tr>
+            <tr><td>Label/L/semibold</td><td>Heading/H4/semibold</td></tr>
+            <tr><td>Body/L/medium</td><td>Label/L/medium</td></tr>
+            <tr><td>Caption semibold UPPER · H3 uppercase · H4 upper · Label/L upper</td><td>Label/M/medium</td></tr>
+            <tr><td><code>.t-display</code></td><td>Display/M</td></tr>
+            <tr><td>Label/M/UPPER</td><td>Gone from the code. A retired Figma style until 3.0, so old frames keep rendering. Never apply it to new work.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 5 · How to use it -->
+  <section class="d-section" aria-labelledby="how-to-use">
+    <h2 id="how-to-use">How to use it</h2>
+    <p class="d-soft">Pick the style by what the text is, not by how big you want it.</p>
+    <div class="d-table-wrap">
+      <table class="d-table d-table--stack d-how">
+        <thead><tr><th scope="col">Role</th><th scope="col">Style</th><th scope="col">Token</th></tr></thead>
+        <tbody>
+          <tr><td>Hero or form page title (rare)</td><td data-label="Style">H1</td><td data-label="Token"><code>--font-heading-h1-medium</code></td></tr>
+          <tr><td>Page title in <code>PageTop</code> (broad pages), once per page</td><td data-label="Style">H2</td><td data-label="Token"><code>--font-heading-h2-medium</code></td></tr>
+          <tr><td>Title in the thin <code>PageHeader</code> and <code>ExploreHeader</code></td><td data-label="Style">Label/M/medium</td><td data-label="Token"><code>--font-label-m-medium</code></td></tr>
+          <tr><td>Page section on the page background, not in a container</td><td data-label="Style">H3</td><td data-label="Token"><code>--font-heading-h3-medium</code></td></tr>
+          <tr><td>Title of a card, panel, modal, drawer, table card, side nav or empty state</td><td data-label="Style">H4</td><td data-label="Token"><code>--font-heading-h4-semibold</code></td></tr>
+          <tr><td>Chart card title, with an optional one-line subtitle in Body/M, soft text</td><td data-label="Style">H4</td><td data-label="Token"><code>--font-heading-h4-semibold</code></td></tr>
+          <tr><td>Stat card title, in soft text</td><td data-label="Style">Label/M/medium</td><td data-label="Token"><code>--font-label-m-medium</code></td></tr>
+          <tr><td>Command list card title (<code>HomeRowCard</code>), notification titles</td><td data-label="Style">Label/L/medium</td><td data-label="Token"><code>--font-label-l-medium</code></td></tr>
+          <tr><td>Sub-section inside a titled container</td><td data-label="Style">Label/M/medium</td><td data-label="Token"><code>--font-label-m-medium</code></td></tr>
+          <tr><td>Content, typed text, menu items, options, cells</td><td data-label="Style">Body/M/regular</td><td data-label="Token"><code>--font-body-m-regular</code></td></tr>
+          <tr><td>Name, primary column, item title, key value</td><td data-label="Style">Label/M/medium</td><td data-label="Token"><code>--font-label-m-medium</code></td></tr>
+          <tr><td>Control text: button, tab, chip, segmented control, badge, nav item (L controls: Label/L/medium)</td><td data-label="Style">Label/M/medium</td><td data-label="Token"><code>--font-label-m-medium</code></td></tr>
+          <tr><td>Status, tag, badge, table header, nav group header, eyebrow</td><td data-label="Style">Label/M/medium</td><td data-label="Token"><code>--font-label-m-medium</code></td></tr>
+          <tr><td>Meta: time, author, ID, file size, helper text, captions, in soft or softer text</td><td data-label="Style">Body/M/regular</td><td data-label="Token"><code>--font-body-m-regular</code></td></tr>
+          <tr><td>Long reading, the text in an L field</td><td data-label="Style">Body/L/regular</td><td data-label="Token"><code>--font-body-l-regular</code></td></tr>
+          <tr><td>Code, formulas, JSON (Code/S only inside Small text)</td><td data-label="Style">Code/M</td><td data-label="Token"><code>--font-code-m-regular</code></td></tr>
+          <tr><td>Disclaimer, footnote</td><td data-label="Style">Body/S/regular</td><td data-label="Token"><code>--font-body-s-regular</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="d-small d-softer">Two titles inside a container use H3: the Trace report issue title (the issue is the panel’s main subject) and the <code>Calendar</code> month and year.</p>
+  </section>
+
+  <!-- 6 · Rules -->
+  <section class="d-section" aria-labelledby="rules">
+    <h2 id="rules">Rules</h2>
+    <div class="d-rules">
+
+      <article class="d-rule" aria-labelledby="use-the-text-styles">
+        <div class="d-rule__head"><h3 id="use-the-text-styles"><a class="d-anchor" href="#use-the-text-styles">Use the text styles, never raw values</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-1" target="_blank" rel="noopener">rule 2.1</a></span></div>
+        <p class="d-soft">Every text in the kit uses a style, chart SVG text too. Components and prototypes read the style token and its tracking, so the size follows the nearest density. Prototypes can use the <code>.t-&lt;style&gt;</code> classes.</p>
+        <div class="d-pairs" data-pair="tokens"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="keep-headings-in-order">
+        <div class="d-rule__head"><h3 id="keep-headings-in-order"><a class="d-anchor" href="#keep-headings-in-order">Keep headings in order</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-5" target="_blank" rel="noopener">rule 2.5</a></span></div>
+        <p class="d-soft">Headings go from the outside in: H2 page, H3 page section, H4 container, Label/M/medium sub-section. Don’t skip a level: if cards are grouped into sections, each group gets an H3. H1 and H2 are never titles inside a card or panel. The HTML level (<code>&lt;h1&gt;</code>–<code>&lt;h4&gt;</code>) is picked separately, so the screen-reader outline stays in order.</p>
+        <div class="d-pairs" data-pair="headings"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="label-every-big-number">
+        <div class="d-rule__head"><h3 id="label-every-big-number"><a class="d-anchor" href="#label-every-big-number">Put a label next to every big number</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-6" target="_blank" rel="noopener">rule 2.6</a></span></div>
+        <p class="d-soft">A big number always says what it is. Use <code>StatCard</code>, not loose heading text.</p>
+        <ul class="d-list d-soft">
+          <li><b>H2</b>, stat card M: the default, and the only size on dashboards and in the widget builder (description inline, one size per dashboard).</li>
+          <li><b>H3</b>, stat card S (<code>size="s"</code>): an option for dense layouts, such as numbers inside a card next to other numbers. Also a donut or gauge centre number.</li>
+          <li><b>Display/M</b>: one hero number that is the point of the view, at most one per screen.</li>
+          <li><b>Label/M/medium</b>: numbers inside content, such as table cells, lists and sentences. A number in a table never uses a heading style. Never H1 for a number.</li>
+        </ul>
+        <div class="d-pairs" data-pair="numbers"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="keep-small-text-rare">
+        <div class="d-rule__head"><h3 id="keep-small-text-rare"><a class="d-anchor" href="#keep-small-text-rare">Keep Small text rare</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-7" target="_blank" rel="noopener">rule 2.7</a></span></div>
+        <p class="d-soft">Small text is hard to read for long. Use it only for disclaimers, footnotes and text inside a fixed small shape: avatar initials at 24 and below, map pin counts, live-cursor name tags, chart axis ticks, legends and line-end, reference-line and “Today” labels, and labels inside Sankey bars. Never for other labels, statuses, headers, meta, or anything people act on. Label/S/medium is the one Small label, for in-chart data labels only.</p>
+        <div class="d-pairs" data-pair="small"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="give-weight-a-meaning">
+        <div class="d-rule__head"><h3 id="give-weight-a-meaning"><a class="d-anchor" href="#give-weight-a-meaning">Give each weight one meaning</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-8" target="_blank" rel="noopener">rule 2.8</a></span></div>
+        <p class="d-soft">400 is content, 500 is every label, name and control, and 600 is H4 only, so there is one strong level. A row with no name or key value is all regular. In a table only the name column is medium. Bold words inside text use <code>--font-label-m-medium-weight</code>.</p>
+        <div class="d-pairs" data-pair="weights"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="write-in-sentence-case">
+        <div class="d-rule__head"><h3 id="write-in-sentence-case"><a class="d-anchor" href="#write-in-sentence-case">Write in sentence case</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-9" target="_blank" rel="noopener">rule 2.9</a></span></div>
+        <p class="d-soft">Capitalise the first word and proper nouns only: people, products, modules (Value, Plan), Cooper, acronyms (FY27, SAIDI) and records as entered. That covers every string, from titles and buttons to statuses and column headers. No uppercase text: only avatar initials and abbreviations are capitals. Case is written into the text, never forced with CSS.</p>
+        <div class="d-pairs" data-pair="case"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="status-dot-tag-pill">
+        <div class="d-rule__head"><h3 id="status-dot-tag-pill"><a class="d-anchor" href="#status-dot-tag-pill">Show a status with a dot, a category with a tag</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-10" target="_blank" rel="noopener">rule 2.10</a></span></div>
+        <p class="d-soft">A status is the object’s changing state: a coloured dot and 1–3 words (“Draft”, “Under review”). A tag or badge is a category, stage, count or attribute: a pill with no dot (“Shape”, “0/4”). One status per object; a second state is a tag or an icon.</p>
+        <div class="d-pairs" data-pair="status-tag"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="use-tabular-figures">
+        <div class="d-rule__head"><h3 id="use-tabular-figures"><a class="d-anchor" href="#use-tabular-figures">Use same-width digits for numbers people compare</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-11" target="_blank" rel="noopener">rule 2.11</a></span></div>
+        <p class="d-soft">Tabular figures keep columns lined up. Use them in table and list cells, big numbers, chart text, counters, progress and pager values. Numbers inside sentences keep normal figures.</p>
+        <div class="d-pairs" data-pair="tabular"></div>
+        <div class="d-rule__tokens"><code>--font-numeric</code><code>.t-numeric</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="wrap-reading-text">
+        <div class="d-rule__head"><h3 id="wrap-reading-text"><a class="d-anchor" href="#wrap-reading-text">Wrap reading text at about 75 characters</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-12" target="_blank" rel="noopener">rule 2.12</a></span></div>
+        <p class="d-soft">Long lines are hard to follow. Descriptions, Cooper answers, help and empty-state text stop at the reading measure.</p>
+        <div class="d-rule__tokens"><code>--font-measure</code><code>.t-measure</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="truncate-names-not-actions">
+        <div class="d-rule__head"><h3 id="truncate-names-not-actions"><a class="d-anchor" href="#truncate-names-not-actions">Truncate names, never actions</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-12" target="_blank" rel="noopener">rule 2.12</a></span></div>
+        <p class="d-soft">People act on buttons, tabs, navigation and menu items, so those never truncate: the layout changes instead (the row wraps), or the label gets shorter.</p>
+        <ul class="d-list d-soft">
+          <li>Titles, names, labels, statuses outside table cells and table headers: one line, “…”, the full text in a tooltip (<code>.t-truncate</code>).</li>
+          <li>Table and list cells: one line with “…” and a tooltip. A column may opt into wrapping to 2 lines.</li>
+          <li>IDs and file names truncate in the middle (<code>TruncatedText mode="middle"</code>).</li>
+          <li>Never truncate numbers, statuses in a table cell, error messages or anything people act on.</li>
+        </ul>
+        <div class="d-pairs" data-pair="truncate"></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="space-paragraphs-with-tokens">
+        <div class="d-rule__head"><h3 id="space-paragraphs-with-tokens"><a class="d-anchor" href="#space-paragraphs-with-tokens">Space paragraphs with spacing tokens</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-13" target="_blank" rel="noopener">rule 2.13</a></span></div>
+        <p class="d-soft">The gap between paragraphs comes from the spacing scale, not from the text style, so it follows density like every other gap. Weights, letter-spacing and case are the same in every density.</p>
+        <div class="d-rule__tokens"><code>--space-stack</code><code>IFS.Stack</code></div>
+      </article>
+
+      <article class="d-rule" aria-labelledby="ship-the-fonts">
+        <div class="d-rule__head"><h3 id="ship-the-fonts"><a class="d-anchor" href="#ship-the-fonts">Load the fonts from the kit</a></h3>
+          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-1" target="_blank" rel="noopener">rule 2.1</a></span></div>
+        <p class="d-soft">Inter and JetBrains Mono ship with the kit (<code>fonts/</code>). Never load them from a third party in production; Google Fonts is for prototypes only. If the fonts fail, a fallback sized to their metrics (Arial or Helvetica; Courier New for code) keeps the layout from jumping.</p>
+        <div class="d-rule__tokens"><code>--font-family-text</code><code>--font-family-display</code><code>--font-family-mono</code></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 7 · Accessibility -->
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <p class="d-soft">Catalyst meets <b>WCAG 2.2 AA</b>. For type that means:</p>
+    <ul class="d-list">
+      <li>Sizes are in rem, so text grows when someone raises the browser text size (WCAG 1.4.4). Figma stays in px at a 16 base.</li>
+      <li>Nothing is smaller than 11: Small is 14 / 12 / 11, and Compact stops at 11.</li>
+      <li>Heading levels stay in order, because screen readers move through a page by heading level.</li>
+      <li>Truncated text always shows the full text in a tooltip.</li>
+      <li>Text colour and contrast are on the <a href="colour.html#accessibility">Colour page</a>.</li>
+    </ul>
+    <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-2-1" target="_blank" rel="noopener">2.1, 2.5, 2.7 and 2.12</a>.</p>
+  </section>
+
+  <!-- 8 · Tokens -->
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens</h2>
+    <p class="d-soft">The type tokens in the kit, in px, per density. Use the style tokens; the primitives are the parts they are built from. <a href="../tokens.html?section=typography">Open all type tokens in the explorer</a>, including old names and what to use instead.</p>
+    <div id="tokens-groups" class="d-families"></div>
+  </section>
+
+  <!-- 9 · Related -->
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related components</h2>
+    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>.</p>
+    <div class="d-cards">
+      <div class="d-card"><b>PageTop</b><span>Broad pages. The page title is H2.</span></div>
+      <div class="d-card"><b>PageHeader, ExploreHeader</b><span>Inside an entity. The title is Label/M/medium.</span></div>
+      <div class="d-card"><b>ContentCard</b><span>Every card title is H4, sizes S and M.</span></div>
+      <div class="d-card"><b>DataVizCard</b><span>Chart card title H4, optional subtitle Body/M.</span></div>
+      <div class="d-card"><b>StatCard</b><span>Big numbers: M is H2 (default), S is H3.</span></div>
+      <div class="d-card"><b>Table</b><span>Only the name column is medium.</span></div>
+      <div class="d-card"><b>TruncatedText</b><span>Names and IDs that truncate, with a tooltip.</span></div>
+      <div class="d-card"><b>Stack</b><span>Gaps between paragraphs and blocks.</span></div>
+    </div>
+  </section>
+
+  <!-- 10 · Coming later -->
+  <section class="d-section" aria-labelledby="later">
+    <h2 id="later">Coming later</h2>
+    <ul class="d-list">
+      <li><b>Figma pass.</b> Label/M/UPPER stays in Figma as a retired style until 3.0, marked retired. Paragraph spacing on Body L, M, S and Label/S/medium goes from 8 to 0, to match the code.</li>
+      <li>Old token names keep working as aliases until 3.0, then they go (<a href="../kit/guide/rules.html#r-11-6" target="_blank" rel="noopener">rule 11.6</a>).</li>
+      <li>Code styles: their use in the product Figma files gets counted, and styles nothing uses are removed. Display L and S have no job yet and are removed in 3.0 if still unused.</li>
+      <li>H1 and H2 are still used inside some panels, such as the Cooper recommendation detail, the widget-builder section and the form card. Each case gets its own pick.</li>
+      <li>Status sizes XS and S share a text style, so they merge into one size.</li>
+    </ul>
+    <p class="d-small d-softer">From the kit rules’ <a href="../kit/guide/rules.html#15-open" target="_blank" rel="noopener">open list</a>.</p>
+  </section>
+
+  <footer class="d-foot">
+    <div><b>Changelog.</b> Dec 1, 2026 (2.0.8): Display L and S are to be removed in 3.0 if still unused (rules 2.3, 15). Nov 30, 2026 (2.0.8): Label/M/UPPER is a retired Figma style until 3.0, never for new work (rule 2.3); Figma paragraph spacing goes to 0, spacing tokens do it (rule 2.13).</div>
+    <div id="kit-line"></div>
+    <div><a href="https://github.com/shinyc01/catalyst-design-system-2/issues" target="_blank" rel="noopener">Give feedback on this page</a></div>
+  </footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/typography.js"></script>
+</body>
+</html>

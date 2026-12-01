@@ -1,0 +1,43 @@
+/* Layout and space page only. Kit tokens only; widths are plain rem (layout geometry). Logical properties throughout. */
+
+/* Sample density switch (shared look on the foundation pages) */
+.d-dens { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-300); }
+.d-dens__label { font: var(--font-label-m-medium); color: var(--color-text-soft); }
+
+/* A live sample on the page background */
+.d-stage { padding: var(--space-600); border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); min-inline-size: 0; }
+.d-stage--grid { padding: var(--space-400); }
+.d-rule .d-list { max-inline-size: var(--font-measure); }
+
+/* Spacing scale: vertical bars at the token's size */
+.d-space { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-400) var(--space-300); padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-raised); }
+.d-space__step { display: flex; flex-direction: column; align-items: center; gap: var(--space-100); min-inline-size: var(--size-32); font: var(--font-body-m-regular); color: var(--color-text-softer); font-variant-numeric: var(--font-numeric); }
+.d-space__step code { color: var(--color-text-soft); }
+.d-space__bar { display: block; inline-size: var(--size-8); min-block-size: var(--size-1); border-radius: var(--radius-mark); background: var(--color-text-soft); }
+
+/* Role and ladder bars, each in its own density */
+.d-rbar { display: block; block-size: var(--size-8); border-radius: var(--radius-mark); background: var(--color-text-soft); margin-block-end: var(--space-100); }
+.d-hbar { display: block; inline-size: var(--size-48); border-radius: var(--radius-control); background: var(--color-background-neutral); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); margin-block-end: var(--space-100); }
+.d-ladder td { vertical-align: bottom; }
+.d-ladder__rows td { box-shadow: inset 0 var(--border-width-selected) 0 var(--color-border-soft); }
+
+/* Density lists */
+.d-dens-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); }
+
+/* Live grid: one cell per column */
+.d-cols__c { block-size: var(--size-40); display: grid; place-items: center; border-radius: var(--radius-mark); background: var(--color-background-neutral-soft); color: var(--color-text-softer); font: var(--font-body-m-regular); font-variant-numeric: var(--font-numeric); }
+
+/* Do / Don't stages */
+.d-lp-fill { inline-size: 100%; max-inline-size: 24rem; }
+.d-lp-fixed { block-size: var(--size-64); overflow: hidden; }
+.d-lp-card { border-radius: var(--radius-card); background: var(--color-surface-raised); padding: var(--space-inset); }
+
+/* Tokens table: the use sits under the name, so per-density columns fit */
+.d-tok__use { display: block; font: var(--font-body-m-regular); color: var(--color-text-softer); margin-block-start: var(--space-50); }
+
+@media (max-width: 1023px) { .d-dens-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 719px) {
+  .d-stage, .d-space { padding: var(--space-400); }
+}
+.d-how td:last-child code { white-space: nowrap; }
+.d-ladder td:first-child code { white-space: nowrap; }

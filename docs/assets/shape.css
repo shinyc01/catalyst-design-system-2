@@ -1,0 +1,50 @@
+/* Shape and depth page only. Kit tokens only; widths are plain rem (layout geometry). Logical properties throughout. */
+
+/* Sample density switch (shared look on the foundation pages) */
+.d-dens { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-300); }
+.d-dens__label { font: var(--font-label-m-medium); color: var(--color-text-soft); }
+
+.d-stage { padding: var(--space-600); border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); min-inline-size: 0; }
+
+/* Radius and stroke tiles */
+.d-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--space-300); }
+.d-tile { display: flex; flex-direction: column; gap: var(--space-50); padding: var(--space-400); border-radius: var(--radius-card); background: var(--color-surface-raised); min-inline-size: 0; }
+.d-tile__shape { display: block; inline-size: 100%; block-size: var(--size-56); background: var(--color-background-neutral); margin-block-end: var(--space-200); }
+.d-tile__shape--stroke { background: none; border-radius: var(--radius-card); }
+.d-tile b { font: var(--font-label-m-medium); }
+.d-tile code { color: var(--color-text-soft); overflow-wrap: anywhere; }
+.d-tile span:last-child { color: var(--color-text-softer); font-variant-numeric: var(--font-numeric); }
+
+/* Kit components in a row, each with a caption */
+.d-kits { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-600); }
+.d-kit { margin: 0; display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; max-inline-size: 100%; }
+.d-kit figcaption { font: var(--font-body-m-regular); color: var(--color-text-softer); }
+.d-kit__field { inline-size: 15rem; max-inline-size: 100%; }
+
+/* Elevation levels */
+.d-levels__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); }
+.d-level { margin: 0; display: flex; flex-direction: column; gap: var(--space-300); min-inline-size: 0; }
+.d-level__stage { flex: 1; display: flex; align-items: center; justify-content: center; min-block-size: 12rem; padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); min-inline-size: 0; }
+.d-level__stage > * { max-inline-size: 100%; }
+.d-level figcaption { display: flex; flex-direction: column; gap: var(--space-50); color: var(--color-text-softer); }
+.d-level figcaption b { font: var(--font-label-m-medium); color: var(--color-text); }
+
+/* Do / Don't stages */
+.d-sh-fill { inline-size: 100%; max-inline-size: 22rem; }
+.d-sh-r6 { border-radius: calc(var(--radius-control) + var(--radius-mark)) !important; } /* the Don't: a 6 corner on M */
+.d-sh-r8 { border-radius: var(--radius-floating) !important; } /* the Don't: an 8 corner on L */
+.d-nest { display: flex; flex-direction: column; gap: var(--space-50); inline-size: 100%; max-inline-size: 13rem; padding: var(--space-100); border-radius: var(--radius-floating); background: var(--color-surface-elevation-2-solid); box-shadow: var(--elevation-floating); }
+.d-nest__item { display: flex; align-items: center; min-block-size: var(--size-control-m); padding-inline: var(--space-300); border-radius: var(--radius-control); font: var(--font-body-m-regular); color: var(--color-text-soft); }
+.d-nest__item.is-on { background: var(--color-state-strong-hover); color: var(--color-text); }
+.d-nest__item--bad { border-radius: var(--radius-floating); }
+
+/* Tokens */
+.d-tok__use { display: block; font: var(--font-body-m-regular); color: var(--color-text-softer); margin-block-start: var(--space-50); }
+.d-tok td.d-val code { white-space: normal; overflow-wrap: anywhere; }
+.d-sh-prev-stroke { display: block; inline-size: var(--size-control-m); block-size: var(--size-control-m); border-radius: var(--radius-control); }
+
+@media (max-width: 719px) {
+  .d-levels__row { grid-template-columns: minmax(0, 1fr); }
+  .d-stage { padding: var(--space-400); }
+}
+.d-how td:last-child code { white-space: nowrap; }
