@@ -145,14 +145,15 @@
 .ifs-step:hover .ifs-step__tip,.ifs-step[data-state=hover] .ifs-step__tip{opacity:1}
 
 /* ---------- Pager: pagination-organism ---------- */
-.ifs-pager{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--space-100);
-  height:var(--size-control-l);padding:var(--space-200) 0} /* size ladder l (A1): 44 / 40 / 32 */
+.ifs-pager{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-100);
+  min-height:var(--size-control-l);padding:var(--space-200) 0} /* size ladder l (A1): 44 / 40 / 32. Wraps when the row doesn't fit (a 240 bottom
+  sheet at 320): the actions go under the count, at the end, so nothing is cut and nothing scrolls sideways (WCAG 1.4.10; A11Y H5, Dec 1) */
 .ifs-pager__status{display:flex;align-items:center;gap:var(--space-100);white-space:nowrap}
 .ifs-pager__status .ifs-icon{color:var(--color-icon-success)}
 .ifs-pager__count{font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking);color:var(--color-text);font-variant-numeric:var(--font-numeric)}
 .ifs-pager__total{color:var(--color-text-softer)} /* G2 #9: live text, not disabled */
 .ifs-pager__pct{font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking);color:var(--color-text-softer);font-variant-numeric:var(--font-numeric)}
-.ifs-pager__actions{display:flex;align-items:center;gap:var(--space-stack)}
+.ifs-pager__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-stack);min-width:0;margin-inline-start:auto}
 .ifs-pager__steps{display:inline-flex;align-items:center;gap:var(--space-50);height:var(--size-control-s);border-radius:var(--radius-control);
   background:var(--color-background-neutral-soft-inverse);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border);
   backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft))}

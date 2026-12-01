@@ -258,7 +258,8 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive(a => Math.min(countries.length - 1, a + 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(a => Math.max(0, a - 1)); }
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(countries[active], e); }
-    else if (e.key === 'Escape' || e.key === 'Tab') setOpen(false);
+    else if (e.key === 'Escape') { e.preventDefault() /* handled (A11Y M1, Dec 1) */; setOpen(false); }
+    else if (e.key === 'Tab') setOpen(false);
     else if (e.key.length === 1) { const i = countries.findIndex(x => x.name.toLowerCase().startsWith(e.key.toLowerCase())); if (i >= 0) setActive(i); }
   };
   const msg = typeof error === 'string' ? error : description;
@@ -274,7 +275,7 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
       <div ref={wrap} className="ifs-field__control" onMouseDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); input.current && input.current.focus(); } }}>
         <button ref={btn} type="button" className="ifs-phone__country" disabled={disabled}
           aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${fid}-cc` : undefined}
-          aria-label={`Country code: ${c.name} ${c.dial}`} onClick={() => open ? setOpen(false) : openList()} onKeyDown={onBtnKey}>
+          aria-label={`${c.code} ${c.dial}, country code: ${c.name}` /* starts with the visible text, so voice control can target it (WCAG 2.5.3; A11Y M5, Dec 1) */} onClick={() => open ? setOpen(false) : openList()} onKeyDown={onBtnKey}>
           <ExtrasFlag code={c.code} flag={c.flag} />
           <span>{c.code} {c.dial}</span>
           <IFS.Icon name="arrow-caret-down-filled" size={16} />

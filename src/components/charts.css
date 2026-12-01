@@ -74,6 +74,13 @@
 .ifs-dv-header__controls{display:contents} /* the organism keeps its one-row layout; the chart card makes this the title row */
 .ifs-dv-header__left{flex-wrap:wrap}
 .ifs-dv-header__left > .ifs-dv-header__subtitle{flex-basis:100%} /* organism: the subtitle on its own line under the title */
+/* Organism card in a narrow content area (below 600; A11Y H4, Dec 1): the header wraps, so the controls go under the title, and the title may
+   take more lines instead of shrinking to a few letters */
+@container content (max-width:37.4375rem){
+  .ifs-dv-card:not(.ifs-dv-card--chart) > .ifs-dv-header{flex-wrap:wrap}
+  .ifs-dv-card:not(.ifs-dv-card--chart) > .ifs-dv-header > .ifs-dv-header__left{flex-basis:auto}
+  .ifs-dv-card:not(.ifs-dv-card--chart) > .ifs-dv-header .ifs-dv-header__title{white-space:normal}
+}
 .ifs-dv-header__drag{display:none;color:var(--color-icon-handle);cursor:grab}
 .ifs-dv-header__hover{display:flex;align-items:center;gap:var(--space-200);opacity:0;pointer-events:none}
 .ifs-dv-header__divider{width:var(--border-width-default);height:var(--size-20);margin:0 var(--space-50);background:var(--color-border)}
@@ -234,7 +241,7 @@
 .ifs-chart__state .ifs-empty__actions{margin-top:0}
 .ifs-chart__table{flex:1 1 auto;min-height:0;overflow:auto}
 /* D4: heatmap scale bar and bubble size key, in the legend row */
-.ifs-chart__scale{display:inline-flex;align-items:center;gap:var(--space-200);padding-block:var(--space-50);color:var(--color-text-soft);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking)}
+.ifs-chart__scale{display:inline-flex;flex-wrap:wrap /* may shrink and wrap, never wider than its row (320: was 1 px over; A11Y L2, Dec 1) */;min-width:0;max-width:100%;align-items:center;gap:var(--space-200);padding-block:var(--space-50);color:var(--color-text-soft);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking)}
 .ifs-chart__scale-bar{display:inline-flex;gap:var(--space-50)}
 .ifs-chart__scale-bar span{display:block;width:var(--size-24);height:var(--size-12);border-radius:var(--radius-mark)}
 .ifs-chart__size-key{display:inline-flex;align-items:center;gap:var(--space-300);padding-block:var(--space-50);color:var(--color-text-soft);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking)}

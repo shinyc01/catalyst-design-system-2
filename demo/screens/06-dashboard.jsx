@@ -96,16 +96,21 @@ function ScreenDashboard({ bp, height }) {
             header={{ segments: [{ value: 'weight', label: 'By weight' }, { value: 'budget', label: 'By budget' }], segmentValue: pf, onSegmentChange: setPf }}
             legend={<DashboardLegend />}>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
+              {/* A narrow card (A11Y H4, Dec 1): the row wraps, so the bars take the full width under the name, and the values show as text
+                  under the row (.ifs-bar-values), since in-bar labels that don't fit are dropped (rule 10.11) */}
               {dashboardPortfolio[pf].map(([name, vals], r) => (
-                <IFS.Inline gap="200" align="center" key={name} style={{ padding: 'var(--space-100) 0' }}>
-                  <span className="t-label-m-medium" style={{ ...label, width: 140, flex: 'none' }}>{name}</span>
-                  <IFS.Inline gap="50" style={{ flex: '1 1 0', minWidth: 0 }}>
-                    {vals.map((v, i) => (
-                      <BarChartItem key={i} fill={dashboardSeries[i].fill} title={`${dashboardSeries[i].label}: ${v}%`}
-                        style={{ flex: `${v} 1 0` }}>{v}%</BarChartItem>
-                    ))}
+                <div key={name} style={{ padding: 'var(--space-100) 0' }}>
+                  <IFS.Inline gap="200" align="center" wrap>
+                    <span className="t-label-m-medium" style={{ ...label, width: 140, flex: 'none' }}>{name}</span>
+                    <IFS.Inline gap="50" style={{ flex: '1 1 12rem', minWidth: 0 }}>
+                      {vals.map((v, i) => (
+                        <BarChartItem key={i} fill={dashboardSeries[i].fill} title={`${dashboardSeries[i].label}: ${v}%`}
+                          style={{ flex: `${v} 1 0` }}>{v}%</BarChartItem>
+                      ))}
+                    </IFS.Inline>
                   </IFS.Inline>
-                </IFS.Inline>
+                  <p className="ifs-bar-values" aria-hidden="true" /* the in-bar labels already reach screen readers */>{vals.map((v, i) => `${dashboardSeries[i].label} ${v}%`).join(', ')}</p>
+                </div>
               ))}
             </div>
           </DataVizCard>

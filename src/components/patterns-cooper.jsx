@@ -65,7 +65,7 @@ function UserMessage({ children, size, onEdit, onCopy, editing, defaultEditing =
       <div className="ifs-user-msg__edit">
         <textarea autoFocus value={draft} rows={Math.max(1, Math.ceil(draft.length / 42))} aria-label="Edit message"
           onChange={e => setDraft(e.target.value)}
-          onKeyDown={e => { if (e.key === 'Escape') setEditing(false); if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (draft.trim()) { onEdit && onEdit(draft.trim()); setEditing(false); } } }} />
+          onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; setEditing(false); } if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (draft.trim()) { onEdit && onEdit(draft.trim()); setEditing(false); } } }} />
         <div className="ifs-user-msg__edit-actions">
           <IFS.Button size="s" type="secondary" onClick={() => { setDraft(text); setEditing(false); }}>Cancel</IFS.Button>
           <IFS.Button size="s" type="primary" disabled={!draft.trim()} onClick={() => { onEdit && onEdit(draft.trim()); setEditing(false); }}>Save</IFS.Button>
@@ -399,7 +399,7 @@ function FolderItem({ icon = 'chat-folder', iconVariant, children, count, active
     <div className={IFS.cx('ifs-hrow', 'ifs-hrow--rename', className)} {...rest}>
       <IFS.Icon name={icon} size={16} variant={iconVariant} />
       <input className="ifs-hrow__input" autoFocus value={draft} aria-label="Folder name" onChange={e => setDraft(e.target.value)}
-        onKeyDown={e => { if (e.key === 'Enter' && draft.trim()) onRename && onRename(draft.trim()); if (e.key === 'Escape') onCancelRename && onCancelRename(); }} />
+        onKeyDown={e => { if (e.key === 'Enter' && draft.trim()) onRename && onRename(draft.trim()); if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; onCancelRename && onCancelRename(); } }} />
       <span className="ifs-hrow__actions">
         <Btn icon="system-check" label="Save" size="s" tip={false} onClick={() => draft.trim() && onRename && onRename(draft.trim())} />
         <Btn icon="system-close" label="Cancel" size="s" tip={false} onClick={onCancelRename} />
@@ -441,7 +441,7 @@ function ChatHistoryCard({ title, time, pinned, active, onClick, onMore, selecta
   if (renaming) return (
     <div className={IFS.cx('ifs-hrow', 'ifs-hrow--rename', className)} {...rest}>
       <input className="ifs-hrow__input" autoFocus value={draft} aria-label="Chat title" onChange={e => setDraft(e.target.value)}
-        onKeyDown={e => { if (e.key === 'Enter' && draft.trim()) onRename && onRename(draft.trim()); if (e.key === 'Escape') onCancelRename && onCancelRename(); }} />
+        onKeyDown={e => { if (e.key === 'Enter' && draft.trim()) onRename && onRename(draft.trim()); if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; onCancelRename && onCancelRename(); } }} />
       <span className="ifs-hrow__actions">
         <Btn icon="system-check" label="Save" size="s" tip={false} onClick={() => draft.trim() && onRename && onRename(draft.trim())} />
         <Btn icon="system-close" label="Cancel" size="s" tip={false} onClick={onCancelRename} />
@@ -595,7 +595,7 @@ function HistorySearch({ chats = [], query, defaultQuery = '', onQueryChange, on
   const groups = [['today', 'Today'], ['week', 'This week'], ['earlier', 'Earlier']];
   return (
     <div role="dialog" aria-label="Search chats" className={IFS.cx('ifs-history-search', 'ifs-cooper-surface', className)} {...rest}
-      onKeyDown={e => { if (e.key === 'Escape') onClose && onClose(); }}>
+      onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; onClose && onClose(); } }}>
       <div className="ifs-history-search__field">
         <IFS.Icon name="system-search" size={16} />
         <input autoFocus value={q} placeholder="Search chats" aria-label="Search chats" onChange={e => setQ(e.target.value)} />

@@ -21,7 +21,7 @@ function usePtDismiss(ref, open, close, ignore) {
   React.useEffect(() => {
     if (!open) return undefined;
     const down = e => { if (ref.current && !ref.current.contains(e.target) && !(ignore && e.target.closest && e.target.closest(ignore))) close(); };
-    const key = e => { if (e.key === 'Escape') close(); };
+    const key = e => { if (e.key === 'Escape') { e.preventDefault() /* handled (A11Y M1, Dec 1) */; close(); } };
     document.addEventListener('pointerdown', down, true);
     document.addEventListener('keydown', key);
     return () => { document.removeEventListener('pointerdown', down, true); document.removeEventListener('keydown', key); };
@@ -110,7 +110,7 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
       e.preventDefault();
       if (showList && active >= 0) { const o = items[active]; const l = typeof o === 'string' ? o : o.label; setVal(l); submit(l); }
       else submit(val);
-    } else if (e.key === 'Escape') { if (open) setOpen(false); else if (filled) { setVal(''); onClear && onClear(); } }
+    } else if (e.key === 'Escape') { if (open) { e.preventDefault(); setOpen(false); } else if (filled) { e.preventDefault(); setVal(''); onClear && onClear(); } } // preventDefault: handled (A11Y M1, Dec 1)
   };
   const clear = () => { setVal(''); onClear && onClear(); input.current && input.current.focus(); };
   return (
@@ -610,7 +610,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
           <span className="ifs-data-table__edit" onClick={e => e.stopPropagation()}>
             <IFS.TextField size="m" autoFocus value={editing.value} error={editing.error} aria-label="Name"
               onChange={v => setEditing(ed => ({ ...ed, value: typeof v === 'string' ? v : v.target.value, error: null }))}
-              onKeyDown={e => { if (e.key === 'Enter') commitRename(); if (e.key === 'Escape') setEditing(null); }} onBlur={commitRename} />
+              onKeyDown={e => { if (e.key === 'Enter') commitRename(); if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; setEditing(null); } }} onBlur={commitRename} />
           </span>
         ) : (
           <span className="ifs-data-table__stack" onDoubleClick={onRename ? e => { e.stopPropagation(); clearTimeout(clickTimer.current); setEditing({ id, value: String(label), error: null }); } : undefined}>

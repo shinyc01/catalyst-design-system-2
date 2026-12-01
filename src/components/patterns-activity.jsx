@@ -22,7 +22,7 @@ function usePaDismiss(ref, open, close) {
   React.useEffect(() => {
     if (!open) return undefined;
     const down = e => { if (ref.current && !ref.current.contains(e.target)) close(); };
-    const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    const key = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault() /* handled: stopPropagation alone doesn't reach other document listeners (A11Y M1, Dec 1) */; close(); } };
     document.addEventListener('pointerdown', down, true);
     document.addEventListener('keydown', key);
     return () => { document.removeEventListener('pointerdown', down, true); document.removeEventListener('keydown', key); };
@@ -245,7 +245,7 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
   const ex = IFS.useExit(isOpen && layout !== 'static', '--motion-duration-100'); // M3: over panels slide in 200, back in 100
   React.useEffect(() => {
     if (!isOpen || layout === 'static') return undefined;
-    const key = e => { if (e.key === 'Escape' && !e.defaultPrevented && !restoreOf && !(ref.current && ref.current.contains(document.activeElement) && document.activeElement.closest('[role=combobox],[role=menu],input'))) setOpen(false); };
+    const key = e => { if (e.key === 'Escape' && !e.defaultPrevented && !restoreOf && !(ref.current && ref.current.contains(document.activeElement) && document.activeElement.closest('[role=combobox],[role=menu],input'))) { e.preventDefault() /* handled (A11Y M1, Dec 1) */; setOpen(false); } };
     // over panel (rule 3.18): no scrim, so a click outside closes it; menus, modals and toasts it opened don't count as outside
     const down = e => { if (!restoreOf && ref.current && !ref.current.contains(e.target) && !(e.target.closest && e.target.closest('.ifs-floating,.ifs-modal,.ifs-overlay,.ifs-snackbar-stack,[role="dialog"],[role="menu"],[role="listbox"]'))) setOpen(false); };
     document.addEventListener('keydown', key); document.addEventListener('pointerdown', down, true);

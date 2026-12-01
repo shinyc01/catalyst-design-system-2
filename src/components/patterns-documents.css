@@ -75,11 +75,18 @@ button.ifs-pin-defect{cursor:pointer}
 .ifs-pin-pole--selected .ifs-pin-defect{box-shadow:0 0 0 var(--border-width-selected) var(--color-border-selected-soft),var(--shadow-pin)}
 
 /* ================= bar-chart-item (44fcce06…) / vertical-bar-chart-item (c06b1d19…) ================= */
-.ifs-bar-item{--bar-fill:var(--color-data-viz-categorical-1);display:flex;align-items:center;justify-content:center;box-sizing:border-box;
-  min-width:0;min-height:0;height:var(--size-32) /* holds a label, so it scales */;padding:0 var(--space-200);border-radius:var(--radius-control);background:var(--bar-fill);
+.ifs-bar-item{--bar-fill:var(--color-data-viz-categorical-1);--bar-pad:var(--space-200);display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  min-width:0;min-height:0;height:var(--size-32) /* holds a label, so it scales */;padding:0 var(--bar-pad);border-radius:var(--radius-control);background:var(--bar-fill);
   color:var(--bar-ink,var(--color-text));font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */;
   overflow:hidden;white-space:nowrap}
 .ifs-bar-item__label{flex:none} /* never shrinks: a label that doesn't fit is dropped (patterns-documents.jsx, rule 10.11) */
+/* No label shown (dropped, or number=false): no padding either, so the padding is never a minimum width and segment widths follow the data
+   (A11Y H4, Dec 1: at 320 five segments of 40 / 35 / 13 / 7 / 5 % all came out 16 wide) */
+.ifs-bar-item--bare{padding-inline:0}
+/* The values of a row of bar items as visible text, for a narrow content area where in-bar labels drop (rule 10.11; A11Y H4, Dec 1):
+   hidden from 600 up (the bars carry their labels there), shown below it. Body/M in --color-text-soft. */
+.ifs-bar-values{display:none;margin:0;margin-block-start:var(--space-100);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
+@container content (max-width:37.4375rem){.ifs-bar-values{display:block}}
 /* 2.0.6 (D8): the colour index is the categorical slot (1–12, rule 10.7); the old dark solid set data-N is deprecated. In-bar labels pass 4.5:1:
    white on the dark slots (odd, 4.6–5.1:1), black on the light slots (even, 12.8–14.7:1). */
 .ifs-bar-item--c1{--bar-fill:var(--color-data-viz-categorical-1)}

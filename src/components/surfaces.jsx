@@ -58,6 +58,9 @@ function useSurfaceFocus(ref, active, { onEscape, trap = false } = {}) {
     return () => {
       el.removeEventListener('keydown', onKey);
       restoreInert && restoreInert();
+      // a canvas that made itself inert because this surface covered it (data-ifs-cover-inert) is cleared now, not on its next frame,
+      // so the focus call below lands (A11Y H1, Dec 1)
+      prevPath.forEach(n => { if (n.hasAttribute('data-ifs-cover-inert')) { n.removeAttribute('inert'); n.removeAttribute('data-ifs-cover-inert'); } });
       if (prev && prev.focus && document.contains(prev)) { prev.focus({ preventScroll: true }); return; }
       const near = prevPath.find(n => document.contains(n) && n.matches(SURF_FOCUSABLE + ',main,[tabindex]'));
       const target = near || document.querySelector('main');
@@ -165,7 +168,8 @@ function Snackbar({ title, children, secondaryAction, primaryAction, onClose, sh
 // - without an action: closes after `duration`, kept within 5–7 s (default 5 s; #26, decided Nov 30, was 6).
 // - hover or keyboard focus holds either kind (there is no sticky snackbar: `duration` stays within the range; final check M-14). One action snackbar at a time: a new one replaces the previous (its
 //   action stays reachable through the screen's own undo, e.g. Ctrl+Z / history).
-// - Esc closes the newest snackbar, focus stays where it is (A11Y H4, Nov 30).
+// - Esc closes the newest snackbar, focus stays where it is (A11Y H4, Nov 30); when nothing else handled that Esc (A11Y M1, Dec 1); from inside
+//   the snackbar, focus goes back to where it was before (A11Y M2, Dec 1).
 const TOAST_ACTION_MIN = 10000; // ms, G5: the guaranteed time an action snackbar stays
 const TOAST_INFO = 5000, TOAST_INFO_MIN = 5000, TOAST_INFO_MAX = 7000; // ms, G5: a snackbar without an action (5–7 s, default 5 since Nov 30, #26)
 const surfToasts = { list: [], subs: new Set(), seq: 0 };
@@ -183,6 +187,7 @@ function surfToastCommand() { [...toastCommandSubs].forEach(f => f()); }
 const TOAST_COMMAND = 'button, a[href], input:not([type=text]):not([type=search]):not([type=email]):not([type=number]):not([type=password]), select, '
   + '[role=button], [role=menuitem], [role=menuitemradio], [role=menuitemcheckbox], [role=option], [role=radio], [role=tab], [role=switch], [role=checkbox]';
 let toastListening = false;
+let toastFocusBefore = null; // the last element focused outside the snackbar stack (A11Y M2, Dec 1)
 function listenForCommands() {
   if (toastListening || typeof document === 'undefined') return;
   toastListening = true;
@@ -192,10 +197,23 @@ function listenForCommands() {
   window.addEventListener('popstate', surfToastCommand);
   window.addEventListener('hashchange', surfToastCommand);
   // A11Y H4 (Nov 30; rules 9.6, 14.12): Esc closes the newest snackbar and leaves focus where it is. A surface that handles Esc itself
-  // (modal, drawer, menu, popover) stops it first, so it closes that surface, not the snackbar.
+  // (modal, drawer, menu, popover) stops it or calls preventDefault, so it closes that surface, not the snackbar. The check waits until
+  // every listener has seen the key (a document listener added later runs after this one; A11Y M1, Dec 1). When focus is inside the
+  // snackbar being closed, it goes back to where it was before it entered the stack, else <main>, never the page body (A11Y M2, Dec 1).
+  if (document.activeElement && document.activeElement !== document.body && outside(document.activeElement)) toastFocusBefore = document.activeElement;
+  document.addEventListener('focusin', e => { if (outside(e.target)) toastFocusBefore = e.target; }, true);
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented || !toastEscStack.length) return;
-    toastEscStack.reduce((a, b) => (b.order > a.order ? b : a)).close();
+    setTimeout(() => {
+      if (e.defaultPrevented || !toastEscStack.length) return;
+      const host = surfToasts.host, a = document.activeElement;
+      if (host && a && host.contains(a)) {
+        const b = toastFocusBefore;
+        const back = b && b.isConnected && !b.closest('[inert]') && b.focus ? b : document.querySelector('main');
+        if (back) { if (back.tagName === 'MAIN' && !back.hasAttribute('tabindex')) back.setAttribute('tabindex', '-1'); back.focus({ preventScroll: true }); }
+      }
+      toastEscStack.reduce((x, y) => (y.order > x.order ? y : x)).close();
+    }, 0);
   });
 }
 const toastEscStack = []; // the open snackbars: { order, close }; the highest order is the newest
@@ -495,7 +513,7 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', ti
 function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, secondaryAction, primaryAction, actions, onClose, open = true, inline, className, style }) {
   React.useEffect(() => {
     if (inline || !open || !onClose) return;
-    const onKey = e => { if (e.key === 'Escape') onClose(e); };
+    const onKey = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault() /* handled: the snackbar Esc steps aside (A11Y M1, Dec 1) */; onClose(e); } };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open, inline, onClose]);

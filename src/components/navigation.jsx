@@ -595,7 +595,7 @@ function useShellDismiss(ref, active, onDismiss) {
   React.useEffect(() => {
     if (!active) return undefined;
     const down = e => { if (ref.current && !ref.current.contains(e.target) && !(e.target.closest && e.target.closest('.ifs-floating,.ifs-modal,[role="dialog"]'))) onDismiss(); };
-    const key = e => { if (e.key === 'Escape' && !e.defaultPrevented) onDismiss(); };
+    const key = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault() /* handled (A11Y M1, Dec 1) */; onDismiss(); } };
     document.addEventListener('pointerdown', down, true); document.addEventListener('keydown', key);
     return () => { document.removeEventListener('pointerdown', down, true); document.removeEventListener('keydown', key); };
   }, [active, onDismiss]);

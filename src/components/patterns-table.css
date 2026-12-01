@@ -37,7 +37,7 @@
 /* ================= search-modal (d983e4df…) ================= */
 .ifs-search-modal{
   box-sizing:border-box;border-radius:var(--radius-floating);overflow:hidden;
-  background:var(--color-background-accent-black-soft);box-shadow:var(--elevation-floating);
+  background:var(--color-surface-elevation-1) /* SP6: level 2 is the dark glass, was black 5 (A11Y H3, Dec 1) */;box-shadow:var(--elevation-floating);
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass)); /* effect elevation-3 */
 }
 .ifs-search-modal--inline{position:relative;width:28.875rem}

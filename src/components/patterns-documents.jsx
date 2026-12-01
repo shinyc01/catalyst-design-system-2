@@ -102,7 +102,9 @@ function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = t
 // Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
 // colour token — overrides color; with fill on a light colour set --bar-ink to --color-text-inverse), number (Figma bool, show the label, default true), children = label (default "40%").
 // A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
-// the screen keeps the value in its tooltip (`title`) and table.
+// the screen keeps the value visible elsewhere: the chart's table view, or a `.ifs-bar-values` line under the row, which shows in a narrow
+// content area (A11Y H4, Dec 1; a `title` alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so
+// widths follow the data. The fit is checked against the padded room (--bar-pad), so dropping the padding never flips it back.
 function BarChartItem({ color = 1, fill, number = true, children = '40%', className, style, ...rest }) {
   const ref = React.useRef(null), labelRef = React.useRef(null);
   const [fits, setFits] = React.useState(true);
@@ -111,7 +113,9 @@ function BarChartItem({ color = 1, fill, number = true, children = '40%', classN
     if (!el || !lab) return undefined;
     const check = () => {
       const cs = getComputedStyle(el);
-      const room = el.clientWidth - parseFloat(cs.paddingInlineStart || 0) - parseFloat(cs.paddingInlineEnd || 0);
+      const pad = cs.getPropertyValue('--bar-pad').trim(); // the nominal padding (a rem token), the same whether it is drawn or not
+      const padPx = parseFloat(pad) * (pad.endsWith('rem') ? parseFloat(getComputedStyle(document.documentElement).fontSize) : 1) || 0;
+      const room = el.clientWidth - parseFloat(cs.paddingInlineStart || 0) - parseFloat(cs.paddingInlineEnd || 0) - (el.classList.contains('ifs-bar-item--bare') ? 2 * padPx : 0);
       setFits(lab.scrollWidth <= Math.ceil(room)); // scrollWidth is the label's own width, shown or hidden
     };
     check();
@@ -120,7 +124,7 @@ function BarChartItem({ color = 1, fill, number = true, children = '40%', classN
     return () => ro.disconnect();
   }, [number, children]);
   return (
-    <div ref={ref} className={cx('ifs-bar-item', `ifs-bar-item--c${color}`, className)} style={{ ...(fill ? { '--bar-fill': fill } : null), ...style }} {...rest}>
+    <div ref={ref} className={cx('ifs-bar-item', `ifs-bar-item--c${color}`, (!number || !fits) && 'ifs-bar-item--bare', className)} style={{ ...(fill ? { '--bar-fill': fill } : null), ...style }} {...rest}>
       {number && <span ref={labelRef} className={fits ? 'ifs-bar-item__label' : 'ifs-sr-only'}>{children}</span>}
     </div>
   );
@@ -357,7 +361,7 @@ function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper�
       if (t.closest && t.closest('.ifs-floating, .ifs-docs-feedback, .ifs-modal, .ifs-tooltip')) return;
       c.setOpen(false);
     };
-    const key = e => { if (e.key === 'Escape' && !e.defaultPrevented) c.setOpen(false); };
+    const key = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault() /* handled (A11Y M1, Dec 1) */; c.setOpen(false); } };
     document.addEventListener('mousedown', down); document.addEventListener('keydown', key);
     return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
   }, [c.open]);

@@ -131,7 +131,7 @@ function AddNodeButton({ onAdd, onCancel, placeholder, disabled, editing, defaul
     <div className={IFS.cx('ifs-add-node', 'ifs-add-node--typing', className)} {...rest}>
       <input ref={input} className="ifs-add-node__input" value={text} placeholder={placeholder} aria-label={label}
         onChange={e => setText(e.target.value)}
-        onKeyDown={e => { if (e.key === 'Enter') confirm(); if (e.key === 'Escape') close(); }} />
+        onKeyDown={e => { if (e.key === 'Enter') confirm(); if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; close(); } }} />
       <span className="ifs-add-node__stack">
         <IFS.IconButton icon="system-close" label="Cancel" type="ghost" size="s" onClick={close} />
         <IFS.IconButton icon="system-check" label="Confirm" type="ghost" size="s" disabled={!text.trim()} onClick={confirm} />
@@ -287,6 +287,9 @@ function MapPin({ status: st = 'neutral', icon, selected, defaultSelected = fals
   );
 }
 
+// Points the cover probe treats as seen (A11Y H1, Dec 1): a modal surface handles inert itself, and a closing surface is on its way out.
+const CANVAS_PROBE_SKIP = "[aria-modal=true], .ifs-modal-layer, .ifs-overlay, .is-leaving";
+
 /* ------------------------------------------------------------------------------------------ */
 // Figma: canvas-background (1395:196712), Surfaces.
 // "The infinite, pannable, zoomable ground plane for map-first and node-graph views" — not for document-flow pages.
@@ -348,6 +351,8 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
   // A canvas that a panel covers completely (an `over` Cooper panel or a trace drawer in a narrow window) is `inert`: its nodes and tools
   // leave the Tab order, so focus never lands on something hidden (WCAG 2.4.11; rules 9.15, 13.11; final check A11Y H11, Nov 30).
   // Probed at nine points whenever the canvas resizes or the page around it changes; the canvas's own changes (panning) are skipped.
+  // A point under a modal surface (aria-modal, its scrim or layer) or under a surface that is closing (.is-leaving) counts as seen: a modal
+  // inerts the page itself, and a closing surface hands focus back into the canvas (useSurfaceFocus clears this inert first; A11Y H1, Dec 1).
   React.useEffect(() => {
     const node = el.current;
     if (!node || typeof MutationObserver === 'undefined' || !document.elementFromPoint) return undefined;
@@ -363,9 +368,10 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
         if (seen || x < 0 || y < 0 || x >= window.innerWidth || y >= window.innerHeight) continue;
         probed++;
         const top = document.elementFromPoint(x, y);
-        if (top && node.contains(top)) seen = true;
+        if (top && (node.contains(top) || top.closest(CANVAS_PROBE_SKIP))) seen = true;
       }
-      if (probed && !seen) node.setAttribute('inert', '');
+      if (probed && !seen) { node.setAttribute('inert', ''); node.setAttribute('data-ifs-cover-inert', ''); }
+      else node.removeAttribute('data-ifs-cover-inert');
     };
     const later = () => { if (!raf) raf = requestAnimationFrame(check); };
     const mo = new MutationObserver(list => { if (list.some(m => !node.contains(m.target))) later(); });

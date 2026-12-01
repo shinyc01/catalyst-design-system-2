@@ -531,7 +531,7 @@ function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, 
       setEdge(null);
     };
     const up = () => done(false);
-    const key = ev => { if (ev.key === 'Escape') done(true); };
+    const key = ev => { if (ev.key === 'Escape') { ev.preventDefault() /* handled (A11Y M1, Dec 1) */; done(true); } };
     window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('keydown', key);
   };
 

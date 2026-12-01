@@ -553,6 +553,13 @@ function FcPoint({ kind, x, y, r = 3.5 }) {
 // D5: the tooltip sits beside the mark with the same 8 px gap on either side: end side first, start side near the edge; never over
 // the mark; vertically at the mark's top, kept inside the plot. anchor = { x0, x1, y } (the mark's start and end x, its top y).
 // Hoverable: the pointer can rest on it (the plot keeps tracking the column under the pointer, WCAG 1.4.13).
+// The nearest ancestor that clips or scrolls the card (AppShell's content area), or null for the window (A11Y M3, Dec 1).
+function chartScrollArea(el) {
+  for (let n = el.parentElement; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+    if (getComputedStyle(n).overflowY !== 'visible') return n;
+  }
+  return null;
+}
 function ChartTip({ anchor, box, tip, plotRef }) {
   const ref = React.useRef(null);
   const [pos, setPos] = React.useState(null);
@@ -573,10 +580,15 @@ function ChartTip({ anchor, box, tip, plotRef }) {
     // kept inside the card (the plot may be shorter than a tooltip with many rows)
     const plot = plotRef && plotRef.current, card = plot && plot.closest('.ifs-dv-card');
     const pr = plot && plot.getBoundingClientRect(), cr = card && card.getBoundingClientRect();
-    // Above the mark it may rise past the card's top edge, up to the window, so it never covers the hovered points (final check
-    // A11Y M2, Nov 30; rule 10.6)
-    const minTop = above && pr ? TIP_GAP - pr.top : cr ? Math.min(0, cr.top - pr.top + TIP_GAP) : 0, maxTop = (cr ? cr.bottom - pr.top - TIP_GAP : box.h) - h;
-    const top = Math.max(minTop, Math.min(above ? anchor.y - TIP_GAP - h : anchor.y - TIP_GAP, maxTop));
+    // Above the mark it may rise past the card's top edge, so it never covers the hovered points (final check A11Y M2, Nov 30; rule 10.6),
+    // but only up to the top of the area that scrolls it (inside AppShell the content scrolls under the page header) or the window. With no
+    // room there, it goes below the plot (A11Y M3, Dec 1).
+    const sc = card && chartScrollArea(card), sr = sc ? sc.getBoundingClientRect() : { top: 0, bottom: typeof window !== 'undefined' ? window.innerHeight : box.h };
+    const minTop = above && pr ? Math.max(0, sr.top) + TIP_GAP - pr.top : cr ? Math.min(0, cr.top - pr.top + TIP_GAP) : 0;
+    let maxTop = (cr ? cr.bottom - pr.top - TIP_GAP : box.h) - h;
+    let want = above ? anchor.y - TIP_GAP - h : anchor.y - TIP_GAP;
+    if (above && pr && want < minTop) { want = box.h + TIP_GAP; maxTop = Math.max(minTop, sr.bottom - pr.top - TIP_GAP - h); }
+    const top = Math.max(minTop, Math.min(want, maxTop));
     // and inside the card sideways (rule 10.6), so the page never scrolls sideways
     if (cr) left = Math.max(cr.left - pr.left + TIP_GAP, Math.min(left, cr.right - pr.left - TIP_GAP - w));
     // and inside the window (audit run 2 L1: at 200% text the card can be wider than the viewport)
