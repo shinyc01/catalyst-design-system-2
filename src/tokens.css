@@ -75,6 +75,7 @@
 --color-border-soft:var(--palette-white-alpha-10);
 --color-border:var(--palette-white-alpha-20);
 --color-border-strong:var(--palette-white-alpha-40);
+--color-border-floating:var(--palette-core-200); /* Q2 (owner, Dec 1): the solid 1 px edge of the level 2 glass surfaces (menus, popovers, select lists, date picker, snackbar, floating drawer and bar, form card, compare list, search modal). #333333 is white 20 on black, but solid: it looks the same over light content, where a see-through edge would vanish (rule 4.2) */
 --color-border-soft-inverse:var(--palette-black-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-inverse:var(--palette-black-alpha-20); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-strong-inverse:var(--palette-black-alpha-40); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
@@ -339,11 +340,11 @@
 --elevation-1:0 4px 8px 0 var(--color-shadow-elevation-1);
 --elevation-2:0 8px 12px -1px var(--color-shadow-elevation-2);
 --elevation-3:0 12px 16px -2px var(--color-shadow-elevation-3); /* the shadow colours are roles (--color-shadow-elevation-*), so Light can retheme them (C3) */
-/* Elevation roles (C1, Nov 23). Dark: height comes from lighter fills; shadows only for things that float.
+/* Elevation roles (C1, Nov 23). Dark: the modal level is lighter (white 5 over the scrim); level 2 is the dark glass told apart by its solid edge (--color-border-floating, Q2 Dec 1) and shadow; shadows only for things that float.
    0 page · 1 raised (cards, docked panels) · 2 floating (popover, menu, select list, date picker, tooltip, snackbar, floating bar and drawer,
    form card, map panels, Cooper chat and button) · 3 modal (over the scrim; also dragged items). Light sets its own shadow values later. */
 --elevation-raised:none; /* reserved: level 1 has no shadow; no kit component reads it yet */
---elevation-floating:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-floating-shadow);
+--elevation-floating:0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow); /* Q2 (Dec 1): the solid level 2 edge (was --color-border-soft, white 10) */
 --elevation-modal:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow);
 /* the level's shadow without its hairline, for a surface that draws its own edge (chat bar, prompt button, map cluster, nav overlay, dragged items) */
 --elevation-floating-shadow:var(--elevation-2);--elevation-modal-shadow:var(--elevation-3);

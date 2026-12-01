@@ -155,7 +155,7 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
 /* ---------- chat-compact-panel-organism / chat-full-panel-organism ---------- */
 .ifs-chat-panel{box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border-radius:var(--radius-floating-l);
-  box-shadow:var(--elevation-floating) /* C1 level 2: outside hairline + floating shadow */}
+  box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-floating-shadow) /* level 2 shadow with the white 10 hairline: Cooper and over panels keep it until decided (Q2 named the level 2 glass surfaces only) */}
 .ifs-chat-panel--compact{width:20rem;height:22.5rem}
 .ifs-chat-panel--full{width:var(--layout-region-panel);max-inline-size:100%;height:45.3125rem} /* never wider than its container: 320 reflow (WCAG 1.4.10, audit round 4 H5) */
 .ifs-chat-panel__body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
@@ -175,7 +175,7 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-chat-panel__resize{position:absolute;left:-3px;top:0;bottom:0;width:6px;cursor:ew-resize} /* ltr: resize handle; JS width from clientX */
 
 /* history + chat joined (Figma: history-panel-molecule / folder content sit to the left of the full panel) */
-.ifs-cooper-dock{display:flex;border-radius:var(--radius-floating-l);overflow:hidden;box-shadow:var(--elevation-floating);height:45.3125rem}
+.ifs-cooper-dock{display:flex;border-radius:var(--radius-floating-l);overflow:hidden;box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-floating-shadow) /* level 2 shadow with the white 10 hairline: Cooper and over panels keep it until decided (Q2 named the level 2 glass surfaces only) */;height:45.3125rem}
 .ifs-cooper-dock>.ifs-chat-panel{border-radius:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;height:100%}
 
 /* ---------- history-panel-molecule / folder content ---------- */
@@ -249,7 +249,7 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
 /* history search overlay (search-chat-history-card list) */
 .ifs-history-search{width:var(--layout-modal-width-l);max-width:100%;height:25rem;display:flex;flex-direction:column;border-radius:var(--radius-floating) /* B2: a floating surface */;overflow:hidden;
-  box-shadow:var(--elevation-floating) /* C1 level 2 */}
+  box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-floating-shadow) /* level 2 shadow with the white 10 hairline: Cooper and over panels keep it until decided (Q2 named the level 2 glass surfaces only) */}
 .ifs-history-search__field{display:flex;align-items:center;gap:var(--space-200);height:var(--size-control-xl);flex:none;padding:0 var(--space-300);box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
 .ifs-history-search__field input{all:unset;flex:1;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text)}
 .ifs-history-search__field input::placeholder{color:var(--color-text-placeholder)}
@@ -266,7 +266,7 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
 /* ---------- agent-window-organism (Cooper recommendations window) ---------- */
 .ifs-agent{box-sizing:border-box;width:var(--layout-region-panel) /* the panel span */;display:flex;flex-direction:column;border-radius:var(--radius-floating-l);
-  box-shadow:var(--elevation-floating) /* C1 level 2 */;max-height:100%;overflow:hidden}
+  box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-floating-shadow) /* level 2 shadow with the white 10 hairline: Cooper and over panels keep it until decided (Q2 named the level 2 glass surfaces only) */;max-height:100%;overflow:hidden}
 .ifs-agent__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);flex:none;box-sizing:border-box;
   padding-block:calc(var(--space-inset) - var(--space-100)); /* same rule as the chat header: height from padding, inset minus one step (rule 3.3; was a fixed 40) */box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
 .ifs-agent--collapsed .ifs-agent__head{box-shadow:none}

@@ -747,3 +747,4 @@ measure/type	drop-shadow/risk	--drop-shadow-risk	shadow/risk	--shadow-risk	renam
 measure/type	drop-shadow/cooper-fab	--drop-shadow-cooper-fab	shadow/cooper-fab	--shadow-cooper-fab	rename (type word, K-N1)	same		Nov 30: one type-word list (rule 11.6); old name an alias until 3.0
 measure/type	drop-shadow/cooper-fab-filter	--drop-shadow-cooper-fab-filter	shadow/cooper-fab-filter	--shadow-cooper-fab-filter	rename (type word, K-N1)	same		Nov 30: one type-word list (rule 11.6); old name an alias until 3.0
 colour	effect/data-viz/dim	--effect-data-viz-dim	color/data-viz/dim-filter	--color-data-viz-dim-filter	rename (type word, K-N1)	same		Nov 30: one type-word list (rule 11.6); old name an alias until 3.0
+colour	(new, Dec 1)		color/border/floating	--color-border-floating	new	#333333	2	new role (Q2, decided Dec 1): the solid 1 px edge of the level 2 glass surfaces, read through --elevation-floating (plus the comment thread and chart tooltip)

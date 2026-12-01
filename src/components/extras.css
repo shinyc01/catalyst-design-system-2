@@ -160,7 +160,7 @@
 .ifs-slider-track--disabled .ifs-slider-thumb{background:var(--color-icon-disabled);cursor:not-allowed;box-shadow:none}
 
 /* ================= FormCard — form-card-organism (5826:24755) ================= */
-/* 464–680px wide, --radius-floating (8, B2), --color-surface-elevation-1, --color-border-soft outside.
+/* 464–680px wide, --radius-floating (8, B2), --color-surface-elevation-1, the solid level 2 edge --color-border-floating outside (Q2, Dec 1).
    Branch: padding 20 (--space-inset-l), field gap 16 (--space-stack) — was 32 / 24 from the canvas notes. */
 .ifs-form-card{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;min-width:min(29rem,100%) /* audit final H7: reflows at 320 */;max-width:42.5rem;
   max-height:var(--ifs-form-card-max-h,calc(100vh - var(--layout-global-header-height)));

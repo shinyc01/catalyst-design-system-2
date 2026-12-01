@@ -161,7 +161,7 @@
 /* ================= data-viz-modal-organism (4440:32681) / chart-info-modal tooltip ================= */
 .ifs-dv-tooltip{display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;width:16rem;padding:var(--space-inset);
   border-radius:var(--radius-floating);background:var(--color-surface-elevation-1);backdrop-filter:blur(var(--blur-glass));
-  box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);color:var(--color-text);text-align:start}
+  box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-floating) /* Q2 (Dec 1): the solid level 2 edge */;color:var(--color-text);text-align:start}
 .ifs-dv-tooltip--chart{width:max-content;min-width:min(12rem,calc(100vw - 2 * var(--space-inset)));max-width:min(20rem,calc(100vw - 2 * var(--space-inset))) /* audit run 2 L1: wraps inside the window at 200% text */; /* D5: content-sized */
   gap:var(--space-150);padding-block:var(--space-300)} /* review round 3 (Nov 25): sides --space-inset, top / bottom space-300, title → rows space-150 */
 .ifs-dv-tooltip--chart .ifs-dv-tooltip__head{gap:var(--space-50)}

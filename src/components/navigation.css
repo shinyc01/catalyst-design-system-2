@@ -297,7 +297,7 @@
 .ifs-app-shell--panel-rail .ifs-app-shell__panel,.ifs-app-shell--panel-rail .ifs-app-shell__panel > .ifs-panel{max-width:100%} /* expanded over a narrow content area (below 380): never wider than it (F-29, WCAG 1.4.10) */
 /* Over panel (evidence chain, activity, Cooper full chat): over the end of the content, no scrim, the page stays usable */
 /* C4: an over panel floats one --layout-float-inset in from the edges of the content area (so below the header and above the bottom sheet); C1 level 2 */
-.ifs-app-shell--panel-over .ifs-app-shell__panel{position:absolute;inset-block:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-floating);max-width:calc(100% - 2 * var(--layout-float-inset));box-shadow:var(--elevation-floating)}
+.ifs-app-shell--panel-over .ifs-app-shell__panel{position:absolute;inset-block:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-floating);max-width:calc(100% - 2 * var(--layout-float-inset));box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-floating-shadow) /* level 2 shadow with the white 10 hairline: Cooper and over panels keep it until decided (Q2 named the level 2 glass surfaces only) */}
 .ifs-app-shell__bottom{flex:none}
 
 /* Stepper icons: the success icon's green becomes the completed white 75% (S3); the check reads as a cut-out */
