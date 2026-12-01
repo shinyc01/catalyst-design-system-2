@@ -7,7 +7,7 @@ When Figma frames and Figma notes disagree, the notes win. Decided rules win ove
 
 ---
 
-Rules are grouped in the 11 foundation categories (A15, decided Nov 24), then the three non-foundation sections (page headers, map slots, component use) and the open list. Content stays section 8 and Accessibility section 9 (decided Nov 25), so their numbers (and the G-gap rules 9.13–9.19) did not move. 2.0.7 appended 8.33–8.71, 9.20–9.27, 10.13 and 11.8 after the existing rules (the content foundations G9 and the Nov 26 audits), so no older number moved either. Rules were renumbered on Nov 25 (2.0.6); the table at the end maps every old number to its new one. New in 2.0.8 (no number moved): 1.3, and 7.3 (the focus ring, moved out of 11.5); rewritten: 1.1, 2.3, 2.7, 3.5, 3.8, 3.16, 3.17, 4.1, 4.2, 5.1, 6, 7.1, 7.2, 8.25, 8.26, 8.34, 8.40, 8.46, 9.6, 9.13, 9.14, 10.2, 10.3, 10.5, 10.6, 10.10, 10.11, 10.13, 11.1, 11.4, 11.5, 11.6, 14.1, 14.5, 14.11, 14.12, 14.15; token renames only (K-N1): 3.6, 3.11–3.14, 3.18, 3.22, 8.24, 9.4, 12.3, 13.1, 13.3, 13.11.
+Rules are grouped in the 11 foundation categories (A15, decided Nov 24), then the three non-foundation sections (page headers, map slots, component use) and the open list. Content stays section 8 and Accessibility section 9 (decided Nov 25), so their numbers (and the G-gap rules 9.13–9.19) did not move. 2.0.7 appended 8.33–8.71, 9.20–9.27, 10.13 and 11.8 after the existing rules (the content foundations G9 and the Nov 26 audits), so no older number moved either. Rules were renumbered on Nov 25 (2.0.6); the table at the end maps every old number to its new one. New in 2.0.8 (no number moved): 1.3, and 7.3 (the focus ring, moved out of 11.5); rewritten: 1.1, 2.3, 2.7, 3.5, 3.8, 3.16, 3.17, 4.1, 4.2, 5.1, 6, 6.1, 7.1, 7.2, 8.14, 8.25, 8.26, 8.34, 8.40, 8.46, 9.6, 9.13, 9.14, 10.2, 10.3, 10.5, 10.6, 10.10, 10.11, 10.13, 11.1, 11.4, 11.5, 11.6, 14.1, 14.5, 14.11, 14.12, 14.15; token renames only (K-N1): 3.6, 3.11–3.14, 3.18, 3.22, 8.24, 9.4, 12.3, 13.1, 13.3, 13.11.
 
 ---
 
@@ -53,7 +53,7 @@ Palettes, colour roles and their names: rule 11.6; contrast targets: rule 9.14; 
 
 | Style | Level | Weight | Tracking |
 |---|---|---|---|
-| Display L / M / S | Display L / M / S | 500 | −0.5 |
+| Display L / M / S (L and S: to be removed in 3.0 if still unused, decided Dec 1; Display M has the hero-number job, rule 2.6) | Display L / M / S | 500 | −0.5 |
 | Heading/H1/medium · H2/medium · H3/medium | H1 · H2 · H3 | 500 | −0.3 · −0.2 · −0.1 |
 | Heading/H4/semibold | Large | 600 | 0 |
 | Body/L/regular · Body/M/regular (default) · Body/S/regular | Large · Body · Small | 400 | −0.1 · 0 · +0.1 |
@@ -288,7 +288,7 @@ Icon drawing rules (grid, stroke, metaphor, naming), the small-visuals language 
 
 Images: alt text is rule 9.22; no text inside images is part of rule 11.8.
 
-6.1 **Icons** are drawn at 12, 16 or 24 in every density (no scaling); the size follows the component's size: `Button` S 12, M and L 16; `IconButton` 16 at every size; 16 in dense rows; 12 in badges and chips; 24 only for standalone icons. Every expand/collapse and dropdown caret is 16; trend arrows next to numbers stay small.
+6.1 **Icons** are drawn at 12, 16 or 24 in every density (no scaling); the size follows the component's size: `Button` S 12, M and L 16; `IconButton` 16 at every size; 16 in dense rows; 12 in badges and chips; 24 only for standalone icons. Every expand/collapse and dropdown caret is 16; trend arrows next to numbers are 12 (`StatCard` trend, table counters; decided Dec 1, the measured size).
 6.2 **Icon-only controls are always `IconButton`** (ghost S by default): select clear ×, table filter, node-card Open / Delete / Save / Cancel, compare clear, answer-field cancel / save, popover search clear, the timeline phase toggle (caret `IconButton` S; the phase name is plain text). Drag grips are 16 in a 24 box and use the ghost-button hover fill. The focus ring applies where the handle is keyboard-focusable (table row and column-settings handles); the node-card grip is pointer-only (the card itself takes keyboard focus).
 
 ---
@@ -637,7 +637,7 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 
 ## 15. Open
 
-- Display and Code styles: count their use in the product Figma files; remove what nothing uses.
+- Code styles: count their use in the product Figma files; remove what nothing uses. Display L and S: removed in 3.0 if still unused (decided Dec 1).
 - Chips in narrow cards wrap more at Body size (Cooper saved scenarios): accept, or truncate them.
 - Status sizes XS and S share a text style: merge into one size.
 - Truncation: the kit has about 47 hand-written truncation rules; move them onto `.t-truncate` + tooltip and check none truncates a number, status or error.

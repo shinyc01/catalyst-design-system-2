@@ -32,7 +32,7 @@
 
 /* Semantic styles. Declared on every density container so the size follows the nearest data-density. */
 :root,[data-density]{
-  /* Display S / M / L — rare: hero numbers, landing moments */
+  /* Display S / M / L. Display M: one hero number (rule 2.6). Display L and S have no job yet: to be removed in 3.0 if still unused (decided Dec 1) */
   --font-display-l-weight:var(--font-weight-medium);--font-display-l-tracking:var(--font-tracking-minus-05);
   --font-display-l:var(--font-display-l-weight) var(--font-size-display-l) var(--font-family-display);
   --font-display-m-weight:var(--font-weight-medium);--font-display-m-tracking:var(--font-tracking-minus-05);
