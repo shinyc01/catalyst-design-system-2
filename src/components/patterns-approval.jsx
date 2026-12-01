@@ -157,12 +157,12 @@ function TableReview({ rows = [], defaultCollapsed = [], labels, onFilter, sort,
   const columns = [
     { key: 'name', title: L.name, filter: { onClick: () => onFilter && onFilter('name') }, render: r => <span className="ifs-table-review__name">{r.name}</span> },
     { key: 'type', title: L.type, filter: { onClick: () => onFilter && onFilter('type') }, render: r => r.type ? <IFS.Badge color="white" size="m">{r.type}</IFS.Badge> : null },
-    { key: 'total', title: L.total, align: 'right', sortable: true, sortValue: r => apNum(r.total && r.total.to), render: r => <FromTo v={r.total} direction={r.change && r.change.direction} /> },
-    { key: 'change', title: L.change, align: 'right', sortable: true, sortValue: r => apNum(r.change && r.change.value), render: r => r.change ? (
+    { key: 'total', title: L.total, align: 'end', sortable: true, sortValue: r => apNum(r.total && r.total.to), render: r => <FromTo v={r.total} direction={r.change && r.change.direction} /> },
+    { key: 'change', title: L.change, align: 'end', sortable: true, sortValue: r => apNum(r.change && r.change.value), render: r => r.change ? (
       <span className={apCx('ifs-table-review__change', r.change.direction && `ifs-table-review__change--${r.change.direction}`)}>
         {r.change.direction && <IFS.Icon name={r.change.direction === 'down' ? 'arrow-caret-down-filled' : 'arrow-caret-up-filled'} size={12} />}{r.change.value}
       </span>) : null },
-    { key: 'ratio', title: L.ratio, align: 'right', sortable: true, sortValue: r => apNum(r.ratio && r.ratio.to), render: r => <FromTo v={r.ratio} direction={r.change && r.change.direction} /> },
+    { key: 'ratio', title: L.ratio, align: 'end', sortable: true, sortValue: r => apNum(r.ratio && r.ratio.to), render: r => <FromTo v={r.ratio} direction={r.change && r.change.direction} /> },
     { key: '_end', title: <span className="ifs-sr-only">{L.end}</span>, width: 48, render: () => null }, // the end column: a screen-reader-only header (axe empty-table-header; audit Nov 30)
   ];
   return (
@@ -449,7 +449,7 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
       { key: 'comment', title: 'Comment', type: 'custom', render: r => r.comment ? <span className="ifs-apc__text">{r.comment}</span> : null },
       { key: 'lastNotified', title: 'Last notified', type: 'custom', width: 'calc(var(--layout-table-col-short-min) * var(--layout-density-scale))',
         render: r => r.lastNotified ? <span className="ifs-table__ellipsis">{r.lastNotified}</span> : null },
-      { key: 'action', title: <span className="ifs-sr-only">Actions</span>, type: 'custom', align: 'right', width: 'calc(var(--layout-table-col-short-max) * var(--layout-density-scale))',
+      { key: 'action', title: <span className="ifs-sr-only">Actions</span>, type: 'custom', align: 'end', width: 'calc(var(--layout-table-col-short-max) * var(--layout-density-scale))',
         render: r => {
           const status = r.status === 'revisions' ? 'rejected' : (r.status || 'empty');
           const pushedLeft = r.pushedAt ? apcHours(r.pushedAt, now, pushCooldownHours) : 0;

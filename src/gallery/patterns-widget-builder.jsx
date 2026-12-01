@@ -119,7 +119,7 @@ export default IFS_GALLERY;
     spendChart: { kind: 'chart', title: 'Spend by objective · FY27', bare: true, render: () => <IFS.ColumnChart data={forecast} valueLabel="Spend" format={usdAxis} height={200} /> },
     drivers: { kind: 'text', title: 'What drove value', render: () => <Text>Two reliability programs and the Feeder 12 hardening account for 70% of the gain.</Text> },
     projects: { kind: 'wide', title: 'Projects list', bare: false, render: () => (
-      <IFS.Table columns={[{ key: 'name', title: 'Project', width: '1fr' }, { key: 'value', title: 'Value', align: 'right', width: 120 }, { key: 'status', title: 'Status', width: 140 }]}
+      <IFS.Table columns={[{ key: 'name', title: 'Project', width: '1fr' }, { key: 'value', title: 'Value', align: 'end', width: 120 }, { key: 'status', title: 'Status', width: 140 }]}
         rows={[{ id: 1, name: 'Ridgeview Tie', value: '$12.7M', status: 'Executing' }, { id: 2, name: 'Feeder 12 hardening', value: '$3.1M', status: 'Executing' }, { id: 3, name: 'West District deferral', value: '$0.4M', status: 'Deferred' }]} />
     ) },
   };
@@ -169,7 +169,7 @@ export default IFS_GALLERY;
     { id: 'draftFy', kind: 'chart', bare: true, ...CARDS[1], render: () => <IFS.DonutChart height={220} centerValue="$7.1M" centerLabel="draft total" valueLabel="Draft forecast"
       data={forecast.map((f, i) => ({ label: f.label, value: f.value, color: ['muted-purple', 'teal', 'steel-blue', 'deep-green', 'rose'][i] }))} /> },
     { id: 'valueByMeasure', kind: 'wide', ...CARDS[2], render: () => (
-      <IFS.Table columns={[{ key: 'm', title: 'Measure', width: '1fr' }, { key: 'you', title: 'Your company', align: 'right', width: 140 }, { key: 'peer', title: 'Peer avg', align: 'right', width: 120 }, { key: 'best', title: 'Best in class', align: 'right', width: 140 }]}
+      <IFS.Table columns={[{ key: 'm', title: 'Measure', width: '1fr' }, { key: 'you', title: 'Your company', align: 'end', width: 140 }, { key: 'peer', title: 'Peer avg', align: 'end', width: 120 }, { key: 'best', title: 'Best in class', align: 'end', width: 140 }]}
         rows={[{ id: 1, m: 'Reliability', you: '$3.2M', peer: '$2.4M', best: '$4.1M' }, { id: 2, m: 'Capacity', you: '$0.9M', peer: '$1.1M', best: '$1.6M' }, { id: 3, m: 'Compliance', you: '$0.4M', peer: '$0.5M', best: '$0.7M' }]} />) },
     { id: 'capex', kind: 'chart', bare: true, ...CARDS[3], title: 'Capex burn by quarter', render: () => <IFS.ColumnChart format={usdAxis} height={220} valueLabel="Capex"
       data={[{ label: 'Q1', value: 0.8e6 }, { label: 'Q2', value: 1.2e6 }, { label: 'Q3', value: 1.1e6 }, { label: 'Q4', value: 1.6e6 }]} /> },

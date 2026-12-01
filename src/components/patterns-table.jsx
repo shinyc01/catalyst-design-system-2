@@ -635,7 +635,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
     return out;
   });
   const hasActions = !!(onPreview || rowActions || follow);
-  if (hasActions) tableCols.push({ key: '__actions', title: '', width: follow && !onPreview && !rowActions ? 48 : 76, align: 'right', type: 'custom', render: r => (
+  if (hasActions) tableCols.push({ key: '__actions', title: '', width: follow && !onPreview && !rowActions ? 48 : 76, align: 'end', type: 'custom', render: r => (
     <span className="ifs-data-table__actions" onClick={e => e.stopPropagation()}>
       {onPreview && <IFS.Tooltip content="Open preview"><IFS.IconButton icon={'eye-opened'} type="ghost" size="s" label="Open preview"
         className={previewId === r[rowKey] ? undefined : 'ifs-data-table__hover'} data-state={previewId === r[rowKey] ? 'hover' : undefined} onClick={() => onPreview(r)} /></IFS.Tooltip>}

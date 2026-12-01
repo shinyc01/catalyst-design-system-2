@@ -15,7 +15,7 @@ const dataClickable = (onClick, extra = {}) => onClick ? {
 const DataCounter = ({ children, className }) => <span className={IFS.cx('ifs-data-counter', className)}>{children}</span>;
 
 // Figma: status-indicator-atom (789:39211)
-// Props: state default|error|success|cooper|warning|blue, stroke (Figma Stroke=True: a 1px --color-surface-primary ring; B1: Figma 1.5 snaps to 1).
+// Props: state info|success|warning|danger|neutral (the status words, rule 1.1; the old words blue|error|default still work as aliases) or cooper, stroke (Figma Stroke=True: a 1px --color-surface-primary ring; B1: Figma 1.5 snaps to 1).
 // C1 (Nov 23): the five status words info · success · warning · danger · neutral; the old words stay as aliases.
 function StatusIndicator({ state = 'default', stroke, label, className, ...rest }) {
   state = { neutral: 'default', danger: 'error', info: 'blue' }[state] || state;
@@ -85,7 +85,7 @@ function Avatar({ initials, name, type = 'black', src, size = 'm', status, state
 }
 
 // Figma: status-risk-molecule (69:1729)
-// Props: type success|warning|error|evaluated, state hover|focus (forced, gallery) , disabled, loading,
+// Props: type success|warning|danger|info (the status words, rule 1.1; info = evaluated; the old words error|evaluated still work as aliases), state hover|focus (forced, gallery) , disabled, loading,
 // children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk / evaluated), onClick → button.
 const RISK = {
   success: ['status-success-filled', 'Auto-resolved'], warning: ['status-warning-filled', 'Moderate risk'],
@@ -106,8 +106,8 @@ function RiskStatus({ type = 'success', state, disabled, loading, onClick, child
 }
 
 // Figma: indicator-molecule (1074:180251)
-// Props: type orange|green|red|blue|purple|gray|cooper|archive|loading (also the tone names warning|success|error|info|accent|neutral|disabled,
-// same colours: 2.0.3), size s|xs, children = text,
+// Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
+// orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
 // buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
 function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, className, ...rest }) {
   type = { danger: 'error' }[type] || type; // C1 status words (info, success, warning, neutral have their own classes)
@@ -121,7 +121,8 @@ function Indicator({ type = 'orange', size = 's', children, buttonRight, onButto
 }
 
 // Figma: status-readiness-molecule (1440:5273)
-// Props: type done|warning|error|in-progress|active|loading (error = red, e.g. "Exceeded" in the Patterns file), children = label (Figma Label),
+// Props: type success|warning|danger (the status words, rule 1.1; danger = red, e.g. "Exceeded" in the Patterns file) or in-progress|active|loading;
+// the old words done|error still work as aliases, children = label (Figma Label),
 // end = text at the end of the row (Right-section=Text; renamed from `right` in 2.0.7, rule 11.4: `right` still works, deprecated until 3.0)
 // OR indicators = [{ type, label }] (Right-section=Status, XS indicators).
 function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, className, ...rest }) {
@@ -264,8 +265,11 @@ function TableSort({ dir, state }) {
   );
 }
 
-// Number cells are right-aligned by default (table-cell-atom Type=Number exists only as Align=Right).
-const alignOf = c => c.align || (c.type === 'number' ? 'right' : null);
+// Number cells are end-aligned by default (table-cell-atom Type=Number exists only as Align=Right).
+// align start|center|end (rule 11.4, logical; RULES L-20, Dec 1); left and right still work as aliases. The end class (--right) uses
+// flex-end / text-align:end, so it follows the reading direction.
+const ALIGN = { start: null, left: null, center: 'center', end: 'right', right: 'right' }; /* ltr: the old prop values left / right, read as aliases (not CSS) */
+const alignOf = c => (c.align ? ALIGN[c.align] || null : c.type === 'number' ? 'right' : null);
 
 // F1: a missing value is "—" (IFS.format), read as "No value"; zero is never a dash.
 const NoValue = () => <><span aria-hidden="true">{IFS.format.empty()}</span><span className="ifs-sr-only">No value</span></>;
@@ -290,7 +294,7 @@ function renderCell(col, row) {
 // Figma rule: tables show every row (no pagination). Filter with the `tabs` slot: the Figma table card puts a
 // SegmentedControl there (prop "show-segmanted-control"); the canvas notes call it "tabs with counts".
 // Props:
-//   columns = [{ key, title, width ('1fr' | 240 | 'auto'), align left|center|right (Figma Align=Left|Right; the header follows its column), sortable, sortValue(row), primary (medium-weight name column; default the first text column),
+//   columns = [{ key, title, width ('1fr' | 240 | 'auto'), align start|center|end (Figma Align=Left|Right; left|right still work as aliases; the header follows its column), sortable, sortValue(row), primary (medium-weight name column; default the first text column),
 //               type text|number|description|counter|badge|status|check|user|user-description|custom, render(row), filter: { applied, onClick },
 //               filterLabel (plain text for the filter button's name "Filter {filterLabel}" when title isn't a string; a console warning otherwise, audit round 4 H3) }]
 //     cell values by type: text → row[key]; number → row[key] (Figma Type=Number, right-aligned unless align is set); description → { text, description }; counter → { text, value, direction };
