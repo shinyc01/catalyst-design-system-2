@@ -9,7 +9,7 @@ export default {
   component: IFS["ValueMapButton"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** value-map-button (2590:20612)\n\n\nUse: Map canvas view controls: Fit (zoom to show all, view only), Expand all, Collapse all.\n\nNotes: Floating vertical overlay on the map canvas, grouped in clusters." } },
+    docs: { description: { component: "**Figma:** value-map-button (2590:20612)\n\n\nUse: Canvas view commands: Fit (zoom to show all, view only), Expand all, Collapse all.\n\nNotes: Floating vertical overlay on the canvas: plain buttons in a box (Q4, decided Dec 1). They are commands, not modes, so no button shows as selected or pressed and none is a segmented control. The map's pick-one selection tools (`MapToolbar`: lasso, select area) keep their on state." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=2590-20612"},
     
   },

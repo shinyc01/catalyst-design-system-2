@@ -322,11 +322,9 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### ValueMapButton
 ```jsx
   IFS_GALLERY.push({ name: 'ValueMapButton', figma: 'value-map-button (2590:20612)', render: () => <>
-    <Row label="Type / Selected">
+    <Row label="Type (plain command buttons, no selected state: Q4, Dec 1)">
       <ValueMapButton type="input" />
-      <ValueMapButton type="shape" defaultSelected="fit" />
-      <ValueMapButton type="shape" defaultSelected="expand" />
-      <ValueMapButton type="shape" defaultSelected="collapse" />
+      <ValueMapButton type="shape" />
     </Row>
   </> });
 ```

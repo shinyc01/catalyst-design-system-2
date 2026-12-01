@@ -7,7 +7,7 @@
 --color-surface-map-glass: var(--palette-black-alpha-40) | prefers-reduced-transparency: reduce: var(--color-surface-primary)
 --color-surface-primary-inverse: var(--palette-core-1000)
 --color-surface-overlay-inverse: var(--palette-white-alpha-85)
---color-surface-elevation-1: var(--palette-black-alpha-80) | prefers-reduced-transparency: reduce: var(--color-surface-elevation-1-solid)
+--color-surface-elevation-1: var(--palette-black-alpha-85) | prefers-reduced-transparency: reduce: var(--color-surface-elevation-1-solid)
 --color-surface-elevation-2: var(--palette-grey-600) | prefers-reduced-transparency: reduce: var(--color-surface-elevation-2-solid)
 --color-surface-elevation-1-solid: var(--palette-core-0)
 --color-surface-elevation-2-solid: var(--palette-core-165)
@@ -31,7 +31,7 @@
 --color-text-softer-inverse: var(--palette-core-550)
 --color-text-disabled-inverse: var(--palette-core-750)
 --color-text-info: var(--palette-info-300)
---color-text-link: var(--color-text-info)
+--color-text-link: currentColor
 --color-text-success: var(--palette-success-500)
 --color-text-danger: var(--palette-danger-350)
 --color-text-warning: var(--palette-warning-500)
@@ -58,6 +58,7 @@
 --color-border-soft: var(--palette-white-alpha-10)
 --color-border: var(--palette-white-alpha-20)
 --color-border-strong: var(--palette-white-alpha-40)
+--color-border-floating: var(--palette-core-200)
 --color-border-soft-inverse: var(--palette-black-alpha-10)
 --color-border-inverse: var(--palette-black-alpha-20)
 --color-border-strong-inverse: var(--palette-black-alpha-40)
@@ -179,8 +180,8 @@
 --color-cooper-button-glow-edge: var(--palette-black-alpha-0)
 --color-cooper-button-rim: var(--palette-purple-150-alpha-25)
 --color-cooper-button-rim-center: var(--palette-black-alpha-0)
---color-cooper-highlight-purple-strong: var(--palette-purple-700-alpha-24)
---color-cooper-highlight-purple: var(--palette-purple-700-alpha-60)
+--color-cooper-highlight-purple-strong: var(--palette-purple-700-alpha-60)
+--color-cooper-highlight-purple: var(--palette-purple-700-alpha-24)
 --color-cooper-highlight-edge: var(--palette-black-alpha-60)
 --color-cooper-fab-rim: var(--palette-core-1000)
 --color-cooper-fab-shadow: var(--palette-purple-300)
@@ -405,7 +406,7 @@
 --elevation-2: 0 8px 12px -1px var(--color-shadow-elevation-2)
 --elevation-3: 0 12px 16px -2px var(--color-shadow-elevation-3)
 --elevation-raised: none
---elevation-floating: 0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-floating-shadow)
+--elevation-floating: 0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow)
 --elevation-modal: 0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow)
 --elevation-floating-shadow: var(--elevation-2)
 --elevation-modal-shadow: var(--elevation-3)
@@ -1394,8 +1395,8 @@
 --element-cooper-button-glow-edge → --color-cooper-button-glow-edge
 --element-cooper-button-rim → --color-cooper-button-rim
 --element-cooper-button-rim-center → --color-cooper-button-rim-center
---element-cooper-highlight-purple-strong → --color-cooper-highlight-purple-strong
---element-cooper-highlight-purple-base → --color-cooper-highlight-purple
+--element-cooper-highlight-purple-strong → --color-cooper-highlight-purple
+--element-cooper-highlight-purple-base → --color-cooper-highlight-purple-strong
 --element-cooper-highlight-edge → --color-cooper-highlight-edge
 --element-status-fade-danger → --color-background-transparent
 --element-status-fade-warning → --color-background-transparent

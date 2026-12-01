@@ -318,11 +318,13 @@ Examples (read before using any component below — shows the data shapes props 
 **In handovers:** placed 208× (Value) · usual: Type input 79% · Selected default 79%
 ------------------------------------------------------------------------------------------ 
 Figma: value-map-button (2590:20612)
-Floating vertical overlay on the Value Framework canvas. Fit = view action (zoom to show all);
-Expand all / Collapse all = structure actions on the whole tree.
-Props: type shape|input (Figma Type=Shape: Collapse + Expand + Fit; Type=Input: Fit only),
-selected fit|expand|collapse (Figma Selected; the last applied action shows pressed), defaultSelected,
-onSelect(action), onFit, onExpand, onCollapse. Fit = button Ghost size M (32) in a fixed 32x32 frame.
+Floating vertical overlay on the Value Framework canvas: plain buttons in a box (Q4, decided Dec 1). Fit = view command (zoom to show
+all); Expand all / Collapse all = structure commands on the whole tree. They are commands, not modes: no selected or pressed state and no
+aria-pressed (after a pan or a node expand, an "on" button would be a wrong value), and not a segmented control. The map's pick-one
+selection tools (MapToolbar lasso / select area) keep their on state.
+Props: type shape|input (Figma Type=Shape: Collapse + Expand + Fit; Type=Input: Fit only), onFit, onExpand, onCollapse.
+Fit = button Ghost size M (32) in a fixed 32x32 frame. Deprecated (2.0.8, until 3.0): selected, defaultSelected and onSelect are ignored
+(Figma's Selected variant is no longer drawn).
 `function ValueMapButton({ type = 'shape', selected, defaultSelected, onSelect, onFit, onExpand, onCollapse, className, ...rest })`
 
 ### MapToolbar
@@ -682,7 +684,8 @@ binFormat(lo, hi) for bin labels, valueLabel (default 'Count'), + ColumnChart pr
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-bar (9862:12961) — horizontal bars for many categories, long labels or rankings (sort biggest → smallest).
-Props: as ColumnChart + sort (true = biggest first), labelWidth (category column, default 96). Values are labelled at the bar end.
+Props: as ColumnChart + sort (true = biggest first), labelWidth (category column, default 96; 'auto' = the widest label). Values are labelled at the bar end.
+color on a datum (a data-viz colour, as `color`) colours that bar only (2.0.8, Q7: the impact-distribution bars keep loss / no change / gain).
 references = [{ value, label }] (rule 10.13): vertical dashed lines, labelled at their top end.
 `function BarChart(props)`
 
@@ -1491,8 +1494,10 @@ review card: chart header, metric strip (dividers between), a caption, a distrib
 Props: title, metrics = [{ title, value, direction up|down, tone danger|success }], description,
 bins = [{ label, value, tone loss|unchanged|gain, step 3|4|5 (colour depth), color (override) }], max (axis top, default 250),
 ticks (axis count, default 6), legend = Legend items [{ label, color, value }] (false hides), button (DataVizHeader right button),
-format(bin) → tooltip text, onBinClick(bin, i).
-`function InvestmentValueImpact({ title = `${IFS.term('investment', { capital: true })} value impact`, metrics = iviMetrics(), description = `Value change measured as % of each ${IFS.term('investment')}’s total value (NPV) under the proposed framework, compared with the current one.`, bins = IVI_BINS, max = 250, ticks = 6, legend = IVI_LEGEND, button, format, onBinClick, className, ...rest })`
+format(bin) → tooltip text, onBinClick(bin, i), valueOf(bin) → the count the bar view writes (default bin.value).
+Below 320 px of card width (Q7, decided Dec 1) the seven thin columns don't fit: the chart turns into horizontal bars (IFS.BarChart, bare),
+each with its label and value always showing, in the same loss / no change / gain colours; the legend stays.
+`function InvestmentValueImpact({ title = `${IFS.term('investment', { capital: true })} value impact`, metrics = iviMetrics(), description = `Value change measured as % of each ${IFS.term('investment')}’s total value (NPV) under the proposed framework, compared with the current one.`, bins = IVI_BINS, max = 250, ticks = 6, legend = IVI_LEGEND, button, format, onBinClick, valueOf, className, ...rest })`
 
 ### TableReview
 **Tier:** Component
@@ -2559,7 +2564,7 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 82× (Build, Value, Command, Explore, Plan) · usual: State=Default (54%)
 Figma: single-select-list-molecule (445715ff…, 153:62054) of single-select-list-atom (1e822b07…, 153:61939), Size S (32):
-4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 80; SP6 and H1, Nov 30), --color-border-soft, --blur-80; rows Body/M/medium --color-text-soft, hover = button secondary hover.
+4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85; SP6 Nov 30, Q1 Dec 1), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80; rows Body/M/medium --color-text-soft, hover = button secondary hover.
 A dropdown of commands anchored to a trigger. Rendered at the end of <body> (Floating), so no scrolling or blurred parent clips it.
 Props: items = [{ label, icon, shortcut (Figma show-shortcut), description (Figma description line), danger, disabled, reason (tooltip on
 a disabled item), selected (check), prefix (node before the label), items (submenu), keepOpen, onClick(item, event), hidden }
