@@ -502,7 +502,7 @@
 --motion-ease-linear: linear
 --motion-distance-2: 2px | prefers-reduced-motion:reduce: 0px
 --motion-distance-16: 16px | prefers-reduced-motion:reduce: 0px
---motion-loop-spin: 1400ms
+--motion-loop-spin: 1600ms
 --motion-loop-pulse: 1600ms
 --motion-loop-blink: 1000ms
 --motion-end: 1 | rtl: -1

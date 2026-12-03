@@ -5,13 +5,13 @@
    changes · 300 the tooltip's pointer wait. Closing is one step faster than opening (except push panels, 200 both ways).
    Curves by purpose: standard (on-screen changes) · enter (opening) · exit (closing) · linear (loops).
    Distances: 2 = the small drop or rise of anything opening · 16 = arrivals (snackbars, notifications, from the end side).
-   Loops: spin 1400 (the dotted loader) · pulse 1600 (skeletons) · blink 1000 (the Cooper caret), not in step. Never animates: the focus ring, numbers and chart data, page changes.
+   Loops: spin 1600 (the dotted loader) · pulse 1600 (skeletons) · blink 1000 (the Cooper caret). Never animates: the focus ring, numbers and chart data, page changes.
    ========================================================================== */
 :root{
   --motion-duration-0:0ms;--motion-duration-50:50ms;--motion-duration-100:100ms;--motion-duration-200:200ms;--motion-duration-300:300ms;
   --motion-ease-standard:cubic-bezier(0.4, 0, 0.2, 1);--motion-ease-enter:cubic-bezier(0, 0, 0.2, 1);--motion-ease-exit:cubic-bezier(0.4, 0, 1, 1);--motion-ease-linear:linear;
   --motion-distance-2:2px;--motion-distance-16:16px;
-  --motion-loop-spin:1400ms; /* Nov 24: 1.4 s a turn (1 s felt fast) */ --motion-loop-pulse:1600ms;
+  --motion-loop-spin:1600ms; /* Dec 3: 1.6 s a turn (was 1.4 s, Nov 24; 1 s felt fast) */ --motion-loop-pulse:1600ms;
   --motion-loop-blink:1000ms; /* the Cooper text caret: 1 s a blink, as before the loader slowed (no longer tied to the spinner) */
 }
 /* The end side for arrivals and drawers: +1 in LTR, -1 in RTL */
