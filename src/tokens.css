@@ -12,7 +12,7 @@
    Components use these roles only (N2): never --palette-*, never raw colours. Old names (--text-primary, --element-*) are aliases in
    foundations/deprecated.css until 3.0. */
 /* Surfaces */
---color-surface-primary:var(--palette-core-0);
+--color-surface-primary:var(--palette-core-65); /* Dec 3 (owner): #111, not pure black, so shadows read and white text is not 21:1 */
 --color-surface-secondary:var(--palette-white-alpha-5);
 --color-surface-tertiary:var(--palette-white-alpha-15);
 --color-surface-overlay:var(--palette-black-alpha-85);
@@ -21,15 +21,15 @@
 --color-surface-overlay-inverse:var(--palette-white-alpha-85);
 --color-surface-elevation-1:var(--palette-black-alpha-85); /* Q1 (owner, Dec 1): black 85 (H1, Nov 30: black 80, up from 60). Over the dark app every role passes. Over solid white (lite glass over a white button, full glass over a large light area) every text role passes too: softer 5.29, danger 5.36, the floating-bar danger badge 4.91, the selected today date 5.12; the hovered today date takes a white label (9.32). At black 80 these were 4.43, 4.497, 4.15, 4.29 and 3.65 */
 --color-surface-elevation-2:var(--palette-grey-600); /* SP6 (Nov 30): no longer a level 2 fill (every level 2 surface is the --color-surface-elevation-1 glass); left on the grey tooltip and the progress-ring track */
---color-surface-elevation-1-solid:var(--palette-core-0); /* G3: solid twins for reduced transparency (black 85 on black, Q1 Dec 1) */
---color-surface-elevation-2-solid:var(--palette-core-165); /* grey 600 on black */
---color-surface-secondary-solid:var(--palette-core-50); /* A11Y H2 (Nov 30): white 5 on black, the solid twin of the modal and a lifted or picked chart card under reduced transparency */
+--color-surface-elevation-1-solid:var(--palette-core-0); /* G3: solid twins for reduced transparency (black 85 on black, Q1 Dec 1; on the #111 page the glass reads #030303, so black stays its twin) */
+--color-surface-elevation-2-solid:var(--palette-core-190); /* grey 600 on the #111 page */
+--color-surface-secondary-solid:var(--palette-core-115); /* A11Y H2 (Nov 30): white 5 on the page (#1d1d1d since the #111 page, Dec 3), the solid twin of the modal and a lifted or picked chart card under reduced transparency */
 --color-surface-elevation-3:var(--palette-white-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-surface-canvas:var(--palette-white-alpha-5);
---color-surface-page:var(--palette-core-0);
+--color-surface-page:var(--palette-core-65);
 --color-surface-raised:var(--palette-white-alpha-5);
---color-surface-raised-hover:var(--palette-white-alpha-15);
---color-surface-raised-pressed:var(--palette-white-alpha-10);
+--color-surface-raised-hover:var(--palette-white-alpha-9); /* Dec 3: was 15; on the #111 page a hovered card lands on #313131, as before */
+--color-surface-raised-pressed:var(--palette-white-alpha-7); /* Dec 3: was 10; stays under hover (9) */
 --color-surface-row:var(--palette-white-alpha-5); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
@@ -108,11 +108,11 @@
 --color-border-selected-soft:var(--palette-white-alpha-50);
 --color-border-completed:var(--palette-core-700); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed stepper bar, next to --color-border-selected on the current one (the check is --color-icon-completed) */
 /* Focus ring */
---color-focus-inner:var(--palette-core-0);
+--color-focus-inner:var(--palette-core-65); /* Dec 3: the gap matches the page */
 --color-focus-outer:var(--palette-info-400);
-/* Non-focus rings (Cooper, selected, active; S1): the black gap between a shape and its ring. Same black as the focus gap, but not focus */
---color-ring-gap:var(--palette-core-0);
-/* S1 (Nov 24): one focus ring for every control at every size: a 2px black gap + 2px blue (meets WCAG 2.4.13). Inset for items inside
+/* Non-focus rings (Cooper, selected, active; S1): the page-coloured gap between a shape and its ring (Dec 3: #111, was black). Same as the focus gap, but not focus */
+--color-ring-gap:var(--palette-core-65); /* Dec 3: the gap matches the page */
+/* S1 (Nov 24): one focus ring for every control at every size: a 2px gap in the page colour + 2px blue (meets WCAG 2.4.13: blue 3.72 on the #111 page). Inset for items inside
    clipped lists and scroll areas. The ring never transitions; forced colours get an outline (components/_core.css). */
 --focus-ring:0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer);
 --focus-ring-inset:inset 0 0 0 var(--border-width-200) var(--color-focus-outer);
@@ -150,10 +150,11 @@
 /* One state pattern (decided Nov 26, 2.0.7; rule 7.1): every interactive component on the neutral fills keeps only its own rest fill and
    takes its hover, pressed and current fills from these four. White-fill controls (primary, chip and switch on, checkbox, radio) keep the
    white ladder 100 → 75 → 60; disabled fills are unchanged. */
---color-state-hover:var(--palette-white-alpha-15); /* hover, every family */
+--color-state-hover:var(--palette-white-alpha-9); /* hover, every family (Dec 3: was 15; on the #111 page it lands on #262626, as 15 did on black) */
+--color-state-hover-filled:var(--palette-white-alpha-15); /* Dec 3: hover when the rest fill is 10 (secondary button, switch off, prompt, user card, node card, collaborator badge), so hover still steps up */
 --color-state-strong-hover:var(--palette-white-alpha-20); /* hover when the rest fill is already 15 */
 --color-state-pressed:var(--palette-white-alpha-5); /* pressed, always */
---color-state-selected:var(--palette-white-alpha-10); /* selected / current (nav item, header item, nav-tree row, selected segment), with a white label */
+--color-state-selected:var(--palette-white-alpha-7); /* Dec 3: was 10, kept under hover (9) */ /* selected / current (nav item, header item, nav-tree row, selected segment), with a white label */
 --color-background-info-soft:var(--palette-info-500-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-info:var(--palette-info-500-alpha-25); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-accent-purple-soft:var(--palette-purple-500-alpha-10);

@@ -111,7 +111,7 @@
 .ifs-nav-tree__caret{flex:none;display:inline-flex;width:var(--size-12);height:var(--size-12)}
 .ifs-nav-tree__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-nav-tree__row.is-path{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);color:var(--color-text)}
-.ifs-nav-tree__row.is-current{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 10, hover 15, pressed 5 */
+.ifs-nav-tree__row.is-current{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 7, hover 9, pressed 5 */
 .ifs-nav-tree__row:hover{background-color:var(--color-state-hover);color:var(--color-text)}
 .ifs-nav-tree__row:active{background-color:var(--color-state-pressed);color:var(--color-text)}
 /* Q1 (Nov 30): the second "current" cue, the start-edge line of the nav item (navigation.css) */

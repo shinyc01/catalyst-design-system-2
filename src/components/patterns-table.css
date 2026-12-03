@@ -56,7 +56,7 @@
 .ifs-search-card__text{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ifs-search-card__suggest{color:var(--color-text-softer)}
 .ifs-search-card:hover,.ifs-search-card[data-state=hover]{background:var(--color-state-hover)}
-.ifs-search-card:active,.ifs-search-card[data-state=pressed]{background:var(--color-state-pressed)} /* rule 7.1: hover 15, pressed 5 */
+.ifs-search-card:active,.ifs-search-card[data-state=pressed]{background:var(--color-state-pressed)} /* rule 7.1: hover 9, pressed 5 */
 .ifs-search-card:focus-visible{box-shadow:var(--focus-ring)}
 
 /* ================= Column filter (single-select-list-molecule + chips) ================= */
@@ -99,7 +99,7 @@
 /* ================= Collaboration badge + read-only tooltip ================= */
 .ifs-collab-badge{all:unset;display:inline-flex;align-items:center;gap:var(--space-100);cursor:pointer;border-radius:var(--radius-pill)}
 .ifs-collab-badge .ifs-badge{cursor:pointer;transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
-.ifs-collab-badge:hover .ifs-badge{background:var(--color-state-hover)}
+.ifs-collab-badge:hover .ifs-badge{background:var(--color-state-hover-filled)} /* rule 7.1: rest 10, hover 15 */
 .ifs-collab-badge:active .ifs-badge{background:var(--color-state-pressed)}
 .ifs-collab-badge:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-collab-tip{display:flex;flex-direction:column;gap:var(--space-200);width:15rem;text-align:start;white-space:normal}

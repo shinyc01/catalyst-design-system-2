@@ -11,9 +11,13 @@
 /* core */
 --palette-core-0:#000000;
 --palette-core-50:#0d0d0d;
+--palette-core-65:#111111; /* Dec 3 (owner): the page (was core-0); dark grey, not pure black, so shadows read */
 /* white */
 --palette-white-alpha-0:rgba(255,255,255,0);
 --palette-white-alpha-5:rgba(255,255,255,0.05);
+--palette-white-alpha-7:rgba(255,255,255,0.07); /* Dec 3: selected / current state on the #111 page */
+--palette-white-alpha-9:rgba(255,255,255,0.09); /* Dec 3: hover on the #111 page (lands on #262626 on the page, #313131 on a card, as white 15 did on black) */
+--palette-core-115:#1d1d1d; /* Dec 3: white 5 on the #111 page, the solid twin of a card */
 /* core */
 --palette-core-100:#1a1a1a;
 /* white */
@@ -21,6 +25,7 @@
 /* core */
 --palette-core-150:#262626;
 --palette-core-165:#2a2a2a; /* G3 (Nov 25): grey 600 (rgba 70,70,70,0.6) composited on black, the solid twin of elevation 2 */
+--palette-core-190:#313131; /* Dec 3: grey 600 composited on the #111 page, the solid twin of elevation 2 */
 /* white */
 --palette-white-alpha-15:rgba(255,255,255,0.15);
 /* core */

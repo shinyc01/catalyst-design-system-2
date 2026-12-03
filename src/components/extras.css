@@ -194,7 +194,7 @@
   display:inline-flex;align-items:center;justify-content:center;width:var(--size-44);height:var(--size-44);margin:0;padding:0;border:0;
   border-radius:var(--radius-control);background:none;box-shadow:inset 0 0 0 var(--border-width-default) var(--stroke);color:var(--color-icon);cursor:pointer;
   transition:none}
-.ifs-icon-picker__item:hover,.ifs-icon-picker__item[data-state=hover]{--stroke:var(--color-border-strong);background:var(--color-state-hover)} /* rule 7.1: hover 15, pressed 5, the stroke as before (T4-11) */
+.ifs-icon-picker__item:hover,.ifs-icon-picker__item[data-state=hover]{--stroke:var(--color-border-strong);background:var(--color-state-hover)} /* rule 7.1: hover 9, pressed 5, the stroke as before (T4-11) */
 .ifs-icon-picker__item:active,.ifs-icon-picker__item[data-state=pressed]{background:var(--color-state-pressed)}
 .ifs-icon-picker__item[aria-checked=true],.ifs-icon-picker__item[data-state=selected]{--stroke:var(--color-border-selected)}
 .ifs-icon-picker__item:focus-visible,.ifs-icon-picker__item[data-state=focus]{outline:none;

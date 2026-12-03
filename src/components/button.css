@@ -32,7 +32,7 @@
 .ifs-button--secondary,.ifs-icon-button--secondary{
   --fill:var(--color-background-neutral-soft);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-button--secondary:hover,.ifs-button--secondary[data-state=hover],.ifs-icon-button--secondary:hover,.ifs-icon-button--secondary[data-state=hover]{
-  --fill:var(--color-state-hover);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
+  --fill:var(--color-state-hover-filled); /* rule 7.1: rest 10, hover 15 */--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-button--secondary:active,.ifs-button--secondary[data-state=pressed],.ifs-icon-button--secondary:active,.ifs-icon-button--secondary[data-state=pressed]{
   --fill:var(--color-state-pressed);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-icon-button--secondary{color:var(--color-icon)}
