@@ -19,14 +19,14 @@ Palettes, colour roles and their names: rule 11.6; contrast targets: rule 9.14; 
 
 | Meaning | Word | Token (icon / dot; text `--color-text-<word>`) | Icon |
 |---|---|---|---|
-| Information, evaluated | `info` | `--color-icon-info` | `status-evaluated-filled` |
+| Information | `info` | `--color-icon-info` | dot or text (no info status icon since Dec 3) |
 | Done, passed, approved | `success` | `--color-icon-success` | `status-success-filled` |
 | At risk, needs attention | `warning` | `--color-icon-warning` | `status-warning-filled` |
 | Failed, blocked, rejected | `danger` | `--color-icon-danger` | `status-error-filled` |
 | No state, draft, archived | `neutral` | `--color-icon-softer` (the readable grey, not the disabled grey) | dot |
 
 - Never colour alone (rule 9.3): meaningful status (risk, health, process) uses icon + colour (`RiskStatus`, `ReadinessStatus`); colour-only dots (`StatusIndicator`) only where a label carries the meaning. Archived = the neutral dot + `--color-text-softer`.
-- Where each word works: `Indicator`, `StatusIndicator`, `Badge` and `MapPin` take all five. `RiskStatus` takes info, success, warning, danger (no neutral risk in Figma); `ReadinessStatus` takes success, warning, danger (its other types are progress states, not colours). Map pins: info = `--color-background-info-strong`. The dot pin (`MapPinDot`) has no success or info (Nov 24): it is `danger` · `warning` · `neutral`, because the map only flags risk (red high, yellow medium, grey low); the old names stay as aliases: `error` draws danger, `success` and `info` draw neutral.
+- Where each word works: `Indicator`, `StatusIndicator`, `Badge` and `MapPin` take all five. `RiskStatus` takes success, warning, danger (no neutral risk in Figma; its info / “Evaluated” type was removed Dec 3: unused, and its purple icon didn't match the blue info text); `ReadinessStatus` takes success, warning, danger (its other types are progress states, not colours). Map pins: info = `--color-background-info-strong`. The dot pin (`MapPinDot`) has no success or info (Nov 24): it is `danger` · `warning` · `neutral`, because the map only flags risk (red high, yellow medium, grey low); the old names stay as aliases: `error` draws danger, `success` and `info` draw neutral.
 - Blue is info only; text links use `--color-text-link`, which is the colour of the text around them (`currentColor`; Q3, decided Dec 1), so a link is never blue for being a link (rule 8.14). Accent and Cooper are not statuses (rule 1.2). Chart series never use status colours; status marks in charts (only when the data is a status, always with an icon or word) use `--color-data-viz-good|warning|bad`. Good / bad change on a chart uses the diverging palette, not red and green (rule 10.8).
 - Selected (cards, table rows): a 2 outline (`--border-width-selected`, rule 4.1) in the strong edge colour (`--color-border-strong`). Canvas node cards and the lifted widget, which sit on busy canvases, use the selected ring instead: a 3 gap on `--color-ring-gap` + the 4 ring (rule 4.1; decided Nov 30).
 - Badges are read-only; clickable values are chips.

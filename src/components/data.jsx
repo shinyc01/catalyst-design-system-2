@@ -85,14 +85,16 @@ function Avatar({ initials, name, type = 'black', src, size = 'm', status, state
 }
 
 // Figma: status-risk-molecule (69:1729)
-// Props: type success|warning|danger|info (the status words, rule 1.1; info = evaluated; the old words error|evaluated still work as aliases), state hover|focus (forced, gallery) , disabled, loading,
-// children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk / evaluated), onClick → button.
+// Props: type success|warning|danger (the status words, rule 1.1; the old word error still works as an alias; info / evaluated removed Dec 3:
+// unused, and its purple icon didn't match the blue info text), state hover|focus (forced, gallery) , disabled, loading,
+// children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk), onClick → button.
 const RISK = {
   success: ['status-success-filled', 'Auto-resolved'], warning: ['status-warning-filled', 'Moderate risk'],
-  error: ['status-error-filled', 'Critical risk'], evaluated: ['status-evaluated-filled', 'Evaluated'],
+  error: ['status-error-filled', 'Critical risk'],
 };
 function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, className, ...rest }) {
-  type = { danger: 'error', info: 'evaluated' }[type] || type; // C1 status words
+  type = { danger: 'error' }[type] || type; // C1 status words
+  if (!RISK[type]) console.warn(`[IFS] RiskStatus has no type "${type}" (success, warning or danger; info was removed Dec 3)`);
   if (loading) return <span aria-hidden="true" className={IFS.cx('ifs-risk', 'ifs-risk--loading', 'ifs-sk', className)} {...rest} />;
   const [icon, def] = RISK[type] || RISK.success;
   const Tag = onClick ? 'button' : 'span';

@@ -876,8 +876,9 @@ onClick makes it a button with Figma Hover/Pressed/Focus states.
 **Tier:** Component
 **In handovers:** only inside other components (378×); don't place on its own
 Figma: status-risk-molecule (69:1729)
-Props: type success|warning|danger|info (the status words, rule 1.1; info = evaluated; the old words error|evaluated still work as aliases), state hover|focus (forced, gallery) , disabled, loading,
-children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk / evaluated), onClick → button.
+Props: type success|warning|danger (the status words, rule 1.1; the old word error still works as an alias; info / evaluated removed Dec 3:
+unused, and its purple icon didn't match the blue info text), state hover|focus (forced, gallery) , disabled, loading,
+children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk), onClick → button.
 `function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, className, ...rest })`
 
 ### ReadinessStatus

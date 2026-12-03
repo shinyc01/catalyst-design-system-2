@@ -23,6 +23,7 @@
 --color-text-soft: var(--palette-core-750)
 --color-text-softer: var(--palette-core-600)
 --color-text-disabled: var(--palette-core-300)
+--color-text-completed: var(--palette-white-alpha-75)
 --color-text-placeholder: var(--color-text-softer)
 --color-text-focus: var(--palette-info-300)
 --color-text-accent-purple: var(--palette-purple-450)

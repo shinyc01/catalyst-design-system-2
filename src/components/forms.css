@@ -183,7 +183,7 @@
 .ifs-switch[aria-checked=true]:disabled,.ifs-switch-row:hover .ifs-switch[aria-checked=true]:disabled{--fill:var(--color-background-neutral-soft);--border:transparent;--knob:var(--color-icon-disabled-inverse)}
 
 /* G2 fields, C3 at white 30 (Nov 25): fields keep their rounded corners and fill; a straight 1 px line runs the full bottom edge as a
-   background layer, clipped by the corners (no curl); hover white 40; no outline at rest (focus = the ring); in the error state the line is
+   background layer, clipped by the corners (no curl); hover white 40; active white 55 (Dec 3); no outline at rest (focus = the ring); in the error state the line is
    removed and the danger outline alone marks the field. Field, Select (S–XL), Combobox, MultiSelect, DatePicker, Search, RangeField,
    RoleSelect, SmartSearch. The Cooper message input keeps its 40% outline. Check Safari and Firefox before release. */
 :is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-role-select__trigger,.ifs-smart-search__field){
@@ -192,6 +192,13 @@
   background-size:100% var(--border-width-default);background-position:center bottom}
 :is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-role-select__trigger,.ifs-smart-search__field):hover,
 .ifs-field[data-state=hover] .ifs-field__control,.ifs-select__trigger:hover .ifs-select__field,.ifs-select__trigger[data-state=hover] .ifs-select__field{--line:var(--color-border-input-strong-hover)}
+/* Active (Dec 3, owner): while you are in a field (focused, typing, or its list open) the line brightens to white 55
+   (--color-border-input-focus, the TextArea typing edge), so you can tell which field you are on; the focus ring stays as it is. */
+:is(.ifs-field__control,.ifs-search,.ifs-range-field,.ifs-smart-search__field):focus-within,
+.ifs-field:is([data-state=focus],[data-state=typing]) .ifs-field__control,.ifs-search[data-state=focus],.ifs-smart-search[data-state=focus] .ifs-smart-search__field,
+.ifs-select__trigger:is(:focus-within,.is-open,[data-state=open],[data-state=focus]) .ifs-select__field,
+.ifs-select--xl .ifs-select__trigger:is(:focus-within,.is-open,[data-state=open],[data-state=focus]),
+.ifs-role-select__trigger:is(:focus-within,.is-open){--line:var(--color-border-input-focus)}
 :is(.ifs-search,.ifs-smart-search__field){background-color:var(--color-background-input)} /* a field fill under the line, as Field and Select */
 .ifs-select--xl .ifs-select__trigger .ifs-select__field{background-image:none} /* XL: the line is on the outer trigger */
 /* disabled: the line stays, at 5% (decided Nov 25) */

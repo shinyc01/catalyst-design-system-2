@@ -133,7 +133,10 @@
    back to white 75% (check and bar) with a regular label, so done-so-far reads as one bar; not started stays faint */
 .ifs-step--in-progress .ifs-step__line{background:var(--color-border-selected)}
 .ifs-step--completed .ifs-step__line{background:var(--color-border-completed)}
-.ifs-step--completed .ifs-step__text{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Label/M at regular weight = Body/M/regular (same size and tracking) */
+/* Dec 3 (owner): completed and not-started labels take their icon's colour and one weight, regular (Label/M at regular = Body/M/regular,
+   same size and tracking); the step in progress keeps Label/M/medium */
+.ifs-step:is(.ifs-step--completed,.ifs-step--not-started) .ifs-step__text{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
+.ifs-step--completed .ifs-step__text{color:var(--color-text-completed)}
 .ifs-step--not-started .ifs-step__text{color:var(--color-text-soft)}
 .ifs-step--not-started .ifs-step__line{background:var(--color-surface-tertiary)}
 .ifs-step--active{background:var(--color-background-neutral-soft)}

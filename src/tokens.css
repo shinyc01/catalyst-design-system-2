@@ -36,6 +36,7 @@
 --color-text-soft:var(--palette-core-750);
 --color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.37 on menus (the level 2 glass over the page, SP6; 5.04 on the old grey 600), 4.57 on a hovered card in a card (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-300);
+--color-text-completed:var(--palette-white-alpha-75); /* Dec 3 (owner): a completed stepper label, the same white 75% as its check (--color-icon-completed); 11.6:1 on the page */
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.64 on a card in a card, with the input fill); hover surfaces (a hovered card or row,
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */

@@ -44,7 +44,7 @@ export default IFS_GALLERY;
   </> });
 
   IFS_GALLERY.push({ name: 'RiskStatus', figma: 'status-risk-molecule (69:1729)', render: () => <>
-    {['success', 'warning', 'error', 'evaluated'].map(t => (
+    {['success', 'warning', 'error'].map(t => (
       <Row key={t} label={t} style={{ gap: 'var(--space-800)' }}>
         <RiskStatus type={t} onClick={() => {}} />
         <RiskStatus type={t} state="hover" onClick={() => {}} />

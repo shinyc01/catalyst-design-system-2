@@ -112,7 +112,7 @@ Family note: organisms are the fields to place. `checkbox`, `radio-button`, `swi
 
 ### text-field-organism · `TextField`
 Use: Single-line input. L full-page forms, M drawers, modals, embedded surfaces (rule 14.3). Cooper / Cooper Generating states show Cooper-filled values. `required`: the * marker after the label (aria-hidden) and the native `required` (rule 14.4); the same prop on `TextArea`, `PhoneField`, `Select`, `Combobox` and `DatePicker`.
-Boundary (G2 C3, Nov 25; every field family: Select, Combobox, MultiSelect, DatePicker, Search, SmartSearch, RangeField, RoleSelect): rounded fill with a straight 1 px `--color-border-input-strong` (30%) line along the bottom, hover `-strong-hover` (40%); in the error state the boundary is the danger outline alone, and the icon and message still follow (rule 7.1); focus = the ring; disabled keeps the line at 5% (`--color-border-input-disabled`) (rule 9.14).
+Boundary (G2 C3, Nov 25; every field family: Select, Combobox, MultiSelect, DatePicker, Search, SmartSearch, RangeField, RoleSelect): rounded fill with a straight 1 px `--color-border-input-strong` (30%) line along the bottom, hover `-strong-hover` (40%); active (focused, typing or list open; Dec 3) `--color-border-input-focus` (55%), so you can tell which field you are on; in the error state the boundary is the danger outline alone, and the icon and message still follow (rule 7.1); focus = the ring plus the 55% line; disabled keeps the line at 5% (`--color-border-input-disabled`) (rule 9.14).
 
 ### mobile-number-field-organism · `PhoneField`
 Use: Phone numbers; supports country/region selection and international format. L full page, M compact.
@@ -267,7 +267,7 @@ Use: One step; building block.
 
 ### stepper-organism · `Stepper`
 Use: Progress through a multi-step flow; any number of steps. Non-interactive (rule 14.10).
-States (S3, Nov 24): in progress = the one solid white bar (`--color-border-selected`), white icon, Label/M/medium; completed = check and bar at white 75% (`--color-icon-completed`, bar `--color-border-completed`), white regular label; not started = faint bar, dotted icon, soft label.
+States (S3, Nov 24): in progress = the one solid white bar (`--color-border-selected`), white icon, Label/M/medium; completed = check, bar and label at white 75% (`--color-icon-completed`, bar `--color-border-completed`, label `--color-text-completed`; Dec 3), regular label; not started = faint bar, dotted icon, soft label, regular (Dec 3: completed and not started share one weight).
 
 ### breadcrumb-atom · `Breadcrumb`
 Use: One crumb; building block.
