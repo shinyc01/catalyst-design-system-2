@@ -402,7 +402,7 @@
 --palette-slate-950-alpha-20:rgba(10,14,21,0.2);
 /* brand/purple */
 --palette-purple-150-alpha-25:rgba(218,209,253,0.25);
---palette-purple-450:#9580f8;
+--palette-purple-350:#9f8bf9; /* Dec 3: code-only step for purple text (was purple 450 #9580f8, 4.16 on a hovered card in a card); 4.67 or more on every surface */
 --palette-purple-500-alpha-48:rgba(131,102,247,0.48);
 --palette-purple-700-alpha-24:rgba(79,61,149,0.24);
 --palette-purple-700-alpha-60:rgba(79,61,149,0.6);

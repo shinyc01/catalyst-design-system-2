@@ -41,7 +41,7 @@
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */
 --color-text-focus:var(--palette-info-300);
---color-text-accent-purple:var(--palette-purple-450); /* C4: was #8366f7 (3.56:1); purple 450 is a code-only step (new for Figma) */
+--color-text-accent-purple:var(--palette-purple-350); /* Dec 3: purple 350 #9f8bf9, 4.67 on a hovered card in a card (purple 450 #9580f8 was 4.16; C4: #8366f7 was 3.56); a code-only step (new for Figma) */
 --color-text-inverse:var(--palette-core-0); /* the label on light fills: the primary button, light chart slots, light chips (not reserved: read across the kit; TD-5, Dec 1) */
 --color-text-soft-inverse:var(--palette-core-300); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-text-softer-inverse:var(--palette-core-550); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
