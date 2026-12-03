@@ -23,7 +23,7 @@
 --color-text-soft: var(--palette-core-750)
 --color-text-softer: var(--palette-core-600)
 --color-text-disabled: var(--palette-core-300)
---color-text-completed: var(--palette-white-alpha-75)
+--color-text-completed: var(--palette-core-700)
 --color-text-placeholder: var(--color-text-softer)
 --color-text-focus: var(--palette-info-300)
 --color-text-accent-purple: var(--palette-purple-450)
@@ -37,7 +37,7 @@
 --color-text-danger: var(--palette-danger-350)
 --color-text-warning: var(--palette-warning-500)
 --color-text-on-solid: var(--palette-core-1000)
---color-text-on-solid-soft: var(--palette-white-alpha-85)
+--color-text-on-solid-soft: var(--palette-core-850)
 --color-text-on-solid-dark: var(--palette-core-0)
 --color-icon: var(--palette-core-1000)
 --color-icon-soft: var(--palette-core-750)
@@ -49,13 +49,15 @@
 --color-icon-soft-inverse: var(--palette-core-300)
 --color-icon-softer-inverse: var(--palette-core-550)
 --color-icon-disabled-inverse: var(--palette-core-750)
+--color-icon-loader-rest: var(--palette-core-350)
+--color-icon-loader-rest-inverse: var(--palette-core-650)
 --color-icon-info: var(--palette-info-300)
 --color-icon-success: var(--palette-success-500)
 --color-icon-danger: var(--palette-danger-500)
 --color-icon-map-pin-neutral: var(--palette-core-450)
 --color-icon-map-pin-danger: var(--palette-danger-550)
 --color-icon-warning: var(--palette-warning-500)
---color-icon-completed: var(--palette-white-alpha-75)
+--color-icon-completed: var(--palette-core-700)
 --color-border-soft: var(--palette-white-alpha-10)
 --color-border: var(--palette-white-alpha-20)
 --color-border-strong: var(--palette-white-alpha-40)
@@ -87,7 +89,7 @@
 --color-border-selected-hover: var(--palette-white-alpha-75)
 --color-border-selected-pressed: var(--palette-white-alpha-60)
 --color-border-selected-soft: var(--palette-white-alpha-50)
---color-border-completed: var(--palette-white-alpha-75)
+--color-border-completed: var(--palette-core-700)
 --color-focus-inner: var(--palette-core-0)
 --color-focus-outer: var(--palette-info-400)
 --color-ring-gap: var(--palette-core-0)
@@ -326,7 +328,7 @@
 --color-border-soft-hover: var(--palette-white-alpha-8)
 --color-border-pin-label: var(--palette-slate-700)
 --color-shadow-label: var(--palette-black-alpha-70)
---color-text-on-solid-softer: var(--palette-white-alpha-75)
+--color-text-on-solid-softer: var(--palette-core-700)
 --color-shadow-soft: var(--palette-black-alpha-15)
 --color-shadow-softer: var(--palette-black-alpha-4)
 --color-shadow-cursor: var(--palette-black-alpha-16)
@@ -505,7 +507,6 @@
 --motion-distance-16: 16px | prefers-reduced-motion:reduce: 0px
 --motion-loop-spin: 1600ms
 --motion-loop-pulse: 1600ms
---motion-loop-spin-rest: 0.35
 --motion-loop-spin-dash-rest: 1.75
 --motion-loop-spin-dash-long: 2.5
 --motion-loop-blink: 1000ms
@@ -522,6 +523,7 @@
 --palette-core-200: #333333
 --palette-white-alpha-20: rgba(255,255,255,0.2)
 --palette-core-300: #4d4d4d
+--palette-core-350: #595959
 --palette-white-alpha-30: rgba(255,255,255,0.3)
 --palette-core-400: #666666
 --palette-core-450: #737373
@@ -531,6 +533,8 @@
 --palette-core-550: #8c8c8c
 --palette-white-alpha-55: rgba(255,255,255,0.55)
 --palette-core-600: #999999
+--palette-core-650: #a6a6a6
+--palette-core-700: #bfbfbf
 --palette-white-alpha-60: rgba(255,255,255,0.6)
 --palette-core-750: #cccccc
 --palette-white-alpha-75: rgba(255,255,255,0.75)

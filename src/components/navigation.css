@@ -138,6 +138,7 @@
 .ifs-step:is(.ifs-step--completed,.ifs-step--not-started) .ifs-step__text{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
 .ifs-step--completed .ifs-step__text{color:var(--color-text-completed)}
 .ifs-step--not-started .ifs-step__text{color:var(--color-text-soft)}
+.ifs-step--not-started .ifs-step__text .ifs-icon{color:var(--color-icon-soft)} /* Dec 3 (owner, B): the dotted icon in the same solid grey as its label */
 .ifs-step--not-started .ifs-step__line{background:var(--color-surface-tertiary)}
 .ifs-step--active{background:var(--color-background-neutral-soft)}
 /* Hover=True: the step shows its tooltip (non-interactive) */

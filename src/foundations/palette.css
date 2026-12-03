@@ -29,6 +29,7 @@
 --palette-white-alpha-20:rgba(255,255,255,0.2);
 /* core */
 --palette-core-300:#4d4d4d;
+--palette-core-350:#595959; /* Dec 3: white 35% on black, solid (the loader's resting lines; rule 1.4 solid text, icons, outlines) */
 /* white */
 --palette-white-alpha-30:rgba(255,255,255,0.3);
 /* core */
@@ -46,6 +47,8 @@
 --palette-white-alpha-55:rgba(255,255,255,0.55);
 /* core */
 --palette-core-600:#999999;
+--palette-core-650:#a6a6a6; /* Dec 3: black 35% on white, solid (the loader's resting lines on a white fill) */
+--palette-core-700:#bfbfbf; /* Dec 3: white 75% on black, solid (completed stepper; text on a solid fill, softer) */
 /* white */
 --palette-white-alpha-60:rgba(255,255,255,0.6);
 /* core */

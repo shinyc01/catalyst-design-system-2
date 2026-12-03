@@ -36,7 +36,7 @@
 --color-text-soft:var(--palette-core-750);
 --color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.37 on menus (the level 2 glass over the page, SP6; 5.04 on the old grey 600), 4.57 on a hovered card in a card (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-300);
---color-text-completed:var(--palette-white-alpha-75); /* Dec 3 (owner): a completed stepper label, the same white 75% as its check (--color-icon-completed); 11.6:1 on the page */
+--color-text-completed:var(--palette-core-700); /* Dec 3 (owner): a completed stepper label, the same solid grey as its check (--color-icon-completed); 11.6:1 on the page */
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.64 on a card in a card, with the input fill); hover surfaces (a hovered card or row,
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */
@@ -52,7 +52,7 @@
 --color-text-danger:var(--palette-danger-350); /* G2 (Nov 25): red 350 #ff6b51 (was red 400; C4 Nov 23 was #ee3c3b); passes 4.5:1 on menus and on map glass (rule 9.14) */
 --color-text-warning:var(--palette-warning-500);
 --color-text-on-solid:var(--palette-core-1000);
---color-text-on-solid-soft:var(--palette-white-alpha-85);
+--color-text-on-solid-soft:var(--palette-core-850); /* Dec 3: solid (was white 85%; rule 1.4) */
 --color-text-on-solid-dark:var(--palette-core-0);
 /* Icons (same steps as text) */
 --color-icon:var(--palette-core-1000);
@@ -65,13 +65,15 @@
 --color-icon-soft-inverse:var(--palette-core-300); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-icon-softer-inverse:var(--palette-core-550); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-icon-disabled-inverse:var(--palette-core-750);
+--color-icon-loader-rest:var(--palette-core-350); /* Dec 3: the loader's resting lines, solid (35% of white on the page) */
+--color-icon-loader-rest-inverse:var(--palette-core-650); /* Dec 3: the same on a white fill (primary button, selected chip) */
 --color-icon-info:var(--palette-info-300);
 --color-icon-success:var(--palette-success-500);
 --color-icon-danger:var(--palette-danger-500);
 --color-icon-map-pin-neutral:var(--palette-core-450); /* G2 (Nov 25), option B: neutral map pin and cluster fill */
 --color-icon-map-pin-danger:var(--palette-danger-550); /* G2 (Nov 25), option B: danger map pin and cluster fill */
 --color-icon-warning:var(--palette-warning-500);
---color-icon-completed:var(--palette-white-alpha-75); /* S3 (Nov 24): the completed stepper check: one step back from the current step (its bar is --color-border-completed) */
+--color-icon-completed:var(--palette-core-700); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed stepper check: one step back from the current step (its bar is --color-border-completed) */
 /* Borders (softer · soft · base · strong; control, selected, input) */
 --color-border-soft:var(--palette-white-alpha-10);
 --color-border:var(--palette-white-alpha-20);
@@ -104,7 +106,7 @@
 --color-border-selected-hover:var(--palette-white-alpha-75); /* S2 (Nov 24): was 85, moves with neutral-stronger-hover (radio on) */
 --color-border-selected-pressed:var(--palette-white-alpha-60);
 --color-border-selected-soft:var(--palette-white-alpha-50);
---color-border-completed:var(--palette-white-alpha-75); /* S3 (Nov 24): the completed stepper bar, next to --color-border-selected on the current one (the check is --color-icon-completed) */
+--color-border-completed:var(--palette-core-700); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed stepper bar, next to --color-border-selected on the current one (the check is --color-icon-completed) */
 /* Focus ring */
 --color-focus-inner:var(--palette-core-0);
 --color-focus-outer:var(--palette-info-400);
@@ -274,7 +276,7 @@
 --color-border-on-overlay:var(--palette-core-120); /* field edge on an overlay surface (compare dropdown) */
 --color-border-soft-hover:var(--palette-white-alpha-8); /* segmented item hover edge */
 --color-border-pin-label:var(--palette-slate-700);--color-shadow-label:var(--palette-black-alpha-70); /* text outline and glow on map pin labels */
---color-text-on-solid-softer:var(--palette-white-alpha-75); /* tertiary text on a solid fill */
+--color-text-on-solid-softer:var(--palette-core-700); /* Dec 3: solid (was white 75%; rule 1.4) */ /* tertiary text on a solid fill */
 --color-shadow-soft:var(--palette-black-alpha-15);--color-shadow-softer:var(--palette-black-alpha-4);--color-shadow-cursor:var(--palette-black-alpha-16);
 --color-shadow-pin:var(--palette-slate-950-alpha-20); /* map and document pins */
 --color-cooper-button-shade:var(--palette-black-alpha-36);--color-cooper-button-fill-disabled:var(--palette-black-alpha-3);

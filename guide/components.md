@@ -267,7 +267,7 @@ Use: One step; building block.
 
 ### stepper-organism · `Stepper`
 Use: Progress through a multi-step flow; any number of steps. Non-interactive (rule 14.10).
-States (S3, Nov 24): in progress = the one solid white bar (`--color-border-selected`), white icon, Label/M/medium; completed = check, bar and label at white 75% (`--color-icon-completed`, bar `--color-border-completed`, label `--color-text-completed`; Dec 3), regular label; not started = faint bar, dotted icon, soft label, regular (Dec 3: completed and not started share one weight).
+States (S3, Nov 24): in progress = the one solid white bar (`--color-border-selected`), white icon, Label/M/medium; completed = check, bar and label at white 75% (`--color-icon-completed`, bar `--color-border-completed`, label `--color-text-completed`; Dec 3), regular label; not started = faint bar, dotted icon and label both soft grey (`--color-icon-soft` / `--color-text-soft`, solid), regular (Dec 3: completed and not started share one weight).
 
 ### breadcrumb-atom · `Breadcrumb`
 Use: One crumb; building block.
