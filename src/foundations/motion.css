@@ -5,21 +5,25 @@
    changes · 300 the tooltip's pointer wait. Closing is one step faster than opening (except push panels, 200 both ways).
    Curves by purpose: standard (on-screen changes) · enter (opening) · exit (closing) · linear (loops).
    Distances: 2 = the small drop or rise of anything opening · 16 = arrivals (snackbars, notifications, from the end side).
-   Loops: spin 1600 (the dotted loader) · pulse 1600 (skeletons) · blink 1000 (the Cooper caret). Never animates: the focus ring, numbers and chart data, page changes.
+   Loops: spin 1600 (one round of the loader; it no longer rotates, Dec 3) · pulse 1600 (skeletons) · blink 1000 (the Cooper caret). Never animates: the focus ring, numbers and chart data, page changes.
    ========================================================================== */
 :root{
   --motion-duration-0:0ms;--motion-duration-50:50ms;--motion-duration-100:100ms;--motion-duration-200:200ms;--motion-duration-300:300ms;
   --motion-ease-standard:cubic-bezier(0.4, 0, 0.2, 1);--motion-ease-enter:cubic-bezier(0, 0, 0.2, 1);--motion-ease-exit:cubic-bezier(0.4, 0, 1, 1);--motion-ease-linear:linear;
   --motion-distance-2:2px;--motion-distance-16:16px;
-  --motion-loop-spin:1600ms; /* Dec 3: 1.6 s a turn (was 1.4 s, Nov 24; 1 s felt fast) */ --motion-loop-pulse:1600ms;
+  --motion-loop-spin:1600ms; /* Dec 3: 1.6 s a round (was 1.4 s, Nov 24; 1 s felt fast) */ --motion-loop-pulse:1600ms;
+  /* The loader's resting lines (Dec 3): 35% of the icon colour, dash 1.75 of the 16 grid; the moving line is full colour, dash 2.5 */
+  --motion-loop-spin-rest:0.35;--motion-loop-spin-dash-rest:1.75;--motion-loop-spin-dash-long:2.5;
   --motion-loop-blink:1000ms; /* the Cooper text caret: 1 s a blink, as before the loader slowed (no longer tied to the spinner) */
 }
 /* The end side for arrivals and drawers: +1 in LTR, -1 in RTL */
 :root{--motion-end:1}
 [dir="rtl"]{--motion-end:-1}
 
-/* Shared keyframes: one spinner, one skeleton pulse (L1), the Cooper text shimmer ("Cooper is thinking"); no copies in components */
-@keyframes ifs-spin{to{transform:rotate(360deg)}}
+/* Shared keyframes: one loader, one skeleton pulse (L1), the Cooper text shimmer ("Cooper is thinking"); no copies in components */
+/* the loader: a line grows and brightens over 1/8 of a round, then fades back over the next 4/8 (a short echo) */
+@keyframes ifs-loader{0%{stroke-dasharray:var(--motion-loop-spin-dash-rest) 20;opacity:var(--motion-loop-spin-rest)}
+  12.5%{stroke-dasharray:var(--motion-loop-spin-dash-long) 20;opacity:1}62.5%,100%{stroke-dasharray:var(--motion-loop-spin-dash-rest) 20;opacity:var(--motion-loop-spin-rest)}}
 @keyframes ifs-pulse{50%{opacity:0.5}}
 @keyframes ifs-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 @keyframes ifs-fade{from{opacity:0}}
@@ -64,7 +68,7 @@
 
 /* Reduced motion (M4): one rule for the whole system. Movement snaps or fades (the 2 and 16 distances go to 0, drawers and the Cooper
    chat fade instead of sliding or growing, the switch knob, progress bar, a moved chart card and widths change at once; the chevron turn joins
-   the list below when it is built); colour and opacity fades stay; loops stop except the spinner, which slows to 3 x spin. Components need no rule of their own.
+   the list below when it is built); colour and opacity fades stay; loops stop except the loader, which slows to 3 x its round (the only sign that work is happening). Components need no rule of their own.
    The lists name the real classes (audit Nov 30), so a class that only contains "switch" or "progress" is not caught. */
 @media (prefers-reduced-motion:reduce){
   :root{--motion-distance-2:0px;--motion-distance-16:0px}
@@ -73,7 +77,7 @@
   .ifs-app-shell__panel--push,.ifs-app-shell__panel--push.is-leaving{animation:none!important}
   .ifs-floating-bar--floating{animation-name:ifs-fade!important} /* its keyframes also centre it, so a fade with the transform kept */
   .ifs-sk,[class*="--loading"],.ifs-cooper-msg__cursor,.ifs-cooper-progress__text{animation:none!important} /* skeletons stop pulsing (the shapes stay), the caret stops blinking, the Cooper "thinking" shimmer stops */
-  .ifs-spin{animation-duration:calc(3 * var(--motion-loop-spin))!important} /* the one loader (_core.css) */
+  .ifs-loader line{animation-duration:calc(3 * var(--motion-loop-spin))!important;animation-delay:calc(3 * var(--motion-loop-spin) * (var(--ifs-loader-i) / 8 - 1))!important} /* the one loader (_core.css) */
   .ifs-cursor--placed,.wb-ghost--back,.ifs-switch__knob,.ifs-progress__bar,.ifs-dv-card--movable{transition-property:background-color,color,opacity,border-color!important}
   *,*::before,*::after{scroll-behavior:auto!important}
 }

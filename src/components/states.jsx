@@ -12,10 +12,10 @@ function useStatesControlled(value, defaultValue, onChange) {
 }
 
 // Media disc used by the empty state and the spinner (Figma layer "avatarBase", 40px).
-function StateMedia({ icon, tone = 'neutral', spin, className }) {
+function StateMedia({ icon, tone = 'neutral', className }) {
   return (
     <span aria-hidden="true" className={IFS.cx('ifs-state-media', tone !== 'neutral' && `ifs-state-media--${tone}`, className)}>
-      <IFS.Icon name={icon} size={16} className={spin ? 'ifs-spin' : undefined} />
+      <IFS.Icon name={icon} size={16} />
     </span>
   );
 }
@@ -78,7 +78,7 @@ function EmptyState({ cause = 'first-run', size = 'section', heading, body, icon
 function Spinner({ text = 'Loading…', showText = true, announce = true, className, ...rest }) {
   return (
     <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} className={IFS.cx('ifs-spinner', className)} {...rest}>
-      <StateMedia icon="system-loader" spin />
+      <StateMedia icon="system-loader" />
       {showText ? <span className="ifs-spinner__text">{text}</span> : <span className="ifs-sr-only">{text}</span>}
     </div>
   );
@@ -88,7 +88,7 @@ function Spinner({ text = 'Loading…', showText = true, announce = true, classN
 function LoadingMore({ children = 'Loading more…', className, ...rest }) {
   return (
     <div role="status" aria-live="polite" className={IFS.cx('ifs-loading-more', className)} {...rest}>
-      <IFS.Icon name="system-loader" size={16} className="ifs-spin" />
+      <IFS.Icon name="system-loader" size={16} />
       <span>{children}</span>
     </div>
   );

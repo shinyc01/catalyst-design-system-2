@@ -6,8 +6,8 @@
 .ifs-icon__fill--warning{fill:var(--color-icon-warning)}
 .ifs-icon__fill--success{fill:var(--color-icon-success)}
 .ifs-icon__fill--accent-purple{fill:var(--color-icon-accent-purple)}
-/* The loader (S2, Nov 24): one loader for the whole kit, the dotted system-loader. Icon gives system-loader the .ifs-spin class (states.css):
-   ifs-spin on --motion-loop-spin (1.6 s), linear; reduced motion slows it (M4). */
+/* The loader (S2, Nov 24; look Dec 3): one loader for the whole kit, system-loader. Icon draws it as eight still lines; one at a time grows
+   outward and brightens, with a short echo, one round per --motion-loop-spin (1.6 s), linear (states.css). Reduced motion slows it to 3 x (M4). */
 /* RTL: directional icons flip. The scale property (not transform) so it stacks with carets a component already rotates
    (e.g. .ifs-table__group-caret, the approval panel toggle). */
 [dir="rtl"] .ifs-icon--mirror{scale:-1 1}

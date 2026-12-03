@@ -28,7 +28,9 @@
 .ifs-empty__actions{display:flex;justify-content:center;gap:var(--space-200);width:100%;box-sizing:border-box;margin-top:calc(var(--space-section) - var(--space-inset)) /* buttons are their own group: section spacing above them (40 / 32 / 24) */}
 
 /* ---------- Loading indicators ---------- */
-.ifs-spin{animation:ifs-spin var(--motion-loop-spin) var(--motion-ease-linear) infinite}
+/* The loader (Dec 3): Icon draws system-loader as eight lines (_core.jsx). Each runs the same loop, started 1/8 of a round after the one before. */
+.ifs-loader line{stroke:currentColor;stroke-linecap:round;stroke-dasharray:var(--motion-loop-spin-dash-rest) 20;opacity:var(--motion-loop-spin-rest);
+  animation:ifs-loader var(--motion-loop-spin) var(--motion-ease-linear) infinite;animation-delay:calc(var(--motion-loop-spin) * (var(--ifs-loader-i) / 8 - 1))}
 
 .ifs-spinner{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-stack)}
 .ifs-spinner__text{color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}

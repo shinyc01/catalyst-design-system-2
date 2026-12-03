@@ -504,6 +504,9 @@
 --motion-distance-16: 16px | prefers-reduced-motion:reduce: 0px
 --motion-loop-spin: 1600ms
 --motion-loop-pulse: 1600ms
+--motion-loop-spin-rest: 0.35
+--motion-loop-spin-dash-rest: 1.75
+--motion-loop-spin-dash-long: 2.5
 --motion-loop-blink: 1000ms
 --motion-end: 1 | rtl: -1
 --palette-core-0: #000000

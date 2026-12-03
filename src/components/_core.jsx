@@ -28,8 +28,27 @@ const uniqueIds = (svg, uid) => (svg.includes('id="') ? svg
   .replace(/url\(#([^)]+)\)/g, (m, id) => `url(#${id}-${uid})`)
   .replace(/(xlink:)?href="#([^"]+)"/g, (m, x, id) => `${x || ''}href="#${id}-${uid}"`) : svg);
 
+// The loader (Dec 3, owner): eight still lines round a centre; one at a time grows outward and turns full colour, then fades back
+// over the next four, moving clockwise, so it reads as turning without rotating. One round = --motion-loop-spin. Drawn on a 16 grid
+// at every size: lines from radius 3.5 to 5.25 at rest, out to 6 when long (the dash animates, states.css / motion.css).
+const LOADER_LINES = Array.from({ length: 8 }, (_, i) => {
+  const a = i * Math.PI / 4, s = Math.sin(a), c = Math.cos(a), r = n => Math.round(n * 1000) / 1000;
+  return { x1: r(8 + 3.5 * s), y1: r(8 - 3.5 * c), x2: r(8 + 6 * s), y2: r(8 - 6 * c), i };
+});
+function Loader({ size, className, style, title }) {
+  const dim = `${size / 16}rem`;
+  return (
+    <svg className={cx('ifs-icon', 'ifs-loader', className)} width={size} height={size} viewBox="0 0 16 16" fill="none"
+      strokeWidth={size <= 12 ? 1.6 : 1.5} aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} style={{ width: dim, height: dim, ...style }}>
+      {title && <title>{title}</title>}
+      {LOADER_LINES.map(l => <line key={l.i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} style={{ '--ifs-loader-i': l.i }} />)}
+    </svg>
+  );
+}
+
 function Icon({ name, size = 16, variant, className, style, title }) {
   const uid = React.useMemo(() => `i${++iconUid}`, []);
+  if (name === 'system-loader') return <Loader size={size} className={className} style={style} title={title} />;
   const set = (window.IFS_ICONS || {})[name];
   if (!set) {
     console.warn(`[IFS] Unknown icon "${name}"`);
@@ -43,7 +62,7 @@ function Icon({ name, size = 16, variant, className, style, title }) {
   // In rem (size / 16), so they still follow the user's default text size, like the text beside them.
   const dim = `${size / 16}rem`;
   return (
-    <svg className={cx('ifs-icon', MIRRORED_ICONS.has(name) && 'ifs-icon--mirror', name === 'system-loader' && 'ifs-spin', className)} width={size} height={size} viewBox={vb} fill="none"
+    <svg className={cx('ifs-icon', MIRRORED_ICONS.has(name) && 'ifs-icon--mirror', className)} width={size} height={size} viewBox={vb} fill="none"
       aria-hidden={title ? undefined : true} role={title ? 'img' : undefined} style={{ width: dim, height: dim, ...style }}
       dangerouslySetInnerHTML={{ __html: (title ? `<title>${title}</title>` : '') + svg }} />
   );
