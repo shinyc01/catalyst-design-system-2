@@ -56,7 +56,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 Family note: `button` and `icon-button` have no atom/molecule split. `circular-button-molecule` is a building block of `circular-button-organism`. Icon-button presets (`-notification`, `-comment`, `-arrow`, `-filter`) are ready-made icon buttons with an indicator dot.
 
 ### button · `Button`
-Use: Every action and every navigation move (rule 14.1). Types and sizes: rule 14.2; icon sizes: rule 6.1. `loading` while its action runs: the dotted loader replaces the left icon, `aria-busy`, not clickable, label stays (rule 7.1). `href`: a move renders as a link (`<a href>`) with the Ghost look by default (rule 14.1). `disabled` + `disabledReason`: focusable, the reason in a tooltip and always as the button's screen-reader description; a permanent reason (a permission) also as visible text near the button (rule 9.10).
+Use: Every action and every navigation move (rule 14.1). Types and sizes: rule 14.2; icon sizes: rule 6.1. `loading` while its action runs: the loader replaces the left icon, `aria-busy`, not clickable, label stays (rule 7.1). `href`: a move renders as a link (`<a href>`) with the Ghost look by default (rule 14.1). `disabled` + `disabledReason`: focusable, the reason in a tooltip and always as the button's screen-reader description; a permanent reason (a permission) also as visible text near the button (rule 9.10).
 Don't: Links inside user-authored content or to external resources — those stay links.
 
 ### icon-button · `IconButton`
