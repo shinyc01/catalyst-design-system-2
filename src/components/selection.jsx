@@ -191,7 +191,7 @@ function scrollActive(listRef, active) {
 
 // Base for Select and MultiSelect.
 function SelectBase({ multi, options = [], value, defaultValue, onChange, open, defaultOpen = false, onOpenChange,
-  size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, disabled, required, maxTags = 5,
+  size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, disabled, readOnly, required, maxTags = 5,
   listPosition = 'down', listTitle, listSize = 's', state, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
   const opts = useMemo(() => options.map(norm), [options]);
   const [val, setVal] = useControlled(value, defaultValue !== undefined ? defaultValue : (multi ? [] : null), onChange);
@@ -199,7 +199,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   const isSelected = o => values.includes(o.value);
   const listId = useUid('ifs-select-list');
   const rootRef = useRef(null), trigRef = useRef(null), listRef = useRef(null), floatRef = useRef(null);
-  const dd = useDropdown({ open, defaultOpen, onOpenChange, disabled, opts,
+  const dd = useDropdown({ open, defaultOpen, onOpenChange, disabled: disabled || readOnly, opts,
     firstIndex: () => { const i = opts.findIndex(o => !o.action && isSelected(o) && !o.disabled); return i >= 0 ? i : opts.findIndex(o => !o.disabled); } });
   useOutside(dd.isOpen, [rootRef, floatRef], () => dd.setOpen(false));
   scrollActive(listRef, dd.active);
@@ -211,7 +211,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   };
   const clear = () => setVal(multi ? [] : null);
   const onKeyDown = e => {
-    if (disabled) return;
+    if (disabled || readOnly) return;
     const k = e.key;
     if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.setActive(dd.move(dd.active, k === 'ArrowDown' ? 1 : -1)); }
     else if ((k === 'Home' || k === 'End') && dd.isOpen) { e.preventDefault(); dd.setActive(dd.move(-1, k === 'Home' ? 1 : -1)); }
@@ -234,10 +234,10 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
     <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} placeholder={placeholder /* rule 8.46: empty shows nothing; the label says what to pick */}
         filled={filled} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error} disabled={disabled} required={required}
-        clearable={clearable} onClear={clear} state={state} triggerRef={trigRef}
-        role="combobox" aria-haspopup="listbox" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined} aria-invalid={error ? true : undefined} aria-required={required || undefined}
+        clearable={clearable && !readOnly} onClear={clear} state={state} triggerRef={trigRef}
+        role="combobox" aria-haspopup="listbox" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined} aria-invalid={error ? true : undefined} aria-required={required || undefined} aria-readonly={readOnly || undefined}
         {...fld.aria} aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
-        onClick={() => { if (!disabled) dd.isOpen ? dd.setOpen(false) : dd.open(); }} onKeyDown={onKeyDown} {...rest}>
+        onClick={() => { if (!disabled && !readOnly) dd.isOpen ? dd.setOpen(false) : dd.open(); }} onKeyDown={onKeyDown} {...rest}>
         {content}
       </Trigger>
       {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition}>
@@ -254,7 +254,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
 // size s|m|l|xl, label (m / l: drawn above the field and names it, with the * when required; xl: prefix; s: text, audit final H1),
 // description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it, and shows at s too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
 // iconLeft, clearable (Figma show-remove-select, default true), loading, error (true, or a string shown under the field), required (rule 14.4: * after the visible label + aria-required),
-// disabled, listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
+// disabled, readOnly (locked with its normal look, e.g. while a form saves; Dec 3), listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
 function Select(props) { return <SelectBase {...props} multi={false} />; }
 
 // Figma: multiple-select-organism (3273:33904) = multiple-select-atom (3200:7897) + multiple-select-list-molecule (3273:33695)

@@ -419,7 +419,7 @@ const EXTRAS_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // primaryAction = { label } (submit; pass the verb + object, rule 8.10: "Send for approval", "Create scenario"; no "Submit" default, the label falls back to "Save"), secondaryAction = { label, onClick }, footer (node replacing the actions),
 // onSubmit(values, event) — only called when everything is valid, validate(values) → { name: message } (extra form checks),
 // error (form-level message, e.g. rejected credentials), loading (field skeletons, actions disabled),
-// submitting (primary spinner, form locked), size of fields (l|m, default l), className, style.
+// submitting (primary spinner; the fields lock read-only and keep their look, no dimming: Dec 3), size of fields (l|m, default l), className, style.
 function FormCard({ title, description, action, divider, fields = [], children, values, defaultValues, onValuesChange,
   primaryAction = { label: 'Save' }, secondaryAction, footer, onSubmit, validate, error, loading, submitting, fieldSize = 'l',
   className, style, ...rest }) {
@@ -474,7 +474,7 @@ function FormCard({ title, description, action, divider, fields = [], children, 
     if (f.type === 'phone') return <PhoneField {...common} value={v} onChange={x => setField(f.name, x)} />;
     // A select draws the same title row as TextField (label + required marker) and shows its error string under it (audit final T3-2 / H1)
     if (f.type === 'select') return <IFS.Select options={f.options || []} label={f.label} placeholder={f.placeholder} size={fieldSize === 'l' ? 'l' : 'm'}
-      error={common.error} description={common.description} disabled={f.disabled || submitting} required={common.required} value={v} onChange={x => setField(f.name, x)} />;
+      error={common.error} description={common.description} disabled={f.disabled} readOnly={submitting || undefined} required={common.required} value={v} onChange={x => setField(f.name, x)} />;
     return <IFS.TextField {...common} type={f.type === 'email' || f.type === 'password' ? f.type : 'text'} value={v} onChange={x => setField(f.name, x)} />;
   };
   const anyRequired = fields.some(f => f.required !== false);

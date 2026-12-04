@@ -176,8 +176,7 @@
 .ifs-form-card__header + .ifs-form-card__body{padding-top:var(--space-inset-l)}
 .ifs-form-card > .ifs-form-card__body:first-child{padding-top:var(--space-inset-l)}
 .ifs-form-card__body.is-submitting{pointer-events:none}
-/* While submitting only the controls lock and dim; labels, markers and descriptions keep their colour (audit final L2) */
-.ifs-form-card__body.is-submitting :is(.ifs-field__control,.ifs-select__field){opacity:.6}
+/* While submitting the fields lock (text fields and selects read-only) and keep their normal look; the primary button's loader is the saving signal (owner, Dec 3: no dimming, the common convention) */
 .ifs-form-card__body fieldset{display:contents}
 .ifs-form-card__skeleton{display:flex;flex-direction:column;gap:var(--space-200)}
 .ifs-form-card__message{flex:none;margin:0 var(--space-inset-l) var(--space-stack)}

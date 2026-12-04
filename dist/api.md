@@ -1101,7 +1101,7 @@ children (extra body content after the fields), values / defaultValues / onValue
 primaryAction = { label } (submit; pass the verb + object, rule 8.10: "Send for approval", "Create scenario"; no "Submit" default, the label falls back to "Save"), secondaryAction = { label, onClick }, footer (node replacing the actions),
 onSubmit(values, event) — only called when everything is valid, validate(values) → { name: message } (extra form checks),
 error (form-level message, e.g. rejected credentials), loading (field skeletons, actions disabled),
-submitting (primary spinner, form locked), size of fields (l|m, default l), className, style.
+submitting (primary spinner; the fields lock read-only and keep their look, no dimming: Dec 3), size of fields (l|m, default l), className, style.
 `function FormCard({ title, description, action, divider, fields = [], children, values, defaultValues, onValuesChange, primaryAction = { label: 'Save' }, secondaryAction, footer, onSubmit, validate, error, loading, submitting, fieldSize = 'l', className, style, ...rest })`
 
 ### IconPicker
@@ -2590,7 +2590,7 @@ command row such as "Remove" (danger = red) that runs onClick and closes without
 size s|m|l|xl, label (m / l: drawn above the field and names it, with the * when required; xl: prefix; s: text, audit final H1),
 description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it, and shows at s too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
 iconLeft, clearable (Figma show-remove-select, default true), loading, error (true, or a string shown under the field), required (rule 14.4: * after the visible label + aria-required),
-disabled, listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
+disabled, readOnly (locked with its normal look, e.g. while a form saves; Dec 3), listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
 `function Select(props) { return <SelectBase {...props} multi={false} />; }`
 
 ### MultiSelect
