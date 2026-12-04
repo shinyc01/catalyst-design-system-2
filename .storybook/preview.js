@@ -43,7 +43,7 @@ export default {
   decorators: [withDensity, withDirection],
   parameters: {
     layout: 'padded',
-    backgrounds: { default: 'page', values: [{ name: 'page', value: '#000000' }] },
+    backgrounds: { default: 'page', values: [{ name: 'page', value: 'var(--color-surface-primary)' }] }, // the page role (#0f0f0f since Dec 3), so every story sits on the real page
     docs: { theme: themes.dark },
     controls: { expanded: true },
     options: { storySort: { order: ['Introduction', 'Review queue', 'Foundations', ['Colour', 'Typography', 'Spacing', 'Sizes', 'Layout', 'Shape and effects'], 'Action', 'Action & Input Extras', 'Inputs & Forms', 'Selection', 'Navigation', 'Surfaces & Feedback', 'Content States & Cooper', 'Data Display', 'Activity & Collaboration', 'Data Visualisation', 'Map & Canvas', 'More components', 'Pattern helpers', 'Examples'] } },
