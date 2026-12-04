@@ -32,9 +32,9 @@
 .ifs-ivi__axis span{margin-top:calc(-1 * var(--space-200));margin-bottom:calc(-1 * var(--space-200))} /* centre each tick label on its grid line */
 .ifs-ivi__plot-col{display:flex;flex-direction:column;gap:var(--space-stack);flex:1 1 auto;min-width:0;padding-top:var(--space-150)}
 .ifs-ivi__plot{position:relative;height:200px}
-.ifs-ivi__lines{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;opacity:.5}
-.ifs-ivi__line{height:var(--border-width-default);background:repeating-linear-gradient(to right,var(--color-border) 0 3px,transparent 3px 8px)} /* Figma dash 3/5 */ /* ltr: dash pattern */
-.ifs-ivi__line:last-child{background:var(--color-border)}
+.ifs-ivi__lines{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}
+.ifs-ivi__line{height:var(--border-width-default);background:var(--color-border)} /* gridlines: solid 1 px --color-border, like every chart (rule 10, decided Nov 24; Dec 3: was dashed at 50%) */
+.ifs-ivi__line:last-child{background:var(--color-border-strong)} /* the zero line (rule 10) */
 .ifs-ivi__bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:var(--space-50);padding:0 var(--space-100)}
 .ifs-ivi__bars > .ifs-tooltip-anchor{display:flex;align-items:flex-end;flex:1 1 0;min-width:0;height:100%}
 .ifs-ivi__item{display:flex;flex-direction:column;justify-content:flex-end;flex:1 1 0;min-width:0;height:192px;padding:var(--space-50);cursor:default}

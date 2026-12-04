@@ -245,8 +245,8 @@
 .ifs-sankey__band--on{opacity:.5}
 .ifs-sankey__band--off{opacity:.08}
 .ifs-sankey__node,.ifs-sankey__summary,.ifs-sankey__source{position:absolute}
-.ifs-sankey__node{transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
-.ifs-sankey__node--off{opacity:.4}
+.ifs-sankey__node{transition:filter var(--motion-duration-50) var(--motion-ease-standard)}
+.ifs-sankey__node--off{filter:var(--color-data-viz-dim-filter)} /* Dec 3 (owner): darkens like every other chart (rule 10, D5), never transparent; was opacity .4 */
 .ifs-sankey__source{display:flex;align-items:center;cursor:default}
 .ifs-sankey__source-bar{display:flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:100%;background:var(--sankey-accent);
   color:var(--sankey-ink,var(--color-text-on-solid)) /* rule 10.8: black text from step 3 (violet 4), white on teal slot 7 */;font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking) /* Body/S/regular */;text-align:center}
@@ -307,3 +307,4 @@
 /* G2 map pins, option B (Nov 25): warning keeps its fill with a black glyph; neutral and danger take darker fills (above) so white glyphs pass 4.5:1.
    Success takes the black glyph too (Nov 26 audit H7: white on green is 2.48:1) */
 .ifs-map-pin--warning .ifs-icon,.ifs-map-pin--success .ifs-icon{color:var(--color-icon-inverse)}
+@media (forced-colors:active){.ifs-sankey__node--off{filter:none;opacity:.4}} /* High Contrast: filters do not show on system colours, so it fades, as the other charts do (charts.css) */
