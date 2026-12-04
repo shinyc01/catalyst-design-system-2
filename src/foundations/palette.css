@@ -197,15 +197,20 @@
 --palette-cooper-900:#28180d;
 --palette-cooper-950:#140c07;
 /* neutral/lavender: LIGHT MODE ONLY (owner Dec 4). Dark never uses lavender; Dark neutrals are the core greys.
-   Balanced Dec 4 (owner): one hue (OKLCH 291), each step's lightness kept, colour rising evenly; 50, 100, 200, 350, 400 retuned (350 was nearly grey). */
---palette-lavender-25:#fcfbff;
+   Even ramp (owner Dec 4): 50 to 900 like the brand scales, one hue (OKLCH 291), lightness evenly spaced (about 0.09 per step from 300,
+   finer at the light end). Replaces the uneven 25 / 50 / 100 / 200 / 350 / 400 / 500 / 700 (+ 200 at 60 %); 50 and 100 (the only steps
+   in use: Light raised hover and page) keep their values. */
 --palette-lavender-50:#f7f6fc;
 --palette-lavender-100:#f2f2f9;
---palette-lavender-200:#d7d4ea;
---palette-lavender-200-alpha-60:rgba(215,212,234,0.6);
---palette-lavender-400:#9996af;
---palette-lavender-500:#625f78;
---palette-lavender-700:#45425a;
+--palette-lavender-150:#e9e8f3;
+--palette-lavender-200:#dedcec;
+--palette-lavender-300:#c7c4da;
+--palette-lavender-400:#aaa7c0;
+--palette-lavender-500:#8d8aa5;
+--palette-lavender-600:#716e89;
+--palette-lavender-700:#58546e;
+--palette-lavender-800:#403c53;
+--palette-lavender-900:#292638;
 /* neutral/rose */
 --palette-rose-50:#fff2fe;
 --palette-rose-100:#f3d1f2;
@@ -392,8 +397,6 @@
 --palette-core-120:#1f1f1f;
 --palette-core-330-alpha-40:rgba(84,84,84,0.4);
 --palette-core-400-alpha-20:rgba(102,102,102,0.2);
-/* neutral/lavender: LIGHT MODE ONLY (owner Dec 4); Dark no longer uses lavender 350 (the drag handle is the soft icon grey). */
---palette-lavender-350:#9f9cb4;
 /* neutral/slate (map pin labels and pin shadow) */
 --palette-slate-700:#2d3238;
 --palette-slate-950-alpha-20:rgba(10,14,21,0.2);
