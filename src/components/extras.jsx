@@ -252,7 +252,7 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
   React.useEffect(() => { if (open && list.current) { const el = list.current.children[active]; el && el.scrollIntoView({ block: 'nearest' }); } }, [open, active]);
   const emit = (digits, cc, e) => setVal(extrasFormat(digits, cc.mask), { country: cc.code, digits, e164: digits ? cc.dial + digits : '' }, e);
   const pick = (x, e) => { setCode(x.code); setOpen(false); emit(String(val || '').replace(/\D/g, ''), x, e); btn.current && btn.current.focus(); };
-  const openList = () => { setActive(Math.max(0, countries.indexOf(c))); setOpen(true); };
+  const openList = () => { if (rest.readOnly) return; /* read-only (a FormCard saving): the country stays as it is */ setActive(Math.max(0, countries.indexOf(c))); setOpen(true); };
   const onBtnKey = e => {
     if (!open) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openList(); } return; }
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive(a => Math.min(countries.length - 1, a + 1)); }
