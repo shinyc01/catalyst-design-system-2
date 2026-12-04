@@ -28,8 +28,8 @@
 --color-surface-canvas:var(--palette-white-alpha-5);
 --color-surface-page:var(--palette-core-60);
 --color-surface-raised:var(--palette-white-alpha-5);
---color-surface-raised-hover:var(--palette-white-alpha-9); /* Dec 3: was 15, so the hovered card stays the lightest surface text sits on (#2f2f2f on the #0f0f0f page) */
---color-surface-raised-pressed:var(--palette-white-alpha-7); /* Dec 3: was 10; stays under hover (9) */
+--color-surface-raised-hover:var(--palette-white-alpha-8); /* Dec 3 (owner, Y): was 15; 8 keeps the hovered card in a card the lightest surface text sits on (#2d2d2d), and matches the common hover state layer (Material 3, Atlassian) */
+--color-surface-raised-pressed:var(--palette-white-alpha-5); /* Dec 3 (owner, Y): was 10; under hover (8), the same as the card at rest */
 --color-surface-row:var(--palette-white-alpha-5); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
@@ -41,7 +41,7 @@
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */
 --color-text-focus:var(--palette-info-300);
---color-text-accent-purple:var(--palette-purple-350); /* Dec 3: purple 350 #9f8bf9, 4.67 on a hovered card in a card (purple 450 #9580f8 was 4.16; C4: #8366f7 was 3.56); a code-only step (new for Figma) */
+--color-text-accent-purple:var(--palette-purple-400); /* Dec 3 (owner, Y): purple 400 #9c85f9, 4.66 on a hovered card in a card (purple 450 was 4.39 there; C4: #8366f7 was 3.56) */
 --color-text-inverse:var(--palette-core-0); /* the label on light fills: the primary button, light chart slots, light chips (not reserved: read across the kit; TD-5, Dec 1) */
 --color-text-soft-inverse:var(--palette-core-300); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-text-softer-inverse:var(--palette-core-550); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
@@ -150,11 +150,10 @@
 /* One state pattern (decided Nov 26, 2.0.7; rule 7.1): every interactive component on the neutral fills keeps only its own rest fill and
    takes its hover, pressed and current fills from these four. White-fill controls (primary, chip and switch on, checkbox, radio) keep the
    white ladder 100 → 75 → 60; disabled fills are unchanged. */
---color-state-hover:var(--palette-white-alpha-9); /* hover, every family (Dec 3: was 15, so a hovered row stays under the lightest surface text is measured on) */
---color-state-hover-filled:var(--palette-white-alpha-15); /* Dec 3: hover when the rest fill is 10 (secondary button, switch off, prompt, user card, node card, collaborator badge), so hover still steps up */
---color-state-strong-hover:var(--palette-white-alpha-20); /* hover when the rest fill is already 15 */
+--color-state-hover:var(--palette-white-alpha-8); /* hover, every family (Dec 3, owner Y: was 15; 8 is the common hover state layer: Material 3, Atlassian) */
+--color-state-strong-hover:var(--palette-white-alpha-20); /* hover when the rest fill is already 10 or 15 (Dec 3: 10 added, since hover is 8), so hover still steps up */
 --color-state-pressed:var(--palette-white-alpha-5); /* pressed, always */
---color-state-selected:var(--palette-white-alpha-7); /* Dec 3: was 10, kept under hover (9) */ /* selected / current (nav item, header item, nav-tree row, selected segment), with a white label */
+--color-state-selected:var(--palette-white-alpha-5); /* Dec 3 (owner, Y): was 10; under hover (8), the same fill as pressed; the white label is its second cue */
 --color-background-info-soft:var(--palette-info-500-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-info:var(--palette-info-500-alpha-25); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-accent-purple-soft:var(--palette-purple-500-alpha-10);

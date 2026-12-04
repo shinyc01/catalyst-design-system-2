@@ -120,7 +120,7 @@
   border-radius:var(--radius-control);background:var(--box-fill);box-shadow:var(--box-ring),inset 0 0 0 var(--border-width-default) var(--box-border);
   color:var(--color-icon-inverse);transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
-.ifs-check:hover,.ifs-check[data-state=hover]{background:var(--color-state-hover)} /* rule 7.1: hover 9 (T4-12) */
+.ifs-check:hover,.ifs-check[data-state=hover]{background:var(--color-state-hover)} /* rule 7.1: hover 8 (T4-12) */
 .ifs-check--bare:hover,.ifs-check--bare[data-state=hover]{background:none}
 /* Checkbox: off = border only, on/indeterminate = solid fill + icon */
 .ifs-checkbox:hover .ifs-check__box,.ifs-checkbox[data-state=hover] .ifs-check__box{--box-border:var(--color-border-control-hover)}
@@ -170,7 +170,7 @@
 .ifs-switch--s{width:var(--size-22);height:var(--size-12)}
 .ifs-switch--s .ifs-switch__knob{inset-inline-start:0.1875rem;width:0.4375rem;height:0.4375rem}
 .ifs-switch:not([aria-checked=true]){--border:var(--color-border-strong)} /* G2 (Nov 25): off = 40% track edge (was soft) */
-.ifs-switch:hover,.ifs-switch[data-state=hover],.ifs-switch-row:hover .ifs-switch{--fill:var(--color-state-hover-filled) /* rest 10 */;--border:var(--color-border-control) /* G2: hover 60 */}
+.ifs-switch:hover,.ifs-switch[data-state=hover],.ifs-switch-row:hover .ifs-switch{--fill:var(--color-state-strong-hover) /* rest 10 */;--border:var(--color-border-control) /* G2: hover 60 */}
 .ifs-switch:active,.ifs-switch[data-state=pressed]{--fill:var(--color-state-pressed);--border:var(--color-border-soft)}
 .ifs-switch[aria-checked=true]{--fill:var(--color-background-neutral-stronger);--border:transparent;--knob:var(--color-icon-inverse)}
 .ifs-switch[aria-checked=true] .ifs-switch__knob{inset-inline-start:1.4375rem;width:var(--size-18);height:var(--size-18)}

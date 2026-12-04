@@ -132,7 +132,7 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-cooper-option{all:unset;box-sizing:border-box;display:block;width:100%;padding:var(--space-250) var(--space-200);border-radius:var(--radius-control);
   background:var(--color-surface-secondary);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);cursor:pointer}
 .ifs-cooper-option:hover{background:var(--color-state-hover)}
-.ifs-cooper-option:active{background:var(--color-state-pressed)} /* rule 7.1: hover 9, pressed 5 */
+.ifs-cooper-option:active{background:var(--color-state-pressed)} /* rule 7.1: hover 8, pressed 5 */
 .ifs-cooper-option:focus-visible{box-shadow:var(--focus-ring)}
 
 /* ---------- chat-collapsed-bar-organism (inline quick mode) ---------- */
@@ -204,7 +204,7 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* folder-item / chat-history-card / chat-reminder-card / search-chat-history-card share the row look */
 .ifs-hrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:var(--space-150);width:100%;min-height:var(--size-32);padding:var(--space-100) var(--space-200);
   border-radius:var(--radius-control);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft);cursor:pointer;position:relative}
-.ifs-hrow--active,.ifs-hrow--selected{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 7, hover 9, pressed 5 */
+.ifs-hrow--active,.ifs-hrow--selected{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 5, hover 8, pressed 5 */
 .ifs-hrow:hover,.ifs-hrow[data-state=hover]{background-color:var(--color-state-hover);color:var(--color-text)}
 .ifs-hrow:active{background-color:var(--color-state-pressed)}
 /* Q1 (Nov 30; final check A11Y H5 and M-13): the current and the selected history row get the second cue, the start-edge line of the nav item
