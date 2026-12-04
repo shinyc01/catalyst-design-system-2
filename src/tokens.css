@@ -35,7 +35,7 @@
 --color-text:var(--palette-core-1000);
 --color-text-soft:var(--palette-core-750);
 --color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.27 on menus (the level 2 glass over the #0f0f0f page, SP6; 5.04 on the old grey 600), 4.82 on a hovered card in a card (Dec 3) (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
---color-text-disabled:var(--palette-core-300);
+--color-text-disabled:var(--palette-core-400); /* owner Dec 4: one step lighter (was core 300, too faint) */
 --color-text-completed:var(--palette-core-750); /* Dec 3 (owner): a completed stepper label, the same solid grey as its check (--color-icon-completed); 11.9:1 on the page */
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.51 on a card with the input fill; 3.87 on a card in a card since the #0f0f0f page, Dec 3 audit: decision F1); hover surfaces (a hovered card or row,
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
@@ -58,7 +58,7 @@
 --color-icon:var(--palette-core-1000);
 --color-icon-soft:var(--palette-core-750);
 --color-icon-softer:var(--palette-core-550);
---color-icon-disabled:var(--palette-core-300);
+--color-icon-disabled:var(--palette-core-400); /* owner Dec 4: matches the disabled text (was core 300) */
 --color-icon-focus:var(--palette-info-300);
 --color-icon-accent-purple:var(--palette-purple-500);
 --color-icon-inverse:var(--palette-core-0); /* the icon on light fills: the primary button, checked boxes (not reserved: read across the kit; TD-5, Dec 1) */
@@ -93,7 +93,7 @@
 --color-border-accent-blue:var(--palette-info-500); /* reserved (Figma role): not read by the kit yet (final check TK-27); Nov 30: was the held --border-blue */
 --color-border-selected:var(--palette-core-1000);
 --color-border-transparent:var(--palette-white-alpha-0);
---color-border-softer:var(--palette-core-150); /* Dec 3 (owner, rule 1.4): solid, B: today's 5% look on a card (disabled edges) (was white 5) */
+--color-border-softer:var(--palette-core-200); /* owner Dec 4: the same as the soft line (core 150 was too faint to see); was core 150 */
 --color-border-input:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, the base edge step #4d4d4d (was white 10): the edge sits on the field's own fill, so the soft step vanished on a card (1.02); base gives 1.30 to 1.77 against the fill */
 --color-border-input-hover:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look; 3.19+ (was white 40) */ /* Nov 30: 20 → 40, so hover reads apart from the rest border. The field families draw only the bottom line (strong-hover), so this shows on popover search, RoleSelect and select-list rows */
 --color-border-input-focus:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, the active line and the TextArea typing edge (was white 55); 5.31:1 or more on every surface */
