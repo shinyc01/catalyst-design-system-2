@@ -44,6 +44,9 @@
 .ifs-pin-defect--monitoring{--pd-fill:var(--color-icon-success)}
 .ifs-pin-defect__fill{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--pd-fill)}
 button.ifs-pin-defect{cursor:pointer}
+/* G2 option B (Nov 25), as on the map pin: warning and success fills take the black glyph (white was 1.84 / 2.48:1; Dec 3 audit) */
+.ifs-pin-defect:is(.ifs-pin-defect--unconfirmed,.ifs-pin-defect--monitoring) .ifs-pin-defect__fill{color:var(--color-icon-inverse)}
+.ifs-pin-pole__pin--warning .ifs-pin-pole__circle{color:var(--color-icon-inverse)}
 
 /* ================= Electric Flow Direction Indicator (a6c2010c…) ================= */
 .ifs-pin-flow{display:inline-block;flex:none;width:5px;height:7px;background:var(--color-icon-disabled);clip-path:polygon(0 0,100% 50%,0 100%)}
