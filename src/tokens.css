@@ -96,10 +96,10 @@
 --color-border-softer:var(--palette-white-alpha-5);
 --color-border-input:var(--palette-white-alpha-10);
 --color-border-input-hover:var(--palette-white-alpha-40); /* Nov 30: 20 → 40, so hover reads apart from the rest border. The field families draw only the bottom line (strong-hover), so this shows on popover search, RoleSelect and select-list rows */
---color-border-input-focus:var(--palette-white-alpha-55);
---color-border-input-disabled:var(--palette-white-alpha-5);
---color-border-input-strong:var(--palette-white-alpha-30); /* G2 C3 (Nov 25): the field's bottom line */
---color-border-input-strong-hover:var(--palette-white-alpha-40);
+--color-border-input-focus:var(--palette-core-650); /* Dec 3 (owner, rule 1.4): solid #a6a6a6, the active line and the TextArea typing edge (was white 55); 6.06:1 or more on every surface */
+--color-border-input-disabled:var(--palette-core-150); /* Dec 3: solid #262626, the look of white 5 over the disabled fill on the #111 page (was white 5; disabled is exempt from contrast) */
+--color-border-input-strong:var(--palette-core-450); /* G2 C3 (Nov 25): the field's bottom line. Dec 3 (owner, rule 1.4): solid #737373 (was white 30), the darkest grey that passes 3:1 on every surface: 3.98 page, 3.56 card, 3.11 card in a card, 3.19 menu over a white button */
+--color-border-input-strong-hover:var(--palette-core-550); /* Dec 3: solid #8c8c8c (was white 40); 4.38:1 or more */
 --color-border-control-pressed:var(--palette-white-alpha-15); /* Nov 30: checkbox and radio off, pressed (was two held names) */
 --color-border-control:var(--palette-white-alpha-60);
 --color-border-control-hover:var(--palette-white-alpha-85); /* S2 (Nov 24): checkbox and radio off border hover (was border-strong 40, which dimmed it); no white-alpha-80 primitive, so 85 */
