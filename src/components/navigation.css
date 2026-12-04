@@ -44,8 +44,8 @@
 .ifs-nav-item:active,.ifs-nav-item[data-state=pressed]{background-color:var(--color-state-pressed);color:var(--color-text)}
 .ifs-nav-item:hover .ifs-icon,.ifs-nav-item[data-state=hover] .ifs-icon,
 .ifs-nav-item[aria-current=page] .ifs-icon,.ifs-nav-item--active .ifs-icon{color:var(--color-icon)}
-/* Q1 (Nov 30): the second "current" cue (WCAG 1.4.11: the 10 fill alone is 1.21:1): a straight 1 px 40% line on the start edge, a
-   background layer clipped by the corners like the field bottom line (forms.css); it stays on hover and press (3.81:1 on the fill).
+/* Q1 (Nov 30): the second "current" cue (WCAG 1.4.11: the selected fill alone is 1.11:1 on the page): a straight 1 px --color-border-strong (core 450) line on the start edge, a
+   background layer clipped by the corners like the field bottom line (forms.css); it stays on hover and press (3.63:1 on the selected fill, 3.35 on the hover fill, on the page; Dec 3).
    Nav items, nav bar items (here) and nav-tree rows (patterns-nav-bar.css); tool toggles take it on the bottom edge (button.css). */
 .ifs-nav-item[aria-current=page],.ifs-nav-item--active,.ifs-navbar__item[aria-current=page]{
   background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));

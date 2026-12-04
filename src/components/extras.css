@@ -208,5 +208,5 @@
 /* ================= Logo — logo (788:52389) used in global-header (69:3736) ================= */
 .ifs-logo{display:inline-block;flex:none;color:var(--color-icon);vertical-align:middle}
 .ifs-logo svg{display:block;width:100%;height:100%}
-/* G2 (Nov 25): no change while the slider's value is shown; with the value hidden the track is 40% white so it reaches 3:1 */
+/* G2 (Nov 25): no change while the slider's value is shown; with the value hidden the track is --color-border-strong (core 450 since Dec 3, was 40% white) so it reaches 3:1 */
 .ifs-slider--no-value .ifs-slider-track{background:var(--color-border-strong)}

@@ -4,7 +4,7 @@ import { IFS } from './registry.js';
 // Props: type primary|secondary|tertiary|ghost|cooper (Figma "Accent (Cooper)"), size l|m|s,
 // iconLeft / iconRight = icon names (Figma show-icon-* + Icon swap), children = Button label.
 // Leave out children for Figma show-label=false.
-// loading (S2, Nov 24): the dotted loader in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.
+// loading (S2, Nov 24): the loader (system-loader, eight lines since Dec 3) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.
 // disabledReason (rule 9.10, Nov 26): with `disabled`, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks
 // it ("Only portfolio owners can publish"). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).
 // The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it

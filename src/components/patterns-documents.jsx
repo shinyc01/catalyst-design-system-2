@@ -131,7 +131,7 @@ function BarChartItem({ color = 1, fill, number = true, children = '40%', classN
 }
 
 // Figma: vertical-bar-chart-item (key c06b1d19…; Patterns copy 12:107877). A stacked column of bar-chart-items
-// (2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (ring-gap black + white; not focus, rule 7.3).
+// (2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (page-coloured ring gap + white; not focus, rule 7.3).
 // Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 // value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
 // active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works).

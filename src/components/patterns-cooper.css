@@ -222,7 +222,7 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-hrow > .ifs-hrow__hover,.ifs-hrow > .ifs-hrow__actions{position:relative;z-index:1}
 .ifs-hrow--reminder > .ifs-hrow__main{flex-direction:column;align-items:stretch;gap:var(--space-150)}
 .ifs-hrow--reminder > .ifs-hrow__hover{position:absolute;inset-block-start:var(--space-100);inset-inline-end:var(--space-200);margin:0}
-/* Rename in place: a field (rule 9.14): the fill and the 30% bottom line, the focus ring while typing (audit final A11Y M8) */
+/* Rename in place: a field (rule 9.14): the fill and the field bottom line (core 450), the focus ring while typing (audit final A11Y M8) */
 .ifs-hrow--rename,.ifs-hrow--rename:is(:hover,:active){--line:var(--color-border-input-strong);padding-inline-end:var(--space-100);cursor:default;
   background-color:var(--color-background-input);background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;
   background-size:100% var(--border-width-default);background-position:center bottom} /* the row's hover / pressed fills don't apply to the field */
@@ -310,4 +310,4 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 
 /* C4: one Cooper entry point at a time. While a Cooper chat is open, the orb and the prompt chips hide (display:none, so the blur goes too). */
 html[data-cooper-chat] .ifs-bottom-sheet__agent > .ifs-fta,html[data-cooper-chat] .ifs-bottom-sheet__prompts,html[data-cooper-chat] .ifs-slot-fab .ifs-fta{display:none}
-.ifs-msg-input:not(:focus-within){box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)} /* G2 (Nov 25): the Cooper message input keeps a 40% outline (not the field line); focus = the ring */
+.ifs-msg-input:not(:focus-within){box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)} /* G2 (Nov 25): the Cooper message input keeps a --color-border-strong outline (core 450; not the field line); focus = the ring */

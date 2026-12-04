@@ -34,10 +34,10 @@
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
 --color-text-soft:var(--palette-core-750);
---color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.37 on menus (the level 2 glass over the page, SP6; 5.04 on the old grey 600), 4.57 on a hovered card in a card (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
+--color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.27 on menus (the level 2 glass over the #0f0f0f page, SP6; 5.04 on the old grey 600), 4.82 on a hovered card in a card (Dec 3) (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-300);
 --color-text-completed:var(--palette-core-750); /* Dec 3 (owner): a completed stepper label, the same solid grey as its check (--color-icon-completed); 11.9:1 on the page */
-/* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.64 on a card in a card, with the input fill); hover surfaces (a hovered card or row,
+/* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.51 on a card with the input fill; 3.87 on a card in a card since the #0f0f0f page, Dec 3 audit: decision F1); hover surfaces (a hovered card or row,
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */
 --color-text-focus:var(--palette-info-300);
@@ -52,7 +52,7 @@
 --color-text-danger:var(--palette-danger-350); /* G2 (Nov 25): red 350 #ff6b51 (was red 400; C4 Nov 23 was #ee3c3b); passes 4.5:1 on menus and on map glass (rule 9.14) */
 --color-text-warning:var(--palette-warning-500);
 --color-text-on-solid:var(--palette-core-1000);
---color-text-on-solid-soft:var(--palette-core-850); /* Dec 3: solid (was white 85%; rule 1.4) */
+--color-text-on-solid-soft:var(--palette-core-850); /* Dec 3: solid (was white 85%; rule 1.4). 4.24 on the green solid node card (white 85 was 4.80): decision F2, Dec 3 audit */
 --color-text-on-solid-dark:var(--palette-core-0);
 /* Icons (same steps as text) */
 --color-icon:var(--palette-core-1000);
@@ -98,21 +98,21 @@
 --color-border-input-hover:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look; 3.19+ (was white 40) */ /* Nov 30: 20 → 40, so hover reads apart from the rest border. The field families draw only the bottom line (strong-hover), so this shows on popover search, RoleSelect and select-list rows */
 --color-border-input-focus:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, the active line and the TextArea typing edge (was white 55); 5.31:1 or more on every surface */
 --color-border-input-disabled:var(--palette-core-150); /* Dec 3: solid, the look of white 5 over the disabled fill on the page (was white 5; disabled is exempt from contrast) */
---color-border-input-strong:var(--palette-core-450); /* G2 C3 (Nov 25): the field's bottom line. Dec 3 (owner, rule 1.4): solid #737373 (was white 30), the darkest grey that passes 3:1 on every surface: 3.98 page, 3.56 card, 3.11 card in a card, 3.19 menu over a white button */
---color-border-input-strong-hover:var(--palette-core-550); /* Dec 3: solid #8c8c8c (was white 40); 4.38:1 or more */
+--color-border-input-strong:var(--palette-core-450); /* G2 C3 (Nov 25): the field's bottom line. Dec 3 (owner, rule 1.4): solid #737373 (was white 30), the darkest grey that passes 3:1 on every surface: 4.04 page, 3.63 card, 3.19 card in a card, 3.19 menu over a white button */
+--color-border-input-strong-hover:var(--palette-core-550); /* Dec 3: solid #8c8c8c (was white 40); 4.48:1 or more */
 --color-border-control-pressed:var(--palette-core-200); /* Dec 3 (owner, rule 1.4): solid, today's 15% look (was white 15) */ /* Nov 30: checkbox and radio off, pressed (was two held names) */
 --color-border-control:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, today's 60% look; 5.31+ (was white 60) */
 --color-border-control-hover:var(--palette-core-850); /* Dec 3 (owner, rule 1.4): solid, today's 85% look; 10.7+ (was white 85) */ /* S2 (Nov 24): checkbox and radio off border hover (was border-strong 40, which dimmed it); no white-alpha-80 primitive, so 85 */
 --color-border-selected-hover:var(--palette-core-750); /* Dec 3 (owner, rule 1.4): solid, today's 75% look; 9.4+ (was white 75) */ /* S2 (Nov 24): was 85, moves with neutral-stronger-hover (radio on) */
 --color-border-selected-pressed:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, today's 60% look; 5.31+ (was white 60) */
---color-border-selected-soft:var(--palette-core-550); /* Dec 3 (owner, rule 1.4): solid, today's 50% look; 4.50+ (was white 50) */
+--color-border-selected-soft:var(--palette-core-550); /* Dec 3 (owner, rule 1.4): solid, today's 50% look; 4.48+ (was white 50) */
 --color-border-completed:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed stepper bar, next to --color-border-selected on the current one (the check is --color-icon-completed) */
 /* Focus ring */
 --color-focus-inner:var(--palette-core-60); /* Dec 3: the gap matches the page */
 --color-focus-outer:var(--palette-info-400);
 /* Non-focus rings (Cooper, selected, active; S1): the page-coloured gap between a shape and its ring (Dec 3: #0f0f0f, was black). Same as the focus gap, but not focus */
 --color-ring-gap:var(--palette-core-60); /* Dec 3: the gap matches the page */
-/* S1 (Nov 24): one focus ring for every control at every size: a 2px gap in the page colour + 2px blue (meets WCAG 2.4.13: blue 3.75 on the page). Inset for items inside
+/* S1 (Nov 24): one focus ring for every control at every size: a 2px gap in the page colour + 2px blue (meets WCAG 2.4.13: blue 6.75 on the gap and the page, 3.82 or more on any fill). Inset for items inside
    clipped lists and scroll areas. The ring never transitions; forced colours get an outline (components/_core.css). */
 --focus-ring:0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer);
 --focus-ring-inset:inset 0 0 0 var(--border-width-200) var(--color-focus-outer);
