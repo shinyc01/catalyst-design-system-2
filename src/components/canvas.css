@@ -75,10 +75,13 @@
   background:linear-gradient(135deg,var(--color-background-sheen-from),var(--color-background-sheen-to)),var(--nc-fill);--nc-stroke:var(--color-border-soft)}
 .ifs-node-card:not(.ifs-node-card--solid):hover,.ifs-node-card:not(.ifs-node-card--solid)[data-state=hover],.ifs-node-card:not(.ifs-node-card--solid).ifs-node-card--drag{
   --nc-fill:var(--color-state-strong-hover)} /* rule 7.1: rest 10, hover 20 (strong hover) */
+/* On the strong hover fill (20) the soft caption steps up to text-soft, as soft text does on every hover surface (P3): text-softer is
+   3.70 on it over the page and 3.16 over a card (Dec 3 audit); text-soft 5.6 or more */
+.ifs-node-card:not(.ifs-node-card--solid):is(:hover,[data-state=hover],.ifs-node-card--drag){--nc-caption:var(--color-text-soft)}
 .ifs-node-card:not(.ifs-node-card--solid):not(.ifs-node-card--drag):active,.ifs-node-card:not(.ifs-node-card--solid)[data-state=pressed]{--nc-fill:var(--color-state-pressed)} /* rule 7.1 (T4-13) */
 .ifs-node-card--drag{--nc-stroke:var(--color-border-strong)!important;--nc-shadow:var(--elevation-modal-shadow) /* C1: dragged items are level 3 */;cursor:grabbing}
 /* Rings (Figma "Inner Focus Wrapper"): Select = 3px ring-gap + 1px white; Focus = --focus-ring;
-   Cooper = 3px ring-gap + 1px cooper→white gradient. Select and Cooper use --color-ring-gap (the same black): they are not focus. Text switches to primary / tertiary inside a ring. */
+   Cooper = 3px ring-gap + 1px cooper→white gradient. Select and Cooper use --color-ring-gap (the same page-coloured gap): they are not focus. Text switches to primary / tertiary inside a ring. */
 .ifs-node-card--ring-select{--nc-ring:0 0 0 var(--border-width-300) /* the ring gap (rule 4.1) */ var(--color-ring-gap),0 0 0 var(--border-width-emphasis) var(--color-border-selected)}
 .ifs-node-card:focus-visible,.ifs-node-card[data-state=focus],.ifs-node-card:has(> .ifs-node-card__main:focus-visible){--nc-ring:var(--focus-ring)}
 .ifs-node-card--ring-cooper{--nc-ring:0 0 0 var(--border-width-300) /* the ring gap (rule 4.1) */ var(--color-ring-gap)}
@@ -138,7 +141,7 @@
 .ifs-sidebar-node:active,.ifs-sidebar-node[data-state=pressed]{background:var(--color-surface-raised-pressed)} /* rule 7.1: a card on a surface */
 .ifs-sidebar-node--drag{background:var(--color-surface-raised-hover);--sn-stroke:var(--color-border-strong);--sn-shadow:var(--elevation-modal-shadow) /* C1: dragged items are level 3 */;cursor:grabbing}
 .ifs-sidebar-node:focus-visible,.ifs-sidebar-node[data-state=focus]{outline:none;--sn-ring:var(--focus-ring)}
-.ifs-sidebar-node--cooper{--sn-ring:0 0 0 var(--border-width-300) /* the ring gap (rule 4.1) */ var(--color-ring-gap)} /* not focus: Cooper ring on the ring-gap black */
+.ifs-sidebar-node--cooper{--sn-ring:0 0 0 var(--border-width-300) /* the ring gap (rule 4.1) */ var(--color-ring-gap)} /* not focus: Cooper ring on the page-coloured ring gap */
 .ifs-sidebar-node--cooper::after{content:"";position:absolute;inset:calc(-1 * var(--size-4));border-radius:calc(var(--radius-card) + var(--size-4));padding:var(--size-1);pointer-events:none;
   background:linear-gradient(to top left,var(--color-cooper-text),var(--color-text));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -300,7 +303,7 @@
 .ifs-timeline-phase:hover .ifs-timeline-phase__arrow,.ifs-timeline-phase[data-state=hover] .ifs-timeline-phase__arrow{display:none}
 .ifs-timeline-phase:hover .ifs-timeline-phase__dot,.ifs-timeline-phase[data-state=hover] .ifs-timeline-phase__dot{display:inline-block}
 .ifs-timeline-phase__when{flex:none;color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
-/* G2 #19 (Nov 25): a selected or focused solid node card keeps its white 85 caption */
+/* G2 #19 (Nov 25): a selected or focused solid node card keeps its core 850 caption (--color-text-on-solid-soft, was white 85 until Dec 3) */
 .ifs-node-card--solid:is(.ifs-node-card--ring-select,.ifs-node-card--ring-cooper,:focus-visible,[data-state=focus]){--nc-caption:var(--color-text-on-solid-soft)}
 /* G2 (Nov 25): the solid card's counter is the tag's chip (10% white, white text), so counter and tag look the same */
 .ifs-node-card--solid .ifs-node-card__counter{background:var(--color-background-neutral-soft);color:var(--color-text)}

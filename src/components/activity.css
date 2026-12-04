@@ -172,6 +172,10 @@
 .ifs-user-card--owner .ifs-user-card__main{align-self:center}
 .ifs-user-card:hover,.ifs-user-card[data-state=hover]{background:var(--color-state-strong-hover)} /* rule 7.1: rest 10, hover 20 (strong hover), pressed 5 */
 .ifs-user-card:active,.ifs-user-card[data-state=pressed]{background:var(--color-state-pressed)}
+/* On the strong hover fill (20) the soft date and drag icon step up a level, as soft text does on every hover surface (P3; Dec 3 audit:
+   text-softer 3.70 / icon-softer 3.13 on it over the page, 3.16 / 2.68 over a card) */
+.ifs-user-card:is(:hover,[data-state=hover]) .ifs-user-card__date{color:var(--color-text-soft)}
+.ifs-user-card:is(:hover,[data-state=hover]) .ifs-user-card__drag{color:var(--color-icon-soft)}
 .ifs-user-card[data-state=drag]{background:var(--color-background-neutral);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-user-card[data-state=drag] .ifs-user-card__drag{color:var(--color-icon)}
 .ifs-user-card:focus-visible,.ifs-user-card[data-state=focus]{outline:none;box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft),var(--focus-ring)}

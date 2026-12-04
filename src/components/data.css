@@ -217,7 +217,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-content-card[data-state=drag]{--fill:var(--color-surface-raised-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-content-card:focus-visible,.ifs-content-card[data-state=focus]{outline:none;--ring:var(--focus-ring)} /* S2: focus is the ring only, no fill */
 /* Cooper (content-card-organism State=Cooper, 12:6669 / 12:6715), not focus: a 4px OUTSIDE gradient stroke with a 2px OUTSIDE
-   ring-gap stroke drawn over its inner half, so it reads as a 2px black gap, then a 2px gradient ring.
+   ring-gap stroke drawn over its inner half, so it reads as a 2px page-coloured gap, then a 2px gradient ring.
    Gradient brand/cooper/500-base → core/1000-base, orange at bottom-right to white at the left (Figma transform ≈ 282deg).
    --color-cooper-text and --color-text hold the same values as those primitives. */
 .ifs-content-card--cooper,.ifs-content-card[data-state=cooper]{--fill:var(--color-surface-secondary);--ring:0 0 0 var(--border-width-selected) var(--color-ring-gap)}
@@ -319,8 +319,8 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* group-row-molecule (4833:19072) */
 .ifs-table__group-row,.ifs-table__group-cell{display:contents} /* row > cell roles only; the group button lays out as before */
 .ifs-table__group{all:unset;display:flex;align-items:center;gap:var(--space-100);box-sizing:border-box;height:var(--size-table-header);padding:var(--space-300);cursor:pointer;
-  border-radius:var(--radius-control);background:var(--color-surface-tertiary);color:var(--color-text-softer);
-  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
+  border-radius:var(--radius-control);background:var(--color-background-neutral-soft);color:var(--color-text-softer);
+  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium. Fill white 10 (was white 15, Dec 3 audit): on the core 60 page it keeps the old look in a card (50, was 49 grey), so the title passes (4.51; 3.80 at 15) and so does the counter on it (4.98; 4.28 at 15) */
 .ifs-table__group .ifs-icon{color:var(--color-icon-softer)}
 .ifs-table__group .ifs-table__group-caret{transform:rotate(180deg) /* Figma rotates the caret 180° */}
 .ifs-table__group-title{flex:1;min-width:0}
