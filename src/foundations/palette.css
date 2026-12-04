@@ -417,6 +417,8 @@
 --palette-cooper-light-400:#eea164;
 --palette-cooper-light-400-alpha-0:rgba(238,161,100,0);
 --palette-cooper-light-400-alpha-35:rgba(238,161,100,0.35);
+--palette-cooper-light-600:#d95700; /* owner Dec 4: Light Cooper icon and border (3.02 on a hovered row): orange, the most colour that still passes */
+--palette-cooper-light-700:#ac4300; /* owner Dec 4: Light Cooper text (4.5 on a hovered row) */
 /* brand/cooper art (the Cooper avatar artwork; no scale) */
 /* collaboration users (G2, Nov 25): direction 5 at 5% tone-down with user 13 moved toward olive (foundation-gaps/collab-palette.json
    d5['5'].olive.users). White initials ≥ 4.5:1 on every user; cursors ≥ 3:1 on the black canvas. Replaces the PLACEHOLDER picks. */
@@ -436,8 +438,8 @@
 --palette-collaboration-user-14:#ac4bc9;
 --palette-collaboration-user-15:#b3539d;
 /* system/warning light: LIGHT MODE ONLY (owner Dec 4). Today's Light warning hue, deepened just enough to pass on the lavender page:
-   600 icon / dot 3.08 on the page (3.22 on the alert fill), 700 text 5.9 on the page (4.66 on a hovered row). The warning scale stays as set for Dark. */
---palette-warning-light-600:#be7d00;
+   600 icon / dot #b37200: the lightest on this hue that passes 3:1 on every Light surface (3.03 on a hovered row); 700 text 5.9 on the page (4.66 on a hovered row). The warning scale stays as set for Dark. */
+--palette-warning-light-600:#b37200;
 --palette-warning-light-700:#875100;
 /* collaboration users light: LIGHT MODE ONLY (owner Dec 4). Base = the Figma Light values (users 1-15; user 16 is black in both themes).
    Values copied here so Light never reads the PLACEHOLDER expressive families. Not tuned yet: see light-mode/MEASURE.md for contrast. */

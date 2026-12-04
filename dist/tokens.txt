@@ -864,6 +864,8 @@
 --palette-cooper-light-400: #eea164
 --palette-cooper-light-400-alpha-0: rgba(238,161,100,0)
 --palette-cooper-light-400-alpha-35: rgba(238,161,100,0.35)
+--palette-cooper-light-600: #d95700
+--palette-cooper-light-700: #ac4300
 --palette-collaboration-user-1: #a86515
 --palette-collaboration-user-2: #4c5a76
 --palette-collaboration-user-3: #188732
@@ -879,7 +881,7 @@
 --palette-collaboration-user-13: #7b6400
 --palette-collaboration-user-14: #ac4bc9
 --palette-collaboration-user-15: #b3539d
---palette-warning-light-600: #be7d00
+--palette-warning-light-600: #b37200
 --palette-warning-light-700: #875100
 --palette-collaboration-light-user-1: #ef5533
 --palette-collaboration-light-user-2: #25324d
