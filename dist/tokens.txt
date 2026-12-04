@@ -3,6 +3,7 @@
 --color-surface-primary: var(--palette-core-60)
 --color-surface-secondary: var(--palette-white-alpha-5)
 --color-surface-tertiary: var(--palette-white-alpha-15)
+--color-surface-nested: var(--color-surface-secondary)
 --color-surface-overlay: var(--palette-black-alpha-85) | prefers-reduced-transparency: reduce: var(--color-surface-primary)
 --color-surface-map-glass: var(--palette-black-alpha-40) | prefers-reduced-transparency: reduce: var(--color-surface-primary)
 --color-surface-primary-inverse: var(--palette-core-1000)

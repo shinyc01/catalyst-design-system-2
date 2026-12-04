@@ -15,6 +15,7 @@
 --color-surface-primary:var(--palette-core-60); /* Dec 3 (owner): #0f0f0f, not pure black, so shadows read and white text is 19.2:1, not 21:1 (an existing palette step, the closest to the #111 the research pointed to) */
 --color-surface-secondary:var(--palette-white-alpha-5);
 --color-surface-tertiary:var(--palette-white-alpha-15);
+--color-surface-nested:var(--color-surface-secondary); /* owner Dec 4: anything inside a card (table rows, a card in a card). Dark = the card veil again (white 5 stacks a step lighter); Light = the in-card tint */
 --color-surface-overlay:var(--palette-black-alpha-85);
 --color-surface-map-glass:var(--palette-black-alpha-40); /* G3 (Nov 25): glass on a map that matches the theme (dark map in Dark); a mismatched map (light street, imagery) uses --color-surface-overlay */
 --color-surface-primary-inverse:var(--palette-core-1000);

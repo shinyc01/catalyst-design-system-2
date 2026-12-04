@@ -207,6 +207,8 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 
 /* ================= ContentCard — content-card-organism (3643:32067) ================= */
 .ifs-content-card{--fill:var(--color-surface-raised);--stroke:0 0 0 0 transparent;--ring:0 0 0 0 transparent;
+/* a card inside a card or table card takes the nested surface (owner Dec 4; Dark = the same veil, stacked) */
+:is(.ifs-content-card,.ifs-table-card,.ifs-dv-card,.ifs-readiness-card) .ifs-content-card{--fill:var(--color-surface-nested)}
   position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;padding:var(--space-inset);
   border-radius:var(--radius-card);background:var(--fill);box-shadow:var(--stroke),var(--ring);color:var(--color-text);text-align:start;
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
@@ -266,7 +268,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* content-row-molecule (4835:3501) */
 .ifs-table__row{display:grid;grid-template-columns:var(--cols);align-items:center;border-radius:var(--radius-control);min-width:min-content} /* rows widen to the column minimums, so fills and hover cover the whole row */
 .ifs-table__row--header{min-height:var(--size-table-header)}
-.ifs-table__row--content{min-height:var(--ifs-table-row-h,var(--size-table-row)) /* rowHeight prop; Figma content-row 60 */;background:var(--color-surface-secondary);transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
+.ifs-table__row--content{min-height:var(--ifs-table-row-h,var(--size-table-row)) /* rowHeight prop; Figma content-row 60 */;background:var(--color-surface-nested);transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
 /* Row hover / selected: not drawn in Figma — card state tokens */
 .ifs-table__row--clickable{cursor:pointer}
 .ifs-table__row--clickable:hover,.ifs-table__row--content[data-state=hover]{background:var(--color-surface-raised-hover)}
