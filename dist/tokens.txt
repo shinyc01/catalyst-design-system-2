@@ -113,6 +113,9 @@
 --color-background-neutral-stronger: var(--palette-core-1000)
 --color-background-neutral-stronger-hover: var(--palette-white-alpha-75)
 --color-background-neutral-stronger-pressed: var(--palette-white-alpha-60)
+--color-background-checked: var(--color-background-neutral-stronger)
+--color-background-checked-hover: var(--color-background-neutral-stronger-hover)
+--color-background-checked-pressed: var(--color-background-neutral-stronger-pressed)
 --color-background-neutral-softer: var(--palette-white-alpha-5)
 --color-background-neutral-soft-inverse: var(--palette-black-alpha-10)
 --color-background-neutral-softer-inverse: var(--palette-black-alpha-5)
@@ -876,6 +879,8 @@
 --palette-collaboration-user-13: #7b6400
 --palette-collaboration-user-14: #ac4bc9
 --palette-collaboration-user-15: #b3539d
+--palette-warning-light-600: #be7d00
+--palette-warning-light-700: #875100
 --palette-collaboration-light-user-1: #ef5533
 --palette-collaboration-light-user-2: #25324d
 --palette-collaboration-light-user-3: #0c9844

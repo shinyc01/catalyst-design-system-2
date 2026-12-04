@@ -2,7 +2,7 @@
    Name = the Figma path without the family folder, "-base" and spaces: system/danger/500-base -> --palette-danger-500.
    Roles (tokens.css) point at these, so a theme is a remap of roles. Components never use --palette-* (node tools/color-lint.mjs).
    PLACEHOLDER (not final in Figma, don't use): the expressive families (fuchsia, violet, electric blue, coral orange, cyan, lime).
-   Theme use (owner Dec 4): families marked LIGHT MODE ONLY (lavender, muted purple, cooper light, collaboration light) are for Light roles only;
+   Theme use (owner Dec 4): families marked LIGHT MODE ONLY (lavender, muted purple, cooper light, warning light, collaboration light) are for Light roles only;
    never point a Dark role at them.
    Every other family serves both themes: each theme picks its own steps through the roles (e.g. Dark text cooper 450, Light 600).
    steel-blue, deep-green and the expressive families: unused; removed at 3.0 (owner, Nov 27); nothing is removed before then.
@@ -435,6 +435,10 @@
 --palette-collaboration-user-13:#7b6400;
 --palette-collaboration-user-14:#ac4bc9;
 --palette-collaboration-user-15:#b3539d;
+/* system/warning light: LIGHT MODE ONLY (owner Dec 4). Today's Light warning hue, deepened just enough to pass on the lavender page:
+   600 icon / dot 3.08 on the page (3.22 on the alert fill), 700 text 5.9 on the page (4.66 on a hovered row). The warning scale stays as set for Dark. */
+--palette-warning-light-600:#be7d00;
+--palette-warning-light-700:#875100;
 /* collaboration users light: LIGHT MODE ONLY (owner Dec 4). Base = the Figma Light values (users 1-15; user 16 is black in both themes).
    Values copied here so Light never reads the PLACEHOLDER expressive families. Not tuned yet: see light-mode/MEASURE.md for contrast. */
 --palette-collaboration-light-user-1:#ef5533;

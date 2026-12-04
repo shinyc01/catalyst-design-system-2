@@ -125,9 +125,9 @@
 /* Checkbox: off = border only, on/indeterminate = solid fill + icon */
 .ifs-checkbox:hover .ifs-check__box,.ifs-checkbox[data-state=hover] .ifs-check__box{--box-border:var(--color-border-control-hover)}
 .ifs-checkbox:active .ifs-check__box,.ifs-checkbox[data-state=pressed] .ifs-check__box{--box-border:var(--color-border-control-pressed)}
-.ifs-checkbox--on .ifs-check__box{--box-border:transparent!important;--box-fill:var(--color-background-neutral-stronger)}
-.ifs-checkbox--on:hover .ifs-check__box,.ifs-checkbox--on[data-state=hover] .ifs-check__box{--box-fill:var(--color-background-neutral-stronger-hover)}
-.ifs-checkbox--on:active .ifs-check__box,.ifs-checkbox--on[data-state=pressed] .ifs-check__box{--box-fill:var(--color-background-neutral-stronger-pressed)}
+.ifs-checkbox--on .ifs-check__box{--box-border:transparent!important;--box-fill:var(--color-background-checked)}
+.ifs-checkbox--on:hover .ifs-check__box,.ifs-checkbox--on[data-state=hover] .ifs-check__box{--box-fill:var(--color-background-checked-hover)}
+.ifs-checkbox--on:active .ifs-check__box,.ifs-checkbox--on[data-state=pressed] .ifs-check__box{--box-fill:var(--color-background-checked-pressed)}
 .ifs-checkbox--on:hover,.ifs-checkbox--on[data-state=hover],.ifs-checkbox--on:active,.ifs-checkbox--on[data-state=pressed]{color:var(--color-text)}
 /* Radio */
 .ifs-radio .ifs-check__box{border-radius:var(--radius-pill);--box-border:var(--color-border-control)}
@@ -135,9 +135,9 @@
 .ifs-radio:hover .ifs-check__box,.ifs-radio[data-state=hover] .ifs-check__box{--box-border:var(--color-border-control-hover)}
 .ifs-radio:active .ifs-check__box,.ifs-radio[data-state=pressed] .ifs-check__box{--box-border:var(--color-border-control-pressed)}
 .ifs-radio--on .ifs-check__dot{display:block}
-.ifs-radio--on .ifs-check__box{--box-border:var(--color-border-selected);--dot:var(--color-background-neutral-stronger)}
-.ifs-radio--on:hover .ifs-check__box,.ifs-radio--on[data-state=hover] .ifs-check__box{--box-border:var(--color-border-selected-hover);--dot:var(--color-background-neutral-stronger-hover)}
-.ifs-radio--on:active .ifs-check__box,.ifs-radio--on[data-state=pressed] .ifs-check__box{--box-border:var(--color-border-selected-pressed);--dot:var(--color-background-neutral-stronger-pressed)}
+.ifs-radio--on .ifs-check__box{--box-border:var(--color-background-checked);--dot:var(--color-background-checked)}
+.ifs-radio--on:hover .ifs-check__box,.ifs-radio--on[data-state=hover] .ifs-check__box{--box-border:var(--color-background-checked-hover);--dot:var(--color-background-checked-hover)}
+.ifs-radio--on:active .ifs-check__box,.ifs-radio--on[data-state=pressed] .ifs-check__box{--box-border:var(--color-background-checked-pressed);--dot:var(--color-background-checked-pressed)}
 .ifs-radio--on:hover,.ifs-radio--on[data-state=hover],.ifs-radio--on:active,.ifs-radio--on[data-state=pressed]{color:var(--color-text)}
 /* Focus: the focus ring, on the molecule or (bare atom) on the box */
 .ifs-check:has(.ifs-check__input:focus-visible),.ifs-check[data-state=focus]{--ring:var(--focus-ring)}
@@ -172,11 +172,11 @@
 .ifs-switch:not([aria-checked=true]){--border:var(--color-border-strong)} /* G2 (Nov 25): off = the strong edge, core 450 (was soft) */
 .ifs-switch:hover,.ifs-switch[data-state=hover],.ifs-switch-row:hover .ifs-switch{--fill:var(--color-state-strong-hover) /* rest 10 */;--border:var(--color-border-control) /* G2: hover 60 */}
 .ifs-switch:active,.ifs-switch[data-state=pressed]{--fill:var(--color-state-pressed);--border:var(--color-border-soft)}
-.ifs-switch[aria-checked=true]{--fill:var(--color-background-neutral-stronger);--border:transparent;--knob:var(--color-icon-inverse)}
+.ifs-switch[aria-checked=true]{--fill:var(--color-background-checked);--border:transparent;--knob:var(--color-icon-inverse)}
 .ifs-switch[aria-checked=true] .ifs-switch__knob{inset-inline-start:1.4375rem;width:var(--size-18);height:var(--size-18)}
 .ifs-switch--s[aria-checked=true] .ifs-switch__knob{inset-inline-start:var(--size-11);width:var(--size-10);height:var(--size-10)}
-.ifs-switch[aria-checked=true]:hover,.ifs-switch[aria-checked=true][data-state=hover],.ifs-switch-row:hover .ifs-switch[aria-checked=true]{--fill:var(--color-background-neutral-stronger-hover);--border:transparent}
-.ifs-switch[aria-checked=true]:active,.ifs-switch[aria-checked=true][data-state=pressed]{--fill:var(--color-background-neutral-stronger-pressed);--border:transparent}
+.ifs-switch[aria-checked=true]:hover,.ifs-switch[aria-checked=true][data-state=hover],.ifs-switch-row:hover .ifs-switch[aria-checked=true]{--fill:var(--color-background-checked-hover);--border:transparent}
+.ifs-switch[aria-checked=true]:active,.ifs-switch[aria-checked=true][data-state=pressed]{--fill:var(--color-background-checked-pressed);--border:transparent}
 .ifs-switch:focus-visible,.ifs-switch[data-state=focus]{outline:none;--ring:var(--focus-ring)}
 /* Disabled: Figma uses toggle/off/border/pressed for the off border */
 .ifs-switch:disabled,.ifs-switch-row:hover .ifs-switch:disabled{cursor:not-allowed;--fill:var(--color-background-neutral-softer);--border:var(--color-border-soft);--knob:var(--color-icon-disabled)}
