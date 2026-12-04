@@ -2,7 +2,8 @@
    Name = the Figma path without the family folder, "-base" and spaces: system/danger/500-base -> --palette-danger-500.
    Roles (tokens.css) point at these, so a theme is a remap of roles. Components never use --palette-* (node tools/color-lint.mjs).
    PLACEHOLDER (not final in Figma, don't use): the expressive families (fuchsia, violet, electric blue, coral orange, cyan, lime).
-   Theme use (owner Dec 4): families marked LIGHT MODE ONLY (lavender, muted purple) are for Light roles only; never point a Dark role at them.
+   Theme use (owner Dec 4): families marked LIGHT MODE ONLY (lavender, muted purple, cooper light, collaboration light) are for Light roles only;
+   never point a Dark role at them.
    Every other family serves both themes: each theme picks its own steps through the roles (e.g. Dark text cooper 450, Light 600).
    steel-blue, deep-green and the expressive families: unused; removed at 3.0 (owner, Nov 27); nothing is removed before then.
    Also unused: neutral teal, and rose 12 of 13 steps (renamed or dropped at 3.0).
@@ -217,7 +218,7 @@
 --palette-rose-850:#450943;
 --palette-rose-900:#350533;
 --palette-rose-950:#210020;
-/* neutral/muted purple: LIGHT MODE ONLY (owner Dec 4): the Light state fills and tints (500 at 5 / 10 / 15 / 20 %, Figma Light). Dark never uses it. The Nov 27 "removed at 3.0" is on hold while Light uses it. */
+/* neutral/muted purple: LIGHT MODE ONLY (owner Dec 4): the Light state fills and tints (500 at 5 / 10 / 15 / 20 %, Figma Light). Dark never uses it. Kept (no longer removed at 3.0). */
 --palette-muted-purple-50:#edeaf3;
 --palette-muted-purple-100:#dad3e7;
 --palette-muted-purple-150:#c6bcdb;
@@ -406,6 +407,12 @@
 --palette-cooper-450:#d08a57;
 --palette-cooper-500-alpha-20:rgba(200,121,65,0.2);
 --palette-cooper-500-alpha-40:rgba(200,121,65,0.4);
+/* brand/cooper light: LIGHT MODE ONLY (owner Dec 4). The Cooper copper is tuned for Dark and reads soft on white; Light takes the
+   Figma Light hand-set peach #e8a46f (more saturated, not darker). The cooper scale above stays as set for Dark. */
+--palette-cooper-light-400:#e8a46f;
+--palette-cooper-light-400-alpha-0:rgba(232,164,111,0);
+--palette-cooper-light-400-alpha-35:rgba(232,164,111,0.35);
+--palette-cooper-light-400-alpha-80:rgba(232,164,111,0.8);
 /* brand/cooper art (the Cooper avatar artwork; no scale) */
 /* collaboration users (G2, Nov 25): direction 5 at 5% tone-down with user 13 moved toward olive (foundation-gaps/collab-palette.json
    d5['5'].olive.users). White initials ≥ 4.5:1 on every user; cursors ≥ 3:1 on the black canvas. Replaces the PLACEHOLDER picks. */
@@ -424,6 +431,23 @@
 --palette-collaboration-user-13:#7b6400;
 --palette-collaboration-user-14:#ac4bc9;
 --palette-collaboration-user-15:#b3539d;
+/* collaboration users light: LIGHT MODE ONLY (owner Dec 4). Base = the Figma Light values (users 1-15; user 16 is black in both themes).
+   Values copied here so Light never reads the PLACEHOLDER expressive families. Not tuned yet: see light-mode/MEASURE.md for contrast. */
+--palette-collaboration-light-user-1:#ef5533;
+--palette-collaboration-light-user-2:#25324d;
+--palette-collaboration-light-user-3:#0c9844;
+--palette-collaboration-light-user-4:#acccfe;
+--palette-collaboration-light-user-5:#f531b3;
+--palette-collaboration-light-user-6:#a9d10a;
+--palette-collaboration-light-user-7:#f48e76;
+--palette-collaboration-light-user-8:#9c18fb;
+--palette-collaboration-light-user-9:#390003;
+--palette-collaboration-light-user-10:#3056ee;
+--palette-collaboration-light-user-11:#c992ff;
+--palette-collaboration-light-user-12:#ee3c3b;
+--palette-collaboration-light-user-13:#ffaf2e;
+--palette-collaboration-light-user-14:#b46dff;
+--palette-collaboration-light-user-15:#f58adb;
 --palette-cooper-art-pink:#fbc4e6;
 --palette-cooper-art-copper:#cd9579;
 --palette-cooper-art-violet:#5a12bf;
