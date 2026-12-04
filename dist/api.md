@@ -283,7 +283,7 @@ Figma: button (65:3211)
 Props: type primary|secondary|tertiary|ghost|cooper (Figma "Accent (Cooper)"), size l|m|s,
 iconLeft / iconRight = icon names (Figma show-icon-* + Icon swap), children = Button label.
 Leave out children for Figma show-label=false.
-loading (S2, Nov 24): the dotted loader in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.
+loading (S2, Nov 24): the loader (system-loader, eight lines since Dec 3) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.
 disabledReason (rule 9.10, Nov 26): with `disabled`, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks
 it ("Only portfolio owners can publish"). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).
 The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it
@@ -2090,7 +2090,7 @@ widths follow the data. The fit is checked against the padded room (--bar-pad), 
 **Tier:** Component
 **In handovers:** placed 15× (Value) · usual: state=default-1 (40%)
 Figma: vertical-bar-chart-item (key c06b1d19…; Patterns copy 12:107877). A stacked column of bar-chart-items
-(2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (ring-gap black + white; not focus, rule 7.3).
+(2px gap and padding). Figma default-1 / default-2 are sample stacks; active adds the selected ring (page-coloured ring gap + white; not focus, rule 7.3).
 Props: segments = [{ value, color, fill, label }] top → bottom (heights ∝ value; label shown when given),
 value = column total as a share of `max` (height of the filled part; default: full), max, height (default 200), width (104),
 active / defaultActive / onActiveChange (click toggles, renders a button when onActiveChange or onClick is set), state selected (forced; 'active' still works).
@@ -2242,7 +2242,7 @@ Pattern: SideNavTree — navigation-panel-organism (sidebar-organism View=Expand
 folder tree, as the Plan stage draws it (Patterns 244:120655). Same shell as IFS.SideNav (title H4 in sentence case + collapse).
 Tree row: 32px, padding 8/8/8/4, caret (folders) + chat-folder 16 + Body/M/medium label; children indent 18px with a
 hairline guide. The open path (folders above the current row) gets a --color-border-soft outline; the current row also the
---color-state-selected fill and the 1 px 40% start-edge line (Q1; hover --color-state-hover, pressed --color-state-pressed; rule 7.1). Sections (e.g. "Ad hoc plans") = NavSubtitle + flat rows.
+--color-state-selected fill and the 1 px --color-border-strong start-edge line (Q1; hover --color-state-hover, pressed --color-state-pressed; rule 7.1). Sections (e.g. "Ad hoc plans") = NavSubtitle + flat rows.
 Props: title, tree [{ id, label, folder (default: has children), children: [...] }], sections [{ label, action, items: [{ id, label }] }],
 value / defaultValue / onSelect(id, item), expanded / defaultExpanded (ids) / onExpandedChange,
 collapsed / defaultCollapsed / onCollapsedChange.
