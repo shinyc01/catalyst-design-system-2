@@ -2,7 +2,9 @@
    Name = the Figma path without the family folder, "-base" and spaces: system/danger/500-base -> --palette-danger-500.
    Roles (tokens.css) point at these, so a theme is a remap of roles. Components never use --palette-* (node tools/color-lint.mjs).
    PLACEHOLDER (not final in Figma, don't use): the expressive families (fuchsia, violet, electric blue, coral orange, cyan, lime).
-   muted-purple, steel-blue, deep-green and the expressive families: unused; removed at 3.0 (owner, Nov 27); nothing is removed before then.
+   Theme use (owner Dec 4): families marked LIGHT MODE ONLY (lavender, muted purple) are for Light roles only; never point a Dark role at them.
+   Every other family serves both themes: each theme picks its own steps through the roles (e.g. Dark text cooper 450, Light 600).
+   steel-blue, deep-green and the expressive families: unused; removed at 3.0 (owner, Nov 27); nothing is removed before then.
    Also unused: neutral teal, and rose 12 of 13 steps (renamed or dropped at 3.0).
    These are NOT the data-viz families: charts use --palette-data-viz-* through the --color-data-viz-* roles.
    Status scales (danger, warning, success, info) rebalanced Nov 24 (2.0.5): rebuilt in OKLCH at the same lightness, the 500's hue and even
@@ -181,7 +183,7 @@
 --palette-cooper-150:#eed7c6;
 --palette-cooper-200:#e9c9b3;
 --palette-cooper-300:#deaf8d;
---palette-cooper-400:#e8a46f; /* owner Dec 4: the Light Cooper peach (Figma Light hand-set #e8a46f); was #d39467. Light-only step: Dark uses cooper 450 to 700 */
+--palette-cooper-400:#d39467;
 --palette-cooper-500:#c87941;
 --palette-cooper-500-alpha-0:rgba(200,121,65,0);
 --palette-cooper-500-alpha-10:rgba(200,121,65,0.1);
@@ -192,7 +194,7 @@
 --palette-cooper-850:#3c2414;
 --palette-cooper-900:#28180d;
 --palette-cooper-950:#140c07;
-/* neutral/lavender */
+/* neutral/lavender: LIGHT MODE ONLY (owner Dec 4). Dark never uses lavender; Dark neutrals are the core greys. */
 --palette-lavender-25:#fcfbff;
 --palette-lavender-50:#f7f7f9;
 --palette-lavender-100:#f3f2f6;
@@ -215,7 +217,7 @@
 --palette-rose-850:#450943;
 --palette-rose-900:#350533;
 --palette-rose-950:#210020;
-/* neutral/muted purple: unused; removed at 3.0 (owner, Nov 27) */
+/* neutral/muted purple: LIGHT MODE ONLY (owner Dec 4): the Light state fills and tints (500 at 5 / 10 / 15 / 20 %, Figma Light). Dark never uses it. The Nov 27 "removed at 3.0" is on hold while Light uses it. */
 --palette-muted-purple-50:#edeaf3;
 --palette-muted-purple-100:#dad3e7;
 --palette-muted-purple-150:#c6bcdb;
@@ -387,7 +389,7 @@
 --palette-core-120:#1f1f1f;
 --palette-core-330-alpha-40:rgba(84,84,84,0.4);
 --palette-core-400-alpha-20:rgba(102,102,102,0.2);
-/* neutral/lavender */
+/* neutral/lavender: LIGHT MODE ONLY (owner Dec 4); Dark no longer uses lavender 350 (the drag handle is the soft icon grey). */
 --palette-lavender-350:#9e9ea8;
 /* neutral/slate (map pin labels and pin shadow) */
 --palette-slate-700:#2d3238;
