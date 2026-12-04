@@ -186,7 +186,7 @@
 .ifs-chip__indicator--success{background:var(--color-icon-success)}
 .ifs-chip__indicator--info{background:var(--color-icon-info)}
 .ifs-chip__remove{display:inline-flex;border-radius:var(--radius-pill);cursor:pointer}
-.ifs-chip__remove:hover{opacity:.7}
+.ifs-chip__remove:hover{color:var(--color-icon-soft)} /* Dec 3 (owner, rule 1.4): solid soft grey on hover (was opacity .7) */
 
 /* ---------- Calendar (date-picker-molecule 3406:9510, date-atom 1440:5201) ---------- */
 .ifs-calendar{

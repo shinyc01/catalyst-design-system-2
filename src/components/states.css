@@ -104,7 +104,7 @@
 .ifs-cooper-chip:disabled{cursor:not-allowed;--fill:var(--color-background-neutral-soft);
   box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft);backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
 .ifs-cooper-chip:disabled .ifs-cooper-chip__label{background:none;color:var(--color-text-disabled)}
-.ifs-cooper-chip:disabled .ifs-icon{opacity:.5}
+.ifs-cooper-chip:disabled .ifs-icon{color:var(--color-icon-disabled)} /* Dec 3 (owner, rule 1.4): solid, the same grey as its label (was the browser's disabled colour at 50%) */
 
 /* ---------- Bottom sheets ---------- */
 .ifs-bottom-sheet{display:flex;align-items:center;gap:var(--space-300);width:100%;height:var(--size-40);box-sizing:border-box;container-type:inline-size;
