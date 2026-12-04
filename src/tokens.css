@@ -279,7 +279,7 @@
 --color-text-on-solid-softer:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* tertiary text on a solid fill */
 --color-shadow-soft:var(--palette-black-alpha-15);--color-shadow-softer:var(--palette-black-alpha-4);--color-shadow-cursor:var(--palette-black-alpha-16);
 --color-shadow-pin:var(--palette-slate-950-alpha-20); /* map and document pins */
---color-cooper-button-shade:var(--palette-black-alpha-36);--color-cooper-button-fill-disabled:var(--palette-black-alpha-3);
+--color-cooper-button-shade:var(--palette-core-50); /* solid base under the glow and rim (owner Dec 4: buttons are solid); was black 36, the Figma fill black 60 at 60% layer opacity; #0d0d0d is black 36 over the page */--color-cooper-button-fill-disabled:var(--palette-black-alpha-3);
 --color-cooper-art-light:var(--palette-core-1000);--color-cooper-art-pink:var(--palette-cooper-art-pink);--color-cooper-art-copper:var(--palette-cooper-art-copper);--color-cooper-art-violet:var(--palette-cooper-art-violet); /* Cooper avatar artwork */
 
 /* Held (Nov 23): these colours would change a Dark value if folded onto a role; they keep their names and values until the phase 2 component review

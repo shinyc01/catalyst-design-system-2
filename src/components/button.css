@@ -60,7 +60,7 @@
   background-repeat:no-repeat;background-size:100% var(--border-width-default);background-position:center bottom}
 .ifs-icon-button--ghost{color:var(--color-icon-soft)}
 
-/* Accent (Cooper): 60% of cooper/button/fill + radial gradients.
+/* Accent (Cooper): a solid base (--color-cooper-button-shade) + radial gradients (glow, second glow, rim).
    Gradient geometry converted from Figma's gradientTransform (approximate to ~1px).
    Hover (owner Nov 30, version A round 5; rule 5.1 named exception, Dec 1): no pointer follow, no glow outside the button.
    The glow floats down and across to the start side on one arc (down leads, across catches up) while a second glow slides in
@@ -73,10 +73,10 @@
 .ifs-button--cooper{--glow:var(--color-cooper-button-glow);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);
   --cg-dur:calc(var(--motion-duration-300) + var(--motion-duration-200));
   background:
-    radial-gradient(ellipse 86% 98% at 50% 2%,var(--color-cooper-button-rim-center),var(--color-cooper-button-rim)),
+    radial-gradient(ellipse 86% 98% at 50% 2%,var(--color-cooper-button-rim-center),71%,var(--color-cooper-button-rim)), /* 71% hint: the rim fades like Figma draws it (Figma blends unpremultiplied, so the tint stays near the edge; owner Dec 4) */
     radial-gradient(ellipse 68% var(--cg-h) at var(--cg-x) var(--cg-y),var(--glow),var(--color-cooper-button-glow-edge)),
     radial-gradient(ellipse 68% 120% at var(--cg2-x) 132%,var(--glow),var(--color-cooper-button-glow-edge)),
-    var(--color-cooper-button-shade) /* --color-cooper-button-fill at 60% layer opacity */;
+    var(--color-cooper-button-shade) /* solid base: nothing behind the button shows through (owner Dec 4) */;
   transition:--cg-x var(--cg-dur) cubic-bezier(.65,0,.35,1),--cg-y var(--cg-dur) cubic-bezier(.25,.6,.35,1),--cg-h var(--cg-dur) cubic-bezier(.25,.6,.35,1),
     --cg2-x var(--cg-dur) cubic-bezier(.65,0,.35,1);
 }
