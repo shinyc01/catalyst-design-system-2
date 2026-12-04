@@ -94,7 +94,7 @@
 --color-border-selected:var(--palette-core-1000);
 --color-border-transparent:var(--palette-white-alpha-0);
 --color-border-softer:var(--palette-core-150); /* Dec 3 (owner, rule 1.4): solid, B: today's 5% look on a card (disabled edges) (was white 5) */
---color-border-input:var(--palette-core-200); /* Dec 3 (owner, rule 1.4): solid, B: today's 10% look on a card (was white 10) */
+--color-border-input:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, the base edge step #4d4d4d (was white 10): the edge sits on the field's own fill, so the soft step vanished on a card (1.02); base gives 1.30 to 1.77 against the fill */
 --color-border-input-hover:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look; 3.19+ (was white 40) */ /* Nov 30: 20 → 40, so hover reads apart from the rest border. The field families draw only the bottom line (strong-hover), so this shows on popover search, RoleSelect and select-list rows */
 --color-border-input-focus:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, the active line and the TextArea typing edge (was white 55); 5.31:1 or more on every surface */
 --color-border-input-disabled:var(--palette-core-150); /* Dec 3: solid, the look of white 5 over the disabled fill on the page (was white 5; disabled is exempt from contrast) */
@@ -259,7 +259,7 @@
    reserved: no kit chart draws a status mark yet (T3-13). */
 --color-data-viz-good:var(--color-icon-success);--color-data-viz-warning:var(--color-icon-warning);--color-data-viz-bad:var(--color-icon-danger);
 --color-data-viz-reference:var(--palette-core-1000);--color-data-viz-target:var(--palette-core-850); /* Dec 3: solid (was white 90) */--color-data-viz-band:var(--palette-white-alpha-16);
---color-data-viz-baseline:var(--palette-core-400); /* Dec 3 (owner, B): solid, today's 30% look on a card (was white 30) */ /* connector lines (Figma white/alpha-30); the zero line is --color-border-strong (D3) */
+--color-data-viz-baseline:var(--palette-core-300); /* Dec 3 (owner): solid, the base edge step #4d4d4d (was white 30) */
 --color-data-viz-actual-zone:var(--palette-white-alpha-5); /* 2.0.8, rule 10.13 (Nov 27): the faint zone behind the past periods, labelled "Actual", ending at the Today line */
 /* D5: on hover the other marks dim, darkened toward the card and never made transparent, so gridlines never show through (Nov 24).
    Mirrored in patterns-documents.css (MapPinDot dimmed: color-mix 45% toward black, brightness only); change both together (T4-15). */
@@ -274,7 +274,7 @@
 --color-icon-handle:var(--palette-lavender-350); /* drag handle on chart cards */
 --color-border-chart-gap:var(--palette-core-60); /* the gap stroke between pie and donut slices */
 --color-border-on-overlay:var(--palette-core-120); /* field edge on an overlay surface (compare dropdown) */
---color-border-soft-hover:var(--palette-core-165); /* Dec 3 (owner, rule 1.4): solid, B: today's 8% look on a card (was white 8) */ /* segmented item hover edge */
+--color-border-soft-hover:var(--palette-core-200); /* Dec 3 (owner): solid, the soft edge step #333333 (was white 8) */
 --color-border-pin-label:var(--palette-slate-700);--color-shadow-label:var(--palette-black-alpha-70); /* text outline and glow on map pin labels */
 --color-text-on-solid-softer:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* tertiary text on a solid fill */
 --color-shadow-soft:var(--palette-black-alpha-15);--color-shadow-softer:var(--palette-black-alpha-4);--color-shadow-cursor:var(--palette-black-alpha-16);

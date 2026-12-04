@@ -30,7 +30,7 @@
 .ifs-icon-button--primary{color:var(--color-icon-inverse)}
 
 .ifs-button--secondary,.ifs-icon-button--secondary{
-  --fill:var(--color-background-neutral-soft);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+  --fill:var(--color-background-neutral-soft);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border)} /* Dec 3: base edge, so it shows on its own 10 fill on a card */
 .ifs-button--secondary:hover,.ifs-button--secondary[data-state=hover],.ifs-icon-button--secondary:hover,.ifs-icon-button--secondary[data-state=hover]{
   --fill:var(--color-state-strong-hover); /* rule 7.1: rest 10, hover 20 (strong hover) */--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-button--secondary:active,.ifs-button--secondary[data-state=pressed],.ifs-icon-button--secondary:active,.ifs-icon-button--secondary[data-state=pressed]{

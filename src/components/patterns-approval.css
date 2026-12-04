@@ -24,7 +24,7 @@
 .ifs-ivi__metric-value--danger .ifs-icon{color:var(--color-icon-danger)}
 .ifs-ivi__metric-value--success{color:var(--color-text-success)}
 .ifs-ivi__metric-value--success .ifs-icon{color:var(--color-icon-success)}
-.ifs-ivi__divider{flex:none;width:var(--border-width-default);height:var(--size-52);background:var(--color-border-input)}
+.ifs-ivi__divider{flex:none;width:var(--border-width-default);height:var(--size-52);background:var(--color-border-soft)} /* a divider, not a field edge (Dec 3: was border-input, same look) */
 .ifs-ivi__text{margin:0;color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);max-width:var(--font-measure)} /* Body/M/regular */
 .ifs-ivi__chart{display:flex;gap:var(--space-150);height:234px} /* chart plot geometry stays px (this and the axis/plot/item heights below) */
 .ifs-ivi__axis{display:flex;flex-direction:column;justify-content:space-between;flex:none;min-width:23px /* grows to the widest tick (F-30) */;padding-bottom:var(--space-600);
