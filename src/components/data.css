@@ -207,11 +207,11 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 
 /* ================= ContentCard — content-card-organism (3643:32067) ================= */
 .ifs-content-card{--fill:var(--color-surface-raised);--stroke:0 0 0 0 transparent;--ring:0 0 0 0 transparent;
-/* a card inside a card or table card takes the nested surface (owner Dec 4; Dark = the same veil, stacked) */
-:is(.ifs-content-card,.ifs-table-card,.ifs-dv-card,.ifs-readiness-card) .ifs-content-card{--fill:var(--color-surface-nested)}
   position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;padding:var(--space-inset);
   border-radius:var(--radius-card);background:var(--fill);box-shadow:var(--stroke),var(--ring);color:var(--color-text);text-align:start;
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
+/* a card inside a card or table card takes the nested surface (owner Dec 4; Dark = the same veil, stacked) */
+:is(.ifs-content-card,.ifs-table-card,.ifs-dv-card,.ifs-readiness-card) .ifs-content-card{--fill:var(--color-surface-nested)}
 .ifs-content-card[role=button]{cursor:pointer}
 .ifs-content-card[role=button]:hover,.ifs-content-card[data-state=hover]{--fill:var(--color-surface-raised-hover)}
 .ifs-content-card[role=button]:active,.ifs-content-card[data-state=pressed]{--fill:var(--color-surface-raised-pressed);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border)}
