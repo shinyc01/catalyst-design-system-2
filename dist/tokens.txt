@@ -1,6 +1,6 @@
 # CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass), the run-time properties the kit sets from JS (--float-top, --float-bottom, --chat-bottom-h) and the --ifs-form-card-max-h override hook are not listed (rule 11.6).
 # Spacing scale: --space-100 = 4px, 200 = 8px, 400 = 16px, 600 = 24px. Components use colour roles only (--color-*), never --palette-*.
---color-surface-primary: var(--palette-core-65)
+--color-surface-primary: var(--palette-core-60)
 --color-surface-secondary: var(--palette-white-alpha-5)
 --color-surface-tertiary: var(--palette-white-alpha-15)
 --color-surface-overlay: var(--palette-black-alpha-85) | prefers-reduced-transparency: reduce: var(--color-surface-primary)
@@ -10,11 +10,11 @@
 --color-surface-elevation-1: var(--palette-black-alpha-85) | prefers-reduced-transparency: reduce: var(--color-surface-elevation-1-solid)
 --color-surface-elevation-2: var(--palette-grey-600) | prefers-reduced-transparency: reduce: var(--color-surface-elevation-2-solid)
 --color-surface-elevation-1-solid: var(--palette-core-0)
---color-surface-elevation-2-solid: var(--palette-core-190)
---color-surface-secondary-solid: var(--palette-core-115)
+--color-surface-elevation-2-solid: var(--palette-core-200)
+--color-surface-secondary-solid: var(--palette-core-100)
 --color-surface-elevation-3: var(--palette-white-alpha-10)
 --color-surface-canvas: var(--palette-white-alpha-5)
---color-surface-page: var(--palette-core-65)
+--color-surface-page: var(--palette-core-60)
 --color-surface-raised: var(--palette-white-alpha-5)
 --color-surface-raised-hover: var(--palette-white-alpha-9)
 --color-surface-raised-pressed: var(--palette-white-alpha-7)
@@ -23,7 +23,7 @@
 --color-text-soft: var(--palette-core-750)
 --color-text-softer: var(--palette-core-600)
 --color-text-disabled: var(--palette-core-300)
---color-text-completed: var(--palette-core-700)
+--color-text-completed: var(--palette-core-750)
 --color-text-placeholder: var(--color-text-softer)
 --color-text-focus: var(--palette-info-300)
 --color-text-accent-purple: var(--palette-purple-350)
@@ -49,15 +49,15 @@
 --color-icon-soft-inverse: var(--palette-core-300)
 --color-icon-softer-inverse: var(--palette-core-550)
 --color-icon-disabled-inverse: var(--palette-core-750)
---color-icon-loader-rest: var(--palette-core-350)
---color-icon-loader-rest-inverse: var(--palette-core-650)
+--color-icon-loader-rest: var(--palette-core-400)
+--color-icon-loader-rest-inverse: var(--palette-core-600)
 --color-icon-info: var(--palette-info-300)
 --color-icon-success: var(--palette-success-500)
 --color-icon-danger: var(--palette-danger-500)
 --color-icon-map-pin-neutral: var(--palette-core-450)
 --color-icon-map-pin-danger: var(--palette-danger-550)
 --color-icon-warning: var(--palette-warning-500)
---color-icon-completed: var(--palette-core-700)
+--color-icon-completed: var(--palette-core-750)
 --color-border-soft: var(--palette-white-alpha-10)
 --color-border: var(--palette-white-alpha-20)
 --color-border-strong: var(--palette-white-alpha-40)
@@ -79,7 +79,7 @@
 --color-border-softer: var(--palette-white-alpha-5)
 --color-border-input: var(--palette-white-alpha-10)
 --color-border-input-hover: var(--palette-white-alpha-40)
---color-border-input-focus: var(--palette-core-650)
+--color-border-input-focus: var(--palette-core-600)
 --color-border-input-disabled: var(--palette-core-150)
 --color-border-input-strong: var(--palette-core-450)
 --color-border-input-strong-hover: var(--palette-core-550)
@@ -89,10 +89,10 @@
 --color-border-selected-hover: var(--palette-white-alpha-75)
 --color-border-selected-pressed: var(--palette-white-alpha-60)
 --color-border-selected-soft: var(--palette-white-alpha-50)
---color-border-completed: var(--palette-core-700)
---color-focus-inner: var(--palette-core-65)
+--color-border-completed: var(--palette-core-750)
+--color-focus-inner: var(--palette-core-60)
 --color-focus-outer: var(--palette-info-400)
---color-ring-gap: var(--palette-core-65)
+--color-ring-gap: var(--palette-core-60)
 --focus-ring: 0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer)
 --focus-ring-inset: inset 0 0 0 var(--border-width-200) var(--color-focus-outer)
 --focus-ring-offset: 0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer)
@@ -329,7 +329,7 @@
 --color-border-soft-hover: var(--palette-white-alpha-8)
 --color-border-pin-label: var(--palette-slate-700)
 --color-shadow-label: var(--palette-black-alpha-70)
---color-text-on-solid-softer: var(--palette-core-700)
+--color-text-on-solid-softer: var(--palette-core-750)
 --color-shadow-soft: var(--palette-black-alpha-15)
 --color-shadow-softer: var(--palette-black-alpha-4)
 --color-shadow-cursor: var(--palette-black-alpha-16)
@@ -514,22 +514,18 @@
 --motion-end: 1 | rtl: -1
 --palette-core-0: #000000
 --palette-core-50: #0d0d0d
---palette-core-65: #111111
 --palette-white-alpha-0: rgba(255,255,255,0)
 --palette-white-alpha-5: rgba(255,255,255,0.05)
 --palette-white-alpha-7: rgba(255,255,255,0.07)
 --palette-white-alpha-9: rgba(255,255,255,0.09)
---palette-core-115: #1d1d1d
 --palette-core-100: #1a1a1a
 --palette-white-alpha-10: rgba(255,255,255,0.1)
 --palette-core-150: #262626
 --palette-core-165: #2a2a2a
---palette-core-190: #313131
 --palette-white-alpha-15: rgba(255,255,255,0.15)
 --palette-core-200: #333333
 --palette-white-alpha-20: rgba(255,255,255,0.2)
 --palette-core-300: #4d4d4d
---palette-core-350: #595959
 --palette-white-alpha-30: rgba(255,255,255,0.3)
 --palette-core-400: #666666
 --palette-core-450: #737373
@@ -539,8 +535,6 @@
 --palette-core-550: #8c8c8c
 --palette-white-alpha-55: rgba(255,255,255,0.55)
 --palette-core-600: #999999
---palette-core-650: #a6a6a6
---palette-core-700: #bfbfbf
 --palette-white-alpha-60: rgba(255,255,255,0.6)
 --palette-core-750: #cccccc
 --palette-white-alpha-75: rgba(255,255,255,0.75)
