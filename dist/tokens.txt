@@ -322,7 +322,7 @@
 --color-background-sheen-from: var(--palette-black-alpha-20)
 --color-background-sheen-to: var(--palette-core-400-alpha-20)
 --color-background-accent-purple-glow: var(--palette-indigo-400-alpha-25)
---color-icon-handle: var(--palette-lavender-350)
+--color-icon-handle: var(--color-icon-soft)
 --color-border-chart-gap: var(--palette-core-60)
 --color-border-on-overlay: var(--palette-core-120)
 --color-border-soft-hover: var(--palette-core-200)

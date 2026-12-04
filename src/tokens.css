@@ -271,7 +271,7 @@
 --color-background-sheen:var(--palette-white-alpha-40); /* light rim on avatars and media */
 --color-background-sheen-from:var(--palette-black-alpha-20);--color-background-sheen-to:var(--palette-core-400-alpha-20); /* hover / drag sheen on canvas cards */
 --color-background-accent-purple-glow:var(--palette-indigo-400-alpha-25); /* file preview tile art */
---color-icon-handle:var(--palette-lavender-350); /* drag handle on chart cards */
+--color-icon-handle:var(--color-icon-soft); /* drag handle on chart cards: the soft icon grey, like every other drag handle (owner Dec 4; was lavender 350) */
 --color-border-chart-gap:var(--palette-core-60); /* the gap stroke between pie and donut slices */
 --color-border-on-overlay:var(--palette-core-120); /* field edge on an overlay surface (compare dropdown) */
 --color-border-soft-hover:var(--palette-core-200); /* Dec 3 (owner): solid, the soft edge step #333333 (was white 8) */
