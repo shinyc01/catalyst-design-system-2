@@ -77,6 +77,8 @@
 --color-border-selected: var(--palette-core-1000)
 --color-border-transparent: var(--palette-white-alpha-0)
 --color-border-softer: var(--palette-core-200)
+--color-border-button: var(--color-border)
+--color-border-button-hover: var(--color-border-strong)
 --color-border-input: var(--palette-core-300)
 --color-border-input-hover: var(--palette-core-450)
 --color-border-input-focus: var(--palette-core-600)

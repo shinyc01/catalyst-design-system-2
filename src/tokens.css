@@ -94,6 +94,8 @@
 --color-border-selected:var(--palette-core-1000);
 --color-border-transparent:var(--palette-white-alpha-0);
 --color-border-softer:var(--palette-core-200); /* owner Dec 4: the same as the soft line (core 150 was too faint to see); was core 150 */
+--color-border-button:var(--color-border); /* owner Dec 4: secondary / tertiary button edge at rest (own role so Light can be softer; Dark = the base edge) */
+--color-border-button-hover:var(--color-border-strong); /* owner Dec 4: secondary / tertiary button edge on hover (Dark = the strong edge) */
 --color-border-input:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, the base edge step #4d4d4d (was white 10): the edge sits on the field's own fill, so the soft step vanished on a card (1.02); base gives 1.30 to 1.77 against the fill */
 --color-border-input-hover:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look; 3.19+ (was white 40) */ /* Nov 30: 20 → 40, so hover reads apart from the rest border. The field families draw only the bottom line (strong-hover), so this shows on popover search, RoleSelect and select-list rows */
 --color-border-input-focus:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, the active line and the TextArea typing edge (was white 55); 5.31:1 or more on every surface */

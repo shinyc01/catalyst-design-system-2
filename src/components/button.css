@@ -30,17 +30,17 @@
 .ifs-icon-button--primary{color:var(--color-icon-inverse)}
 
 .ifs-button--secondary,.ifs-icon-button--secondary{
-  --fill:var(--color-background-neutral-soft);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border)} /* Dec 3: base edge, so it shows on its own 10 fill on a card */
+  --fill:var(--color-background-neutral-soft);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button)} /* Dec 3: base edge, so it shows on its own 10 fill on a card */
 .ifs-button--secondary:hover,.ifs-button--secondary[data-state=hover],.ifs-icon-button--secondary:hover,.ifs-icon-button--secondary[data-state=hover]{
-  --fill:var(--color-state-strong-hover); /* rule 7.1: rest 10, hover 20 (strong hover) */--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
+  --fill:var(--color-state-strong-hover); /* rule 7.1: rest 10, hover 20 (strong hover) */--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button-hover)}
 .ifs-button--secondary:active,.ifs-button--secondary[data-state=pressed],.ifs-icon-button--secondary:active,.ifs-icon-button--secondary[data-state=pressed]{
   --fill:var(--color-state-pressed);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-icon-button--secondary{color:var(--color-icon)}
 
 .ifs-button--tertiary,.ifs-icon-button--tertiary{
-  --fill:var(--color-background-neutral-soft-inverse);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border)}
+  --fill:var(--color-background-neutral-soft-inverse);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button)}
 .ifs-button--tertiary:hover,.ifs-button--tertiary[data-state=hover],.ifs-icon-button--tertiary:hover,.ifs-icon-button--tertiary[data-state=hover]{
-  --fill:var(--color-state-hover);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
+  --fill:var(--color-state-hover);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button-hover)}
 .ifs-button--tertiary:active,.ifs-button--tertiary[data-state=pressed],.ifs-icon-button--tertiary:active,.ifs-icon-button--tertiary[data-state=pressed]{
   --fill:var(--color-state-pressed);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-icon-button--tertiary{color:var(--color-icon)}
