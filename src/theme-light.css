@@ -42,6 +42,7 @@
 --color-text-softer:var(--palette-core-300); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.42 to 3.89 -> 5.74; now the same as soft (no core step between 300 and 400) (Dec 3 draft: core-400) */
 --color-text-disabled:var(--palette-core-550); /* Figma Light: @core/550 (Dec 3 draft: core-600) */
 --color-text-completed:var(--palette-core-200); /* as soft */
+--color-text-label:var(--color-text); /* 3-J (owner Dec 8): control labels in the main text colour; restated so it re-resolves */
 --color-text-placeholder:var(--color-text-softer); /* restated so it re-resolves */
 --color-text-focus:var(--palette-info-700); /* info 600 is 4.34 on a hovered row in a modal */
 --color-text-accent-purple:var(--palette-purple-600); /* #6952c6 */
@@ -148,6 +149,7 @@
 --color-background-neutral-strong-hover:var(--palette-muted-purple-500-alpha-20); /* Figma Light: @neutral/muted-purple/500-alpha-20 (Dec 3 draft: black-alpha-20) */
 --color-state-hover:var(--palette-muted-purple-500-alpha-10); /* Figma Light: owner Dec 4: subtle like Dark (Figma 15) (Dec 3 draft: black-alpha-5) */
 --color-state-strong-hover:var(--palette-muted-purple-500-alpha-20); /* Figma Light: owner Dec 4, levels B: secondary hover 20 (Figma 20) (Dec 3 draft: black-alpha-15) */
+--color-state-open-quiet:var(--palette-muted-purple-500-alpha-40); /* 3-D (owner Dec 8): the quiet Select while open, as the menu trigger open fill (Dec 7) */
 --color-state-pressed:var(--palette-muted-purple-500-alpha-15); /* Figma Light: owner Dec 4, levels B: pressed darker than hover (Dec 3 draft: black-alpha-3) */
 --color-state-selected:var(--palette-muted-purple-500-alpha-5); /* Figma Light: owner Dec 4: below hover (rule 7.1) (Dec 3 draft: black-alpha-3) */
 --color-background-info-soft:var(--palette-info-500-alpha-10);

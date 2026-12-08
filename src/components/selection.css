@@ -31,7 +31,7 @@
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));
 }
 .ifs-select--xl .ifs-select__field{height:calc(var(--size-control-xl) - 2 * var(--space-inset-nested)) /* fills the trigger: 40 / 36 / 32 inside 52 / 48 / 40 */;padding:0 var(--space-250);border-radius:var(--radius-control);background:var(--color-surface-primary)}
-.ifs-select__label{flex:none;color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
+.ifs-select__label{flex:none;color:var(--color-text-label) /* 3-J (owner Dec 8): the XL prefix is the control label (was text soft) */;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 /* S (32): text trigger, no box */
 .ifs-select--s .ifs-select__field{
   --tx:var(--color-text-soft);height:var(--size-control-m);padding:var(--space-200) var(--space-150);border-radius:var(--radius-control);

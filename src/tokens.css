@@ -40,6 +40,7 @@
 --color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.27 on menus (the level 2 glass over the #0f0f0f page, SP6; 5.04 on the old grey 600), 4.82 on a hovered card in a card (Dec 3) (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-400); /* owner Dec 4: one step lighter (was core 300, too faint) */
 --color-text-completed:var(--palette-core-750); /* Dec 3 (owner): a completed stepper label, the same solid grey as its check (--color-icon-completed); 11.9:1 on the page */
+--color-text-label:var(--color-text); /* 3-J (owner Dec 8): every control label (field, Select incl. the XL prefix, slider, switch, checkbox and radio group legends) in rest, focus, typing and error; disabled keeps --color-text-disabled. Was text softer (#999) */
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.51 on a card with the input fill; 3.87 on a card in a card since the #0f0f0f page, Dec 3 audit: decision F1); hover surfaces (a hovered card or row,
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */
@@ -160,6 +161,7 @@
    white ladder 100 → 75 → 60; disabled fills are unchanged. */
 --color-state-hover:var(--palette-white-alpha-8); /* hover, every family (Dec 3, owner Y: was 15; 8 is the common hover state layer: Material 3, Atlassian) */
 --color-state-strong-hover:var(--palette-white-alpha-20); /* hover when the rest fill is already 10 or 15 (Dec 3: 10 added, since hover is 8), so hover still steps up */
+--color-state-open-quiet:var(--palette-white-alpha-20); /* 3-D (owner Dec 8): a quiet trigger while its list is open (the quiet Select; the same open fill as menu triggers, Dec 7) */
 --color-state-pressed:var(--palette-white-alpha-5); /* pressed, always */
 --color-state-selected:var(--palette-white-alpha-5); /* Dec 3 (owner, Y): was 10; under hover (8), the same fill as pressed; the white label is its second cue */
 --color-background-info-soft:var(--palette-info-500-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */

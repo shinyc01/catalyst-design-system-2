@@ -138,12 +138,12 @@
 .ifs-slider{display:flex;flex-direction:column;gap:var(--space-200);min-width:0}
 .ifs-slider__title{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200)}
 .ifs-slider__heading{display:flex;align-items:center;gap:var(--space-150);min-width:0}
-.ifs-slider__label{color:var(--color-text-softer);font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking) /* Label/L/medium */}
+.ifs-slider__label{color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* 3-J (owner Dec 8): Label/M/medium in the label role, as every control (was Label/L, 16, text softer) */}
 .ifs-slider__hint{display:inline-flex;color:var(--color-icon-softer);cursor:help}
 .ifs-slider__value{flex:none;color:var(--color-text);font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking);font-variant-numeric:var(--font-numeric)}
 .ifs-slider__row{display:flex;align-items:center;gap:var(--space-200);min-height:var(--size-24)}
 .ifs-slider__desc{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
-.ifs-slider--disabled .ifs-slider__value{color:var(--color-text-disabled)}
+.ifs-slider--disabled .ifs-slider__value,.ifs-slider--disabled .ifs-slider__label{color:var(--color-text-disabled)}
 /* molecule: 4px track (--color-surface-tertiary), fill --color-icon */
 .ifs-slider-track{position:relative;flex:1;min-width:var(--size-60);height:var(--size-4);margin:var(--space-250) 0;border-radius:var(--radius-pill);
   background:var(--color-surface-tertiary);cursor:pointer;touch-action:none}

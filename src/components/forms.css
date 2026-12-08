@@ -6,8 +6,9 @@
 .ifs-field{display:flex;flex-direction:column;min-width:0;gap:var(--space-200)}
 .ifs-field--m{gap:var(--space-150)}
 .ifs-field__title{display:flex;align-items:flex-start;gap:var(--space-200)}
-.ifs-field__label{flex:1;min-width:0;color:var(--color-text-softer);font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking) /* Label/L/medium */}
-.ifs-field--m .ifs-field__label{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+/* 3-J (owner Dec 8): one label for every control, Label/M/medium in --color-text-label (= --color-text) at every size and in rest, hover, focus,
+   typing, error and read-only; disabled keeps --color-text-disabled. Was Label/L at size l in text softer, brightening while engaged. */
+.ifs-field__label{flex:1;min-width:0;color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
 .ifs-field__required{margin-inline-start:var(--space-50);color:inherit /* the required marker (rule 14.4): the label's own colour, so it never reads as an error */}
 .ifs-field__hint{color:var(--color-icon-softer);display:inline-flex;cursor:help}
 .ifs-field__desc{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
@@ -39,11 +40,6 @@
 .ifs-field--area.ifs-field--m .ifs-field__control{height:6.25rem;padding:var(--space-200)}
 .ifs-field--area .ifs-field__input{align-self:stretch;resize:none;overflow:auto}
 
-/* Title brightens while the field is engaged */
-.ifs-field:hover .ifs-field__label,.ifs-field[data-state=hover] .ifs-field__label,
-.ifs-field:focus-within .ifs-field__label,.ifs-field[data-state=focus] .ifs-field__label,.ifs-field[data-state=typing] .ifs-field__label,
-.ifs-field--error .ifs-field__label{color:var(--color-text-soft)}
-
 /* Hover */
 .ifs-field__control:hover,.ifs-field[data-state=hover] .ifs-field__control{--fill:var(--color-background-input);--border:var(--color-border-input-hover)}
 /* TextField: Typing/Active/Focus = the focus ring (--focus-ring, every size). */
@@ -61,7 +57,7 @@
 /* IS-6 (Nov 30): the danger icon (16) before the error message, centred on its first line (rules 7.1, 9.3, 9.14) */
 .ifs-field__error-icon{flex:none;margin-block:calc((1lh - var(--size-16)) / 2)}
 /* Disabled */
-.ifs-field--disabled .ifs-field__label,.ifs-field--disabled:hover .ifs-field__label{color:var(--color-text-disabled)}
+.ifs-field--disabled .ifs-field__label{color:var(--color-text-disabled)}
 .ifs-field--disabled .ifs-field__control,.ifs-field--disabled .ifs-field__control:hover{--fill:var(--color-background-neutral-softer);--border:var(--color-border-input-disabled);cursor:not-allowed;color:var(--color-icon-disabled)}
 .ifs-field--disabled .ifs-field__input,.ifs-field--disabled .ifs-field__input::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
 
@@ -155,7 +151,7 @@
 /* ---------- Switch ---------- */
 .ifs-switch-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-100);border-radius:var(--radius-control);cursor:pointer}
 .ifs-switch-row__text{display:flex;flex-direction:column;gap:var(--space-50);min-width:0}
-.ifs-switch-row__label{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+.ifs-switch-row__label{color:var(--color-text-label) /* 3-J */;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
 .ifs-switch-row__desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-switch-row--disabled{cursor:not-allowed}
 .ifs-switch-row--disabled .ifs-switch-row__label,.ifs-switch-row--disabled .ifs-switch-row__desc{color:var(--color-text-disabled)}
