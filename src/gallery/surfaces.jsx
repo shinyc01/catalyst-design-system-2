@@ -114,6 +114,14 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'Popover', figma: 'popover-organism (4394:56471)', render: () => <>
     <Row label="default" top><Popover inline title="{title}" count={3} search onFilter={() => {}} style={{ height: 360 }} /></Row>
     <Row label="controlled search (clearable)" top><SurfPopoverSearch /></Row>
+    <Row label='size="s": compact, small pick lists (3-B, owner Dec 8) · with and without a title' top>
+      <Popover inline size="s" title="More filters" count={4}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n => <IFS.Chip key={n} onRemove={() => {}}>{n}</IFS.Chip>)}</div>
+      </Popover>
+      <Popover inline size="s" showClose={false}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review'].map(n => <IFS.Chip key={n} onRemove={() => {}}>{n}</IFS.Chip>)}</div>
+      </Popover>
+    </Row>
     <Live>
       <Popover trigger={<Button iconRight="arrow-chevron-down">16 Documents</Button>} title="Documents" count={16} search onFilter={() => {}}>
         <Filler h={80}>Esc, outside click or ✕ closes.</Filler>

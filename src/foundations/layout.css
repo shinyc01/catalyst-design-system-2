@@ -30,6 +30,7 @@
   --layout-content-min:50rem; /* narrowest page area beside a pushed panel before the side nav folds to its rail (Nov 19: 800px = 50rem, so 1440 with a 380 panel keeps the nav open) */
   /* Overlay widths */
   --layout-popover-width:20rem;--layout-modal-width-m:27.5rem;--layout-modal-width-l:37.5rem;
+  --layout-popover-width-s:17.5rem; /* 280: the compact popover (Popover size="s") for small pick lists, e.g. the chip row's +N (3-B compact popover, owner Dec 8) */
   /* Menus: two widths (2.0.3). S for action menus (Carbon 180–288, Material 112–280); L = the popover width, for items with descriptions */
   --layout-menu-width-s:12.5rem;--layout-menu-width-l:var(--layout-popover-width);
   /* Cooper: the full chat can be dragged from the panel width (--layout-region-panel, 380) up to 720 (rule 3.17); the compact window opens from the orb's spot: --layout-float-inset from the end, above the bottom sheet (C4) */

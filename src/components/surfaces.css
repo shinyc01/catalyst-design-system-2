@@ -156,6 +156,15 @@
   padding:var(--space-inset) var(--space-inset)}
 .ifs-popover__tools + .ifs-popover__content{padding-top:0}
 .ifs-popover__header + .ifs-popover__content{padding-top:var(--space-inset)}
+/* Compact popover, size="s" (3-B + 3-B2 compact popover, owner Dec 8): for small pick lists such as the chip row's "+N" (ChipRow). 280 wide; the header
+   8 / 8 / 4 / 12 (top / end / bottom / start) with no divider, the title Label/M/medium in --color-text-soft, the counter 16 high in Label/S/medium;
+   the content 4 / 12 / 12 (12 all round without a header). The title stays optional. */
+.ifs-popover--s{width:var(--layout-popover-width-s)}
+.ifs-popover--s .ifs-popover__header{padding-block:var(--space-200) var(--space-100);padding-inline:var(--space-300) var(--space-200);box-shadow:none}
+.ifs-popover--s .ifs-popover__title .ifs-surface__title{color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
+.ifs-popover--s .ifs-popover__counter{height:var(--size-16);padding-block:0;padding-inline:var(--space-150);font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking)}
+.ifs-popover--s .ifs-popover__content{padding:var(--space-300)}
+.ifs-popover--s .ifs-popover__header + .ifs-popover__content{padding-block-start:var(--space-100)}
 
 /* ---------- Floating bar ---------- */
 .ifs-floating-bar{display:inline-flex;flex-wrap:wrap /* audit final M11: wraps in a 320 window */;max-width:calc(100vw - 2 * var(--layout-float-inset));box-sizing:border-box;align-items:center;gap:var(--space-200);padding:var(--space-200);
