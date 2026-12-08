@@ -26,7 +26,7 @@
       .ifs-check__box,.ifs-switch,.ifs-segmented,.ifs-chip,.ifs-content-card,.ifs-badge,.ifs-snackbar,.ifs-menu__list,.ifs-floating-bar,.ifs-popover,
       .ifs-modal,.ifs-drawer,.ifs-panel,.ifs-tooltip,.ifs-dv-tooltip,.ifs-map-cluster,.ifs-table-card,.ifs-node-card,.ifs-stat-card,.ifs-dv-card,
       /* the other floating surfaces get the same edge, so a list never runs into the fields behind it (A11Y M4, Dec 1) */
-      .ifs-select__list,.ifs-datepicker__popover > .ifs-calendar,.ifs-floating > .ifs-calendar,.ifs-compare-list,.ifs-search-modal,.ifs-form-card,
+      .ifs-select__list,.ifs-datepicker__popover > .ifs-calendar,.ifs-floating > .ifs-calendar,.ifs-compare-list,.ifs-search-modal,
       .ifs-node-actions,.ifs-role-select__list,.ifs-role-filter__list){
     outline:var(--border-width-default) solid CanvasText;outline-offset:calc(-1 * var(--border-width-default))}
   :is([aria-selected="true"],[aria-pressed="true"],[aria-current="page"],.ifs-nav-tree__row.is-current,[aria-checked="true"]:not([role=menuitemradio]),.is-selected,.ifs-content-card--selected,.ifs-table__row--selected,
@@ -46,7 +46,7 @@
   .ifs-add-node,.ifs-add-node--typing,.ifs-apc-panel--popover,.ifs-bottom-sheet,.ifs-calendar,.ifs-canvas-header__columns,.ifs-chat-panel__bottom,
     .ifs-circular-button__arrow,.ifs-circular-button__label,.ifs-circular-menu__core,.ifs-circular-menu__hub,.ifs-column-filter,.ifs-comment-edit,
     .ifs-compare-header__box,.ifs-compare-list,.ifs-composer-molecule .ifs-composer,.ifs-cooper-surface,.ifs-cpin--read,
-    .ifs-datepicker__popover--apply,.ifs-drawer,.ifs-dv-card--movable.is-lifted,.ifs-dv-card--movable.is-picked,.ifs-dv-tooltip,.ifs-explore-header,.ifs-file-card__tile,.ifs-floating-bar,.ifs-form-card,
+    .ifs-datepicker__popover--apply,.ifs-drawer,.ifs-dv-card--movable.is-lifted,.ifs-dv-card--movable.is-picked,.ifs-dv-tooltip,.ifs-explore-header,.ifs-file-card__tile,.ifs-floating-bar,
     .ifs-fta--stroke,.ifs-map-cluster,.ifs-menu__list,.ifs-modal,.ifs-navbar,.ifs-node-actions,.ifs-node-card,.ifs-node-card--skeleton,
     .ifs-node-card--solid,.ifs-node-card__counter,.ifs-notification__count,.ifs-pager__steps,.ifs-phone__menu,
     .ifs-pin-dot--dimmed,.ifs-popover,.ifs-prompt,.ifs-risk,.ifs-role-filter__list,.ifs-role-select__list,.ifs-sankey-header,.ifs-sankey-node__card,

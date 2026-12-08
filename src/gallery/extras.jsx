@@ -6,7 +6,7 @@ export default IFS_GALLERY;
 
 {
   const { CircularButton, CircularMenu, NotificationButton, CommentButton, FilterButton, ArrowButton, Counter, Hotkey, ScrollArea, ScrollBar,
-    PhoneField, Slider, FormCard, IconPicker, Weekday, Weekdays, Logo } = IFS;
+    PhoneField, Slider, IconPicker, Weekday, Weekdays, Logo } = IFS;
   const Row = ({ label, children }) => <div className="g-row"><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const dirs = ['left', 'right', 'top', 'bottom'];
   const acts = n => [
@@ -85,23 +85,6 @@ export default IFS_GALLERY;
       <Slider label="{heading-slider}" hint="Hint" description="{text}" icon="system-star-favourite" defaultValue={15} disabled />
       <Slider label="Budget range" description="Drag either end" type="range" defaultValue={[20, 70]} formatValue={v => `$${v}k`} />
     </div>
-  </> });
-
-  IFS_GALLERY.push({ name: 'FormCard', figma: 'form-card-organism (5826:24755)', render: () => <>
-    <IFS.Inline gap="600" align="start" wrap>
-      <FormCard title="Welcome to IFS Copperleaf" description="Sign in with your work email." style={{ width: 464 }}
-        fields={[{ name: 'email', label: 'Email', type: 'email', placeholder: 'you@company.com' }, { name: 'password', label: 'Password', type: 'password', placeholder: '••••••••' }]}
-        primaryAction={{ label: 'Sign in' }} onSubmit={v => console.log('FormCard submit', v)}>
-        <IFS.Checkbox>Remember me</IFS.Checkbox>
-      </FormCard>
-      <FormCard title="New contact" divider style={{ width: 464 }} secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save' }}
-        fields={[{ name: 'first', label: 'First name' }, { name: 'last', label: 'Last name' }, { name: 'email', label: 'Email', type: 'email' },
-          { name: 'phone', label: 'Phone', type: 'phone', required: false }]} onSubmit={v => console.log(v)} />
-      <FormCard title="Loading" style={{ width: 464 }} loading fields={[{ name: 'a', label: 'A' }, { name: 'b', label: 'B' }]} secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save' }} />
-      <FormCard title="Submitting" style={{ width: 464 }} submitting defaultValues={{ a: 'Value' }} fields={[{ name: 'a', label: 'Name' }]} secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save' }} />
-      <FormCard title="Form-level error" style={{ width: 464 }} error="Email or password is incorrect." defaultValues={{ email: 'pat@company.com' }}
-        fields={[{ name: 'email', label: 'Email', type: 'email' }]} primaryAction={{ label: 'Sign in' }} />
-    </IFS.Inline>
   </> });
 
   IFS_GALLERY.push({ name: 'IconPicker', figma: 'icon-picker-atom (210:77686), icon-picker-organism (5434:16926)', render: () => <>
