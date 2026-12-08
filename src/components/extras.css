@@ -9,7 +9,7 @@
 /* ================= Counter — counter-atom (88:24147) ================= */
 .ifs-counter{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;
   height:var(--size-18);min-width:var(--size-18);padding:var(--space-50) var(--space-200);gap:var(--space-100);
-  border-radius:var(--radius-pill);background:var(--color-surface-secondary);color:var(--color-text-soft);
+  border-radius:var(--radius-pill);background:var(--color-background-counter);color:var(--color-text-soft);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */;white-space:nowrap;font-variant-numeric:var(--font-numeric)}
 .ifs-counter--m{height:var(--size-24);min-width:var(--size-24);gap:var(--space-150);border-radius:var(--radius-pill);
   font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking) /* Label/L/medium */}

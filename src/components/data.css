@@ -246,7 +246,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* ================= Table — table-card-organism (4835:4031) and its parts ================= */
 /* Table card: ONE card for every table (IFS.Table with title/tabs/search, and IFS.DataTable). Figma table-card-organism.
    Padding inset, gap stack; the same in both, so a change reaches every table. */
-.ifs-table-card{position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;min-width:0;padding:var(--space-table-x);border-radius:var(--radius-card);background:var(--color-surface-raised)}
+.ifs-table-card{position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;min-width:0;padding:var(--space-table-x);border-radius:var(--radius-card);background:var(--color-surface-table-card)}
 .ifs-table-card__name{color:var(--color-text);font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking)} /* Heading/H4 */
 .ifs-table-card__bar{display:flex;flex-wrap:wrap /* WCAG 1.4.10: the search drops below the tabs when both don't fit */;align-items:center;justify-content:space-between;gap:var(--space-stack);min-height:var(--size-40)}
 .ifs-table-card__bar > :last-child:not(:first-child){width:22.5rem;flex:none}

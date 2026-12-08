@@ -438,8 +438,8 @@
 --palette-collaboration-user-14:#ac4bc9;
 --palette-collaboration-user-15:#b3539d;
 /* system/warning light: LIGHT MODE ONLY (owner Dec 4). Today's Light warning hue, deepened just enough to pass on the lavender page:
-   600 icon / dot #b37200: the lightest on this hue that passes 3:1 on every Light surface (3.03 on a hovered row); 700 text 5.9 on the page (4.66 on a hovered row). The warning scale stays as set for Dark. */
---palette-warning-light-600:#b37200;
+   600 icon, line, dot and strong warning fill #a86a00 (owner Dec 8, 2-C3: retuned from #b37200, hue 38°, full colour): the lightest amber that passes 3:1 on the darkest Light state (3.01 on a pressed row on a hovered card; 4.44 on white). 700 #875100 is no longer read by any role (retire in a palette clean-up). The warning scale stays as set for Dark. */
+--palette-warning-light-600:#a86a00;
 --palette-warning-light-700:#875100;
 /* collaboration users light: LIGHT MODE ONLY (owner Dec 4). Base = the Figma Light values (users 1-15; user 16 is black in both themes).
    Values copied here so Light never reads the PLACEHOLDER expressive families. Not tuned yet: see light-mode/MEASURE.md for contrast. */

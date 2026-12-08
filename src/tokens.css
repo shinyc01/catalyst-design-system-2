@@ -30,6 +30,8 @@
 --color-surface-page:var(--palette-core-60);
 --color-surface-raised:var(--palette-white-alpha-5);
 --color-surface-raised-hover:var(--palette-white-alpha-8); /* Dec 3 (owner, Y): was 15; 8 keeps the hovered card in a card the lightest surface text sits on (#2d2d2d), and matches the common hover state layer (Material 3, Atlassian) */
+--color-surface-table-card:var(--color-surface-raised); /* L01 (owner Dec 4, levels B): the table card; Dark = the raised card, Light white 50 so its white rows show */
+--color-background-counter:var(--color-surface-secondary); /* L01 (owner Dec 4): counters and tab counters; Dark = white 5, Light muted purple 10 */
 --color-surface-raised-pressed:var(--palette-white-alpha-5); /* Dec 3 (owner, Y): was 10; under hover (8), the same as the card at rest */
 --color-surface-row:var(--palette-white-alpha-5); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 /* Text (strength: base · soft · softer; states) */
@@ -440,7 +442,7 @@
 /* Base */
 *,*::before,*::after{box-sizing:border-box}
 html{color-scheme:dark} /* C3: native scrollbars and controls follow the theme */
-[data-theme="light"]{color-scheme:light} /* the Light values come right after phase 1 (L01) */
+[data-theme="light"]{color-scheme:light} /* L01: the Light values are in theme-light.css */
 html,body{margin:0;background:var(--color-surface-page);color:var(--color-text);font-family:var(--font-family-text);-webkit-font-smoothing:antialiased}
 
 /* ==========================================================================

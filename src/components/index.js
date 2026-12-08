@@ -62,3 +62,4 @@ import './patterns-approval.css';
 export * from './patterns-approval.jsx';
 import './patterns-trace.css';
 export * from './patterns-trace.jsx';
+import '../theme-light.css'; // L01: the Light theme, last so its component rules win over the Dark defaults
