@@ -287,13 +287,33 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     ))}
     <Row label="sizes l / m / s">{['l', 'm', 's'].map(z => <Button key={z} type="primary" size={z} iconLeft="system-star-favourite" iconRight="system-heart">Label</Button>)}</Row>
     <Row label="loading l / m / s">{['l', 'm', 's'].map(z => <Button key={z} type="secondary" size={z} loading>Saving</Button>)}</Row>
-    {/* Moves are links (rule 14.1): href renders <a href> with the Ghost look; disabled stays a link (<a aria-disabled>, no href) */}
-    <Row label="href (moves)">
-      <Button href="#scenario-12" iconLeft="arrow-chevron-left">Back to scenarios</Button>
-      <Button href="#scenario-12" iconRight="arrow-chevron-right">Open scenario</Button>
-      <Button href="#scenario-12" disabled>Open scenario</Button>
-      <Button href="#scenario-12" disabled disabledReason="Only portfolio owners can open draft scenarios">Open draft scenario</Button>
+    {/* Opens a menu (owner Dec 7): IFS.Menu marks its trigger aria-haspopup="menu" + aria-expanded; open = one step above hover, rest label; a caret turns up */}
+    <Row label="opens a menu: rest / open">
+      {['primary', 'secondary', 'tertiary', 'ghost'].map(t => <React.Fragment key={t}>
+        <Button type={t} size="s" iconRight="arrow-caret-down-filled" aria-haspopup="menu" aria-expanded={false}>Create</Button>
+        <Button type={t} size="s" iconRight="arrow-caret-down-filled" aria-haspopup="menu" aria-expanded state="pressed">Create</Button>
+      </React.Fragment>)}
+      <IFS.Menu label="Create" trigger={<Button type="secondary" size="s" iconRight="arrow-caret-down-filled">Create</Button>}
+        items={[{ label: 'Investment' }, { label: 'Scenario' }, { label: 'Value framework' }]} />
     </Row>
+    </> });
+
+  // LinkButton (1-L1, owner Dec 7): a move to another page; the Button look on a real link, arrow-right at the end (external: chat-external-link + hidden text)
+```
+
+### LinkButton
+```jsx
+  IFS_GALLERY.push({ name: 'LinkButton', figma: 'button (65:3211) on a link; arrow-right / chat-external-link at the end (not in Figma yet)', render: () => <>
+    {['ghost', 'secondary', 'tertiary', 'primary'].map(t => (
+      <Row key={t} label={t}>
+        {states.map(s => <IFS.LinkButton key={s || 'default'} type={t} state={s} href="#scenario-12" onClick={e => e.preventDefault()}>Open scenario</IFS.LinkButton>)}
+        <IFS.LinkButton type={t} href="#scenario-12" disabled>Open scenario</IFS.LinkButton>
+      </Row>
+    ))}
+    <Row label="the action happens on another page"><IFS.LinkButton href="#budget" onClick={e => e.preventDefault()}>Edit budget</IFS.LinkButton><IFS.LinkButton href="#budgets" onClick={e => e.preventDefault()}>Go to budgets</IFS.LinkButton></Row>
+    <Row label="external (opens in a new tab)"><IFS.LinkButton href="https://www.ifs.com" external>IFS help centre</IFS.LinkButton></Row>
+    <Row label="sizes l / m / s">{['l', 'm', 's'].map(z => <IFS.LinkButton key={z} size={z} href="#scenario-12" onClick={e => e.preventDefault()}>Open scenario</IFS.LinkButton>)}</Row>
+    <Row label="disabled with a reason"><IFS.LinkButton href="#scenario-12" disabled disabledReason="Only portfolio owners can open draft scenarios">Open draft scenario</IFS.LinkButton></Row>
   </> });
 ```
 
@@ -308,6 +328,19 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       </Row>
     ))}
     <Row label="sizes l / m / s">{['l', 'm', 's'].map(z => <IconButton key={z} type="secondary" size={z} icon="system-settings" label="Settings" />)}</Row>
+    {/* 1-I1 (owner Dec 7): a tool toggle that is on (one at a time) = solid fill, no line; hover keeps it */}
+    <Row label="tool toggle off / on (hover to see it keep the fill)">
+      <IconButton size="m" icon="map-tool-bar-lasso" label="Lasso select" aria-pressed={false} />
+      <IconButton size="m" icon="map-tool-bar-lasso" label="Lasso select" aria-pressed state="pressed" />
+    </Row>
+    {/* Opens a menu (owner Dec 7): the ⋯ More button open = Dark white 20, Light muted purple 500 at 40 */}
+    <Row label="opens a menu: rest / open">
+      {['ghost', 'tertiary', 'secondary', 'primary'].map(t => <React.Fragment key={t}>
+        <IconButton type={t} icon="system-dots-horizont" label="More" aria-haspopup="menu" aria-expanded={false} />
+        <IconButton type={t} icon="system-dots-horizont" label="More" aria-haspopup="menu" aria-expanded state="pressed" />
+      </React.Fragment>)}
+      <IFS.Menu more="More" items={[{ label: 'Rename' }, { label: 'Duplicate' }, { label: 'Delete', destructive: true }]} />
+    </Row>
   </> });
 ```
 
@@ -326,6 +359,23 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <ValueMapButton type="input" />
       <ValueMapButton type="shape" />
     </Row>
+  </> });
+```
+
+### ToolGroup
+```jsx
+  IFS_GALLERY.push({ name: 'ToolGroup', figma: 'none (kit-only: ghost icon buttons M in the map cluster box; pick one or actions, 3-C, owner Dec 8)', render: () => <>
+    <Row label="actions (vertical) · pick one (vertical, horizontal): arrow keys move along the group" top>
+      <ToolGroup label="Zoom" items={TG_ZOOM} />
+      <ToolGroup label="Map tools" mode="single" defaultValue="pointer" items={TG_TOOLS} />
+      <ToolGroup label="Map tools" mode="single" orientation="horizontal" defaultValue="lasso" items={TG_TOOLS} />
+    </Row>
+    {['dark', 'light'].map(m => <Row key={m} label={`on a declared ${m} map: --map-glass (3-C2, rule 4.2)`} top>
+      <div data-base-map={m} style={{ display: 'flex', gap: 'var(--space-300)', padding: 'var(--space-300)', borderRadius: 'var(--radius-card)', background: 'var(--color-surface-nested)' }}>
+        <ToolGroup label="Zoom" items={TG_ZOOM} />
+        <ToolGroup label="Map tools" mode="single" defaultValue="pointer" items={TG_TOOLS} />
+      </div>
+    </Row>)}
   </> });
 ```
 
@@ -1018,22 +1068,14 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### CircularButton
-```jsx
-  IFS_GALLERY.push({ name: 'CircularButton', figma: 'circular-button-molecule (72:9983)', render: () => <>
-    {[undefined, 'hover', 'pressed', 'disabled', 'focus'].map(s => (
-      <Row key={s || 'default'} label={s || 'default'}>
-        {dirs.map(d => <CircularButton key={d} direction={d} hotkey="⌘K" state={s === 'disabled' ? undefined : s} disabled={s === 'disabled'}>{'{label}'}</CircularButton>)}
-      </Row>
-    ))}
-  </> });
-```
-
 ### CircularMenu
 ```jsx
   IFS_GALLERY.push({ name: 'CircularMenu', figma: 'circular-button-organism (72:10235)', render: () => <>
     <Row label="4 / 3 / 2 buttons">{[4, 3, 2].map(n => <CircularMenu key={n} actions={acts(n)} />)}</Row>
     <Row label="hover">{dirs.map(d => <CircularMenu key={d} actions={acts(4)} hover={d} />)}</Row>
+    {/* Direction buttons (circular-button-molecule 72:9983; part of CircularMenu since Dec 7, IFS.CircularButton deprecated): rest, hover, pressed, disabled, focus */}
+    <Row label="direction buttons: default / hover / pressed / disabled / focus">{[undefined, 'hover', 'pressed', 'disabled', 'focus'].map(st => (
+      <CircularMenu key={st || 'default'} actions={acts(4).map(a => ({ ...a, state: st === 'disabled' ? undefined : st, disabled: st === 'disabled' }))} />))}</Row>
     <Row label="live (Mod+1…4)"><CircularMenu actions={[
       { direction: 'top', label: 'Expand', hotkey: '⌘1', shortcut: 'Mod+1' }, { direction: 'right', label: 'Connect', hotkey: '⌘2', shortcut: 'Mod+2' },
       { direction: 'bottom', label: 'Collapse', hotkey: '⌘3', shortcut: 'Mod+3' }, { direction: 'left', label: 'Back', hotkey: '⌘4', shortcut: 'Mod+4', disabled: true },
@@ -1077,6 +1119,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <PhoneField size={z} label="Typing" hint="Hint" description="{text}" state="typing" defaultValue="(123)" />
         <PhoneField size={z} label="Filled" hint="Hint" description="{text}" defaultValue="(123)456-7890" />
         <PhoneField size={z} label="Error" hint="Hint" error="{text}" defaultValue="(123)456-7890" />
+        <PhoneField size={z} label="Warning (2-C)" hint="Hint" warning="This number is on another contact. You can still save." defaultValue="(123)456-7890" />
+        <PhoneField size={z} label="Read-only (2-A)" hint="Hint" readOnly defaultValue="(123)456-7890" />
         <PhoneField size={z} label="Disabled" hint="Hint" description="{text}" disabled />
         <PhoneField size={z} label="Focus" hint="Hint" description="{text}" state="focus" />
         <PhoneField size={z} label="Cooper" hint="Hint" description="{text}" cooper />
@@ -1103,26 +1147,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Slider label="{heading-slider}" hint="Hint" description="{text}" icon="system-star-favourite" defaultValue={15} disabled />
       <Slider label="Budget range" description="Drag either end" type="range" defaultValue={[20, 70]} formatValue={v => `$${v}k`} />
     </div>
-  </> });
-```
-
-### FormCard
-```jsx
-  IFS_GALLERY.push({ name: 'FormCard', figma: 'form-card-organism (5826:24755)', render: () => <>
-    <IFS.Inline gap="600" align="start" wrap>
-      <FormCard title="Welcome to IFS Copperleaf" description="Sign in with your work email." style={{ width: 464 }}
-        fields={[{ name: 'email', label: 'Email', type: 'email', placeholder: 'you@company.com' }, { name: 'password', label: 'Password', type: 'password', placeholder: '••••••••' }]}
-        primaryAction={{ label: 'Sign in' }} onSubmit={v => console.log('FormCard submit', v)}>
-        <IFS.Checkbox>Remember me</IFS.Checkbox>
-      </FormCard>
-      <FormCard title="New contact" divider style={{ width: 464 }} secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save' }}
-        fields={[{ name: 'first', label: 'First name' }, { name: 'last', label: 'Last name' }, { name: 'email', label: 'Email', type: 'email' },
-          { name: 'phone', label: 'Phone', type: 'phone', required: false }]} onSubmit={v => console.log(v)} />
-      <FormCard title="Loading" style={{ width: 464 }} loading fields={[{ name: 'a', label: 'A' }, { name: 'b', label: 'B' }]} secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save' }} />
-      <FormCard title="Submitting" style={{ width: 464 }} submitting defaultValues={{ a: 'Value' }} fields={[{ name: 'a', label: 'Name' }]} secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save' }} />
-      <FormCard title="Form-level error" style={{ width: 464 }} error="Email or password is incorrect." defaultValues={{ email: 'pat@company.com' }}
-        fields={[{ name: 'email', label: 'Email', type: 'email' }]} primaryAction={{ label: 'Sign in' }} />
-    </IFS.Inline>
   </> });
 ```
 
@@ -1181,6 +1205,35 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'TextArea', figma: 'text-area-organism (3024:9383)', render: () => <>
     {fieldStates(TextArea)}
+    <Row label="grows to maxHeight, then scrolls; count with maxLength (2-D, Dec 8)">
+      <TextArea style={W} label="Business case" description="Why this investment, in a few sentences." maxLength={500} maxHeight={400}
+        defaultValue="Replaces the 1968 transformer at North Substation. The 2025 inspection rated failure risk high." />
+      <TextArea size="m" style={W} label="Comment for the reviewer" maxHeight={160} description="No limit: grows to 160, then scrolls." defaultValue={'Line 1\nLine 2\nLine 3\nLine 4\nLine 5\nLine 6\nLine 7\nLine 8'} />
+      <TextArea size="m" style={W} label="Summary" maxLength={40} defaultValue="Past the limit: the count turns red and the error shows." />
+    </Row>
+  </> });
+```
+
+### NumberField
+```jsx
+  IFS_GALLERY.push({ name: 'NumberField', figma: 'none yet (code first: 2-B, owner Dec 7 + Dec 8; built on text-field-organism)', render: () => <>
+    <Row label="money (exact in the field, compact under it)">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY27" format="money" min={0} max={50000000} defaultValue={2400000} />)}
+    </Row>
+    <Row label="number + unit">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Customers affected" suffix="customers" defaultValue={4200} />)}
+    </Row>
+    <Row label="range error (min 0)">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY28" format="money" min={0} defaultValue={-200} />)}
+    </Row>
+    <Row label="warning">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY27" format="money" min={0} defaultValue={2400000}
+        warning="Above the FY27 envelope ($2.0M). You can still save." />)}
+    </Row>
+    <Row label="read-only / disabled">
+      <NumberField style={W} label="Approved budget" format="money" defaultValue={1250000} readOnly />
+      <NumberField size="m" style={W} label="Approved budget" format="money" defaultValue={1250000} disabled />
+    </Row>
   </> });
 ```
 
@@ -1195,6 +1248,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="overflow"><Search defaultValue="pricing model impacts different companies" /></Row>
     <Row label="disabled"><Search disabled /></Row>
     <Row label="filter"><Search filter /></Row>
+    <Row label="scope filter (2-E, Dec 8)"><Search scope="Assets" placeholder="Search assets" onScopeRemove={() => {}} style={{ width: 320 }} /></Row>
   </> });
 ```
 
@@ -1213,6 +1267,39 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Checkbox disabled aria-label="Select" {...p} />
       </Row>
     ))}
+    <Row label="group: label, hint, error (3-A, Dec 8)">
+      <CheckboxGroup label="Notify me when it changes" required description="Pick at least one." defaultValue={['status']}
+        options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
+      <CheckboxGroup label="Notify me when it changes" required error="Pick at least one change to be notified about"
+        options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
+      <Checkbox error="Confirm before you run the optimization">I confirm the scenario constraints are complete</Checkbox>
+    </Row>
+  </> });
+```
+
+### CheckboxGroup
+(from the Checkbox example)
+```jsx
+  IFS_GALLERY.push({ name: 'Checkbox', figma: 'checkbox-molecule (153:61241), checkbox-atom (153:60798)', render: () => <>
+    {[['unselected', {}], ['selected', { defaultChecked: true }], ['indeterminate', { indeterminate: true }]].map(([n, p]) => (
+      <Row key={n} label={n}>
+        {cbStates.map(s => <Checkbox key={s || 'd'} state={s} style={{ width: 150 }} {...p}>{s || 'default'}</Checkbox>)}
+        <Checkbox disabled style={{ width: 150 }} {...p}>disabled</Checkbox>
+      </Row>
+    ))}
+    {[['atom off', {}], ['atom on', { defaultChecked: true }], ['atom indeterminate', { indeterminate: true }]].map(([n, p]) => (
+      <Row key={n} label={n}>
+        {cbStates.map(s => <Checkbox key={s || 'd'} state={s} aria-label="Select" {...p} />)}
+        <Checkbox disabled aria-label="Select" {...p} />
+      </Row>
+    ))}
+    <Row label="group: label, hint, error (3-A, Dec 8)">
+      <CheckboxGroup label="Notify me when it changes" required description="Pick at least one." defaultValue={['status']}
+        options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
+      <CheckboxGroup label="Notify me when it changes" required error="Pick at least one change to be notified about"
+        options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
+      <Checkbox error="Confirm before you run the optimization">I confirm the scenario constraints are complete</Checkbox>
+    </Row>
   </> });
 ```
 
@@ -1231,9 +1318,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Radio disabled checked={on} readOnly aria-label="Option" />
       </Row>
     ))}
-    <Row label="RadioGroup">
+    <Row label="RadioGroup (visible label, 3-J / 3-A)">
       <RadioGroup label="Plan" defaultValue="b" options={[{ value: 'a', label: 'Option A' }, { value: 'b', label: 'Option B' }, { value: 'c', label: 'Option C (disabled)', disabled: true }]} />
-      <RadioGroup label="Plan" direction="horizontal" defaultValue="a" options={[{ value: 'a', label: 'Left' }, { value: 'b', label: 'Right' }]} />
+      <RadioGroup label="Optimize for" description="What the optimizer ranks first." direction="horizontal" defaultValue="value" options={[{ value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk reduction' }]} />
+      <RadioGroup label="Optimize for" required error="Choose what to optimize for" direction="horizontal" options={[{ value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk reduction' }]} />
     </Row>
   </> });
 ```
@@ -1254,9 +1342,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Radio disabled checked={on} readOnly aria-label="Option" />
       </Row>
     ))}
-    <Row label="RadioGroup">
+    <Row label="RadioGroup (visible label, 3-J / 3-A)">
       <RadioGroup label="Plan" defaultValue="b" options={[{ value: 'a', label: 'Option A' }, { value: 'b', label: 'Option B' }, { value: 'c', label: 'Option C (disabled)', disabled: true }]} />
-      <RadioGroup label="Plan" direction="horizontal" defaultValue="a" options={[{ value: 'a', label: 'Left' }, { value: 'b', label: 'Right' }]} />
+      <RadioGroup label="Optimize for" description="What the optimizer ranks first." direction="horizontal" defaultValue="value" options={[{ value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk reduction' }]} />
+      <RadioGroup label="Optimize for" required error="Choose what to optimize for" direction="horizontal" options={[{ value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk reduction' }]} />
     </Row>
   </> });
 ```
@@ -1349,6 +1438,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Box><NavItem type="submenu" expanded>Submenu</NavItem></Box>
     </Row>
     <Row label="subtitle"><Box w={216}><NavSubtitle action={{ label: 'Add alternative' }}>Alternatives</NavSubtitle></Box></Row>
+    <Row label="groups (3-E3): group titles share the menu type; a divider before each new group; current = fill + label, no edge line (4-N1)" style={{ alignItems: 'flex-start' }}>
+      <Box w={216}><div style={{ display: 'flex', flexDirection: 'column' }}>
+        <NavSubtitle>Portfolio</NavSubtitle><NavItem active>Investments</NavItem><NavItem>Scenarios</NavItem>
+        <NavSubtitle>Assets</NavSubtitle><NavItem>Asset register</NavItem><NavItem>Risk register</NavItem>
+      </div></Box>
+    </Row>
   </> });
 ```
 
@@ -1371,6 +1466,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Box><NavItem type="submenu" expanded>Submenu</NavItem></Box>
     </Row>
     <Row label="subtitle"><Box w={216}><NavSubtitle action={{ label: 'Add alternative' }}>Alternatives</NavSubtitle></Box></Row>
+    <Row label="groups (3-E3): group titles share the menu type; a divider before each new group; current = fill + label, no edge line (4-N1)" style={{ alignItems: 'flex-start' }}>
+      <Box w={216}><div style={{ display: 'flex', flexDirection: 'column' }}>
+        <NavSubtitle>Portfolio</NavSubtitle><NavItem active>Investments</NavItem><NavItem>Scenarios</NavItem>
+        <NavSubtitle>Assets</NavSubtitle><NavItem>Asset register</NavItem><NavItem>Risk register</NavItem>
+      </div></Box>
+    </Row>
   </> });
 ```
 
@@ -1725,14 +1826,19 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 
 ### SplitButton
 ```jsx
-  IFS_GALLERY.push({ name: 'SplitButton', figma: 'header-pattern main action [patterns] (138:291660)', render: () => (
+  IFS_GALLERY.push({ name: 'SplitButton', figma: 'header-pattern main action [patterns] (138:291660)', render: () => (<>
     <Row label="states">
       <SplitButton onClick={() => IFS.toast({ title: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => IFS.toast({ title: 'Revisions requested', description: 'Sent back to Jordan Price.' }) }]}>Approve</SplitButton>
       <SplitButton disabled iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
       <SplitButton disabled iconLeft="system-check">Revisions requested</SplitButton>
       <SplitButton type="secondary" onClick={() => {}}>Publish</SplitButton>
     </Row>
-  ) });
+    {/* 1-S1 (owner Dec 7): Secondary = one outline and a full divider; open = the Stronger fill and the caret turned up (click the caret) */}
+    <Row label="secondary with a menu · disabled">
+      <SplitButton type="secondary" onClick={() => {}} items={[{ label: 'Publish and notify' }, { label: 'Schedule' }]}>Publish</SplitButton>
+      <SplitButton type="secondary" disabled items={[{ label: 'Schedule' }]}>Publish</SplitButton>
+    </Row>
+  </>) });
 ```
 
 ### ReadinessEvaluation
@@ -2820,6 +2926,13 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Menu inline items={[{ label: 'Default' }, { label: 'Hover', state: 'hover' }, { label: 'Selected', selected: true }, { label: 'Disabled', disabled: true }, { label: 'Danger', danger: true }]} />
       <Menu inline size="l" items={[{ label: 'Approve', description: 'Moves the item to the next stage' }, { label: 'Approve with note', description: 'Adds a note for the next approver' }]} />
     </Row>
+    <Row label="groups (3-E, owner Dec 8): 1 line · 2 lines with a description (check on the first line, 3-E5) · a divider before each new group" style={{ alignItems: 'flex-start' }}>
+      <Menu inline size="l" label="Reviewer" items={REVIEWERS(false)} />
+      <Menu inline size="l" label="Reviewer, with roles" items={REVIEWERS(true)} />
+    </Row>
+    <Row label="Select opens the same list (groups, 2-line options)" style={{ alignItems: 'flex-start', height: 300 }}>
+      <div style={{ width: 320 }}><Select size="m" defaultOpen label="Reviewer" listSize="l" defaultValue={1} options={REVIEWER_OPTS} /></div>
+    </Row>
     <Row label="destructive last · copy link · disabled with reason" style={{ alignItems: 'flex-start' }}>
       <Menu inline items={[{ label: 'Delete', icon: 'system-trash-delete', destructive: true }, { label: 'Copy link', copy: true }, { label: 'Compare', icon: 'compare', disabled: true, reason: 'Compare is not available for a Draft in the Input stage' }, { label: 'Rename', icon: 'system-edit-rename' }]} />
     </Row>
@@ -2837,7 +2950,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="size" style={{ alignItems: 'flex-start' }}>{sizes.map(z => <span key={z} className="g-label t-body-m-regular" style={W}>{z}</span>)}</Row>
     {triggerStates.map(([n, p]) => (
       <Row key={n} label={n}>
-        {sizes.map(z => <div key={z} style={W}><Select size={z} label="Label" options={OPTS} {...p} /></div>)}
+        {sizes.map(z => <div key={z} style={W}><Select {...sz(z)} label="Label" options={OPTS} {...p} /></div>)}
       </Row>
     ))}
     <Row label="open: down / up" style={{ alignItems: 'flex-start', height: 520 }}>
@@ -2859,7 +2972,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       ['loading', { loading: true, defaultValue: [1, 2, 3] }], ['filled', { defaultValue: [1, 2, 3] }], ['overflow', { defaultValue: [1, 2, 3, 4, 5, 6, 7, 8] }],
       ['error', { error: 'Select at least one option' }], ['disabled', { disabled: true }]].map(([n, p]) => (
       <Row key={n} label={n}>
-        {sizes.map(z => <div key={z} style={{ width: z === 's' ? 120 : 340 }}><MultiSelect size={z} label="Label" options={OPTS} {...p} /></div>)}
+        {sizes.map(z => <div key={z} style={{ width: z === 'quiet' ? 120 : 340 }}><MultiSelect {...sz(z)} label="Label" options={OPTS} {...p} /></div>)}
       </Row>
     ))}
     <Row label="open" style={{ alignItems: 'flex-start', height: 250 }}>
@@ -2908,6 +3021,21 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Chip onRemove={() => {}}>Removable</Chip>
     </Row>
   </> });
+```
+
+### ChipRow
+```jsx
+  IFS_GALLERY.push({ name: 'ChipRow', figma: 'none (kit-only: filter chips on one line, the rest behind "+N", 3-B, owner Dec 8)', render: () => {
+    const [chips, setChips] = React.useState(FILTERS);
+    return <>
+      <Row label="one line · +N opens the compact popover (each chip still removable) · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
+        <div style={{ width: 480, display: 'flex', alignItems: 'center', gap: 'var(--space-200)' }}>
+          <ChipRow label="Map filters" style={{ flex: 1 }}>{chips.map(n => <Chip key={n} onRemove={() => setChips(chips.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
+          <IFS.Button type="ghost" size="s" onClick={() => setChips(FILTERS)}>Reset</IFS.Button>
+        </div>
+      </Row>
+    </>;
+  } });
 ```
 
 ### Calendar
@@ -3223,6 +3351,14 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'Popover', figma: 'popover-organism (4394:56471)', render: () => <>
     <Row label="default" top><Popover inline title="{title}" count={3} search onFilter={() => {}} style={{ height: 360 }} /></Row>
     <Row label="controlled search (clearable)" top><SurfPopoverSearch /></Row>
+    <Row label='size="s": compact, small pick lists (3-B, owner Dec 8) · with and without a title' top>
+      <Popover inline size="s" title="More filters" count={4}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n => <IFS.Chip key={n} onRemove={() => {}}>{n}</IFS.Chip>)}</div>
+      </Popover>
+      <Popover inline size="s" showClose={false}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review'].map(n => <IFS.Chip key={n} onRemove={() => {}}>{n}</IFS.Chip>)}</div>
+      </Popover>
+    </Row>
     <Live>
       <Popover trigger={<Button iconRight="arrow-chevron-down">16 Documents</Button>} title="Documents" count={16} search onFilter={() => {}}>
         <Filler h={80}>Esc, outside click or ✕ closes.</Filler>

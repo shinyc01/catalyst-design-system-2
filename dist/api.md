@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.8, generated 2026-12-04. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.9, generated 2026-12-08. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -89,7 +89,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### Icon
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Icon artwork exported from Figma reuses fixed ids (clipPath, gradients, masks: e.g. cooper-evidence-icon's clip0_4131_18650), so a second
+Icon artwork exported from Figma reuses fixed ids (clipPath, gradients, masks: e.g. the old cooper-evidence-icon clip0_4131_18650), so a second
 instance on the page would point at the first one's defs (and draw nothing once that one is hidden or gone). Each rendered instance gets
 its own suffix on every id and on the references to it (url(#…), href="#…").
 `function Icon({ name, size = 16, variant, className, style, title })`
@@ -288,10 +288,23 @@ disabledReason (rule 9.10, Nov 26): with `disabled`, the button stays focusable 
 it ("Only portfolio owners can publish"). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).
 The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it
 without the tooltip (audit run 2 A11Y M1). A permanent reason (a permission) also shows as visible text near the control (rule 9.10).
-href (rule 14.1, audit run 2 item 12): a move (open an object, go to a screen, go up a level) renders as a link, <a href>, with the
-Ghost look by default (type may still be passed), so it opens in a new tab, shows its address and reads as a link. With `disabled` it
-stays a link: <a aria-disabled> without href (not followed; focusable when it has a disabledReason).
+Button is for actions on this screen (rule 14.1, owner Dec 7, 1-L1). A move to another page is a LinkButton (below).
+href: deprecated since 2.0.9 (1-L1, owner Dec 7): use LinkButton. It keeps working until 3.0 (renders the same <a href> with the Ghost
+look by default, no arrow added) and warns once in the console.
+A down caret as iconRight (arrow-caret-down-filled, arrow-chevron-down) on a menu trigger turns up while the menu is open (1-S1 Flip, button.css).
 `function Button({ type, size = 'm', iconLeft, iconRight, loading, children, state, className, onClick, disabled, disabledReason, href, ...rest })`
+
+### LinkButton
+**Tier:** Component
+LinkButton (1-L1, owner Dec 7; rule 14.1): a move to another page with the Button look, rendered as a real link (<a href>), so it opens
+in a new tab, shows its address and is read as a link. Button stays for actions on this screen.
+The label says where it goes ("Open scenario", "Go to budgets") or names the action when it happens on another page ("Edit budget");
+arrow-right at the end says it happens on another page (it flips in RTL). external (or target="_blank"): a page that opens in a new
+tab shows chat-external-link instead, adds visually hidden "(opens in a new tab)" and rel="noopener noreferrer".
+Props: href (required), children = label, type primary|secondary|tertiary|ghost (default ghost, as Button href was), size l|m|s
+(default m), iconLeft, external, disabled (stays a link: <a aria-disabled>, no href), disabledReason (rule 9.10), state (gallery),
+plus any <a> attribute.
+`function LinkButton({ href, type = 'ghost', size = 'm', iconLeft, external, children, state, className, onClick, disabled, disabledReason, target, rel, ...rest })`
 
 ### IconButton
 **Tier:** Component
@@ -304,8 +317,9 @@ Always pass a `label` — it becomes the accessible name and tooltip.
 ### EvidenceButton
 **Tier:** Component
 Figma: the circle Tertiary S icon-button with the Cooper evidence icon (content-card-organism show-icon-button,
-panel-organism show-evidence-chain, the Cooper button of every core chart header). One button for all of them (2.0.3):
-the chart header's look (cooper-evidence-icon, medium variant) at the standard 16px icon size.
+panel-organism show-evidence-chain, the Cooper button of every core chart header). One button for all of them (2.0.3).
+Icon: 1-E1 L6 (owner Dec 7): cooper-evidence-icon, the Figma handover dot layout in one colour; while hovered or focused it loops
+(the data gather into the Cooper dot and open back out, 5.25 s; button.css); reduced motion: the colour change only.
 Props: onClick, active (the chain for this value is open → aria-expanded + pressed look), label (accessible name).
 `function EvidenceButton({ onClick, active, label = 'Evidence chain', className, ...rest })`
 
@@ -326,6 +340,20 @@ Props: type shape|input (Figma Type=Shape: Collapse + Expand + Fit; Type=Input: 
 Fit = button Ghost size M (32) in a fixed 32x32 frame. Deprecated (2.0.8, until 3.0): selected, defaultSelected and onSelect are ignored
 (Figma's Selected variant is no longer drawn).
 `function ValueMapButton({ type = 'shape', selected, defaultSelected, onSelect, onFit, onExpand, onCollapse, className, ...rest })`
+
+### ToolGroup
+**Tier:** Component
+------------------------------------------------------------------------------------------ 
+ToolGroup (3-C, owner Dec 8; no Figma set yet): a group of tools, ghost IconButtons size M in one box, vertical (default) or horizontal.
+mode "actions" (default): plain buttons, no selected state (zoom, layers). mode "single": pick one, one tool stays on (aria-pressed;
+clicking the on tool keeps it on): the on tool renders state="pressed" + aria-pressed so it takes the shared tool-on look (1-I1, button.css).
+The box is the kit map cluster look (soft line, shadow, blur, 2 padding); on a map it takes --map-glass (3-C2 + 3-C3, owner Dec 8: the Nov 25
+rule G3, foundations/layout.css). SegmentedControl stays for switching a view; ToolGroup is for tools.
+Keyboard (WAI-ARIA toolbar): one tab stop; arrow keys along the group (↑ / ↓ vertical, ← / → horizontal, mirrored in RTL), Home / End.
+Hover, press, focus and the tooltip are every icon button's.
+Props: items = [{ value, icon, label (accessible name + tooltip), disabled, onClick }], mode actions|single, value / defaultValue / onChange(value, item)
+(single), orientation vertical|horizontal, label (the toolbar's accessible name).
+`function ToolGroup({ items = [], mode = 'actions', value, defaultValue = null, onChange, orientation = 'vertical', label, className, ...rest })`
 
 ### MapToolbar
 **Tier:** Component
@@ -1010,11 +1038,12 @@ Props: location top|center|bottom, height (track length, Figma 1000).
 ### CircularButton
 **Tier:** Component
 **In handovers:** only inside other components (8×); don't place on its own
-Figma: circular-button-molecule (72:9983)
+Figma: circular-button-molecule (72:9983): CircularMenu's direction button. Folded into CircularMenu (owner Dec 7): it is only ever used
+inside it, so it is internal (CircularMenuButton). IFS.CircularButton still works, deprecated until 3.0 (warns once): use CircularMenu.
 Props: direction left|right|top|bottom (Figma Type = which side of the hub it sits on), children = button label,
 hotkey (hotkey-atom text; absent = show-hotkey off), icon (arrow swap; defaults point at the hub), disabled,
 state hover|pressed|focus (gallery), plus any <button> attribute.
-`function CircularButton({ direction = 'left', children, hotkey, icon, state, className, ...rest })`
+`function CircularButton(props)`
 
 ### CircularMenu
 **Tier:** Component
@@ -1023,7 +1052,8 @@ Figma: circular-button-organism (72:10235)
 A radial menu of 2–4 directional actions around a point on a canvas node (more than 4 → use a menu).
 Props: actions = [{ direction top|right|bottom|left, label, hotkey (display text, e.g. "⌘1"),
   shortcut (key combo, e.g. "Mod+1"; works while the menu is mounted), onSelect, disabled }],
-onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery),
+onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery; an action's own `state`
+hover|pressed|focus forces that look on its direction button — gallery),
 autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.
 `function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest })`
 
@@ -1058,11 +1088,12 @@ expand button of a collapsed panel rail, which the pattern screens draw as type 
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: mobile-number-field-organism (8947:11306) — text-field shell + country select (single-select-atom S) + divider.
-Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text), error (true or message), disabled, required (* marker + native required),
+Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text), error (a message, or true to show the description as the error, rule 9.3),
+warning (2-C, Dec 8: a message with the triangle icon; the edge stays, saving is allowed), readOnly (2-A: the quiet box; the country stays as it is), disabled, required (* marker + native required),
 placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
 cooper / generating (Cooper states), state hover|focus|typing (gallery), id, name, plus <input> attributes.
-`function PhoneField({ size = 'l', label, hint, description, error, disabled, required, placeholder, value, defaultValue = '', onChange, country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, generating, state, className, style, id, ...rest })`
+`function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange, country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, generating, state, className, style, id, ...rest })`
 
 ### SliderTrack
 **Tier:** Component
@@ -1082,27 +1113,6 @@ formatValue(v) for the Number, icon (show-left-icon: a Ghost S circle icon-butto
 and every SliderTrack prop (type, min, max, step, value/defaultValue/onChange, disabled, thumbState).
 Use <Slider> without label for the bare molecule. The track fills its parent: inside a flex row give the Slider flex:1, or it shrinks to 60.
 `function Slider({ label, hint, description, showValue = true, formatValue, icon, iconLabel, onIconClick, value, defaultValue, onChange, className, style, ...track })`
-
-### FormCard
-**Tier:** Component
-**In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: form-card-organism (5826:24755)
-A surface that wraps a form: header (title, description, one action) → optional divider → body (fields) → optional footer.
-Form rules (rule 14.4, Nov 26): fields are required unless marked `required: false` (optional fields may be shown); a required
-field draws the * marker after its label and the form shows "Fields marked * are required." at the top (WCAG 3.3.2, H90);
-the primary never disables to signal "incomplete"; submit validates every field at once, shows each error inline, scrolls to
-and focuses the first invalid field (which reads its own error) and announces one polite count ("3 fields need attention",
-rule 9.19). No summary list on a single page.
-Props: title, description, action (node, e.g. an IconButton), divider (bool),
-fields = [{ name, label, type text|email|password|phone|textarea|select, placeholder, hint, description, options (select),
-  required (default true; false = optional, no marker, not checked when empty), defaultValue,
-  validate(value, values) → message | undefined, requiredMessage }],
-children (extra body content after the fields), values / defaultValues / onValuesChange(values),
-primaryAction = { label } (submit; pass the verb + object, rule 8.10: "Send for approval", "Create scenario"; no "Submit" default, the label falls back to "Save"), secondaryAction = { label, onClick }, footer (node replacing the actions),
-onSubmit(values, event) — only called when everything is valid, validate(values) → { name: message } (extra form checks),
-error (form-level message, e.g. rejected credentials), loading (field skeletons, actions disabled),
-submitting (primary spinner; the fields lock read-only and keep their look, no dimming: Dec 3), size of fields (l|m, default l), className, style.
-`function FormCard({ title, description, action, divider, fields = [], children, values, defaultValues, onValuesChange, primaryAction = { label: 'Save' }, secondaryAction, footer, onSubmit, validate, error, loading, submitting, fieldSize = 'l', className, style, ...rest })`
 
 ### IconPicker
 **Tier:** Component
@@ -1148,24 +1158,52 @@ IS-6 (Nov 30; rules 7.1, 9.3, 9.14): a field error shows the danger icon (status
 alone. Decorative (aria-hidden): the message is the text. Shared by the field shells (TextField, TextArea, the select family, PhoneField).
 `function FieldErrorIcon() { return <IFS.Icon name="status-error-filled" size={16} className="ifs-field__error-icon" />; }`
 
+### FieldWarningIcon
+**Tier:** Component
+2-C (owner Dec 8): a field warning shows a triangle (status-warning-triangle-filled, 16, the warning icon role) before its message,
+so it never looks like the round error icon. Decorative, as FieldErrorIcon.
+`function FieldWarningIcon() { return <IFS.Icon name="status-warning-triangle-filled" size={16} className="ifs-field__warning-icon" />; }`
+
+### fieldMessage
+**Tier:** Component
+`function fieldMessage({ error, warning, description, name = 'field' })`
+
 ### TextField
 **Tier:** Component
 **In handovers:** placed 30× (Value, Build, Explore) · usual: size m (32) 93%
 Figma: text-field-organism (210:77559)
 Props: size l|m, label (Figma Title), hint (tooltip text → question-hint icon), placeholder, description (Hint text),
-error (true, or a string that replaces the description), disabled, iconLeft / iconRight (icon names),
-suffix (Figma textRight), cooper (Figma State=Cooper ring), generating (Cooper Generating: loader),
+error (a message string that replaces the description, or true to show the description as the error: edge, icon and message always together, rule 9.3),
+warning (2-C, Dec 8: a message under the field in the warning colour with the triangle icon; the edge stays, saving is allowed; error wins),
+readOnly (2-A, Dec 7: the quiet box, still focusable and copyable), disabled, iconLeft / iconRight (icon names),
+suffix (Figma textRight: a code or unit, rule 8.26), cooper (Figma State=Cooper ring), generating (Cooper Generating: loader),
 required (rule 14.4: draws the * marker after the label and sets the native `required`, so screen readers say "required"),
 value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only), plus any <input> attribute.
-`function TextField({ size = 'l', label, hint, description, error, disabled, iconLeft, iconRight, suffix, cooper, generating, required, value, defaultValue = '', onChange, state, className, style, id, type = 'text', ...rest })`
+`function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly, iconLeft, iconRight, suffix, cooper, generating, required, value, defaultValue = '', onChange, state, className, style, id, type = 'text', ...rest })`
 
 ### TextArea
 **Tier:** Component
 **In handovers:** placed 5× (Build) · usual: Size l (140) 100%
 Figma: text-area-organism (3024:9383)
-Props: size l (140px tall) | m (100px), label, hint, placeholder, description, error, disabled, iconLeft,
+Props: size l (starts 140 tall) | m (starts 100), label, hint, placeholder, description, error, warning, readOnly, disabled, iconLeft,
 cooper, generating, required (the * marker + native `required`, as TextField), value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only).
-`function TextArea({ size = 'l', label, hint, description, error, disabled, iconLeft, cooper, generating, required, value, defaultValue = '', onChange, state, className, style, id, ...rest })`
+2-D (owner Dec 8): the box grows with the text up to `maxHeight`, then scrolls inside; it never grows without end. Set it per use: a page
+form larger, a dialog or chat input smaller (a number in px, or a CSS length; default 400 at l, 160 at m, the sizes the owner saw).
+maxLength: the count "n / max" shows at the end of the description line, only when there is a limit; past the limit it turns red and
+the field shows the error "Shorten it to {max} characters" (or your `error`). The limit is not enforced while typing, so pasted text can be shortened.
+`function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly, iconLeft, cooper, generating, required, maxHeight, maxLength, value, defaultValue = '', onChange, state, className, style, id, ...rest })`
+
+### NumberField
+**Tier:** Component
+2-B (owner Dec 7 + Dec 8): NumberField, a field for amounts and counts, on the TextField shell (no Figma component yet).
+Number rules: tabular figures (2.11); thousands separators when you leave the field, plain digits while you type (8.27); a true minus
+U+2212 (8.25); the code or unit as suffix (8.26: `suffix`, money defaults to the currency code); money shows the exact amount in the
+field and the compact amount under it from $10,000 (8.25: "$2.4M"). Start-aligned in the field (tables stay end-aligned).
+↑ / ↓ step by `step` (Shift: 10 × step). Range errors (min / max) and "not a number" use the normal field error (edge, icon, message).
+Props: value / defaultValue (number or null) / onChange(number | null, event), format number|money (default number), currency (money; default
+the IFS.format currency), min, max, step (default 1), suffix, decimals (fixed decimals shown on leaving), plus every TextField prop
+(size, label, hint, description, error (wins over the built-in messages), warning, readOnly, disabled, required, placeholder…).
+`function NumberField({ value, defaultValue = null, onChange, format = 'number', currency, min, max, step = 1, decimals, suffix, description, warning, error, onFocus, onBlur, onKeyDown, className, ...rest })`
 
 ### Search
 **Tier:** Component
@@ -1173,16 +1211,27 @@ cooper, generating, required (the * marker + native `required`, as TextField), v
 Figma: search-regular-organism (153:63462)
 Props: placeholder (default "Search"; screens name what it searches, "Search investments", rule 8.46), value / defaultValue / onChange(value, event), onSearch(value) on Enter,
 filter (Figma Filter boolean → filter icon button; onFilter called on click), disabled, state hover|focus (gallery only).
+scope + onScopeRemove (2-E, owner Dec 8): a type / scope filter at the start of the field (global search: only "Assets"), drawn as the
+kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
 A clear (×) button appears once there is text; Escape also clears.
-`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, disabled, state, className, style, ...rest })`
+`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, scope, onScopeRemove, disabled, state, className, style, ...rest })`
 
 ### Checkbox
 **Tier:** Component
 **In handovers:** placed 12× (Value) · usual: type selected 100%
 Figma: checkbox-molecule (153:61241), using checkbox-atom (153:60798)
 Props: children = label (omit for the bare 16px atom), checked / defaultChecked / onChange(checked, event),
-indeterminate (Figma Type=Indeterminate), disabled, state hover|pressed|focus (gallery only), plus <input> attributes (name, value…).
-`function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, disabled, children, state, className, style, ...rest })`
+indeterminate (Figma Type=Indeterminate), disabled, error (3-A, Dec 8: a single checkbox's own message under the box in Body/M, with the
+icon, and the danger edge on the box), value (inside a CheckboxGroup), state hover|pressed|focus (gallery only), plus <input> attributes (name…).
+`function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, disabled, error, children, state, className, style, value, ...rest })`
+
+### CheckboxGroup
+**Tier:** Component
+Checkbox group (no separate Figma component; 3-A, owner Dec 8): a fieldset of checkbox-molecule rows.
+Props: options = [{ value, label, disabled }] or <Checkbox value> children, value / defaultValue (array) / onChange(values, event),
+label (the visible group label), description (the hint under it), error (replaces the hint; the boxes take the danger edge), required (the *),
+disabled, direction vertical|horizontal.
+`function CheckboxGroup({ options, children, value, defaultValue = [], onChange, label, description, error, required, disabled, direction = 'vertical', className, style })`
 
 ### Radio
 **Tier:** Component
@@ -1196,8 +1245,10 @@ state hover|pressed|focus (gallery only). Usually rendered by RadioGroup.
 **Tier:** Component
 Radio group (no separate Figma component; stacks radio-button-molecule rows).
 Props: options = [{ value, label, disabled }] or <Radio> children, value / defaultValue / onChange(value, event),
-name, disabled, direction vertical|horizontal, label (accessible group name).
-`function RadioGroup({ options, children, value, defaultValue, onChange, name, disabled, direction = 'vertical', label, className, style })`
+name, disabled, direction vertical|horizontal. 3-J / 3-A (owner Dec 8): label is the visible group label (a fieldset legend, the field
+label look), description the hint under it, error replaces the hint (the circles take the danger edge), required the *.
+Without a label pass aria-label (a group that a visible heading already names).
+`function RadioGroup({ options, children, value, defaultValue, onChange, name, disabled, direction = 'vertical', label, description, error, required, 'aria-label': ariaLabel, className, style })`
 
 ### Switch
 **Tier:** Component
@@ -2289,6 +2340,8 @@ children = suggestion text, query (user-query: the typed part), active (keyboard
 ───────────────────────────── icon-button-following ─────────────────────────────
 Figma: icon-button-following (c0ebbac2a918ba61c650647fc685736391388744) — follow / unfollow a record (ghost S icon button).
 Props: following / defaultFollowing / onChange(following), disabled.
+An icon toggle (owner Dec 7, as the row pin): off = the outline bookmark, always shown in --color-icon-toggle-off (never darker on row
+hover or focus); on = bookmark-filled in the ghost icon colour (.ifs-icon-toggle, button.css).
 `function FollowButton({ following, defaultFollowing = false, onChange, label, className, ...rest })`
 
 ### ColumnFilter
@@ -2565,11 +2618,14 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 82× (Build, Value, Command, Explore, Plan) · usual: State=Default (54%)
 Figma: single-select-list-molecule (445715ff…, 153:62054) of single-select-list-atom (1e822b07…, 153:61939), Size S (32):
-4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85; SP6 Nov 30, Q1 Dec 1), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80; rows Body/M/medium --color-text-soft, hover = button secondary hover.
+4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85; SP6 Nov 30, Q1 Dec 1), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80;
+rows Body/M/regular in --color-text at rest, on hover and when picked (3-E4, owner Dec 8); hover = --color-state-menu-hover (Dark white 20, Light the normal hover).
+Menu is the one shared list (owner Dec 8): menu buttons open it; Select, MultiSelect and Combobox open the same list look (OptionList above), with the same
+option variants (1 line, or 2 lines with a description, the check on the first line: 3-E, 3-E5), group titles (12 bold capitals, 3-E2) and a divider before each new group.
 A dropdown of commands anchored to a trigger. Rendered at the end of <body> (Floating), so no scrolling or blurred parent clips it.
 Props: items = [{ label, icon, shortcut (Figma show-shortcut), description (Figma description line), danger, disabled, reason (tooltip on
 a disabled item), selected (check), prefix (node before the label), items (submenu), keepOpen, onClick(item, event), hidden }
-  | { divider: true } | { title: 'Section' }],
+  | { divider: true } | { title: 'Group' } (a list group title: not focusable, a divider is added before every one but the first, 3-E)],
 trigger (element; gets aria-haspopup/aria-expanded and the pressed look) or anchor (DOMRect or element, for menus opened elsewhere)
 or inline (just the list, in place: galleries and custom popovers),
 open / defaultOpen / onOpenChange, onSelect(item), align end|start, position down|up (flips when there is no room),
@@ -2585,19 +2641,24 @@ Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a subm
 **Tier:** Component
 **In handovers:** placed 13× (Explore) · usual: Size m (32) 100%
 Figma: single-select-organism (3273:26820) = single-select-atom (789:18085) + single-select-list-molecule (153:62054)
-Props: options (strings or {value,label,icon,disabled}; {divider:true} draws a separator; {action:true,label,icon,danger,onClick} is a
+Props: options (strings or {value,label,icon,disabled,description}; description = a 2-line option (3-E, owner Dec 8); {title:'Group'} = a group title, with a divider
+added before every one but the first (the shared Menu list, 3-E); {divider:true} draws a separator; {action:true,label,icon,danger,onClick} is a
 command row such as "Remove" (danger = red) that runs onClick and closes without selecting), value/defaultValue/onChange(value, option), open/defaultOpen/onOpenChange,
-size s|m|l|xl, label (m / l: drawn above the field and names it, with the * when required; xl: prefix; s: text, audit final H1),
-description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it, and shows at s too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
-iconLeft, clearable (Figma show-remove-select, default true), loading, error (true, or a string shown under the field), required (rule 14.4: * after the visible label + aria-required),
-disabled, readOnly (locked with its normal look, e.g. while a form saves; Dec 3), listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
+size m|l|xl (field height), variant default|quiet (3-D, owner Dec 8: quiet = the text-style trigger for toolbars and footers, at the M height,
+with the open fill while its list is open; size="s" is a deprecated alias for one release), label (m / l: drawn above the field and names it,
+with the * when required; xl: prefix; quiet: text, audit final H1),
+description (under the field at m / l / xl, linked with aria-describedby; an error message replaces it, and shows on quiet too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
+iconLeft, clearable (Figma show-remove-select, default true), loading, error (a message shown under the field, or true to show the description as
+the error: edge, icon and message together, rule 9.3), warning (2-C, Dec 8: a message with the triangle icon; the edge stays), required (rule 14.4: * after the visible label + aria-required),
+disabled, readOnly (2-A, Dec 7: the quiet box, no caret, still focusable; also while a form saves), listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
 `function Select(props) { return <SelectBase {...props} multi={false} />; }`
 
 ### MultiSelect
 **Tier:** Component
 **In handovers:** placed 48× (Plan, Build) · usual: Size m (40) 86%
 Figma: multiple-select-organism (3273:33904) = multiple-select-atom (3200:7897) + multiple-select-list-molecule (3273:33695)
-Same props as Select; value is an array. maxTags (default 5) tags then "+N". Size s shows "N selected". List stays open while picking.
+Same props as Select; value is an array. 3-F (owner Dec 8): the tags stay inside the field; as many as fit (at most maxTags, default 5), then "+N"
+with the hidden names as its tooltip. The quiet variant shows "N selected". List stays open while picking.
 `function MultiSelect(props) { return <SelectBase {...props} multi={true} />; }`
 
 ### Combobox
@@ -2605,12 +2666,12 @@ Same props as Select; value is an array. maxTags (default 5) tags then "+N". Siz
 **In handovers:** only inside other components (4×); don't place on its own
 Figma: signle-combobox-organism (3375:5415). Type to filter.
 Props: options, value/defaultValue/onChange(value, option), defaultOpen, defaultQuery, size m|l|xl, label (above at m / l, as Select), description, placeholder (none by default, rule 8.46),
-iconLeft, clearable, loading, error, required (* after the visible label + aria-required, rule 14.4),
+iconLeft, clearable, loading, error, warning (as Select), required (* after the visible label + aria-required, rule 14.4),
 disabled, listPosition, listTitle ("Suggested", shown before typing), resultsTitle ("Results", while typing),
 emptyTitle / emptyText / suggestions (Figma "No results" state: heading, hint and suggestion chips that fill the query;
 emptyTitle defaults to No results for “<query>”, rule 8.51),
 filter(option, query), state. While loading and open, the list shows Figma's "Searching..." panel.
-`function Combobox({ options = [], value, defaultValue = null, onChange, defaultOpen = false, defaultQuery = null, size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's', emptyTitle, emptyText = 'You might be looking for', suggestions = [], state, className, style, id, filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
+`function Combobox({ options = [], value, defaultValue = null, onChange, defaultOpen = false, defaultQuery = null, size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, warning, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's', emptyTitle, emptyText = 'You might be looking for', suggestions = [], state, className, style, id, filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
 
 ### SegmentedControl
 **Tier:** Component
@@ -2636,6 +2697,17 @@ indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma s
 remove control, default system-close; Delete/Backspace also removes), disabled, state hover|pressed|focus.
 `function Chip({ children, selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove, disabled, state, className, onClick, onKeyDown, ...rest })`
 
+### ChipRow
+**Tier:** Component
+---------- ChipRow ----------
+A row of filter chips that stays on one line (3-B, owner Dec 8): the chips that fit show; the rest go behind a "+N" chip that opens a compact
+Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them, each still removable (not a tooltip: a tooltip cannot hold buttons,
+WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is never clipped. Tables filter with their column filters by default; a chip
+filter row is only for a special table (or a map) that needs filters beyond its columns (rule 14.5).
+Props: children (Chip elements, usually removable, each with a key), label (accessible name of the group, default "Filters"),
+moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
+`function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest })`
+
 ### Calendar
 **Tier:** Component
 **In handovers:** placed 3× (Build, Command) · usual: type calendar 100%
@@ -2648,12 +2720,12 @@ Keyboard: arrows move a day/week, PageUp/PageDown change month, Home/End week st
 ### DatePicker
 **Tier:** Component
 DatePicker = select trigger (single-select-atom look) + Calendar popup (date-picker-molecule 3406:9510).
-Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size s|m|l|xl, label (above at m / l, as Select), description,
+Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size m|l|xl, variant default|quiet (as Select; size="s" a deprecated alias), label (above at m / l, as Select), description, warning (as Select),
 placeholder (none by default: an empty DatePicker shows nothing, rule 8.46), required (* after the visible label + aria-required, rule 14.4),
 format(date) → string, range, clearable, iconLeft (default system-calendar-date; null hides it), showApply (Figma show-apply-button:
 picks stay a draft until the full-width Apply button commits them), applyLabel, error, disabled, listPosition down|up, state,
 plus Calendar props (today, events, min, max).
-`function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size = 'm', label, placeholder, format = d => IFS.format.date(d), range = false, clearable = true, iconLeft = 'system-calendar-date', showApply = false, applyLabel = 'Apply', error, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
+`function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder, format = d => IFS.format.date(d), range = false, clearable = true, iconLeft = 'system-calendar-date', showApply = false, applyLabel = 'Apply', error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
 
 ## states
 
@@ -2858,7 +2930,9 @@ title (Title slot; absent = show-title off), count (counter-atom), showClose,
 search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),
 the field shows ✕ to clear once it has text, onFilter (show-filter: Secondary M icon-button),
 children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.
-`function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, children, width, inline, className, style })`
+size m (default) | s: the compact popover for small pick lists (3-B compact popover, owner Dec 8): 280 wide, a compact header (title Label/M in
+text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's "+N" uses it.
+`function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, children, width, inline, className, style })`
 
 ### FloatingBar
 **Tier:** Component

@@ -1,4 +1,4 @@
-# CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass), the run-time properties the kit sets from JS (--float-top, --float-bottom, --chat-bottom-h) and the --ifs-form-card-max-h override hook are not listed (rule 11.6).
+# CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass), the run-time properties the kit sets from JS (--float-top, --float-bottom, --chat-bottom-h) are not listed (rule 11.6).
 # Spacing scale: --space-100 = 4px, 200 = 8px, 400 = 16px, 600 = 24px. Components use colour roles only (--color-*), never --palette-*.
 --color-surface-primary: var(--palette-core-60)
 --color-surface-secondary: var(--palette-white-alpha-5)
@@ -18,6 +18,8 @@
 --color-surface-page: var(--palette-core-60)
 --color-surface-raised: var(--palette-white-alpha-5)
 --color-surface-raised-hover: var(--palette-white-alpha-8)
+--color-surface-table-card: var(--color-surface-raised)
+--color-background-counter: var(--color-surface-secondary)
 --color-surface-raised-pressed: var(--palette-white-alpha-5)
 --color-surface-row: var(--palette-white-alpha-5)
 --color-text: var(--palette-core-1000)
@@ -25,6 +27,8 @@
 --color-text-softer: var(--palette-core-600)
 --color-text-disabled: var(--palette-core-400)
 --color-text-completed: var(--palette-core-750)
+--color-text-group-title: var(--color-text-softer)
+--color-text-label: var(--color-text)
 --color-text-placeholder: var(--color-text-softer)
 --color-text-focus: var(--palette-info-300)
 --color-text-accent-purple: var(--palette-purple-400)
@@ -78,8 +82,11 @@
 --color-border-selected: var(--palette-core-1000)
 --color-border-transparent: var(--palette-white-alpha-0)
 --color-border-softer: var(--palette-core-200)
---color-border-button: var(--color-border)
---color-border-button-hover: var(--color-border-strong)
+--color-border-button: var(--palette-core-600)
+--color-border-button-hover: var(--palette-core-750)
+--color-border-button-tertiary: var(--color-border)
+--color-border-button-tertiary-hover: var(--color-border-strong)
+--color-border-button-tertiary-pressed: var(--color-border-soft)
 --color-border-input: var(--palette-core-300)
 --color-border-input-hover: var(--palette-core-450)
 --color-border-input-focus: var(--palette-core-600)
@@ -133,6 +140,20 @@
 --color-state-strong-hover: var(--palette-white-alpha-20)
 --color-state-pressed: var(--palette-white-alpha-5)
 --color-state-selected: var(--palette-white-alpha-5)
+--color-state-control-hover: var(--palette-white-alpha-15)
+--color-state-control-pressed: var(--palette-white-alpha-10)
+--color-state-control-open: var(--palette-white-alpha-20)
+--color-background-button-secondary: var(--palette-white-alpha-20)
+--color-background-button-secondary-hover: var(--palette-white-alpha-30)
+--color-background-button-secondary-pressed: var(--palette-white-alpha-5)
+--color-background-button-secondary-open: var(--palette-white-alpha-40)
+--color-background-button-primary-open: var(--palette-white-alpha-60)
+--color-text-button-secondary-pressed: var(--palette-core-750)
+--color-background-toggle-on: var(--palette-core-750)
+--color-background-toggle-on-pressed: var(--palette-core-600)
+--color-icon-toggle-on: var(--palette-core-0)
+--color-icon-toggle-off: var(--palette-core-550)
+--color-state-menu-hover: var(--color-state-strong-hover)
 --color-background-info-soft: var(--palette-info-500-alpha-10)
 --color-background-info: var(--palette-info-500-alpha-25)
 --color-background-accent-purple-soft: var(--palette-purple-500-alpha-10)
@@ -183,12 +204,13 @@
 --color-cooper-speaking-edge: var(--palette-black-alpha-24)
 --color-cooper-button-fill: var(--palette-black-alpha-60)
 --color-cooper-button-fill-pressed: var(--palette-black-alpha-60)
---color-cooper-button-glow: var(--palette-cooper-500)
+--color-cooper-button-glow: var(--palette-cooper-600)
 --color-cooper-button-glow-hover: var(--palette-cooper-500)
 --color-cooper-button-glow-pressed: var(--palette-cooper-700)
 --color-cooper-button-glow-edge: var(--palette-black-alpha-0)
 --color-cooper-button-rim: var(--palette-purple-150-alpha-25)
 --color-cooper-button-rim-center: var(--palette-black-alpha-0)
+--color-cooper-evidence-hover: var(--palette-cooper-400)
 --color-cooper-highlight-purple-strong: var(--palette-purple-700-alpha-60)
 --color-cooper-highlight-purple: var(--palette-purple-700-alpha-24)
 --color-cooper-highlight-edge: var(--palette-black-alpha-60)
@@ -401,6 +423,7 @@
 --font-weight-regular: 400
 --font-weight-medium: 500
 --font-weight-semibold: 600
+--font-weight-bold: 700
 --blur-100: 100px
 --blur-80: 80px
 --blur-40: 40px
@@ -488,6 +511,7 @@
 --layout-popover-width: 20rem
 --layout-modal-width-m: 27.5rem
 --layout-modal-width-l: 37.5rem
+--layout-popover-width-s: 17.5rem
 --layout-menu-width-s: 12.5rem
 --layout-menu-width-l: var(--layout-popover-width)
 --layout-chat-width-max: 45rem
@@ -516,6 +540,7 @@
 --motion-loop-spin-dash-rest: 1.75
 --motion-loop-spin-dash-long: 2.5
 --motion-loop-blink: 1000ms
+--motion-loop-evidence: 5250ms
 --motion-end: 1 | rtl: -1
 --palette-core-0: #000000
 --palette-core-50: #0d0d0d
@@ -882,7 +907,7 @@
 --palette-collaboration-user-13: #7b6400
 --palette-collaboration-user-14: #ac4bc9
 --palette-collaboration-user-15: #b3539d
---palette-warning-light-600: #b37200
+--palette-warning-light-600: #a86a00
 --palette-warning-light-700: #875100
 --palette-collaboration-light-user-1: #ef5533
 --palette-collaboration-light-user-2: #25324d
@@ -1096,6 +1121,9 @@
 --font-label-s-medium-weight: var(--font-weight-medium)
 --font-label-s-medium-tracking: var(--font-tracking-plus-01)
 --font-label-s-medium: var(--font-label-s-medium-weight) var(--font-size-s) var(--font-family-text)
+--font-list-group-title-weight: var(--font-weight-bold)
+--font-list-group-title-tracking: var(--font-tracking-plus-03)
+--font-list-group-title: var(--font-list-group-title-weight) var(--font-size-s) var(--font-family-text)
 --font-code-m-regular-weight: var(--font-weight-regular)
 --font-code-m-regular-tracking: var(--font-tracking-0)
 --font-code-m-regular: var(--font-code-m-regular-weight) var(--font-size-m) var(--font-family-mono)
@@ -1130,6 +1158,7 @@
 .t-code-medium
 .t-label-m-semibold
 .t-label-s-medium
+.t-list-group-title
 .t-label-s-upper
 .t-label-l-semibold
 .t-body-l-medium

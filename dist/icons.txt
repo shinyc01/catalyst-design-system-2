@@ -70,6 +70,7 @@ chat-logic-tree
 chat-microphone-mute
 chat-microphone-voice
 chat-pin
+chat-pin-filled
 chat-pinned-off
 chat-share
 clock-filled
@@ -169,6 +170,7 @@ status-error-filled
 status-evaluated-filled
 status-success-filled
 status-warning-filled
+status-warning-triangle-filled
 sustem-bolt-off
 system-access-point
 system-bolt
