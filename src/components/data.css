@@ -240,6 +240,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-content-card__lead > .ifs-icon{flex:none;color:var(--color-icon)}
 .ifs-content-card__desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
 .ifs-content-card__slot{display:flex;gap:var(--space-150)}
+.ifs-content-card__slot>*{min-width:0} /* kit finding (Dec 8): the slot is a flex row, so a wrapper grew to its widest content (six MultiSelect tags: 768 in a 328 card) and MultiSelect counted +N against the wrong width (3-F) */
 .ifs-content-card__buttons{display:flex;gap:var(--space-200)}
 .ifs-content-card__buttons > .ifs-button{flex:1 1 0;min-width:0}
 
