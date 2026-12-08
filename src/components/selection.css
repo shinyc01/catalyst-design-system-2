@@ -237,7 +237,7 @@ button.ifs-calendar__title:active{background:var(--color-state-pressed)}
 button.ifs-calendar__title:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-calendar__months{display:flex;flex-direction:column;gap:var(--space-150);min-width:calc(7 * var(--size-32) + 6 * var(--space-150))} /* the day grid's width, so a month cell is a whole grid cell when the calendar sizes to its content (date picker with Apply) */
 .ifs-calendar__month-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-150)}
-.ifs-calendar__date.ifs-calendar__month{width:auto;height:var(--size-40)}
+.ifs-calendar__month-row .ifs-calendar__date.ifs-calendar__month{width:auto;justify-self:stretch;height:var(--size-40)} /* month and year cells fill their grid cell in every calendar, fill included (the fill rule centres day cells) */
 .ifs-calendar__nav{display:flex;gap:var(--space-100)}
 .ifs-calendar__body{display:flex;flex-direction:column;gap:var(--space-150)}
 .ifs-calendar__row{display:flex;gap:var(--space-150)}
