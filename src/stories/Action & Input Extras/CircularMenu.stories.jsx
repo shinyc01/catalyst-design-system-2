@@ -9,7 +9,7 @@ export default {
   component: IFS["CircularMenu"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** circular-button-organism (72:10235)\n\n\nUse: A small fixed set (2–4) of related actions tied to a point on a canvas/map node, each with direction + keyboard shortcut, for fast repeat use.\n\nDon't: More than ~4 actions; actions not memorable by position; primary page actions (those belong in toolbars/labelled buttons)." } },
+    docs: { description: { component: "**Figma:** circular-button-organism (72:10235)\n\n\nUse: A small fixed set (2–4) of related actions tied to a point on a canvas/map node, each with direction + keyboard shortcut, for fast repeat use.\n\nDirection buttons (the folded `circular-button-molecule`): the Secondary button fills (`--color-background-button-secondary*`): Dark rest white 20, hover 30, pressed 5 (D3, unchanged); Light rest muted purple 10, hover 20, pressed muted purple 500 at 40 (1-C1 C, owner Dec 7); `--color-border-strong` edge and white ink in every state; hotkey text-soft at rest and pressed, white on hover. Keys: the Keyboard shortcuts section of the Interaction foundation.\n\nDon't: More than ~4 actions; actions not memorable by position; primary page actions (those belong in toolbars/labelled buttons)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=72-10235"},
     
   },
