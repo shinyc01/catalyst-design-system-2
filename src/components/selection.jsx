@@ -840,6 +840,129 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
   );
 }
 
+// ---------- TimePicker ----------
+// Figma: Time picker (Composition 15497:12972, anatomy 15497:13020, Usage 15497:13040, A11y 15497:13085), 2.0.11 (SO-22).
+// A typeable field (the select-family field shell, clock icon) whose list suggests round times; any valid time can be typed, a pick is never forced.
+// Props: value "HH:mm" (24-hour, or null) / defaultValue / onChange(value), label ("Time"), placeholder, size m (default) | l | xl,
+// step (minutes between suggestions, default 15: :00 :15 :30 :45), min / max ("HH:mm"), hour12 (default: as the locale writes times, rule 8.30),
+// format(value) (default IFS.format.time; with hour12 set, the locale's time in that clock), clearable, error, warning, disabled, required, description, listPosition, aria-label.
+// The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour list has no switch), then the suggestions narrowed by what is
+// typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes, a / p switch the period.
+// The accessible name adds the format (", hh:mm" or ", hh:mm AM or PM"); a time that cannot be read is explained under the field. Not for durations:
+// use a NumberField with a unit.
+const tpPad = n => String(n).padStart(2, '0');
+const tpToDate = v => { const [h, m] = String(v).split(':').map(Number); return new Date(2000, 0, 1, h, m); };
+const tpMin = v => { const [h, m] = String(v).split(':').map(Number); return h * 60 + m; };
+function tpHour12(locale) {
+  try { const o = new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions(); return o.hour12 != null ? o.hour12 : /h1[12]/.test(o.hourCycle || ''); } catch (e) { return true; }
+}
+// "9", "9:30", "930", "9.30", "21:30", "9:30 pm", "9p" → "HH:mm"; null when it is not a time. A 12-hour entry without a / p takes `period`.
+function tpParse(t, { hour12, period } = {}) {
+  const s = String(t).trim().toLowerCase().replace(/\s+/g, ' ');
+  const m = s.match(/^(\d{1,2})(?:[:.h ]?(\d{2}))?\s*(a|p|am|pm|a\.m\.|p\.m\.)?$/) || s.match(/^(\d{1,2})(\d{2})\s*(a|p|am|pm)?$/);
+  if (!m) return null;
+  let h = Number(m[1]); const min = m[2] != null ? Number(m[2]) : 0; const ap = m[3] ? m[3][0] : null;
+  if (min > 59) return null;
+  if (ap) { if (h < 1 || h > 12) return null; h = (h % 12) + (ap === 'p' ? 12 : 0); }
+  else if (hour12 && h >= 1 && h <= 12 && period) h = (h % 12) + (period === 'pm' ? 12 : 0);
+  if (h > 23) return null;
+  return `${tpPad(h)}:${tpPad(min)}`;
+}
+function TimePicker({ value, defaultValue = null, onChange, label = 'Time', placeholder, size = 'm', step = 15, min, max, hour12: hour12Prop,
+  format: formatProp, clearable = true, error, warning, disabled, required, description, listPosition = 'down', state,
+  className, style, id, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
+  const locale = (IFS.format.configure && IFS.format.configure().locale) || undefined;
+  const hour12 = hour12Prop != null ? !!hour12Prop : tpHour12(locale);
+  const format = formatProp || (hour12Prop == null ? v => IFS.format.time(tpToDate(v))
+    : v => new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', hour12 }).format(tpToDate(v)));
+  const [val, setVal] = useControlled(value, defaultValue, onChange);
+  const [query, setQuery] = useState(null); // null = not typing: the field shows the formatted value
+  const [typedErr, setTypedErr] = useState(null);
+  const [period, setPeriod] = useState(() => (val && tpMin(val) >= 720 ? 'pm' : 'am'));
+  const rootRef = useRef(null), floatRef = useRef(null), inputRef = useRef(null), listRef = useRef(null);
+  const listId = useUid('ifs-time-list');
+  const out = v => (min && tpMin(v) < tpMin(min)) || (max && tpMin(v) > tpMin(max));
+  const label12 = v => format(v).replace(/\s*[AaPp]\.?\s?[Mm]\.?$/, '').replace(/^[AaPp]\.?[Mm]\.?\s*/, ''); // the row without its period (the switch shows it)
+  const all = useMemo(() => {
+    const r = []; for (let t = 0; t < 1440; t += Math.max(1, step)) r.push(`${tpPad(Math.floor(t / 60))}:${tpPad(t % 60)}`);
+    return r.filter(v => !out(v));
+  }, [step, min, max]);
+  const digits = String(query || '').replace(/\D/g, '');
+  const typedAp = /[ap]/i.test(query || '') ? (/p/i.test(query) ? 'pm' : 'am') : null;
+  const listPeriod = typedAp || period;
+  const opts = all
+    .filter(v => !hour12 || (listPeriod === 'pm' ? tpMin(v) >= 720 : tpMin(v) < 720))
+    .filter(v => !digits || (hour12 ? label12(v) : format(v)).replace(/\D/g, '').startsWith(digits))
+    .map(v => ({ value: v, label: hour12 ? label12(v) : format(v) }));
+  const dd = useDropdown({ disabled, opts, firstIndex: () => { if (!val) return -1; const i = opts.findIndex(o => tpMin(o.value) >= tpMin(val)); return i; } }); // opens on the applied time, or the next suggestion after it
+  scrollActive(listRef, dd.active);
+  useEffect(() => { if (val) setPeriod(tpMin(val) >= 720 ? 'pm' : 'am'); }, [val]);
+  const example = format('09:30');
+  const read = t => {
+    if (!String(t).trim()) return { ok: true, value: null };
+    const v = tpParse(t, { hour12, period: listPeriod });
+    if (!v) return { ok: false, msg: `Enter a time, for example ${example}` };
+    if (out(v)) return { ok: false, msg: min && max ? `Enter a time from ${format(min)} to ${format(max)}` : min ? `Enter ${format(min)} or later` : `Enter ${format(max)} or earlier` };
+    return { ok: true, value: v };
+  };
+  const close = () => dd.setOpen(false);
+  const commit = () => {
+    if (query == null) return true;
+    const r = read(query);
+    if (!r.ok) { setTypedErr(r.msg); return false; }
+    setTypedErr(null); setQuery(null);
+    if (r.value !== val) setVal(r.value);
+    return true;
+  };
+  const pick = o => { setVal(o.value); setQuery(null); setTypedErr(null); close(); inputRef.current && inputRef.current.focus(); };
+  useOutside(dd.isOpen, [rootRef, floatRef], () => { commit(); close(); });
+  const onKeyDown = e => {
+    const k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.setActive(dd.move(dd.active, k === 'ArrowDown' ? 1 : -1)); }
+    else if (k === 'Enter') {
+      e.preventDefault();
+      if (dd.isOpen && dd.active >= 0 && opts[dd.active]) pick(opts[dd.active]);
+      else if (commit()) close();
+    } else if (k === 'Escape') {
+      if (dd.isOpen) { e.preventDefault(); e.stopPropagation(); close(); }
+      else if (query != null) { e.preventDefault(); setQuery(null); setTypedErr(null); }
+    } else if (k === 'Tab' && dd.isOpen) close();
+  };
+  const fmtWords = hour12 ? 'hh:mm AM or PM' : 'hh:mm';
+  const visibleLabel = (size === 'm' || size === 'l' || size === 'xl') && label != null && !ariaLabel && !labelledBy;
+  const err = error || typedErr || undefined;
+  const fld = useSelectField({ size, label: visibleLabel ? <>{label}<span className="ifs-sr-only">, {fmtWords}</span></> : label,
+    description, error: err, warning, required, disabled, labelledBy, className, style, name: 'TimePicker',
+    ariaLabel: visibleLabel || labelledBy ? undefined : `${ariaLabel || label}, ${fmtWords}`, focus: () => inputRef.current && inputRef.current.focus() });
+  const filled = !!val;
+  const shown = query != null ? query : (val ? format(val) : '');
+  return fld.wrap(
+    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-combobox', 'ifs-timepicker', fld.rootClass)} style={fld.rootStyle}>
+      <Trigger size={size} label={label} filled={filled} iconLeft="system-clock-time" isOpen={dd.isOpen} error={err} disabled={disabled} required={required}
+        clearable={clearable} state={state} showClear={!!query}
+        onClear={() => { if (query) { setQuery(''); setTypedErr(null); dd.setActive(-1); } else { setVal(null); setQuery(null); setTypedErr(null); } inputRef.current && inputRef.current.focus(); }}
+        onClick={() => { if (!disabled) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(); } }}
+        input={<input ref={inputRef} className="ifs-select__input" value={shown} placeholder={placeholder} disabled={disabled} inputMode="text"
+          autoComplete="off" spellCheck={false} role="combobox" aria-autocomplete="list" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined}
+          {...fld.aria} aria-required={required || undefined} aria-invalid={err ? true : undefined}
+          aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
+          onChange={e => { setQuery(e.target.value); setTypedErr(null); dd.setOpen(true); dd.setActive(-1); }}
+          onBlur={e => { if (!(floatRef.current && e.relatedTarget && floatRef.current.contains(e.relatedTarget))) { commit(); close(); } }}
+          onKeyDown={onKeyDown} {...rest} />} />
+      {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} flip>
+        <div className="ifs-timepicker__popover" onMouseDown={e => e.preventDefault()}>
+          {hour12 && <SegmentedControl size="s" fullWidth aria-label="Period" value={listPeriod} narrowSelect={false}
+            options={[{ value: 'am', label: 'AM' }, { value: 'pm', label: 'PM' }]}
+            onChange={p => { setPeriod(p); dd.setActive(-1); if (query != null) setQuery(query.replace(/\s*[ap]\.?m?\.?\s*$/i, '')); inputRef.current && inputRef.current.focus(); }} />}
+          <OptionList id={listId} opts={opts} isSelected={o => o.value === val} active={dd.active} onPick={pick}
+            listPosition={listPosition} listSize="s" listRef={listRef}
+            empty={<div className="ifs-select__empty-state" role="status"><div className="ifs-select__empty-title">No suggested times</div></div>} />
+        </div>
+      </Floating>}
+    </div>
+  );
+}
+
 // ---------- Menu ----------
 // One list (main or submenu) of Menu rows.
 function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub, submenuSide }) {
@@ -970,5 +1093,5 @@ function Menu({ items = [], trigger, more, anchor, inline = false, open, default
   );
 }
 
-Object.assign(IFS, { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker });
-export { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker };
+Object.assign(IFS, { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker, TimePicker });
+export { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker, TimePicker };
