@@ -120,7 +120,8 @@ function extrasMatchShortcut(e, s) {
 // A radial menu of 2–4 directional actions around a point on a canvas node (more than 4 → use a menu).
 // Props: actions = [{ direction top|right|bottom|left, label, hotkey (display text, e.g. "⌘1"),
 //   shortcut (key combo, e.g. "Mod+1"; works while the menu is mounted), onSelect, disabled }],
-// onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery),
+// onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery; an action's own `state`
+// hover|pressed|focus forces that look on its direction button — gallery),
 // autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.
 function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest }) {
   if (actions.length > 4 && typeof console !== 'undefined') console.warn('[IFS] CircularMenu supports 2–4 actions; use a menu for more.');
@@ -153,7 +154,7 @@ function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, class
       {list.map(a => (
         <CircularMenuButton key={a.direction} direction={a.direction} hotkey={a.hotkey} icon={a.icon} disabled={a.disabled}
           role="menuitem" aria-keyshortcuts={a.shortcut ? a.shortcut.replace(/Mod/i, extrasIsMac() ? 'Meta' : 'Control') : undefined}
-          state={hover === a.direction ? 'hover' : undefined}
+          state={hover === a.direction ? 'hover' : a.state}
           onMouseEnter={() => !a.disabled && setHot(a.direction)} onMouseLeave={() => setHot(null)}
           onFocus={() => setHot(a.direction)} onBlur={() => setHot(null)}
           onClick={() => fire(a)} data-dir={a.direction}>{a.label}</CircularMenuButton>
