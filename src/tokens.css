@@ -40,6 +40,7 @@
 --color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.27 on menus (the level 2 glass over the #0f0f0f page, SP6; 5.04 on the old grey 600), 4.82 on a hovered card in a card (Dec 3) (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-400); /* owner Dec 4: one step lighter (was core 300, too faint) */
 --color-text-completed:var(--palette-core-750); /* Dec 3 (owner): a completed stepper label, the same solid grey as its check (--color-icon-completed); 11.9:1 on the page */
+--color-text-group-title:var(--color-text-softer); /* 3-E2 + 3-E3 (owner Dec 8): list group titles in menus, select lists and the side nav (--font-list-group-title); #999, 7.19:1 on a menu */
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.51 on a card with the input fill; 3.87 on a card in a card since the #0f0f0f page, Dec 3 audit: decision F1); hover surfaces (a hovered card or row,
    level 2 menus, lists and popovers: selection.css) set it to text-soft (5.91 / 10.9 on the level 2 glass over the page), as select lists already did (G2 #11). */
 --color-text-placeholder:var(--color-text-softer); /* hover surfaces (a hovered card or row, level 2 menus, lists and popovers) set it to --color-text-soft (selection.css; final check TK-31) */
@@ -162,6 +163,7 @@
 --color-state-strong-hover:var(--palette-white-alpha-20); /* hover when the rest fill is already 10 or 15 (Dec 3: 10 added, since hover is 8), so hover still steps up */
 --color-state-pressed:var(--palette-white-alpha-5); /* pressed, always */
 --color-state-selected:var(--palette-white-alpha-5); /* Dec 3 (owner, Y): was 10; under hover (8), the same fill as pressed; the white label is its second cue */
+--color-state-menu-hover:var(--color-state-strong-hover); /* Menu, Dark only (owner Dec 8): the hovered option in a menu or select list is one step stronger, white 20 (Light: = --color-state-hover) */
 --color-background-info-soft:var(--palette-info-500-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-info:var(--palette-info-500-alpha-25); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-accent-purple-soft:var(--palette-purple-500-alpha-10);
@@ -335,6 +337,7 @@
 --font-family-text:"Inter", "Inter Fallback", sans-serif;
 --font-family-mono:"JetBrains Mono", "JetBrains Mono Fallback", monospace; /* G6: metric-matched Courier New, then monospace */
 --font-weight-regular:400;--font-weight-medium:500;--font-weight-semibold:600;
+--font-weight-bold:700; /* 3-E2b (owner Dec 8): list group titles only (--font-list-group-title, rule 2.8); the Inter @font-face range is 400 700 (fonts.css) */
 
 /* 6. Effects (blur radii; effect styles are the .fx-* classes below) */
 --blur-100:100px;--blur-80:80px;--blur-40:40px;--blur-20:20px;--blur-10:10px;--blur-4:4px;
