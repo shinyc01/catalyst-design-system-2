@@ -84,7 +84,7 @@ function MapovTree() {
 
 function ScreenMapoverview({ bp, height }) {
   const { AppShell, NavBar, SideNav, PageHeader, CanvasHeader, CanvasBackground, ValueMapButton, Indicator, SegmentedControl,
-    Stepper, Button, CollaboratorsButton, CommentButton, BottomSheet, DocumentsContext, useDocuments, TraceReport, useIssueReport } = IFS;
+    StageProgress, Button, CollaboratorsButton, CommentButton, BottomSheet, DocumentsContext, useDocuments, TraceReport, useIssueReport } = IFS;
   const toast = useToast();
   const wide = bp >= 2560;
   const home = wide ? { x: -65, y: -5, zoom: MAPOV_Z * 1.31 } : { x: 0, y: -8, zoom: MAPOV_Z };
@@ -110,7 +110,7 @@ function ScreenMapoverview({ bp, height }) {
               { value: 'overview', iconLeft: 'overview', ariaLabel: 'Overview' },
               { value: 'node-map', iconLeft: 'node-map', ariaLabel: 'Node map' },
               { value: 'capital-flow', iconLeft: 'capital-flow', ariaLabel: 'Capital flow' }]} />}
-            center={<Stepper current={1} active={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
+            center={<StageProgress current={1} steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} />}
             actions={<>
               <CollaboratorsButton accepted={3} invited={5} onClick={() => toast('Collaborators')} />
               <CommentButton onClick={() => toast('Comments')} />

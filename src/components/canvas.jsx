@@ -357,7 +357,7 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
     let dx = 0, dy = 0;
     if (n.left < h.left + pad) dx = h.left + pad - n.left; else if (n.right > h.right - pad) dx = h.right - pad - n.right;
     if (n.top < h.top + pad) dy = h.top + pad - n.top; else if (n.bottom > h.bottom - pad) dy = h.bottom - pad - n.bottom;
-    // then clear of anything floating over the canvas (drawer, chat panel, stepper tip): probe the node's corners and centre at its new place
+    // then clear of anything floating over the canvas (drawer, chat panel, StageProgress tip): probe the node's corners and centre at its new place
     // and move it beside the covering element, on the side with more room (audit run 2 H3)
     for (let k = 0; k < 3; k++) {
       const L = n.left + dx, T = n.top + dy, R = n.right + dx, B = n.bottom + dy;

@@ -48,7 +48,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Motion collaborator cursor (MP1, rule 5.1) | — | real positions follow each update in 100 ms; the 1.4 s wander is demo-only | note it on the Motion frame |
 | The loader (Dec 3, rules 5.1 and 7.2; `system-loader`) | the old dotted icon, shown rotating | eight still lines: one at a time grows outward (1.75 → 2.5 on the 16 grid) and turns full colour, then fades back over the next four, clockwise, 1.6 s a round; resting lines 35% | redraw `system-loader` 12 / 16 / 24 as eight lines from radius 3.5 to 5.25, one at 6 and full colour; note the motion on the Motion frame |
 | Field active state (Dec 3; every field family) | an Active / Filled-active state | while you are in a field (focused, typing, list open) the bottom line is solid #999999 (`--color-border-input-focus`), plus the focus ring | draw Active as the rest field with the #999999 line |
-| Stepper labels (Dec 3; `Stepper`) | completed and not-started labels in other colours and weights than their icons | completed label solid #cccccc like its check (`--color-text-completed`); completed and not started both regular; in progress medium; not-started dotted icon soft grey like its label; completed colours solid #cccccc, core 750 (rule 1.4) | match the label colours, set both to regular, use solid greys |
+| StageProgress labels (Dec 3; `StageProgress`, was `Stepper`) | completed and not-started labels in other colours and weights than their icons | completed label solid #cccccc like its check (`--color-text-completed`); completed and not started both regular; in progress medium; not-started dotted icon soft grey like its label; completed colours solid #cccccc, core 750 (rule 1.4) | match the label colours, set both to regular, use solid greys |
 | RiskStatus Evaluated (Dec 3) | an Evaluated / info type (purple icon, blue text) | removed: success, warning, danger only | mark the variant deprecated; nothing in the kit uses it |
 | Page background and state fills (Dec 3; rule 4.2, 7.1) | page `surface/primary` black; hover white 15, selected 10, card hover 15, card pressed 10 | page #0f0f0f (core 60); hover white 8 (`--color-state-hover`, `--color-surface-raised-hover`), selected and card pressed white 5, rest-10 parts hover 20 (`--color-state-strong-hover`); ring and focus gaps #0f0f0f; reduced-transparency twins #1a1a1a (core 100) and #333333 (core 200) | Figma: set the page and every frame background to core 60 #0f0f0f, point hover at white 8 and selected at white 5 (existing variables) |
 | Purple text (Dec 3; `--color-text-accent-purple`, rule 9.14) | `text/accent-purple` #8366f7 | purple 400 #9c85f9: 4.66 or more on every surface, including a hovered card in a card (never on hover or 10 / 15 fills, rule 9.12) | Figma: point the text role at purple 400 |
@@ -113,6 +113,13 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | ToolGroup (3-C, 3-C2; rule 14.9) | no component (map tool clusters, value-map-button) | `ToolGroup`: ghost icon buttons M in the map cluster box, vertical or horizontal, pick one (the tool-on look) or actions; map glass on a map | add a tool-group component (both orientations, both modes) |
 | Explore panel on a map (3-C3; rule 4.2) | the Drawer keeps level 2 (black 85) on a map | the Drawer joins the map glass list: Dark black 40 on a declared dark map, black 85 on light, imagery or undeclared maps; Light white 85 | note the map glass on the drawer's map frames |
 
+## Owner decisions of Nov 30 built in 2.0.10
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| StageProgress (4-D, owner Nov 30, built 2.0.10; rule 14.10) | named Stepper (`stepper-organism` / `stepper-molecule`), with Active=Yes (a highlight fill), Focus and Disabled variants; the header pattern's stepper is 4 × 88 | renamed `StageProgress` (`Stepper` / `Step` deprecated aliases until 3.0); no highlight fill (`active` does nothing); no focus, disabled or error stage (it is not a control); the stage is 38 / 38 / 34 (Spacious 38), so the thin header is 46 / 46 / 42; in the header each stage takes its label's width, at least 88 (was 4 × 88, which cut "Appr…") | rename the component to StageProgress (Figma pass); drop Active=Yes, Focus and Disabled; hug the labels in the header pattern |
+| Cooper history button open (10-F fix 1, owner Nov 30, built 2.0.10) | not checked in Figma | while the history panel is open: the selected fill only (the 1 px bottom line the kit drew since Nov 30 is gone) | check the chat header's history button has no on-line |
+
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 
 Where Figma has a raw, unbound number or colour and the kit uses the nearest token (these were `/* raw in Figma */` markers in the code until Nov 30). In the Figma pass, bind each to the kit's token, or leave it and keep the row.
@@ -132,7 +139,7 @@ Where Figma has a raw, unbound number or colour and the kit uses the nearest tok
 | `data.css` · `.ifs-avatar--cooper` | `--av-fill:radial-gradient(circle at 35% 30%,var(--color-cooper-art-light) 0,var(--color-cooper-art-pink) 22%,var(--color-cooper-art-copper) 55%,var(--color-cooper-art-violet) 120%)` |  |
 | `extras.css` · `.ifs-phone__flag` | `border-radius:var(--size-1)` |  |
 | `navigation.css` · `.ifs-tab` | `gap:var(--space-150)` |  |
-| `navigation.css` · `.ifs-step` | `gap:var(--space-150)` |  |
+| `navigation.css` · `.ifs-stage` (was `.ifs-step`) | `gap:var(--space-150)` |  |
 | `navigation.css` · `.ifs-canvas-column` | `padding:0 var(--space-500)` |  |
 | `navigation.css` · `.ifs-canvas-column__inner` | `gap:var(--space-150)` |  |
 | `navigation.css` · `.ifs-navbar` | `gap:var(--space-500)` |  |

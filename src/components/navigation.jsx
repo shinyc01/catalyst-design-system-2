@@ -3,8 +3,8 @@ import { IFS } from './registry.js';
 // Widths in JS follow the user's text size, like zoom: px at the default 16px, scaled by root font size / 16.
 const rootPx = () => (typeof document !== 'undefined' && parseFloat(getComputedStyle(document.documentElement).fontSize)) || 16;
 const cssPx = (v, fallback) => { const n = parseFloat(v); return Number.isNaN(n) ? fallback : /rem\s*$/.test(v) ? n * rootPx() : n; };
-// Navigation family. Organisms (SideNav, Tabs, Breadcrumb, Stepper, Pager, CanvasHeader, NavBar, PageHeader, PageTop)
-// are what screens use; NavItem, Tab, Crumb, Step, CanvasColumn are the atoms they are built from.
+// Navigation family. Organisms (SideNav, Tabs, Breadcrumb, StageProgress, Pager, CanvasHeader, NavBar, PageHeader, PageTop)
+// are what screens use; NavItem, Tab, Crumb, CanvasColumn are the atoms they are built from (a StageProgress stage is internal).
 
 // Controlled-or-uncontrolled value helper (local to this family).
 function useNavControlled(value, defaultValue, onChange) {
@@ -190,40 +190,59 @@ function Breadcrumb({ items = [], current, onSelect, back = true, className, ...
   );
 }
 
-// Figma: stepper-molecule (1219:169725). Non-interactive.
-// Props: status completed|in-progress|not-started (Figma State), active (Figma Active=Yes), tooltip (shown on hover, Figma Hover=True), state.
-const STEP_ICON = { 'completed': 'status-success-filled', 'in-progress': 'select-active-filled', 'not-started': 'select-empty-filled' };
-const STEP_SR = { 'completed': 'completed', 'in-progress': 'in progress', 'not-started': 'not started' };
-function Step({ status = 'not-started', active, tooltip, state, children, className }) {
+// Figma: stepper-molecule (1219:169725): one stage of StageProgress, only ever rendered inside it (internal; owner Nov 30, 4-D).
+// IFS.Step still works, deprecated until 3.0 (warns once): use StageProgress.
+// Props: status completed|in-progress|not-started (Figma State), tooltip (shown on hover, Figma Hover=True), state (gallery).
+// No focus, disabled or error state (owner Nov 30): it shows progress, it is not a control.
+const STAGE_ICON = { 'completed': 'status-success-filled', 'in-progress': 'select-active-filled', 'not-started': 'select-empty-filled' };
+const STAGE_SR = { 'completed': 'completed', 'in-progress': 'in progress', 'not-started': 'not started' };
+function StageProgressStep({ status = 'not-started', tooltip, state, children, className }) {
   return (
-    <div data-state={state} className={IFS.cx('ifs-step', `ifs-step--${status}`, active && 'ifs-step--active', className)}>
-      <div className="ifs-step__text">
-        <IFS.Icon name={STEP_ICON[status]} size={16} />
-        <span className="ifs-step__label">{children}</span>
-        <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>, {STEP_SR[status]}</span>
+    <div data-state={state} className={IFS.cx('ifs-stage', `ifs-stage--${status}`, className)}>
+      <div className="ifs-stage__text">
+        <IFS.Icon name={STAGE_ICON[status]} size={16} />
+        <span className="ifs-stage__label">{children}</span>
+        <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>, {STAGE_SR[status]}</span>
       </div>
-      <div className="ifs-step__line" />
-      {tooltip && <span className="ifs-step__tip" role="tooltip">{tooltip}</span>}
+      <div className="ifs-stage__line" />
+      {tooltip && <span className="ifs-stage__tip" role="tooltip">{tooltip}</span>}
     </div>
   );
 }
 
-// Figma: stepper-organism (3029:22750). Shows progress only — steps are not clickable (Figma rule); advance it from a button.
-// Props: steps [{ label, tooltip }], current (index of the in-progress step; earlier = completed, later = not started),
-// or give each step its own `status`. active = index of a highlighted step (Figma Active=Yes), optional.
-function Stepper({ steps = [], current = 0, active, className, ...rest }) {
+let stageActiveWarned = false;
+// Figma: stepper-organism (3029:22750), renamed StageProgress (owner Nov 30, 4-D: clearer than Stepper, no clash with ProgressBar /
+// ProgressRing). A lifecycle progress indicator, not an interactive stepper: it shows which stage is done, which one you're in and
+// which are still ahead. Steps are not clickable (rule 14.10); a button or a completion event moves it on.
+// Props: steps [{ label, tooltip, status, state }], current (index of the in-progress stage; earlier = completed, later = not started),
+// or give each step its own `status`; a step's `state` is for the gallery (hover shows its tooltip).
+// Deprecated: active (2.0.10, until 3.0; warns once): the highlight fill is removed (owner Nov 30), so it does nothing.
+function StageProgress({ steps = [], current = 0, active, className, ...rest }) {
+  if (active != null && !stageActiveWarned && typeof console !== 'undefined') { stageActiveWarned = true; console.warn('[IFS] StageProgress active is deprecated (2.0.10, until 3.0): the highlight fill is removed, so it does nothing; the current stage is the in-progress one.'); }
   return (
-    <ol aria-label="Progress" className={IFS.cx('ifs-stepper', className)} {...rest}>
+    <ol aria-label="Progress" className={IFS.cx('ifs-stage-progress', className)} {...rest}>
       {steps.map((s, i) => {
         const status = s.status || (i < current ? 'completed' : i === current ? 'in-progress' : 'not-started');
         return (
           <li key={i} aria-current={status === 'in-progress' ? 'step' : undefined}>
-            <Step status={status} active={active === i} tooltip={s.tooltip}>{s.label}</Step>
+            <StageProgressStep status={status} tooltip={s.tooltip} state={s.state}>{s.label}</StageProgressStep>
           </li>
         );
       })}
     </ol>
   );
+}
+
+let stepperWarned = false, stepWarned = false;
+// Stepper: the old name of StageProgress (owner Nov 30, 4-D), deprecated until 3.0 (warns once): use StageProgress.
+function Stepper(props) {
+  if (!stepperWarned && typeof console !== 'undefined') { stepperWarned = true; console.warn('[IFS] Stepper is deprecated (2.0.10, until 3.0): it is renamed StageProgress; use IFS.StageProgress.'); }
+  return <StageProgress {...props} />;
+}
+// Step: the old name of a StageProgress stage (owner Nov 30, 4-D), deprecated until 3.0 (warns once): pass steps to StageProgress.
+function Step({ active, ...props }) {
+  if (!stepWarned && typeof console !== 'undefined') { stepWarned = true; console.warn('[IFS] Step is deprecated (2.0.10, until 3.0): it is part of StageProgress; pass steps to IFS.StageProgress.'); }
+  return <StageProgressStep {...props} />;
 }
 
 // Figma: pagination-organism (3497:9660) — record pager for item-by-item content. Never for tables (Figma rule).
@@ -359,18 +378,18 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
 // Figma: page-header (1588:1971) — Level-3 header at the top of the content area (the instance the Map overview screen uses;
 // page-header-pattern / header-pattern are near-duplicates). Props: title, id (Figma ID), onBack (Figma "Show button back"),
 // onTitleMenu (the title menu ▾ after the title and ID: opens the entity's ActivityPanel; required on an entity header, rule 12.1), status (node, e.g. an indicator), views (node, a `SegmentedControl size="s"` of icons; a divider precedes it),
-// center (node, centred between left and right: e.g. the Stepper), actions (node, right side: e.g. Cooper chip, Share, primary button).
+// center (node, centred between left and right: e.g. StageProgress), actions (node, right side: e.g. Cooper chip, Share, primary button).
 // The blur sits on a ::before layer, so fixed popovers/modals opened from header actions aren't trapped by it.
 // Narrow widths (Nov 19, measured on the header itself):
-//   1100+   one row as drawn: title · id · status · views | stepper | actions · primary.
-//   1100+   the stepper stays in the bar (centred when there is room, else between the title side and the buttons).
-//   < 1100  (or when it can't fit at all) the stepper leaves the bar and opens in a
+//   1100+   one row as drawn: title · id · status · views | StageProgress | actions · primary.
+//   1100+   StageProgress stays in the bar (centred when there is room, else between the title side and the buttons).
+//   < 1100  (or when it can't fit at all) StageProgress leaves the bar and opens in a
 //           popover from the status (hover shows, click pins; a "Progress" button when there is no status). Decided Nov 19:
 //           no separate row for it.
-//   < 720   (or whenever one row doesn't fit even without the stepper) two rows. Row 1: back, title (truncates, never hidden).
+//   < 720   (or whenever one row doesn't fit even without StageProgress) two rows. Row 1: back, title (truncates, never hidden).
 //           Row 2, starting under the title (not under back): id + status together, views, the other actions, primary last.
 // Props: title, id, onBack, backLabel (the back button's name and tooltip, default "Back"; name the destination: "Back to Value frameworks",
-// rule 14.1 / WCAG 2.4.4), onTitleMenu, status, views, center (e.g. the Stepper), actions (secondary actions), primaryAction (the
+// rule 14.1 / WCAG 2.4.4), onTitleMenu, status, views, center (e.g. StageProgress), actions (secondary actions), primaryAction (the
 // main button: always visible, last), progressLabel.
 const pageHeaderWarned = new Set();
 const pageHeaderWarnOnce = (k, msg) => { if (!pageHeaderWarned.has(k)) { pageHeaderWarned.add(k); console.warn(msg); } };
@@ -393,9 +412,9 @@ function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
   const [size, setSize] = React.useState('wide');
   const [tipOpen, setTipOpen] = React.useState(false);
   const pinned = React.useRef(false), hovering = React.useRef(false); // hover shows the steps; a click pins them open
-  // The stepper also leaves the bar when the title side or the actions would not fit beside it (not only below 1100):
+  // StageProgress also leaves the bar when the title side or the actions would not fit beside it (not only below 1100):
   // while wide, the width the bar needs is measured and remembered (needWide).
-  const needWide = React.useRef(0), needRow = React.useRef(0); // widths needed for one row with / without the stepper
+  const needWide = React.useRef(0), needRow = React.useRef(0); // widths needed for one row with / without StageProgress
   const [centered, setCentered] = React.useState(true);
   React.useLayoutEffect(() => {
     const el = ref.current; if (!el) return undefined;
@@ -426,7 +445,7 @@ function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
     const mid = bar.querySelector('.ifs-page-header__center');
     const L = rowNeed(bar.querySelector('.ifs-page-header__left')), R = rowNeed(bar.querySelector('.ifs-page-header__right'));
     const C = (mid ? mid.scrollWidth : 0) + 2 * gap + pad;
-    // The stepper stays in the bar from 1100 up. Centred when both sides fit around it; otherwise it simply sits between
+    // StageProgress stays in the bar from 1100 up. Centred when both sides fit around it; otherwise it simply sits between
     // the title side and the buttons. Only when even that doesn't fit does it go under the status.
     needWide.current = Math.ceil(L + R + C);
     const w = el.getBoundingClientRect().width;
@@ -449,7 +468,7 @@ function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
     ro && ro.observe(el);
     return () => ro && ro.disconnect();
   });
-  // One row without the stepper: when even that doesn't fit, fold into two rows (not only below 720)
+  // One row without StageProgress: when even that doesn't fit, fold into two rows (not only below 720)
   React.useLayoutEffect(() => {
     const el = ref.current; if (!el || size !== 'mid') return;
     const bar = el.querySelector('.ifs-page-header__bar'); if (!bar) return;
@@ -466,7 +485,7 @@ function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
     if (el.getBoundingClientRect().width < needRow.current) setSize('narrow');
   });
   const hasSteps = center != null;
-  const stepsOut = hasSteps && size !== 'wide';            // the stepper leaves the bar …
+  const stepsOut = hasSteps && size !== 'wide';            // StageProgress leaves the bar …
   const stepsPop = stepsOut;                               // … into the status popover
   const narrow = size === 'narrow';
   const statusNode = stepsPop && IFS.Popover
@@ -711,7 +730,7 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
 }
 
 Object.assign(IFS, {
-  NavItem, NavSubtitle, SideNav, Tab, Tabs, Crumb, Breadcrumb, Step, Stepper, Pager,
+  NavItem, NavSubtitle, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager,
   CanvasColumn, CanvasHeader, NavBarItem, NavBar, PageHeader, PageTop, AppShell,
 });
-export { NavItem, NavSubtitle, SideNav, Tab, Tabs, Crumb, Breadcrumb, Step, Stepper, Pager, CanvasColumn, CanvasHeader, NavBarItem, NavBar, PageHeader, PageTop, AppShell };
+export { NavItem, NavSubtitle, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager, CanvasColumn, CanvasHeader, NavBarItem, NavBar, PageHeader, PageTop, AppShell };

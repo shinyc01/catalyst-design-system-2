@@ -255,7 +255,7 @@ export default IFS_GALLERY;
               <IFS.Inline as="span" gap="200"><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for approval</IFS.Button></IFS.Inline>
             </>} />
           <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
-            <IFS.Stepper steps={[{ label: 'Shape' }, { label: 'Review' }, { label: 'Refine' }, { label: 'Approve' }]} current={2} />
+            <IFS.StageProgress steps={[{ label: 'Shape' }, { label: 'Review' }, { label: 'Refine' }, { label: 'Approve' }]} current={2} />
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '48px 1fr 48px', minHeight: 0 }}>
@@ -291,7 +291,7 @@ export default IFS_GALLERY;
                 views={<IFS.SegmentedControl size="s" defaultValue="map" options={[{ value: 'grid', iconLeft: 'node-map' }, { value: 'map', iconLeft: 'map-view-2d' }, { value: 'flow', iconLeft: 'map-views' }]} />}
                 actions={draft ? <IFS.Button type="secondary" size="s" disabled>Shape</IFS.Button> : <IFS.CooperChip />} />
               {draft && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
-                <IFS.Stepper steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={0} /></div>}
+                <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={0} /></div>}
             </div>
             <IFS.CanvasHeader columns={cols} />
             <IFS.DocumentsDropArea controller={c} style={{ minHeight: 0 }}>

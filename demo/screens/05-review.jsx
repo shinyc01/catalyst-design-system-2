@@ -64,7 +64,7 @@ const reviewSections = [
 ];
 
 function ScreenReview({ bp, height }) {
-  const { AppShell, NavBar, SideNav, PageHeader, Indicator, SegmentedControl, Stepper, CollaboratorsButton, CommentButton, Button,
+  const { AppShell, NavBar, SideNav, PageHeader, Indicator, SegmentedControl, StageProgress, CollaboratorsButton, CommentButton, Button,
     SplitButton, StatCardsRow, Tabs, InvestmentValueImpact, TableReview, Panel, ReadinessEvaluation, BottomSheet, EmptyState } = IFS;
   const toast = useToast();
   const [tab, setTab] = React.useState('impact');
@@ -79,7 +79,7 @@ function ScreenReview({ bp, height }) {
         { value: 'node-map', iconLeft: 'node-map', ariaLabel: 'Node map' },
         { value: 'capital-flow', iconLeft: 'capital-flow', ariaLabel: 'Capital flow' },
       ]} />}
-      center={<Stepper current={3} active={3} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} />}
+      center={<StageProgress current={3} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} />}
       actions={<>
         <CollaboratorsButton accepted={3} invited={5} onClick={() => toast('Collaborators')} />
         <CommentButton size="s" onClick={() => toast('Comments')} />

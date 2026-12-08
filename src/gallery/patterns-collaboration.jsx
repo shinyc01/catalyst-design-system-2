@@ -122,7 +122,7 @@ export default IFS_GALLERY;
                   <IFS.Button type="primary" size="s">Review</IFS.Button>
                 </IFS.Inline>} />
               <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
-                <IFS.Stepper steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /></div>
+                <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /></div>
             </div>
             <div style={{ isolation: 'isolate' }}><IFS.CanvasHeader columns={COLS} /></div>
             <div style={{ position: 'relative', minHeight: 0, isolation: 'isolate' }}>

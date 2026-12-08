@@ -121,35 +121,37 @@
 .ifs-crumb--current{color:var(--color-text);cursor:default}
 .ifs-crumb--current[aria-disabled=true]{color:var(--color-text-disabled)}
 
-/* ---------- Stepper: stepper-organism + stepper-molecule (non-interactive) ---------- */
-.ifs-stepper{display:flex;align-items:center;margin:0;padding:0;list-style:none}
-/* stepper-molecule: fixed w128, hug height (branch); page-header's stepper fills 352 with 4 × 88 */
-.ifs-stepper > li{flex:0 0 8rem;min-width:0;display:flex}
-.ifs-step{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-150);flex:1;min-width:0;
+/* ---------- StageProgress (was Stepper; owner Nov 30, 4-D): stepper-organism + stepper-molecule. A lifecycle progress indicator,
+   not a control: no hover-as-control, focus, disabled or error stage ---------- */
+.ifs-stage-progress{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+/* stepper-molecule: fixed w128, hug height (branch) */
+.ifs-stage-progress > li{flex:0 0 8rem;min-width:0;display:flex}
+.ifs-stage{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-150);flex:1;min-width:0;
   padding:var(--space-100);border-radius:var(--radius-control)}
-.ifs-step__text{display:flex;align-items:center;gap:var(--space-100);min-width:0;color:var(--color-text);
+/* 38 / 38 / 34 (owner Nov 30, 4-D): in Spacious the stage keeps 38 (2 top and bottom around the 24 label; was 42), so the thin header is 46 / 46 / 42 */
+[data-density=spacious] .ifs-stage{padding-block:var(--space-50)}
+.ifs-stage__text{display:flex;align-items:center;gap:var(--space-100);min-width:0;color:var(--color-text);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
-.ifs-step__text .ifs-icon{color:var(--color-icon)}
-.ifs-step__label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ifs-step__line{height:var(--size-4);border-radius:var(--radius-pill);overflow:hidden}
+.ifs-stage__text .ifs-icon{color:var(--color-icon)}
+.ifs-stage__label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ifs-stage__line{height:var(--size-4);border-radius:var(--radius-pill);overflow:hidden}
 /* S3 (Nov 24, B monochrome): the current step is the one solid white bar with a white icon and a medium label; completed steps step
    back to the completed grey, core 750 (check and bar) with a regular label, so done-so-far reads as one bar; not started stays faint */
-.ifs-step--in-progress .ifs-step__line{background:var(--color-border-selected)}
-.ifs-step--completed .ifs-step__line{background:var(--color-border-completed)}
+.ifs-stage--in-progress .ifs-stage__line{background:var(--color-border-selected)}
+.ifs-stage--completed .ifs-stage__line{background:var(--color-border-completed)}
 /* Dec 3 (owner): completed and not-started labels take their icon's colour and one weight, regular (Label/M at regular = Body/M/regular,
    same size and tracking); the step in progress keeps Label/M/medium */
-.ifs-step:is(.ifs-step--completed,.ifs-step--not-started) .ifs-step__text{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
-.ifs-step--completed .ifs-step__text{color:var(--color-text-completed)}
-.ifs-step--not-started .ifs-step__text{color:var(--color-text-soft)}
-.ifs-step--not-started .ifs-step__text .ifs-icon{color:var(--color-icon-soft)} /* Dec 3 (owner, B): the dotted icon in the same solid grey as its label */
-.ifs-step--not-started .ifs-step__line{background:var(--color-surface-tertiary)}
-.ifs-step--active{background:var(--color-background-neutral-soft)}
+.ifs-stage:is(.ifs-stage--completed,.ifs-stage--not-started) .ifs-stage__text{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
+.ifs-stage--completed .ifs-stage__text{color:var(--color-text-completed)}
+.ifs-stage--not-started .ifs-stage__text{color:var(--color-text-soft)}
+.ifs-stage--not-started .ifs-stage__text .ifs-icon{color:var(--color-icon-soft)} /* Dec 3 (owner, B): the dotted icon in the same solid grey as its label */
+.ifs-stage--not-started .ifs-stage__line{background:var(--color-surface-tertiary)}
 /* Hover=True: the step shows its tooltip (non-interactive) */
-.ifs-step__tip{position:absolute;left:50%;top:calc(100% + var(--space-100));transform:translateX(-50%);z-index:5;pointer-events:none; /* ltr: centred with translateX */
+.ifs-stage__tip{position:absolute;left:50%;top:calc(100% + var(--space-100));transform:translateX(-50%);z-index:5;pointer-events:none; /* ltr: centred with translateX */
   padding:var(--space-150) var(--space-200);border-radius:var(--radius-control);
   background:var(--color-surface-tertiary);backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft));
   color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:nowrap;opacity:0;transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
-.ifs-step:hover .ifs-step__tip,.ifs-step[data-state=hover] .ifs-step__tip{opacity:1}
+.ifs-stage:hover .ifs-stage__tip,.ifs-stage[data-state=hover] .ifs-stage__tip{opacity:1}
 
 /* ---------- Pager: pagination-organism ---------- */
 .ifs-pager{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-100);
@@ -212,7 +214,7 @@
 
 /* ---------- PageHeader: page-header ---------- */
 .ifs-page-header{position:relative;z-index:0;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-100);
-  width:100%;padding:var(--space-100) var(--layout-page-margin) /* a bar of controls: its height follows the tallest part + 4 top and bottom (rule 3.4): 50 / 46 / 42 with a stepper, 36 / 32 / 32 without; sides line up with the page content */}
+  width:100%;padding:var(--space-100) var(--layout-page-margin) /* a bar of controls: its height follows the tallest part + 4 top and bottom (rule 3.4): 46 / 46 / 42 with StageProgress (4-D, owner Nov 30), 36 / 32 / 32 without; sides line up with the page content */}
 /* Fill, divider and --blur-10 live on a pseudo layer: backdrop-filter on the header itself would make it the containing
    block of position:fixed descendants (popovers, modals opened from its actions) and clip them. */
 .ifs-page-header::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -222,9 +224,12 @@
 .ifs-page-header__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-300);min-width:0}
 .ifs-page-header__bar--center{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .ifs-page-header__center{display:flex;align-items:center;justify-content:center;min-width:0}
-.ifs-page-header__bar:not(.ifs-page-header__bar--center) > .ifs-page-header__center{flex:none} /* not centred: the stepper keeps its width; the title truncates */
-.ifs-page-header__center > .ifs-stepper{width:22rem} /* stepper-organism instance width in page-header (4 × 88) */
-.ifs-page-header__center > .ifs-stepper > li{flex:1 1 0}
+.ifs-page-header__bar:not(.ifs-page-header__bar--center) > .ifs-page-header__center{flex:none} /* not centred: StageProgress keeps its width; the title truncates */
+/* In the bar the stages fit their labels (owner Nov 30, 4-D; was 352 = 4 × 88, which cut "Appr…"): each stage takes its label's width,
+   at least Figma's 88 */
+.ifs-page-header__center > .ifs-stage-progress{width:auto}
+.ifs-page-header__center > .ifs-stage-progress > li{flex:0 0 auto;min-width:calc(var(--size-80) + var(--size-8))}
+.ifs-page-header__center > .ifs-stage-progress .ifs-stage__label{overflow:visible;text-overflow:clip}
 .ifs-page-header__bar--center .ifs-page-header__right{justify-content:flex-end;min-width:0}
 .ifs-page-header__left{display:flex;align-items:center;gap:var(--space-300);min-width:0}
 .ifs-page-header__text{display:flex;align-items:center;gap:var(--space-200);min-width:0}
@@ -237,14 +242,14 @@
 .ifs-page-header__left{flex:1 1 auto}
 .ifs-page-header__text{flex:0 1 auto} /* the title area doesn't stretch, so the view switch sits right after it (left-aligned) */
 .ifs-page-header__right{min-width:0;flex-wrap:wrap}
-/* Below 1100: the stepper opens from the status */
+/* Below 1100: StageProgress opens from the status */
 .ifs-page-header__status{display:inline-flex;flex:none}
 .ifs-page-header__status-btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--size-target-min) /* rule 3.9 */;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:var(--radius-control)}
 .ifs-page-header__status-btn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-page-header__progress{display:inline-flex;align-items:center;gap:var(--space-100);color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
 .ifs-page-header__steps{display:flex;justify-content:center;padding:var(--space-100) 0}
-.ifs-page-header__steps > .ifs-stepper{width:100%}
-.ifs-page-header__steps > .ifs-stepper > li{flex:1 1 0}
+.ifs-page-header__steps > .ifs-stage-progress{width:100%}
+.ifs-page-header__steps > .ifs-stage-progress > li{flex:1 1 0}
 /* Rows (Nov 19): row 1 = back, title; row 2 starts under the title (back keeps its own column) = id + status together, views,
    other actions, primary action last (right end) */
 .ifs-page-header__rows{display:flex;align-items:flex-start;gap:var(--space-200);min-width:0}
@@ -307,9 +312,9 @@
 .ifs-app-shell--panel-over .ifs-app-shell__panel{position:absolute;inset-block:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-floating);max-width:calc(100% - 2 * var(--layout-float-inset));box-shadow:var(--elevation-floating) /* level 2: solid edge + shadow (Q2, owner Dec 1: Cooper and over panels too) */}
 .ifs-app-shell__bottom{flex:none}
 
-/* Stepper icons: the success icon's green becomes the completed grey (S3; core 750 since Dec 3); the check reads as a cut-out */
-.ifs-step--completed .ifs-step__text .ifs-icon path:first-child{fill:var(--color-icon-completed)}
-.ifs-step--completed .ifs-step__text .ifs-icon path:nth-child(2){fill:var(--color-surface-primary)}
+/* StageProgress icons: the success icon's green becomes the completed grey (S3; core 750 since Dec 3); the check reads as a cut-out */
+.ifs-stage--completed .ifs-stage__text .ifs-icon path:first-child{fill:var(--color-icon-completed)}
+.ifs-stage--completed .ifs-stage__text .ifs-icon path:nth-child(2){fill:var(--color-surface-primary)}
 /* Forced colours (rule 9.13): the current page shows as Highlight. Repeated here because the rest rules above have the same
    specificity as the _core.css list and load later. */
 @media (forced-colors: active){

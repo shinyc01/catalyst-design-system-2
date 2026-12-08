@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { NavItem, NavSubtitle, SideNav, Tab, Tabs, Crumb, Breadcrumb, Step, Stepper, Pager, CanvasColumn, CanvasHeader,
+  const { NavItem, NavSubtitle, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Pager, CanvasColumn, CanvasHeader,
     NavBarItem, NavBar, PageHeader, PageTop, AppShell } = IFS;
   const Row = ({ label, children }) => <div className="g-row"><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Box = ({ w = 192, children }) => <div style={{ width: w }}>{children}</div>;
@@ -104,19 +104,19 @@ export default IFS_GALLERY;
     <Row label="3 levels"><Breadcrumb items={[{ label: 'Portfolio' }, { label: 'Frameworks' }, { label: 'Q1 2026 Strategy' }]} /></Row>
   </> });
 
-  IFS_GALLERY.push({ name: 'Stepper', figma: 'stepper-molecule (1219:169725), stepper-organism (3029:22750)', render: () => {
+  // StageProgress (was Stepper; owner Nov 30, 4-D): shows progress only. Its stage is internal (no Step of its own); no active highlight.
+  IFS_GALLERY.push({ name: 'StageProgress', figma: 'stepper-molecule (1219:169725), stepper-organism (3029:22750)', render: () => {
     const [cur, setCur] = React.useState(0);
     return <>
       {['completed', 'in-progress', 'not-started'].map(s => (
         <Row key={s} label={s}>
-          <Box w={128}><Step status={s}>Text</Step></Box>
-          <Box w={128}><Step status={s} state="hover" tooltip="text">Text</Step></Box>
-          <Box w={128}><Step status={s} active>Text</Step></Box>
+          <Box w={128}><StageProgress steps={[{ label: 'Text', status: s }]} /></Box>
+          <Box w={128}><StageProgress steps={[{ label: 'Text', status: s, state: 'hover', tooltip: 'text' }]} /></Box>
         </Row>
       ))}
-      <Row label="organism"><Box w={264}><Stepper current={0} steps={[{ label: 'Text' }, { label: 'Text' }, { label: 'Text' }]} /></Box></Row>
+      <Row label="organism"><Box w={264}><StageProgress current={0} steps={[{ label: 'Text' }, { label: 'Text' }, { label: 'Text' }]} /></Box></Row>
       <Row label="with button">
-        <Box w={360}><Stepper current={cur} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l, tooltip: `${l} step` }))} /></Box>
+        <Box w={360}><StageProgress current={cur} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l, tooltip: `${l} step` }))} /></Box>
         <IFS.Button size="s" type="secondary" onClick={() => setCur(c => (c + 1) % 5)}>Next step</IFS.Button>
       </Row>
     </>;
@@ -156,7 +156,7 @@ export default IFS_GALLERY;
     </div>
     <div style={{ width: 1200, marginTop: 'var(--space-300)' }}>
       <PageHeader title="Q1 2026 Strategy Framework" status={<Status>Draft</Status>}
-        center={<Stepper current={1} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }]} />}
+        center={<StageProgress current={1} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }]} />}
         actions={<IFS.Button type="primary" size="s">Publish</IFS.Button>} />
     </div>
   </> });
@@ -166,8 +166,8 @@ export default IFS_GALLERY;
   const CreateBtn = () => <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>;
   const SEARCH = { placeholder: 'Search strategy frameworks', suggestions: ['Which frameworks are waiting on my approval?'] };
   const Frame = ({ label, children }) => <div style={{ width: 1176, marginBottom: 'var(--space-700)' }}><div className="t-label-m-medium" style={{ color: 'var(--color-text-softer)', marginBottom: 'var(--space-300)' }}>{label}</div>{children}</div>;
-  IFS_GALLERY.push({ name: 'PageHeader: narrow widths', figma: 'Nov 19 rule: the stepper opens from the status once it no longer fits; below 720 two rows: title + id, then status, views, other actions, primary last', render: () => {
-    const steps = <IFS.Stepper current={3} active={3} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} />;
+  IFS_GALLERY.push({ name: 'PageHeader: narrow widths', figma: 'Nov 19 rule: StageProgress opens from the status once it no longer fits; below 720 two rows: title + id, then status, views, other actions, primary last', render: () => {
+    const steps = <IFS.StageProgress current={3} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} />;
     const acts = <><IFS.CommentButton size="s" /><IFS.Button type="secondary" size="s">Approval chain</IFS.Button></>;
     return <>{[1300, 1000, 640, 360].map(w => <Row key={w} label={`${w}px`} top><div style={{ width: w }}>
       <PageHeader title="Copy of Q1 2026 Enterprise Strategy Framework" id="FW-1042" onTitleMenu={() => {}} status={<IFS.Indicator size="xs" type="warning">Pending approval</IFS.Indicator>}

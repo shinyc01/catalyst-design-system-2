@@ -34,7 +34,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Readiness / completion gate | `ReadinessStatus` | `RiskStatus` |
 | Stages (L1) / a stage's sections or one entity's own pages (L2, rule 14.19) | `NavBar` / `SideNav` | `Tabs` |
 | Peer views in a page; table filter on a library page | `Tabs` | `SegmentedControl` |
-| Progress through steps | `Stepper` (non-interactive) | `Tabs` |
+| Where an item is in its lifecycle | `StageProgress` (non-interactive; was `Stepper`) | `Tabs`, `ProgressBar` |
 | Go up a level | `PageHeader onBack` + `backLabel` "Back to {parent}" (rule 14.1) | `Breadcrumb` |
 | A whole trail, only where a screen truly needs it | `Breadcrumb` | — |
 | Step through items one at a time | `Pager` | table pagination |
@@ -298,11 +298,9 @@ Use: Column header strip across a framework canvas (Enterprise goals · Value fr
 ### sunkey-canvas-header · `Sankey`
 Use: Column header for the Sankey canvas view.
 
-### stepper-molecule · `Stepper`
-Use: One step; building block.
-
-### stepper-organism · `Stepper`
-Use: Progress through a multi-step flow; any number of steps. Non-interactive (rule 14.10).
+### stepper-organism + stepper-molecule · `StageProgress`
+Use: A lifecycle progress indicator, not an interactive stepper (owner Nov 30, 4-D): it shows which stage is done, which one you're in and which are still ahead; any number of stages. Not clickable, no focus, disabled or error stage; a button or completion event moves it on (rule 14.10). Height 38 / 38 / 34 (Spacious 38), so the thin header is 46 / 46 / 42; in the header each stage takes its label's width (at least 88), so labels don't cut off (rule 12.3).
+Deprecated (2.0.10, until 3.0; each warns once): `Stepper` (the old name), `Step` (the stage is part of `StageProgress`; pass `steps`), and `active` (the highlight fill is removed, so it does nothing).
 States (S3, Nov 24): in progress = the one solid white bar (`--color-border-selected`), white icon, Label/M/medium; completed = check, bar and label in solid #cccccc, core 750 (Dec 3; was white 75%) (`--color-icon-completed`, bar `--color-border-completed`, label `--color-text-completed`; Dec 3), regular label; not started = faint bar, dotted icon and label both soft grey (`--color-icon-soft` / `--color-text-soft`, solid), regular (Dec 3: completed and not started share one weight).
 
 ### breadcrumb-atom · `Breadcrumb`
@@ -453,7 +451,7 @@ Use: Colour-only dot for category/identity (legend, series marker, online dot); 
 Use: Icon + colour status for risk, health or process state; the default for meaningful status.
 
 ### status-readiness-atom · `ReadinessStatus`
-Use: Readiness/completion gates: ready, passed, waiting, not begun (stepper stages, checklists, approval gates).
+Use: Readiness/completion gates: ready, passed, waiting, not begun (StageProgress stages, checklists, approval gates).
 
 ### indicator-molecule · `Indicator`
 Use: Dot + text status label (e.g. "● Active" next to a page title). Types: the status words (rule 1.1; hue words still work); `archive` = neutral dot + `--color-text-softer`.
@@ -649,7 +647,7 @@ Use: IFS Copperleaf logo in the nav bar and log-in screen.
 Use: The ready-made L2 sidebar (rule 14.19); each stage or entity supplies its own page list.
 
 ### header-pattern · `PageHeader`
-Use: Figma's header pattern with toggles for stepper, canvas header, Cooper recommendation and collaborators; build it with `PageHeader`.
+Use: Figma's header pattern with toggles for StageProgress (Figma's show-stepper), canvas header, Cooper recommendation and collaborators; build it with `PageHeader`.
 
 ### page-header-pattern · `PageHeader`
 Use: Level 3 page header; build it with `PageHeader`.
@@ -937,7 +935,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Approval chain
 
 **For:** the Approve stage of a framework or investment (Input → Shape → Review → Approve). Reviewers see the impact and a readiness evaluation and approve or request revisions; the owner follows each reviewer, nudges late ones, and publishes once all approve or sends back for review.
-**Parts:** `PageHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `Stepper`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCardsRow` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `ReadinessStatus`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `ApprovalStatus` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
+**Parts:** `PageHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCardsRow` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `ReadinessStatus`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `ApprovalStatus` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
 **Rules:**
 1. The readiness panel lists only the gates, checks and metrics that exist for this case.
 2. Approve and Request revisions always go through a confirm modal. Approve: "Approve this framework?" → toast "Framework approved" + Undo, the button becomes **Approved** (disabled), the row turns success; the Approval chain button stays. Request revisions (caret menu, G9 R26: was "Request more information") takes a note → status Needs revision, toast "Revisions requested" (description "Sent back to {author}.") + Undo, button **Revisions requested** (disabled) until the author sends it for approval again; the Approval chain button hides; the row turns rejected, the note becomes its comment and the author sees it in the activity log.
@@ -988,7 +986,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 3. Search filters the panel (author, date, status, what changed: "What did A. Singh do?", "Show comments only", "What did Cooper change automatically?"; also version names, descriptions, authors, dates and log text); matching versions expand to the matching entries. It never answers in a chat bubble. No match: "No results for “{term}”" + chips (rule 8.51); ✕ clears.
 4. Versions: collapsed, newest first; ⋯ on hover; the caret opens the version's full log (the author row hides). Each card shows the last person who changed that version. Click a card or name to open that version read-only.
 5. ⋯ Compare: the current version is the baseline for any other version; the current version compares with the previous one.
-6. ⋯ Duplicate creates a new framework in Draft from that version and opens it in the map with the stepper at Input/Shape (a new framework, not a version).
+6. ⋯ Duplicate creates a new framework in Draft from that version and opens it in the map with StageProgress at Input/Shape (a new framework, not a version).
 7. ⋯ Rename changes only the version label (the framework keeps its name): the title becomes an input with ✕ and ✓ (Enter applies, Esc or ✕ cancels and keeps the original name); a name already used by another of the record's versions turns it red, disables ✓ and shows the message in its tooltip; success shows a toast + Undo (rule 14.12).
 8. ⋯ Restore (not on the current version): "Restore this version?" → a new draft from that version, which must go through approval; history is unchanged, never an in-place rollback.
 9. Approval chain rows are display-only (no hover, no pointer); the search filters them ("Who hasn't responded yet?").

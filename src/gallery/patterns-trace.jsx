@@ -120,7 +120,7 @@ export default IFS_GALLERY;
         navBar={<IFS.NavBar stages={STAGES} defaultValue="value" hasNotifications user={{ initials: user, name: user }} />}
         sideNav={<IFS.SideNav title="Value" defaultCollapsed items={[{ id: 'review', label: 'Review' }]} defaultValue="review" />}
         header={<IFS.PageHeader title="Copy of Q1 2026 Enterprise Value Framework" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop} status={status}
-          views={<div style={{ width: 344 }}><IFS.Stepper steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={stage} /></div>}
+          views={<div style={{ width: 344 }}><IFS.StageProgress steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={stage} /></div>}
           actions={actions} />}
         bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file', onClick: noop }} prompts={['Explain me the value impact', 'Evaluate publish risk']} />}>
         <div style={{ display: 'flex', height: '100%', minHeight: 0 }}>{children || <ReviewContent />}{panel}</div>
@@ -168,7 +168,7 @@ export default IFS_GALLERY;
         navBar={<IFS.NavBar stages={STAGES} defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />}
         sideNav={<IFS.SideNav title="Value" defaultCollapsed items={[{ id: 'map', label: 'Map' }]} defaultValue="map" />}
         header={<><IFS.PageHeader title="Copy of Q2 2026 Strategy Framework" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop} status={<IFS.Indicator type="gray" size="xs">Draft</IFS.Indicator>}
-          views={<div style={{ width: 344 }}><IFS.Stepper steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={1} /></div>}
+          views={<div style={{ width: 344 }}><IFS.StageProgress steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={1} /></div>}
           actions={<><IFS.CollaboratorsButton accepted={1} invited={1} /><IFS.CommentButton /><IFS.Button type="primary" size="s" disabled={shown}>Review</IFS.Button></>} />
           <IFS.CanvasHeader columns={COLS} /></>}
         bottom={<IFS.BottomSheet type="value" documents={{ label: '3 documents', icon: 'system-file', onClick: noop }} onUpload={noop} prompts={['Walk me through this framework', "What hasn’t been updated in a while?"]} />}>

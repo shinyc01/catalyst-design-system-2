@@ -39,7 +39,7 @@
 --color-text-soft:var(--palette-core-750);
 --color-text-softer:var(--palette-core-600); /* C4: tertiary #999999 (was #8c8c8c): 7.27 on menus (the level 2 glass over the #0f0f0f page, SP6; 5.04 on the old grey 600), 4.82 on a hovered card in a card (Dec 3) (text straight on the surface; a field placeholder adds the input fill: 3.68 and 3.31, so it reads --color-text-placeholder, P3 Nov 27). chart card titles are H4 in --color-text since item 11 (Nov 25); stat card titles moved to text-soft (Nov 25) */
 --color-text-disabled:var(--palette-core-400); /* owner Dec 4: one step lighter (was core 300, too faint) */
---color-text-completed:var(--palette-core-750); /* Dec 3 (owner): a completed stepper label, the same solid grey as its check (--color-icon-completed); 11.9:1 on the page */
+--color-text-completed:var(--palette-core-750); /* Dec 3 (owner): a completed StageProgress label, the same solid grey as its check (--color-icon-completed); 11.9:1 on the page */
 --color-text-group-title:var(--color-text-softer); /* 3-E2 + 3-E3 (owner Dec 8): list group titles in menus, select lists and the side nav (--font-list-group-title); #999, 7.19:1 on a menu */
 --color-text-label:var(--color-text); /* 3-J (owner Dec 8): every control label (field, Select incl. the XL prefix, slider, switch, checkbox and radio group legends) in rest, focus, typing and error; disabled keeps --color-text-disabled. Was text softer (#999) */
 /* P3 (Nov 27): field placeholders. text-softer on rest surfaces (4.51 on a card with the input fill; 3.87 on a card in a card since the #0f0f0f page, Dec 3 audit: decision F1); hover surfaces (a hovered card or row,
@@ -78,7 +78,7 @@
 --color-icon-map-pin-neutral:var(--palette-core-450); /* G2 (Nov 25), option B: neutral map pin and cluster fill */
 --color-icon-map-pin-danger:var(--palette-danger-550); /* G2 (Nov 25), option B: danger map pin and cluster fill */
 --color-icon-warning:var(--palette-warning-500);
---color-icon-completed:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed stepper check: one step back from the current step (its bar is --color-border-completed) */
+--color-icon-completed:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed StageProgress check: one step back from the current step (its bar is --color-border-completed) */
 /* Borders (softer · soft · base · strong; control, selected, input) */
 --color-border-soft:var(--palette-core-200); /* Dec 3 (owner, rule 1.4): solid, B: today's 10% look on a card (was white 10) */
 --color-border:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, B: today's 20% look on a card (was white 20) */
@@ -116,7 +116,7 @@
 --color-border-selected-hover:var(--palette-core-750); /* Dec 3 (owner, rule 1.4): solid, today's 75% look; 9.4+ (was white 75) */ /* S2 (Nov 24): was 85, moves with neutral-stronger-hover (radio on) */
 --color-border-selected-pressed:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, today's 60% look; 5.31+ (was white 60) */
 --color-border-selected-soft:var(--palette-core-550); /* Dec 3 (owner, rule 1.4): solid, today's 50% look; 4.48+ (was white 50) */
---color-border-completed:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed stepper bar, next to --color-border-selected on the current one (the check is --color-icon-completed) */
+--color-border-completed:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed StageProgress bar, next to --color-border-selected on the current one (the check is --color-icon-completed) */
 /* Focus ring */
 --color-focus-inner:var(--palette-core-60); /* Dec 3: the gap matches the page */
 --color-focus-outer:var(--palette-info-400);

@@ -185,7 +185,7 @@ export default IFS_GALLERY;
               <IFS.Inline as="span" gap="200"><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for review</IFS.Button></IFS.Inline>
             </>} />
           <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
-            <IFS.Stepper steps={[{ label: 'Shape' }, { label: 'Review' }, { label: 'Refine' }, { label: 'Approve' }]} current={0} />
+            <IFS.StageProgress steps={[{ label: 'Shape' }, { label: 'Review' }, { label: 'Refine' }, { label: 'Approve' }]} current={0} />
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 48px', minHeight: 0 }}>
@@ -287,7 +287,7 @@ export default IFS_GALLERY;
                   <IFS.Button type="primary" size="s" disabled>Send for approval</IFS.Button>
                 </>} />
               <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
-                <IFS.Stepper steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={2} />
+                <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={2} />
               </div>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', minHeight: 0 }}>

@@ -23,7 +23,7 @@
   /* Regions: min / default / max. Push the content at md and up; overlay below md. */
   --layout-region-panel-min:20rem;--layout-region-panel-max:50cqw; /* LP2 (Nov 30): half the content area (cqw = AppShell main, beside the side nav; 600 at 1440 with the side nav), not half the window; outside a shell it falls back to the window */
   --layout-region-sidenav:var(--layout-sidebar-width);--layout-region-rail:var(--layout-rail-width);
-  --layout-bp-header-steps:68.75rem; /* thin PageHeader below 1100 of its own width: the stepper leaves the bar for a popover (rule 12.3); rem, so it follows the user's text size */
+  --layout-bp-header-steps:68.75rem; /* thin PageHeader below 1100 of its own width: StageProgress leaves the bar for a popover (rule 12.3); rem, so it follows the user's text size */
   --layout-bp-header-rows:45rem; /* below 720: two rows (rule 12.3) */
   --layout-header-title-mid:15rem; /* between the two: the title counts up to 240 when checking if one row still fits */
   --layout-header-title-min:10rem; /* thin PageHeader title: never narrower than this (or its own text) before the header moves to two rows (rule 12.3; Nov 20, was a raw 10rem) */

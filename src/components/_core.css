@@ -50,7 +50,7 @@
     .ifs-fta--stroke,.ifs-map-cluster,.ifs-menu__list,.ifs-modal,.ifs-navbar,.ifs-node-actions,.ifs-node-card,.ifs-node-card--skeleton,
     .ifs-node-card--solid,.ifs-node-card__counter,.ifs-notification__count,.ifs-pager__steps,.ifs-phone__menu,
     .ifs-pin-dot--dimmed,.ifs-popover,.ifs-prompt,.ifs-risk,.ifs-role-filter__list,.ifs-role-select__list,.ifs-sankey-header,.ifs-sankey-node__card,
-    .ifs-search-modal,.ifs-select--xl .ifs-select__trigger,.ifs-select__list,.ifs-snackbar,.ifs-step__tip,.ifs-thread,.ifs-tooltip__body,
+    .ifs-search-modal,.ifs-select--xl .ifs-select__trigger,.ifs-select__list,.ifs-snackbar,.ifs-stage__tip,.ifs-thread,.ifs-tooltip__body,
     .ifs-widget-card--drag,.ifs-widget-chip,.wb-frame--ghost){background-color:Canvas;background-image:none}
   .ifs-page-header::before{background-color:Canvas;background-image:none}
   :is(.ifs-status-indicator,.ifs-indicator,.ifs-dv-indicator,.ifs-map-pin,.ifs-pin-dot,.ifs-pin-defect,.ifs-dv-legend__swatch,.ifs-avatar__base){forced-color-adjust:none}

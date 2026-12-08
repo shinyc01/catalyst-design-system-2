@@ -224,7 +224,7 @@ export default IFS_GALLERY;
           sideNav={<IFS.SideNav title="Investment" defaultCollapsed items={[{ id: 'overview', label: 'Investment overview' }]} defaultValue="overview" />}
           header={<IFS.PageHeader title="Southern Feeder Replacement" id="INV-2025-0842" onBack={() => {}} backLabel="Back to Investments" onTitleMenu={() => {}}
             status={<IFS.Indicator type="purple" size="xs">Refining</IFS.Indicator>}
-            views={<div style={{ width: 360 }}><IFS.Stepper current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} /></div>}
+            views={<div style={{ width: 360 }}><IFS.StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} /></div>}
             actions={<>
               <IFS.CollaboratorsButton accepted={3} invited={5} />
               <IFS.IconButton icon="system-comment" label="Comments" type="secondary" size="s" />
