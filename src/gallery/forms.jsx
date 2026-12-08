@@ -36,6 +36,10 @@ export default IFS_GALLERY;
       <TextField size="m" style={W} label="Amount" iconLeft="system-star-favourite" iconRight="system-heart" suffix="USD" placeholder="0.00" />
     </Row>
     <Row label="error message"><TextField style={W} label="Email" defaultValue="not-an-email" error="Enter a valid email address" /></Row>
+    <Row label="clearable (IF-1) · two end icons (IF-2)">
+      <TextField style={W} label="Name" clearable defaultValue="Northgate feeder" />
+      <TextField size="l" style={W} label="Amount" iconRight={['system-star-favourite', 'system-heart']} placeholder="0.00" />
+    </Row>
   </> });
 
   IFS_GALLERY.push({ name: 'TextArea', figma: 'text-area-organism (3024:9383)', render: () => <>
@@ -101,6 +105,7 @@ export default IFS_GALLERY;
         options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
       <Checkbox error="Confirm before you run the optimization">I confirm the scenario constraints are complete</Checkbox>
     </Row>
+      <Row label="description (IF-13)"><Checkbox description="Approvers get an email when it changes.">Notify approvers</Checkbox></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'Radio', figma: 'radio-button-molecule (1387:222956), radio-button-atom (210:113374)', render: () => <>
@@ -138,5 +143,6 @@ export default IFS_GALLERY;
         <Switch size={z} description="Supporting text" style={{ width: 235 }}>label</Switch>
       </Row>
     ))}
+      <Row label="loading (IF-16)"><Switch loading>Sync with ERP</Switch><Switch loading defaultChecked>Sync with ERP</Switch></Row>
   </> });
 }

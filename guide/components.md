@@ -1,4 +1,4 @@
-# Catalyst Design System 2.0.10 — components and patterns
+# Catalyst Design System 2.0.11 — components and patterns
 
 The catalogue: which component to use for what, then how the patterns work. Rules live in [rules.md](rules.md) and are referenced by number, not repeated. Full props: [`dist/api.md`](../dist/api.md). Figma keys, node ids, variant axes and review items: [figma.json](figma.json).
 
@@ -27,6 +27,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | One of a few labelled options in a form | `Radio` / `RadioGroup` | `SegmentedControl` |
 | Value on a scale or range | `Slider` | `TextField` |
 | Date or range | `DatePicker` / `Calendar` | `TextField` |
+| Time of day | `TimePicker` (2.0.11) | `NumberField` with a unit (durations) |
 | Applied filter value or suggestion, clickable | `Chip` | `Badge` (read-only) |
 | A row of filter chips (only where a table or map needs filters beyond its column filters, rule 14.5) | `ChipRow` (one line, the rest behind "+N") | chips that wrap and push the content down |
 | Read-only status or category | `Badge`, `Indicator` | `Chip` |
@@ -133,13 +134,14 @@ Use: Creating a new (grey, provisional) subnode on the framework canvas; confirm
 
 Grouped by use (owner Dec 8; was "Inputs & Forms" and "Selection"): **fields** (TextField, NumberField, TextArea, PhoneField, Select, MultiSelect, Combobox, DatePicker), **choices** (Checkbox, Radio, Switch, Slider, SegmentedControl, Chip) and **pickers** (IconPicker, Weekday, Calendar). Search and SmartSearch are their own group (next section). Organisms are the fields to place. `checkbox`, `radio-button`, `switch`, `slider` have atom (bare control) → molecule (control + label); use the molecule in forms. The molecule variants suit secondary contexts (drawers, modals). A form is a title and fields on a `ContentCard` (FormCard retired, 2-F, Dec 8; sign-in too).
 
-The select family: the `-atom` sets are the closed field and list rows; `-list-molecule` is the popup list; place the organisms. Size by surface: rule 14.3. Time Picker and Filter are documented compositions with no component set.
+The select family: the `-atom` sets are the closed field and list rows; `-list-molecule` is the popup list; place the organisms. Size by surface: rule 14.3. Time Picker and Filter have no Figma component set; the kit builds them as `TimePicker` and `FilterPanel` (2.0.11).
 
 Every field (owner Dec 7 + Dec 8; rules 14.20–14.24): **label** = Label/M/medium in `--color-text-label` (= `--color-text`) at every size and in every state but disabled (3-J); descriptions and hints stay `--color-text-soft`. **Error** = the danger edge, icon and message together (`error="message"`, or `error` with a `description` that becomes the message; an error with no message warns in the console, rule 9.3). **Warning** (`warning="message"`, 2-C) = the triangle icon `status-warning-triangle-filled` + the message in `--color-text-warning`, the edge unchanged, saving allowed; error wins. **Read-only** (`readOnly`, 2-A) = the quiet box: no fill, no bottom line, a soft outline (`--color-border-soft`), full-contrast text, still focusable and copyable. On `TextField`, `TextArea`, `NumberField`, `PhoneField`, `Select`, `MultiSelect`, `Combobox` (no read-only yet) and `DatePicker` (warning).
 
 ### text-field-organism · `TextField`
 Use: Single-line input. L full-page forms, M drawers, modals, embedded surfaces (rule 14.3). Cooper / Cooper Generating states show Cooper-filled values (Generating keeps the kit spinner for now, Dec 7). `required`: the * marker after the label (aria-hidden) and the native `required` (rule 14.4); the same prop on `TextArea`, `PhoneField`, `Select`, `Combobox` and `DatePicker`. `suffix` holds a code or unit (rule 8.26) in `--color-text-soft` (fix, Dec 8). `error`, `warning`, `readOnly`: the family rules above. For amounts and counts use `NumberField`.
 Boundary (G2 C3, Nov 25; every field family: Select, Combobox, MultiSelect, DatePicker, Search, SmartSearch, RangeField, RoleSelect): rounded fill with a straight 1 px `--color-border-input-strong` (solid #737373 since Dec 3, was 30%) line along the bottom, hover `-strong-hover` (#8c8c8c); active (focused, typing or list open; Dec 3) `--color-border-input-focus` (#999999), so you can tell which field you are on; in the error state the boundary is the danger outline alone, and the icon and message still follow (rule 7.1); focus = the ring plus the #999999 line; disabled keeps a solid #262626 line (`--color-border-input-disabled`) (rule 9.14).
+2.0.11 (Figma spec check): `clearable` (a ghost S ✕ "Clear" while filled; Esc clears too, IF-1); `iconRight` takes up to two icons at L (IF-2); L icons are 16 (IF-3); `hint` draws `FieldHint`, an ⓘ button with its tooltip (IF-4); a Cooper value clears its mark on the first edit and calls `onCooperChange(false)` (IF-5). `TextArea` takes `suffix` (IF-6). Inside a busy `Form` every kit field is read-only (IF-18). Form helpers: `RequiredNote` (IF-17), `IFS.focusFirstError(container)` (IF-20), `Skeleton shape="field"` (IF-19).
 
 ### number-field · `NumberField`
 Use: Amounts and counts in a form (2-B, owner Dec 7 + Dec 8; no Figma component yet, built on the TextField shell). Follows the number rules: tabular figures (2.11); thousands separators when you leave the field, plain digits while you type (8.27); a true minus (8.25); the code or unit as `suffix` (8.26; `format="money"` shows the currency code); money shows the exact amount in the field and the compact amount under it from $10,000 ("$2.4M", 8.25). Start-aligned in the field; tables stay end-aligned (rule 14.22). ↑ / ↓ step by `step` (Shift: 10 steps). `min` / `max` give the normal field error ("Enter an amount of $0 or more"); your `error` wins.
@@ -147,6 +149,7 @@ Props: `value` / `defaultValue` (number or null) / `onChange(number | null, even
 
 ### mobile-number-field-organism · `PhoneField`
 Use: Phone numbers; supports country/region selection and international format. L full page, M compact. `warning` and `readOnly` as every field (read-only: the country can't change and its caret goes).
+2.0.11: the country list has a "Search countries" field (name, code or dial code; IF-7); `onChange` info adds `complete` and `message` ("Enter a N-digit number", IF-8).
 
 ### text-area-organism · `TextArea`
 Use: Multi-line text. L full page (starts 140 tall), M compact (starts 100). Width 140–400px. Grows with the text up to `maxHeight`, then scrolls inside; it never grows without end (2-D, owner Dec 8). Set `maxHeight` per use: a page form larger (default 400 at L), a dialog or chat input smaller (default 160 at M). `maxLength` shows the count "n / max" at the end of the description line, only when there is a limit; past it the count turns red and the field shows "Shorten it to {max} characters" (the limit isn't enforced while typing, so pasted text can be shortened).
@@ -167,6 +170,7 @@ Don't: 2–5 options that should all be visible — use `segmented-control-organ
 
 Field shell (2.0.7, final audit H1; also `MultiSelect`, `Combobox`, `DatePicker`): `label` shows above the field at m / l (prefix at xl, placeholder text on the quiet variant), `required` draws the *; `description`, an `error` message or a `warning` sits under it at m / l / xl, linked with `aria-describedby` (the quiet variant shows only an error message, with its icon: final check Nov 30); a console warning when there is no `label`, `aria-label` or `aria-labelledby`. The list's `aria-controls` is set only while open.
 Sizes and variant (3-D, owner Dec 8): `size` m | l | xl is the field height; `variant="quiet"` is the text-style trigger for toolbars and footers (M height, no box), which takes the open fill `--color-state-control-open` while its list is open, as menu triggers do; field Selects (M, L, XL) keep their brighter line instead. `size="s"` is a **deprecated alias** of `variant="quiet"` for one release (2.0.9; one console warning). Select picks a value and shows it; a menu button runs actions and its label never changes; both open the shared menu list. XL takes the same solid field line as M / L (decided Dec 3). `readOnly`: the quiet box, no caret, still focusable (2-A).
+2.0.11: a cut-off value or option shows in a Tooltip (SC-1, SC-2; never a native title); the list shows a group title and 6 rows before it scrolls and flips up when there is no room (SC-3, SC-4); options take `flag`, `suffix`, `status` + `statusLabel`, `shortcut`, `iconRight` (SC-6).
 
 ### multiple-select-atom · `MultiSelect`
 Use: The closed multi-select field showing chips + "+N"; part of `multiple-select-organism`.
@@ -180,10 +184,12 @@ Use: The multi-select option popup.
 ### multiple-select-organism · `MultiSelect`
 Use: Choosing several options.
 Notes: Editing happens in the popup (keyboard: rule 9.7). ✕ / Delete clears all, recoverable via an Undo toast. The tags stay inside the field; as many as fit (at most `maxTags`), then "+N" with the hidden names as its tooltip (3-F, Dec 8). The quiet variant shows "N selected".
+2.0.11: "+N" and the quiet "N selected" show the hidden names in a Tooltip on hover and keyboard focus (SC-7, SC-8); the picked count is said once picking pauses (SC-10); clearing two or more values shows an Undo snackbar (SC-9); `optionsLoading` draws skeleton rows (SC-5).
 
 ### signle-combobox-organism · `Combobox`
 Use: Single choice where the user types to filter the list.
 Notes: "No results" shows the headline with the query; suggestions only when real fallbacks exist. Popup sizes to content.
+2.0.11: the result count is said once typing pauses (SC-12); ✕ clears a typed query first, then the value (SC-11); the no-results chips are suggestion chips; a cut-off value shows in a Tooltip (SC-13).
 
 ### multiple-combobox-organism
 Use: Several choices with type-to-filter.
@@ -196,6 +202,7 @@ Use: Bare checkbox inside tables, list rows and cards; supports indeterminate fo
 Use: Labelled checkbox in forms — selecting any number of items. A single checkbox can carry its own `error` (the message under the box in Body/M, with the icon; the box takes the danger edge).
 Don't: An immediate on/off setting — use `switch-molecule`.
 Group (3-A, owner Dec 8): `CheckboxGroup` is a fieldset: `label` (the field label, 3-J), * when `required`, `description` = the hint under it in Body/M (the field description style); an `error` replaces the hint in place (icon + text) and the boxes take the danger edge. `options` or `<Checkbox value>` children; `value` is an array.
+2.0.11: `description` (hint under the label, Body/M text soft; an error replaces it; IF-13). Option labels are Label/M/medium in `--color-text-label` (IF-14). `Radio` and `RadioGroup` options take `description` too (IF-15).
 
 ### radio-button-atom · `Radio`
 Use: Bare radio inside list rows (e.g. single-select filter categories).
@@ -209,6 +216,7 @@ Use: Bare toggle inside cards/rows (e.g. map layer cards).
 
 ### switch-molecule · `Switch`
 Use: Labelled on/off setting that applies immediately.
+2.0.11: `loading` (pending: a loader in the knob, aria-busy, clicks ignored until it settles; IF-16).
 
 ### sliter-atom · `Slider`
 Use: The slider thumb; building block only.
@@ -228,10 +236,12 @@ Notes: `iconOnly` (2.0.6) shows each option's icon only, 16 in a square segment,
 Don't: More than 5 options — use `single-select-organism`.
 
 Narrow (2.0.7, rule 14.6): with counters it becomes a `Select` ("Label (count)") below 600; `narrowSelect` turns this on or off (`DataTable` passes `false` and keeps its own pair). Every option needs `label` or `ariaLabel` (console warning otherwise). States: rule 7.1 (selected 5 with its `--color-border-strong` outline, hover 8, pressed 5; the outline stays on hover and press).
+2.0.11: icon-only segments name themselves in a Tooltip (SO-2); `o.indicator` + `o.indicatorLabel` (SO-1).
 
 ### chips · `Chip`
 Use: A clickable token for one value. Selection chip = an applied filter value, removable with ✕. Suggestion chip = a fire-once next action or prompt, no ✕, no checked state. Group logic: rule 14.5.
 Don't: Read-only labels (→ badge).
+2.0.11: `kind="suggestion"` (a one-shot pick: no pressed state, no ✕; SO-4); the ✕ is named "Remove {label}" (SO-5).
 
 ### chip row · `ChipRow`
 Use: A row of filter chips that stays on one line (3-B, owner Dec 8; kit-only): the chips that fit show, the rest go behind a "+N" chip that opens the compact popover (`Popover size="s"`, "More filters", the count and ✕) listing them, each still removable (never a tooltip: it cannot hold buttons). The +N sits outside the clipped row. Children are `Chip`s with keys; `label` names the group.
@@ -248,6 +258,7 @@ Use: Icon grid content; building block.
 
 ### icon-picker-organism · `IconPicker`
 Use: Choosing an icon for a user-created object (e.g. chat folder) from a curated set; single-select. Place it inside `popover-organism`.
+2.0.11: items may be `{ name, label, disabled }`; `disabled` on the picker; it picks the first icon when nothing is chosen (SO-14); every icon has a name (SO-15); the set includes the flame (SO-16).
 
 ### weekday-atom · `Weekday`, `Weekdays`
 Use: Weekday header cell in the calendar; names and first day from the locale (rule 8.29).
@@ -258,7 +269,13 @@ Use: One day cell in the calendar.
 ### date-picker-molecule · `Calendar`, `DatePicker`
 Use: Single date: clicking a day commits and closes, no Apply. Range: two clicks, then Apply. The field is typeable and stays in sync with the grid; the header opens a month/year view.
 Notes: `Calendar` month/year title: rule 2.4. `fill` takes the full card width (Command calendar): date cells keep 32 and spread.
+2.0.11 code: `typeable` (default on, off for quiet; Enter or leaving the field reads it; `parse` for other formats; SO-8), `showApply` (default on for a range, SO-10), the month view from the title (arrows by month, PageUp / PageDown by year, Esc back to days; SO-9).
 
+
+### time picker · `TimePicker`
+Use: A time of day in a form or filter (2.0.11, SO-22; Figma Time picker composition 15497:12972). Not for durations: use `NumberField` with a unit.
+Behaviour: typeable (any valid time; a pick is never forced); the list suggests round times (`step`, default 15) narrowed by what is typed, with a ✓ on the applied time; in 12-hour locales an AM / PM `SegmentedControl` sits on top of the list (a / p also switch it). The time shows as the locale writes it (rule 8.30); `value` is "HH:mm". The accessible name adds the format; a time that cannot be read is explained under the field.
+Props: `value` / `defaultValue` / `onChange`, `label` ("Time"), `size` m | l | xl, `step`, `min` / `max`, `hour12`, `format`, plus the field props.
 ## Search
 
 Its own group (owner Dec 8): `Search` and `SmartSearch`.
@@ -270,6 +287,7 @@ Scope filter (2-E, owner Dec 8): `scope` puts a type / scope filter at the start
 ### smart-search-organism · `SmartSearch`
 Use: The default search (AI search): keywords or natural-language queries, where the system interprets intent instead of only matching names.
 Notes: Keep it visually distinct from column filters.
+2.0.11: "Listening" and "Stopped listening" are said (IF-10); `recording` keeps the listening look with a trailing "…" while words arrive (IF-11). `Search` takes `resultCount` (said politely, IF-9).
 
 ## Navigation
 
@@ -321,6 +339,7 @@ Motion: fades in over 100 after the 300 pointer wait; at once on keyboard focus;
 Behaviour (2.0.7, WCAG 1.4.13): hoverable (the pointer can rest on the bubble), Esc closes it from anywhere while shown (rule 14.11, UI version).
 Text (rule 8.48): 1–2 short sentences, about 150 characters at most; it wraps inside the 20rem bubble (2.0.7, was one line); a disabled reason says why and what unlocks it ("Only portfolio owners can publish").
 Don't: Essential content, headings, links, buttons or forms (→ popover).
+Anchored mode (2.0.11): `anchor` (an element, ref or function) shows the bubble for that element without wrapping it, in a portal that flips above when there is no room; `when(el)` (e.g. `IFS.isTruncated`) and `active` (keyboard focus) decide when. Used for cut-off values, "+N" tags and icon-only segments.
 
 ### alert-organism · `Alert`
 Use: Rule 14.12.
@@ -477,7 +496,13 @@ Use: Per-column sort control; one active sort at a time, active column shows ↑
 
 ### table-filter-atom · `Table`
 Use: Per-column funnel filter, composable with tab filters.
+`ColumnFilter` (2.0.11): a From / To range is deferred, with Reset + Apply (SO-18); the custom period waits for Apply (rule 14.5); the body scrolls between the fixed header and footer with an edge shadow (SO-20, `maxHeight`); the filter count (and `resultCount`) is said politely (SO-21).
 
+
+### filter panel · `FilterPanel`
+Use: The filter surface for a map or a special table that needs filters beyond its columns (rule 14.5; tables filter with their column filters). Same list surface as `ColumnFilter` (2.0.11; Figma Filter 15494:12716).
+Kinds: `simple` (chips, instant, "All" first) · `categories` (labelled chip groups, instant: groups combine as AND, multi groups as OR, a single group returns to its `defaultValue` such as Sort by "Newest"; an active group has its own ✕; SO-17) · `fields` (deferred: `children(draft, set, errors)` draws the fields, Reset goes back to the applied filters, Apply commits, closing discards; `validate` errors show on Apply, which stays enabled, rule 14.4; SO-18).
+Common: header with the count and Clear all, a scrolling body between the fixed header and footer with edge shadows (`maxHeight`, SO-20), the count and `resultCount` said politely (SO-21).
 ### table-header-molecule · `Table`
 Use: Sticky column header: short, muted labels in sentence case; align to the column's content.
 

@@ -841,6 +841,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
 }
 
 // ---------- TimePicker ----------
+
 // Figma: Time picker (Composition 15497:12972, anatomy 15497:13020, Usage 15497:13040, A11y 15497:13085), 2.0.11 (SO-22).
 // A typeable field (the select-family field shell, clock icon) whose list suggests round times; any valid time can be typed, a pick is never forced.
 // Props: value "HH:mm" (24-hour, or null) / defaultValue / onChange(value), label ("Time"), placeholder, size m (default) | l | xl,

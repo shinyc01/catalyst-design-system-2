@@ -120,6 +120,21 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | StageProgress (4-D, owner Nov 30, built 2.0.10; rule 14.10) | named Stepper (`stepper-organism` / `stepper-molecule`), with Active=Yes (a highlight fill), Focus and Disabled variants; the header pattern's stepper is 4 × 88 | renamed `StageProgress` (`Stepper` / `Step` deprecated aliases until 3.0); no highlight fill (`active` does nothing); no focus, disabled or error stage (it is not a control); the stage is 38 / 38 / 34 (Spacious 38), so the thin header is 46 / 46 / 42; in the header each stage takes its label's width, at least 88 (was 4 × 88, which cut "Appr…") | rename the component to StageProgress (Figma pass); drop Active=Yes, Focus and Disabled; hug the labels in the header pattern |
 | Cooper history button open (10-F fix 1, owner Nov 30, built 2.0.10) | not checked in Figma | while the history panel is open: the selected fill only (the 1 px bottom line the kit drew since Nov 30 is gone) | check the chat header's history button has no on-line |
 
+## Figma spec check built in 2.0.11 (Dec 8)
+
+The kit followed the Figma interaction specs (reports in `prototypes/phase1-prep/figma-spec-check/`). These rows are where the kit still differs, or where Figma left a choice open.
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Option tooltip (SC-2) | a tooltip on a cut-off option | the tooltip is passive (the pointer cannot rest on it) so it never covers the next row | none, or note it on the list spec |
+| Calendar month view (SO-9) | a month / year view from the title | a 3 × 4 month grid; the arrows step by year (no separate year grid) | check the month view frame |
+| IconPicker names (SO-15) | only "Folder" is named | Folder, Book, Heart, Briefcase, Pin, Building, Calendar, Star, Mail, Light bulb, Location, Trend, Person, Flame | name the icon-picker variants the same |
+| IconPicker disabled (SO-13) | icon `color/icon/soft` | `--color-icon-disabled` with the softer border | bind the disabled atom to icon/disabled |
+| TimePicker AM / PM (SO-22, U-6) | the switch is always drawn | shown only in 12-hour locales | add a 24-hour frame without the switch |
+| TimePicker field (SO-22) | `text-field-organism` | the select-family field shell (the same look, plus the list button) | none |
+| Filter panel (SO-17, SO-18) | Filter composition, no component set | `FilterPanel` kinds simple / categories / fields on the ColumnFilter surface | make it a component set if the owner wants it in Figma |
+| Filter edge shadow (SO-20) | a shadow at a cut-off edge | `--color-shadow-elevation-1`, 2 down, 8 blur | bind to an effect style |
+
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 
 Where Figma has a raw, unbound number or colour and the kit uses the nearest token (these were `/* raw in Figma */` markers in the code until Nov 30). In the Figma pass, bind each to the kit's token, or leave it and keep the row.
@@ -164,7 +179,6 @@ Where Figma has a raw, unbound number or colour and the kit uses the nearest tok
 | `patterns-nav-bar.css` · `.ifs-home-row-card__rank` | `padding:var(--size-18) var(--space-400)` | 18 |
 | `patterns-nav-bar.css` · `.ifs-nav-tree__children` | `padding-inline-start:var(--size-18)` |  |
 | `patterns-table.css` · `.ifs-data-table--ranked .ifs-table__th:first-child` | `padding-inline-start:calc(var(--space-50) + var(--size-24) + var(--space-100))` | 2px cell pad + 24px pin + 4px gap |
-| `selection.css` · `.ifs-segmented__item:hover` | `--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)` |  |
 | `states.css` · `.ifs-coverage` | `gap:var(--space-250)` |  |
 | `states.css` · `.ifs-map-field__row` | `gap:var(--space-50)` |  |
 | `src/gallery/patterns-evidence.jsx` · `SCOPE_COLORS` | data-viz categorical 1 · 3 · 5 · 7 | Figma's peer-benchmark scope bars are raw hex; rose 8 matched a token exactly |

@@ -47,7 +47,8 @@ function Form({ busy = false, children, className, ...rest }) {
     </FormsBusyCtx.Provider>
   );
 }
-const useFormBusy = () => React.useContext(FormsBusyCtx);
+// useFormBusy(): true inside a busy IFS.Form (for custom fields that should lock with the kit fields).
+function useFormBusy() { return React.useContext(FormsBusyCtx); }
 
 // IF-17 (Figma Form card + rule 14.4): the note at the top of a form with any required field. Body/M in text soft. children = the text.
 function RequiredNote({ children = 'Fields marked * are required.', className, ...rest }) {

@@ -47,6 +47,7 @@ export default IFS_GALLERY;
             <SmartSearch type={t} placeholder={ph} defaultValue="Strategy plan" />
             <SmartSearch type={t} placeholder={ph} state="pressed" defaultValue="Explain how our current pricing model impacts different customer segments" />
             <SmartSearch type={t} placeholder={ph} disabled />
+            {t === 'voice' && <SmartSearch type={t} placeholder={ph} recording defaultValue="Show the feeders" />}
             <SmartSearch type={t} placeholder={ph} state="focus" />
           </IFS.Stack>
         ))}
@@ -89,7 +90,30 @@ export default IFS_GALLERY;
         <Cell title="chips + custom period (Horizon)" w={240}><ColumnFilter options={['Long', 'Mid', 'Short'].map(v => ({ value: v, label: v }))} value={hz} onChange={setHz} period={{ value: per, onChange: setPer }} /></Cell>
         <Cell title="presets + custom period (Modified)" w={240}><ColumnFilter multiple={false} options={[{ value: '7d', label: 'Last 7 days' }, { value: '30d', label: 'Last 30 days' }, { value: '90d', label: 'Last 90 days' }, { value: 'this-year', label: 'This year' }, { value: '2026', label: '2026' }]} value={mod} onChange={setMod} period={{ value: null, onChange: () => {} }} /></Cell>
         <Cell title="search + chips (Collaboration)" w={240}><ColumnFilter search={{ placeholder: 'Search by name or role', onFilter: () => {} }} options={['Replied', 'Input required', 'Review required', 'A. Singh', 'P. Nair'].map(v => ({ value: v, label: v }))} value={col} onChange={setCol} /></Cell>
-        <Cell title="range (Progress)" w={240}><ColumnFilter range={{ value: rng, onChange: setRng, min: 11, max: 89, step: 1 }} /></Cell>
+        <Cell title="range (Progress): Reset + Apply" w={240}><ColumnFilter range={{ value: rng, onChange: setRng, min: 11, max: 89, step: 1 }} /></Cell>
+      </IFS.Inline>
+    );
+  } });
+
+  // ── FilterPanel (2.0.11, SO-17 / SO-18) ──
+  IFS_GALLERY.push({ name: 'FilterPanel', figma: 'Filter (Composition 15494:12716 · anatomy 15494:12764 · Usage 15494:12784)', render: () => {
+    const [simple, setSimple] = React.useState(['Open']);
+    const [cat, setCat] = React.useState({ status: ['Open'] });
+    const [flt, setFlt] = React.useState({});
+    const chips = l => l.map(v => ({ value: v, label: v }));
+    return (
+      <IFS.Inline gap="600" align="start" wrap style={grid}>
+        <Cell title="simple (instant)" w={280}><IFS.FilterPanel options={chips(['Open', 'In review', 'Approved'])} value={simple} onChange={setSimple} /></Cell>
+        <Cell title="categories (instant)" w={280}><IFS.FilterPanel kind="categories" value={cat} onChange={setCat} groups={[
+          { id: 'status', label: 'Status', options: chips(['Open', 'In review', 'Approved']) },
+          { id: 'severity', label: 'Severity', options: chips(['Critical', 'High', 'Moderate', 'Low']) },
+          { id: 'sort', label: 'Sort by', multiple: false, defaultValue: 'Newest', options: chips(['Newest', 'Oldest', 'Highest risk']) }]} /></Cell>
+        <Cell title="fields (Reset + Apply)" w={280}><IFS.FilterPanel kind="fields" value={flt} onChange={setFlt}>
+          {(d, set) => <>
+            <IFS.Select label="Owner" options={['A. Singh', 'P. Nair', 'M. Rivera']} value={d.owner || null} onChange={v => set('owner', v)} />
+            <IFS.DatePicker label="Due date" value={d.due || null} onChange={v => set('due', v)} />
+          </>}
+        </IFS.FilterPanel></Cell>
       </IFS.Inline>
     );
   } });

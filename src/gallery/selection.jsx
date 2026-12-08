@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker } = IFS;
+  const { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker, TimePicker } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const LONG = 'Scenario Pricing Model Affected by Various Customer segments';
   const OPTS = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel', LONG].map((l, i) => ({ value: i + 1, label: l }));
@@ -117,6 +117,7 @@ export default IFS_GALLERY;
       <Chip defaultSelected={sel} disabled iconLeft="system-star-favourite" iconRight="system-heart">{'{label}'}</Chip>
       <Chip defaultSelected={sel} state="focus" iconLeft="system-star-favourite" iconRight="system-heart">{'{label}'}</Chip>
     </Row>)}
+    <Row label="suggestion (2.0.11, SO-4)"><Chip kind="suggestion">Replacement</Chip><Chip kind="suggestion">Feeder</Chip></Row>
     <Row label="options">
       <Chip indicator="warning">Indicator</Chip>
       <Chip counter={3}>Counter</Chip>
@@ -152,5 +153,16 @@ export default IFS_GALLERY;
     <Row label="showApply" style={{ alignItems: 'flex-start', height: 380 }}>
       <div style={{ width: 240 }}><DatePicker label="Due date" defaultValue={new Date(2026, 1, 18)} defaultOpen state="open" showApply /></div>
     </Row>
+    <Row label="typed date that cannot be read (SO-8)"><div style={{ width: 240 }}><DatePicker label="Due date" error="Enter a date, for example Feb 18, 2026" /></div></Row>
+    <Row label="month view: click the title (SO-9)" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /></Row>
+  </> });
+
+  IFS_GALLERY.push({ name: 'TimePicker', figma: 'Time picker (Composition 15497:12972 · anatomy 15497:13020)', render: () => <>
+    <Row label="default · applied · error" style={{ alignItems: 'flex-start' }}>
+      <div style={{ width: 240 }}><TimePicker label="Start time" /></div>
+      <div style={{ width: 240 }}><TimePicker label="Start time" defaultValue="09:30" /></div>
+      <div style={{ width: 240 }}><TimePicker label="Start time" error="Enter a time, for example 9:30 AM" /></div>
+    </Row>
+    <Row label="24-hour clock" style={{ alignItems: 'flex-start' }}><div style={{ width: 240 }}><TimePicker label="Start time" hour12={false} defaultValue="15:45" /></div></Row>
   </> });
 }
