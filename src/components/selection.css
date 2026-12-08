@@ -80,8 +80,7 @@
 .ifs-select__list::-webkit-scrollbar{width:var(--size-8)}
 .ifs-select__list::-webkit-scrollbar-thumb{background:var(--color-background-neutral);border:var(--size-2) solid transparent /* spacing round the thumb, T3-5 */;background-clip:content-box;border-radius:var(--radius-pill)}
 .ifs-select__list::-webkit-scrollbar-track{background:transparent}
-.ifs-select__list-title{flex:none;display:flex;align-items:center;height:calc(var(--size-control-s) + var(--space-100));padding:var(--space-100) var(--space-200);color:var(--color-text-soft);
-  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
+.ifs-select__list-title{flex:none;display:flex;align-items:center} /* the list group title: the same look as .ifs-menu__title (Menu below) */
 /* combobox panels: Loading ("Searching...") and No results (empty-state-organism) */
 .ifs-select__searching{padding:var(--space-inset) 0;text-align:center;color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
 .ifs-select__empty-state{display:flex;flex-direction:column;align-items:center;gap:var(--space-stack);padding:var(--space-inset) 0;text-align:center}
@@ -96,16 +95,23 @@
 .ifs-select__option{
   flex:none;display:flex;align-items:center;gap:var(--space-100);box-sizing:border-box;
   height:var(--size-control-m) /* follows density 36 / 32 / 28 */;padding:var(--space-100) var(--space-200);border-radius:var(--radius-control);
-  color:var(--color-text-soft);cursor:pointer;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking); /* Body/M/regular */
+  color:var(--color-text) /* 3-E4 (owner Dec 8): options in the main text colour at rest, on hover and when picked */;cursor:pointer;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking); /* Body/M/regular */
 }
 .ifs-select__option:has(.ifs-select__check){gap:var(--space-150)} /* multiple-select-list-atom S: gap 6 */
 .ifs-select__list--l .ifs-select__option{height:var(--size-control-l);padding:var(--space-200);font:var(--font-body-l-regular);letter-spacing:var(--font-body-l-regular-tracking)} /* Body/L/regular */
 .ifs-select__option-label{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ifs-select__option-check{color:var(--color-icon)}
-.ifs-select__option:hover,.ifs-select__option[data-state=hover],.ifs-select__option.is-active{background:var(--color-state-hover);color:var(--color-text)} /* the keyboard-active option = hover (rule 7.1) */
+.ifs-select__option:hover,.ifs-select__option[data-state=hover],.ifs-select__option.is-active{background:var(--color-state-menu-hover)} /* the keyboard-active option = hover (rule 7.1); Menu hover: Dark white 20, Light the normal hover (owner Dec 8) */
+/* 3-E (owner Dec 8): a 2-line option (with a description) grows; 3-E5: its check sits on the first line, by the name */
+.ifs-select__option.has-description{height:auto;min-height:var(--size-control-m)}
+.ifs-select__list--l .ifs-select__option.has-description{height:auto;min-height:var(--size-control-l)}
+.ifs-select__option-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:var(--space-100)}
+.ifs-select__option-text .ifs-select__option-label{flex:none}
+.ifs-select__option-desc{color:var(--color-text-soft);white-space:normal} /* the description: --color-text-soft, also on hover (Menu, owner Dec 8) */
+.ifs-select__option.has-description :is(.ifs-select__option-check,.ifs-select__check){align-self:flex-start;margin-block-start:calc((1lh - var(--size-12)) / 2)}
+.ifs-select__option.has-description .ifs-select__check{margin-block-start:calc((1lh - var(--size-14)) / 2)}
 .ifs-select__option.is-active{box-shadow:var(--focus-ring-inset)} /* the keyboard-active option also gets the inset ring, as menu items do (audit round 4 M1) */
 .ifs-select__option:active,.ifs-select__option[data-state=pressed]{background:var(--color-state-pressed)}
-.ifs-select__option.is-selected{color:var(--color-text)}
 .ifs-select__option.is-disabled{color:var(--color-text-disabled);cursor:not-allowed;background:none}
 /* checkbox drawn locally (checkbox-atom inside multiple-select-list-atom): 14×14, radius 4 */
 .ifs-select__check{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--size-14);height:var(--size-14);border-radius:var(--radius-control);
@@ -265,30 +271,36 @@
 }
 .ifs-menu__list--s{width:var(--layout-menu-width-s)}
 .ifs-menu__list--l{width:var(--layout-menu-width-l)}
-.ifs-menu__title{flex:none;display:flex;align-items:center;height:calc(var(--size-control-s) + var(--space-100));padding:var(--space-100) var(--space-200);color:var(--color-text-soft);
-  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
+.ifs-menu__title{flex:none;display:flex;align-items:center}
+/* List group title (3-E, 3-E2, 3-E2b, 3-E3; owner Dec 8): one look for menus and select lists (the side nav shares the type, navigation.css):
+   12 bold capitals, tracking +0.3, --color-text-group-title (Dark #999 7.19:1, Light core 450 4.74:1); extra space above, not hoverable.
+   A divider sits before every group title but the first (Menu and Select add it). */
+:is(.ifs-menu__title,.ifs-select__list-title){padding:var(--space-200) var(--space-200) var(--space-50);color:var(--color-text-group-title);
+  font:var(--font-list-group-title);letter-spacing:var(--font-list-group-title-tracking);text-transform:uppercase;pointer-events:none}
+:is(.ifs-menu__title,.ifs-select__list-title):first-child{padding-block-start:var(--space-100)}
 .ifs-menu__divider{flex:none;height:var(--border-width-default);margin:var(--space-100) 0;background:var(--color-border-soft)}
 .ifs-menu__wrap{display:flex;flex-direction:column}
 .ifs-menu__item{
   all:unset;flex:none;display:flex;align-items:center;gap:var(--space-100);box-sizing:border-box;min-height:var(--size-control-m) /* follows density 36 / 32 / 28 */;
   padding:var(--space-100) var(--space-200);border-radius:var(--radius-control);cursor:pointer;
-  color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking); /* Body/M/regular */
+  color:var(--color-text) /* 3-E4 (owner Dec 8): options in the main text colour at rest, on hover and when picked; the check alone marks the pick */;
+  font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking); /* Body/M/regular */
 }
 .ifs-menu__icon{flex:none;color:var(--color-icon-soft)}
 .ifs-menu__text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:var(--space-100)}
 .ifs-menu__label{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ifs-menu__description{color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:normal} /* Body/M/regular */
+.ifs-menu__description{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:normal} /* Body/M/regular; Menu (owner Dec 8): --color-text-soft (Dark #ccc, one step stronger than before; Light core 300), the same on hover */
 .ifs-menu__shortcut{flex:none;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
 .ifs-menu__caret,.ifs-menu__check{flex:none;color:var(--color-icon)}
-.ifs-menu__item:hover,.ifs-menu__item.is-open,.ifs-menu__item[data-state=hover]{background:var(--color-state-hover);color:var(--color-text)}
-.ifs-menu__item:active,.ifs-menu__item[data-state=pressed]{background:var(--color-state-pressed);color:var(--color-text)} /* rule 7.1: pressed 5 */
-.ifs-menu__item:focus-visible,.ifs-menu__item[data-state=focus]{color:var(--color-text);outline:none;box-shadow:var(--focus-ring-inset)} /* S1: the ring only, inset inside the clipped list */
-.ifs-menu__item.is-selected{color:var(--color-text)}
+.ifs-menu__item.has-description .ifs-menu__check{align-self:flex-start;margin-block-start:calc((1lh - var(--size-12)) / 2)} /* 3-E5 (owner Dec 8): in a 2-line row the check sits on the first line, by the name */
+/* 3-E4 (owner Dec 8): only the row fill marks hover. Menu hover: Dark one step stronger, white 20; Light the normal hover (--color-state-menu-hover) */
+.ifs-menu__item:hover,.ifs-menu__item.is-open,.ifs-menu__item[data-state=hover]{background:var(--color-state-menu-hover)}
+.ifs-menu__item:active,.ifs-menu__item[data-state=pressed]{background:var(--color-state-pressed)} /* rule 7.1: pressed 5 */
+.ifs-menu__item:focus-visible,.ifs-menu__item[data-state=focus]{outline:none;box-shadow:var(--focus-ring-inset)} /* S1: the ring only, inset inside the clipped list */
 .ifs-menu__item.is-danger,.ifs-menu__item.is-danger .ifs-menu__icon{color:var(--color-text-danger)}
 .ifs-menu__item.is-danger:hover,.ifs-menu__item.is-danger.is-open,.ifs-menu__item.is-danger[data-state=hover]{color:var(--color-text)} /* rule 9.12: white label on the hover fill (red 350 is 3.16:1 there); the icon stays red */
 .ifs-menu__item:disabled{color:var(--color-text-disabled);cursor:not-allowed;background:none}
 .ifs-menu__item:disabled .ifs-menu__icon{color:var(--color-icon-disabled)}
-.ifs-menu__item:hover .ifs-menu__description,.ifs-menu__item[data-state=hover] .ifs-menu__description{color:var(--color-text-soft)} /* G2 #12 (Nov 25): steps up on the hover fill */
 /* G2 #11 (Nov 25) + P3 (Nov 27): placeholders on hover surfaces use text-soft (rule 9.14). Hover surfaces: the level 2 overlays (menus, select
    lists, popovers, the calendar, the column filter; softer was 3.68 on the old grey 600 with the input fill; soft is 10.9 on the black 85 glass over the page (Q1, Dec 1; the same at 80: over the page the glass is black either way)) and a hovered or focused card or row (a hovered card
    in a card: 3.31). They set the placeholder role, so every ::placeholder that reads --color-text-placeholder steps up (5.91 / 6.53). */

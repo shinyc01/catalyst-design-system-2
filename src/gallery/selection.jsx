@@ -79,11 +79,23 @@ export default IFS_GALLERY;
     { divider: true },
     { label: 'Delete', icon: 'system-trash-delete', danger: true },
   ];
+  const REVIEWERS = two => [{ title: 'Your team' }, { label: 'Jordan Park', description: two ? 'Portfolio owner · Grid reliability' : undefined, selected: true },
+    { label: 'Mahsa Rahimi', description: two ? 'Analyst · Asset strategy' : undefined, selected: false },
+    { title: 'Finance' }, { label: 'Lee Chen', description: two ? 'Capital planning' : undefined, selected: false, state: 'hover' }, { label: 'Priya Natarajan', description: two ? 'Controller' : undefined, selected: false }];
+  const REVIEWER_OPTS = [{ title: 'Your team' }, { value: 1, label: 'Jordan Park', description: 'Portfolio owner · Grid reliability' }, { value: 2, label: 'Mahsa Rahimi', description: 'Analyst · Asset strategy' },
+    { title: 'Finance' }, { value: 3, label: 'Lee Chen', description: 'Capital planning' }, { value: 4, label: 'Priya Natarajan', description: 'Controller' }];
   IFS_GALLERY.push({ name: 'Menu', figma: 'single-select-list-molecule (153:62054) · single-select-list-atom (153:61939)', render: () => <>
     <Row label="list · size s (200) · size l (320, with descriptions)" style={{ alignItems: 'flex-start' }}>
       <Menu inline items={MENU} />
       <Menu inline items={[{ label: 'Default' }, { label: 'Hover', state: 'hover' }, { label: 'Selected', selected: true }, { label: 'Disabled', disabled: true }, { label: 'Danger', danger: true }]} />
       <Menu inline size="l" items={[{ label: 'Approve', description: 'Moves the item to the next stage' }, { label: 'Approve with note', description: 'Adds a note for the next approver' }]} />
+    </Row>
+    <Row label="groups (3-E, owner Dec 8): 1 line · 2 lines with a description (check on the first line, 3-E5) · a divider before each new group" style={{ alignItems: 'flex-start' }}>
+      <Menu inline size="l" label="Reviewer" items={REVIEWERS(false)} />
+      <Menu inline size="l" label="Reviewer, with roles" items={REVIEWERS(true)} />
+    </Row>
+    <Row label="Select opens the same list (groups, 2-line options)" style={{ alignItems: 'flex-start', height: 300 }}>
+      <div style={{ width: 320 }}><Select size="m" defaultOpen label="Reviewer" listSize="l" defaultValue={1} options={REVIEWER_OPTS} /></div>
     </Row>
     <Row label="destructive last · copy link · disabled with reason" style={{ alignItems: 'flex-start' }}>
       <Menu inline items={[{ label: 'Delete', icon: 'system-trash-delete', destructive: true }, { label: 'Copy link', copy: true }, { label: 'Compare', icon: 'compare', disabled: true, reason: 'Compare is not available for a Draft in the Input stage' }, { label: 'Rename', icon: 'system-edit-rename' }]} />
