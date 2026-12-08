@@ -1124,7 +1124,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <PhoneField size={z} label="Disabled" hint="Hint" description="{text}" disabled />
         <PhoneField size={z} label="Focus" hint="Hint" description="{text}" state="focus" />
         <PhoneField size={z} label="Cooper" hint="Hint" description="{text}" cooper />
-        <PhoneField size={z} label="Cooper Generating" hint="Hint" description="{text}" generating defaultValue="(123)" />
+        <PhoneField size={z} label="Cooper writing" hint="Hint" description="{text}" generating defaultValue="(123)" />
       </div>
     ))}
   </> });
@@ -1202,6 +1202,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <TextField style={W} label="Name" clearable defaultValue="Northgate feeder" />
       <TextField size="l" style={W} label="Amount" iconRight={['system-star-favourite', 'system-heart']} placeholder="0.00" />
     </Row>
+    <Row label="Cooper writes in real time (IF-U3, simulated stream)"><CooperStream C={TextField} label="Investment name" text="Replace North Substation transformer T2" /></Row>
   </> });
 ```
 
@@ -1215,6 +1216,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <TextArea size="m" style={W} label="Comment for the reviewer" maxHeight={160} description="No limit: grows to 160, then scrolls." defaultValue={'Line 1\nLine 2\nLine 3\nLine 4\nLine 5\nLine 6\nLine 7\nLine 8'} />
       <TextArea size="m" style={W} label="Summary" maxLength={40} defaultValue="Past the limit: the count turns red and the error shows." />
     </Row>
+    <Row label="Cooper writes in real time (IF-U3, simulated stream)"><CooperStream C={TextArea} label="Business case"
+      text="Replaces the 1968 transformer at North Substation. The 2025 inspection rated failure risk high, and a failure would cut power to 4,200 customers." /></Row>
   </> });
 ```
 
@@ -3072,8 +3075,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     </Row>
     <Row label="typed date that cannot be read (SO-8)"><div style={{ width: 240 }}><DatePicker label="Due date" error="Enter a date, for example Feb 18, 2026" /></div></Row>
     <Row label="month view: click the title (SO-9)" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /></Row>
-    <Row label="blocked days (SO-U1): single dates + weekends" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
-      disabledDates={d => d.getDay() === 0 || d.getDay() === 6 || ['2026-02-16', '2026-02-20'].includes(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)} /></Row>
+    <Row label="blocked days (SO-U1): dates the screen passes in" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
+      disabledDates={['2026-02-16', '2026-02-20']} /></Row>
   </> });
 ```
 
@@ -3095,8 +3098,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     </Row>
     <Row label="typed date that cannot be read (SO-8)"><div style={{ width: 240 }}><DatePicker label="Due date" error="Enter a date, for example Feb 18, 2026" /></div></Row>
     <Row label="month view: click the title (SO-9)" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /></Row>
-    <Row label="blocked days (SO-U1): single dates + weekends" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
-      disabledDates={d => d.getDay() === 0 || d.getDay() === 6 || ['2026-02-16', '2026-02-20'].includes(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)} /></Row>
+    <Row label="blocked days (SO-U1): dates the screen passes in" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
+      disabledDates={['2026-02-16', '2026-02-20']} /></Row>
   </> });
 ```
 

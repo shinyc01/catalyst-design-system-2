@@ -1092,7 +1092,7 @@ Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text
 warning (2-C, Dec 8: a message with the triangle icon; the edge stays, saving is allowed), readOnly (2-A: the quiet box; the country stays as it is), disabled, required (* marker + native required),
 placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
-cooper / generating (Cooper states), state hover|focus|typing (gallery), id, name, plus <input> attributes.
+cooper (the Cooper mark until the first edit) / generating (Cooper writing: aria-busy, no loader, IF-U3), state hover|focus|typing (gallery), id, name, plus <input> attributes.
 2.0.11 (Figma spec check): the country list is searchable (IF-7: a search field at its top filters by name, code and dial code; arrows,
 Enter and Esc work from it); onChange's info also says whether the number is `complete` (its digits fill the country's mask) and gives
 `message`, the built-in error to show on submit ("Enter a 10-digit number"; null when complete or empty; IF-8); the Cooper mark stays until
@@ -1214,7 +1214,7 @@ Props: size l|m, label (Figma Title), hint (tooltip text → question-hint icon)
 error (a message string that replaces the description, or true to show the description as the error: edge, icon and message always together, rule 9.3),
 warning (2-C, Dec 8: a message under the field in the warning colour with the triangle icon; the edge stays, saving is allowed; error wins),
 readOnly (2-A, Dec 7: the quiet box, still focusable and copyable), disabled, iconLeft / iconRight (icon names),
-suffix (Figma textRight: a code or unit, rule 8.26), cooper (Figma State=Cooper ring), generating (Cooper Generating: loader),
+suffix (Figma textRight: a code or unit, rule 8.26), cooper (Figma State=Cooper ring), cooperWriting (IF-U3: Cooper writes in real time, no loader; see useCooperWriting),
 required (rule 14.4: draws the * marker after the label and sets the native `required`, so screen readers say "required"),
 value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only), plus any <input> attribute.
 2.0.11 (Figma spec check): icons are 16 at L and M (IF-3, was 20 at L); iconRight takes up to 2 icon names at L (an array, Figma
@@ -1222,21 +1222,21 @@ show-right-icon + show-right-icon2; M shows the first, IF-2); clearable (IF-1, F
 once there is text, and Esc clears; the Cooper mark (cooper) stays until the person edits the value (IF-5, rule 8.61): the first edit drops
 it and calls onCooperChange(false). Inside IFS.Form busy the field is read-only (IF-18).
 useCooperMark: the Cooper mark shown until the first edit (TextField, TextArea, PhoneField).
-`function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, generating, required, clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest })`
+`function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest })`
 
 ### TextArea
 **Tier:** Component
 **In handovers:** placed 5× (Build) · usual: Size l (140) 100%
 Figma: text-area-organism (3024:9383)
 Props: size l (starts 140 tall) | m (starts 100), label, hint, placeholder, description, error, warning, readOnly, disabled, iconLeft,
-cooper, generating, required (the * marker + native `required`, as TextField), value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only).
+cooper, cooperWriting (IF-U3, as TextField), required (the * marker + native `required`, as TextField), value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only).
 2-D (owner Dec 8): the box grows with the text up to `maxHeight`, then scrolls inside; it never grows without end. Set it per use: a page
 form larger, a dialog or chat input smaller (a number in px, or a CSS length; default 400 at l, 160 at m, the sizes the owner saw).
 maxLength: the count "n / max" shows at the end of the description line, only when there is a limit; past the limit it turns red and
 the field shows the error "Shorten it to {max} characters" (or your `error`). The limit is not enforced while typing, so pasted text can be shortened.
 suffix (2.0.11, IF-6; Figma show-right-text): a code or unit at the top end of the box. cooper + onCooperChange: the mark stays until the
 first edit (IF-5). Read-only inside IFS.Form busy (IF-18).
-`function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, generating, required, maxHeight, maxLength, value, defaultValue = '', onChange, state, className, style, id, ...rest })`
+`function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, maxHeight, maxLength, value, defaultValue = '', onChange, state, className, style, id, ...rest })`
 
 ### NumberField
 **Tier:** Component
@@ -2812,7 +2812,7 @@ Month and year view (2.0.11, SO-9; Figma anatomy item 1): the month title is a b
 and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.
 Year grid (owner Dec 8, SO-9): in the month view the year title opens a grid of 12 years in the same panel (no popover on a popover);
 the arrows step 12 years; pick a year, then a month, then a day. Keys: arrows (3 columns), PageUp / PageDown 12 years, Home / End, Enter; Esc goes back a level.
-disabledDates (owner Dec 8, SO-U1): the days a screen blocks: an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.
+disabledDates (owner Dec 8, SO-U1): the days a screen blocks (none by default; the kit never fixes dates such as holidays): an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.
 Blocked days (and days outside min / max) stay focusable for the arrow keys, look disabled, are named "…, unavailable" and cannot be picked.
 `function Calendar({ value, defaultValue = null, onChange, range = false, month, defaultMonth, onMonthChange, today = new Date(), events = {}, weekStartsOn: weekStartProp, min, max, disabledDates, autoFocus, fill, className, ...rest })`
 
@@ -2966,6 +2966,9 @@ and no children: nothing is wrapped, and the bubble renders at the end of <body>
 (a select list, the tags in a field) never cuts it. It listens to the anchor's own hover (the same 300 wait and 100 grace, and the bubble is
 hoverable); `active` shows it at once while true (keyboard focus on a field, the keyboard-active option); `when(el)` is checked at show
 time (IFS.isTruncated for a cut-off value). Default side: under the anchor (type "top", arrow at the start), above it when there is no room.
+beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
+side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
+host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
 `function Tooltip(props)`
 
 ### Alert

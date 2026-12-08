@@ -9,7 +9,7 @@ export default {
   component: IFS["PhoneField"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** mobile-number-field-organism (8947:11306)\n\n\nUse: Phone numbers; supports country/region selection and international format. L full page, M compact. `warning` and `readOnly` as every field (read-only: the country can't change and its caret goes).\n\n2.0.11: the country list has a \"Search countries\" field (name, code or dial code; IF-7); `onChange` info adds `complete` and `message` (\"Enter a N-digit number\", IF-8)." } },
+    docs: { description: { component: "**Figma:** mobile-number-field-organism (8947:11306)\n\n\nUse: Phone numbers; supports country/region selection and international format. L full page, M compact. `warning` and `readOnly` as every field (read-only: the country can't change and its caret goes).\n\nThe number input uses `autocomplete=\"tel-national\"`, because the country is picked separately (IF-U4, owner Dec 8). 2.0.11: the country list has a \"Search countries\" field (name, code or dial code; IF-7); `onChange` info adds `complete` and `message` (\"Enter a N-digit number\", IF-8)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=8947-11306"},
     
   },
