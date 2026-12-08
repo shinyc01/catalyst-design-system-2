@@ -89,7 +89,7 @@ Retired classes still work and render as: Code regular / medium → Code/M; Labe
 | Code, formulas, JSON | Code/M (Code/S only inside Small text) |
 | Disclaimer, footnote | Body/S/regular |
 
-Exceptions (H3 inside a container): the Trace report issue title (the issue is the panel's main subject) and the `Calendar` month/year title.
+Exception (H3 inside a container): the Trace report issue title (the issue is the panel's main subject). The `Calendar` title is a ghost Button, not a heading (owner Dec 8).
 2.5 **Heading order** follows the page from the outside in: H2 page → H3 page section → H4 container → Label/M/medium sub-section. Don't skip a level: if cards are grouped into sections, each group gets an H3. H1 and H2 are never titles inside a card or panel. The HTML level is separate from the look: pick `<h1>`–`<h4>` so the screen-reader outline stays in order (the thin header's title is the page's top heading).
 2.6 **Big numbers** sit next to a label that says what they are:
 - H2 (stat card M), the default (user decision, Nov 25; `StatCard` is M when no `size` is passed; was S since 2.0.4): every stat card unless a dense page layout needs S, and the only size on dashboards and in the widget builder, there with the description inline (`descriptionPosition="inline"`): one size per dashboard, never mixed with S or with below-description cards; compactness comes from density. Its height is the dashboard row unit (rule 10.3). Also the Cooper chat card number and Command "1 Year". `StatCardsRow` takes `size` per card.
