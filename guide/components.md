@@ -100,7 +100,7 @@ Use: Building block for `explore-map-button`.
 
 ### explore-map-button · `MapToolbar`, `MapToolCluster`, `MapToolButton`, `MapToolDivider`
 Use: The Explore map's floating tool bar.
-Notes: Its clusters keep their hairline dividers; a new group of tools is a `ToolGroup` (below). On a map the clusters take map glass (rule 4.2).
+Notes: Its clusters keep their hairline dividers; a new group of tools is a `ToolGroup` (entry `tool group`). On a map the clusters take map glass (rule 4.2).
 
 ### tool group · `ToolGroup`
 Use: A group of tools on a map or canvas (3-C, owner Dec 8; no Figma set yet): ghost `IconButton`s size M in one box (the map cluster look: soft line, shadow, blur, 2 padding; on a map, map glass: Dark black 40 on a declared dark map, black 85 on a light, imagery or undeclared map, Light white 85, rule 4.2). `orientation` vertical (default) or horizontal. `mode="single"`: pick one, one tool stays on (`aria-pressed`, the shared tool-on look); `mode="actions"` (default): plain buttons with no selected state (zoom, layers). Keyboard: one tab stop, arrow keys along the group, Home / End (WAI-ARIA toolbar, rule 9.15). Hover, press, focus and the tooltip are every icon button's.

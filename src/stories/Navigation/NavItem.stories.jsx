@@ -9,7 +9,7 @@ export default {
   component: IFS["NavItem"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** navigation-panel-atom (1544:2681)\n\n\nUse: One sidebar row: section (Parent), sub-section (Child), group header (Subtitle)." } },
+    docs: { description: { component: "**Figma:** navigation-panel-atom (1544:2681)\n\n\nUse: One sidebar row: section (Parent), sub-section (Child), group header (Subtitle, `NavSubtitle`).\n\nNotes: The current item is the selected fill and the full-strength label, with no start-edge line (4-N1, owner Dec 4; the nav bar item the same). `NavSubtitle` is the group title: it shares the list group title type with menus (12 bold capitals, `--color-text-group-title`; 3-E3, owner Dec 8) and keeps its own room (30 high, 12 above, 4 below; rows stay 40). A divider sits between groups: above every subtitle that follows other rows (a `SideNav` section, a `SideNavTree` section, or a `NavSubtitle` placed after nav items)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1544-2681"},
     
   },
