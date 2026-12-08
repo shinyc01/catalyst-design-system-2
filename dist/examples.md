@@ -2670,7 +2670,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Cell title="chips + custom period (Horizon)" w={240}><ColumnFilter options={['Long', 'Mid', 'Short'].map(v => ({ value: v, label: v }))} value={hz} onChange={setHz} period={{ value: per, onChange: setPer }} /></Cell>
         <Cell title="presets + custom period (Modified)" w={240}><ColumnFilter multiple={false} options={[{ value: '7d', label: 'Last 7 days' }, { value: '30d', label: 'Last 30 days' }, { value: '90d', label: 'Last 90 days' }, { value: 'this-year', label: 'This year' }, { value: '2026', label: '2026' }]} value={mod} onChange={setMod} period={{ value: null, onChange: () => {} }} /></Cell>
         <Cell title="search + chips (Collaboration)" w={240}><ColumnFilter search={{ placeholder: 'Search by name or role', onFilter: () => {} }} options={['Replied', 'Input required', 'Review required', 'A. Singh', 'P. Nair'].map(v => ({ value: v, label: v }))} value={col} onChange={setCol} /></Cell>
-        <Cell title="range (Progress): Reset + Apply" w={240}><ColumnFilter range={{ value: rng, onChange: setRng, min: 11, max: 89, step: 1 }} /></Cell>
+        <Cell title="range (Progress): applies on Enter or leaving a field" w={240}><ColumnFilter range={{ value: rng, onChange: setRng, min: 11, max: 89, step: 1 }} /></Cell>
       </IFS.Inline>
     );
   } });
@@ -2690,7 +2690,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
           { id: 'status', label: 'Status', options: chips(['Open', 'In review', 'Approved']) },
           { id: 'severity', label: 'Severity', options: chips(['Critical', 'High', 'Moderate', 'Low']) },
           { id: 'sort', label: 'Sort by', kind: 'sort', multiple: false, defaultValue: 'Newest', options: chips(['Newest', 'Oldest', 'Highest risk']) }]} /></Cell>
-        <Cell title="fields (Reset + Apply)" w={280}><IFS.FilterPanel kind="fields" value={flt} onChange={setFlt}>
+        <Cell title="fields (instant: a pick applies, typing on Enter or leaving)" w={280}><IFS.FilterPanel kind="fields" value={flt} onChange={setFlt}>
           {(d, set) => <>
             <IFS.Select label="Owner" options={['A. Singh', 'P. Nair', 'M. Rivera']} value={d.owner || null} onChange={v => set('owner', v)} />
             <IFS.DatePicker label="Due date" value={d.due || null} onChange={v => set('due', v)} />

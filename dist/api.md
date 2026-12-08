@@ -2412,10 +2412,10 @@ Column filter panel — single-select-list-molecule (153:62054) holding chips (8
 a custom period (DatePicker range), a search field (search-regular-organism) or a From/To range.
 Props: title ("Filter"), options [{ value, label }] (chips; "All" is added first and is on when nothing is selected),
 value [] / defaultValue / onChange(values), multiple (default true; false = presets, one at a time),
-period { value, onChange, placeholder } (custom period; combines with chips by AND; the range waits for Apply, rule 14.5), search { placeholder } (filters the chips),
-range { value: { from, to }, onChange, step, min, max, unit } (numeric columns: never combined with chips; deferred (SO-18): From / To collect as a draft,
-Reset goes back to the applied range, Apply (or Enter) calls range.onChange, closing discards the draft),
-resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls between the fixed header and footer, SO-20),
+period { value, onChange, placeholder } (custom period; combines with chips by AND; applies on its second click, rule 14.5), search { placeholder } (filters the chips),
+range { value: { from, to }, onChange, step, min, max, unit } (numeric columns: never combined with chips; From / To apply on Enter or when
+you leave the field, not on every key; owner Dec 8, rule 14.5),
+resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls under the fixed header, SO-20),
 onClearAll, inline (gallery), width (default 240).
 One surface (SO-U5, owner Dec 8): ColumnFilter is FilterPanel's "column" kind (`FilterPanel kind="column"` takes these props); onMoreFilters adds a
 "More filters" button at the end of the list that the screen uses to open its full FilterPanel (moreFiltersLabel to rename it).
@@ -2430,9 +2430,11 @@ kind "simple" (instant): options [{ value, label }], value [] / defaultValue / o
 kind "categories" (instant, SO-17): groups [{ id, label, options, multiple (default true: OR inside the group), defaultValue (single groups,
   e.g. Sort by "Newest": the value the group returns to) }], value { [id]: values[] } / defaultValue / onChange(value). Groups combine as AND;
   an active group (not at its default) gets its own ✕ ("Clear {label}"). The count adds the values picked in multi groups and 1 per changed single group; sort groups never count (FP-2).
-kind "fields" (deferred, SO-18): value (the applied filters, an object) / defaultValue / onChange(applied) on Apply; children(draft, set(id, value), errors)
-  draws the fields; validate(draft) → { [id]: message }: Apply stays enabled (rule 14.4), shows the errors and focuses the first; Reset goes back to
-  the applied filters (onReset), closing (unmounting) discards the draft. The count is the number of applied fields that hold a value.
+kind "fields" (instant, owner Dec 8; was deferred, SO-18): value (the applied filters, an object) / defaultValue / onChange(applied);
+  children(values, set(id, value), errors) draws the fields. A pick (select, date, chip) applies at once; a typed value applies on Enter or
+  when you leave the field, not on every key. validate(values) → { [id]: message }: an invalid value shows its error and is not applied
+  (Enter also moves focus to the first error, rule 14.4). No Apply and no Reset (onReset is no longer called); Clear all is the only reset.
+  The count is the number of applied fields that hold a value.
 kind "column" (SO-U5, owner Dec 8): the column filter (chips, custom period, search, From / To range): every ColumnFilter prop; IFS.ColumnFilter is this kind.
 A group with kind "sort" (FP-2, owner Dec 8; e.g. Sort by) orders the results and never counts as a filter: the count adds filter values only.
 Common: title ("Filter"), resultCount (said with the filter count, SO-21), onClearAll, maxHeight (default 400, SO-20), width (default 280), inline.
@@ -2826,8 +2828,8 @@ DatePicker = select trigger (single-select-atom look) + Calendar popup (date-pic
 Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size m|l|xl, variant default|quiet (as Select; size="s" a deprecated alias), label (above at m / l, as Select), description, warning (as Select),
 placeholder (none by default: an empty DatePicker shows nothing, rule 8.46), required (* after the visible label + aria-required, rule 14.4),
 format(date) → string, range, clearable, iconLeft (default system-calendar-date; null hides it), showApply (Figma show-apply-button:
-picks stay a draft until the full-width Apply button commits them; 2.0.11, SO-10: on by default for a range, "nothing applies until people
-press Apply"; pass showApply={false} for the old commit on the second click), applyLabel, error, disabled, listPosition down|up, state,
+picks stay a draft until the full-width Apply button commits them; off by default: a range commits on its second click, owner Dec 8,
+SO-10 reverted; opt in where a screen needs it), applyLabel, error, disabled, listPosition down|up, state,
 plus Calendar props (today, events, min, max).
 typeable (2.0.11, SO-8; Figma "the date can always be typed"; default true, false on the quiet variant): the field is a text input; a typed
 date is read on Enter or when leaving the field (parse(text) → Date | null; default: the locale's numeric order, ISO, or a month name), the
