@@ -126,7 +126,7 @@ The kit followed the Figma interaction specs (reports in `prototypes/phase1-prep
 
 | Where | Figma | Kit | Figma pass |
 |---|---|---|---|
-| Option tooltip (SC-2) | a tooltip on a cut-off option | the tooltip is passive (the pointer cannot rest on it) so it never covers the next row | none, or note it on the list spec |
+| Option tooltip (SC-2) | a tooltip on a cut-off option | beside the list on its end side (below / above when there is no room), hoverable (owner Dec 8) | note the placement on the list spec |
 | Calendar month and year views (SO-9) | a month / year view from the title | the title steps days → months → a 12-year grid in the same popover (owner Dec 8); the arrows step by month, year or 12 years | add a year-grid frame |
 | Disabled dates (SO-U1) | not drawn | `disabledDates` (dates or a function): the disabled day look, read "unavailable" | add a disabled date atom |
 | IconPicker names (SO-15) | only "Folder" is named | Folder, Book, Heart, Briefcase, Pin, Building, Calendar, Star, Mail, Light bulb, Location, Trend, Person, Flame | name the icon-picker variants the same |

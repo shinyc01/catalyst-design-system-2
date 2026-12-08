@@ -237,7 +237,9 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - The `Combobox` ✕ clears a typed query first, then the value (SC-11).
     - `IconPicker` picks the first icon when nothing is chosen (SO-14).
     - `MultiSelect` opens with the picked options on top under "Selected" with the count (a snapshot on open; owner Dec 8, SC-16).
-    - Looks: chip side padding 8 (SO-6); the unselected segment hover has no line (SO-3); the calendar day is Label/M/medium (SO-11) and the weekday Body/M/regular (SO-12); checkbox and radio option labels are Label/M/medium in `--color-text-label` (IF-14); `TextField` L icons are 16 (IF-3).
+    - Looks: chip side padding 8 (SO-6); the unselected segment hover has no line (SO-3); the calendar day is Label/M/medium (SO-11) and the weekday Body/M/regular (SO-12); checkbox and radio option labels are Body/M/regular in `--color-text` (IF-14, owner Dec 8; 2.0.10 had text soft); `TextField` L icons are 16 (IF-3).
+    - Option tooltips sit beside the list on its end side (below / above with no room) and are hoverable (SC-2, owner Dec 8).
+    - Cooper writing into `TextField`, `TextArea` and `PhoneField` has no loader: the text streams in with `cooperWriting` (or `generating`), the field is aria-busy and read-only, and the end is announced once (IF-U3, owner Dec 8).
     - The FilterPanel count counts filter values only; a sort group never counts (FP-2).
     - `TimePicker`: Esc keeps the typed time and applies it, as `DatePicker` does (TP-2).
     - A `SegmentedControl` icon beside a label is 16 (was 12; SO-U3).
