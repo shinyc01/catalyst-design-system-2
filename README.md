@@ -1,6 +1,6 @@
 # Catalyst Design System 2.0
 
-The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.9**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
+The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.10**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
 
 ## Use it
 
@@ -213,6 +213,14 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Accessibility (post-build axe sweep): `CommentComposer` `aria-multiline`; `Combobox` keeps `aria-controls` valid while "Searching…"; an unnamed `Avatar` is `aria-hidden`; dimmed `DataVizBar` values and `MapPinDot` counts stay readable; `ExploreHeader` rises to the popover layer, so its lists are never drawn under the next element (A11Y L8); `PeerBenchmark` is a `dl`; `DocumentRow` names its rows; `BottomSheet` explore has no "{label}" default.
     - Stroke widths in components read the roles `--border-width-selected` (2) and `--border-width-emphasis` (4).
     - Audit round 4 (Nov 26 night): `--color-state-current` → `--color-state-selected` and `--color-state-hover-strong` → `--color-state-strong-hover` (rule 11.6; new in 2.0.7, so no alias), nested under `color.state` in tokens.json; the deprecated element-* state names point at the state tokens. The selected segment keeps its 40% outline on hover and press; the remaining cards, rows, options and toggles follow rule 7.1 (hover, pressed); hairlines read `--border-width-default`. The current nav-tree row keeps its focus ring; table filter buttons are named from plain text (`filterLabel`); a counted `SegmentedControl` warns when it has no name; the full Cooper panel and `HomeRowCard` reflow at 320; the keyboard-active option gets the inset ring; `NodeCard`'s button covers the card; a `FileCard` without `onClick` is no Tab stop; the gallery back buttons name their destination.
+- **2.0.10** (Dec 8): three owner decisions of Nov 30 that 2.0.9 missed (found by the review-page audit).
+  - **Changed**
+    - `StageProgress` (4-D; rules 3.4, 12.1, 12.3, 14.10): `Stepper` is renamed `StageProgress`, a lifecycle progress indicator, not a control (no focus, disabled or error stage). No highlight fill on a stage. The stage is 38 / 38 / 34 (Spacious 42 → 38), so the thin header is 46 / 46 / 42. In the header each stage takes its label's width, at least 88, so labels no longer cut off ("Appr…"). Classes `.ifs-stepper` / `.ifs-step*` → `.ifs-stage-progress` / `.ifs-stage*`.
+    - Open look on popover and panel triggers (11-F; rule 7.1): a `Button` or `IconButton` with `aria-haspopup="dialog"` + `aria-expanded="true"` takes the menu trigger open fill and its rest label while the popover or panel shows: `CollaboratorsButton`, any `Popover` trigger, the `DocumentsContext` documents button, the approval table's filter funnel.
+    - Cooper history button open (10-F fix 1): the fill only, no bottom line.
+  - **Deprecated** (until 3.0)
+    - `IFS.Stepper` (use `StageProgress`) and `IFS.Step` (the stage is part of `StageProgress`); `StageProgress active` (does nothing). Each warns once.
+
 - **2.0.9** (Dec 8): every owner decision since 2.0.8 (Dec 3 dark theme, Dec 4 Light theme, Dec 7–8 component review).
   - **Added**
     - The Light theme (L01, owner Dec 4; rule 1.5): `IFS.setTheme('light')` re-points every colour role (`src/theme-light.css`, loaded last). Lavender 100 page, white cards, levels B (white rows on a white 50% table card), solid Light lines (owner Dec 7), dark lavender 900 primary and checked controls, chrome on the page background, overlay panels white 85% glass. New roles `--color-surface-table-card`, `--color-background-counter`.
