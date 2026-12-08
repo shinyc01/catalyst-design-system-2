@@ -237,6 +237,7 @@
 --color-cooper-button-glow-edge:var(--palette-cooper-light-400-alpha-0); /* Figma Light: #e8a46f00 (Dec 3 draft: black-alpha-0) */
 --color-cooper-button-rim:var(--palette-purple-500-alpha-15); /* Figma Light: owner Dec 4: purple 500 at 15% (Figma #b9a8fb at 35% ~ purple 500 at 25%) (Dec 3 draft: purple-150-alpha-25) */
 --color-cooper-button-rim-center:var(--palette-white-alpha-0); /* Figma Light: #ffffff00 (Dec 3 draft: black-alpha-0) */
+--color-cooper-evidence-hover:var(--palette-cooper-light-600); /* 1-E1 L6 (owner Dec 7): the Light Cooper orange (3.95:1 on white) */
 --color-cooper-highlight-purple-strong:var(--palette-purple-500-alpha-25); /* Figma Light: #8366f745 (Dec 3 draft: purple-700-alpha-60) */
 --color-cooper-highlight-purple:var(--palette-purple-500-alpha-15); /* Figma Light: #8366f72e (Dec 3 draft: purple-700-alpha-24) */
 --color-cooper-highlight-edge:var(--palette-purple-500-alpha-0); /* Figma Light: #8366f700 (Dec 3 draft: white-alpha-60) */

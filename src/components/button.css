@@ -143,3 +143,22 @@
 /* Focus */
 .ifs-button:focus-visible,.ifs-button[data-state=focus],.ifs-icon-button:focus-visible,.ifs-icon-button[data-state=focus]{
   outline:none;--ring:var(--focus-ring)}
+
+/* EvidenceButton icon (1-E1 L6, owner Dec 7, "decided for now"): cooper-evidence-icon is the Figma handover layout at 16 in one colour
+   (a Cooper dot r 1.33, an inner ring of 8 data dots, an outer ring of 12). While its button is hovered or focused it loops, 5.25 s
+   (--motion-loop-evidence): the data twinkle (1.125 s, each dot through its own three strengths) while the Cooper dot breathes once
+   (1 → 1.25 → 1); the rings turn ±45° and pull in (1.2 s) while the dot grows to 2.1×, in the Cooper colour; rest 0.6 s; the rings turn
+   on out (1.2 s); twinkle again. 4-fold symmetric, so each quarter turn lands on the rest drawing. Leaving hover snaps back to rest.
+   The ease-in-out of the twinkle and the breath is the drawing's own (evidence-compare.html, L6). Reduced motion: the colour change only. */
+.ifs-ev__pt{opacity:var(--o)}
+.ifs-ev__in,.ifs-ev__out{transform-box:view-box;transform-origin:8px 8px}
+.ifs-ev__core{transform-box:fill-box;transform-origin:center;transition:fill var(--motion-duration-200) var(--motion-ease-standard)}
+.ifs-icon-button:is(:hover,:focus-visible,[data-state=hover],[data-state=focus]) .ifs-ev__core{fill:var(--color-cooper-evidence-hover);animation:ifs-ev-core var(--motion-loop-evidence) ease-in-out infinite}
+.ifs-icon-button:is(:hover,:focus-visible,[data-state=hover],[data-state=focus]) .ifs-ev__in{animation:ifs-ev-in var(--motion-loop-evidence) var(--motion-ease-standard) infinite}
+.ifs-icon-button:is(:hover,:focus-visible,[data-state=hover],[data-state=focus]) .ifs-ev__out{animation:ifs-ev-out var(--motion-loop-evidence) var(--motion-ease-standard) infinite}
+.ifs-icon-button:is(:hover,:focus-visible,[data-state=hover],[data-state=focus]) .ifs-ev__pt{animation:ifs-ev-twinkle var(--motion-loop-evidence) ease-in-out infinite}
+@keyframes ifs-ev-twinkle{0%{opacity:var(--o)}6%{opacity:calc(var(--o) * var(--a))}12%{opacity:calc(var(--o) * var(--b))}17%{opacity:calc(var(--o) * var(--c))}21.43%,78.57%{opacity:var(--o)}83%{opacity:calc(var(--o) * var(--c))}89%{opacity:calc(var(--o) * var(--a))}95%{opacity:calc(var(--o) * var(--b))}100%{opacity:var(--o)}}
+@keyframes ifs-ev-in{0%,21.43%{transform:rotate(0) scale(1);opacity:1}38.57%{transform:rotate(38deg) scale(.4);opacity:1}44.29%,55.71%{transform:rotate(45deg) scale(.1);opacity:0}61.43%{transform:rotate(52deg) scale(.4);opacity:1}78.57%,100%{transform:rotate(90deg) scale(1);opacity:1}}
+@keyframes ifs-ev-out{0%,21.43%{transform:rotate(0) scale(1);opacity:1}38.57%{transform:rotate(-38deg) scale(.4);opacity:1}44.29%,55.71%{transform:rotate(-45deg) scale(.1);opacity:0}61.43%{transform:rotate(-52deg) scale(.4);opacity:1}78.57%,100%{transform:rotate(-90deg) scale(1);opacity:1}}
+@keyframes ifs-ev-core{0%{transform:scale(1)}10.71%{transform:scale(1.25)}21.43%{transform:scale(1)}44.29%,55.71%{transform:scale(2.1)}70.57%,78.57%{transform:scale(1)}89.29%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.ifs-ev *{animation:none!important}}

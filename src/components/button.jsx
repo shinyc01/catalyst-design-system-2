@@ -61,11 +61,12 @@ function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shap
 }
 
 // Figma: the circle Tertiary S icon-button with the Cooper evidence icon (content-card-organism show-icon-button,
-// panel-organism show-evidence-chain, the Cooper button of every core chart header). One button for all of them (2.0.3):
-// the chart header's look (cooper-evidence-icon, medium variant) at the standard 16px icon size.
+// panel-organism show-evidence-chain, the Cooper button of every core chart header). One button for all of them (2.0.3).
+// Icon: 1-E1 L6 (owner Dec 7): cooper-evidence-icon, the Figma handover dot layout in one colour; while hovered or focused it loops
+// (the data gather into the Cooper dot and open back out, 5.25 s; button.css); reduced motion: the colour change only.
 // Props: onClick, active (the chain for this value is open → aria-expanded + pressed look), label (accessible name).
 function EvidenceButton({ onClick, active, label = 'Evidence chain', className, ...rest }) {
-  return <IconButton icon="cooper-evidence-icon" iconVariant="medium" label={label} type="tertiary" size="s" shape="circle" aria-expanded={active == null ? undefined : !!active}
+  return <IconButton icon="cooper-evidence-icon" label={label} type="tertiary" size="s" shape="circle" aria-expanded={active == null ? undefined : !!active}
     data-state={active ? 'pressed' : undefined} className={className} onClick={onClick} {...rest} />;
 }
 
