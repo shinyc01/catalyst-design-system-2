@@ -118,7 +118,7 @@ function ApprovalCard({ state = 'awaiting', name, position, avatar, date, commen
             {position != null && <span className="ifs-approval__position">{position}</span>}
           </div>
           <div className="ifs-approval__tools">
-            {roles && <IFS.Select size="s" options={roles} value={role} onChange={onRoleChange} clearable={false} aria-label="Role" />}
+            {roles && <IFS.Select variant="quiet" options={roles} value={role} onChange={onRoleChange} clearable={false} aria-label="Role" />}
             <IFS.IconButton type="ghost" size="s" icon="arrow-chevron-down" label="Expand" onClick={onExpand} />
           </div>
         </div>
@@ -635,7 +635,7 @@ function Collaborator({ type = 'joined', name, position, avatar, role, defaultRo
         </div>
         {type !== 'recommended' && (roles || iconButton) && (
           <div className="ifs-collab__buttons">
-            {roles && <IFS.Select size="s" options={roles} {...(role !== undefined ? { value: role } : { defaultValue: defaultRole })} onChange={onRoleChange} clearable={false} aria-label={`Role for ${name}`} />}
+            {roles && <IFS.Select variant="quiet" options={roles} {...(role !== undefined ? { value: role } : { defaultValue: defaultRole })} onChange={onRoleChange} clearable={false} aria-label={`Role for ${name}`} />}
             {iconButton && <IFS.IconButton type="ghost" size="s" {...iconButton} />}
           </div>
         )}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { IFS } from './registry.js';
 // Extras family: circular buttons, icon-button presets, counter, hotkey, scroll area, phone field, slider,
-// form card, icon picker, weekday, logo. Value callbacks get the new value first: onChange(value, …).
+// icon picker, weekday, logo (FormCard retired Dec 8, 2-F: a form is a title and fields on a ContentCard). Value callbacks get the new value first: onChange(value, …).
 
 // Controlled-or-uncontrolled state helper (extras family only).
 function useExtrasValue(value, defaultValue, onChange) {
@@ -237,11 +237,12 @@ function ExtrasFlag({ code, flag }) {
 }
 
 // Figma: mobile-number-field-organism (8947:11306) — text-field shell + country select (single-select-atom S) + divider.
-// Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text), error (true or message), disabled, required (* marker + native required),
+// Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text), error (a message, or true to show the description as the error, rule 9.3),
+// warning (2-C, Dec 8: a message with the triangle icon; the edge stays, saving is allowed), readOnly (2-A: the quiet box; the country stays as it is), disabled, required (* marker + native required),
 // placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 // country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
 // cooper / generating (Cooper states), state hover|focus|typing (gallery), id, name, plus <input> attributes.
-function PhoneField({ size = 'l', label, hint, description, error, disabled, required, placeholder, value, defaultValue = '', onChange,
+function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange,
   country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, generating, state, className, style, id, ...rest }) {
   const autoId = React.useId();
   const fid = id || autoId;
@@ -260,7 +261,7 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
   React.useEffect(() => { if (open && list.current) { const el = list.current.children[active]; el && el.scrollIntoView({ block: 'nearest' }); } }, [open, active]);
   const emit = (digits, cc, e) => setVal(extrasFormat(digits, cc.mask), { country: cc.code, digits, e164: digits ? cc.dial + digits : '' }, e);
   const pick = (x, e) => { setCode(x.code); setOpen(false); emit(String(val || '').replace(/\D/g, ''), x, e); btn.current && btn.current.focus(); };
-  const openList = () => { if (rest.readOnly) return; /* read-only (a FormCard saving): the country stays as it is */ setActive(Math.max(0, countries.indexOf(c))); setOpen(true); };
+  const openList = () => { if (rest.readOnly) return; /* read-only (2-A, or while a form saves): the country stays as it is */ setActive(Math.max(0, countries.indexOf(c))); setOpen(true); };
   const onBtnKey = e => {
     if (!open) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openList(); } return; }
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive(a => Math.min(countries.length - 1, a + 1)); }
@@ -270,10 +271,10 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
     else if (e.key === 'Tab') setOpen(false);
     else if (e.key.length === 1) { const i = countries.findIndex(x => x.name.toLowerCase().startsWith(e.key.toLowerCase())); if (i >= 0) setActive(i); }
   };
-  const msg = typeof error === 'string' ? error : description;
+  const { msg, tone } = IFS.fieldMessage({ error, warning, description, name: 'PhoneField' });
   return (
     <div data-state={state} style={style}
-      className={IFS.cx('ifs-field', 'ifs-field--text', `ifs-field--${size}`, 'ifs-phone', error && 'ifs-field--error', disabled && 'ifs-field--disabled', (cooper || generating) && 'ifs-field--cooper', className)}>
+      className={IFS.cx('ifs-field', 'ifs-field--text', `ifs-field--${size}`, 'ifs-phone', error && 'ifs-field--error', disabled && 'ifs-field--disabled', rest.readOnly && !disabled && 'ifs-field--readonly', (cooper || generating) && 'ifs-field--cooper', className)}>
       {(label != null || hint) && (
         <div className="ifs-field__title">
           <label className="ifs-field__label" htmlFor={fid}>{label}{required && label != null && <IFS.RequiredMark />}</label>
@@ -310,7 +311,7 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
         </div>
         {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
-      {msg != null && <p className="ifs-field__desc" id={`${fid}-desc`}>{error && <IFS.FieldErrorIcon />}{msg}</p>}
+      {msg != null && <p className={IFS.cx('ifs-field__desc', tone === 'warning' && 'ifs-field__desc--warning')} id={`${fid}-desc`}>{tone === 'error' && <IFS.FieldErrorIcon />}{tone === 'warning' && <IFS.FieldWarningIcon />}{msg}</p>}
     </div>
   );
 }
@@ -410,120 +411,6 @@ function Slider({ label, hint, description, showValue = true, formatValue, icon,
   );
 }
 
-const EXTRAS_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// Figma: form-card-organism (5826:24755)
-// A surface that wraps a form: header (title, description, one action) → optional divider → body (fields) → optional footer.
-// Form rules (rule 14.4, Nov 26): fields are required unless marked `required: false` (optional fields may be shown); a required
-// field draws the * marker after its label and the form shows "Fields marked * are required." at the top (WCAG 3.3.2, H90);
-// the primary never disables to signal "incomplete"; submit validates every field at once, shows each error inline, scrolls to
-// and focuses the first invalid field (which reads its own error) and announces one polite count ("3 fields need attention",
-// rule 9.19). No summary list on a single page.
-// Props: title, description, action (node, e.g. an IconButton), divider (bool),
-// fields = [{ name, label, type text|email|password|phone|textarea|select, placeholder, hint, description, options (select),
-//   required (default true; false = optional, no marker, not checked when empty), defaultValue,
-//   validate(value, values) → message | undefined, requiredMessage }],
-// children (extra body content after the fields), values / defaultValues / onValuesChange(values),
-// primaryAction = { label } (submit; pass the verb + object, rule 8.10: "Send for approval", "Create scenario"; no "Submit" default, the label falls back to "Save"), secondaryAction = { label, onClick }, footer (node replacing the actions),
-// onSubmit(values, event) — only called when everything is valid, validate(values) → { name: message } (extra form checks),
-// error (form-level message, e.g. rejected credentials), loading (field skeletons, actions disabled),
-// submitting (primary spinner; the fields lock read-only and keep their look, no dimming: Dec 3), size of fields (l|m, default l), className, style.
-function FormCard({ title, description, action, divider, fields = [], children, values, defaultValues, onValuesChange,
-  primaryAction = { label: 'Save' }, secondaryAction, footer, onSubmit, validate, error, loading, submitting, fieldSize = 'l',
-  className, style, ...rest }) {
-  const uid = React.useId().replace(/:/g, '');
-  const init = React.useMemo(() => Object.fromEntries(fields.map(f => [f.name, (defaultValues && defaultValues[f.name]) ?? f.defaultValue ?? (f.type === 'select' ? null : '')])), []);
-  const [vals, setVals] = useExtrasValue(values, init, onValuesChange);
-  const [errors, setErrors] = React.useState({});
-  const body = React.useRef(null);
-  const setField = (name, v) => {
-    setVals({ ...vals, [name]: v });
-    if (errors[name]) setErrors(e => { const n = { ...e }; delete n[name]; return n; });
-  };
-  const check = () => {
-    const out = {};
-    fields.forEach(f => {
-      const v = vals[f.name];
-      const empty = v == null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && !v.length);
-      if (empty) { if (f.required !== false) out[f.name] = f.requiredMessage || `${f.label || f.name} is required`; }
-      else if (f.type === 'email' && !EXTRAS_EMAIL.test(String(v).trim())) out[f.name] = 'Enter a valid email address';
-      else if (f.validate) { const m = f.validate(v, vals); if (m) out[f.name] = m; }
-    });
-    if (validate) Object.entries(validate(vals) || {}).forEach(([k, m]) => { if (m && !out[k]) out[k] = m; });
-    return out;
-  };
-  const submit = e => {
-    e.preventDefault();
-    if (loading || submitting) return;
-    const errs = check();
-    setErrors(errs);
-    const first = fields.find(f => errs[f.name]) || (Object.keys(errs).length ? { name: Object.keys(errs)[0] } : null);
-    if (first) {
-      // One polite count (rule 9.19): focus moves to the first field, which then reads its own error.
-      const n = Object.keys(errs).length;
-      requestAnimationFrame(() => {
-        const box = body.current && body.current.querySelector(`[data-field="${first.name}"]`);
-        const el = box && box.querySelector('input:not([disabled]),textarea,[role=combobox],button,[tabindex="0"]');
-        if (box) box.scrollIntoView({ block: 'nearest' });
-        el && el.focus();
-        // Announce once focus has settled, so the focus change can't cut the polite message off (audit final L1)
-        setTimeout(() => IFS.announce(IFS.format.plural(n, { one: '# field needs attention', other: '# fields need attention' })), 150 /* after the focused field is read */);
-      });
-      return;
-    }
-    onSubmit && onSubmit(vals, e);
-  };
-  const renderField = f => {
-    const common = { label: f.label, hint: f.hint, placeholder: f.placeholder, size: fieldSize, error: errors[f.name] || undefined,
-      description: errors[f.name] ? undefined : f.description, disabled: f.disabled, id: `${uid}-${f.name}`, name: f.name,
-      required: f.required !== false, readOnly: submitting || undefined };
-    const v = vals[f.name];
-    if (f.type === 'textarea') return <IFS.TextArea {...common} value={v} onChange={x => setField(f.name, x)} />;
-    if (f.type === 'phone') return <PhoneField {...common} value={v} onChange={x => setField(f.name, x)} />;
-    // A select draws the same title row as TextField (label + required marker) and shows its error string under it (audit final T3-2 / H1)
-    if (f.type === 'select') return <IFS.Select options={f.options || []} label={f.label} placeholder={f.placeholder} size={fieldSize === 'l' ? 'l' : 'm'}
-      error={common.error} description={common.description} disabled={f.disabled} readOnly={submitting || undefined} required={common.required} value={v} onChange={x => setField(f.name, x)} />;
-    return <IFS.TextField {...common} type={f.type === 'email' || f.type === 'password' ? f.type : 'text'} value={v} onChange={x => setField(f.name, x)} />;
-  };
-  const anyRequired = fields.some(f => f.required !== false);
-  const Skel = IFS.Skeleton;
-  return (
-    <form noValidate onSubmit={submit} aria-busy={loading || submitting || undefined}
-      className={IFS.cx('ifs-form-card', className)} style={style} {...rest}>
-      {(title != null || description != null || action) && (
-        <div className="ifs-form-card__header">
-          <div className="ifs-form-card__heading">
-            {title != null && <h2 className="ifs-form-card__title">{title}</h2>}
-            {description != null && <p className="ifs-form-card__desc">{description}</p>}
-          </div>
-          {action}
-        </div>
-      )}
-      {divider && <div className="ifs-form-card__divider" role="separator" />}
-      <div ref={body} className={IFS.cx('ifs-form-card__body', submitting && 'is-submitting')}>
-        {anyRequired && !loading && fields.length > 0 && <p className="ifs-form-card__required-note">Fields marked * are required.</p>}
-        {loading
-          ? fields.map(f => <div key={f.name} className="ifs-form-card__skeleton" aria-hidden="true">
-              {Skel ? <><Skel width="30%" height="var(--size-16)" /><Skel height={fieldSize === 'l' ? 'var(--size-control-l)' : 'var(--size-control-m)'} shape="block" /></> : null /* T3-4: heights follow density */}
-            </div>)
-          : fields.map(f => <div key={f.name} data-field={f.name}>{renderField(f)}</div>)}
-        {!loading && children}
-      </div>
-      {error && <div className="ifs-form-card__message"><IFS.Alert type="error" closable={false} title={error} /></div>}
-      <button type="submit" hidden tabIndex={-1} aria-hidden="true" />
-      {(footer || primaryAction || secondaryAction) && (
-        <div className="ifs-form-card__footer">
-          {footer || <>
-            {secondaryAction && <IFS.Button type="tertiary" size="l" disabled={loading} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
-            {primaryAction && <IFS.Button type="primary" size="l" disabled={loading}
-              loading={submitting} onClick={submit}>{primaryAction.label || 'Save'}</IFS.Button>}
-          </>}
-        </div>
-      )}
-    </form>
-  );
-}
-
 // Curated set from Figma icon-picker-variants (210:77815). Figma also has "system-flame", which is not in icons.js yet.
 const EXTRAS_PICKER_ICONS = ['chat-folder', 'system-book', 'system-heart', 'system-briefcase', 'map-pin', 'system-building',
   'system-calendar-date', 'system-star-favourite', 'system-mail-message', 'system-bulb', 'map-location', 'arrow-trend-up', 'system-user'];
@@ -595,6 +482,6 @@ function Logo({ height = 30, label = 'IFS Copperleaf', color, className, style, 
 }
 
 Object.assign(IFS, { Hotkey, Counter, ScrollArea, ScrollBar, CircularButton, CircularMenu, NotificationButton, CommentButton, FilterButton,
-  ArrowButton, PhoneField, SliderTrack, Slider, FormCard, IconPicker, Weekday, Weekdays, Logo });
+  ArrowButton, PhoneField, SliderTrack, Slider, IconPicker, Weekday, Weekdays, Logo });
 export { Hotkey, Counter, ScrollArea, ScrollBar, CircularButton, CircularMenu, NotificationButton, CommentButton, FilterButton,
-  ArrowButton, PhoneField, SliderTrack, Slider, FormCard, IconPicker, Weekday, Weekdays, Logo };
+  ArrowButton, PhoneField, SliderTrack, Slider, IconPicker, Weekday, Weekdays, Logo };

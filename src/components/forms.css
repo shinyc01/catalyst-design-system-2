@@ -6,8 +6,9 @@
 .ifs-field{display:flex;flex-direction:column;min-width:0;gap:var(--space-200)}
 .ifs-field--m{gap:var(--space-150)}
 .ifs-field__title{display:flex;align-items:flex-start;gap:var(--space-200)}
-.ifs-field__label{flex:1;min-width:0;color:var(--color-text-softer);font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking) /* Label/L/medium */}
-.ifs-field--m .ifs-field__label{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+/* 3-J (owner Dec 8): one label for every control, Label/M/medium in --color-text-label (= --color-text) at every size and in rest, hover, focus,
+   typing, error and read-only; disabled keeps --color-text-disabled. Was Label/L at size l in text softer, brightening while engaged. */
+.ifs-field__label{flex:1;min-width:0;color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
 .ifs-field__required{margin-inline-start:var(--space-50);color:inherit /* the required marker (rule 14.4): the label's own colour, so it never reads as an error */}
 .ifs-field__hint{color:var(--color-icon-softer);display:inline-flex;cursor:help}
 .ifs-field__desc{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
@@ -29,20 +30,16 @@
 }
 .ifs-field--m .ifs-field__input{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-field__input::placeholder{color:var(--color-text-placeholder);opacity:1}
-.ifs-field__suffix{flex:none;color:var(--color-text-on-solid-soft) /* same value; the field suffix probably wants --color-text-soft: colour round */;font:var(--font-body-l-regular);letter-spacing:var(--font-body-l-regular-tracking)}
+.ifs-field__suffix{flex:none;color:var(--color-text-soft) /* fix decided Dec 8: the soft text role (was the on-solid soft role: 1.41:1 in Light; now Light 8.45, Dark 10.73) */;font:var(--font-body-l-regular);letter-spacing:var(--font-body-l-regular-tracking)}
 .ifs-field--m .ifs-field__suffix{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
 .ifs-field__loader{flex:none;color:var(--color-icon)}
 
-/* TextArea: fixed-height box, content top-aligned */
+/* TextArea: starts at its size's height, content top-aligned; 2-D (owner Dec 8): grows with the text to its max-height (set inline from
+   the maxHeight prop), then the textarea scrolls inside */
 /* text-area keeps the old Text Input paddings in the branch (L 10,12 / M 8,8) */
 .ifs-field--area .ifs-field__control{align-items:flex-start;height:8.75rem;padding:var(--space-250) var(--space-300)}
 .ifs-field--area.ifs-field--m .ifs-field__control{height:6.25rem;padding:var(--space-200)}
 .ifs-field--area .ifs-field__input{align-self:stretch;resize:none;overflow:auto}
-
-/* Title brightens while the field is engaged */
-.ifs-field:hover .ifs-field__label,.ifs-field[data-state=hover] .ifs-field__label,
-.ifs-field:focus-within .ifs-field__label,.ifs-field[data-state=focus] .ifs-field__label,.ifs-field[data-state=typing] .ifs-field__label,
-.ifs-field--error .ifs-field__label{color:var(--color-text-soft)}
 
 /* Hover */
 .ifs-field__control:hover,.ifs-field[data-state=hover] .ifs-field__control{--fill:var(--color-background-input);--border:var(--color-border-input-hover)}
@@ -59,9 +56,17 @@
 .ifs-field--error .ifs-field__control,.ifs-field--error .ifs-field__control:hover{--fill:var(--color-background-input);--border:var(--color-border-danger)}
 .ifs-field--error .ifs-field__desc{display:flex;align-items:flex-start;gap:var(--space-100);color:var(--color-text-danger)}
 /* IS-6 (Nov 30): the danger icon (16) before the error message, centred on its first line (rules 7.1, 9.3, 9.14) */
-.ifs-field__error-icon{flex:none;margin-block:calc((1lh - var(--size-16)) / 2)}
+.ifs-field__error-icon,.ifs-field__warning-icon{flex:none;margin-block:calc((1lh - var(--size-16)) / 2)}
+/* 2-C (owner Dec 8): a warning = the triangle icon (its shape reads --color-icon-warning) + the message in the warning text colour under the
+   field; the edge stays as it is and saving is allowed. An error wins over a warning (fieldMessage in forms.jsx). */
+.ifs-field__desc--warning{display:flex;align-items:flex-start;gap:var(--space-100);color:var(--color-text-warning)}
+/* 2-D (owner Dec 8): TextArea with a limit: "n / max" at the end of the description line, tabular figures; red past the limit */
+.ifs-field__desc--count{display:flex;align-items:flex-start;gap:var(--space-100)}
+.ifs-field__msg{min-width:0}
+.ifs-field__count{flex:none;margin-inline-start:auto;padding-inline-start:var(--space-200);color:var(--color-text-soft);font-variant-numeric:var(--font-numeric)}
+.ifs-field__count.is-over{color:var(--color-text-danger)}
 /* Disabled */
-.ifs-field--disabled .ifs-field__label,.ifs-field--disabled:hover .ifs-field__label{color:var(--color-text-disabled)}
+.ifs-field--disabled .ifs-field__label{color:var(--color-text-disabled)}
 .ifs-field--disabled .ifs-field__control,.ifs-field--disabled .ifs-field__control:hover{--fill:var(--color-background-neutral-softer);--border:var(--color-border-input-disabled);cursor:not-allowed;color:var(--color-icon-disabled)}
 .ifs-field--disabled .ifs-field__input,.ifs-field--disabled .ifs-field__input::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
 
@@ -103,6 +108,12 @@
 .ifs-search:focus-within,.ifs-search[data-state=focus]{--border:var(--color-border-input);--ring:var(--focus-ring)}
 .ifs-search--disabled,.ifs-search--disabled:hover{--border:var(--color-border-input-disabled);color:var(--color-icon-disabled);cursor:not-allowed}
 .ifs-search--disabled .ifs-search__input,.ifs-search--disabled .ifs-search__input::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
+/* 2-E (owner Dec 8): the scope filter at the start of the field is the kit's removable Chip (selected), after the search icon */
+.ifs-search__scope{margin-inline-end:var(--space-50)}
+
+/* ---------- NumberField (2-B, owner Dec 7 + Dec 8) ---------- */
+/* tabular figures (rule 2.11); start-aligned like every field (tables stay end-aligned) */
+.ifs-number-field .ifs-field__input{font-variant-numeric:var(--font-numeric)}
 
 /* ---------- Checkbox + Radio (shared molecule row) ---------- */
 .ifs-check{
@@ -149,13 +160,26 @@
 .ifs-checkbox--on.ifs-check--disabled .ifs-check__box{--box-fill:var(--color-background-neutral-soft)}
 .ifs-radio.ifs-check--disabled .ifs-check__box{--box-border:var(--color-border-soft)} /* S2: 10, like the checkbox */
 .ifs-radio--on.ifs-check--disabled .ifs-check__box{--box-border:var(--color-border-soft);--dot:var(--color-background-neutral-soft)}
-.ifs-radio-group{display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:0;border:0}
-.ifs-radio-group--horizontal{flex-direction:row;flex-wrap:wrap}
+.ifs-radio-group,.ifs-checkbox-group{display:flex;flex-direction:column;align-items:flex-start;margin:0;padding:0;border:0}
+.ifs-radio-group--horizontal,.ifs-checkbox-group--horizontal{flex-direction:row;flex-wrap:wrap}
+/* 3-A (owner Dec 8): checkbox and radio groups are a fieldset: the legend is the field label (3-J: Label/M/medium, --color-text-label, * when
+   required); a hint under it in Body/M (the field description style); an error replaces the hint in place (icon + text) */
+.ifs-field-group{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-100);min-width:0;margin:0;padding:0;border:0}
+.ifs-field-group__label{padding:0;margin-block-end:var(--space-50);color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+.ifs-field-group__hint{display:flex;align-items:flex-start;gap:var(--space-100);margin:0 0 var(--space-100);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
+.ifs-field-group__hint.is-error{color:var(--color-text-danger)}
+.ifs-field-group--disabled .ifs-field-group__label{color:var(--color-text-disabled)}
+/* a single checkbox with its own error: the message under the box, Body/M (3-A) */
+.ifs-check-field{display:inline-flex;flex-direction:column;align-items:flex-start;gap:var(--space-50)}
+.ifs-check-field .ifs-field-group__hint{margin:0}
+/* the boxes and circles of a group (or checkbox) in error take the danger edge (3-A); a checked box keeps its fill with the danger edge outside */
+.ifs-check.is-invalid .ifs-check__box,.ifs-check.is-invalid:hover .ifs-check__box,.ifs-check.is-invalid:active .ifs-check__box{--box-border:var(--color-border-danger)}
+.ifs-checkbox--on.is-invalid .ifs-check__box{box-shadow:var(--box-ring),0 0 0 var(--border-width-default) var(--color-border-danger)}
 
 /* ---------- Switch ---------- */
 .ifs-switch-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-100);border-radius:var(--radius-control);cursor:pointer}
 .ifs-switch-row__text{display:flex;flex-direction:column;gap:var(--space-50);min-width:0}
-.ifs-switch-row__label{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+.ifs-switch-row__label{color:var(--color-text-label) /* 3-J */;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
 .ifs-switch-row__desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-switch-row--disabled{cursor:not-allowed}
 .ifs-switch-row--disabled .ifs-switch-row__label,.ifs-switch-row--disabled .ifs-switch-row__desc{color:var(--color-text-disabled)}
@@ -184,7 +208,7 @@
 
 /* G2 fields, C3 (Nov 25; solid core 450 since Dec 3, was white 30): fields keep their rounded corners and fill; a straight 1 px line runs the full bottom edge as a
    background layer, clipped by the corners (no curl); hover core 550; active core 600 (Dec 3, solid, rule 1.4); no outline at rest (focus = the ring); in the error state the line is
-   removed and the danger outline alone marks the field. Field, Select (S–XL), Combobox, MultiSelect, DatePicker, Search, RangeField,
+   removed and the danger outline alone marks the field. Field, Select (M–XL; the quiet variant has no line), Combobox, MultiSelect, DatePicker, Search, RangeField,
    RoleSelect, SmartSearch. The Cooper message input keeps its --color-border-strong outline. Check Safari and Firefox before release. */
 :is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-role-select__trigger,.ifs-smart-search__field){
   --line:var(--color-border-input-strong);
@@ -202,6 +226,14 @@
 :is(.ifs-search,.ifs-smart-search__field){background-color:var(--color-background-input)} /* a field fill under the line, as Field and Select */
 .ifs-select--xl .ifs-select__trigger .ifs-select__field{background-image:none} /* XL: the line is on the outer trigger */
 /* disabled: the line stays, at 5% (decided Nov 25) */
-:is(.ifs-field--disabled .ifs-field__control,.ifs-select__trigger.is-disabled .ifs-select__field,.ifs-search--disabled,.ifs-smart-search--disabled .ifs-smart-search__field){--line:var(--color-border-input-disabled)}
+:is(.ifs-field--disabled .ifs-field__control,.ifs-select__trigger.is-disabled .ifs-select__field,.ifs-select--xl .ifs-select__trigger.is-disabled,.ifs-search--disabled,.ifs-smart-search--disabled .ifs-smart-search__field){--line:var(--color-border-input-disabled)}
 :is(.ifs-field--error .ifs-field__control,.ifs-select__trigger.is-error .ifs-select__field,.ifs-select--xl .ifs-select__trigger.is-error){
   background-image:none;box-shadow:var(--ring,0 0 0 0 transparent),0 0 0 var(--border-width-default) var(--color-border-danger)}
+
+/* 2-A read-only (owner Dec 7): the "quiet box" on every field (TextField, TextArea, NumberField, PhoneField; the select family in selection.css):
+   no fill and no bottom line, a soft outline, full-contrast text, cursor default; still focusable (the focus ring stays) and copyable.
+   The read-only convention (Carbon: every edit cue dropped, a subtle change). After the field line block, so it wins over the line and the error outline. */
+:is(.ifs-field--readonly .ifs-field__control,.ifs-field--readonly .ifs-field__control:hover,.ifs-field--readonly .ifs-field__control:focus-within){
+  --fill:transparent;background-color:transparent;background-image:none;cursor:default;
+  box-shadow:var(--ring,0 0 0 0 transparent),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+.ifs-field--readonly .ifs-field__input{cursor:default}

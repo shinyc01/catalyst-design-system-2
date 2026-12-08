@@ -5,11 +5,11 @@ import { IFS } from '../../components/index.js';
 const section = sections.find(s => s.name === "Radio");
 
 export default {
-  title: "Inputs & Forms/Radio",
+  title: "Inputs/Radio",
   component: IFS["Radio"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** radio-button-molecule (1387:222956), radio-button-atom (210:113374)\n\n\nUse: Labelled exclusive choice among a few options in a form.\n\n\nUse: Bare radio inside list rows (e.g. single-select filter categories)." } },
+    docs: { description: { component: "**Figma:** radio-button-molecule (1387:222956), radio-button-atom (210:113374)\n\n\nUse: Labelled exclusive choice among a few options in a form.\n\nGroup (3-J / 3-A, owner Dec 8): `RadioGroup`'s `label` is visible (a fieldset legend, the field label look; it was only the accessible name), with `description`, `error` and `required` as `CheckboxGroup`; the circles take the danger edge in error. A group a visible heading already names passes `aria-label` instead.\n\n\nUse: Bare radio inside list rows (e.g. single-select filter categories)." } },
     design: [{"name":"radio-button-molecule","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1387-222956"},{"name":"radio-button-atom","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=210-113374"}],
     
   },

@@ -26,20 +26,21 @@
 .ifs-select--l .ifs-select__field{height:var(--size-control-l);padding-block:0;padding-inline:var(--space-300) var(--space-200);border-radius:var(--radius-control)}
 .ifs-select--xl .ifs-select__trigger{
   height:var(--size-control-xl);gap:var(--space-200);padding-block:var(--space-inset-nested);padding-inline:var(--space-200) var(--space-inset-nested);
-  border-radius:var(--radius-control);background:var(--color-background-input);
-  box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);
+  border-radius:var(--radius-control);background-color:var(--color-background-input) /* background-color only: the field line is a background image (forms.css) */;
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));
-}
+} /* Field line solid (decided Dec 3): XL takes the same bottom line as M / L (forms.css: rest --color-border-input-strong, hover -strong-hover, active
+     -focus, disabled -disabled, error = the danger outline), not the soft outline it had (Dec 8 check: the kit XL still missed it) */
 .ifs-select--xl .ifs-select__field{height:calc(var(--size-control-xl) - 2 * var(--space-inset-nested)) /* fills the trigger: 40 / 36 / 32 inside 52 / 48 / 40 */;padding:0 var(--space-250);border-radius:var(--radius-control);background:var(--color-surface-primary)}
-.ifs-select__label{flex:none;color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
-/* S (32): text trigger, no box */
-.ifs-select--s .ifs-select__field{
+.ifs-select--xl .ifs-select__trigger .ifs-select__field{box-shadow:none} /* the focus ring and the line sit on the outer XL trigger */
+.ifs-select__label{flex:none;color:var(--color-text-label) /* 3-J (owner Dec 8): the XL prefix is the control label (was text soft) */;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
+/* Quiet variant (3-D, owner Dec 8; was size s): the text-style trigger at the M height, no box */
+.ifs-select--quiet .ifs-select__field{
   --tx:var(--color-text-soft);height:var(--size-control-m);padding:var(--space-200) var(--space-150);border-radius:var(--radius-control);
   background:none;box-shadow:var(--ring);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking); /* Label/M/medium */
 }
-.ifs-select--s .ifs-select__value{flex:0 1 auto;max-width:10rem}
-.ifs-select--s .ifs-select__value.is-count{text-transform:none;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
+.ifs-select--quiet .ifs-select__value{flex:0 1 auto;max-width:10rem}
+.ifs-select--quiet .ifs-select__value.is-count{text-transform:none;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 
 /* States */
 .ifs-select__value:not(.is-placeholder){color:var(--color-text)}
@@ -49,12 +50,23 @@
 .ifs-select__trigger.is-open,.ifs-select__trigger.is-loading,.ifs-select__trigger[data-state=open]{
   --f:var(--color-background-input);--b:var(--color-border-input-focus);--tx:var(--color-text);--ic:var(--color-icon)}
 .ifs-select__trigger.is-error{--b:var(--color-border-danger)}
-.ifs-select--s .ifs-select__trigger.is-error .ifs-select__field{background:var(--color-background-input);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-danger),var(--ring)}
+.ifs-select--quiet .ifs-select__trigger.is-error .ifs-select__field{background:var(--color-background-input);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-danger),var(--ring)}
 .ifs-select__trigger:focus-visible,.ifs-select__trigger[data-state=focus],.ifs-combobox .ifs-select__trigger:focus-within{--ring:var(--focus-ring)}
 .ifs-select__trigger.is-disabled{cursor:not-allowed;
   --f:var(--color-background-neutral-softer);--b:var(--color-border-input-disabled);--tx:var(--color-text-disabled);--ic:var(--color-icon-disabled)}
 .ifs-select__trigger.is-disabled .ifs-select__value,.ifs-select__trigger.is-disabled .ifs-select__label{color:var(--color-text-disabled)}
 .ifs-select__trigger.is-disabled .ifs-select__tag{color:var(--color-text-disabled)}
+/* 3-D (owner Dec 8): the quiet Select takes the open fill while its list is open, the same as menu triggers (Dec 7: Dark white 20, Light muted
+   purple 500 at 40); field Selects (M, L, XL) keep their brighter line instead */
+.ifs-select--quiet .ifs-select__trigger:is(.is-open,[data-state=open]) .ifs-select__field{background-color:var(--color-state-open-quiet)}
+/* 2-A read-only (owner Dec 7): the quiet box, as every field (forms.css): no fill, no line, the soft outline, full-contrast value, no caret;
+   still focusable (the ring stays). XL: on the outer trigger. */
+.ifs-select__trigger.is-readonly{cursor:default}
+.ifs-select__trigger.is-readonly .ifs-select__field,.ifs-select--xl .ifs-select__trigger.is-readonly{
+  background-color:transparent;background-image:none;box-shadow:var(--ring,0 0 0 0 transparent),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+.ifs-select--xl .ifs-select__trigger.is-readonly{backdrop-filter:none;-webkit-backdrop-filter:none}
+.ifs-select--xl .ifs-select__trigger.is-readonly .ifs-select__field{background:none;box-shadow:none}
+.ifs-select__trigger.is-readonly .ifs-select__caret{display:none}
 
 /* Combobox: M is radius 8 in Figma (Select M is 4) */
 .ifs-combobox.ifs-select--m .ifs-select__field{border-radius:var(--radius-control)}

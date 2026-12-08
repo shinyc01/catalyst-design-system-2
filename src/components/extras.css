@@ -1,5 +1,5 @@
 /* Extras family: circular buttons, icon-button presets, counter, hotkey, scroll bar, phone field, slider,
-   form card, icon picker, weekday, logo. */
+   icon picker, weekday, logo (FormCard retired Dec 8, 2-F). */
 
 /* ================= Hotkey — hotkey-atom (67:6150) ================= */
 .ifs-hotkey{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-50);flex:none;
@@ -114,6 +114,8 @@
 .ifs-phone__country:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-phone__country:disabled{cursor:not-allowed}
 .ifs-phone__country .ifs-icon{color:var(--color-icon)}
+.ifs-field--readonly .ifs-phone__country{cursor:default}
+.ifs-field--readonly .ifs-phone__country .ifs-icon{display:none} /* 2-A read-only: no edit cue, the country can't change */
 .ifs-phone__flag{display:inline-block;flex:none;width:var(--size-20);height:var(--size-14);border-radius:var(--size-1) /* flag artwork corner, not a radius role */;overflow:hidden}
 .ifs-phone__flag svg{display:block;width:100%;height:100%}
 .ifs-phone__flag--none{background:var(--color-surface-tertiary)}
@@ -140,12 +142,12 @@
 .ifs-slider{display:flex;flex-direction:column;gap:var(--space-200);min-width:0}
 .ifs-slider__title{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200)}
 .ifs-slider__heading{display:flex;align-items:center;gap:var(--space-150);min-width:0}
-.ifs-slider__label{color:var(--color-text-softer);font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking) /* Label/L/medium */}
+.ifs-slider__label{color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* 3-J (owner Dec 8): Label/M/medium in the label role, as every control (was Label/L, 16, text softer) */}
 .ifs-slider__hint{display:inline-flex;color:var(--color-icon-softer);cursor:help}
 .ifs-slider__value{flex:none;color:var(--color-text);font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking);font-variant-numeric:var(--font-numeric)}
 .ifs-slider__row{display:flex;align-items:center;gap:var(--space-200);min-height:var(--size-24)}
 .ifs-slider__desc{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
-.ifs-slider--disabled .ifs-slider__value{color:var(--color-text-disabled)}
+.ifs-slider--disabled .ifs-slider__value,.ifs-slider--disabled .ifs-slider__label{color:var(--color-text-disabled)}
 /* molecule: 4px track (--color-surface-tertiary), fill --color-icon */
 .ifs-slider-track{position:relative;flex:1;min-width:var(--size-60);height:var(--size-4);margin:var(--space-250) 0;border-radius:var(--radius-pill);
   background:var(--color-surface-tertiary);cursor:pointer;touch-action:none}
@@ -160,32 +162,6 @@
 .ifs-slider-thumb.is-dragging,.ifs-slider-thumb[data-state=drag]{cursor:grabbing;box-shadow:0 0 0 var(--border-width-selected) var(--color-border-strong)}
 .ifs-slider-thumb:focus-visible,.ifs-slider-thumb[data-state=focus]{box-shadow:var(--focus-ring)}
 .ifs-slider-track--disabled .ifs-slider-thumb{background:var(--color-icon-disabled);cursor:not-allowed;box-shadow:none}
-
-/* ================= FormCard — form-card-organism (5826:24755) ================= */
-/* 464–680px wide, --radius-floating (8, B2), --color-surface-elevation-1, the solid level 2 edge --color-border-floating outside (Q2, Dec 1).
-   Branch: padding 20 (--space-inset-l), field gap 16 (--space-stack) — was 32 / 24 from the canvas notes. */
-.ifs-form-card{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;min-width:min(29rem,100%) /* audit final H7: reflows at 320 */;max-width:42.5rem;
-  max-height:var(--ifs-form-card-max-h,calc(100vh - var(--layout-global-header-height)));
-  border-radius:var(--radius-floating);background:var(--color-surface-elevation-1);box-shadow:var(--elevation-floating) /* C1 level 2 */;
-  backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
-.ifs-form-card__header{flex:none;display:flex;align-items:flex-start;gap:var(--space-stack);padding:var(--space-inset-l) var(--space-inset-l) 0}
-.ifs-form-card__heading{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-200)}
-.ifs-form-card__title{margin:0;color:var(--color-text);font:var(--font-heading-h1-medium);letter-spacing:var(--font-heading-h1-medium-tracking) /* Heading/H1 */}
-.ifs-form-card__desc{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
-.ifs-form-card__divider{flex:none;height:var(--border-width-default);margin:var(--space-stack) var(--space-inset-l) 0;background:var(--color-border-soft)}
-.ifs-form-card__body{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:var(--space-stack);
-  padding:var(--space-inset-l) var(--space-inset-l) var(--space-inset-l);scrollbar-width:thin;scrollbar-color:var(--color-background-neutral) transparent}
-.ifs-form-card__header + .ifs-form-card__body{padding-top:var(--space-inset-l)}
-.ifs-form-card > .ifs-form-card__body:first-child{padding-top:var(--space-inset-l)}
-.ifs-form-card__body.is-submitting{pointer-events:none}
-/* While submitting the fields lock (text fields and selects read-only) and keep their normal look; the primary button's loader is the saving signal (owner, Dec 3: no dimming, the common convention) */
-.ifs-form-card__body fieldset{display:contents}
-.ifs-form-card__skeleton{display:flex;flex-direction:column;gap:var(--space-200)}
-.ifs-form-card__message{flex:none;margin:0 var(--space-inset-l) var(--space-stack)}
-.ifs-form-card__required-note{margin:0;color:var(--color-text-soft);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking) /* Body/S: "Fields marked * are required." (WCAG 3.3.2, H90) */}
-.ifs-form-card__footer{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:var(--space-200);
-  padding:var(--space-inset-l) var(--space-inset-l);box-shadow:inset 0 var(--border-width-default) 0 var(--color-border-soft)}
-.ifs-form-card__footer--plain{box-shadow:none;padding-top:0}
 
 /* ================= IconPicker — icon-picker-atom (210:77686), icon-picker-organism (5434:16926) ================= */
 .ifs-icon-picker{display:inline-flex;flex-direction:column;gap:var(--space-stack);padding:var(--space-inset);box-sizing:border-box}

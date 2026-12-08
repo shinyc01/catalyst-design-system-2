@@ -5,7 +5,7 @@ import { IFS } from '../../components/index.js';
 const section = sections.find(s => s.name === "Switch");
 
 export default {
-  title: "Inputs & Forms/Switch",
+  title: "Inputs/Switch",
   component: IFS["Switch"],
   tags: ["autodocs"],
   parameters: {
