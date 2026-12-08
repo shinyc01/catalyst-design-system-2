@@ -9,7 +9,7 @@ export default {
   component: IFS["Combobox"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** signle-combobox-organism (3375:5415)\n\n\nUse: Single choice where the user types to filter the list.\n\nNotes: \"No results\" shows the headline with the query; suggestions only when real fallbacks exist. Popup sizes to content." } },
+    docs: { description: { component: "**Figma:** signle-combobox-organism (3375:5415)\n\n\nUse: Single choice where the user types to filter the list.\n\nNotes: \"No results\" shows the headline with the query; suggestions only when real fallbacks exist. Popup sizes to content.\n\n2.0.11: the result count is said once typing pauses (SC-12); ✕ clears a typed query first, then the value (SC-11); the no-results chips are suggestion chips; a cut-off value shows in a Tooltip (SC-13)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=3375-5415"},
     
   },

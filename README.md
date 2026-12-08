@@ -1,6 +1,6 @@
 # Catalyst Design System 2.0
 
-The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.10**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
+The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.11**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
 
 ## Use it
 
@@ -213,6 +213,29 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Accessibility (post-build axe sweep): `CommentComposer` `aria-multiline`; `Combobox` keeps `aria-controls` valid while "Searching…"; an unnamed `Avatar` is `aria-hidden`; dimmed `DataVizBar` values and `MapPinDot` counts stay readable; `ExploreHeader` rises to the popover layer, so its lists are never drawn under the next element (A11Y L8); `PeerBenchmark` is a `dl`; `DocumentRow` names its rows; `BottomSheet` explore has no "{label}" default.
     - Stroke widths in components read the roles `--border-width-selected` (2) and `--border-width-emphasis` (4).
     - Audit round 4 (Nov 26 night): `--color-state-current` → `--color-state-selected` and `--color-state-hover-strong` → `--color-state-strong-hover` (rule 11.6; new in 2.0.7, so no alias), nested under `color.state` in tokens.json; the deprecated element-* state names point at the state tokens. The selected segment keeps its 40% outline on hover and press; the remaining cards, rows, options and toggles follow rule 7.1 (hover, pressed); hairlines read `--border-width-default`. The current nav-tree row keeps its focus ring; table filter buttons are named from plain text (`filterLabel`); a counted `SegmentedControl` warns when it has no name; the full Cooper panel and `HomeRowCard` reflow at 320; the keyboard-active option gets the inset ring; `NodeCard`'s button covers the card; a `FileCard` without `onClick` is no Tab stop; the gallery back buttons name their destination.
+- **2.0.11** (Dec 8): the Figma interaction specs for the fields, choices and pickers (the Dec 8 spec check: SC-, SO-, IF- gaps).
+  - **Added**
+    - `TimePicker` (SO-22): a typeable time field; round-time suggestions narrowed by the typed text, a ✓ on the applied time, an AM / PM switch in 12-hour locales; `value` "HH:mm".
+    - `FilterPanel` (SO-17, SO-18): kinds `simple`, `categories` (labelled chip groups, AND across groups, a ✕ per active group, single groups with a default such as Sort by) and `fields` (a draft with Reset and Apply; `validate` errors on Apply).
+    - Anchored `Tooltip` (`anchor`, `when`, `active`) and `IFS.isTruncated`: tooltips on cut-off select values and options, the "+N" tag, the quiet "N selected" and icon-only segments (SC-1, SC-2, SC-7, SC-8, SC-13, SO-2).
+    - Select family: `optionsLoading` skeleton rows (SC-5); option slots `flag`, `suffix`, `status` + `statusLabel`, `shortcut`, `iconRight` (SC-6); the picked count and the Combobox result count are announced (SC-10, SC-12); clearing two or more values shows an Undo snackbar (SC-9).
+    - `DatePicker` `typeable` and `parse` (SO-8); `Calendar` month view from the title (SO-9).
+    - `Chip kind="suggestion"` (SO-4); `SegmentedControl` option `indicator` + `indicatorLabel` (SO-1).
+    - `TextField` `clearable` (IF-1), two end icons at L (IF-2), `onCooperChange` (IF-5); `TextArea` `suffix` (IF-6); `Search` `resultCount` (IF-9); `Checkbox` and `Radio` `description` (IF-13, IF-15); `Switch` `loading` (IF-16).
+    - Form helpers: `FieldHint` (IF-4), `RequiredNote` (IF-17), `Form busy` + `useFormBusy` (IF-18), `Skeleton shape="field"` (IF-19), `IFS.focusFirstError` (IF-20).
+    - `PhoneField` country search (IF-7) and `complete` / `message` in `onChange` (IF-8). `SmartSearch` `recording` (IF-11) and Listening announcements (IF-10).
+    - `IconPicker` names, `disabled` and `{ name, label, disabled }` items (SO-13, SO-15); the flame icon `system-flame` (SO-16). `IFS.Flag`.
+    - `ColumnFilter` `resultCount` and `maxHeight` (SO-20, SO-21).
+  - **Changed** (behaviour on existing screens)
+    - A range `DatePicker` shows Apply by default (`showApply`, SO-10); every `DatePicker` but the quiet one is typeable (SO-8).
+    - `ColumnFilter`: a From / To range waits for Apply (Reset + Apply footer, SO-18); the custom period waits for Apply (SO-19); the body scrolls between a fixed header and footer at 400 (SO-20).
+    - Select lists: a group title and 6 rows before scrolling, kept inside the window, and they flip up when there is no room (SC-3, SC-4).
+    - The `Combobox` ✕ clears a typed query first, then the value (SC-11).
+    - `IconPicker` picks the first icon when nothing is chosen (SO-14).
+    - Looks: chip side padding 8 (SO-6); the unselected segment hover has no line (SO-3); the calendar day is Label/M/medium (SO-11) and the weekday Body/M/regular (SO-12); checkbox and radio option labels are Label/M/medium in `--color-text-label` (IF-14); `TextField` L icons are 16 (IF-3).
+  - **Removed**
+    - Native `title` tooltips on select values, options, tags and segments (replaced by `Tooltip`).
+
 - **2.0.10** (Dec 8): three owner decisions of Nov 30 that 2.0.9 missed (found by the review-page audit).
   - **Changed**
     - `StageProgress` (4-D; rules 3.4, 12.1, 12.3, 14.10): `Stepper` is renamed `StageProgress`, a lifecycle progress indicator, not a control (no focus, disabled or error stage). No highlight fill on a stage. The stage is 38 / 38 / 34 (Spacious 42 → 38), so the thin header is 46 / 46 / 42. In the header each stage takes its label's width, at least 88, so labels no longer cut off ("Appr…"). Classes `.ifs-stepper` / `.ifs-step*` → `.ifs-stage-progress` / `.ifs-stage*`.

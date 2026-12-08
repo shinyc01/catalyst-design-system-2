@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.10, generated 2026-12-08. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.11, generated 2026-12-08. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -1093,7 +1093,11 @@ warning (2-C, Dec 8: a message with the triangle icon; the edge stays, saving is
 placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
 cooper / generating (Cooper states), state hover|focus|typing (gallery), id, name, plus <input> attributes.
-`function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange, country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, generating, state, className, style, id, ...rest })`
+2.0.11 (Figma spec check): the country list is searchable (IF-7: a search field at its top filters by name, code and dial code; arrows,
+Enter and Esc work from it); onChange's info also says whether the number is `complete` (its digits fill the country's mask) and gives
+`message`, the built-in error to show on submit ("Enter a 10-digit number"; null when complete or empty; IF-8); the Cooper mark stays until
+the first edit (IF-5, onCooperChange(false)); read-only inside IFS.Form busy.
+`function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange, country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, onCooperChange, generating, state, className, style, id, readOnly: readOnlyProp, ...restIn })`
 
 ### SliderTrack
 **Tier:** Component
@@ -1118,15 +1122,18 @@ Use <Slider> without label for the bare molecule. The track fills its parent: in
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: icon-picker-organism (5434:16926) = grid of icon-picker-atom (210:77686), single-select. Place it inside IFS.Popover.
-Props: icons (icon names; default the Figma curated set), value / defaultValue / onChange(name), columns (default 4),
-label (aria-label of the group, default "Choose icon"), bare (no 12px padding), itemState { [name]: hover|focus } (gallery).
+Props: icons (icon names, or { name, label, disabled }; default the Figma curated set), value / defaultValue / onChange(name), columns (default 4),
+label (aria-label of the group, default "Choose icon"), bare (no 12px padding), itemState { [name]: hover|focus } (gallery),
+disabled (2.0.11, SO-13; Figma State=Disabled: the whole picker; one icon: { name, disabled: true }).
+SO-14 (Figma Usage: "there is always one selected"): with no value the first icon is picked (uncontrolled: the default; controlled with
+value null: onChange(first) once, so the screen keeps it). Each icon is named in sentence case ("Folder", SO-15).
 Keyboard: one tab stop; arrows move, Home/End, Enter/Space select.
-`function IconPicker({ icons = EXTRAS_PICKER_ICONS, value, defaultValue = null, onChange, columns = 4, label = 'Choose icon', bare, itemState, className, style, ...rest })`
+`function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValue, onChange, columns = 4, label = 'Choose icon', bare, itemState, disabled, className, style, ...rest })`
 
 ### Weekday
 **Tier:** Component
 **In handovers:** only inside other components (322×); don't place on its own
-Figma: weekday-atom (2704:74414) — the weekday header cell of the calendar (Label/M/medium in sentence case, --color-text-softer, 32×16; Figma: Caption/regular-UPPER).
+Figma: weekday-atom (2704:74414) — the weekday header cell of the calendar (Body/M/regular in sentence case, --color-text-softer, 32×16; Figma Regular 14, SO-12).
 Props: children = day text (Figma "day", e.g. "Wed"). Figma's show-badge / timeline props are not wired to any layer.
 `function Weekday({ children, className, ...rest })`
 
@@ -1145,6 +1152,35 @@ color (CSS colour; default var(--color-icon)).
 ## forms
 
 Examples (read before using any component below — shows the data shapes props expect): https://shinyc01.github.io/catalyst-design-system-2/src/gallery/forms.jsx
+
+### FieldHint
+**Tier:** Component
+IF-4 (Figma "the help icon opens a tooltip", WCAG 1.4.13 / 3.3.5; rule 14.11): the hint icon is a focusable 24 target with the kit
+Tooltip on hover and keyboard focus (was a native title on an image). Shared by TextField, TextArea, NumberField, PhoneField and Slider.
+`function FieldHint({ hint, className })`
+
+### Form
+**Tier:** Component
+IF-18 (Figma Form card: "while it sends, the primary button shows the loader and the form locks"): IFS.Form busy locks every kit field
+inside (text fields and the select family read-only, the quiet box of rule 14.23; checkboxes, radios and switches ignore changes) and sets
+aria-busy. Props: busy, plus any <form> attribute (onSubmit …). The primary button's loader is the screen's (`Button loading`).
+`function Form({ busy = false, children, className, ...rest })`
+
+### useFormBusy
+**Tier:** Component
+useFormBusy(): true inside a busy IFS.Form (for custom fields that should lock with the kit fields).
+`function useFormBusy() { return React.useContext(FormsBusyCtx); }`
+
+### RequiredNote
+**Tier:** Component
+IF-17 (Figma Form card + rule 14.4): the note at the top of a form with any required field. Body/M in text soft. children = the text.
+`function RequiredNote({ children = 'Fields marked * are required.', className, ...rest })`
+
+### focusFirstError
+**Tier:** Component
+IF-20 (Figma Form card a11y + rules 14.4 / 9.19): on submit, focus the first field in error (scrolled into view) and announce the count once,
+politely, as an ICU plural ("3 fields need attention"). container = an element or a selector (default the page). Returns the count.
+`function focusFirstError(container, { announce = true } = {})`
 
 ### RequiredMark
 **Tier:** Component
@@ -1166,6 +1202,8 @@ so it never looks like the round error icon. Decorative, as FieldErrorIcon.
 
 ### fieldMessage
 **Tier:** Component
+IF-20 (Figma Form card a11y + rules 14.4 / 9.19): on submit, focus the first field in error (scrolled into view) and announce the count once,
+politely, as an ICU plural ("3 fields need attention"). container = an element or a selector (default the page). Returns the count.
 `function fieldMessage({ error, warning, description, name = 'field' })`
 
 ### TextField
@@ -1179,7 +1217,12 @@ readOnly (2-A, Dec 7: the quiet box, still focusable and copyable), disabled, ic
 suffix (Figma textRight: a code or unit, rule 8.26), cooper (Figma State=Cooper ring), generating (Cooper Generating: loader),
 required (rule 14.4: draws the * marker after the label and sets the native `required`, so screen readers say "required"),
 value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only), plus any <input> attribute.
-`function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly, iconLeft, iconRight, suffix, cooper, generating, required, value, defaultValue = '', onChange, state, className, style, id, type = 'text', ...rest })`
+2.0.11 (Figma spec check): icons are 16 at L and M (IF-3, was 20 at L); iconRight takes up to 2 icon names at L (an array, Figma
+show-right-icon + show-right-icon2; M shows the first, IF-2); clearable (IF-1, Figma right icon "like clear"): a ghost S "Clear" button
+once there is text, and Esc clears; the Cooper mark (cooper) stays until the person edits the value (IF-5, rule 8.61): the first edit drops
+it and calls onCooperChange(false). Inside IFS.Form busy the field is read-only (IF-18).
+useCooperMark: the Cooper mark shown until the first edit (TextField, TextArea, PhoneField).
+`function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, generating, required, clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest })`
 
 ### TextArea
 **Tier:** Component
@@ -1191,7 +1234,9 @@ cooper, generating, required (the * marker + native `required`, as TextField), v
 form larger, a dialog or chat input smaller (a number in px, or a CSS length; default 400 at l, 160 at m, the sizes the owner saw).
 maxLength: the count "n / max" shows at the end of the description line, only when there is a limit; past the limit it turns red and
 the field shows the error "Shorten it to {max} characters" (or your `error`). The limit is not enforced while typing, so pasted text can be shortened.
-`function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly, iconLeft, cooper, generating, required, maxHeight, maxLength, value, defaultValue = '', onChange, state, className, style, id, ...rest })`
+suffix (2.0.11, IF-6; Figma show-right-text): a code or unit at the top end of the box. cooper + onCooperChange: the mark stays until the
+first edit (IF-5). Read-only inside IFS.Form busy (IF-18).
+`function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, generating, required, maxHeight, maxLength, value, defaultValue = '', onChange, state, className, style, id, ...rest })`
 
 ### NumberField
 **Tier:** Component
@@ -1214,7 +1259,10 @@ filter (Figma Filter boolean → filter icon button; onFilter called on click), 
 scope + onScopeRemove (2-E, owner Dec 8): a type / scope filter at the start of the field (global search: only "Assets"), drawn as the
 kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
 A clear (×) button appears once there is text; Escape also clears.
-`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, scope, onScopeRemove, disabled, state, className, style, ...rest })`
+resultCount (2.0.11, IF-9; Figma "the number of results is announced", 4.1.3, rule 9.19): the screen passes the number of results for the
+current text, and the field announces it politely once typing pauses ("12 results"; 0 = No results for “text”); resultLabel(count, text)
+words it ("12 investments found").
+`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, className, style, ...rest })`
 
 ### Checkbox
 **Tier:** Component
@@ -1223,7 +1271,9 @@ Figma: checkbox-molecule (153:61241), using checkbox-atom (153:60798)
 Props: children = label (omit for the bare 16px atom), checked / defaultChecked / onChange(checked, event),
 indeterminate (Figma Type=Indeterminate), disabled, error (3-A, Dec 8: a single checkbox's own message under the box in Body/M, with the
 icon, and the danger edge on the box), value (inside a CheckboxGroup), state hover|pressed|focus (gallery only), plus <input> attributes (name…).
-`function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, disabled, error, children, state, className, style, value, ...rest })`
+description (2.0.11, IF-13; Figma show-text-hint): a hint under the label in Body/M, text soft, linked with aria-describedby; an error replaces it.
+The option label is Label/M/medium in --color-text-label (IF-14, Figma molecule label; was Body/M in text soft). Inside IFS.Form busy it ignores changes.
+`function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, disabled, error, description, children, state, className, style, value, onClick, ...rest })`
 
 ### CheckboxGroup
 **Tier:** Component
@@ -1239,7 +1289,8 @@ disabled, direction vertical|horizontal.
 Figma: radio-button-molecule (1387:222956), using radio-button-atom (210:113374)
 Props: children = label (omit for the bare atom), value, checked, name, disabled, onChange(value, event),
 state hover|pressed|focus (gallery only). Usually rendered by RadioGroup.
-`function Radio({ value, checked, defaultChecked, name, onChange, disabled, children, state, className, style, ...rest })`
+description (2.0.11, IF-15; Figma show-text-hint): a hint under the label (Body/M, text soft, aria-describedby). Label/M/medium label (IF-14).
+`function Radio({ value, checked, defaultChecked, name, onChange, disabled, description, children, state, className, style, onClick, ...rest })`
 
 ### RadioGroup
 **Tier:** Component
@@ -1257,7 +1308,10 @@ Figma: switch-molecule (88:22668), using switch-atom (88:23960)
 Props: children = label (omit for the bare atom), description (Figma "Show text"), size m (24px) | s (12px)
 ("l" accepted: the atom calls 24px "L"), checked / defaultChecked / onChange(checked, event), disabled,
 state hover|pressed|focus (gallery only). Renders a <button role="switch">.
-`function Switch({ size = 'm', checked, defaultChecked = false, onChange, disabled, children, description, state, className, style, id, ...rest })`
+loading (2.0.11, IF-16; Figma Usage "if it takes time, keep the switch in its new position and show the progress"): the screen sets it
+right after onChange; the knob stays in the new position and shows the loader, aria-busy is set and clicks are ignored until it is false.
+Inside IFS.Form busy it ignores clicks.
+`function Switch({ size = 'm', checked, defaultChecked = false, onChange, disabled, loading = false, children, description, state, className, style, id, onClick, ...rest })`
 
 ## layout
 
@@ -2318,10 +2372,11 @@ Figma: smart-search-organism (2145:3758) — the Cooper search bar (Figma placeh
 Props: type text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens),
 placeholder, value / defaultValue / onChange(value), onSubmit(value) on Enter or suggestion pick, onClear,
 suggestions (strings or {label,type,query}; shown in a search-modal while focused), suggestionsTitle, listening (voice: "…" state),
+recording (IF-11: the mic is on and words are arriving: keeps the listening look and a trailing "…" after the text; clear stays available; Figma 2145:4545),
 disabled, width (default 360, Figma), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
 state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageTop and ExploreHeader pass "/", rule 9.18).
 The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
-`function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })`
+`function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })`
 
 ### SearchModal
 **Tier:** Component
@@ -2357,10 +2412,27 @@ Column filter panel — single-select-list-molecule (153:62054) holding chips (8
 a custom period (DatePicker range), a search field (search-regular-organism) or a From/To range.
 Props: title ("Filter"), options [{ value, label }] (chips; "All" is added first and is on when nothing is selected),
 value [] / defaultValue / onChange(values), multiple (default true; false = presets, one at a time),
-period { value, onChange, placeholder } (custom period; combines with chips by AND), search { placeholder } (filters the chips),
-range { value: { from, to }, onChange, step, min, max, unit } (numeric columns: never combined with chips),
+period { value, onChange, placeholder } (custom period; combines with chips by AND; the range waits for Apply, rule 14.5), search { placeholder } (filters the chips),
+range { value: { from, to }, onChange, step, min, max, unit } (numeric columns: never combined with chips; deferred (SO-18): From / To collect as a draft,
+Reset goes back to the applied range, Apply (or Enter) calls range.onChange, closing discards the draft),
+resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls between the fixed header and footer, SO-20),
 onClearAll, inline (gallery), width (default 240).
-`function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = [], onChange, multiple = true, period, search, range, onClearAll, width = 240, inline = true, className, style })`
+`function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = [], onChange, multiple = true, period, search, range, resultCount, maxHeight = 400, onClearAll, width = 240, inline = true, className, style })`
+
+### FilterPanel
+**Tier:** Pattern helper
+───────────────────────────── Filter panel ─────────────────────────────
+Figma: Filter (Composition 15494:12716, anatomy 15494:12764, Usage 15494:12784, A11y 15494:12829): the filter surface for a
+map or a special table that needs filters beyond its columns (rule 14.5: tables filter with their column filters). Same list surface as ColumnFilter.
+kind "simple" (instant): options [{ value, label }], value [] / defaultValue / onChange(values), multiple (default true); "All" first, as ColumnFilter.
+kind "categories" (instant, SO-17): groups [{ id, label, options, multiple (default true: OR inside the group), defaultValue (single groups,
+  e.g. Sort by "Newest": the value the group returns to) }], value { [id]: values[] } / defaultValue / onChange(value). Groups combine as AND;
+  an active group (not at its default) gets its own ✕ ("Clear {label}"). The count adds the values picked in multi groups and 1 per changed single group.
+kind "fields" (deferred, SO-18): value (the applied filters, an object) / defaultValue / onChange(applied) on Apply; children(draft, set(id, value), errors)
+  draws the fields; validate(draft) → { [id]: message }: Apply stays enabled (rule 14.4), shows the errors and focuses the first; Reset goes back to
+  the applied filters (onReset), closing (unmounting) discards the draft. The count is the number of applied fields that hold a value.
+Common: title ("Filter"), resultCount (said with the filter count, SO-21), onClearAll, maxHeight (default 400, SO-20), width (default 280), inline.
+`function FilterPanel({ kind = 'simple', title = 'Filter', options = [], groups = [], multiple = true, value, defaultValue, onChange, children, validate, onReset, resultCount, onClearAll, maxHeight = 400, width = 280, inline = true, className, style })`
 
 ### CollaborationBadge
 **Tier:** Pattern helper
@@ -2678,7 +2750,7 @@ disabled, listPosition, listTitle ("Suggested", shown before typing), resultsTit
 emptyTitle / emptyText / suggestions (Figma "No results" state: heading, hint and suggestion chips that fill the query;
 emptyTitle defaults to No results for “<query>”, rule 8.51),
 filter(option, query), state. While loading and open, the list shows Figma's "Searching..." panel.
-`function Combobox({ options = [], value, defaultValue = null, onChange, defaultOpen = false, defaultQuery = null, size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, warning, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's', emptyTitle, emptyText = 'You might be looking for', suggestions = [], state, className, style, id, filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
+`function Combobox({ options = [], value, defaultValue = null, onChange, defaultOpen = false, defaultQuery = null, size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, warning, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's', emptyTitle, emptyText = 'You might be looking for', suggestions = [], optionsLoading, state, className, style, id, filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
 
 ### SegmentedControl
 **Tier:** Component
@@ -2687,7 +2759,8 @@ Figma: segmented-control-organism (1387:244501) built from segmented-control-ato
 Props: options = [{ value, label, iconLeft, iconRight, counter, disabled, state }] (strings allowed), value/defaultValue/onChange,
 size m (default; outer 40 / 36 / 32: segments at the control height plus a 2px track) | s (only in tight fixed-height bars such as the page and thin header, rule 14.15; outer 32 / 28 / 28: segments at the s height, 24 in Comfortable, decided Nov 26); fullWidth (stretches to its container; segments share the width equally). Arrow keys move the selection (radio group).
 iconOnly (2.0.6, D1): each option shows only its icon (o.icon or o.iconLeft, 16) in a square segment; o.label becomes the accessible name
-and the native tooltip. M size: the segments are squares 4 smaller than the control height inside the 2 track, so the control is --size-control-m outside.
+and its IFS.Tooltip (2.0.11, SO-2: was a native title). o.indicator (2.0.11, SO-1; Figma show-indicator) = the 6 px dot for new or updated
+content, warning|danger|success|info (true = info), as on Chip; o.indicatorLabel names it for screen readers ("New"). M size: the segments are squares 4 smaller than the control height inside the 2 track, so the control is --size-control-m outside.
 Every option needs a name: a visible label, or ariaLabel when it shows only an icon (a console warning says which, audit final H3).
 narrowSelect (audit final M10, decided Nov 26): with counts on any option, below 600 (content area, or the window outside AppShell) the
 same choice renders as a Select, "Label (count)", because the counted control doesn't fit; default on when an option has a counter.
@@ -2701,8 +2774,10 @@ a counted control has neither, because its narrow Select would have no name (aud
 Figma: chips (832:235895)
 Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),
 indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter), onRemove (makes the right icon a
-remove control, default system-close; Delete/Backspace also removes), disabled, state hover|pressed|focus.
-`function Chip({ children, selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove, disabled, state, className, onClick, onKeyDown, ...rest })`
+remove control, default system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
+kind selection (default: on or off, aria-pressed) | suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once": no on state, no
+aria-pressed, no ✕; it only calls onClick). Never mix the two kinds in one group.
+`function Chip({ children, kind = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest })`
 
 ### ChipRow
 **Tier:** Component
@@ -2722,6 +2797,8 @@ Figma: date-picker-molecule (3406:9510) with date-atom (1440:5201) cells
 Props: value/defaultValue/onChange (Date; with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month),
 today (Date), events ({ 'YYYY-MM-DD': ['danger','warning','info'] }), weekStartsOn (default: the user's locale, IFS.format.weekStart(); 0 = Sunday, 1 = Monday), min/max (Dates).
 Keyboard: arrows move a day/week, PageUp/PageDown change month, Home/End week start/end, Enter/Space select.
+Month and year view (2.0.11, SO-9; Figma anatomy item 1): the month title is a button that opens a grid of the 12 months with the year
+and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.
 `function Calendar({ value, defaultValue = null, onChange, range = false, month, defaultMonth, onMonthChange, today = new Date(), events = {}, weekStartsOn: weekStartProp, min, max, autoFocus, fill, className, ...rest })`
 
 ### DatePicker
@@ -2730,9 +2807,27 @@ DatePicker = select trigger (single-select-atom look) + Calendar popup (date-pic
 Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size m|l|xl, variant default|quiet (as Select; size="s" a deprecated alias), label (above at m / l, as Select), description, warning (as Select),
 placeholder (none by default: an empty DatePicker shows nothing, rule 8.46), required (* after the visible label + aria-required, rule 14.4),
 format(date) → string, range, clearable, iconLeft (default system-calendar-date; null hides it), showApply (Figma show-apply-button:
-picks stay a draft until the full-width Apply button commits them), applyLabel, error, disabled, listPosition down|up, state,
+picks stay a draft until the full-width Apply button commits them; 2.0.11, SO-10: on by default for a range, "nothing applies until people
+press Apply"; pass showApply={false} for the old commit on the second click), applyLabel, error, disabled, listPosition down|up, state,
 plus Calendar props (today, events, min, max).
-`function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder, format = d => IFS.format.date(d), range = false, clearable = true, iconLeft = 'system-calendar-date', showApply = false, applyLabel = 'Apply', error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
+typeable (2.0.11, SO-8; Figma "the date can always be typed"; default true, false on the quiet variant): the field is a text input; a typed
+date is read on Enter or when leaving the field (parse(text) → Date | null; default: the locale's numeric order, ISO, or a month name), the
+calendar moves to it while typing, and a date it can't read, or one outside min / max, shows the field error. A range is typed as two dates
+with "–" between them. Click or type: the calendar opens and focus stays in the field; ↓ (or Alt+↓) moves focus into the calendar.
+`function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder, format = d => IFS.format.date(d), parse = dpParse, range = false, clearable = true, typeable: typeableProp, iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply', error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
+
+### TimePicker
+**Tier:** Component
+Figma: Time picker (Composition 15497:12972, anatomy 15497:13020, Usage 15497:13040, A11y 15497:13085), 2.0.11 (SO-22).
+A typeable field (the select-family field shell, clock icon) whose list suggests round times; any valid time can be typed, a pick is never forced.
+Props: value "HH:mm" (24-hour, or null) / defaultValue / onChange(value), label ("Time"), placeholder, size m (default) | l | xl,
+step (minutes between suggestions, default 15: :00 :15 :30 :45), min / max ("HH:mm"), hour12 (default: as the locale writes times, rule 8.30),
+format(value) (default IFS.format.time; with hour12 set, the locale's time in that clock), clearable, error, warning, disabled, required, description, listPosition, aria-label.
+The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour list has no switch), then the suggestions narrowed by what is
+typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes, a / p switch the period.
+The accessible name adds the format (", hh:mm" or ", hh:mm AM or PM"); a time that cannot be read is explained under the field. Not for durations:
+use a NumberField with a unit.
+`function TimePicker({ value, defaultValue = null, onChange, label = 'Time', placeholder, size = 'm', step = 15, min, max, hour12: hour12Prop, format: formatProp, clearable = true, error, warning, disabled, required, description, listPosition = 'down', state, className, style, id, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
 
 ## states
 
@@ -2772,8 +2867,10 @@ Skeleton block — not a Figma component. Content States › Skeleton defines sk
 component that owns the async data (stat card, content card, table cells already have Figma Loading variants: use those).
 Use this only to compose a skeleton for an owning component that has no Loading variant.
 One skeleton look (L1, Nov 24): static shapes on the skeleton fill with a slow pulse (.ifs-sk); every Loading variant uses the same.
-Props: width, height, shape bar|circle|block. Always aria-hidden, never focusable, never contains text.
-`function Skeleton({ width = '100%', height = 16, shape = 'bar', className, style })`
+Props: width, height, shape bar|circle|block|field. Always aria-hidden, never focusable, never contains text.
+shape="field" (2.0.11, IF-19; Figma Form card "loading shows skeletons in place of the fields"): a label bar over a box at the field
+height; size l (default) | m picks the box height (--size-control-l / -m); width = the field width.
+`function Skeleton({ width = '100%', height = 16, shape = 'bar', size = 'l', className, style })`
 
 ### LoadingRegion
 **Tier:** Component
@@ -2849,7 +2946,12 @@ Nov 26): hoverable (the pointer can move from the trigger onto the bubble and re
 (--motion-duration-100, so the 4 px gap between trigger and bubble doesn't close it), and Esc closes it from anywhere while it is shown
 (a document listener; focus and pointer stay where they are). Closing itself is instant (no fade).
 open/onOpenChange to control. `inline` renders the bubble alone (gallery).
-`function Tooltip({ content, hotkey, color = 'black', type = 'bottom', arrow = 'center', delay = IFS.motionMs('--motion-duration-300', 300) /* M3: the pointer wait, the only delay */, open, defaultOpen, onOpenChange, inline, children, className })`
+Anchored mode (2.0.11, Figma spec check SC-1 / SC-2 / SC-7 / IF-4): pass `anchor` (an element, a ref or a function that returns the element)
+and no children: nothing is wrapped, and the bubble renders at the end of <body>, fixed to the anchor, so a scrolling or clipped parent
+(a select list, the tags in a field) never cuts it. It listens to the anchor's own hover (the same 300 wait and 100 grace, and the bubble is
+hoverable); `active` shows it at once while true (keyboard focus on a field, the keyboard-active option); `when(el)` is checked at show
+time (IFS.isTruncated for a cut-off value). Default side: under the anchor (type "top", arrow at the start), above it when there is no room.
+`function Tooltip(props)`
 
 ### Alert
 **Tier:** Component

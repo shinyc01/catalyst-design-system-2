@@ -197,6 +197,7 @@ system-edit-rename
 system-file
 system-filter
 system-filter-settings
+system-flame
 system-hamburger-menu
 system-heart
 system-home

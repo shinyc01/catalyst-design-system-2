@@ -1198,6 +1198,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <TextField size="m" style={W} label="Amount" iconLeft="system-star-favourite" iconRight="system-heart" suffix="USD" placeholder="0.00" />
     </Row>
     <Row label="error message"><TextField style={W} label="Email" defaultValue="not-an-email" error="Enter a valid email address" /></Row>
+    <Row label="clearable (IF-1) · two end icons (IF-2)">
+      <TextField style={W} label="Name" clearable defaultValue="Northgate feeder" />
+      <TextField size="l" style={W} label="Amount" iconRight={['system-star-favourite', 'system-heart']} placeholder="0.00" />
+    </Row>
   </> });
 ```
 
@@ -1274,6 +1278,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
       <Checkbox error="Confirm before you run the optimization">I confirm the scenario constraints are complete</Checkbox>
     </Row>
+      <Row label="description (IF-13)"><Checkbox description="Approvers get an email when it changes.">Notify approvers</Checkbox></Row>
   </> });
 ```
 
@@ -1300,6 +1305,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
       <Checkbox error="Confirm before you run the optimization">I confirm the scenario constraints are complete</Checkbox>
     </Row>
+      <Row label="description (IF-13)"><Checkbox description="Approvers get an email when it changes.">Notify approvers</Checkbox></Row>
   </> });
 ```
 
@@ -1367,6 +1373,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Switch size={z} description="Supporting text" style={{ width: 235 }}>label</Switch>
       </Row>
     ))}
+      <Row label="loading (IF-16)"><Switch loading>Sync with ERP</Switch><Switch loading defaultChecked>Sync with ERP</Switch></Row>
   </> });
 ```
 
@@ -2604,6 +2611,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
             <SmartSearch type={t} placeholder={ph} defaultValue="Strategy plan" />
             <SmartSearch type={t} placeholder={ph} state="pressed" defaultValue="Explain how our current pricing model impacts different customer segments" />
             <SmartSearch type={t} placeholder={ph} disabled />
+            {t === 'voice' && <SmartSearch type={t} placeholder={ph} recording defaultValue="Show the feeders" />}
             <SmartSearch type={t} placeholder={ph} state="focus" />
           </IFS.Stack>
         ))}
@@ -2659,7 +2667,32 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Cell title="chips + custom period (Horizon)" w={240}><ColumnFilter options={['Long', 'Mid', 'Short'].map(v => ({ value: v, label: v }))} value={hz} onChange={setHz} period={{ value: per, onChange: setPer }} /></Cell>
         <Cell title="presets + custom period (Modified)" w={240}><ColumnFilter multiple={false} options={[{ value: '7d', label: 'Last 7 days' }, { value: '30d', label: 'Last 30 days' }, { value: '90d', label: 'Last 90 days' }, { value: 'this-year', label: 'This year' }, { value: '2026', label: '2026' }]} value={mod} onChange={setMod} period={{ value: null, onChange: () => {} }} /></Cell>
         <Cell title="search + chips (Collaboration)" w={240}><ColumnFilter search={{ placeholder: 'Search by name or role', onFilter: () => {} }} options={['Replied', 'Input required', 'Review required', 'A. Singh', 'P. Nair'].map(v => ({ value: v, label: v }))} value={col} onChange={setCol} /></Cell>
-        <Cell title="range (Progress)" w={240}><ColumnFilter range={{ value: rng, onChange: setRng, min: 11, max: 89, step: 1 }} /></Cell>
+        <Cell title="range (Progress): Reset + Apply" w={240}><ColumnFilter range={{ value: rng, onChange: setRng, min: 11, max: 89, step: 1 }} /></Cell>
+      </IFS.Inline>
+    );
+  } });
+```
+
+### FilterPanel
+```jsx
+  IFS_GALLERY.push({ name: 'FilterPanel', figma: 'Filter (Composition 15494:12716 · anatomy 15494:12764 · Usage 15494:12784)', render: () => {
+    const [simple, setSimple] = React.useState(['Open']);
+    const [cat, setCat] = React.useState({ status: ['Open'] });
+    const [flt, setFlt] = React.useState({});
+    const chips = l => l.map(v => ({ value: v, label: v }));
+    return (
+      <IFS.Inline gap="600" align="start" wrap style={grid}>
+        <Cell title="simple (instant)" w={280}><IFS.FilterPanel options={chips(['Open', 'In review', 'Approved'])} value={simple} onChange={setSimple} /></Cell>
+        <Cell title="categories (instant)" w={280}><IFS.FilterPanel kind="categories" value={cat} onChange={setCat} groups={[
+          { id: 'status', label: 'Status', options: chips(['Open', 'In review', 'Approved']) },
+          { id: 'severity', label: 'Severity', options: chips(['Critical', 'High', 'Moderate', 'Low']) },
+          { id: 'sort', label: 'Sort by', multiple: false, defaultValue: 'Newest', options: chips(['Newest', 'Oldest', 'Highest risk']) }]} /></Cell>
+        <Cell title="fields (Reset + Apply)" w={280}><IFS.FilterPanel kind="fields" value={flt} onChange={setFlt}>
+          {(d, set) => <>
+            <IFS.Select label="Owner" options={['A. Singh', 'P. Nair', 'M. Rivera']} value={d.owner || null} onChange={v => set('owner', v)} />
+            <IFS.DatePicker label="Due date" value={d.due || null} onChange={v => set('due', v)} />
+          </>}
+        </IFS.FilterPanel></Cell>
       </IFS.Inline>
     );
   } });
@@ -2992,6 +3025,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Chip defaultSelected={sel} disabled iconLeft="system-star-favourite" iconRight="system-heart">{'{label}'}</Chip>
       <Chip defaultSelected={sel} state="focus" iconLeft="system-star-favourite" iconRight="system-heart">{'{label}'}</Chip>
     </Row>)}
+    <Row label="suggestion (2.0.11, SO-4)"><Chip kind="suggestion">Replacement</Chip><Chip kind="suggestion">Feeder</Chip></Row>
     <Row label="options">
       <Chip indicator="warning">Indicator</Chip>
       <Chip counter={3}>Counter</Chip>
@@ -3032,6 +3066,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="showApply" style={{ alignItems: 'flex-start', height: 380 }}>
       <div style={{ width: 240 }}><DatePicker label="Due date" defaultValue={new Date(2026, 1, 18)} defaultOpen state="open" showApply /></div>
     </Row>
+    <Row label="typed date that cannot be read (SO-8)"><div style={{ width: 240 }}><DatePicker label="Due date" error="Enter a date, for example Feb 18, 2026" /></div></Row>
+    <Row label="month view: click the title (SO-9)" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /></Row>
   </> });
 ```
 
@@ -3051,6 +3087,20 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="showApply" style={{ alignItems: 'flex-start', height: 380 }}>
       <div style={{ width: 240 }}><DatePicker label="Due date" defaultValue={new Date(2026, 1, 18)} defaultOpen state="open" showApply /></div>
     </Row>
+    <Row label="typed date that cannot be read (SO-8)"><div style={{ width: 240 }}><DatePicker label="Due date" error="Enter a date, for example Feb 18, 2026" /></div></Row>
+    <Row label="month view: click the title (SO-9)" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /></Row>
+  </> });
+```
+
+### TimePicker
+```jsx
+  IFS_GALLERY.push({ name: 'TimePicker', figma: 'Time picker (Composition 15497:12972 · anatomy 15497:13020)', render: () => <>
+    <Row label="default · applied · error" style={{ alignItems: 'flex-start' }}>
+      <div style={{ width: 240 }}><TimePicker label="Start time" /></div>
+      <div style={{ width: 240 }}><TimePicker label="Start time" defaultValue="09:30" /></div>
+      <div style={{ width: 240 }}><TimePicker label="Start time" error="Enter a time, for example 9:30 AM" /></div>
+    </Row>
+    <Row label="24-hour clock" style={{ alignItems: 'flex-start' }}><div style={{ width: 240 }}><TimePicker label="Start time" hour12={false} defaultValue="15:45" /></div></Row>
   </> });
 ```
 
