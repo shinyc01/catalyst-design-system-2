@@ -107,7 +107,7 @@ export default IFS_GALLERY;
         <Cell title="categories (instant)" w={280}><IFS.FilterPanel kind="categories" value={cat} onChange={setCat} groups={[
           { id: 'status', label: 'Status', options: chips(['Open', 'In review', 'Approved']) },
           { id: 'severity', label: 'Severity', options: chips(['Critical', 'High', 'Moderate', 'Low']) },
-          { id: 'sort', label: 'Sort by', multiple: false, defaultValue: 'Newest', options: chips(['Newest', 'Oldest', 'Highest risk']) }]} /></Cell>
+          { id: 'sort', label: 'Sort by', kind: 'sort', multiple: false, defaultValue: 'Newest', options: chips(['Newest', 'Oldest', 'Highest risk']) }]} /></Cell>
         <Cell title="fields (Reset + Apply)" w={280}><IFS.FilterPanel kind="fields" value={flt} onChange={setFlt}>
           {(d, set) => <>
             <IFS.Select label="Owner" options={['A. Singh', 'P. Nair', 'M. Rivera']} value={d.owner || null} onChange={v => set('owner', v)} />

@@ -240,8 +240,10 @@ const ptFilterEmpty = v => v == null || v === '' || (Array.isArray(v) && !v.leng
 // Reset goes back to the applied range, Apply (or Enter) calls range.onChange, closing discards the draft),
 // resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls between the fixed header and footer, SO-20),
 // onClearAll, inline (gallery), width (default 240).
+// One surface (SO-U5, owner Dec 8): ColumnFilter is FilterPanel's "column" kind (`FilterPanel kind="column"` takes these props); onMoreFilters adds a
+// "More filters" button at the end of the list that the screen uses to open its full FilterPanel (moreFiltersLabel to rename it).
 function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = [], onChange, multiple = true, period, search, range,
-  resultCount, maxHeight = 400, onClearAll, width = 240, inline = true, className, style }) {
+  resultCount, maxHeight = 400, onClearAll, onMoreFilters, moreFiltersLabel = 'More filters', width = 240, inline = true, className, style }) {
   const [sel, setSel] = usePtValue(value, defaultValue, onChange);
   const [q, setQ] = React.useState('');
   const cur = sel || [];
@@ -290,6 +292,7 @@ function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = []
             </div>
           </div>
         )}
+        {onMoreFilters && <IFS.Button type="ghost" size="s" iconLeft="system-filter-settings" className="ifs-column-filter__more" onClick={onMoreFilters}>{moreFiltersLabel}</IFS.Button>}
     </PtFilterSurface>
   );
 }
@@ -300,12 +303,15 @@ function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = []
 // kind "simple" (instant): options [{ value, label }], value [] / defaultValue / onChange(values), multiple (default true); "All" first, as ColumnFilter.
 // kind "categories" (instant, SO-17): groups [{ id, label, options, multiple (default true: OR inside the group), defaultValue (single groups,
 //   e.g. Sort by "Newest": the value the group returns to) }], value { [id]: values[] } / defaultValue / onChange(value). Groups combine as AND;
-//   an active group (not at its default) gets its own ✕ ("Clear {label}"). The count adds the values picked in multi groups and 1 per changed single group.
+//   an active group (not at its default) gets its own ✕ ("Clear {label}"). The count adds the values picked in multi groups and 1 per changed single group; sort groups never count (FP-2).
 // kind "fields" (deferred, SO-18): value (the applied filters, an object) / defaultValue / onChange(applied) on Apply; children(draft, set(id, value), errors)
 //   draws the fields; validate(draft) → { [id]: message }: Apply stays enabled (rule 14.4), shows the errors and focuses the first; Reset goes back to
 //   the applied filters (onReset), closing (unmounting) discards the draft. The count is the number of applied fields that hold a value.
+// kind "column" (SO-U5, owner Dec 8): the column filter (chips, custom period, search, From / To range): every ColumnFilter prop; IFS.ColumnFilter is this kind.
+// A group with kind "sort" (FP-2, owner Dec 8; e.g. Sort by) orders the results and never counts as a filter: the count adds filter values only.
 // Common: title ("Filter"), resultCount (said with the filter count, SO-21), onClearAll, maxHeight (default 400, SO-20), width (default 280), inline.
-function FilterPanel({ kind = 'simple', title = 'Filter', options = [], groups = [], multiple = true, value, defaultValue, onChange, children,
+function FilterPanel(props) { return props.kind === 'column' ? <ColumnFilter {...props} /> : <FilterPanelBase {...props} />; }
+function FilterPanelBase({ kind = 'simple', title = 'Filter', options = [], groups = [], multiple = true, value, defaultValue, onChange, children,
   validate, onReset, resultCount, onClearAll, maxHeight = 400, width = 280, inline = true, className, style }) {
   const empty = kind === 'simple' ? [] : {};
   const [val, setVal] = usePtValue(value, defaultValue !== undefined ? defaultValue : empty, onChange);
@@ -322,7 +328,7 @@ function FilterPanel({ kind = 'simple', title = 'Filter', options = [], groups =
   React.useEffect(() => { if (focusErr && IFS.focusFirstError) IFS.focusFirstError(bodyRef.current); }, [focusErr]);
   let count = 0;
   if (kind === 'simple') count = cur.length;
-  else if (kind === 'categories') groups.forEach(g => { if (gActive(g)) count += g.multiple === false ? 1 : gVal(g).length; });
+  else if (kind === 'categories') groups.forEach(g => { if (g.kind !== 'sort' && gActive(g)) count += g.multiple === false ? 1 : gVal(g).length; }); // FP-2: sort never counts
   else count = Object.keys(cur).filter(k => !ptFilterEmpty(cur[k])).length;
   usePtFilterSay(count, resultCount);
   const chip = (selected, onToggle, label, key) => <IFS.Chip key={key} selected={selected} onChange={onToggle}>{label}</IFS.Chip>;
