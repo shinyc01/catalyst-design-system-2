@@ -3036,7 +3036,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="options">
       <Chip indicator="warning">Indicator</Chip>
       <Chip counter={3}>Counter</Chip>
-      <Chip onRemove={() => {}}>Removable</Chip>
+      <Chip kind="input" onRemove={() => {}}>Input (removable)</Chip>
     </Row>
   </> });
 ```
@@ -3048,7 +3048,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     return <>
       <Row label="one line · +N opens the compact popover (each chip still removable) · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
         <div style={{ width: 480, display: 'flex', alignItems: 'center', gap: 'var(--space-200)' }}>
-          <ChipRow label="Map filters" style={{ flex: 1 }}>{chips.map(n => <Chip key={n} onRemove={() => setChips(chips.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
+          <ChipRow label="Map filters" style={{ flex: 1 }}>{chips.map(n => <Chip key={n} kind="input" onRemove={() => setChips(chips.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
           <IFS.Button type="ghost" size="s" onClick={() => setChips(FILTERS)}>Reset</IFS.Button>
         </div>
       </Row>
@@ -3391,10 +3391,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="controlled search (clearable)" top><SurfPopoverSearch /></Row>
     <Row label='size="s": compact, small pick lists (3-B, owner Dec 8) · with and without a title' top>
       <Popover inline size="s" title="More filters" count={4}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n => <IFS.Chip key={n} onRemove={() => {}}>{n}</IFS.Chip>)}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n => <IFS.Chip key={n} kind="input" onRemove={() => {}}>{n}</IFS.Chip>)}</div>
       </Popover>
       <Popover inline size="s" showClose={false}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review'].map(n => <IFS.Chip key={n} onRemove={() => {}}>{n}</IFS.Chip>)}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review'].map(n => <IFS.Chip key={n} kind="input" onRemove={() => {}}>{n}</IFS.Chip>)}</div>
       </Popover>
     </Row>
     <Live>

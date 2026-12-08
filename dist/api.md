@@ -2784,11 +2784,15 @@ a counted control has neither, because its narrow Select would have no name (aud
 **In handovers:** placed 634× (Value, Explore, Build) · usual: active no 80% · Select false 76%
 Figma: chips (832:235895)
 Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),
-indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter), onRemove (makes the right icon a
-remove control, default system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
-kind selection (default: on or off, aria-pressed) | suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once": no on state, no
-aria-pressed, no ✕; it only calls onClick). Never mix the two kinds in one group.
-`function Chip({ children, kind = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest })`
+indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter), onRemove (input chips: the ✕, default
+system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
+kind (C-3, owner Dec 8: chips that behave differently are told apart):
+  selection (default): a filter value that toggles on and off (aria-pressed);
+  input: a value someone chose (the Search scope chip, an applied filter): the selected fill plus the ✕ (Figma removable chip); it never
+    toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);
+  suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once"): no on state, no aria-pressed, no ✕; it only calls onClick.
+A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.
+`function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest })`
 
 ### ChipRow
 **Tier:** Component
@@ -2807,7 +2811,7 @@ moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's a
 Figma: date-picker-molecule (3406:9510) with date-atom (1440:5201) cells
 Props: value/defaultValue/onChange (Date; with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month),
 today (Date), events ({ 'YYYY-MM-DD': ['danger','warning','info'] }), weekStartsOn (default: the user's locale, IFS.format.weekStart(); 0 = Sunday, 1 = Monday), min/max (Dates).
-Keyboard: arrows move a day/week, PageUp/PageDown change month, Home/End week start/end, Enter/Space select.
+Keyboard: arrows move a day/week, PageUp/PageDown change month (Shift: a year), Home/End week start/end, Enter/Space select.
 Month and year view (2.0.11, SO-9; Figma anatomy item 1): the month title is a button that opens a grid of the 12 months with the year
 and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.
 Year grid (owner Dec 8, SO-9): in the month view the year title opens a grid of 12 years in the same panel (no popover on a popover);

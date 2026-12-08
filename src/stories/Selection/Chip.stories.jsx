@@ -9,7 +9,7 @@ export default {
   component: IFS["Chip"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** chips (832:235895)\n\n\nUse: A clickable token for one value. Selection chip = an applied filter value, removable with ✕. Suggestion chip = a fire-once next action or prompt, no ✕, no checked state. Group logic: rule 14.5.\n\nDon't: Read-only labels (→ badge).\n\n2.0.11: `kind=\"suggestion\"` (a one-shot pick: no pressed state, no ✕; SO-4); the ✕ is named \"Remove {label}\" (SO-5)." } },
+    docs: { description: { component: "**Figma:** chips (832:235895)\n\n\nUse: A clickable token for one value. Three kinds (C-3, owner Dec 8), never mixed in one group: **selection** (default) = a filter value that toggles on and off (`aria-pressed`); **input** (`kind=\"input\"`) = a value someone chose, such as the `Search` scope chip or an applied filter: the selected fill plus the ✕, it never toggles and has no `aria-pressed`, its only action is remove (the ✕, Delete or Backspace; `onRemove`; the ✕ is named \"Remove {label}\"); **suggestion** (`kind=\"suggestion\"`) = a next action or prompt that runs once, no ✕, no checked state. `onRemove` on a selection chip is deprecated (until 3.0): it warns once and behaves as input. `MultiSelect` keeps its own tags. Group logic: rule 14.5.\n\nDon't: Read-only labels (→ badge).\n\n2.0.11: `kind=\"suggestion\"` (a one-shot pick: no pressed state, no ✕; SO-4); the ✕ is named \"Remove {label}\" (SO-5)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=832-235895"},
     
   },
