@@ -58,7 +58,7 @@
 .ifs-select__trigger.is-disabled .ifs-select__tag{color:var(--color-text-disabled)}
 /* 3-D (owner Dec 8): the quiet Select takes the open fill while its list is open, the same as menu triggers (Dec 7: Dark white 20, Light muted
    purple 500 at 40); field Selects (M, L, XL) keep their brighter line instead */
-.ifs-select--quiet .ifs-select__trigger:is(.is-open,[data-state=open]) .ifs-select__field{background-color:var(--color-state-open-quiet)}
+.ifs-select--quiet .ifs-select__trigger:is(.is-open,[data-state=open]) .ifs-select__field{background-color:var(--color-state-control-open)}
 /* 2-A read-only (owner Dec 7): the quiet box, as every field (forms.css): no fill, no line, the soft outline, full-contrast value, no caret;
    still focusable (the ring stays). XL: on the outer trigger. */
 .ifs-select__trigger.is-readonly{cursor:default}
