@@ -2738,6 +2738,13 @@ disabled, readOnly (2-A, Dec 7: the quiet box, no caret, still focusable; also w
 Figma: multiple-select-organism (3273:33904) = multiple-select-atom (3200:7897) + multiple-select-list-molecule (3273:33695)
 Same props as Select; value is an array. 3-F (owner Dec 8): the tags stay inside the field; as many as fit (at most maxTags, default 5), then "+N"
 with the hidden names as its tooltip. The quiet variant shows "N selected". List stays open while picking.
+Selected on top (2.0.11, SC-16, owner Dec 8): the list opens with the picks first under "Selected" with the count (selectedTitle), then the rest
+(under listTitle, or after a divider; the options' own groups kept); the order is a snapshot on open, nothing moves while it is open.
+searchable (2.0.11, Figma multiple-combobox-organism 3375:17604, SC-14 to SC-17; owner Dec 8): a search input in the field. The tags show
+until you type; the query replaces them while typing and an empty query brings them back (the picks stay); ✕ clears the query first.
+The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (rule 14.26); Space or Enter toggles the active option and the list
+stays open; Backspace in an empty search removes the last pick (Undo snackbar); the result and picked counts are announced.
+listTitle defaults to "Suggested", resultsTitle "Results" while typing, emptyTitle, filter(option, query).
 `function MultiSelect(props) { return <SelectBase {...props} multi={true} />; }`
 
 ### Combobox

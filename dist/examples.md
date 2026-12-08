@@ -2988,6 +2988,10 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="open" style={{ alignItems: 'flex-start', height: 250 }}>
       <div style={{ width: 384 }}><MultiSelect size="l" defaultOpen label="Reviewers" listTitle="Suggested" options={OPTS} defaultValue={[2, 4]} /></div>
     </Row>
+    <Row label="searchable (SC-14 to SC-17)" style={{ alignItems: 'flex-start', height: 300 }}>
+      <div style={{ width: 340 }}><MultiSelect searchable label="Reviewers" options={OPTS} defaultValue={[2, 4]} /></div>
+      <div style={{ width: 340 }}><MultiSelect searchable label="Reviewers" options={OPTS} defaultValue={[1, 2, 3, 4, 5, 6, 7]} /></div>
+    </Row>
   </> });
 ```
 
