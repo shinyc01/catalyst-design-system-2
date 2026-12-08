@@ -103,7 +103,8 @@ function useQuiet(size, variant, name) {
 // Figma: single-select-atom (789:18085) / multiple-select-atom (3200:7897). Sizes m (32) | l (40) | xl (44, with label prefix); quiet (32, text-only, the variant).
 // required: the * marker after a visible label (xl prefix, quiet label text); the control itself carries aria-required (rule 14.4).
 // readOnly: the quiet box (2-A, owner Dec 7; selection.css), no caret; still focusable.
-function Trigger({ size, label, placeholder, filled, children, iconLeft, isOpen, loading, error, disabled, readOnly, clearable, onClear, state, triggerRef, valueTitle, input, required, ...rest }) {
+// showClear (2.0.11, SC-11): show ✕ even when nothing is picked (the Combobox with a typed query). flag: the picked option's country flag (SC-6).
+function Trigger({ size, label, placeholder, filled, children, iconLeft, isOpen, loading, error, disabled, readOnly, clearable, onClear, showClear, state, triggerRef, input, required, flag, ...rest }) {
   const mark = required ? <IFS.RequiredMark /> : null;
   const forcedOpen = state === 'open';
   return (
@@ -112,13 +113,14 @@ function Trigger({ size, label, placeholder, filled, children, iconLeft, isOpen,
       {size === 'xl' && label && <span className="ifs-select__label">{label}{mark}</span>}
       <span className="ifs-select__field">
         {iconLeft && <IFS.Icon name={iconLeft} size={12} className="ifs-select__icon" />}
+        {flag && filled && IFS.Flag && <IFS.Flag code={typeof flag === 'string' && !flag.includes('<') ? flag : undefined} flag={typeof flag === 'string' && flag.includes('<') ? flag : undefined} />}
         {input || (filled
-          ? (typeof children === 'string' ? <span className="ifs-select__value" title={valueTitle || children}>{children}</span> : children)
+          ? (typeof children === 'string' ? <span className="ifs-select__value">{children}</span> : children) /* SC-1: a cut-off value shows in IFS.Tooltip (SelectBase), not a native title */
           : <span className="ifs-select__value is-placeholder">{size === 'quiet' && label ? <>{label}{mark}</> : placeholder}</span>)}
         {loading
           ? <IFS.Icon name="system-loader" size={12} className="ifs-select__loader" />
           : <>
-            {clearable && filled && !disabled && (
+            {clearable && (filled || showClear) && !disabled && (
               <IFS.IconButton icon="system-close" type="ghost" size="s" label="Clear" tabIndex={-1} className="ifs-select__clear"
                 onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); onClear(); }} />)}
             <IFS.Icon name={isOpen || forcedOpen ? 'arrow-caret-up-filled' : 'arrow-caret-down-filled'} size={16} className="ifs-select__caret" /* 16 like other control icons (Nov 19, was 12) */ />
@@ -129,9 +131,20 @@ function Trigger({ size, label, placeholder, filled, children, iconLeft, isOpen,
 }
 
 // Figma: single-select-list-atom (153:61939) / multiple-select-list-atom (3273:32692) inside the list molecules.
-function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition, listSize, listTitle, listRef, empty }) {
+// 2.0.11 (Figma spec check): a cut-off option name shows in IFS.Tooltip on hover and on the keyboard-active option (SC-2; not hoverable, so it
+// never blocks the next row: the full name is also the option's accessible name); loadingRows = skeleton rows for options still loading (SC-5);
+// option slots (SC-6): flag (country code or flag SVG), suffix (suggest text, text soft), status (indicator dot warning|danger|success|info, with
+// statusLabel for screen readers), shortcut, iconRight.
+function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition, listSize, listTitle, listRef, empty, loadingRows = 0 }) {
+  const [tipIdx, setTipIdx] = useState(-1);
+  const tipTimer = useRef();
+  useEffect(() => () => clearTimeout(tipTimer.current), []);
+  const tipAt = tipIdx >= 0 ? tipIdx : active;
+  const tipOpt = tipAt >= 0 ? opts[tipAt] : null;
+  const labelEl = () => (listRef && listRef.current && tipAt >= 0 ? listRef.current.querySelector(`[data-index="${tipAt}"] .ifs-select__option-label`) : null);
+  const skRows = loadingRows === true ? 3 : Number(loadingRows) || 0;
   return (
-    <div ref={listRef} id={id} role="listbox" aria-multiselectable={multi || undefined}
+    <div ref={listRef} id={id} role="listbox" aria-multiselectable={multi || undefined} aria-busy={skRows > 0 || undefined}
       className={cx('ifs-select__list', `ifs-select__list--${listPosition}`, `ifs-select__list--${listSize}`)}
       onMouseDown={e => e.preventDefault()}>
       {listTitle && <div className="ifs-select__list-title" role="presentation">{listTitle}</div>}
@@ -143,22 +156,39 @@ function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition,
         return (
           <div key={o.action ? `a${i}` : String(o.value)} id={`${id}-${i}`} data-index={i} role="option" aria-selected={o.action ? undefined : sel} aria-disabled={o.disabled || undefined}
             className={cx('ifs-select__option', sel && 'is-selected', i === active && 'is-active', o.disabled && 'is-disabled', o.action && 'ifs-select__option--action', o.danger && 'is-danger', o.description && 'has-description')}
-            onClick={() => !o.disabled && onPick(o)}>
+            onClick={() => !o.disabled && onPick(o)}
+            onMouseEnter={() => { clearTimeout(tipTimer.current); tipTimer.current = setTimeout(() => setTipIdx(i), IFS.motionMs('--motion-duration-300', 300)); }}
+            onMouseLeave={() => { clearTimeout(tipTimer.current); setTipIdx(-1); }}>
             {multi && !o.action && <span className="ifs-select__check" aria-hidden="true">{sel && <IFS.Icon name="system-check" size={12} />}</span>}
             {o.icon && <IFS.Icon name={o.icon} size={listSize === 'l' ? 16 : 12} />}
+            {o.flag && IFS.Flag && <IFS.Flag code={!String(o.flag).includes('<') ? o.flag : undefined} flag={String(o.flag).includes('<') ? o.flag : undefined} />}
             {o.description
-              ? <span className="ifs-select__option-text"><span className="ifs-select__option-label" title={o.label}>{o.label}</span><span className="ifs-select__option-desc">{o.description}</span></span>
-              : <span className="ifs-select__option-label" title={o.label}>{o.label}</span>}
+              ? <span className="ifs-select__option-text"><span className="ifs-select__option-label">{o.label}</span><span className="ifs-select__option-desc">{o.description}</span></span>
+              : <span className="ifs-select__option-label">{o.label}</span>}
+            {o.suffix != null && <span className="ifs-select__option-suffix">{o.suffix}</span>}
+            {o.status && <span className={cx('ifs-chip__indicator', `ifs-chip__indicator--${o.status}`, 'ifs-select__option-status')} aria-hidden={o.statusLabel ? undefined : true}
+              role={o.statusLabel ? 'img' : undefined} aria-label={o.statusLabel} />}
+            {o.shortcut && <span className="ifs-select__option-shortcut">{o.shortcut}</span>}
+            {o.iconRight && <IFS.Icon name={o.iconRight} size={listSize === 'l' ? 16 : 12} className="ifs-select__option-end" />}
             {!multi && sel && <IFS.Icon name="system-check" size={12} className="ifs-select__option-check" />}
           </div>
         );
       })}
+      {Array.from({ length: skRows }, (_, k) => (
+        <div key={`sk${k}`} className="ifs-select__option ifs-select__option--loading" aria-hidden="true">
+          <IFS.Skeleton width={['70%', '55%', '80%'][k % 3]} height="0.75rem" />
+        </div>))}
+      {IFS.Tooltip && <IFS.Tooltip anchor={labelEl} listen={false} escape={false} content={tipOpt && tipOpt.label} active={!!tipOpt && !tipOpt.divider && tipOpt.title == null}
+        when={el => IFS.isTruncated(el)} className="ifs-tooltip--passive" />}
     </div>
   );
 }
 
 // Tags in the multiple-select trigger (badge-atom Color=White, Size=M (24)): as many as fit (max `max`), then "+N".
-function Tags({ items, max }) {
+// 2.0.11 (SC-7): "+N" shows the hidden names in IFS.Tooltip, one per line, on hover and while the field has keyboard focus (`active`);
+// the field stays the only tab stop (rule 9.7).
+function Tags({ items, max, active }) {
+  const plusRef = useRef(null);
   const boxRef = useRef(null), measRef = useRef(null);
   const [fit, setFit] = useState(Math.min(max, items.length));
   const key = items.map(o => o.label).join('\u0000');
@@ -181,8 +211,9 @@ function Tags({ items, max }) {
   const shown = items.slice(0, fit), rest = items.slice(fit);
   return (
     <span className="ifs-select__tags" ref={boxRef}>
-      {shown.map(o => <span key={String(o.value)} className="ifs-select__tag" title={o.label}>{o.label}</span>)}
-      {rest.length > 0 && <span className="ifs-select__tag" title={rest.map(o => o.label).join('\n')}>+{rest.length}</span>}
+      {shown.map(o => <span key={String(o.value)} className="ifs-select__tag">{o.label}</span>)}
+      {rest.length > 0 && <span ref={plusRef} className="ifs-select__tag">+{rest.length}</span>}
+      {rest.length > 0 && IFS.Tooltip && <IFS.Tooltip anchor={plusRef} active={active} content={<span className="ifs-tooltip__lines">{rest.map(o => <span key={String(o.value)}>{o.label}</span>)}</span>} />}
       <span className="ifs-select__tags-measure" ref={measRef} aria-hidden="true">
         {items.slice(0, max).map(o => <span key={String(o.value)} className="ifs-select__tag">{o.label}</span>)}
         <span className="ifs-select__tag">+{items.length}</span>
@@ -213,8 +244,10 @@ function scrollActive(listRef, active) {
 // Base for Select and MultiSelect.
 function SelectBase({ multi, options = [], value, defaultValue, onChange, open, defaultOpen = false, onOpenChange,
   size: sizeProp = 'm', variant, label, placeholder, iconLeft, clearable = true, loading, error, warning, disabled, readOnly, required, maxTags = 5,
-  listPosition = 'down', listTitle, listSize = 's', state, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
+  listPosition = 'down', listTitle, listSize = 's', optionsLoading, state, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy,
+  onFocus, onBlur, ...rest }) {
   const { quiet, sz: size } = useQuiet(sizeProp, variant, multi ? 'MultiSelect' : 'Select');
+  const [kbd, setKbd] = useState(false); // keyboard focus on the field: shows the value / "+N" / "N selected" tooltip (SC-1, SC-7, SC-8)
   const opts = useMemo(() => groupDividers(options.map(norm)), [options]);
   const [val, setVal] = useControlled(value, defaultValue !== undefined ? defaultValue : (multi ? [] : null), onChange);
   const values = multi ? (val || []) : (val == null ? [] : [val]);
@@ -226,12 +259,22 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   useOutside(dd.isOpen, [rootRef, floatRef], () => dd.setOpen(false));
   scrollActive(listRef, dd.active);
 
+  // SC-10 (4.1.2, 4.1.3): a multi-select announces its count after each toggle ("3 selected"), once the toggling pauses
+  const countTimer = useRef();
+  useEffect(() => () => clearTimeout(countTimer.current), []);
+  const sayCount = n => { clearTimeout(countTimer.current); countTimer.current = setTimeout(() => IFS.announce && IFS.announce(IFS.format.plural(n, { one: '# selected', other: '# selected' })), 400); };
   const pick = o => {
     if (o.action) { dd.setOpen(false); if (o.onClick) o.onClick(o); return; }
-    if (multi) setVal(isSelected(o) ? values.filter(v => v !== o.value) : [...values, o.value], o);
+    if (multi) { const next = isSelected(o) ? values.filter(v => v !== o.value) : [...values, o.value]; setVal(next, o); sayCount(next.length); }
     else { setVal(o.value, o); dd.setOpen(false); }
   };
-  const clear = () => setVal(multi ? [] : null);
+  // SC-9: ✕ or Delete clears every value at once; when that removes 2 or more, an Undo snackbar brings them back (rule 14.12)
+  const clear = () => {
+    const prev = values;
+    setVal(multi ? [] : null);
+    if (multi && prev.length >= 2 && IFS.toast) IFS.toast({ title: IFS.format.plural(prev.length, { one: '# value cleared', other: '# values cleared' }),
+      secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setVal(prev) } });
+  };
   const onKeyDown = e => {
     if (disabled || readOnly) return;
     const k = e.key;
@@ -246,10 +289,16 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   const selOpts = opts.filter(o => !o.action && !o.divider && isSelected(o));
   const filled = selOpts.length > 0;
   let content = null;
-  if (filled && multi && quiet) content = <span className="ifs-select__value is-count">{selOpts.length} selected</span>;
+  const countRef = useRef(null);
+  const tipOn = kbd && !dd.isOpen;
+  if (filled && multi && quiet) content = <>
+    <span ref={countRef} className="ifs-select__value is-count">{selOpts.length} selected</span>
+    {IFS.Tooltip && <IFS.Tooltip anchor={countRef} active={tipOn} content={<span className="ifs-tooltip__lines">{selOpts.map(o => <span key={String(o.value)}>{o.label}</span>)}</span>} />}
+  </>;
   else if (filled && multi)
-    content = <Tags items={selOpts} max={maxTags} />;
+    content = <Tags items={selOpts} max={maxTags} active={tipOn} />;
   else if (filled) content = selOpts[0].label;
+  const valueEl = () => trigRef.current && trigRef.current.querySelector('.ifs-select__value');
 
   const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: multi ? 'MultiSelect' : 'Select', focus: () => trigRef.current && trigRef.current.focus() });
   return fld.wrap(
@@ -259,12 +308,16 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
         clearable={clearable && !readOnly} onClear={clear} state={state} triggerRef={trigRef}
         role="combobox" aria-haspopup="listbox" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined} aria-invalid={error ? true : undefined} aria-required={required || undefined} aria-readonly={readOnly || undefined}
         {...fld.aria} aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
+        flag={!multi && filled ? selOpts[0].flag : undefined}
+        onFocus={e => { setKbd(!!(e.currentTarget.matches && e.currentTarget.matches(':focus-visible'))); onFocus && onFocus(e); }}
+        onBlur={e => { setKbd(false); onBlur && onBlur(e); }}
         onClick={() => { if (!disabled && !readOnly) dd.isOpen ? dd.setOpen(false) : dd.open(); }} onKeyDown={onKeyDown} {...rest}>
         {content}
       </Trigger>
-      {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition}>
+      {!multi && filled && IFS.Tooltip && <IFS.Tooltip anchor={trigRef} active={tipOn} content={selOpts[0].label} when={() => IFS.isTruncated(valueEl())} />}
+      {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} flip /* SC-3: opens above when there is no room below */>
         <OptionList id={listId} opts={opts} isSelected={isSelected} active={dd.active} onPick={pick} multi={multi}
-          listPosition={listPosition} listSize={listSize} listTitle={listTitle} listRef={listRef} />
+          listPosition={listPosition} listSize={listSize} listTitle={listTitle} listRef={listRef} loadingRows={optionsLoading} />
       </Floating>}
     </div>
   );
@@ -297,7 +350,7 @@ function MultiSelect(props) { return <SelectBase {...props} multi={true} />; }
 // filter(option, query), state. While loading and open, the list shows Figma's "Searching..." panel.
 function Combobox({ options = [], value, defaultValue = null, onChange, defaultOpen = false, defaultQuery = null, size = 'm', label, placeholder, iconLeft, clearable = true,
   loading, error, warning, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's',
-  emptyTitle, emptyText = 'You might be looking for', suggestions = [], state, className, style, id,
+  emptyTitle, emptyText = 'You might be looking for', suggestions = [], optionsLoading, state, className, style, id,
   filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
   const all = useMemo(() => groupDividers(options.map(norm)), [options]);
   const [val, setVal] = useControlled(value, defaultValue, onChange);
@@ -305,7 +358,14 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
   const [query, setQuery] = useState(defaultQuery); // null = not typing, show the selected label
   const opts = query ? all.filter(o => !o.divider && o.title == null && filter(o, query)) : all; // typing drops group titles and dividers
   const listId = useUid('ifs-combo-list');
-  const rootRef = useRef(null), listRef = useRef(null), inputRef = useRef(null), floatRef = useRef(null);
+  const rootRef = useRef(null), listRef = useRef(null), inputRef = useRef(null), floatRef = useRef(null), trigRef = useRef(null);
+  // SC-12 (4.1.3): the number of results is announced once typing pauses (the no-results panel is its own status); rule 9.19
+  const nResults = query ? opts.filter(o => !o.divider && o.title == null && !o.action).length : null;
+  useEffect(() => {
+    if (!query || loading || !nResults) return undefined;
+    const t = setTimeout(() => IFS.announce && IFS.announce(IFS.format.plural(nResults, { one: '# result', other: '# results' })), 500);
+    return () => clearTimeout(t);
+  }, [query, nResults, loading]);
   const dd = useDropdown({ disabled, opts, defaultOpen,
     firstIndex: () => { const i = opts.findIndex(o => o.value === val && !o.disabled); return i >= 0 ? i : opts.findIndex(o => !o.disabled); } });
   const close = () => { dd.setOpen(false); setQuery(null); };
@@ -323,23 +383,26 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
   const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: 'Combobox', focus: () => inputRef.current && inputRef.current.focus() });
   return fld.wrap(
     <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-combobox', fld.rootClass)} style={fld.rootStyle}>
-      <Trigger size={size} label={label} filled={!!selected} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error}
-        disabled={disabled} required={required} clearable={clearable} state={state} onClear={() => { setVal(null); setQuery(null); }}
+      <Trigger size={size} label={label} filled={!!selected} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error} triggerRef={trigRef}
+        disabled={disabled} required={required} clearable={clearable} state={state} showClear={!!query /* SC-11: ✕ also clears a typed query */}
+        onClear={() => { if (query) { setQuery(''); dd.setActive(-1); inputRef.current && inputRef.current.focus(); } else { setVal(null); setQuery(null); } }}
         onClick={() => { if (!disabled) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(); } }}
         input={<input ref={inputRef} className="ifs-select__input" value={text} placeholder={placeholder} disabled={disabled}
           role="combobox" aria-autocomplete="list" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined /* audit final L7: only while the list (or its Searching… status) is in the page */} {...fld.aria} aria-required={required || undefined}
           aria-invalid={error ? true : undefined} aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
           onChange={e => { setQuery(e.target.value); dd.setOpen(true); dd.setActive(-1); }}
           onKeyDown={onKeyDown} {...rest} />} />
-      {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition}>{loading
+      {selected && query == null && IFS.Tooltip && <IFS.Tooltip anchor={trigRef} content={selected.label}
+        when={() => inputRef.current && document.activeElement !== inputRef.current && IFS.isTruncated(inputRef.current) /* SC-13: a cut-off value, when not typing */} />}
+      {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} flip /* SC-3 */>{loading
         ? <div id={listId} className={cx('ifs-select__list', `ifs-select__list--${listPosition}`)} role="status"><div className="ifs-select__searching">Searching…</div></div>
         : <OptionList id={listId} opts={opts} isSelected={o => o.value === val} active={dd.active} onPick={pick}
-          listPosition={listPosition} listSize={listSize} listTitle={opts.length ? (query ? resultsTitle : listTitle) : null} listRef={listRef}
+          listPosition={listPosition} listSize={listSize} listTitle={opts.length ? (query ? resultsTitle : listTitle) : null} listRef={listRef} loadingRows={optionsLoading}
           empty={<div className="ifs-select__empty-state" role="status">
             <div className="ifs-select__empty-title">{emptyTitle || (query ? `No results for “${query}”` : 'No matches')}</div>
             {suggestions.length > 0 && <div className="ifs-select__empty-body">
               <div className="ifs-select__empty-text">{emptyText}</div>
-              <div className="ifs-select__empty-chips">{suggestions.map(t => <Chip key={t} tabIndex={-1} onClick={e => { e.preventDefault(); setQuery(t); dd.setActive(-1); }}>{t}</Chip>)}</div>
+              <div className="ifs-select__empty-chips">{suggestions.map(t => <Chip key={t} kind="suggestion" tabIndex={-1} onClick={e => { e.preventDefault(); setQuery(t); dd.setActive(-1); }}>{t}</Chip>)}</div>
             </div>}
           </div>} />}</Floating>}
     </div>
@@ -350,7 +413,8 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
 // Props: options = [{ value, label, iconLeft, iconRight, counter, disabled, state }] (strings allowed), value/defaultValue/onChange,
 // size m (default; outer 40 / 36 / 32: segments at the control height plus a 2px track) | s (only in tight fixed-height bars such as the page and thin header, rule 14.15; outer 32 / 28 / 28: segments at the s height, 24 in Comfortable, decided Nov 26); fullWidth (stretches to its container; segments share the width equally). Arrow keys move the selection (radio group).
 // iconOnly (2.0.6, D1): each option shows only its icon (o.icon or o.iconLeft, 16) in a square segment; o.label becomes the accessible name
-// and the native tooltip. M size: the segments are squares 4 smaller than the control height inside the 2 track, so the control is --size-control-m outside.
+// and its IFS.Tooltip (2.0.11, SO-2: was a native title). o.indicator (2.0.11, SO-1; Figma show-indicator) = the 6 px dot for new or updated
+// content, warning|danger|success|info (true = info), as on Chip; o.indicatorLabel names it for screen readers ("New"). M size: the segments are squares 4 smaller than the control height inside the 2 track, so the control is --size-control-m outside.
 // Every option needs a name: a visible label, or ariaLabel when it shows only an icon (a console warning says which, audit final H3).
 // narrowSelect (audit final M10, decided Nov 26): with counts on any option, below 600 (content area, or the window outside AppShell) the
 // same choice renders as a Select, "Label (count)", because the counted control doesn't fit; default on when an option has a counter.
@@ -387,7 +451,6 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
         return (
           <button key={String(o.value)} ref={el => (refs.current[i] = el)} type="button" role="radio" aria-checked={sel}
             tabIndex={sel ? 0 : -1} disabled={o.disabled} data-state={o.state} aria-label={iconOnly ? (o.ariaLabel || o.label) : o.label == null ? o.ariaLabel : undefined}
-            title={iconOnly ? (o.ariaLabel || o.label) : undefined}
             className={cx('ifs-segmented__item', sel && 'is-selected')}
             onClick={() => setVal(o.value, o)} onKeyDown={e => onKeyDown(e, i)}>
             {iconOnly ? <IFS.Icon name={o.icon || o.iconLeft} size={16} /> : <>
@@ -396,6 +459,9 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
             {o.iconRight && <IFS.Icon name={o.iconRight} size={12} />}
             {o.counter != null && <span className="ifs-selection-counter">{o.counter}</span>}
             </>}
+            {o.indicator && <span className={cx('ifs-chip__indicator', `ifs-chip__indicator--${o.indicator === true ? 'info' : o.indicator}`, 'ifs-segmented__indicator')}
+              aria-hidden={o.indicatorLabel ? undefined : true}>{o.indicatorLabel && <span className="ifs-sr-only">{o.indicatorLabel}</span>}</span>}
+            {iconOnly && IFS.Tooltip && <IFS.Tooltip anchor={() => refs.current[i]} type="bottom" arrow="center" content={o.ariaLabel || o.label} />}
           </button>
         );
       })}
@@ -415,20 +481,30 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
 // Figma: chips (832:235895)
 // Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),
 // indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter), onRemove (makes the right icon a
-// remove control, default system-close; Delete/Backspace also removes), disabled, state hover|pressed|focus.
-function Chip({ children, selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove, disabled, state, className, onClick, onKeyDown, ...rest }) {
-  const [sel, setSel] = useControlled(selected, defaultSelected, onChange);
+// remove control, default system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
+// kind selection (default: on or off, aria-pressed) | suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once": no on state, no
+// aria-pressed, no ✕; it only calls onClick). Never mix the two kinds in one group.
+let chipWarnedRemove = false;
+function Chip({ children, kind = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest }) {
+  const suggestion = kind === 'suggestion';
+  const onRemove = suggestion ? undefined : onRemoveProp;
+  useEffect(() => {
+    if (suggestion && onRemoveProp && !chipWarnedRemove && typeof console !== 'undefined') { chipWarnedRemove = true; console.warn('IFS.Chip: a suggestion chip has no ✕ (it runs once); onRemove is ignored.'); }
+  }, []);
+  const [selRaw, setSel] = useControlled(selected, defaultSelected, onChange);
+  const sel = suggestion ? false : selRaw;
   const rightIcon = iconRight || (onRemove ? 'system-close' : null);
+  const name = typeof children === 'string' || typeof children === 'number' ? String(children) : rest['aria-label'];
   return (
-    <button type="button" aria-pressed={sel} disabled={disabled} data-state={state} className={cx('ifs-chip', sel && 'is-selected', className)}
-      onClick={e => { onClick && onClick(e); if (!e.defaultPrevented) setSel(!sel); }}
+    <button type="button" aria-pressed={suggestion ? undefined : sel} disabled={disabled} data-state={state} className={cx('ifs-chip', sel && 'is-selected', suggestion && 'ifs-chip--suggestion', className)}
+      onClick={e => { onClick && onClick(e); if (!e.defaultPrevented && !suggestion) setSel(!sel); }}
       onKeyDown={e => { onKeyDown && onKeyDown(e); if (onRemove && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); onRemove(); } }} {...rest}>
       {indicator && <span className={cx('ifs-chip__indicator', `ifs-chip__indicator--${indicator}`)} />}
       {iconLeft && <IFS.Icon name={iconLeft} size={12} />}
       {children != null && <span>{children}</span>}
       {counter != null && <span className="ifs-selection-counter">{counter}</span>}
       {rightIcon && (onRemove
-        ? <span className="ifs-chip__remove" role="button" aria-label="Remove" onClick={e => { e.stopPropagation(); e.preventDefault(); if (!disabled) onRemove(); }}><IFS.Icon name={rightIcon} size={12} /></span>
+        ? <span className="ifs-chip__remove" role="button" aria-label={name ? `Remove ${name}` : 'Remove'} onClick={e => { e.stopPropagation(); e.preventDefault(); if (!disabled) onRemove(); }}><IFS.Icon name={rightIcon} size={12} /></span>
         : <IFS.Icon name={rightIcon} size={12} />)}
     </button>
   );
@@ -489,6 +565,8 @@ const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 // Props: value/defaultValue/onChange (Date; with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month),
 // today (Date), events ({ 'YYYY-MM-DD': ['danger','warning','info'] }), weekStartsOn (default: the user's locale, IFS.format.weekStart(); 0 = Sunday, 1 = Monday), min/max (Dates).
 // Keyboard: arrows move a day/week, PageUp/PageDown change month, Home/End week start/end, Enter/Space select.
+// Month and year view (2.0.11, SO-9; Figma anatomy item 1): the month title is a button that opens a grid of the 12 months with the year
+// and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.
 function Calendar({ value, defaultValue = null, onChange, range = false, month, defaultMonth, onMonthChange, today = new Date(),
   events = {}, weekStartsOn: weekStartProp, min, max, autoFocus, fill, className, ...rest }) {
   const weekStartsOn = weekStartProp != null ? weekStartProp : IFS.format.weekStart();
@@ -497,12 +575,15 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
   const [view, setView] = useControlled(month, defaultMonth || new Date(anchor.getFullYear(), anchor.getMonth(), 1), onMonthChange);
   const vy = view.getFullYear(), vm = view.getMonth();
   const [focusDate, setFocusDate] = useState(startOfDay(anchor));
+  const [mode, setMode] = useState('days'); // 'days' | 'months' (SO-9)
+  const [year, setYear] = useState(vy);
+  const [focusMonth, setFocusMonth] = useState(vm);
   const kbd = useRef(!!autoFocus);
-  const gridRef = useRef(null);
+  const gridRef = useRef(null), titleRef = useRef(null);
   useEffect(() => {
     if (!kbd.current || !gridRef.current) return;
     const el = gridRef.current.querySelector('[tabindex="0"]');
-    if (el) el.focus();
+    if (el && document.activeElement !== el) el.focus();
   });
   const first = new Date(vy, vm, 1);
   const offset = (first.getDay() - weekStartsOn + 7) % 7;
@@ -538,15 +619,60 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
   const s = range ? val && val.start : val, en = range ? val && val.end : null;
   const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const title = IFS.format.date(first, { style: 'monthLong' });
+  const locale = (IFS.format.configure && IFS.format.configure().locale) || 'en-US';
+  const monthName = (m, style = 'short') => new Intl.DateTimeFormat(locale, { month: style }).format(new Date(2000, m, 1));
+  const openMonths = () => { setYear(vy); setFocusMonth(vm); setMode('months'); };
+  const pickMonth = (y, m, byKey) => { setView(new Date(y, m, 1)); setFocusDate(new Date(y, m, Math.min(focusDate.getDate(), new Date(y, m + 1, 0).getDate()))); setMode('days'); kbd.current = !!byKey; if (!byKey) setTimeout(() => titleRef.current && titleRef.current.focus(), 0); };
+  const monthOut = (y, m) => (min && new Date(y, m + 1, 0) < startOfDay(min)) || (max && new Date(y, m, 1) > startOfDay(max));
+  const onMonthsKey = e => {
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+    const map = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, ArrowUp: -3, ArrowDown: 3 };
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setMode('days'); kbd.current = false; titleRef.current && titleRef.current.focus(); return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!monthOut(year, focusMonth)) pickMonth(year, focusMonth, true); return; }
+    let m = null, y = year;
+    if (map[e.key] != null) m = focusMonth + map[e.key];
+    else if (e.key === 'PageUp' || e.key === 'PageDown') { y = year + (e.key === 'PageUp' ? -1 : 1); m = focusMonth; }
+    else if (e.key === 'Home') m = 0; else if (e.key === 'End') m = 11;
+    if (m == null) return;
+    e.preventDefault(); kbd.current = true;
+    if (m < 0) { y -= 1; m += 12; } else if (m > 11) { y += 1; m -= 12; }
+    setYear(y); setFocusMonth(m);
+  };
+  const months = mode === 'months';
+  const said = months ? String(year) : title;
   return (
-    <div className={cx('ifs-calendar', fill && 'ifs-calendar--fill', className)} {...rest}>
+    <div className={cx('ifs-calendar', fill && 'ifs-calendar--fill', months && 'ifs-calendar--months', className)} {...rest}>
       <div className="ifs-calendar__head">
-        <span className="ifs-calendar__title" aria-live="polite">{title}<IFS.Icon name="arrow-caret-down-filled" size={16} /></span>
+        <button ref={titleRef} type="button" className="ifs-calendar__title" aria-expanded={months}
+          aria-label={months ? `${year}, choose a month` : `${title}, choose a month and year`}
+          onClick={() => (months ? (setMode('days'), kbd.current = false) : openMonths())}>
+          {months ? year : title}<IFS.Icon name={months ? 'arrow-caret-up-filled' : 'arrow-caret-down-filled'} size={16} />
+        </button>
+        <span className="ifs-sr-only" aria-live="polite">{said}</span>
         <span className="ifs-calendar__nav">
-          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-left" label="Previous month" onClick={() => goMonth(-1)} />
-          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-right" label="Next month" onClick={() => goMonth(1)} />
+          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-left" label={months ? 'Previous year' : 'Previous month'} onClick={() => (months ? setYear(year - 1) : goMonth(-1))} />
+          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-right" label={months ? 'Next year' : 'Next month'} onClick={() => (months ? setYear(year + 1) : goMonth(1))} />
         </span>
       </div>
+      {months ? (
+        <div className="ifs-calendar__months" role="grid" aria-label={String(year)} ref={gridRef} onKeyDown={onMonthsKey} onBlur={() => (kbd.current = false)}>
+          {[0, 1, 2, 3].map(r => (
+            <div className="ifs-calendar__month-row" role="row" key={r}>
+              {[0, 1, 2].map(c => {
+                const m = r * 3 + c;
+                const picked = s && s.getFullYear() === year && s.getMonth() === m;
+                const isToday = today.getFullYear() === year && today.getMonth() === m;
+                return (
+                  <button key={m} type="button" role="gridcell" tabIndex={m === focusMonth ? 0 : -1} disabled={monthOut(year, m)}
+                    aria-selected={picked || undefined} aria-current={isToday ? 'date' : undefined} aria-label={`${monthName(m, 'long')} ${year}`}
+                    className={cx('ifs-calendar__date', 'ifs-calendar__month', year === vy && m === vm && 'is-selected', isToday && 'is-today', picked && 'is-endpoint')}
+                    onClick={() => pickMonth(year, m, false)} onFocus={() => setFocusMonth(m)}>{monthName(m)}</button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      ) : (
       <div className="ifs-calendar__body" role="grid" aria-label={title} ref={gridRef} onKeyDown={onKeyDown} onBlur={() => (kbd.current = false)}>
         <div className="ifs-calendar__row" role="row">
           {IFS.format.weekdays({ weekStartsOn }).map((d, i) => <IFS.Weekday key={i} className="ifs-calendar__weekday">{d}</IFS.Weekday>)}
@@ -572,7 +698,7 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
             })}
           </div>
         ))}
-      </div>
+      </div>)}
     </div>
   );
 }
@@ -581,44 +707,132 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
 // Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size m|l|xl, variant default|quiet (as Select; size="s" a deprecated alias), label (above at m / l, as Select), description, warning (as Select),
 // placeholder (none by default: an empty DatePicker shows nothing, rule 8.46), required (* after the visible label + aria-required, rule 14.4),
 // format(date) → string, range, clearable, iconLeft (default system-calendar-date; null hides it), showApply (Figma show-apply-button:
-// picks stay a draft until the full-width Apply button commits them), applyLabel, error, disabled, listPosition down|up, state,
+// picks stay a draft until the full-width Apply button commits them; 2.0.11, SO-10: on by default for a range, "nothing applies until people
+// press Apply"; pass showApply={false} for the old commit on the second click), applyLabel, error, disabled, listPosition down|up, state,
 // plus Calendar props (today, events, min, max).
+// typeable (2.0.11, SO-8; Figma "the date can always be typed"; default true, false on the quiet variant): the field is a text input; a typed
+// date is read on Enter or when leaving the field (parse(text) → Date | null; default: the locale's numeric order, ISO, or a month name), the
+// calendar moves to it while typing, and a date it can't read, or one outside min / max, shows the field error. A range is typed as two dates
+// with "–" between them. Click or type: the calendar opens and focus stays in the field; ↓ (or Alt+↓) moves focus into the calendar.
+function dpParse(str) {
+  const t = String(str).trim(); if (!t) return null;
+  const ok = (y, m, d) => { const x = new Date(y, m, d); return x.getFullYear() === y && x.getMonth() === m && x.getDate() === d ? x : null; };
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) return ok(+m[1], +m[2] - 1, +m[3]);
+  m = t.match(/^(\d{1,4})[/.\-\s](\d{1,2})[/.\-\s](\d{1,4})$/);
+  if (m) {
+    const locale = (IFS.format.configure && IFS.format.configure().locale) || 'en-US';
+    const order = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(2026, 10, 25))
+      .filter(p => p.type === 'year' || p.type === 'month' || p.type === 'day').map(p => p.type);
+    const v = {}; order.forEach((k, i) => { v[k] = +m[i + 1]; });
+    if (v.year < 100) v.year += 2000;
+    return ok(v.year, v.month - 1, v.day);
+  }
+  const n = Date.parse(t);
+  if (Number.isNaN(n)) return null;
+  const d = new Date(n);
+  return startOfDay(d);
+}
 function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder,
-  format = d => IFS.format.date(d), range = false, clearable = true,
-  iconLeft = 'system-calendar-date', showApply = false, applyLabel = 'Apply',
+  format = d => IFS.format.date(d), parse = dpParse, range = false, clearable = true, typeable: typeableProp,
+  iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply',
   error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
   const { sz: size } = useQuiet(sizeProp, variant, 'DatePicker');
+  const showApply = showApplyProp != null ? !!showApplyProp : !!range; // SO-10
+  const typeable = typeableProp != null ? !!typeableProp : size !== 'quiet'; // SO-8
   const [val, setVal] = useControlled(value, defaultValue, onChange);
   const [isOpen, setOpenRaw] = useControlled(open, defaultOpen, onOpenChange);
   const [draft, setDraft] = useState(val);
-  const setOpen = v => { if (disabled && v) return; if (v && showApply) setDraft(val); if (v !== isOpen) setOpenRaw(v); };
-  const rootRef = useRef(null), trigRef = useRef(null), floatRef = useRef(null);
+  const [text, setText] = useState(null); // null = not editing: the field shows the formatted value
+  const [typedErr, setTypedErr] = useState(null);
+  const [kbdOpen, setKbdOpen] = useState(false);
+  const anchorOf = v => (range ? v && v.start : v) || today || new Date();
+  const [viewMonth, setViewMonth] = useState(() => { const a = anchorOf(val); return new Date(a.getFullYear(), a.getMonth(), 1); });
+  const setOpen = (v, byKey = false) => {
+    if (disabled && v) return;
+    if (v && showApply) setDraft(val);
+    if (v && !isOpen) { const a = anchorOf(val); setViewMonth(new Date(a.getFullYear(), a.getMonth(), 1)); setKbdOpen(byKey); }
+    if (v !== isOpen) setOpenRaw(v);
+  };
+  const rootRef = useRef(null), trigRef = useRef(null), floatRef = useRef(null), inputRef = useRef(null);
   const popId = useUid('ifs-datepicker');
-  useOutside(isOpen, [rootRef, floatRef], () => setOpen(false));
   const filled = range ? !!(val && val.start) : !!val;
-  const text = !filled ? null : range ? `${format(val.start)} – ${val.end ? format(val.end) : '…'}` : format(val);
-  const done = () => { setOpen(false); trigRef.current && trigRef.current.focus(); };
-  const onPick = v => { if (showApply) { setDraft(v); return; } setVal(v); if (!range || (v && v.end)) done(); };
+  const shown = !filled ? '' : range ? `${format(val.start)} – ${val.end ? format(val.end) : '…'}` : format(val);
+  const fmtExample = () => format(today || new Date());
+  // read the typed text: { ok, value } or { ok: false, msg }
+  const out = d => (min && d < startOfDay(min)) || (max && d > startOfDay(max));
+  const rangeMsg = () => (min && max ? `Enter a date from ${format(min)} to ${format(max)}` : min ? `Enter ${format(min)} or later` : `Enter ${format(max)} or earlier`);
+  const read = t => {
+    if (!String(t).trim()) return { ok: true, value: null };
+    if (range) {
+      const parts = String(t).split(/\s*[–—]\s*|\s+-\s+|\s+to\s+/);
+      const a = parse(parts[0]), b = parts[1] != null && parts[1].trim() !== '' && parts[1].trim() !== '…' ? parse(parts[1]) : null;
+      if (!a || (parts[1] && parts[1].trim() && parts[1].trim() !== '…' && !b)) return { ok: false, msg: `Enter a range, for example ${fmtExample()} – ${format(addDays(today || new Date(), 7))}` };
+      if (out(a) || (b && out(b))) return { ok: false, msg: rangeMsg() };
+      return { ok: true, value: b && b < a ? { start: b, end: a } : { start: a, end: b } };
+    }
+    const d = parse(t);
+    if (!d) return { ok: false, msg: `Enter a date, for example ${fmtExample()}` };
+    if (out(d)) return { ok: false, msg: rangeMsg() };
+    return { ok: true, value: d };
+  };
+  const typed = text != null ? read(text) : null;
+  const commitText = () => {
+    if (text == null) return;
+    const r = read(text);
+    if (!r.ok) { setTypedErr(r.msg); return; }
+    setTypedErr(null); setText(null);
+    const same = range ? (r.value && val && sameDay(r.value.start, val.start) && sameDay(r.value.end, val.end)) : sameDay(r.value, val);
+    if (!same && !(r.value == null && val == null)) { setVal(r.value); if (showApply) setDraft(r.value); }
+  };
+  useOutside(isOpen, [rootRef, floatRef], () => setOpen(false));
+  const focusField = () => { const el = typeable ? inputRef.current : trigRef.current; el && el.focus(); };
+  const done = () => { setOpen(false); focusField(); };
+  const onPick = v => { setText(null); setTypedErr(null); if (showApply) { setDraft(v); return; } setVal(v); if (!range || (v && v.end)) done(); };
   const canApply = range ? !!(draft && draft.start && draft.end) : !!draft;
-  const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: 'DatePicker', focus: () => trigRef.current && trigRef.current.focus() });
+  const err = error || typedErr || undefined;
+  const fld = useSelectField({ size, label, description, error: err, warning, required, disabled, ariaLabel, labelledBy, className, style, name: 'DatePicker', focus: focusField });
+  const clear = () => { setVal(null); setText(null); setTypedErr(null); };
+  const calValue = typed && typed.ok && typed.value ? typed.value : showApply ? draft : val;
+  // while typing, the calendar moves to the typed date (SO-8: field and grid stay in sync)
+  useEffect(() => {
+    if (!typed || !typed.ok || !typed.value) return;
+    const a = range ? typed.value.start : typed.value;
+    if (a && (a.getFullYear() !== viewMonth.getFullYear() || a.getMonth() !== viewMonth.getMonth())) setViewMonth(new Date(a.getFullYear(), a.getMonth(), 1));
+  }, [text]);
+  const comboAria = { role: 'combobox', 'aria-haspopup': 'dialog', 'aria-expanded': isOpen, 'aria-controls': isOpen ? popId : undefined, ...fld.aria,
+    'aria-required': required || undefined, 'aria-invalid': err ? true : undefined };
+  const input = typeable ? (
+    <input ref={inputRef} className="ifs-select__input" value={text != null ? text : shown} placeholder={placeholder} disabled={disabled} {...comboAria}
+      autoComplete="off" spellCheck={false}
+      onChange={e => { setText(e.target.value); setTypedErr(null); if (!isOpen) setOpen(true); }}
+      onBlur={e => { if (!(floatRef.current && e.relatedTarget && floatRef.current.contains(e.relatedTarget))) commitText(); }}
+      onKeyDown={e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen) setOpen(true, true); else setKbdOpen(true); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (text != null) { commitText(); if (read(text).ok) setOpen(false); } else setOpen(!isOpen, false); }
+        else if (e.key === 'Escape') { if (isOpen) { e.preventDefault(); e.stopPropagation(); setOpen(false); } else if (text != null) { e.preventDefault(); setText(null); setTypedErr(null); } }
+        else if (e.key === 'Tab' && isOpen) setOpen(false);
+      }} {...rest} />
+  ) : null;
   return fld.wrap(
-    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-datepicker', fld.rootClass)} style={fld.rootStyle}>
-      <Trigger size={size} label={label} placeholder={placeholder} filled={filled} iconLeft={iconLeft} isOpen={isOpen} error={error} disabled={disabled}
-        required={required} clearable={clearable} onClear={() => setVal(null)} state={state} triggerRef={trigRef}
-        role="combobox" aria-haspopup="dialog" aria-expanded={isOpen} aria-controls={isOpen ? popId : undefined} {...fld.aria} aria-required={required || undefined} aria-invalid={error ? true : undefined}
-        onClick={() => setOpen(!isOpen)}
-        onKeyDown={e => {
+    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-datepicker', typeable && 'ifs-datepicker--typeable', fld.rootClass)} style={fld.rootStyle}>
+      <Trigger size={size} label={label} placeholder={placeholder} filled={filled} iconLeft={iconLeft} isOpen={isOpen} error={err} disabled={disabled}
+        required={required} clearable={clearable} onClear={clear} showClear={typeable && !!text} state={state} triggerRef={trigRef} input={input}
+        {...(typeable ? {} : comboAria)}
+        onClick={() => { if (typeable) { inputRef.current && inputRef.current.focus(); if (!isOpen) setOpen(true); } else setOpen(!isOpen); }}
+        onKeyDown={typeable ? undefined : e => {
           if (disabled) return;
-          if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); }
-          else if ((e.key === 'Backspace' || e.key === 'Delete') && clearable && filled) { e.preventDefault(); setVal(null); }
-        }} {...rest}>{text}</Trigger>
+          if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); }
+          else if ((e.key === 'Backspace' || e.key === 'Delete') && clearable && filled) { e.preventDefault(); clear(); }
+        }} {...(typeable ? {} : rest)}>{shown || null}</Trigger>
       {isOpen && (
         <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} matchWidth={false}>
         <div id={popId} role="dialog" aria-label={ariaLabel || label || 'Choose date'} className={cx('ifs-datepicker__popover', `ifs-datepicker__popover--${listPosition}`, showApply && 'ifs-datepicker__popover--apply')}
-          onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); trigRef.current && trigRef.current.focus(); } }}>
-          <Calendar value={showApply ? draft : val} onChange={onPick} range={range} today={today} events={events} min={min} max={max} autoFocus={!state} />
+          onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); focusField(); } }}>
+          <Calendar key={kbdOpen ? 'kbd' : 'ptr'} value={calValue} onChange={onPick} range={range} today={today} events={events} min={min} max={max}
+            month={viewMonth} onMonthChange={setViewMonth} autoFocus={!state && (!typeable || kbdOpen)} />
           {showApply && <IFS.Button type="secondary" size="m" className="ifs-datepicker__apply" disabled={!canApply}
-            onClick={() => { setVal(draft); done(); }}>{applyLabel}</IFS.Button>}
+            onClick={() => { setVal(draft); setText(null); setTypedErr(null); done(); }}>{applyLabel}</IFS.Button>}
         </div>
         </Floating>
       )}

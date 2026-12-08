@@ -16,7 +16,7 @@
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
 .ifs-select__value{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ifs-select__input{flex:1 1 auto;min-width:0;margin:0;padding:0;border:0;outline:none;background:none;color:var(--color-text);font:inherit;letter-spacing:inherit}
+.ifs-select__input{flex:1 1 auto;min-width:0;margin:0;padding:0;border:0;outline:none;background:none;color:var(--color-text);font:inherit;letter-spacing:inherit;text-overflow:ellipsis /* SC-13: a long value ends in … when not typing */}
 .ifs-select__input::placeholder{color:var(--color-text-placeholder)}
 .ifs-select__clear{flex:none} /* a standard ghost IconButton S (Nov 19) */
 .ifs-select__caret,.ifs-select__loader,.ifs-select__icon{color:var(--ic)}
@@ -81,7 +81,8 @@
 /* ---------- Dropdown list (single-select-list-molecule 153:62054 / multiple-select-list-molecule 3273:33695) ---------- */
 .ifs-select__list{
   position:absolute;inset-inline-start:0;inset-inline-end:0;min-width:var(--layout-menu-width-s);z-index:var(--z-index-popover);
-  display:flex;flex-direction:column;box-sizing:border-box;max-height:12.25rem;overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;
+  max-height:min(calc(var(--size-24) + 6 * var(--size-control-m) + 2 * var(--space-100)), calc(100vh - var(--size-16))) /* SC-4: a group title + 6 rows before it scrolls (Figma 228 at Comfortable), kept inside the window as Menu; was 12.25rem */;
   padding:var(--space-100);border-radius:var(--radius-floating);
   background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass */;box-shadow:var(--elevation-floating);
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass)); /* effect --blur-80 */
@@ -113,6 +114,13 @@
 .ifs-select__list--l .ifs-select__option{height:var(--size-control-l);padding:var(--space-200);font:var(--font-body-l-regular);letter-spacing:var(--font-body-l-regular-tracking)} /* Body/L/regular */
 .ifs-select__option-label{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ifs-select__option-check{color:var(--color-icon)}
+/* SC-6 option slots (Figma single-select-list-atom): suggest text, status dot, shortcut, end icon */
+.ifs-select__option-suffix{flex:none;color:var(--color-text-soft)}
+.ifs-select__option-status{flex:none}
+.ifs-select__option-shortcut{flex:none;margin-inline-start:auto;color:var(--color-text-soft)}
+.ifs-select__option-end{flex:none;color:var(--color-icon)}
+/* SC-5: an option row still loading (Figma Loading): a skeleton bar in place of the label */
+.ifs-select__option--loading{cursor:default;pointer-events:none}
 .ifs-select__option:hover,.ifs-select__option[data-state=hover],.ifs-select__option.is-active{background:var(--color-state-menu-hover)} /* the keyboard-active option = hover (rule 7.1); Menu hover: Dark white 20, Light the normal hover (owner Dec 8) */
 /* 3-E (owner Dec 8): a 2-line option (with a description) grows; 3-E5: its check sits on the first line, by the name */
 .ifs-select__option.has-description{height:auto;min-height:var(--size-control-m)}
@@ -152,7 +160,7 @@
 .ifs-segmented--icon .ifs-segmented__item{padding:0;gap:0}
 .ifs-segmented--icon.ifs-segmented--m .ifs-segmented__item{width:calc(var(--size-control-m) - 2 * var(--space-50));height:calc(var(--size-control-m) - 2 * var(--space-50))}
 .ifs-segmented--icon.ifs-segmented--s .ifs-segmented__item{width:var(--size-control-s)}
-.ifs-segmented__item:hover,.ifs-segmented__item[data-state=hover]{--fill:var(--color-state-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)}
+.ifs-segmented__item:hover,.ifs-segmented__item[data-state=hover]{--fill:var(--color-state-hover)} /* SO-3 (Figma 1387:244511): an unselected segment on hover = the hover fill, no line (was a soft-hover line) */
 .ifs-segmented__item:active,.ifs-segmented__item[data-state=pressed]{--fill:var(--color-state-pressed);--stroke:0 0 0 0 transparent;color:var(--color-text-softer)}
 .ifs-segmented__item.is-selected{--fill:var(--color-state-selected)} /* its --color-border-strong outline (rest, hover and pressed) is the G2 block below (decided Nov 26) */
 .ifs-segmented__item.is-selected:hover,.ifs-segmented__item.is-selected[data-state=hover]{--fill:var(--color-state-hover)}
@@ -185,7 +193,7 @@
 .ifs-chip{
   --fill:transparent;--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft);--ring:0 0 0 0 transparent;--ic:var(--color-icon);
   display:inline-flex;align-items:center;gap:var(--space-100);flex:none;box-sizing:border-box;height:var(--size-control-s) /* 28 / 24 / 24 */;margin:0;border:0;
-  padding:var(--space-100) var(--space-150);border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;
+  padding:var(--space-100) var(--space-200) /* SO-6: 8 at the sides (Figma chips 832:235895; was 6) */;border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;
   background:var(--fill);box-shadow:var(--stroke),var(--ring);color:var(--color-text);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking); /* Label/M/medium */
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
@@ -198,11 +206,12 @@
 .ifs-chip.is-selected:hover,.ifs-chip.is-selected[data-state=hover]{--fill:var(--color-background-checked-hover)}
 .ifs-chip.is-selected:active,.ifs-chip.is-selected[data-state=pressed]{--fill:var(--color-background-checked-pressed);color:var(--color-text-inverse);--ic:var(--color-icon-inverse)}
 .ifs-chip.is-selected:disabled{--fill:var(--color-background-neutral-soft);color:var(--color-text-disabled);--ic:var(--color-icon-disabled)}
-.ifs-chip:focus-visible,.ifs-chip[data-state=focus]{outline:none;padding:var(--space-50) var(--space-150);--ring:var(--focus-ring)}
+.ifs-chip:focus-visible,.ifs-chip[data-state=focus]{outline:none;padding:var(--space-50) var(--space-200);--ring:var(--focus-ring)}
 .ifs-chip__indicator{flex:none;width:var(--size-6);height:var(--size-6);border-radius:50%;background:var(--color-icon-warning)} /* status-indicator-atom 6×6 */
 .ifs-chip__indicator--danger{background:var(--color-icon-danger)}
 .ifs-chip__indicator--success{background:var(--color-icon-success)}
 .ifs-chip__indicator--info{background:var(--color-icon-info)}
+.ifs-segmented__indicator{position:relative} /* SO-1: the same dot in a segment, after its label and counter */
 .ifs-chip__remove{display:inline-flex;border-radius:var(--radius-pill);cursor:pointer}
 /* ChipRow (3-B, owner Dec 8): one line; the chips that don't fit go behind "+N", outside the clipped row; the +N popover lists them 6 apart */
 .ifs-chip-row{position:relative;display:flex;align-items:center;gap:var(--space-200);min-width:0}
@@ -221,6 +230,14 @@
 .ifs-calendar__title{display:inline-flex;align-items:center;gap:var(--space-100);color:var(--color-text);
   font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking)} /* Heading/H3: month and year one level down (Nov 19, was H2) */
 .ifs-calendar__title .ifs-icon{color:var(--color-icon)}
+/* SO-9: the month and year title is a button that opens the month view (Figma calendar date-picker months) */
+button.ifs-calendar__title{margin:0;padding-block:0;padding-inline:var(--space-100);border:0;border-radius:var(--radius-control);background:none;cursor:pointer;height:var(--size-control-s)}
+button.ifs-calendar__title:hover{background:var(--color-state-hover)}
+button.ifs-calendar__title:active{background:var(--color-state-pressed)}
+button.ifs-calendar__title:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ifs-calendar__months{display:flex;flex-direction:column;gap:var(--space-150)}
+.ifs-calendar__month-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-150)}
+.ifs-calendar__date.ifs-calendar__month{width:auto;height:var(--size-40)}
 .ifs-calendar__nav{display:flex;gap:var(--space-100)}
 .ifs-calendar__body{display:flex;flex-direction:column;gap:var(--space-150)}
 .ifs-calendar__row{display:flex;gap:var(--space-150)}
@@ -229,7 +246,7 @@
   --fill:transparent;--stroke:0 0 0 0 transparent;--ring:0 0 0 0 transparent;
   position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-32);height:var(--size-32);margin:0;padding:0;border:0;
   border-radius:var(--radius-control);background:var(--fill);box-shadow:var(--stroke),var(--ring);cursor:pointer;
-  color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking); /* Body/M/regular */
+  color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking); /* SO-11: Label/M/medium, the day number Medium 14 (Figma date-atom 1440:5201; was Body/M/regular) */
 }
 .ifs-calendar__date.is-last{color:var(--color-text-softer)}
 .ifs-calendar__date.is-next{color:var(--color-text-soft)}

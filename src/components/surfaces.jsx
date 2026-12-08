@@ -81,7 +81,91 @@ function useSurfaceId(p) { return React.useMemo(() => `${p}-${++surfUid}`, []); 
 // (--motion-duration-100, so the 4 px gap between trigger and bubble doesn't close it), and Esc closes it from anywhere while it is shown
 // (a document listener; focus and pointer stay where they are). Closing itself is instant (no fade).
 // open/onOpenChange to control. `inline` renders the bubble alone (gallery).
-function Tooltip({ content, hotkey, color = 'black', type = 'bottom', arrow = 'center', delay = IFS.motionMs('--motion-duration-300', 300) /* M3: the pointer wait, the only delay */, open, defaultOpen, onOpenChange, inline, children, className }) {
+// Anchored mode (2.0.11, Figma spec check SC-1 / SC-2 / SC-7 / IF-4): pass `anchor` (an element, a ref or a function that returns the element)
+// and no children: nothing is wrapped, and the bubble renders at the end of <body>, fixed to the anchor, so a scrolling or clipped parent
+// (a select list, the tags in a field) never cuts it. It listens to the anchor's own hover (the same 300 wait and 100 grace, and the bubble is
+// hoverable); `active` shows it at once while true (keyboard focus on a field, the keyboard-active option); `when(el)` is checked at show
+// time (IFS.isTruncated for a cut-off value). Default side: under the anchor (type "top", arrow at the start), above it when there is no room.
+function Tooltip(props) {
+  if (props.anchor !== undefined) return <TooltipAt {...props} />;
+  return <TooltipWrap {...props} />;
+}
+// Is the text in `el` cut off (ellipsis)? For anchored tooltips on truncated values (SC-1, SC-2, SC-13).
+function isTruncated(el) { return !!el && (el.scrollWidth > el.clientWidth + 1); }
+// listen={false}: only `active` shows it (a host that tracks hover itself); escape={false}: Esc is left to the host (a list that closes on Esc).
+function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arrow = 'left', when, active, listen = true, escape = true, className,
+  delay = IFS.motionMs('--motion-duration-300', 300) }) {
+  const getEl = () => (typeof anchor === 'function' ? anchor() : anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor);
+  const [hover, setHover] = React.useState(false);
+  const [dismissed, setDismissed] = React.useState(false);
+  const [place, setPlace] = React.useState(null);
+  const timer = React.useRef(), bound = React.useRef(null), bubbleRef = React.useRef(null);
+  const id = useSurfaceId('ifs-tooltip');
+  const grace = () => IFS.motionMs('--motion-duration-100', 100);
+  const leave = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setHover(false), grace()); };
+  // listen on the anchor element itself (re-bound when the element changes)
+  React.useEffect(() => {
+    const el = listen ? getEl() : null;
+    if (el === bound.current) return;
+    const prev = bound.current; bound.current = el;
+    const off = n => { const h = n.__ifsTip; if (!h) return; n.removeEventListener('mouseenter', h.enter); n.removeEventListener('mouseleave', h.leave);
+      n.removeEventListener('focus', h.focus); n.removeEventListener('blur', h.blur); delete n.__ifsTip; };
+    if (prev) off(prev);
+    if (!el) return;
+    const enter = () => { clearTimeout(timer.current); timer.current = setTimeout(() => { setDismissed(false); setHover(true); }, delay); };
+    // keyboard focus shows it at once (rule 14.11); a mouse click that focuses does not
+    const focus = () => { if (el.matches && el.matches(':focus-visible')) { clearTimeout(timer.current); setDismissed(false); setHover(true); } };
+    const blur = () => { clearTimeout(timer.current); setHover(false); };
+    el.__ifsTip = { enter, leave, focus, blur, off };
+    el.addEventListener('mouseenter', enter); el.addEventListener('mouseleave', leave);
+    el.addEventListener('focus', focus); el.addEventListener('blur', blur);
+  });
+  React.useEffect(() => () => {
+    clearTimeout(timer.current);
+    const el = bound.current;
+    if (el && el.__ifsTip) el.__ifsTip.off(el);
+  }, []);
+  React.useEffect(() => { if (active) setDismissed(false); }, [active]);
+  const el = getEl();
+  const shown = (hover || !!active) && !dismissed && !!el && content != null && content !== '' && (!when || when(el));
+  React.useEffect(() => {
+    if (!shown || !escape) return undefined;
+    const k = e => { if (e.key === 'Escape') { e.stopPropagation(); clearTimeout(timer.current); setDismissed(true); setHover(false); } };
+    document.addEventListener('keydown', k, true);
+    return () => document.removeEventListener('keydown', k, true);
+  }, [shown]);
+  React.useLayoutEffect(() => {
+    if (!shown) { setPlace(null); return undefined; }
+    const calc = () => {
+      const a = getEl(), b = bubbleRef.current; if (!a || !b) return;
+      const r = a.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight, gap = 4 /* --space-100 */, edge = 8;
+      const vw = document.documentElement.clientWidth;
+      const below = type !== 'bottom';
+      const flip = below ? r.bottom + gap + bh > window.innerHeight && r.top - gap - bh >= 0 : r.top - gap - bh < 0;
+      const down = below ? !flip : flip;
+      const rtl = getComputedStyle(a).direction === 'rtl';
+      const start = arrow === 'center' ? (rtl ? vw - r.right + (r.width - bw) / 2 : r.left + (r.width - bw) / 2) : rtl ? vw - r.right : r.left;
+      const x = Math.max(edge, Math.min(start, vw - bw - edge));
+      setPlace({ down, rtl, x, y: down ? r.bottom + gap : window.innerHeight - r.top + gap });
+    };
+    calc();
+    window.addEventListener('scroll', calc, true); window.addEventListener('resize', calc);
+    return () => { window.removeEventListener('scroll', calc, true); window.removeEventListener('resize', calc); };
+  }, [shown, content]);
+  if (!shown || typeof document === 'undefined') return null;
+  const side = place ? (place.down ? 'top' : 'bottom') : (type === 'bottom' ? 'bottom' : 'top');
+  const pos = !place ? { visibility: 'hidden', top: 0 } : { ...(place.down ? { top: place.y } : { bottom: place.y }),
+    ...(place.rtl ? { right: place.x } /* ltr: fixed placement measured from the anchor */ : { left: place.x } /* ltr: fixed placement measured from the anchor */) };
+  return ReactDOM.createPortal(
+    <span ref={bubbleRef} className="ifs-tooltip-float" style={{ position: 'fixed', zIndex: 'var(--z-index-tooltip)', ...pos }}
+      onMouseEnter={() => clearTimeout(timer.current)} onMouseLeave={leave}>
+      <span role="tooltip" id={id} className={IFS.cx('ifs-tooltip', `ifs-tooltip--${side}`, `ifs-tooltip--arrow-${arrow}`, color === 'grey' && 'ifs-tooltip--grey', className)}>
+        <span className="ifs-tooltip__body">{content}{hotkey && <span className="ifs-tooltip__hotkey">{hotkey}</span>}</span>
+        <span className="ifs-tooltip__arrow" />
+      </span>
+    </span>, document.body);
+}
+function TooltipWrap({ content, hotkey, color = 'black', type = 'bottom', arrow = 'center', delay = IFS.motionMs('--motion-duration-300', 300) /* M3: the pointer wait, the only delay */, open, defaultOpen, onOpenChange, inline, children, className }) {
   const [shown, setShown] = useSurfaceState(open, defaultOpen, onOpenChange);
   const id = useSurfaceId('ifs-tooltip');
   const timer = React.useRef();
@@ -541,5 +625,5 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
   );
 }
 
-Object.assign(IFS, { Tooltip, Alert, Snackbar, toast: surfToast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
+Object.assign(IFS, { Tooltip, isTruncated, Alert, Snackbar, toast: surfToast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
 export { Tooltip, Alert, Snackbar, surfToast as toast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };
