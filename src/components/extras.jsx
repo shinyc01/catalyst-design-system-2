@@ -471,6 +471,7 @@ function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValu
   const shownVal = val == null ? firstOn : val;
   const [focusIdx, setFocusIdx] = React.useState(-1);
   const grid = React.useRef(null);
+  const btns = React.useRef([]);
   const cur = Math.max(0, icons.indexOf(shownVal));
   const tabIdx = focusIdx >= 0 ? focusIdx : cur;
   const off = i => disabled || (items[i] && items[i].disabled);
@@ -487,11 +488,12 @@ function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValu
         {items.map((it, i) => {
           const name = it.label || extrasIconName(it.name);
           return (
-            <button key={it.name} type="button" role="radio" aria-checked={shownVal === it.name} aria-label={name}
-              title={name} tabIndex={i === tabIdx ? 0 : -1} disabled={off(i)}
+            <button key={it.name} ref={el => (btns.current[i] = el)} type="button" role="radio" aria-checked={shownVal === it.name} aria-label={name}
+              tabIndex={i === tabIdx ? 0 : -1} disabled={off(i)}
               data-state={itemState && itemState[it.name]} className="ifs-icon-picker__item"
               onClick={() => { setFocusIdx(i); setVal(it.name); }} onKeyDown={e => onKey(e, i)} onFocus={() => setFocusIdx(i)}>
               <IFS.Icon name={it.name} size={20} />
+              {IFS.Tooltip && <IFS.Tooltip anchor={() => btns.current[i]} type="bottom" arrow="center" content={name} /* IP-1 (owner Dec 8): the kit Tooltip, not a native title (WCAG 1.4.13) */ />}
             </button>
           );
         })}
