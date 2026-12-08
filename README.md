@@ -216,7 +216,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
 - **2.0.11** (Dec 8): the Figma interaction specs for the fields, choices and pickers (the Dec 8 spec check: SC-, SO-, IF- gaps).
   - **Added**
     - `TimePicker` (SO-22): a typeable time field; round-time suggestions narrowed by the typed text, a ✓ on the applied time, an AM / PM switch in 12-hour locales; `value` "HH:mm".
-    - `FilterPanel` (SO-17, SO-18): kinds `simple`, `categories` (labelled chip groups, AND across groups, a ✕ per active group, single groups with a default such as Sort by) and `fields` (a draft with Reset and Apply; `validate` errors on Apply).
+    - `FilterPanel` (SO-17, SO-18): kinds `simple`, `categories` (labelled chip groups, AND across groups, a ✕ per active group, single groups with a default such as Sort by) and `fields` (instant since the owner's Dec 8 call: picks apply at once, typed values on Enter or leaving; `validate` errors keep a value from applying; was a draft with Reset and Apply; `validate` errors on Apply).
     - Anchored `Tooltip` (`anchor`, `when`, `active`) and `IFS.isTruncated`: tooltips on cut-off select values and options, the "+N" tag, the quiet "N selected" and icon-only segments (SC-1, SC-2, SC-7, SC-8, SC-13, SO-2).
     - Select family: `optionsLoading` skeleton rows (SC-5); option slots `flag`, `suffix`, `status` + `statusLabel`, `shortcut`, `iconRight` (SC-6); the picked count and the Combobox result count are announced (SC-10, SC-12); clearing two or more values shows an Undo snackbar (SC-9).
     - `DatePicker` `typeable` and `parse` (SO-8); `Calendar` month and year views from the title, in the same popover: days → months → a 12-year grid (SO-9, owner Dec 8).
@@ -231,13 +231,13 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `MultiSelect searchable` (owner Dec 8; Figma multiple combobox, SC-14 to SC-17): search in the field, the query replaces the tags while typing, Selected on top, Space / Enter toggle with the list open, Backspace removes the last pick with Undo, result and picked counts announced.
     - Rule 14.26 (owner Dec 8, SC-U2): combobox lists open on click, tap, typing or ↓ / Alt+↓, never on Tab or by code; Esc closes and keeps focus.
   - **Changed** (behaviour on existing screens)
-    - A range `DatePicker` shows Apply by default (`showApply`, SO-10); every `DatePicker` but the quiet one is typeable (SO-8).
-    - `ColumnFilter`: a From / To range waits for Apply (Reset + Apply footer, SO-18); the custom period waits for Apply (SO-19); the body scrolls between a fixed header and footer at 400 (SO-20).
+    - A range `DatePicker` commits on the second click, as before (`showApply` is opt-in; SO-10 reverted, owner Dec 8); every `DatePicker` but the quiet one is typeable (SO-8).
+    - `ColumnFilter` and every `FilterPanel` kind apply at once (owner Dec 8, rule 14.5): From / To on Enter or leaving the field, the custom period on its second click; no Apply or Reset. The body scrolls under a fixed header at 400 (SO-20).
     - Select lists: a group title and 6 rows before scrolling, kept inside the window, and they flip up when there is no room (SC-3, SC-4).
     - The `Combobox` ✕ clears a typed query first, then the value (SC-11).
     - `IconPicker` picks the first icon when nothing is chosen (SO-14).
     - `MultiSelect` opens with the picked options on top under "Selected" with the count (a snapshot on open; owner Dec 8, SC-16).
-    - Looks: chip side padding 8 (SO-6); the unselected segment hover has no line (SO-3); the calendar day is Label/M/medium (SO-11) and the weekday Body/M/regular (SO-12); checkbox and radio option labels are Body/M/regular in `--color-text` (IF-14, owner Dec 8; 2.0.10 had text soft); `TextField` L icons are 16 (IF-3).
+    - Looks: chip side padding 8 (SO-6); the unselected segment hover has no line (SO-3); the calendar day stays Body/M/regular (SO-11 reverted, owner Dec 8) and the weekday is Body/M/regular (SO-12); checkbox and radio option labels are Body/M/regular in `--color-text` (IF-14, owner Dec 8; 2.0.10 had text soft); `TextField` L icons are 16 (IF-3).
     - Option tooltips sit beside the list on its end side (below / above with no room) and are hoverable (SC-2, owner Dec 8).
     - Cooper writing into `TextField`, `TextArea` and `PhoneField` has no loader: the text streams in with `cooperWriting` (or `generating`), the field is aria-busy and read-only, and the end is announced once (IF-U3, owner Dec 8).
     - Calendar header (owner Dec 8): the title is the kit ghost Button and the arrows ghost IconButtons, no caret; Shift+PageUp / PageDown jump a year.
@@ -248,9 +248,9 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - **Removed**
     - Native `title` tooltips on select values, options, tags, segments and IconPicker icons (replaced by `Tooltip`; IP-1).
   - **Fixed**
-    - Typeable fields show the focus ring on keyboard focus only (rule 7.3): `TimePicker`, the typeable `DatePicker` and `Combobox` (Combobox drew it on a mouse click too; the typeable DatePicker drew none on Tab).
+    - Fields you can type in show the focus ring on any focus, a click included, as `TextField` (owner Dec 8, rule 7.3): `Combobox`, `TimePicker`, the typeable `DatePicker` (it drew none on Tab) and the searchable `MultiSelect`.
     - `DatePicker`: closing the calendar (Esc or a click outside) keeps a valid typed date; Esc no longer throws the typing away.
-    - `Calendar` month view: each month cell takes a whole grid cell when the calendar sizes to its content (the date picker with Apply), so the picked fill is whole.
+    - `Calendar` month view: each month cell takes a whole grid cell in every calendar, so the picked fill is whole.
     - `TimePicker`: leaving the field (Tab, or the list closing while focus is elsewhere) applies a valid typed time, or shows the field error.
     - Select family: a list opened by a click or tap has no active option (no focus ring, rule 7.3) until an arrow key (rule 14.26).
     - MultiSelect tags shrink with … (the full name in a tooltip), so "+N" and ✕ always stay in view.

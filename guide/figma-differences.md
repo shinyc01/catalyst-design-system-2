@@ -135,7 +135,7 @@ The kit followed the Figma interaction specs (reports in `prototypes/phase1-prep
 | IconPicker disabled (SO-13) | icon `color/icon/soft` | `--color-icon-disabled` with the softer border | bind the disabled atom to icon/disabled |
 | TimePicker AM / PM (SO-22, U-6) | the switch is always drawn | shown only in 12-hour locales | add a 24-hour frame without the switch |
 | TimePicker field (SO-22) | `text-field-organism` | the select-family field shell (the same look, plus the list button) | none |
-| Filter panel (SO-17, SO-18, SO-U5) | Filter composition, no component set | `FilterPanel` kinds column / simple / categories / fields on one surface; sort groups never count (FP-2) | make it a component set if the owner wants it in Figma |
+| Filter panel (SO-17, SO-18, SO-U5) | Filter composition, no component set | `FilterPanel` kinds column / simple / categories / fields on one surface, all instant with no Apply or Reset (owner Dec 8); sort groups never count (FP-2) | make it a component set if the owner wants it in Figma |
 | Combobox list opening (SC-U2, owner Dec 8; rule 14.26) | "opens on focus" (Anatomy 6, 15459:11557) | opens on click, tap, typing, ↓ or Alt+↓; never on Tab or by code | change the anatomy note to match |
 | Multiple combobox (SC-14 to SC-17) | its own component set (3375:17604) | `MultiSelect searchable`: the MultiSelect field and list with a search input | none (one list, one trigger) |
 | Filter edge shadow (SO-20) | a shadow at a cut-off edge | `--color-shadow-elevation-1`, 2 down, 8 blur | bind to an effect style |
