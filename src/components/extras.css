@@ -112,6 +112,8 @@
 .ifs-phone__country:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-phone__country:disabled{cursor:not-allowed}
 .ifs-phone__country .ifs-icon{color:var(--color-icon)}
+.ifs-field--readonly .ifs-phone__country{cursor:default}
+.ifs-field--readonly .ifs-phone__country .ifs-icon{display:none} /* 2-A read-only: no edit cue, the country can't change */
 .ifs-phone__flag{display:inline-block;flex:none;width:var(--size-20);height:var(--size-14);border-radius:var(--size-1) /* flag artwork corner, not a radius role */;overflow:hidden}
 .ifs-phone__flag svg{display:block;width:100%;height:100%}
 .ifs-phone__flag--none{background:var(--color-surface-tertiary)}

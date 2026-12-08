@@ -229,11 +229,12 @@ function ExtrasFlag({ code, flag }) {
 }
 
 // Figma: mobile-number-field-organism (8947:11306) — text-field shell + country select (single-select-atom S) + divider.
-// Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text), error (true or message), disabled, required (* marker + native required),
+// Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text), error (a message, or true to show the description as the error, rule 9.3),
+// warning (2-C, Dec 8: a message with the triangle icon; the edge stays, saving is allowed), readOnly (2-A: the quiet box; the country stays as it is), disabled, required (* marker + native required),
 // placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 // country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
 // cooper / generating (Cooper states), state hover|focus|typing (gallery), id, name, plus <input> attributes.
-function PhoneField({ size = 'l', label, hint, description, error, disabled, required, placeholder, value, defaultValue = '', onChange,
+function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange,
   country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, generating, state, className, style, id, ...rest }) {
   const autoId = React.useId();
   const fid = id || autoId;
@@ -252,7 +253,7 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
   React.useEffect(() => { if (open && list.current) { const el = list.current.children[active]; el && el.scrollIntoView({ block: 'nearest' }); } }, [open, active]);
   const emit = (digits, cc, e) => setVal(extrasFormat(digits, cc.mask), { country: cc.code, digits, e164: digits ? cc.dial + digits : '' }, e);
   const pick = (x, e) => { setCode(x.code); setOpen(false); emit(String(val || '').replace(/\D/g, ''), x, e); btn.current && btn.current.focus(); };
-  const openList = () => { if (rest.readOnly) return; /* read-only (a FormCard saving): the country stays as it is */ setActive(Math.max(0, countries.indexOf(c))); setOpen(true); };
+  const openList = () => { if (rest.readOnly) return; /* read-only (2-A, or while a form saves): the country stays as it is */ setActive(Math.max(0, countries.indexOf(c))); setOpen(true); };
   const onBtnKey = e => {
     if (!open) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openList(); } return; }
     if (e.key === 'ArrowDown') { e.preventDefault(); setActive(a => Math.min(countries.length - 1, a + 1)); }
@@ -262,10 +263,10 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
     else if (e.key === 'Tab') setOpen(false);
     else if (e.key.length === 1) { const i = countries.findIndex(x => x.name.toLowerCase().startsWith(e.key.toLowerCase())); if (i >= 0) setActive(i); }
   };
-  const msg = typeof error === 'string' ? error : description;
+  const { msg, tone } = IFS.fieldMessage({ error, warning, description, name: 'PhoneField' });
   return (
     <div data-state={state} style={style}
-      className={IFS.cx('ifs-field', 'ifs-field--text', `ifs-field--${size}`, 'ifs-phone', error && 'ifs-field--error', disabled && 'ifs-field--disabled', (cooper || generating) && 'ifs-field--cooper', className)}>
+      className={IFS.cx('ifs-field', 'ifs-field--text', `ifs-field--${size}`, 'ifs-phone', error && 'ifs-field--error', disabled && 'ifs-field--disabled', rest.readOnly && !disabled && 'ifs-field--readonly', (cooper || generating) && 'ifs-field--cooper', className)}>
       {(label != null || hint) && (
         <div className="ifs-field__title">
           <label className="ifs-field__label" htmlFor={fid}>{label}{required && label != null && <IFS.RequiredMark />}</label>
@@ -302,7 +303,7 @@ function PhoneField({ size = 'l', label, hint, description, error, disabled, req
         </div>
         {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
-      {msg != null && <p className="ifs-field__desc" id={`${fid}-desc`}>{error && <IFS.FieldErrorIcon />}{msg}</p>}
+      {msg != null && <p className={IFS.cx('ifs-field__desc', tone === 'warning' && 'ifs-field__desc--warning')} id={`${fid}-desc`}>{tone === 'error' && <IFS.FieldErrorIcon />}{tone === 'warning' && <IFS.FieldWarningIcon />}{msg}</p>}
     </div>
   );
 }
