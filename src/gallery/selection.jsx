@@ -159,8 +159,8 @@ export default IFS_GALLERY;
     </Row>
     <Row label="typed date that cannot be read (SO-8)"><div style={{ width: 240 }}><DatePicker label="Due date" error="Enter a date, for example Feb 18, 2026" /></div></Row>
     <Row label="month view: click the title (SO-9)" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /></Row>
-    <Row label="blocked days (SO-U1): single dates + weekends" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
-      disabledDates={d => d.getDay() === 0 || d.getDay() === 6 || ['2026-02-16', '2026-02-20'].includes(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)} /></Row>
+    <Row label="blocked days (SO-U1): dates the screen passes in" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
+      disabledDates={['2026-02-16', '2026-02-20']} /></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'TimePicker', figma: 'Time picker (Composition 15497:12972 · anatomy 15497:13020)', render: () => <>
