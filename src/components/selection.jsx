@@ -55,14 +55,15 @@ function useOutside(active, refs, onOutside) {
 const norm = o => (o && typeof o === 'object') ? (o.divider ? { ...o, disabled: true } : o) : { value: o, label: String(o) };
 
 // Field shell for the select family (audit final H1, rules 8.46 / 14.4 / 9.19): at size m / l a `label` is drawn above the control
-// (with the * marker when required) and names it; a description, or an error string in its place, sits below and is linked with
-// aria-describedby (m / l / xl; at s only an error string, with its icon). xl keeps its label prefix and s its label text. Without a shell the control renders as before.
-function useSelectField({ size, label, description, error, required, disabled, ariaLabel, labelledBy, focus, className, style }) {
+// (with the * marker when required) and names it; a description, or an error / warning message in its place (IFS.fieldMessage: error
+// wins; 2-C warning, owner Dec 8), sits below and is linked with aria-describedby (m / l / xl; the quiet variant shows only an error message,
+// with its icon). xl keeps its label prefix and quiet its label text. Without a shell the control renders as before.
+function useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, focus, className, style, name = 'Select' }) {
   const labelId = useUid('ifs-select-label'), descId = useUid('ifs-select-desc');
-  const msg = typeof error === 'string' && error ? error : description;
+  const { msg, tone } = IFS.fieldMessage({ error, warning, description, name });
   const showLabel = (size === 'm' || size === 'l') && label != null;
-  // s draws no description, but an error string always shows, with the error icon (final check A11Y H7, IS-6: never colour alone)
-  const showDesc = size !== 's' ? msg != null : typeof error === 'string' && !!error;
+  // quiet draws no description, but an error message always shows, with the error icon (final check A11Y H7, IS-6: never colour alone)
+  const showDesc = size !== 'quiet' ? msg != null : tone === 'error' && msg != null;
   const shell = showLabel || showDesc;
   useEffect(() => {
     if (label == null && !ariaLabel && !labelledBy && typeof console !== 'undefined')
@@ -74,29 +75,44 @@ function useSelectField({ size, label, description, error, required, disabled, a
     ...(showDesc ? { 'aria-describedby': descId } : {}),
   };
   const wrap = root => !shell ? root : (
-    <div className={cx('ifs-field', 'ifs-field--select', `ifs-field--${size === 'xl' ? 'l' : size === 's' ? 'm' : size}`, error && 'ifs-field--error', disabled && 'ifs-field--disabled', className)} style={style}>
+    <div className={cx('ifs-field', 'ifs-field--select', `ifs-field--${size === 'xl' ? 'l' : size === 'quiet' ? 'm' : size}`, error && 'ifs-field--error', disabled && 'ifs-field--disabled', className)} style={style}>
       {showLabel && <div className="ifs-field__title"><span className="ifs-field__label" id={labelId} onClick={focus}>{label}{required && <IFS.RequiredMark />}</span></div>}
       {root}
-      {showDesc && <p className="ifs-field__desc" id={descId}>{error && <IFS.FieldErrorIcon />}{msg}</p>}
+      {showDesc && <p className={cx('ifs-field__desc', tone === 'warning' && 'ifs-field__desc--warning')} id={descId}>{tone === 'error' && <IFS.FieldErrorIcon />}{tone === 'warning' && <IFS.FieldWarningIcon />}{msg}</p>}
     </div>);
   return { aria, wrap, rootClass: shell ? undefined : className, rootStyle: shell ? undefined : style };
 }
 
+// 3-D + Select vs menu button (owner Dec 8): the old size s is not a size but Select's quiet variant (variant="quiet", the text-style look,
+// at the M height); sizes m | l | xl set the field height. size="s" still works for one release (2.0.9) as an alias, with one console warning.
+let selectWarnedS = false;
+function useQuiet(size, variant, name) {
+  const quiet = variant === 'quiet' || size === 's';
+  useEffect(() => {
+    if (size === 's' && !selectWarnedS && typeof console !== 'undefined') {
+      selectWarnedS = true;
+      console.warn(`IFS.${name}: size="s" is deprecated (2.0.9); use variant="quiet" (owner Dec 8: the quiet look is a variant, sizes set the field height). The alias goes in the next release.`);
+    }
+  }, [size]);
+  return { quiet, sz: quiet ? 'quiet' : size };
+}
+
 // Trigger shared by Select, MultiSelect, Combobox and DatePicker.
-// Figma: single-select-atom (789:18085) / multiple-select-atom (3200:7897). Sizes s (32, text-only) | m (32) | l (40) | xl (44, with label prefix).
-// required: the * marker after a visible label (xl prefix, s label text); the control itself carries aria-required (rule 14.4).
-function Trigger({ size, label, placeholder, filled, children, iconLeft, isOpen, loading, error, disabled, clearable, onClear, state, triggerRef, valueTitle, input, required, ...rest }) {
+// Figma: single-select-atom (789:18085) / multiple-select-atom (3200:7897). Sizes m (32) | l (40) | xl (44, with label prefix); quiet (32, text-only, the variant).
+// required: the * marker after a visible label (xl prefix, quiet label text); the control itself carries aria-required (rule 14.4).
+// readOnly: the quiet box (2-A, owner Dec 7; selection.css), no caret; still focusable.
+function Trigger({ size, label, placeholder, filled, children, iconLeft, isOpen, loading, error, disabled, readOnly, clearable, onClear, state, triggerRef, valueTitle, input, required, ...rest }) {
   const mark = required ? <IFS.RequiredMark /> : null;
   const forcedOpen = state === 'open';
   return (
     <div ref={triggerRef} tabIndex={input || disabled ? -1 : 0} aria-disabled={disabled || undefined} data-state={state}
-      className={cx('ifs-select__trigger', (isOpen || forcedOpen) && 'is-open', filled && 'is-filled', error && 'is-error', loading && 'is-loading', disabled && 'is-disabled')} {...rest}>
+      className={cx('ifs-select__trigger', (isOpen || forcedOpen) && 'is-open', filled && 'is-filled', error && 'is-error', loading && 'is-loading', disabled && 'is-disabled', readOnly && !disabled && 'is-readonly')} {...rest}>
       {size === 'xl' && label && <span className="ifs-select__label">{label}{mark}</span>}
       <span className="ifs-select__field">
         {iconLeft && <IFS.Icon name={iconLeft} size={12} className="ifs-select__icon" />}
         {input || (filled
           ? (typeof children === 'string' ? <span className="ifs-select__value" title={valueTitle || children}>{children}</span> : children)
-          : <span className="ifs-select__value is-placeholder">{size === 's' && label ? <>{label}{mark}</> : placeholder}</span>)}
+          : <span className="ifs-select__value is-placeholder">{size === 'quiet' && label ? <>{label}{mark}</> : placeholder}</span>)}
         {loading
           ? <IFS.Icon name="system-loader" size={12} className="ifs-select__loader" />
           : <>
@@ -191,8 +207,9 @@ function scrollActive(listRef, active) {
 
 // Base for Select and MultiSelect.
 function SelectBase({ multi, options = [], value, defaultValue, onChange, open, defaultOpen = false, onOpenChange,
-  size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, disabled, readOnly, required, maxTags = 5,
+  size: sizeProp = 'm', variant, label, placeholder, iconLeft, clearable = true, loading, error, warning, disabled, readOnly, required, maxTags = 5,
   listPosition = 'down', listTitle, listSize = 's', state, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
+  const { quiet, sz: size } = useQuiet(sizeProp, variant, multi ? 'MultiSelect' : 'Select');
   const opts = useMemo(() => options.map(norm), [options]);
   const [val, setVal] = useControlled(value, defaultValue !== undefined ? defaultValue : (multi ? [] : null), onChange);
   const values = multi ? (val || []) : (val == null ? [] : [val]);
@@ -224,16 +241,16 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   const selOpts = opts.filter(o => !o.action && !o.divider && isSelected(o));
   const filled = selOpts.length > 0;
   let content = null;
-  if (filled && multi && size === 's') content = <span className="ifs-select__value is-count">{selOpts.length} selected</span>;
+  if (filled && multi && quiet) content = <span className="ifs-select__value is-count">{selOpts.length} selected</span>;
   else if (filled && multi)
     content = <Tags items={selOpts} max={maxTags} />;
   else if (filled) content = selOpts[0].label;
 
-  const fld = useSelectField({ size, label, description, error, required, disabled, ariaLabel, labelledBy, className, style, focus: () => trigRef.current && trigRef.current.focus() });
+  const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: multi ? 'MultiSelect' : 'Select', focus: () => trigRef.current && trigRef.current.focus() });
   return fld.wrap(
     <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} placeholder={placeholder /* rule 8.46: empty shows nothing; the label says what to pick */}
-        filled={filled} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error} disabled={disabled} required={required}
+        filled={filled} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error} disabled={disabled} readOnly={readOnly} required={required}
         clearable={clearable && !readOnly} onClear={clear} state={state} triggerRef={trigRef}
         role="combobox" aria-haspopup="listbox" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined} aria-invalid={error ? true : undefined} aria-required={required || undefined} aria-readonly={readOnly || undefined}
         {...fld.aria} aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
@@ -251,25 +268,29 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
 // Figma: single-select-organism (3273:26820) = single-select-atom (789:18085) + single-select-list-molecule (153:62054)
 // Props: options (strings or {value,label,icon,disabled}; {divider:true} draws a separator; {action:true,label,icon,danger,onClick} is a
 // command row such as "Remove" (danger = red) that runs onClick and closes without selecting), value/defaultValue/onChange(value, option), open/defaultOpen/onOpenChange,
-// size s|m|l|xl, label (m / l: drawn above the field and names it, with the * when required; xl: prefix; s: text, audit final H1),
-// description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it, and shows at s too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
-// iconLeft, clearable (Figma show-remove-select, default true), loading, error (true, or a string shown under the field), required (rule 14.4: * after the visible label + aria-required),
-// disabled, readOnly (locked with its normal look, e.g. while a form saves; Dec 3), listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
+// size m|l|xl (field height), variant default|quiet (3-D, owner Dec 8: quiet = the text-style trigger for toolbars and footers, at the M height,
+// with the open fill while its list is open; size="s" is a deprecated alias for one release), label (m / l: drawn above the field and names it,
+// with the * when required; xl: prefix; quiet: text, audit final H1),
+// description (under the field at m / l / xl, linked with aria-describedby; an error message replaces it, and shows on quiet too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
+// iconLeft, clearable (Figma show-remove-select, default true), loading, error (a message shown under the field, or true to show the description as
+// the error: edge, icon and message together, rule 9.3), warning (2-C, Dec 8: a message with the triangle icon; the edge stays), required (rule 14.4: * after the visible label + aria-required),
+// disabled, readOnly (2-A, Dec 7: the quiet box, no caret, still focusable; also while a form saves), listPosition down|up (Figma "List position"), listTitle (e.g. "Suggested"), listSize s|l, state hover|focus|open (gallery).
 function Select(props) { return <SelectBase {...props} multi={false} />; }
 
 // Figma: multiple-select-organism (3273:33904) = multiple-select-atom (3200:7897) + multiple-select-list-molecule (3273:33695)
-// Same props as Select; value is an array. maxTags (default 5) tags then "+N". Size s shows "N selected". List stays open while picking.
+// Same props as Select; value is an array. 3-F (owner Dec 8): the tags stay inside the field; as many as fit (at most maxTags, default 5), then "+N"
+// with the hidden names as its tooltip. The quiet variant shows "N selected". List stays open while picking.
 function MultiSelect(props) { return <SelectBase {...props} multi={true} />; }
 
 // Figma: signle-combobox-organism (3375:5415). Type to filter.
 // Props: options, value/defaultValue/onChange(value, option), defaultOpen, defaultQuery, size m|l|xl, label (above at m / l, as Select), description, placeholder (none by default, rule 8.46),
-// iconLeft, clearable, loading, error, required (* after the visible label + aria-required, rule 14.4),
+// iconLeft, clearable, loading, error, warning (as Select), required (* after the visible label + aria-required, rule 14.4),
 // disabled, listPosition, listTitle ("Suggested", shown before typing), resultsTitle ("Results", while typing),
 // emptyTitle / emptyText / suggestions (Figma "No results" state: heading, hint and suggestion chips that fill the query;
 // emptyTitle defaults to No results for “<query>”, rule 8.51),
 // filter(option, query), state. While loading and open, the list shows Figma's "Searching..." panel.
 function Combobox({ options = [], value, defaultValue = null, onChange, defaultOpen = false, defaultQuery = null, size = 'm', label, placeholder, iconLeft, clearable = true,
-  loading, error, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's',
+  loading, error, warning, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's',
   emptyTitle, emptyText = 'You might be looking for', suggestions = [], state, className, style, id,
   filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
   const all = useMemo(() => options.map(norm), [options]);
@@ -293,7 +314,7 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
     else if (k === 'Tab' && dd.isOpen) close();
   };
   const text = query != null ? query : (selected ? selected.label : '');
-  const fld = useSelectField({ size, label, description, error, required, disabled, ariaLabel, labelledBy, className, style, focus: () => inputRef.current && inputRef.current.focus() });
+  const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: 'Combobox', focus: () => inputRef.current && inputRef.current.focus() });
   return fld.wrap(
     <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-combobox', fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} filled={!!selected} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error}
@@ -378,7 +399,7 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
   return (
     <span className={cx('ifs-segmented-switch', fullWidth && 'ifs-segmented-switch--full', className)}>
       {group}
-      <Select size={size === 's' ? 's' : 'm'} clearable={false} className="ifs-segmented-switch__narrow" value={val} onChange={(v, o) => setVal(v, opts.find(x => x.value === v) || o)}
+      <Select size="m" variant={size === 's' ? 'quiet' : undefined} clearable={false} className="ifs-segmented-switch__narrow" value={val} onChange={(v, o) => setVal(v, opts.find(x => x.value === v) || o)}
         aria-label={rest['aria-label']} aria-labelledby={rest['aria-labelledby']}
         options={opts.map(o => ({ value: o.value, label: o.counter != null ? `${o.label} (${o.counter})` : o.label, disabled: o.disabled }))} />
     </span>
@@ -505,15 +526,16 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
 }
 
 // DatePicker = select trigger (single-select-atom look) + Calendar popup (date-picker-molecule 3406:9510).
-// Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size s|m|l|xl, label (above at m / l, as Select), description,
+// Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size m|l|xl, variant default|quiet (as Select; size="s" a deprecated alias), label (above at m / l, as Select), description, warning (as Select),
 // placeholder (none by default: an empty DatePicker shows nothing, rule 8.46), required (* after the visible label + aria-required, rule 14.4),
 // format(date) → string, range, clearable, iconLeft (default system-calendar-date; null hides it), showApply (Figma show-apply-button:
 // picks stay a draft until the full-width Apply button commits them), applyLabel, error, disabled, listPosition down|up, state,
 // plus Calendar props (today, events, min, max).
-function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size = 'm', label, placeholder,
+function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder,
   format = d => IFS.format.date(d), range = false, clearable = true,
   iconLeft = 'system-calendar-date', showApply = false, applyLabel = 'Apply',
-  error, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
+  error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
+  const { sz: size } = useQuiet(sizeProp, variant, 'DatePicker');
   const [val, setVal] = useControlled(value, defaultValue, onChange);
   const [isOpen, setOpenRaw] = useControlled(open, defaultOpen, onOpenChange);
   const [draft, setDraft] = useState(val);
@@ -526,7 +548,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
   const done = () => { setOpen(false); trigRef.current && trigRef.current.focus(); };
   const onPick = v => { if (showApply) { setDraft(v); return; } setVal(v); if (!range || (v && v.end)) done(); };
   const canApply = range ? !!(draft && draft.start && draft.end) : !!draft;
-  const fld = useSelectField({ size, label, description, error, required, disabled, ariaLabel, labelledBy, className, style, focus: () => trigRef.current && trigRef.current.focus() });
+  const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: 'DatePicker', focus: () => trigRef.current && trigRef.current.focus() });
   return fld.wrap(
     <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-datepicker', fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} placeholder={placeholder} filled={filled} iconLeft={iconLeft} isOpen={isOpen} error={error} disabled={disabled}
