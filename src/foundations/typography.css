@@ -12,13 +12,13 @@
 
    Levels: Small (rare: disclaimers, footnotes, text inside a fixed small shape), Body (default; all content and labels),
    Large (H4 titles, L-size controls), H3/H2/H1, Display S/M/L. Caption is retired (= Small).
-   Weights: 400 content · 500 every label, name and control · 600 H4 only.
+   Weights: 400 content · 500 every label, name and control · 600 H4 only · 700 list group titles only (3-E2b, owner Dec 8).
    Rules: guide/rules.md §2
    ========================================================================== */
 
 :root{
   /* Letter-spacing primitives (Figma "letter-spacing/letter-spacing-*"; --05 = -0.5px, 03 = +0.3px) */
-  /* reserved (Figma steps, not read by the kit yet; final check TK-27): --font-tracking-minus-06, --font-tracking-plus-02, --font-tracking-plus-03 */
+  /* reserved (Figma steps, not read by the kit yet; final check TK-27): --font-tracking-minus-06, --font-tracking-plus-02. plus-03 is read by the list group title (3-E2, owner Dec 8) */
   --font-tracking-minus-06:-0.6px;--font-tracking-minus-05:-0.5px;
   --font-tracking-minus-03:-0.3px;--font-tracking-minus-02:-0.2px;
   --font-tracking-minus-015:-0.15px;--font-tracking-minus-01:-0.1px;
@@ -67,6 +67,11 @@
   /* Label/S/medium (2.0.6, rule 10.11): in-chart data labels only (bar-end values, slice shares, waterfall and funnel labels); everywhere else labels are M */
   --font-label-s-medium-weight:var(--font-weight-medium);--font-label-s-medium-tracking:var(--font-tracking-plus-01);
   --font-label-s-medium:var(--font-label-s-medium-weight) var(--font-size-s) var(--font-family-text);
+  /* List group title (3-E2 + 3-E2b + 3-E3, owner Dec 8): the group titles of menus, select lists and the side navigation (.ifs-menu__title,
+     .ifs-select__list-title, .ifs-nav-subtitle__label). Small size (12 at Comfortable), bold 700 (the only bold in the kit), tracking +0.3,
+     in capitals: the component sets text-transform, the string stays sentence case (the named exception in rule 2.9). Colour: --color-text-group-title. */
+  --font-list-group-title-weight:var(--font-weight-bold);--font-list-group-title-tracking:var(--font-tracking-plus-03);
+  --font-list-group-title:var(--font-list-group-title-weight) var(--font-size-s) var(--font-family-text);
 
   /* Code — code, formulas, JSON. Code/M matches Body (default, also inline in Body text); Code/S only inside Small text (regular, like Body/S) */
   --font-code-m-regular-weight:var(--font-weight-regular);--font-code-m-regular-tracking:var(--font-tracking-0);

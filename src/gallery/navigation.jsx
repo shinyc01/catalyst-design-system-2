@@ -43,6 +43,12 @@ export default IFS_GALLERY;
       <Box><NavItem type="submenu" expanded>Submenu</NavItem></Box>
     </Row>
     <Row label="subtitle"><Box w={216}><NavSubtitle action={{ label: 'Add alternative' }}>Alternatives</NavSubtitle></Box></Row>
+    <Row label="groups (3-E3): group titles share the menu type; a divider before each new group; current = fill + label, no edge line (4-N1)" style={{ alignItems: 'flex-start' }}>
+      <Box w={216}><div style={{ display: 'flex', flexDirection: 'column' }}>
+        <NavSubtitle>Portfolio</NavSubtitle><NavItem active>Investments</NavItem><NavItem>Scenarios</NavItem>
+        <NavSubtitle>Assets</NavSubtitle><NavItem>Asset register</NavItem><NavItem>Risk register</NavItem>
+      </div></Box>
+    </Row>
   </> });
 
   IFS_GALLERY.push({ name: 'SideNav', figma: 'navigation-panel-organism (1545:2808)', render: () => {

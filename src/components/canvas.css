@@ -11,6 +11,10 @@
 .ifs-map-cluster__fit{width:var(--size-32);height:var(--size-32);padding:var(--space-150) var(--space-250)} /* button Ghost M (32) in a fixed 32x32 frame */
 .ifs-map-cluster__fit .ifs-button__label{padding:0 var(--space-100)}
 .ifs-map-cluster__fit--idle{color:var(--color-text-soft)} /* Fit beside the icon buttons: the rest look of a tool (Q4, Dec 1: always, there is no selected state) */
+/* ToolGroup (3-C, owner Dec 8): the map cluster box (above; --map-glass on a map, 3-C2) holding ghost IconButtons M, no dividers. Vertical keeps
+   the cluster width; horizontal runs in a row at the same 38 height (32 button + 2 padding + 1 line, each side). The on tool's look is the
+   shared tool-on look (1-I1, button.css), not restyled here. */
+.ifs-tool-group--horizontal{flex-direction:row;width:auto;height:calc(var(--size-32) + 2 * var(--space-50) + 2 * var(--border-width-default))}
 /* Focus ring for the tools (shared ring). */
 .ifs-map-cluster .ifs-icon-button:focus-visible,.ifs-map-cluster .ifs-button:focus-visible{outline:none;--ring:var(--focus-ring)}
 

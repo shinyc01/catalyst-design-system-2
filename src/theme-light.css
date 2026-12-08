@@ -45,6 +45,7 @@
 --color-text-softer:var(--palette-core-300); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.42 to 3.89 -> 5.74; now the same as soft (no core step between 300 and 400) (Dec 3 draft: core-400) */
 --color-text-disabled:var(--palette-core-550); /* Figma Light: @core/550 (Dec 3 draft: core-600) */
 --color-text-completed:var(--palette-core-200); /* as soft */
+--color-text-group-title:var(--palette-core-450); /* list group titles, Light only (owner Dec 8): lighter, core 450 #737373, 4.74:1 on white (the lightest passing step) */
 --color-text-placeholder:var(--color-text-softer); /* restated so it re-resolves */
 --color-text-focus:var(--palette-info-700); /* info 600 is 4.34 on a hovered row in a modal */
 --color-text-accent-purple:var(--palette-purple-600); /* #6952c6 */
@@ -166,6 +167,7 @@
 --color-background-toggle-on-pressed:var(--palette-muted-purple-500); /* 1-I1: on, while pressed */
 --color-icon-toggle-on:var(--palette-core-1000); /* 1-I1: white icon on the on fill (5.42:1) */
 --color-icon-toggle-off:var(--palette-core-550); /* pin / follow off (owner Dec 7): core 550, the lightest step that passes on a row (3.36:1) */
+--color-state-menu-hover:var(--color-state-hover); /* Menu (owner Dec 8): Light keeps the normal hover, muted purple 500 at 10 (Dark is one step stronger) */
 --color-background-info-soft:var(--palette-info-500-alpha-10);
 --color-background-info:var(--palette-info-500-alpha-25);
 --color-background-accent-purple-soft:var(--palette-purple-500-alpha-10);

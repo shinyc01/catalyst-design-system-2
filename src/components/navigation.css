@@ -44,13 +44,8 @@
 .ifs-nav-item:active,.ifs-nav-item[data-state=pressed]{background-color:var(--color-state-pressed);color:var(--color-text)}
 .ifs-nav-item:hover .ifs-icon,.ifs-nav-item[data-state=hover] .ifs-icon,
 .ifs-nav-item[aria-current=page] .ifs-icon,.ifs-nav-item--active .ifs-icon{color:var(--color-icon)}
-/* Q1 (Nov 30): the second "current" cue (WCAG 1.4.11: the selected fill alone is 1.11:1 on the page): a straight 1 px --color-border-strong (core 450) line on the start edge, a
-   background layer clipped by the corners like the field bottom line (forms.css); it stays on hover and press (3.63:1 on the selected fill, 3.35 on the hover fill, on the page; Dec 3).
-   Nav items, nav bar items (here) and nav-tree rows (patterns-nav-bar.css); tool toggles take it on the bottom edge (button.css). */
-.ifs-nav-item[aria-current=page],.ifs-nav-item--active,.ifs-navbar__item[aria-current=page]{
-  background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
-  background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
-:is(.ifs-nav-item[aria-current=page],.ifs-nav-item--active,.ifs-navbar__item[aria-current=page]):dir(rtl){background-position:100% 0}
+/* 4-N1 (owner Dec 4): no start-edge line on the current nav item or nav bar item (the Q1 line of Nov 30 is gone here); the current item is the
+   selected fill and the full-strength label (--color-text; Atlassian, Fluent, Polaris). Forced colours keep Highlight (below). */
 .ifs-nav-item:disabled,.ifs-nav-item[aria-disabled=true]{background:transparent;color:var(--color-text-disabled);cursor:not-allowed}
 .ifs-nav-item:disabled .ifs-icon,.ifs-nav-item[aria-disabled=true] .ifs-icon{color:var(--color-icon-disabled)}
 /* Child: corner arrow, gap 2 */
@@ -71,12 +66,20 @@
 .ifs-nav-item--submenu:hover .ifs-icon,.ifs-nav-item--submenu[data-state=hover] .ifs-icon{color:var(--color-icon-soft)}
 .ifs-nav-item--submenu[aria-expanded=true]{background:transparent;color:var(--color-text-softer)}
 .ifs-nav-item--submenu[aria-expanded=true] .ifs-icon{color:var(--color-icon-softer)}
-/* Subtitle: section heading, 30px, Label/M/medium (sentence case) disabled colour */
+/* Subtitle: the group title, 30px, 12 above / 4 below (its own room, kept). 3-E3 (owner Dec 8): it shares the list group title TYPE with menus
+   (12 bold capitals, tracking +0.3, --color-text-group-title: --font-list-group-title, selection.css); the string stays sentence case (rule 2.9). */
 .ifs-nav-subtitle{box-sizing:border-box;display:flex;align-items:center;gap:var(--space-100);min-height:1.875rem;
   padding-block:var(--space-300) var(--space-100);padding-inline:var(--space-200) var(--space-100);
   border-radius:var(--radius-control)}
-.ifs-nav-subtitle__label{flex:1;min-width:0;margin:0;color:var(--color-text-softer) /* G2 #9 */;
-  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
+.ifs-nav-subtitle__label{flex:1;min-width:0;margin:0;color:var(--color-text-group-title);
+  font:var(--font-list-group-title);letter-spacing:var(--font-list-group-title-tracking);text-transform:uppercase}
+/* 3-E3 (owner Dec 8): a divider between groups, as in menus: a 1 px --color-border-soft line above every group title that follows other rows
+   (a SideNav section, a SideNavTree section, or a NavSubtitle placed after nav items); 4 below the line, then the subtitle's own 12. */
+:is(.ifs-sidenav__section,.ifs-nav-tree__section):has(> .ifs-nav-subtitle:first-child):not(:first-child){
+  padding-block-start:var(--space-100);box-shadow:inset 0 var(--border-width-default) 0 var(--color-border-soft)}
+.ifs-nav-subtitle:not(:first-child){position:relative;margin-block-start:calc(2 * var(--space-100) + var(--border-width-default))}
+.ifs-nav-subtitle:not(:first-child)::before{content:"";position:absolute;inset-inline:0;inset-block-start:calc(-1 * (var(--space-100) + var(--border-width-default)));
+  height:var(--border-width-default);background:var(--color-border-soft)}
 
 /* ---------- Tabs: tab-organism + tab ---------- */
 .ifs-tabs{display:flex;align-items:stretch;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft);overflow-x:auto;scrollbar-width:none}

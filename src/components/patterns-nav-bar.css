@@ -114,7 +114,7 @@
 .ifs-nav-tree__row.is-current{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 5, hover 8, pressed 5 */
 .ifs-nav-tree__row:hover{background-color:var(--color-state-hover);color:var(--color-text)}
 .ifs-nav-tree__row:active{background-color:var(--color-state-pressed);color:var(--color-text)}
-/* Q1 (Nov 30): the second "current" cue, the start-edge line of the nav item (navigation.css) */
+/* Q1 (Nov 30): the second "current" cue, a 1 px start-edge line (nav-tree rows keep it; NavItem and NavBar item dropped theirs in 4-N1, owner Dec 4) */
 .ifs-nav-tree__row.is-current{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
   background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
 .ifs-nav-tree__row.is-current:dir(rtl){background-position:100% 0}

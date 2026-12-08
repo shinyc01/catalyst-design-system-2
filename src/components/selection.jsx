@@ -52,7 +52,9 @@ function useOutside(active, refs, onOutside) {
     return () => document.removeEventListener('mousedown', h);
   }, [active]);
 }
-const norm = o => (o && typeof o === 'object') ? (o.divider ? { ...o, disabled: true } : o) : { value: o, label: String(o) };
+const norm = o => (o && typeof o === 'object') ? (o.divider || o.title != null ? { ...o, disabled: true } : o) : { value: o, label: String(o) };
+// 3-E (owner Dec 8): the shared list puts a divider before every group title but the first (Menu, Select, MultiSelect, Combobox).
+const groupDividers = list => list.flatMap((it, i) => (it && it.title != null && i > 0 && !(list[i - 1] && list[i - 1].divider) ? [{ divider: true, disabled: true }, it] : [it]));
 
 // Field shell for the select family (audit final H1, rules 8.46 / 14.4 / 9.19): at size m / l a `label` is drawn above the control
 // (with the * marker when required) and names it; a description, or an error string in its place, sits below and is linked with
@@ -120,14 +122,17 @@ function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition,
       {opts.length === 0 && empty}
       {opts.map((o, i) => {
         if (o.divider) return <div key={`d${i}`} role="separator" className="ifs-select__divider" />;
+        if (o.title != null) return <div key={`t${i}`} role="presentation" className="ifs-select__list-title">{o.title}</div>;
         const sel = !o.action && isSelected(o);
         return (
           <div key={o.action ? `a${i}` : String(o.value)} id={`${id}-${i}`} data-index={i} role="option" aria-selected={o.action ? undefined : sel} aria-disabled={o.disabled || undefined}
-            className={cx('ifs-select__option', sel && 'is-selected', i === active && 'is-active', o.disabled && 'is-disabled', o.action && 'ifs-select__option--action', o.danger && 'is-danger')}
+            className={cx('ifs-select__option', sel && 'is-selected', i === active && 'is-active', o.disabled && 'is-disabled', o.action && 'ifs-select__option--action', o.danger && 'is-danger', o.description && 'has-description')}
             onClick={() => !o.disabled && onPick(o)}>
             {multi && !o.action && <span className="ifs-select__check" aria-hidden="true">{sel && <IFS.Icon name="system-check" size={12} />}</span>}
             {o.icon && <IFS.Icon name={o.icon} size={listSize === 'l' ? 16 : 12} />}
-            <span className="ifs-select__option-label" title={o.label}>{o.label}</span>
+            {o.description
+              ? <span className="ifs-select__option-text"><span className="ifs-select__option-label" title={o.label}>{o.label}</span><span className="ifs-select__option-desc">{o.description}</span></span>
+              : <span className="ifs-select__option-label" title={o.label}>{o.label}</span>}
             {!multi && sel && <IFS.Icon name="system-check" size={12} className="ifs-select__option-check" />}
           </div>
         );
@@ -193,10 +198,10 @@ function scrollActive(listRef, active) {
 function SelectBase({ multi, options = [], value, defaultValue, onChange, open, defaultOpen = false, onOpenChange,
   size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, disabled, readOnly, required, maxTags = 5,
   listPosition = 'down', listTitle, listSize = 's', state, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
-  const opts = useMemo(() => options.map(norm), [options]);
+  const opts = useMemo(() => groupDividers(options.map(norm)), [options]);
   const [val, setVal] = useControlled(value, defaultValue !== undefined ? defaultValue : (multi ? [] : null), onChange);
   const values = multi ? (val || []) : (val == null ? [] : [val]);
-  const isSelected = o => values.includes(o.value);
+  const isSelected = o => !o.divider && o.title == null && values.includes(o.value);
   const listId = useUid('ifs-select-list');
   const rootRef = useRef(null), trigRef = useRef(null), listRef = useRef(null), floatRef = useRef(null);
   const dd = useDropdown({ open, defaultOpen, onOpenChange, disabled: disabled || readOnly, opts,
@@ -249,7 +254,8 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
 }
 
 // Figma: single-select-organism (3273:26820) = single-select-atom (789:18085) + single-select-list-molecule (153:62054)
-// Props: options (strings or {value,label,icon,disabled}; {divider:true} draws a separator; {action:true,label,icon,danger,onClick} is a
+// Props: options (strings or {value,label,icon,disabled,description}; description = a 2-line option (3-E, owner Dec 8); {title:'Group'} = a group title, with a divider
+// added before every one but the first (the shared Menu list, 3-E); {divider:true} draws a separator; {action:true,label,icon,danger,onClick} is a
 // command row such as "Remove" (danger = red) that runs onClick and closes without selecting), value/defaultValue/onChange(value, option), open/defaultOpen/onOpenChange,
 // size s|m|l|xl, label (m / l: drawn above the field and names it, with the * when required; xl: prefix; s: text, audit final H1),
 // description (under the field at m / l / xl, linked with aria-describedby; an error string replaces it, and shows at s too, with its icon), placeholder (none by default: an empty Select shows nothing, rule 8.46; an example value only),
@@ -272,11 +278,11 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
   loading, error, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's',
   emptyTitle, emptyText = 'You might be looking for', suggestions = [], state, className, style, id,
   filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest }) {
-  const all = useMemo(() => options.map(norm), [options]);
+  const all = useMemo(() => groupDividers(options.map(norm)), [options]);
   const [val, setVal] = useControlled(value, defaultValue, onChange);
-  const selected = all.find(o => o.value === val);
+  const selected = all.find(o => !o.divider && o.title == null && o.value === val);
   const [query, setQuery] = useState(defaultQuery); // null = not typing, show the selected label
-  const opts = query ? all.filter(o => filter(o, query)) : all;
+  const opts = query ? all.filter(o => !o.divider && o.title == null && filter(o, query)) : all; // typing drops group titles and dividers
   const listId = useUid('ifs-combo-list');
   const rootRef = useRef(null), listRef = useRef(null), inputRef = useRef(null), floatRef = useRef(null);
   const dd = useDropdown({ disabled, opts, defaultOpen,
@@ -404,6 +410,52 @@ function Chip({ children, selected, defaultSelected = false, onChange, iconLeft,
         ? <span className="ifs-chip__remove" role="button" aria-label="Remove" onClick={e => { e.stopPropagation(); e.preventDefault(); if (!disabled) onRemove(); }}><IFS.Icon name={rightIcon} size={12} /></span>
         : <IFS.Icon name={rightIcon} size={12} />)}
     </button>
+  );
+}
+
+// ---------- ChipRow ----------
+// A row of filter chips that stays on one line (3-B, owner Dec 8): the chips that fit show; the rest go behind a "+N" chip that opens a compact
+// Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them, each still removable (not a tooltip: a tooltip cannot hold buttons,
+// WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is never clipped. Tables filter with their column filters by default; a chip
+// filter row is only for a special table (or a map) that needs filters beyond its columns (rule 14.5).
+// Props: children (Chip elements, usually removable, each with a key), label (accessible name of the group, default "Filters"),
+// moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
+function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest }) {
+  const chips = React.Children.toArray(children).filter(Boolean);
+  const boxRef = useRef(null), measRef = useRef(null);
+  const [fit, setFit] = useState(chips.length);
+  const key = chips.map(c => c.key).join('\u0000');
+  useLayoutEffect(() => {
+    const box = boxRef.current, meas = measRef.current;
+    if (!box || !meas) return;
+    const calc = () => {
+      const kids = [...meas.children], gap = parseFloat(getComputedStyle(meas).columnGap) || 0, avail = box.clientWidth;
+      const plus = kids[kids.length - 1].offsetWidth, widths = kids.slice(0, -1).map(k => k.offsetWidth);
+      const need = n => widths.slice(0, n).reduce((a, w) => a + w + gap, 0) + (n < widths.length ? plus : -gap);
+      let k = widths.length;
+      while (k > 0 && need(k) > avail) k--;
+      setFit(k);
+    };
+    calc();
+    const ro = window.ResizeObserver ? new ResizeObserver(calc) : null;
+    ro && ro.observe(box);
+    return () => ro && ro.disconnect();
+  }, [key]);
+  const shown = chips.slice(0, fit), hidden = chips.slice(fit);
+  return (
+    <div ref={boxRef} role="group" aria-label={label} className={cx('ifs-chip-row', className)} style={style} {...rest}>
+      <div className="ifs-chip-row__chips">{shown}</div>
+      {hidden.length > 0 && IFS.Popover && (
+        <IFS.Popover size="s" title={moreTitle} count={hidden.length}
+          trigger={<Chip aria-pressed={undefined} aria-label={moreLabel(hidden.length)} onClick={e => e.preventDefault()}>+{hidden.length}</Chip>}>
+          <div className="ifs-chip-row__more">{hidden}</div>
+        </IFS.Popover>
+      )}
+      <div ref={measRef} className="ifs-chip-row__measure" aria-hidden="true">
+        {chips}
+        <Chip>+{chips.length}</Chip>
+      </div>
+    </div>
   );
 }
 
@@ -596,11 +648,14 @@ function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub
 }
 
 // Figma: single-select-list-molecule (445715ff…, 153:62054) of single-select-list-atom (1e822b07…, 153:61939), Size S (32):
-// 4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85; SP6 Nov 30, Q1 Dec 1), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80; rows Body/M/medium --color-text-soft, hover = button secondary hover.
+// 4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85; SP6 Nov 30, Q1 Dec 1), the solid level 2 edge --color-border-floating (Q2, Dec 1), --blur-80;
+// rows Body/M/regular in --color-text at rest, on hover and when picked (3-E4, owner Dec 8); hover = --color-state-menu-hover (Dark white 20, Light the normal hover).
+// Menu is the one shared list (owner Dec 8): menu buttons open it; Select, MultiSelect and Combobox open the same list look (OptionList above), with the same
+// option variants (1 line, or 2 lines with a description, the check on the first line: 3-E, 3-E5), group titles (12 bold capitals, 3-E2) and a divider before each new group.
 // A dropdown of commands anchored to a trigger. Rendered at the end of <body> (Floating), so no scrolling or blurred parent clips it.
 // Props: items = [{ label, icon, shortcut (Figma show-shortcut), description (Figma description line), danger, disabled, reason (tooltip on
 // a disabled item), selected (check), prefix (node before the label), items (submenu), keepOpen, onClick(item, event), hidden }
-//   | { divider: true } | { title: 'Section' }],
+//   | { divider: true } | { title: 'Group' } (a list group title: not focusable, a divider is added before every one but the first, 3-E)],
 // trigger (element; gets aria-haspopup/aria-expanded and the pressed look) or anchor (DOMRect or element, for menus opened elsewhere)
 // or inline (just the list, in place: galleries and custom popovers),
 // open / defaultOpen / onOpenChange, onSelect(item), align end|start, position down|up (flips when there is no room),
@@ -622,7 +677,7 @@ function Menu({ items = [], trigger, more, anchor, inline = false, open, default
   const norm = arr => {
     const shown = arr.filter(it => it && !it.hidden);
     const ok = shown.filter(it => !it.destructive), bad = shown.filter(it => it.destructive);
-    const joined = [...ok, ...(ok.length && bad.length && !ok[ok.length - 1].divider ? [{ divider: true }] : []), ...bad];
+    const joined = groupDividers([...ok, ...(ok.length && bad.length && !ok[ok.length - 1].divider ? [{ divider: true }] : []), ...bad]);
     return joined.map(it => (it.divider || it.title) ? it : {
       ...it, danger: it.danger || it.destructive, items: Array.isArray(it.items) ? norm(it.items) : Array.isArray(it.submenu) ? norm(it.submenu) : undefined,
       ...(it.copy ? { keepOpen: true, label: copied ? 'Copied' : (it.label || 'Copy link'), icon: copied ? 'system-check' : (it.icon || 'system-link'),
@@ -679,5 +734,5 @@ function Menu({ items = [], trigger, more, anchor, inline = false, open, default
   );
 }
 
-Object.assign(IFS, { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, Calendar, DatePicker });
-export { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, Calendar, DatePicker };
+Object.assign(IFS, { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker });
+export { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker };

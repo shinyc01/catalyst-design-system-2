@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, Calendar, DatePicker } = IFS;
+  const { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const LONG = 'Scenario Pricing Model Affected by Various Customer segments';
   const OPTS = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel', LONG].map((l, i) => ({ value: i + 1, label: l }));
@@ -79,11 +79,23 @@ export default IFS_GALLERY;
     { divider: true },
     { label: 'Delete', icon: 'system-trash-delete', danger: true },
   ];
+  const REVIEWERS = two => [{ title: 'Your team' }, { label: 'Jordan Park', description: two ? 'Portfolio owner · Grid reliability' : undefined, selected: true },
+    { label: 'Mahsa Rahimi', description: two ? 'Analyst · Asset strategy' : undefined, selected: false },
+    { title: 'Finance' }, { label: 'Lee Chen', description: two ? 'Capital planning' : undefined, selected: false, state: 'hover' }, { label: 'Priya Natarajan', description: two ? 'Controller' : undefined, selected: false }];
+  const REVIEWER_OPTS = [{ title: 'Your team' }, { value: 1, label: 'Jordan Park', description: 'Portfolio owner · Grid reliability' }, { value: 2, label: 'Mahsa Rahimi', description: 'Analyst · Asset strategy' },
+    { title: 'Finance' }, { value: 3, label: 'Lee Chen', description: 'Capital planning' }, { value: 4, label: 'Priya Natarajan', description: 'Controller' }];
   IFS_GALLERY.push({ name: 'Menu', figma: 'single-select-list-molecule (153:62054) · single-select-list-atom (153:61939)', render: () => <>
     <Row label="list · size s (200) · size l (320, with descriptions)" style={{ alignItems: 'flex-start' }}>
       <Menu inline items={MENU} />
       <Menu inline items={[{ label: 'Default' }, { label: 'Hover', state: 'hover' }, { label: 'Selected', selected: true }, { label: 'Disabled', disabled: true }, { label: 'Danger', danger: true }]} />
       <Menu inline size="l" items={[{ label: 'Approve', description: 'Moves the item to the next stage' }, { label: 'Approve with note', description: 'Adds a note for the next approver' }]} />
+    </Row>
+    <Row label="groups (3-E, owner Dec 8): 1 line · 2 lines with a description (check on the first line, 3-E5) · a divider before each new group" style={{ alignItems: 'flex-start' }}>
+      <Menu inline size="l" label="Reviewer" items={REVIEWERS(false)} />
+      <Menu inline size="l" label="Reviewer, with roles" items={REVIEWERS(true)} />
+    </Row>
+    <Row label="Select opens the same list (groups, 2-line options)" style={{ alignItems: 'flex-start', height: 300 }}>
+      <div style={{ width: 320 }}><Select size="m" defaultOpen label="Reviewer" listSize="l" defaultValue={1} options={REVIEWER_OPTS} /></div>
     </Row>
     <Row label="destructive last · copy link · disabled with reason" style={{ alignItems: 'flex-start' }}>
       <Menu inline items={[{ label: 'Delete', icon: 'system-trash-delete', destructive: true }, { label: 'Copy link', copy: true }, { label: 'Compare', icon: 'compare', disabled: true, reason: 'Compare is not available for a Draft in the Input stage' }, { label: 'Rename', icon: 'system-edit-rename' }]} />
@@ -107,6 +119,19 @@ export default IFS_GALLERY;
       <Chip onRemove={() => {}}>Removable</Chip>
     </Row>
   </> });
+
+  const FILTERS = ['North region', 'FY27', 'Over $1M', 'Shaping', 'Under review', 'Grid reliability', 'Owner: Jordan Park', 'Has risk'];
+  IFS_GALLERY.push({ name: 'ChipRow', figma: 'none (kit-only: filter chips on one line, the rest behind "+N", 3-B, owner Dec 8)', render: () => {
+    const [chips, setChips] = React.useState(FILTERS);
+    return <>
+      <Row label="one line · +N opens the compact popover (each chip still removable) · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
+        <div style={{ width: 480, display: 'flex', alignItems: 'center', gap: 'var(--space-200)' }}>
+          <ChipRow label="Map filters" style={{ flex: 1 }}>{chips.map(n => <Chip key={n} onRemove={() => setChips(chips.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
+          <IFS.Button type="ghost" size="s" onClick={() => setChips(FILTERS)}>Reset</IFS.Button>
+        </div>
+      </Row>
+    </>;
+  } });
 
   const feb = new Date(2026, 1, 1);
   IFS_GALLERY.push({ name: 'DatePicker', figma: 'date-picker-molecule (3406:9510) · date-atom (1440:5201)', render: () => <>

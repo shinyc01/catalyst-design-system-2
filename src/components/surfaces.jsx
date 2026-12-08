@@ -444,7 +444,9 @@ Panel.panelMode = 'push'; // AppShell panel mode by job (Nov 19): a docked panel
 // search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),
 // the field shows ✕ to clear once it has text, onFilter (show-filter: Secondary M icon-button),
 // children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.
-function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, children, width, inline, className, style }) {
+// size m (default) | s: the compact popover for small pick lists (3-B compact popover, owner Dec 8): 280 wide, a compact header (title Label/M in
+// text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's "+N" uses it.
+function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, children, width, inline, className, style }) {
   const [isOpen, setOpen] = useSurfaceState(open, defaultOpen, onOpenChange);
   const [innerQ, setInnerQ] = React.useState('');
   const q = searchValue !== undefined ? searchValue : innerQ;
@@ -471,7 +473,7 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', ti
   }, [ex.mounted, inline]);
   const card = (inline || ex.mounted) && (
     <div ref={ref} id={id} role="dialog" aria-label={typeof title === 'string' ? title : undefined} tabIndex={-1}
-      className={IFS.cx('ifs-popover', align === 'end' && 'ifs-popover--end', !inline && ex.leaving && 'is-leaving', className)} style={{ width: IFS.remOf(width), ...style }}>
+      className={IFS.cx('ifs-popover', size === 's' && 'ifs-popover--s', align === 'end' && 'ifs-popover--end', !inline && ex.leaving && 'is-leaving', className)} style={{ width: IFS.remOf(width), ...style }}>
       {(title != null || showClose) && <div className="ifs-popover__header">
         <div className="ifs-popover__title">
           {title != null && <span className="ifs-surface__title">{title}</span>}
