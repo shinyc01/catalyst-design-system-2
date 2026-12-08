@@ -14,12 +14,12 @@ const MIRRORED_ICONS = new Set(['arrow-left', 'arrow-right', 'arrow-chevron-left
   'arrow-caret-left-filled', 'arrow-caret-right-filled', 'arrow-bar-left', 'arrow-bar-right', 'arrow-back-up',
   'corner-down-left-arrow', 'corner-down-right-arrow', 'icon-arrow-down-left', 'exit-arrow-back', 'log out', 'layout-sidebar-right']);
 
-// Status colours drawn into the icon artwork (status-*-filled, cooper-evidence-icon) get a class, so the fill reads a colour role
+// Status colours drawn into the icon artwork (status-*-filled) get a class, so the fill reads a colour role
 // (_core.css) and a theme can remap it (C3); the hex in the artwork stays as the fallback.
 const ICON_FILL_ROLE = { '#EE3C3B': 'danger', '#FFAF2E': 'warning', '#2EBC5D': 'success', '#8366F7': 'accent-purple' }; // raw-ok: the artwork's hex, looked up to find its role
 const roleFills = svg => svg.replace(/fill="(#[0-9A-Fa-f]{6})"/g, (m, h) => (ICON_FILL_ROLE[h.toUpperCase()] ? `${m} class="ifs-icon__fill--${ICON_FILL_ROLE[h.toUpperCase()]}"` : m));
 
-// Icon artwork exported from Figma reuses fixed ids (clipPath, gradients, masks: e.g. cooper-evidence-icon's clip0_4131_18650), so a second
+// Icon artwork exported from Figma reuses fixed ids (clipPath, gradients, masks: e.g. the old cooper-evidence-icon clip0_4131_18650), so a second
 // instance on the page would point at the first one's defs (and draw nothing once that one is hidden or gone). Each rendered instance gets
 // its own suffix on every id and on the references to it (url(#…), href="#…").
 let iconUid = 0;
