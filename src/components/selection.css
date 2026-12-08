@@ -278,7 +278,7 @@
 .ifs-menu__list--l{width:var(--layout-menu-width-l)}
 .ifs-menu__title{flex:none;display:flex;align-items:center}
 /* List group title (3-E, 3-E2, 3-E2b, 3-E3; owner Dec 8): one look for menus and select lists (the side nav shares the type, navigation.css):
-   12 bold capitals, tracking +0.3, --color-text-group-title (Dark #999 7.19:1, Light core 450 4.74:1); extra space above, not hoverable.
+   12 bold capitals, tracking +0.3, --color-text-group-title (Dark = text softer, 7.19:1; Light core 450, 4.74:1); extra space above, not hoverable.
    A divider sits before every group title but the first (Menu and Select add it). */
 :is(.ifs-menu__title,.ifs-select__list-title){padding:var(--space-200) var(--space-200) var(--space-50);color:var(--color-text-group-title);
   font:var(--font-list-group-title);letter-spacing:var(--font-list-group-title-tracking);text-transform:uppercase;pointer-events:none}

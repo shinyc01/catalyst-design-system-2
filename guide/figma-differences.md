@@ -60,7 +60,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Disabled Cooper chip icon (Dec 3, rule 1.4; `CooperChip`) | the icon at 50% opacity | solid `--color-icon-disabled`, the same grey as its label | point the disabled icon at `icon/disabled` |
 | Sankey dimmed nodes (Dec 3, rule 10; `Sankey`) | other nodes at 40% opacity on hover | they darken like every other chart (`--color-data-viz-dim-filter`), never see-through; High Contrast keeps the 40% fade | draw dimmed nodes darkened, not faded |
 | Investment value impact gridlines (Dec 3, rule 10.4; `InvestmentValueImpact`) | dashed 3 / 5 gridlines at 50% | solid 1 px `--color-border` gridlines, the zero line `--color-border-strong`, like every chart | redraw the gridlines solid |
-| States current / on second cue (Q1, rule 7.1) | likely the 10 fill only (not checked in Figma) | a 1 px 40% start-edge line on the current nav item, nav bar item, nav-tree row, selected list row and Cooper history rows; a bottom line on an on tool toggle | add the line to those variants |
+| States current / on second cue (Q1, rule 7.1) | likely the 10 fill only (not checked in Figma) | a 1 px 40% start-edge line on the current nav-tree row, selected list row and Cooper history rows; a bottom line on an on tool toggle. The current nav item and nav bar item have no line since 4-N1 (owner Dec 4; next section) | add the line to those variants |
 | Field error icon (IS-6, rule 7.1) | likely the message only (not checked in Figma) | `status-error-filled` (16) before the message, on every field shell and at size s of the select family | add the icon to the error variants |
 | Focus ring offset (IP4, rule 7.3) | likely written out per component (not checked in Figma) | `--focus-ring-offset` / `-offset-s`, the ring outside a 4 or 2 px ring | add the effect styles |
 | Line chart hover points (A34, rule 10.6) | likely points on the first series only (not checked in Figma) | no points by default; every line shows its point at the hovered position | update the line chart frames |
@@ -69,6 +69,20 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Reduced-transparency twin of the modal and lifted chart card (A11Y H2, Nov 30; rule 4.2) | no reduced-transparency mode | code-only role `--color-surface-secondary-solid` (#0d0d0d, white 5 on black) | none (Figma has no such mode); keep it code-only |
 | Widget builder size bars (TK-9, Nov 30; renamed Dec 1, TD-4) | likely a raw grey (not checked in Figma) | code-only role `--color-background-size-option-selected` (#999; the old `-on` name is an alias until 3.0) | bind the bars to the role if it is added as a variable, or keep it code-only |
 | Live cursors (`LiveCursors`, Collaboration pattern; closed Nov 30, rules section 15) | no component | a decided code-only component: cursors show on framework canvases | add a cursor-layer component, or note it as code-only |
+
+## Menu, navigation and containers (owner Dec 4 and Dec 8, 2.0.9)
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| List group titles (3-E2, 3-E2b, 3-E3; rules 2.3, 2.8, 2.9) | menu section titles Label/M/medium, nav subtitle Label/M/medium (14/500) in sentence case | one style, List group title: 12 bold 700, tracking +0.3, capitals (the string stays sentence case), `--color-text-group-title` (Dark #999, Light core 450 #737373); new token `--font-weight-bold` 700, Inter loads 400–700 | add the Inter Bold style and a "List group title" text style (12 / 700 / +0.3, upper case); use it in menus, select lists and the side nav |
+| Menu and select list options (3-E4, menu Dark-only; rule 14.9) | option text soft, white on hover; hover the normal hover fill; descriptions text softer, soft on hover | option text `--color-text` at rest, on hover and when picked; hover `--color-state-menu-hover` (Dark white 20, Light the normal hover); descriptions `--color-text-soft`, unchanged on hover | update the list atoms' text and hover fills; add the menu hover variable |
+| 2-line options and the check (3-E, 3-E5) | one option variant; the check centred | two variants, 1 line or 2 lines with a description; in a 2-line row the check sits on the first line | add the 2-line variant with the check at the top |
+| List groups (3-E, 3-E3) | a section title, no divider; the side nav has no divider between groups | a divider before every group title but the first, in menus, select lists and the side nav | add the divider to the list molecule and the navigation organism |
+| Current nav item (4-N1, owner Dec 4; rule 7.1) | the 10 fill (the kit drew a start-edge line since Nov 30) | the selected fill and the full-strength label, no start-edge line, on the nav item and the nav bar item | no line on the Active variants |
+| Compact popover (3-B, 3-B2; rule 14.14) | one popover size (header 12 padding with a divider, title H4) | `Popover size="s"`: 280 wide, header 8 / 8 / 4 / 12 with no divider, title Label/M/medium text soft, counter 16 in Label/S, content 4 / 12 / 12; title optional | add a Size=S variant to popover-organism |
+| Chip row overflow (3-B; rule 14.5) | no chip row | `ChipRow`: one line, the rest behind a "+N" chip that opens the compact popover with each chip removable | draw the filter row with +N |
+| ToolGroup (3-C, 3-C2; rule 14.9) | no component (map tool clusters, value-map-button) | `ToolGroup`: ghost icon buttons M in the map cluster box, vertical or horizontal, pick one (the tool-on look) or actions; map glass on a map | add a tool-group component (both orientations, both modes) |
+| Explore panel on a map (3-C3; rule 4.2) | the Drawer keeps level 2 (black 85) on a map | the Drawer joins the map glass list: Dark black 40 on a declared dark map, black 85 on light, imagery or undeclared maps; Light white 85 | note the map glass on the drawer's map frames |
 
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 

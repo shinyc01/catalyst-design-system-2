@@ -415,6 +415,7 @@
 .t-code-medium{font:var(--font-code-m-medium);letter-spacing:var(--font-code-m-medium-tracking)} /* -> Code/M/medium */
 .t-label-m-semibold{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* -> Label/M/medium (merged) */
 .t-label-s-medium{font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking)} /* Label/S/medium: live again in 2.0.6, in-chart data labels only (rule 10.11) */
+.t-list-group-title{font:var(--font-list-group-title);letter-spacing:var(--font-list-group-title-tracking);text-transform:uppercase} /* List group title (3-E2, owner Dec 8): menu, select list and side nav group titles only, in --color-text-group-title; capitals by CSS, the string stays sentence case (rule 2.9) */
 .t-label-s-upper{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* retired: renders as Label/M/medium */
 .t-label-l-semibold{font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking)} /* -> H4 */
 .t-body-l-medium{font:var(--font-label-l-medium);letter-spacing:var(--font-label-l-medium-tracking)} /* -> Label/L/medium */

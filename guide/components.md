@@ -25,6 +25,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Value on a scale or range | `Slider` | `TextField` |
 | Date or range | `DatePicker` / `Calendar` | `TextField` |
 | Applied filter value or suggestion, clickable | `Chip` | `Badge` (read-only) |
+| A row of filter chips (only where a table or map needs filters beyond its column filters, rule 14.5) | `ChipRow` (one line, the rest behind "+N") | chips that wrap and push the content down |
 | Read-only status or category | `Badge`, `Indicator` | `Chip` |
 | Status that matters (risk, health) | `RiskStatus` | `StatusIndicator` (dot only) |
 | Readiness / completion gate | `ReadinessStatus` | `RiskStatus` |
@@ -40,7 +41,8 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Blocking task | `Modal` | `Drawer` |
 | Larger on-demand task, same view | `Drawer` | `Panel` (always on) |
 | Always-on side context | `Panel` | `Drawer` |
-| Small anchored list, picker or mini-form | `Popover`; commands `Menu` | `Tooltip`, `Drawer` |
+| Small anchored list, picker or mini-form | `Popover` (small pick lists: `size="s"`); commands `Menu` | `Tooltip`, `Drawer` |
+| A group of tools on a map or canvas (pick one, or actions) | `ToolGroup` | `SegmentedControl` (switching a view) |
 | Actions on a map selection | `FloatingBar` | page header actions |
 | Any content card | `ContentCard` (M main, S nested) | legacy card sets |
 | One key metric | `StatCard` (`StatCardsRow` for a row) | `ContentCard` |
@@ -98,6 +100,11 @@ Use: Building block for `explore-map-button`.
 
 ### explore-map-button · `MapToolbar`, `MapToolCluster`, `MapToolButton`, `MapToolDivider`
 Use: The Explore map's floating tool bar.
+Notes: Its clusters keep their hairline dividers; a new group of tools is a `ToolGroup` (below). On a map the clusters take map glass (rule 4.2).
+
+### tool group · `ToolGroup`
+Use: A group of tools on a map or canvas (3-C, owner Dec 8; no Figma set yet): ghost `IconButton`s size M in one box (the map cluster look: soft line, shadow, blur, 2 padding; on a map, map glass: Dark black 40 on a declared dark map, black 85 on a light, imagery or undeclared map, Light white 85, rule 4.2). `orientation` vertical (default) or horizontal. `mode="single"`: pick one, one tool stays on (`aria-pressed`, the shared tool-on look); `mode="actions"` (default): plain buttons with no selected state (zoom, layers). Keyboard: one tab stop, arrow keys along the group, Home / End (WAI-ARIA toolbar, rule 9.15). Hover, press, focus and the tooltip are every icon button's.
+Don't: Switching a view (use `SegmentedControl`); a single command (an `IconButton`).
 
 ### node-button · `NodeHoverActions`
 Use: Contextual control shown on hover over a framework node; the action depends on node type/state (collapsed → Expand, expanded → Collapse). Acts on that node only.
@@ -167,11 +174,11 @@ The `-atom` sets are the closed field and list rows; `-list-molecule` is the pop
 Use: The closed dropdown field; part of `single-select-organism`. Use alone only for S toolbar/footer selectors or XL view selectors.
 
 ### single-select-list-atom · `Select`, `Menu`
-Use: One option row in a single-select popup.
+Use: One option row in a single-select popup: the shared Menu list row (see `menu · Menu` under Surfaces).
 
 ### single-select-list-molecule · `Select`, `Menu`
 Use: The option popup. Group headers only when the list mixes kinds or sources (Recent / Suggested / Results).
-Code: `Select`'s option list, and `Menu`: the same list as a command menu anchored to a trigger (rule 14.9; sizes and the 4 offset rule 3.8). Motion: the list opens with a 2 drop in 100 and fades out in 50 (rule 5.1). Items take an icon, shortcut, description, danger, disabled with a reason, a selected check, dividers, section titles and submenus. Pattern helpers such as SplitButton are built on it.
+Code: the shared Menu list (owner Dec 8; the full entry is `menu · Menu` under Surfaces): `Select`, `MultiSelect` and `Combobox` open it as their option list, menu buttons as a command menu anchored to a trigger (rule 14.9; sizes and the 4 offset rule 3.8). Motion: the list opens with a 2 drop in 100 and fades out in 50 (rule 5.1). Items take an icon, shortcut, description (a 2-line option), danger, disabled with a reason, a selected check, dividers, group titles and submenus; `Select` options take `description` and `{ title }` groups too. Pattern helpers such as SplitButton are built on it.
 
 ### single-select-organism · `Select`
 Use: Choosing one option from a list. Empty, it shows nothing: no default placeholder (rule 8.46). `required` marks it (rule 14.4).
@@ -214,6 +221,10 @@ Narrow (2.0.7, rule 14.6): with counters it becomes a `Select` ("Label (count)")
 Use: A clickable token for one value. Selection chip = an applied filter value, removable with ✕. Suggestion chip = a fire-once next action or prompt, no ✕, no checked state. Group logic: rule 14.5.
 Don't: Read-only labels (→ badge).
 
+### chip row · `ChipRow`
+Use: A row of filter chips that stays on one line (3-B, owner Dec 8; kit-only): the chips that fit show, the rest go behind a "+N" chip that opens the compact popover (`Popover size="s"`, "More filters", the count and ✕) listing them, each still removable (never a tooltip: it cannot hold buttons). The +N sits outside the clipped row. Children are `Chip`s with keys; `label` names the group.
+Don't: Filter a table that its column filters already cover: tables filter with their column filters by default; a chip row is only for a special table or a map that needs filters beyond its columns (rule 14.5).
+
 ### cooper-chip-atom · `CooperChip`
 Use: In-context marker where Cooper has a recommendation for something that already exists (node, asset, field, row); click opens the recommendation.
 
@@ -241,7 +252,8 @@ Notes: `Calendar` month/year title: rule 2.4. `fill` takes the full card width (
 Family note: Atoms are items; organisms are the containers with slots.
 
 ### navigation-panel-atom · `NavItem`
-Use: One sidebar row: section (Parent), sub-section (Child), group header (Subtitle).
+Use: One sidebar row: section (Parent), sub-section (Child), group header (Subtitle, `NavSubtitle`).
+Notes: The current item is the selected fill and the full-strength label, with no start-edge line (4-N1, owner Dec 4; the nav bar item the same). `NavSubtitle` is the group title: it shares the list group title type with menus (12 bold capitals, `--color-text-group-title`; 3-E3, owner Dec 8) and keeps its own room (30 high, 12 above, 4 below; rows stay 40). A divider sits between groups: above every subtitle that follows other rows (a `SideNav` section, a `SideNavTree` section, or a `NavSubtitle` placed after nav items).
 
 ### navigation-panel-organism · `SideNav`
 Use: Level 2 navigation (what it lists and when it shows: rule 14.19). One sidebar for all levels; only the list changes. Only its header (level title + collapse) is sticky when the list scrolls. Exactly one item is current. Folding: rule 3.19.
@@ -314,7 +326,14 @@ Use: Rule 14.14. Examples: confidence rail, inspector, reading pane. Full height
 
 ### popover-organism · `Popover`
 Use: Rule 14.14 (width rule 3.17). Examples: detail preview, small picker, quick action list, view switcher, display settings, searchable list behind a count ("16 documents").
+`size="s"` (owner Dec 8, 3-B compact popover): for small pick lists such as the chip row's "+N": 280 wide (`--layout-popover-width-s`), a compact header (8 / 8 / 4 / 12, no divider; the title Label/M/medium in `--color-text-soft`; a 16 counter in Label/S/medium; ✕), content 4 / 12 / 12; the title stays optional.
 Motion: drops 2 over 100, 4 from its trigger; fades out in 50 (rules 5.1, 3.8).
+
+### menu · `Menu`
+Use: The one shared list (owner Dec 8): the items, groups, dividers, checks and keys that menu buttons (`Menu` with a `trigger` or `more`), `Select`, `MultiSelect` and `Combobox` open; it sits with `Popover` among the containers and overlays. Rules 14.9 (the list), 9.7 (keys), 3.8 (offsets). Figma: `single-select-list-molecule` and `-atom` (Selection).
+Options (3-E, 3-E4, 3-E5): 1 line, or 2 lines with a `description` (pick by content; size `l` for descriptions); text in `--color-text` at rest, on hover and when picked; only the row fill marks hover (`--color-state-menu-hover`: Dark white 20, Light the normal hover) and only the check marks the pick, on the first line of a 2-line row; descriptions `--color-text-soft`, unchanged on hover.
+Groups (3-E, 3-E2): `{ title }` draws a list group title (12 bold capitals, tracking +0.3, `--color-text-group-title`: Dark #999, Light core 450; extra space above, not hoverable) and the list adds a divider before every group title but the first.
+Trigger: gets `aria-haspopup="menu"` and `aria-expanded`; its open look is the menu trigger open look (buttons).
 
 ### drawer-organism · `Drawer`
 Use: Rule 14.14. Example: node details on the map. Can expand to fill the content area. `floating` sits one `--layout-float-inset` in, below the header and above the bottom sheet (rule 3.18).
