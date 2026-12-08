@@ -226,12 +226,15 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `PhoneField` country search (IF-7) and `complete` / `message` in `onChange` (IF-8). `SmartSearch` `recording` (IF-11) and Listening announcements (IF-10).
     - `IconPicker` names, `disabled` and `{ name, label, disabled }` items (SO-13, SO-15); the flame icon `system-flame` (SO-16). `IFS.Flag`.
     - `ColumnFilter` `resultCount` and `maxHeight` (SO-20, SO-21).
+    - `MultiSelect searchable` (owner Dec 8; Figma multiple combobox, SC-14 to SC-17): search in the field, the query replaces the tags while typing, Selected on top, Space / Enter toggle with the list open, Backspace removes the last pick with Undo, result and picked counts announced.
+    - Rule 14.26 (owner Dec 8, SC-U2): combobox lists open on click, tap, typing or ↓ / Alt+↓, never on Tab or by code; Esc closes and keeps focus.
   - **Changed** (behaviour on existing screens)
     - A range `DatePicker` shows Apply by default (`showApply`, SO-10); every `DatePicker` but the quiet one is typeable (SO-8).
     - `ColumnFilter`: a From / To range waits for Apply (Reset + Apply footer, SO-18); the custom period waits for Apply (SO-19); the body scrolls between a fixed header and footer at 400 (SO-20).
     - Select lists: a group title and 6 rows before scrolling, kept inside the window, and they flip up when there is no room (SC-3, SC-4).
     - The `Combobox` ✕ clears a typed query first, then the value (SC-11).
     - `IconPicker` picks the first icon when nothing is chosen (SO-14).
+    - `MultiSelect` opens with the picked options on top under "Selected" with the count (a snapshot on open; owner Dec 8, SC-16).
     - Looks: chip side padding 8 (SO-6); the unselected segment hover has no line (SO-3); the calendar day is Label/M/medium (SO-11) and the weekday Body/M/regular (SO-12); checkbox and radio option labels are Label/M/medium in `--color-text-label` (IF-14); `TextField` L icons are 16 (IF-3).
   - **Removed**
     - Native `title` tooltips on select values, options, tags and segments (replaced by `Tooltip`).
