@@ -4,7 +4,7 @@
 // - Groups follow the Figma path (tools/figma/rename-map.tsv); a code-only colour nests under its Figma siblings' group (P6, below);
 //   anything else is the CSS name split at its type word.
 // - $value: a reference "{color.text.soft}" when the CSS is var(--x), else the CSS value (composite values stay CSS strings).
-// - Density (Spacious / Compact), breakpoint, RTL and state values: $extensions["com.ifs.catalyst"].modes. Dark is the only colour mode today.
+// - Density (Spacious / Compact), breakpoint, RTL and state values: $extensions["com.ifs.catalyst"].modes. Colours here are the Dark values; the Light theme (2.0.9, src/theme-light.css, rule 1.5) is not exported to tokens.json yet.
 //   Values set again for a selector or container (AppShell's content area, the wide page): $extensions["com.ifs.catalyst"].scopes (TD-11, Dec 1).
 // - Every old name is a token with $deprecated (removed in 3.0) pointing at its new name.
 import { readFileSync, writeFileSync } from 'node:fs';
