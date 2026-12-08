@@ -251,15 +251,15 @@ button.ifs-calendar__title:focus-visible{outline:none;box-shadow:var(--focus-rin
 .ifs-calendar__date.is-last{color:var(--color-text-softer)}
 .ifs-calendar__date.is-next{color:var(--color-text-soft)}
 .ifs-calendar__date.is-today{color:var(--color-text-info)}
-.ifs-calendar__date.is-today:not(.is-endpoint):not(:disabled):hover,.ifs-calendar__date.is-today:not(.is-endpoint)[data-state=hover]{color:var(--color-text)} /* Q1 (Dec 1): the hovered today date turns white, as hovered menu items do (blue on hover 15 over level 2 was 4.32 over white) */
+.ifs-calendar__date.is-today:not(.is-endpoint):not(:disabled):not([aria-disabled=true]):hover,.ifs-calendar__date.is-today:not(.is-endpoint)[data-state=hover]{color:var(--color-text)} /* Q1 (Dec 1): the hovered today date turns white, as hovered menu items do (blue on hover 15 over level 2 was 4.32 over white) */
 .ifs-calendar__date:hover,.ifs-calendar__date[data-state=hover]{--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-calendar__date.is-selected{--fill:var(--color-state-selected)}
-.ifs-calendar__date:not(.is-endpoint):not(:disabled):hover,.ifs-calendar__date:not(.is-endpoint)[data-state=hover]{--fill:var(--color-state-hover)} /* rule 7.1: hover 8 with the --color-border-strong stroke; a selected day brightens (T4-11) */
-.ifs-calendar__date:not(.is-endpoint):not(:disabled):active,.ifs-calendar__date:not(.is-endpoint)[data-state=pressed]{--fill:var(--color-state-pressed)}
+.ifs-calendar__date:not(.is-endpoint):not(:disabled):not([aria-disabled=true]):hover,.ifs-calendar__date:not(.is-endpoint)[data-state=hover]{--fill:var(--color-state-hover)} /* rule 7.1: hover 8 with the --color-border-strong stroke; a selected day brightens (T4-11) */
+.ifs-calendar__date:not(.is-endpoint):not(:disabled):not([aria-disabled=true]):active,.ifs-calendar__date:not(.is-endpoint)[data-state=pressed]{--fill:var(--color-state-pressed)}
 .ifs-calendar__date.is-endpoint{--fill:var(--color-surface-overlay-inverse);color:var(--color-text-inverse)}
 .ifs-calendar__date:focus-visible,.ifs-calendar__date[data-state=focus]{outline:none;
   --stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft);--ring:var(--focus-ring)}
-.ifs-calendar__date:disabled{cursor:not-allowed;color:var(--color-text-disabled);--stroke:0 0 0 0 transparent}
+.ifs-calendar__date:disabled,.ifs-calendar__date[aria-disabled=true]{cursor:not-allowed;color:var(--color-text-disabled);--stroke:0 0 0 0 transparent} /* SO-U1: blocked days stay focusable (aria-disabled) for the arrow keys */
 .ifs-calendar__date.is-empty{visibility:hidden}
 /* fill: the calendar takes its container's width (e.g. a card); the 7 days share the row and each date cell stretches (Nov 19) */
 .ifs-calendar--fill{display:flex;width:100%}

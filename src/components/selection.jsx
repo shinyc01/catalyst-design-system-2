@@ -563,9 +563,9 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
             className={cx('ifs-segmented__item', sel && 'is-selected')}
             onClick={() => setVal(o.value, o)} onKeyDown={e => onKeyDown(e, i)}>
             {iconOnly ? <IFS.Icon name={o.icon || o.iconLeft} size={16} /> : <>
-            {o.iconLeft && <IFS.Icon name={o.iconLeft} size={12} />}
+            {o.iconLeft && <IFS.Icon name={o.iconLeft} size={16} /* SO-U3 (owner Dec 8): 16 beside a label, as icon-only */ />}
             {o.label != null && <span>{o.label}</span>}
-            {o.iconRight && <IFS.Icon name={o.iconRight} size={12} />}
+            {o.iconRight && <IFS.Icon name={o.iconRight} size={16} />}
             {o.counter != null && <span className="ifs-selection-counter">{o.counter}</span>}
             </>}
             {o.indicator && <span className={cx('ifs-chip__indicator', `ifs-chip__indicator--${o.indicator === true ? 'info' : o.indicator}`, 'ifs-segmented__indicator')}
@@ -669,6 +669,14 @@ function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', more
 const sameDay = (a, b) => !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+// disabledDates → (date) => blocked: an array of Dates or 'YYYY-MM-DD' strings, or a function (SO-U1)
+function dateBlocker(dd) {
+  if (!dd) return () => false;
+  if (typeof dd === 'function') return d => !!dd(d);
+  const set = new Set([].concat(dd).map(x => (x instanceof Date ? dayKey(x) : String(x).slice(0, 10))));
+  return d => set.has(dayKey(d));
+}
 
 // Figma: date-picker-molecule (3406:9510) with date-atom (1440:5201) cells
 // Props: value/defaultValue/onChange (Date; with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month),
@@ -676,15 +684,19 @@ const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 // Keyboard: arrows move a day/week, PageUp/PageDown change month, Home/End week start/end, Enter/Space select.
 // Month and year view (2.0.11, SO-9; Figma anatomy item 1): the month title is a button that opens a grid of the 12 months with the year
 // and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.
+// Year grid (owner Dec 8, SO-9): in the month view the year title opens a grid of 12 years in the same panel (no popover on a popover);
+// the arrows step 12 years; pick a year, then a month, then a day. Keys: arrows (3 columns), PageUp / PageDown 12 years, Home / End, Enter; Esc goes back a level.
+// disabledDates (owner Dec 8, SO-U1): the days a screen blocks: an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.
+// Blocked days (and days outside min / max) stay focusable for the arrow keys, look disabled, are named "…, unavailable" and cannot be picked.
 function Calendar({ value, defaultValue = null, onChange, range = false, month, defaultMonth, onMonthChange, today = new Date(),
-  events = {}, weekStartsOn: weekStartProp, min, max, autoFocus, fill, className, ...rest }) {
+  events = {}, weekStartsOn: weekStartProp, min, max, disabledDates, autoFocus, fill, className, ...rest }) {
   const weekStartsOn = weekStartProp != null ? weekStartProp : IFS.format.weekStart();
   const [val, setVal] = useControlled(value, defaultValue, onChange);
   const anchor = (range ? val && val.start : val) || today;
   const [view, setView] = useControlled(month, defaultMonth || new Date(anchor.getFullYear(), anchor.getMonth(), 1), onMonthChange);
   const vy = view.getFullYear(), vm = view.getMonth();
   const [focusDate, setFocusDate] = useState(startOfDay(anchor));
-  const [mode, setMode] = useState('days'); // 'days' | 'months' (SO-9)
+  const [mode, setMode] = useState('days'); // 'days' | 'months' | 'years' (SO-9)
   const [year, setYear] = useState(vy);
   const [focusMonth, setFocusMonth] = useState(vm);
   const kbd = useRef(!!autoFocus);
@@ -692,7 +704,11 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
   useEffect(() => {
     if (!kbd.current || !gridRef.current) return;
     const el = gridRef.current.querySelector('[tabindex="0"]');
-    if (el && document.activeElement !== el) el.focus();
+    if (el && document.activeElement !== el) {
+      el.focus();
+      // a date picker's popover is still hidden while Floating measures it on the first frame, so focus fails then: try again on the next frame
+      if (document.activeElement !== el && typeof requestAnimationFrame !== 'undefined') requestAnimationFrame(() => { if (kbd.current && el.isConnected) el.focus(); });
+    }
   });
   const first = new Date(vy, vm, 1);
   const offset = (first.getDay() - weekStartsOn + 7) % 7;
@@ -700,7 +716,8 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
   const rows = Math.ceil((offset + dim) / 7);
   const start = addDays(first, -offset);
   const focusInView = focusDate.getFullYear() === vy && focusDate.getMonth() === vm ? focusDate : first;
-  const out = d => (min && d < startOfDay(min)) || (max && d > startOfDay(max));
+  const off = dateBlocker(disabledDates);
+  const out = d => (min && d < startOfDay(min)) || (max && d > startOfDay(max)) || off(d);
   const goMonth = n => setView(new Date(vy, vm + n, 1));
   const select = d => {
     if (out(d)) return;
@@ -747,23 +764,56 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
     if (m < 0) { y -= 1; m += 12; } else if (m > 11) { y += 1; m -= 12; }
     setYear(y); setFocusMonth(m);
   };
-  const months = mode === 'months';
-  const said = months ? String(year) : title;
+  const months = mode === 'months', years = mode === 'years';
+  const decade = Math.floor(year / 12) * 12; // the 12-year page holding `year`
+  const yearOut = y => (min && y < min.getFullYear()) || (max && y > max.getFullYear());
+  const yearSpan = `${decade} – ${decade + 11}`;
+  const pickYear = (y, byKey) => { setYear(y); setFocusMonth(y === vy ? vm : 0); setMode('months'); kbd.current = !!byKey; if (!byKey) setTimeout(() => titleRef.current && titleRef.current.focus(), 0); };
+  const onYearsKey = e => {
+    const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
+    const map = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, ArrowUp: -3, ArrowDown: 3, PageUp: -12, PageDown: 12 };
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setMode('months'); kbd.current = false; titleRef.current && titleRef.current.focus(); return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!yearOut(year)) pickYear(year, true); return; }
+    let y = null;
+    if (map[e.key] != null) y = year + map[e.key];
+    else if (e.key === 'Home') y = decade; else if (e.key === 'End') y = decade + 11;
+    if (y == null) return;
+    e.preventDefault(); kbd.current = true; setYear(y);
+  };
+  const said = years ? yearSpan : months ? String(year) : title;
   return (
     <div className={cx('ifs-calendar', fill && 'ifs-calendar--fill', months && 'ifs-calendar--months', className)} {...rest}>
       <div className="ifs-calendar__head">
-        <button ref={titleRef} type="button" className="ifs-calendar__title" aria-expanded={months}
-          aria-label={months ? `${year}, choose a month` : `${title}, choose a month and year`}
-          onClick={() => (months ? (setMode('days'), kbd.current = false) : openMonths())}>
-          {months ? year : title}<IFS.Icon name={months ? 'arrow-caret-up-filled' : 'arrow-caret-down-filled'} size={16} />
+        <button ref={titleRef} type="button" className="ifs-calendar__title" aria-expanded={months || years}
+          aria-label={years ? `${yearSpan}, choose a year` : months ? `${year}, choose a year` : `${title}, choose a month and year`}
+          onClick={() => (years ? (setMode('months'), kbd.current = false) : months ? (setMode('years'), kbd.current = false) : openMonths())}>
+          {years ? yearSpan : months ? year : title}<IFS.Icon name={months || years ? 'arrow-caret-up-filled' : 'arrow-caret-down-filled'} size={16} />
         </button>
         <span className="ifs-sr-only" aria-live="polite">{said}</span>
         <span className="ifs-calendar__nav">
-          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-left" label={months ? 'Previous year' : 'Previous month'} onClick={() => (months ? setYear(year - 1) : goMonth(-1))} />
-          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-right" label={months ? 'Next year' : 'Next month'} onClick={() => (months ? setYear(year + 1) : goMonth(1))} />
+          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-left" label={years ? 'Previous 12 years' : months ? 'Previous year' : 'Previous month'} onClick={() => (years ? setYear(year - 12) : months ? setYear(year - 1) : goMonth(-1))} />
+          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-right" label={years ? 'Next 12 years' : months ? 'Next year' : 'Next month'} onClick={() => (years ? setYear(year + 12) : months ? setYear(year + 1) : goMonth(1))} />
         </span>
       </div>
-      {months ? (
+      {years ? (
+        <div className="ifs-calendar__months ifs-calendar__years" role="grid" aria-label={yearSpan} ref={gridRef} onKeyDown={onYearsKey} onBlur={() => (kbd.current = false)}>
+          {[0, 1, 2, 3].map(r => (
+            <div className="ifs-calendar__month-row" role="row" key={r}>
+              {[0, 1, 2].map(c => {
+                const y = decade + r * 3 + c;
+                const picked = s && s.getFullYear() === y;
+                const isNow = today.getFullYear() === y;
+                return (
+                  <button key={y} type="button" role="gridcell" tabIndex={y === year ? 0 : -1} aria-disabled={yearOut(y) || undefined}
+                    aria-selected={picked || undefined} aria-current={isNow ? 'date' : undefined} aria-label={yearOut(y) ? `${y}, unavailable` : String(y)}
+                    className={cx('ifs-calendar__date', 'ifs-calendar__month', y === vy && 'is-selected', isNow && 'is-today', picked && 'is-endpoint')}
+                    onClick={() => !yearOut(y) && pickYear(y, false)} onFocus={() => setYear(y)}>{y}</button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      ) : months ? (
         <div className="ifs-calendar__months" role="grid" aria-label={String(year)} ref={gridRef} onKeyDown={onMonthsKey} onBlur={() => (kbd.current = false)}>
           {[0, 1, 2, 3].map(r => (
             <div className="ifs-calendar__month-row" role="row" key={r}>
@@ -772,10 +822,10 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
                 const picked = s && s.getFullYear() === year && s.getMonth() === m;
                 const isToday = today.getFullYear() === year && today.getMonth() === m;
                 return (
-                  <button key={m} type="button" role="gridcell" tabIndex={m === focusMonth ? 0 : -1} disabled={monthOut(year, m)}
-                    aria-selected={picked || undefined} aria-current={isToday ? 'date' : undefined} aria-label={`${monthName(m, 'long')} ${year}`}
+                  <button key={m} type="button" role="gridcell" tabIndex={m === focusMonth ? 0 : -1} aria-disabled={monthOut(year, m) || undefined}
+                    aria-selected={picked || undefined} aria-current={isToday ? 'date' : undefined} aria-label={`${monthName(m, 'long')} ${year}${monthOut(year, m) ? ', unavailable' : ''}`}
                     className={cx('ifs-calendar__date', 'ifs-calendar__month', year === vy && m === vm && 'is-selected', isToday && 'is-today', picked && 'is-endpoint')}
-                    onClick={() => pickMonth(year, m, false)} onFocus={() => setFocusMonth(m)}>{monthName(m)}</button>
+                    onClick={() => !monthOut(year, m) && pickMonth(year, m, false)} onFocus={() => setFocusMonth(m)}>{monthName(m)}</button>
                 );
               })}
             </div>
@@ -794,9 +844,9 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
               const inRange = range && s && en && d > s && d < en;
               const ev = events[key(d)];
               return (
-                <button key={c} type="button" role="gridcell" tabIndex={sameDay(d, focusInView) ? 0 : -1} disabled={out(d)}
+                <button key={c} type="button" role="gridcell" tabIndex={sameDay(d, focusInView) ? 0 : -1} aria-disabled={out(d) || undefined}
                   aria-selected={isEnd || inRange || undefined} aria-current={sameDay(d, today) ? 'date' : undefined}
-                  aria-label={IFS.format.date(d, { style: 'full' })}
+                  aria-label={out(d) ? `${IFS.format.date(d, { style: 'full' })}, unavailable` : IFS.format.date(d, { style: 'full' })}
                   className={cx('ifs-calendar__date', d.getMonth() !== vm && (d < first ? 'is-last' : 'is-next'),
                     sameDay(d, today) && 'is-today', inRange && 'is-selected', isEnd && 'is-endpoint')}
                   onClick={() => select(d)}>
@@ -845,7 +895,7 @@ function dpParse(str) {
 function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder,
   format = d => IFS.format.date(d), parse = dpParse, range = false, clearable = true, typeable: typeableProp,
   iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply',
-  error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest }) {
+  error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, disabledDates, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest }) {
   const { sz: size } = useQuiet(sizeProp, variant, 'DatePicker');
   const [kbdFocus, kbdOnFocus, kbdOnBlur] = useKbdFocus(onFocus, onBlur);
   const showApply = showApplyProp != null ? !!showApplyProp : !!range; // SO-10
@@ -870,6 +920,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
   const shown = !filled ? '' : range ? `${format(val.start)} – ${val.end ? format(val.end) : '…'}` : format(val);
   const fmtExample = () => format(today || new Date());
   // read the typed text: { ok, value } or { ok: false, msg }
+  const blocked = dateBlocker(disabledDates);
   const out = d => (min && d < startOfDay(min)) || (max && d > startOfDay(max));
   const rangeMsg = () => (min && max ? `Enter a date from ${format(min)} to ${format(max)}` : min ? `Enter ${format(min)} or later` : `Enter ${format(max)} or earlier`);
   const read = t => {
@@ -879,11 +930,13 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
       const a = parse(parts[0]), b = parts[1] != null && parts[1].trim() !== '' && parts[1].trim() !== '…' ? parse(parts[1]) : null;
       if (!a || (parts[1] && parts[1].trim() && parts[1].trim() !== '…' && !b)) return { ok: false, msg: `Enter a range, for example ${fmtExample()} – ${format(addDays(today || new Date(), 7))}` };
       if (out(a) || (b && out(b))) return { ok: false, msg: rangeMsg() };
+      if (blocked(a) || (b && blocked(b))) return { ok: false, msg: `${format(blocked(a) ? a : b)} is not available. Choose another date` };
       return { ok: true, value: b && b < a ? { start: b, end: a } : { start: a, end: b } };
     }
     const d = parse(t);
     if (!d) return { ok: false, msg: `Enter a date, for example ${fmtExample()}` };
     if (out(d)) return { ok: false, msg: rangeMsg() };
+    if (blocked(d)) return { ok: false, msg: `${format(d)} is not available. Choose another date` };
     return { ok: true, value: d };
   };
   const typed = text != null ? read(text) : null;
@@ -940,7 +993,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
         <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} matchWidth={false}>
         <div id={popId} role="dialog" aria-label={ariaLabel || label || 'Choose date'} className={cx('ifs-datepicker__popover', `ifs-datepicker__popover--${listPosition}`, showApply && 'ifs-datepicker__popover--apply')}
           onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); commitText(); setOpen(false); focusField(); } }}>
-          <Calendar key={kbdOpen ? 'kbd' : 'ptr'} value={calValue} onChange={onPick} range={range} today={today} events={events} min={min} max={max}
+          <Calendar key={kbdOpen ? 'kbd' : 'ptr'} value={calValue} onChange={onPick} range={range} today={today} events={events} min={min} max={max} disabledDates={disabledDates}
             month={viewMonth} onMonthChange={setViewMonth} autoFocus={!state && (!typeable || kbdOpen)} />
           {showApply && <IFS.Button type="secondary" size="m" className="ifs-datepicker__apply" disabled={!canApply}
             onClick={() => { setVal(draft); setText(null); setTypedErr(null); done(); }}>{applyLabel}</IFS.Button>}
@@ -959,7 +1012,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
 // step (minutes between suggestions, default 15: :00 :15 :30 :45), min / max ("HH:mm"), hour12 (default: as the locale writes times, rule 8.30),
 // format(value) (default IFS.format.time; with hour12 set, the locale's time in that clock), clearable, error, warning, disabled, required, description, listPosition, aria-label.
 // The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour list has no switch), then the suggestions narrowed by what is
-// typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes, a / p switch the period.
+// typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes and keeps the typed time (TP-2), a / p switch the period.
 // The accessible name adds the format (", hh:mm" or ", hh:mm AM or PM"); a time that cannot be read is explained under the field. Not for durations:
 // use a NumberField with a unit.
 const tpPad = n => String(n).padStart(2, '0');
@@ -1036,10 +1089,7 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
       e.preventDefault();
       if (dd.isOpen && dd.active >= 0 && opts[dd.active]) pick(opts[dd.active]);
       else if (commit()) close();
-    } else if (k === 'Escape') {
-      if (dd.isOpen) { e.preventDefault(); e.stopPropagation(); close(); }
-      else if (query != null) { e.preventDefault(); setQuery(null); setTypedErr(null); }
-    } else if (k === 'Tab') { commit(); if (dd.isOpen) close(); } // leaving by Tab applies a valid typed time, or shows why it cannot
+    } else if (k === 'Escape' && dd.isOpen) { e.preventDefault(); e.stopPropagation(); commit(); close(); } // TP-2 (owner Dec 8): Esc keeps the typed time, as DatePicker else if (k === 'Tab') { commit(); if (dd.isOpen) close(); } // leaving by Tab applies a valid typed time, or shows why it cannot
   };
   // the list closed while focus is elsewhere (it was in the list, or the page took it): read the typed time then too
   useEffect(() => { if (!dd.isOpen && query != null && inputRef.current && document.activeElement !== inputRef.current) commit(); }, [dd.isOpen]);
