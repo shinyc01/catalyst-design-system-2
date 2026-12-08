@@ -5,8 +5,9 @@ import { IFS } from './registry.js';
 const { useState, useRef, useEffect, useLayoutEffect, useMemo } = React;
 const cx = (...a) => IFS.cx(...a);
 let uid = 0;
-// The focus ring shows on keyboard focus only (rule 7.3). A text input matches :focus-visible on a mouse click too, so the typeable
-// fields (Combobox, a typeable DatePicker, TimePicker) remember how focus arrived: Tab = keyboard, a pointer press = mouse.
+// Fields you can type in (Combobox, a typeable DatePicker, TimePicker, searchable MultiSelect) show the focus ring on any focus, a click
+// included, as TextField and as browsers treat text inputs (owner Dec 8, rule 7.3). useKbdFocus only tells the searchable MultiSelect that
+// focus came by keyboard, for its value tooltip (SC-1, SC-7, SC-8): Tab = keyboard, a pointer press = mouse.
 let selKeyboard = false;
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', e => { if (e.key === 'Tab') selKeyboard = true; }, true);
@@ -300,7 +301,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   const search = multi && searchable;
   if (search && listTitle === undefined) listTitle = 'Suggested'; // Figma multiple combobox: Selected, then Suggested
   const [kbdState, setKbd] = useState(false); // keyboard focus on the field: shows the value / "+N" / "N selected" tooltip (SC-1, SC-7, SC-8)
-  const [kbdInput, kbdOnFocus, kbdOnBlur] = useKbdFocus(onFocus, onBlur); // searchable: the input takes focus (rule 7.3 ring on keyboard only)
+  const [kbdInput, kbdOnFocus, kbdOnBlur] = useKbdFocus(onFocus, onBlur); // searchable: the input takes focus; keyboard focus shows the value tooltip
   const kbd = search ? kbdInput : kbdState;
   const [query, setQuery] = useState(null); // searchable: null / '' = not typing, the tags show
   const q = search && query ? query : '';
@@ -401,7 +402,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   const valueEl = () => trigRef.current && trigRef.current.querySelector('.ifs-select__value');
 
   return fld.wrap(
-    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, search && 'ifs-combobox', search && 'ifs-select--searchable', search && kbd && 'ifs-select--kbd', fld.rootClass)} style={fld.rootStyle}>
+    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, search && 'ifs-combobox', search && 'ifs-select--searchable', fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} placeholder={placeholder /* rule 8.46: empty shows nothing; the label says what to pick */}
         filled={filled} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error} disabled={disabled} readOnly={readOnly} required={required}
         clearable={clearable && !readOnly} onClear={() => { if (search && q) { setQuery(''); dd.setActive(-1); } else { clear(); if (search) setQuery(null); } if (search && inputRef.current) inputRef.current.focus(); } /* SC-15: ✕ clears a typed query first, the picks stay */} state={state} triggerRef={trigRef}
@@ -463,7 +464,6 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
   loading, error, warning, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's',
   emptyTitle, emptyText = 'You might be looking for', suggestions = [], optionsLoading, state, className, style, id,
   filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest }) {
-  const [kbdFocus, kbdOnFocus, kbdOnBlur] = useKbdFocus(onFocus, onBlur);
   const all = useMemo(() => groupDividers(options.map(norm)), [options]);
   const [val, setVal] = useControlled(value, defaultValue, onChange);
   const selected = all.find(o => !o.divider && o.title == null && o.value === val);
@@ -494,7 +494,7 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
   const text = query != null ? query : (selected ? selected.label : '');
   const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: 'Combobox', focus: () => inputRef.current && inputRef.current.focus() });
   return fld.wrap(
-    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-combobox', kbdFocus && 'ifs-select--kbd', fld.rootClass)} style={fld.rootStyle}>
+    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-combobox', fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} filled={!!selected} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error} triggerRef={trigRef}
         disabled={disabled} required={required} clearable={clearable} state={state} showClear={!!query /* SC-11: ✕ also clears a typed query */}
         onClear={() => { if (query) { setQuery(''); dd.setActive(-1); inputRef.current && inputRef.current.focus(); } else { setVal(null); setQuery(null); } }}
@@ -503,7 +503,7 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
           role="combobox" aria-autocomplete="list" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined /* audit final L7: only while the list (or its Searching… status) is in the page */} {...fld.aria} aria-required={required || undefined}
           aria-invalid={error ? true : undefined} aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
           onChange={e => { setQuery(e.target.value); dd.setOpen(true); dd.setActive(-1); }}
-          onKeyDown={onKeyDown} onFocus={kbdOnFocus} onBlur={kbdOnBlur} {...rest} />} />
+          onKeyDown={onKeyDown} onFocus={onFocus} onBlur={onBlur} {...rest} />} />
       {selected && query == null && IFS.Tooltip && <IFS.Tooltip anchor={trigRef} content={selected.label}
         when={() => inputRef.current && document.activeElement !== inputRef.current && IFS.isTruncated(inputRef.current) /* SC-13: a cut-off value, when not typing */} />}
       {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} flip /* SC-3 */>{loading
@@ -792,6 +792,7 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
     e.preventDefault(); kbd.current = true; setYear(y);
   };
   const said = years ? yearSpan : months ? String(year) : title;
+  const prevLabel = years ? 'Previous 12 years' : months ? 'Previous year' : 'Previous month', nextLabel = years ? 'Next 12 years' : months ? 'Next year' : 'Next month';
   return (
     <div className={cx('ifs-calendar', fill && 'ifs-calendar--fill', months && 'ifs-calendar--months', className)} {...rest}>
       <div className="ifs-calendar__head">
@@ -804,8 +805,9 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
         </span>
         <span className="ifs-sr-only" aria-live="polite">{said}</span>
         <span className="ifs-calendar__nav">
-          <IFS.IconButton type="ghost" size="s" icon="arrow-chevron-left" label={years ? 'Previous 12 years' : months ? 'Previous year' : 'Previous month'} onClick={() => (years ? setYear(year - 12) : months ? setYear(year - 1) : goMonth(-1))} />
-          <IFS.IconButton type="ghost" size="s" icon="arrow-chevron-right" label={years ? 'Next 12 years' : months ? 'Next year' : 'Next month'} onClick={() => (years ? setYear(year + 12) : months ? setYear(year + 1) : goMonth(1))} />
+          {/* the names show in the kit Tooltip, never a native title (owner Dec 8) */}
+          <IFS.Tooltip content={prevLabel}><IFS.IconButton type="ghost" size="s" icon="arrow-chevron-left" label={prevLabel} title={undefined} onClick={() => (years ? setYear(year - 12) : months ? setYear(year - 1) : goMonth(-1))} /></IFS.Tooltip>
+          <IFS.Tooltip content={nextLabel}><IFS.IconButton type="ghost" size="s" icon="arrow-chevron-right" label={nextLabel} title={undefined} onClick={() => (years ? setYear(year + 12) : months ? setYear(year + 1) : goMonth(1))} /></IFS.Tooltip>
         </span>
       </div>
       {years ? (
@@ -879,8 +881,8 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
 // Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size m|l|xl, variant default|quiet (as Select; size="s" a deprecated alias), label (above at m / l, as Select), description, warning (as Select),
 // placeholder (none by default: an empty DatePicker shows nothing, rule 8.46), required (* after the visible label + aria-required, rule 14.4),
 // format(date) → string, range, clearable, iconLeft (default system-calendar-date; null hides it), showApply (Figma show-apply-button:
-// picks stay a draft until the full-width Apply button commits them; 2.0.11, SO-10: on by default for a range, "nothing applies until people
-// press Apply"; pass showApply={false} for the old commit on the second click), applyLabel, error, disabled, listPosition down|up, state,
+// picks stay a draft until the full-width Apply button commits them; off by default: a range commits on its second click, owner Dec 8,
+// SO-10 reverted; opt in where a screen needs it), applyLabel, error, disabled, listPosition down|up, state,
 // plus Calendar props (today, events, min, max).
 // typeable (2.0.11, SO-8; Figma "the date can always be typed"; default true, false on the quiet variant): the field is a text input; a typed
 // date is read on Enter or when leaving the field (parse(text) → Date | null; default: the locale's numeric order, ISO, or a month name), the
@@ -910,8 +912,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
   iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply',
   error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, disabledDates, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest }) {
   const { sz: size } = useQuiet(sizeProp, variant, 'DatePicker');
-  const [kbdFocus, kbdOnFocus, kbdOnBlur] = useKbdFocus(onFocus, onBlur);
-  const showApply = showApplyProp != null ? !!showApplyProp : !!range; // SO-10
+  const showApply = !!showApplyProp; // opt-in (owner Dec 8: SO-10 reverted, a range commits on the second click)
   const typeable = typeableProp != null ? !!typeableProp : size !== 'quiet'; // SO-8
   const [val, setVal] = useControlled(value, defaultValue, onChange);
   const [isOpen, setOpenRaw] = useControlled(open, defaultOpen, onOpenChange);
@@ -982,8 +983,8 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
     <input ref={inputRef} className="ifs-select__input" value={text != null ? text : shown} placeholder={placeholder} disabled={disabled} {...comboAria}
       autoComplete="off" spellCheck={false}
       onChange={e => { setText(e.target.value); setTypedErr(null); if (!isOpen) setOpen(true); }}
-      onFocus={kbdOnFocus}
-      onBlur={e => { kbdOnBlur(e); if (!(floatRef.current && e.relatedTarget && floatRef.current.contains(e.relatedTarget))) commitText(); }}
+      onFocus={onFocus}
+      onBlur={e => { onBlur && onBlur(e); if (!(floatRef.current && e.relatedTarget && floatRef.current.contains(e.relatedTarget))) commitText(); }}
       onKeyDown={e => {
         if (e.key === 'ArrowDown') { e.preventDefault(); if (!isOpen) setOpen(true, true); else setKbdOpen(true); }
         else if (e.key === 'Enter') { e.preventDefault(); if (text != null) { commitText(); if (read(text).ok) setOpen(false); } else setOpen(!isOpen, false); }
@@ -992,7 +993,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
       }} {...rest} />
   ) : null;
   return fld.wrap(
-    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-datepicker', typeable && 'ifs-datepicker--typeable', typeable && kbdFocus && 'ifs-select--kbd', fld.rootClass)} style={fld.rootStyle}>
+    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-datepicker', typeable && 'ifs-datepicker--typeable', fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} placeholder={placeholder} filled={filled} iconLeft={iconLeft} isOpen={isOpen} error={err} disabled={disabled}
         required={required} clearable={clearable} onClear={clear} showClear={typeable && !!text} state={state} triggerRef={trigRef} input={input}
         {...(typeable ? {} : comboAria)}
@@ -1049,7 +1050,6 @@ function tpParse(t, { hour12, period } = {}) {
 function TimePicker({ value, defaultValue = null, onChange, label = 'Time', placeholder, size = 'm', step = 15, min, max, hour12: hour12Prop,
   format: formatProp, clearable = true, error, warning, disabled, required, description, listPosition = 'down', state,
   className, style, id, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest }) {
-  const [kbdFocus, kbdOnFocus, kbdOnBlur] = useKbdFocus(onFocus, onBlur);
   const locale = (IFS.format.configure && IFS.format.configure().locale) || undefined;
   const hour12 = hour12Prop != null ? !!hour12Prop : tpHour12(locale);
   const format = formatProp || (hour12Prop == null ? v => IFS.format.time(tpToDate(v))
@@ -1115,7 +1115,7 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
   const filled = !!val;
   const shown = query != null ? query : (val ? format(val) : '');
   return fld.wrap(
-    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-combobox', 'ifs-timepicker', kbdFocus && 'ifs-select--kbd', fld.rootClass)} style={fld.rootStyle}>
+    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, 'ifs-combobox', 'ifs-timepicker', fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} filled={filled} iconLeft="system-clock-time" isOpen={dd.isOpen} error={err} disabled={disabled} required={required}
         clearable={clearable} state={state} showClear={!!query}
         onClear={() => { if (query) { setQuery(''); setTypedErr(null); dd.setActive(-1); } else { setVal(null); setQuery(null); setTypedErr(null); } inputRef.current && inputRef.current.focus(); }}
@@ -1125,8 +1125,8 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
           {...fld.aria} aria-required={required || undefined} aria-invalid={err ? true : undefined}
           aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
           onChange={e => { setQuery(e.target.value); setTypedErr(null); dd.setOpen(true); dd.setActive(-1); }}
-          onFocus={kbdOnFocus}
-          onBlur={e => { kbdOnBlur(e); if (!(floatRef.current && e.relatedTarget && floatRef.current.contains(e.relatedTarget))) { commit(); close(); } }}
+          onFocus={onFocus}
+          onBlur={e => { onBlur && onBlur(e); if (!(floatRef.current && e.relatedTarget && floatRef.current.contains(e.relatedTarget))) { commit(); close(); } }}
           onKeyDown={onKeyDown} {...rest} />} />
       {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} flip>
         <div className="ifs-timepicker__popover" onMouseDown={e => e.preventDefault()}>
