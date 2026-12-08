@@ -2750,7 +2750,7 @@ disabled, listPosition, listTitle ("Suggested", shown before typing), resultsTit
 emptyTitle / emptyText / suggestions (Figma "No results" state: heading, hint and suggestion chips that fill the query;
 emptyTitle defaults to No results for “<query>”, rule 8.51),
 filter(option, query), state. While loading and open, the list shows Figma's "Searching..." panel.
-`function Combobox({ options = [], value, defaultValue = null, onChange, defaultOpen = false, defaultQuery = null, size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, warning, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's', emptyTitle, emptyText = 'You might be looking for', suggestions = [], optionsLoading, state, className, style, id, filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
+`function Combobox({ options = [], value, defaultValue = null, onChange, defaultOpen = false, defaultQuery = null, size = 'm', label, placeholder, iconLeft, clearable = true, loading, error, warning, disabled, required, listPosition = 'down', listTitle = 'Suggested', resultsTitle = 'Results', listSize = 's', emptyTitle, emptyText = 'You might be looking for', suggestions = [], optionsLoading, state, className, style, id, filter = (o, q) => o.label.toLowerCase().includes(q.toLowerCase()), description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest })`
 
 ### SegmentedControl
 **Tier:** Component
@@ -2814,7 +2814,7 @@ typeable (2.0.11, SO-8; Figma "the date can always be typed"; default true, fals
 date is read on Enter or when leaving the field (parse(text) → Date | null; default: the locale's numeric order, ISO, or a month name), the
 calendar moves to it while typing, and a date it can't read, or one outside min / max, shows the field error. A range is typed as two dates
 with "–" between them. Click or type: the calendar opens and focus stays in the field; ↓ (or Alt+↓) moves focus into the calendar.
-`function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder, format = d => IFS.format.date(d), parse = dpParse, range = false, clearable = true, typeable: typeableProp, iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply', error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
+`function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder, format = d => IFS.format.date(d), parse = dpParse, range = false, clearable = true, typeable: typeableProp, iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply', error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest })`
 
 ### TimePicker
 **Tier:** Component
@@ -2827,7 +2827,7 @@ The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour 
 typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes, a / p switch the period.
 The accessible name adds the format (", hh:mm" or ", hh:mm AM or PM"); a time that cannot be read is explained under the field. Not for durations:
 use a NumberField with a unit.
-`function TimePicker({ value, defaultValue = null, onChange, label = 'Time', placeholder, size = 'm', step = 15, min, max, hour12: hour12Prop, format: formatProp, clearable = true, error, warning, disabled, required, description, listPosition = 'down', state, className, style, id, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, ...rest })`
+`function TimePicker({ value, defaultValue = null, onChange, label = 'Time', placeholder, size = 'm', step = 15, min, max, hour12: hour12Prop, format: formatProp, clearable = true, error, warning, disabled, required, description, listPosition = 'down', state, className, style, id, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest })`
 
 ## states
 

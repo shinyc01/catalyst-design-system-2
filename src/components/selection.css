@@ -51,7 +51,7 @@
   --f:var(--color-background-input);--b:var(--color-border-input-focus);--tx:var(--color-text);--ic:var(--color-icon)}
 .ifs-select__trigger.is-error{--b:var(--color-border-danger)}
 .ifs-select--quiet .ifs-select__trigger.is-error .ifs-select__field{background:var(--color-background-input);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-danger),var(--ring)}
-.ifs-select__trigger:focus-visible,.ifs-select__trigger[data-state=focus],.ifs-combobox .ifs-select__trigger:focus-within{--ring:var(--focus-ring)}
+.ifs-select__trigger:focus-visible,.ifs-select__trigger[data-state=focus],.ifs-select--kbd .ifs-select__trigger:focus-within{--ring:var(--focus-ring)} /* typeable fields: keyboard focus only (rule 7.3; .ifs-select--kbd from useKbdFocus) */
 .ifs-select__trigger.is-disabled{cursor:not-allowed;
   --f:var(--color-background-neutral-softer);--b:var(--color-border-input-disabled);--tx:var(--color-text-disabled);--ic:var(--color-icon-disabled)}
 .ifs-select__trigger.is-disabled .ifs-select__value,.ifs-select__trigger.is-disabled .ifs-select__label{color:var(--color-text-disabled)}

@@ -235,6 +235,9 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Looks: chip side padding 8 (SO-6); the unselected segment hover has no line (SO-3); the calendar day is Label/M/medium (SO-11) and the weekday Body/M/regular (SO-12); checkbox and radio option labels are Label/M/medium in `--color-text-label` (IF-14); `TextField` L icons are 16 (IF-3).
   - **Removed**
     - Native `title` tooltips on select values, options, tags and segments (replaced by `Tooltip`).
+  - **Fixed**
+    - Typeable fields show the focus ring on keyboard focus only (rule 7.3): `TimePicker`, the typeable `DatePicker` and `Combobox` (Combobox drew it on a mouse click too; the typeable DatePicker drew none on Tab).
+    - `DatePicker`: closing the calendar (Esc or a click outside) keeps a valid typed date; Esc no longer throws the typing away.
 
 - **2.0.10** (Dec 8): three owner decisions of Nov 30 that 2.0.9 missed (found by the review-page audit).
   - **Changed**
