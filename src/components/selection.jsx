@@ -413,6 +413,52 @@ function Chip({ children, selected, defaultSelected = false, onChange, iconLeft,
   );
 }
 
+// ---------- ChipRow ----------
+// A row of filter chips that stays on one line (3-B, owner Dec 8): the chips that fit show; the rest go behind a "+N" chip that opens a compact
+// Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them, each still removable (not a tooltip: a tooltip cannot hold buttons,
+// WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is never clipped. Tables filter with their column filters by default; a chip
+// filter row is only for a special table (or a map) that needs filters beyond its columns (rule 14.5).
+// Props: children (Chip elements, usually removable, each with a key), label (accessible name of the group, default "Filters"),
+// moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
+function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest }) {
+  const chips = React.Children.toArray(children).filter(Boolean);
+  const boxRef = useRef(null), measRef = useRef(null);
+  const [fit, setFit] = useState(chips.length);
+  const key = chips.map(c => c.key).join('\u0000');
+  useLayoutEffect(() => {
+    const box = boxRef.current, meas = measRef.current;
+    if (!box || !meas) return;
+    const calc = () => {
+      const kids = [...meas.children], gap = parseFloat(getComputedStyle(meas).columnGap) || 0, avail = box.clientWidth;
+      const plus = kids[kids.length - 1].offsetWidth, widths = kids.slice(0, -1).map(k => k.offsetWidth);
+      const need = n => widths.slice(0, n).reduce((a, w) => a + w + gap, 0) + (n < widths.length ? plus : -gap);
+      let k = widths.length;
+      while (k > 0 && need(k) > avail) k--;
+      setFit(k);
+    };
+    calc();
+    const ro = window.ResizeObserver ? new ResizeObserver(calc) : null;
+    ro && ro.observe(box);
+    return () => ro && ro.disconnect();
+  }, [key]);
+  const shown = chips.slice(0, fit), hidden = chips.slice(fit);
+  return (
+    <div ref={boxRef} role="group" aria-label={label} className={cx('ifs-chip-row', className)} style={style} {...rest}>
+      <div className="ifs-chip-row__chips">{shown}</div>
+      {hidden.length > 0 && IFS.Popover && (
+        <IFS.Popover size="s" title={moreTitle} count={hidden.length}
+          trigger={<Chip aria-pressed={undefined} aria-label={moreLabel(hidden.length)} onClick={e => e.preventDefault()}>+{hidden.length}</Chip>}>
+          <div className="ifs-chip-row__more">{hidden}</div>
+        </IFS.Popover>
+      )}
+      <div ref={measRef} className="ifs-chip-row__measure" aria-hidden="true">
+        {chips}
+        <Chip>+{chips.length}</Chip>
+      </div>
+    </div>
+  );
+}
+
 // ---------- Calendar ----------
 const sameDay = (a, b) => !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -688,5 +734,5 @@ function Menu({ items = [], trigger, more, anchor, inline = false, open, default
   );
 }
 
-Object.assign(IFS, { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, Calendar, DatePicker });
-export { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, Calendar, DatePicker };
+Object.assign(IFS, { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker });
+export { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker };

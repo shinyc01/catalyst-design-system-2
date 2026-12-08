@@ -107,7 +107,7 @@
 .ifs-select__list--l .ifs-select__option.has-description{height:auto;min-height:var(--size-control-l)}
 .ifs-select__option-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:var(--space-100)}
 .ifs-select__option-text .ifs-select__option-label{flex:none}
-.ifs-select__option-desc{color:var(--color-text-soft);white-space:normal} /* the description: --color-text-soft, also on hover (Menu, owner Dec 8) */
+.ifs-select__option-desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:normal} /* the description: --color-text-soft, also on hover (Menu, owner Dec 8) */
 .ifs-select__option.has-description :is(.ifs-select__option-check,.ifs-select__check){align-self:flex-start;margin-block-start:calc((1lh - var(--size-12)) / 2)}
 .ifs-select__option.has-description .ifs-select__check{margin-block-start:calc((1lh - var(--size-14)) / 2)}
 .ifs-select__option.is-active{box-shadow:var(--focus-ring-inset)} /* the keyboard-active option also gets the inset ring, as menu items do (audit round 4 M1) */
@@ -192,6 +192,11 @@
 .ifs-chip__indicator--success{background:var(--color-icon-success)}
 .ifs-chip__indicator--info{background:var(--color-icon-info)}
 .ifs-chip__remove{display:inline-flex;border-radius:var(--radius-pill);cursor:pointer}
+/* ChipRow (3-B, owner Dec 8): one line; the chips that don't fit go behind "+N", outside the clipped row; the +N popover lists them 6 apart */
+.ifs-chip-row{position:relative;display:flex;align-items:center;gap:var(--space-200);min-width:0}
+.ifs-chip-row__chips{display:flex;align-items:center;gap:var(--space-200);flex-wrap:nowrap;overflow:hidden;min-width:0}
+.ifs-chip-row__measure{position:absolute;inset-block-start:0;inset-inline-start:0;display:flex;gap:var(--space-200);visibility:hidden;pointer-events:none}
+.ifs-chip-row__more{display:flex;flex-wrap:wrap;gap:var(--space-150)}
 .ifs-chip__remove:hover{color:var(--color-icon-soft)} /* Dec 3 (owner, rule 1.4): solid soft grey on hover (was opacity .7) */
 
 /* ---------- Calendar (date-picker-molecule 3406:9510, date-atom 1440:5201) ---------- */

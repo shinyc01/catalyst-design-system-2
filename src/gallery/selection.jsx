@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, Calendar, DatePicker } = IFS;
+  const { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const LONG = 'Scenario Pricing Model Affected by Various Customer segments';
   const OPTS = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel', LONG].map((l, i) => ({ value: i + 1, label: l }));
@@ -119,6 +119,19 @@ export default IFS_GALLERY;
       <Chip onRemove={() => {}}>Removable</Chip>
     </Row>
   </> });
+
+  const FILTERS = ['North region', 'FY27', 'Over $1M', 'Shaping', 'Under review', 'Grid reliability', 'Owner: Jordan Park', 'Has risk'];
+  IFS_GALLERY.push({ name: 'ChipRow', figma: 'none (kit-only: filter chips on one line, the rest behind "+N", 3-B, owner Dec 8)', render: () => {
+    const [chips, setChips] = React.useState(FILTERS);
+    return <>
+      <Row label="one line · +N opens the compact popover (each chip still removable) · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
+        <div style={{ width: 480, display: 'flex', alignItems: 'center', gap: 'var(--space-200)' }}>
+          <ChipRow label="Map filters" style={{ flex: 1 }}>{chips.map(n => <Chip key={n} onRemove={() => setChips(chips.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
+          <IFS.Button type="ghost" size="s" onClick={() => setChips(FILTERS)}>Reset</IFS.Button>
+        </div>
+      </Row>
+    </>;
+  } });
 
   const feb = new Date(2026, 1, 1);
   IFS_GALLERY.push({ name: 'DatePicker', figma: 'date-picker-molecule (3406:9510) · date-atom (1440:5201)', render: () => <>
