@@ -942,8 +942,10 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
     } else if (k === 'Escape') {
       if (dd.isOpen) { e.preventDefault(); e.stopPropagation(); close(); }
       else if (query != null) { e.preventDefault(); setQuery(null); setTypedErr(null); }
-    } else if (k === 'Tab' && dd.isOpen) close();
+    } else if (k === 'Tab') { commit(); if (dd.isOpen) close(); } // leaving by Tab applies a valid typed time, or shows why it cannot
   };
+  // the list closed while focus is elsewhere (it was in the list, or the page took it): read the typed time then too
+  useEffect(() => { if (!dd.isOpen && query != null && inputRef.current && document.activeElement !== inputRef.current) commit(); }, [dd.isOpen]);
   const fmtWords = hour12 ? 'hh:mm AM or PM' : 'hh:mm';
   const visibleLabel = (size === 'm' || size === 'l' || size === 'xl') && label != null && !ariaLabel && !labelledBy;
   const err = error || typedErr || undefined;

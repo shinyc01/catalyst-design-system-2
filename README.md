@@ -238,6 +238,8 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - **Fixed**
     - Typeable fields show the focus ring on keyboard focus only (rule 7.3): `TimePicker`, the typeable `DatePicker` and `Combobox` (Combobox drew it on a mouse click too; the typeable DatePicker drew none on Tab).
     - `DatePicker`: closing the calendar (Esc or a click outside) keeps a valid typed date; Esc no longer throws the typing away.
+    - `Calendar` month view: each month cell takes a whole grid cell when the calendar sizes to its content (the date picker with Apply), so the picked fill is whole.
+    - `TimePicker`: leaving the field (Tab, or the list closing while focus is elsewhere) applies a valid typed time, or shows the field error.
 
 - **2.0.10** (Dec 8): three owner decisions of Nov 30 that 2.0.9 missed (found by the review-page audit).
   - **Changed**

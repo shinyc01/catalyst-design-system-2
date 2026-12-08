@@ -1,4 +1,0 @@
-import{I as n}from"./forms-8la4fRxT.js";import{I as a}from"./theme-light-DLOdRqBQ.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(s=>s.name==="NumberField"),F={title:"Inputs/NumberField",component:a.NumberField,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** none yet (code first: 2-B, owner Dec 7 + Dec 8; built on text-field-organism)"}}}},e={name:"All variants & states",render:()=>i.render()};var r,t,o;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(o=(t=e.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};const f=["AllVariants"];export{e as AllVariants,f as __namedExportsOrder,F as default};
