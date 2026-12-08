@@ -86,6 +86,7 @@
      large panel           600   (Study)                 --layout-region-panel-l
      modal                 440 / 600                     --layout-modal-width-m / -l
      popover               320                           --layout-popover-width
+     compact popover       280                           --layout-popover-width-s (Popover size="s", owner Dec 8)
    Docked panels sit flush against the content-area edge. Floating panels on a map sit in slots (below). */
 :root{--layout-large-panel-width:37.5rem; /* 600: Figma layout/large-panel-width (Study) */
   --layout-region-panel:var(--layout-panel-width);--layout-region-panel-l:var(--layout-large-panel-width)}
