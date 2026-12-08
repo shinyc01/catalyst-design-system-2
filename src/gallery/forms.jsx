@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { TextField, TextArea, Search, Checkbox, Radio, RadioGroup, Switch } = IFS;
+  const { TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch } = IFS;
   const Row = ({ label, children }) => <div className="g-row" style={{ alignItems: 'flex-start' }}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const W = { width: 384 };
   const long = 'hat’s how our current pricing model impacts different companies';
@@ -15,7 +15,9 @@ export default IFS_GALLERY;
     ['focus / typing', { state: 'typing', defaultValue: 'place' }],
     ['filled', { defaultValue: 'placeholder' }],
     ['overflow', { defaultValue: long }],
-    ['error', { error: true, defaultValue: 'placeholder' }],
+    ['error (edge + icon + message, rule 9.3)', { error: true, defaultValue: 'placeholder' }],
+    ['warning (2-C, Dec 8)', { warning: 'Another investment has this name. You can still save.', defaultValue: 'placeholder' }],
+    ['read-only (2-A, Dec 7)', { readOnly: true, defaultValue: 'placeholder' }],
     ['disabled', { disabled: true, defaultValue: 'placeholder' }],
     ['focus (keyboard)', { state: 'focus' }],
     ['cooper', { cooper: true }],
@@ -38,6 +40,32 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'TextArea', figma: 'text-area-organism (3024:9383)', render: () => <>
     {fieldStates(TextArea)}
+    <Row label="grows to maxHeight, then scrolls; count with maxLength (2-D, Dec 8)">
+      <TextArea style={W} label="Business case" description="Why this investment, in a few sentences." maxLength={500} maxHeight={400}
+        defaultValue="Replaces the 1968 transformer at North Substation. The 2025 inspection rated failure risk high." />
+      <TextArea size="m" style={W} label="Comment for the reviewer" maxHeight={160} description="No limit: grows to 160, then scrolls." defaultValue={'Line 1\nLine 2\nLine 3\nLine 4\nLine 5\nLine 6\nLine 7\nLine 8'} />
+      <TextArea size="m" style={W} label="Summary" maxLength={40} defaultValue="Past the limit: the count turns red and the error shows." />
+    </Row>
+  </> });
+
+  IFS_GALLERY.push({ name: 'NumberField', figma: 'none yet (code first: 2-B, owner Dec 7 + Dec 8; built on text-field-organism)', render: () => <>
+    <Row label="money (exact in the field, compact under it)">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY27" format="money" min={0} max={50000000} defaultValue={2400000} />)}
+    </Row>
+    <Row label="number + unit">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Customers affected" suffix="customers" defaultValue={4200} />)}
+    </Row>
+    <Row label="range error (min 0)">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY28" format="money" min={0} defaultValue={-200} />)}
+    </Row>
+    <Row label="warning">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY27" format="money" min={0} defaultValue={2400000}
+        warning="Above the FY27 envelope ($2.0M). You can still save." />)}
+    </Row>
+    <Row label="read-only / disabled">
+      <NumberField style={W} label="Approved budget" format="money" defaultValue={1250000} readOnly />
+      <NumberField size="m" style={W} label="Approved budget" format="money" defaultValue={1250000} disabled />
+    </Row>
   </> });
 
   IFS_GALLERY.push({ name: 'Search', figma: 'search-regular-organism (153:63462)', render: () => <>
@@ -49,6 +77,7 @@ export default IFS_GALLERY;
     <Row label="overflow"><Search defaultValue="pricing model impacts different companies" /></Row>
     <Row label="disabled"><Search disabled /></Row>
     <Row label="filter"><Search filter /></Row>
+    <Row label="scope filter (2-E, Dec 8)"><Search scope="Assets" placeholder="Search assets" onScopeRemove={() => {}} style={{ width: 320 }} /></Row>
   </> });
 
   const cbStates = [undefined, 'hover', 'pressed', 'focus'];
@@ -65,6 +94,13 @@ export default IFS_GALLERY;
         <Checkbox disabled aria-label="Select" {...p} />
       </Row>
     ))}
+    <Row label="group: label, hint, error (3-A, Dec 8)">
+      <CheckboxGroup label="Notify me when it changes" required description="Pick at least one." defaultValue={['status']}
+        options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
+      <CheckboxGroup label="Notify me when it changes" required error="Pick at least one change to be notified about"
+        options={[{ value: 'status', label: 'Status' }, { value: 'spend', label: 'Spend forecast' }, { value: 'risk', label: 'Risk score' }]} />
+      <Checkbox error="Confirm before you run the optimization">I confirm the scenario constraints are complete</Checkbox>
+    </Row>
   </> });
 
   IFS_GALLERY.push({ name: 'Radio', figma: 'radio-button-molecule (1387:222956), radio-button-atom (210:113374)', render: () => <>
@@ -80,9 +116,10 @@ export default IFS_GALLERY;
         <Radio disabled checked={on} readOnly aria-label="Option" />
       </Row>
     ))}
-    <Row label="RadioGroup">
+    <Row label="RadioGroup (visible label, 3-J / 3-A)">
       <RadioGroup label="Plan" defaultValue="b" options={[{ value: 'a', label: 'Option A' }, { value: 'b', label: 'Option B' }, { value: 'c', label: 'Option C (disabled)', disabled: true }]} />
-      <RadioGroup label="Plan" direction="horizontal" defaultValue="a" options={[{ value: 'a', label: 'Left' }, { value: 'b', label: 'Right' }]} />
+      <RadioGroup label="Optimize for" description="What the optimizer ranks first." direction="horizontal" defaultValue="value" options={[{ value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk reduction' }]} />
+      <RadioGroup label="Optimize for" required error="Choose what to optimize for" direction="horizontal" options={[{ value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk reduction' }]} />
     </Row>
   </> });
 

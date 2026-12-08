@@ -10,11 +10,15 @@ export default IFS_GALLERY;
   const LONG = 'Scenario Pricing Model Affected by Various Customer segments';
   const OPTS = ['Alpha', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel', LONG].map((l, i) => ({ value: i + 1, label: l }));
   const W = { width: 220 };
-  const sizes = ['s', 'm', 'l', 'xl'];
+  // 3-D (owner Dec 8): quiet is a variant (the old size s); m / l / xl are the field heights
+  const sizes = ['quiet', 'm', 'l', 'xl'];
+  const sz = z => (z === 'quiet' ? { variant: 'quiet' } : { size: z });
   const triggerStates = [
     ['default', {}], ['hover', { state: 'hover' }], ['focus', { state: 'focus' }], ['open', { state: 'open' }],
     ['loading', { loading: true, defaultValue: 1 }], ['filled', { defaultValue: 1 }], ['overflow', { defaultValue: 9 }],
     ['error', { error: 'Select an option' }], ['error text + description (m / l / xl)', { error: 'Select a type' }], ['description', { description: 'Sets who approves it next.' }],
+    ['warning (2-C, m / l / xl)', { defaultValue: 1, warning: 'Alpha is on leave until Mar 2. You can still save.' }],
+    ['read-only (2-A)', { defaultValue: 1, readOnly: true }],
     ['disabled', { disabled: true }], ['required (rule 14.4)', { required: true }],
   ];
 
@@ -22,7 +26,7 @@ export default IFS_GALLERY;
     <Row label="size" style={{ alignItems: 'flex-start' }}>{sizes.map(z => <span key={z} className="g-label t-body-m-regular" style={W}>{z}</span>)}</Row>
     {triggerStates.map(([n, p]) => (
       <Row key={n} label={n}>
-        {sizes.map(z => <div key={z} style={W}><Select size={z} label="Label" options={OPTS} {...p} /></div>)}
+        {sizes.map(z => <div key={z} style={W}><Select {...sz(z)} label="Label" options={OPTS} {...p} /></div>)}
       </Row>
     ))}
     <Row label="open: down / up" style={{ alignItems: 'flex-start', height: 520 }}>
@@ -41,7 +45,7 @@ export default IFS_GALLERY;
       ['loading', { loading: true, defaultValue: [1, 2, 3] }], ['filled', { defaultValue: [1, 2, 3] }], ['overflow', { defaultValue: [1, 2, 3, 4, 5, 6, 7, 8] }],
       ['error', { error: 'Select at least one option' }], ['disabled', { disabled: true }]].map(([n, p]) => (
       <Row key={n} label={n}>
-        {sizes.map(z => <div key={z} style={{ width: z === 's' ? 120 : 340 }}><MultiSelect size={z} label="Label" options={OPTS} {...p} /></div>)}
+        {sizes.map(z => <div key={z} style={{ width: z === 'quiet' ? 120 : 340 }}><MultiSelect {...sz(z)} label="Label" options={OPTS} {...p} /></div>)}
       </Row>
     ))}
     <Row label="open" style={{ alignItems: 'flex-start', height: 250 }}>

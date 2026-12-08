@@ -62,6 +62,8 @@ export default IFS_GALLERY;
         <PhoneField size={z} label="Typing" hint="Hint" description="{text}" state="typing" defaultValue="(123)" />
         <PhoneField size={z} label="Filled" hint="Hint" description="{text}" defaultValue="(123)456-7890" />
         <PhoneField size={z} label="Error" hint="Hint" error="{text}" defaultValue="(123)456-7890" />
+        <PhoneField size={z} label="Warning (2-C)" hint="Hint" warning="This number is on another contact. You can still save." defaultValue="(123)456-7890" />
+        <PhoneField size={z} label="Read-only (2-A)" hint="Hint" readOnly defaultValue="(123)456-7890" />
         <PhoneField size={z} label="Disabled" hint="Hint" description="{text}" disabled />
         <PhoneField size={z} label="Focus" hint="Hint" description="{text}" state="focus" />
         <PhoneField size={z} label="Cooper" hint="Hint" description="{text}" cooper />
