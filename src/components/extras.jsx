@@ -242,8 +242,20 @@ function ExtrasFlag({ code, flag }) {
 // placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 // country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
 // cooper / generating (Cooper states), state hover|focus|typing (gallery), id, name, plus <input> attributes.
+// 2.0.11 (Figma spec check): the country list is searchable (IF-7: a search field at its top filters by name, code and dial code; arrows,
+// Enter and Esc work from it); onChange's info also says whether the number is `complete` (its digits fill the country's mask) and gives
+// `message`, the built-in error to show on submit ("Enter a 10-digit number"; null when complete or empty; IF-8); the Cooper mark stays until
+// the first edit (IF-5, onCooperChange(false)); read-only inside IFS.Form busy.
+const extrasMaskDigits = mask => (mask ? (mask.match(/#/g) || []).length : 0);
 function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange,
-  country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, generating, state, className, style, id, ...rest }) {
+  country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, onCooperChange, generating, state, className, style, id, readOnly: readOnlyProp, ...restIn }) {
+  const busy = IFS.useFormBusy ? IFS.useFormBusy() : false;
+  const rest = { ...restIn, readOnly: readOnlyProp || busy || undefined };
+  const [cooperEdited, setCooperEdited] = React.useState(false);
+  React.useEffect(() => { if (cooper) setCooperEdited(false); }, [cooper]);
+  const marked = !!cooper && !cooperEdited;
+  const [q, setQ] = React.useState('');
+  const searchRef = React.useRef(null);
   const autoId = React.useId();
   const fid = id || autoId;
   const [code, setCode] = useExtrasValue(country, defaultCountry, onCountryChange);
@@ -258,27 +270,39 @@ function PhoneField({ size = 'l', label, hint, description, error, warning, disa
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [open]);
-  React.useEffect(() => { if (open && list.current) { const el = list.current.children[active]; el && el.scrollIntoView({ block: 'nearest' }); } }, [open, active]);
-  const emit = (digits, cc, e) => setVal(extrasFormat(digits, cc.mask), { country: cc.code, digits, e164: digits ? cc.dial + digits : '' }, e);
-  const pick = (x, e) => { setCode(x.code); setOpen(false); emit(String(val || '').replace(/\D/g, ''), x, e); btn.current && btn.current.focus(); };
-  const openList = () => { if (rest.readOnly) return; /* read-only (2-A, or while a form saves): the country stays as it is */ setActive(Math.max(0, countries.indexOf(c))); setOpen(true); };
+  const ql = q.trim().toLowerCase();
+  const shownCountries = ql ? countries.filter(x => x.name.toLowerCase().includes(ql) || x.code.toLowerCase().includes(ql) || x.dial.replace(/\s/g, '').includes(ql.replace(/\s/g, ''))) : countries;
+  React.useEffect(() => { if (open && list.current) { const el = list.current.querySelector(`[data-index="${active}"]`); el && el.scrollIntoView({ block: 'nearest' }); } }, [open, active]);
+  React.useEffect(() => { if (open) requestAnimationFrame(() => searchRef.current && searchRef.current.focus()); }, [open]);
+  const emit = (digits, cc, e) => {
+    const need = extrasMaskDigits(cc.mask);
+    const complete = need ? digits.length === need : digits.length > 0;
+    setVal(extrasFormat(digits, cc.mask), { country: cc.code, digits, e164: digits ? cc.dial + digits : '', complete,
+      message: !digits || complete ? null : `Enter a ${need}-digit number` }, e);
+  };
+  const pick = (x, e) => { setCode(x.code); setOpen(false); setQ(''); emit(String(val || '').replace(/\D/g, ''), x, e); btn.current && btn.current.focus(); };
+  const openList = () => { if (rest.readOnly) return; /* read-only (2-A, or while a form saves): the country stays as it is */ setQ(''); setActive(Math.max(0, countries.indexOf(c))); setOpen(true); };
+  const close = () => { setOpen(false); setQ(''); btn.current && btn.current.focus(); };
   const onBtnKey = e => {
-    if (!open) { if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openList(); } return; }
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(a => Math.min(countries.length - 1, a + 1)); }
+    if (!open && ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) { e.preventDefault(); openList(); }
+  };
+  // keys in the list's search field (IF-7): the search keeps focus, the active row moves
+  const onSearchKey = e => {
+    const n = shownCountries.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(a => Math.min(n - 1, a + 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(a => Math.max(0, a - 1)); }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(countries[active], e); }
-    else if (e.key === 'Escape') { e.preventDefault() /* handled (A11Y M1, Dec 1) */; setOpen(false); }
-    else if (e.key === 'Tab') setOpen(false);
-    else if (e.key.length === 1) { const i = countries.findIndex(x => x.name.toLowerCase().startsWith(e.key.toLowerCase())); if (i >= 0) setActive(i); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shownCountries[active]) pick(shownCountries[active], e); }
+    else if (e.key === 'Escape') { e.preventDefault() /* handled (A11Y M1, Dec 1) */; e.stopPropagation(); close(); }
+    else if (e.key === 'Tab') { setOpen(false); setQ(''); }
   };
   const { msg, tone } = IFS.fieldMessage({ error, warning, description, name: 'PhoneField' });
   return (
     <div data-state={state} style={style}
-      className={IFS.cx('ifs-field', 'ifs-field--text', `ifs-field--${size}`, 'ifs-phone', error && 'ifs-field--error', disabled && 'ifs-field--disabled', rest.readOnly && !disabled && 'ifs-field--readonly', (cooper || generating) && 'ifs-field--cooper', className)}>
+      className={IFS.cx('ifs-field', 'ifs-field--text', `ifs-field--${size}`, 'ifs-phone', error && 'ifs-field--error', disabled && 'ifs-field--disabled', rest.readOnly && !disabled && 'ifs-field--readonly', (marked || generating) && 'ifs-field--cooper', className)}>
       {(label != null || hint) && (
         <div className="ifs-field__title">
           <label className="ifs-field__label" htmlFor={fid}>{label}{required && label != null && <IFS.RequiredMark />}</label>
-          {hint && <span className="ifs-field__hint" title={hint} aria-label={hint} role="img"><IFS.Icon name="system-question-hint" size={16} /></span>}
+          {hint && IFS.FieldHint && <IFS.FieldHint hint={hint} />}
         </div>
       )}
       <div ref={wrap} className="ifs-field__control" onMouseDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); input.current && input.current.focus(); } }}>
@@ -290,16 +314,26 @@ function PhoneField({ size = 'l', label, hint, description, error, warning, disa
           <IFS.Icon name="arrow-caret-down-filled" size={16} />
         </button>
         {open && (
-          <div ref={list} id={`${fid}-cc`} role="listbox" aria-label="Country" className="ifs-phone__menu">
-            {countries.map((x, i) => (
-              <div key={x.code} role="option" aria-selected={x.code === c.code}
-                className={IFS.cx('ifs-phone__option', i === active && 'is-active', x.code === c.code && 'is-selected')}
-                onMouseEnter={() => setActive(i)} onMouseDown={e => e.preventDefault()} onClick={e => pick(x, e)}>
-                <ExtrasFlag code={x.code} flag={x.flag} />
-                <span className="ifs-phone__option-name">{x.name}</span>
-                <span className="ifs-phone__option-dial">{x.dial}</span>
-              </div>
-            ))}
+          <div id={`${fid}-cc`} className="ifs-phone__menu">
+            <div className="ifs-phone__search">
+              <IFS.Icon name="system-search" size={12} />
+              <input ref={searchRef} type="search" className="ifs-phone__search-input" placeholder="Search countries" aria-label="Search countries"
+                role="combobox" aria-expanded="true" aria-controls={`${fid}-cc-list`} aria-autocomplete="list"
+                aria-activedescendant={shownCountries[active] ? `${fid}-cc-${shownCountries[active].code}` : undefined}
+                value={q} onChange={e => { setQ(e.target.value); setActive(0); }} onKeyDown={onSearchKey} />
+            </div>
+            <div ref={list} id={`${fid}-cc-list`} role="listbox" aria-label="Country" className="ifs-phone__list">
+              {shownCountries.map((x, i) => (
+                <div key={x.code} id={`${fid}-cc-${x.code}`} data-index={i} role="option" aria-selected={x.code === c.code}
+                  className={IFS.cx('ifs-phone__option', i === active && 'is-active', x.code === c.code && 'is-selected')}
+                  onMouseEnter={() => setActive(i)} onMouseDown={e => e.preventDefault()} onClick={e => pick(x, e)}>
+                  <ExtrasFlag code={x.code} flag={x.flag} />
+                  <span className="ifs-phone__option-name">{x.name}</span>
+                  <span className="ifs-phone__option-dial">{x.dial}</span>
+                </div>
+              ))}
+              {shownCountries.length === 0 && <div className="ifs-phone__empty" role="status">{`No results for “${q}”`}</div>}
+            </div>
           </div>
         )}
         <div className="ifs-phone__body">
@@ -307,7 +341,7 @@ function PhoneField({ size = 'l', label, hint, description, error, warning, disa
           <input ref={input} id={fid} type="tel" inputMode="tel" autoComplete="tel-national" className="ifs-field__input"
             value={val} disabled={disabled} required={required || undefined} placeholder={placeholder != null ? placeholder : (c.mask || '').replace(/#/g, '0')}
             aria-invalid={error ? true : undefined} aria-describedby={msg != null ? `${fid}-desc` : undefined}
-            onChange={e => emit(e.target.value.replace(/\D/g, ''), c, e)} {...rest} />
+            onChange={e => { if (marked) { setCooperEdited(true); onCooperChange && onCooperChange(false); } emit(e.target.value.replace(/\D/g, ''), c, e); }} {...rest} />
         </div>
         {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
@@ -398,7 +432,7 @@ function Slider({ label, hint, description, showValue = true, formatValue, icon,
       {(label != null || showValue) && <div className="ifs-slider__title">
         <span className="ifs-slider__heading">
           {label != null && <span className="ifs-slider__label">{label}</span>}
-          {hint && <span className="ifs-slider__hint" title={hint} aria-label={hint} role="img"><IFS.Icon name="system-question-hint" size={16} /></span>}
+          {hint && IFS.FieldHint && <IFS.FieldHint hint={hint} className="ifs-slider__hint" />}
         </span>
         {showValue && <output className="ifs-slider__value">{shown}</output>}
       </div>}
@@ -411,21 +445,35 @@ function Slider({ label, hint, description, showValue = true, formatValue, icon,
   );
 }
 
-// Curated set from Figma icon-picker-variants (210:77815). Figma also has "system-flame", which is not in icons.js yet.
+// Curated set from Figma icon-picker-variants (210:77815): 14 icons, system-flame added in 2.0.11 (SO-16).
 const EXTRAS_PICKER_ICONS = ['chat-folder', 'system-book', 'system-heart', 'system-briefcase', 'map-pin', 'system-building',
-  'system-calendar-date', 'system-star-favourite', 'system-mail-message', 'system-bulb', 'map-location', 'arrow-trend-up', 'system-user'];
+  'system-calendar-date', 'system-star-favourite', 'system-mail-message', 'system-bulb', 'map-location', 'arrow-trend-up', 'system-user', 'system-flame'];
+// SO-15 (Figma A11y: "each icon has a name, like Folder"): sentence-case names for the curated set; other icons fall back to the file name.
+const EXTRAS_ICON_NAMES = { 'chat-folder': 'Folder', 'system-book': 'Book', 'system-heart': 'Heart', 'system-briefcase': 'Briefcase', 'map-pin': 'Pin',
+  'system-building': 'Building', 'system-calendar-date': 'Calendar', 'system-star-favourite': 'Star', 'system-mail-message': 'Mail', 'system-bulb': 'Light bulb',
+  'map-location': 'Location', 'arrow-trend-up': 'Trend', 'system-user': 'Person', 'system-flame': 'Flame' };
+const extrasIconName = n => EXTRAS_ICON_NAMES[n] || (s => s.charAt(0).toUpperCase() + s.slice(1))(n.replace(/^(system|map|chat|arrow)-/, '').replace(/-/g, ' '));
 
 // Figma: icon-picker-organism (5434:16926) = grid of icon-picker-atom (210:77686), single-select. Place it inside IFS.Popover.
-// Props: icons (icon names; default the Figma curated set), value / defaultValue / onChange(name), columns (default 4),
-// label (aria-label of the group, default "Choose icon"), bare (no 12px padding), itemState { [name]: hover|focus } (gallery).
+// Props: icons (icon names, or { name, label, disabled }; default the Figma curated set), value / defaultValue / onChange(name), columns (default 4),
+// label (aria-label of the group, default "Choose icon"), bare (no 12px padding), itemState { [name]: hover|focus } (gallery),
+// disabled (2.0.11, SO-13; Figma State=Disabled: the whole picker; one icon: { name, disabled: true }).
+// SO-14 (Figma Usage: "there is always one selected"): with no value the first icon is picked (uncontrolled: the default; controlled with
+// value null: onChange(first) once, so the screen keeps it). Each icon is named in sentence case ("Folder", SO-15).
 // Keyboard: one tab stop; arrows move, Home/End, Enter/Space select.
-function IconPicker({ icons = EXTRAS_PICKER_ICONS, value, defaultValue = null, onChange, columns = 4, label = 'Choose icon', bare, itemState,
+function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValue, onChange, columns = 4, label = 'Choose icon', bare, itemState, disabled,
   className, style, ...rest }) {
-  const [val, setVal] = useExtrasValue(value, defaultValue, onChange);
+  const items = iconsProp.map(x => (typeof x === 'string' ? { name: x } : x));
+  const icons = items.map(x => x.name);
+  const firstOn = (items.find(x => !x.disabled) || items[0] || {}).name;
+  const [val, setVal] = useExtrasValue(value, defaultValue != null ? defaultValue : firstOn, onChange);
+  React.useEffect(() => { if (value === null && firstOn && onChange) onChange(firstOn); }, [value === null]);
+  const shownVal = val == null ? firstOn : val;
   const [focusIdx, setFocusIdx] = React.useState(-1);
   const grid = React.useRef(null);
-  const cur = Math.max(0, icons.indexOf(val));
+  const cur = Math.max(0, icons.indexOf(shownVal));
   const tabIdx = focusIdx >= 0 ? focusIdx : cur;
+  const off = i => disabled || (items[i] && items[i].disabled);
   const go = i => { i = Math.max(0, Math.min(icons.length - 1, i)); setFocusIdx(i); const b = grid.current.children[i]; b && b.focus(); };
   const onKey = (e, i) => {
     const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[e.key];
@@ -434,22 +482,25 @@ function IconPicker({ icons = EXTRAS_PICKER_ICONS, value, defaultValue = null, o
     else if (e.key === 'End') { e.preventDefault(); go(icons.length - 1); }
   };
   return (
-    <div className={IFS.cx('ifs-icon-picker', bare && 'ifs-icon-picker--bare', className)} style={style} {...rest}>
-      <div ref={grid} role="radiogroup" aria-label={label} className="ifs-icon-picker__grid" style={{ '--cols': Math.min(columns, icons.length) }}>
-        {icons.map((name, i) => (
-          <button key={name} type="button" role="radio" aria-checked={val === name} aria-label={name.replace(/^(system|map|chat|arrow)-/, '').replace(/-/g, ' ')}
-            title={name.replace(/^(system|map|chat|arrow)-/, '').replace(/-/g, ' ')} tabIndex={i === tabIdx ? 0 : -1}
-            data-state={itemState && itemState[name]} className="ifs-icon-picker__item"
-            onClick={() => { setFocusIdx(i); setVal(name); }} onKeyDown={e => onKey(e, i)} onFocus={() => setFocusIdx(i)}>
-            <IFS.Icon name={name} size={20} />
-          </button>
-        ))}
+    <div className={IFS.cx('ifs-icon-picker', bare && 'ifs-icon-picker--bare', disabled && 'ifs-icon-picker--disabled', className)} style={style} {...rest}>
+      <div ref={grid} role="radiogroup" aria-label={label} aria-disabled={disabled || undefined} className="ifs-icon-picker__grid" style={{ '--cols': Math.min(columns, icons.length) }}>
+        {items.map((it, i) => {
+          const name = it.label || extrasIconName(it.name);
+          return (
+            <button key={it.name} type="button" role="radio" aria-checked={shownVal === it.name} aria-label={name}
+              title={name} tabIndex={i === tabIdx ? 0 : -1} disabled={off(i)}
+              data-state={itemState && itemState[it.name]} className="ifs-icon-picker__item"
+              onClick={() => { setFocusIdx(i); setVal(it.name); }} onKeyDown={e => onKey(e, i)} onFocus={() => setFocusIdx(i)}>
+              <IFS.Icon name={it.name} size={20} />
+            </button>
+          );
+        })}
       </div>
     </div>
   );
 }
 
-// Figma: weekday-atom (2704:74414) — the weekday header cell of the calendar (Label/M/medium in sentence case, --color-text-softer, 32×16; Figma: Caption/regular-UPPER).
+// Figma: weekday-atom (2704:74414) — the weekday header cell of the calendar (Body/M/regular in sentence case, --color-text-softer, 32×16; Figma Regular 14, SO-12).
 // Props: children = day text (Figma "day", e.g. "Wed"). Figma's show-badge / timeline props are not wired to any layer.
 function Weekday({ children, className, ...rest }) {
   return <span role="columnheader" className={IFS.cx('ifs-weekday', className)} {...rest}>{children}</span>;
@@ -481,7 +532,10 @@ function Logo({ height = 30, label = 'IFS Copperleaf', color, className, style, 
   );
 }
 
-Object.assign(IFS, { Hotkey, Counter, ScrollArea, ScrollBar, CircularButton, CircularMenu, NotificationButton, CommentButton, FilterButton,
+// Country flag (Figma country-flag 8012:4654), shared with the select family's flag slot (2.0.11, SC-6): code (US, CA, DE, FR, IN, SE) or flag (SVG markup).
+const Flag = ExtrasFlag;
+
+Object.assign(IFS, { Flag, Hotkey, Counter, ScrollArea, ScrollBar, CircularButton, CircularMenu, NotificationButton, CommentButton, FilterButton,
   ArrowButton, PhoneField, SliderTrack, Slider, IconPicker, Weekday, Weekdays, Logo });
 export { Hotkey, Counter, ScrollArea, ScrollBar, CircularButton, CircularMenu, NotificationButton, CommentButton, FilterButton,
   ArrowButton, PhoneField, SliderTrack, Slider, IconPicker, Weekday, Weekdays, Logo };

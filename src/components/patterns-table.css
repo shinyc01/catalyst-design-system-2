@@ -22,6 +22,9 @@
 /* Pressed / Typing / Overflow / Listening / Recording: typing border */
 .ifs-smart-search__field:focus-within,.ifs-smart-search[data-state=pressed] .ifs-smart-search__field,
 .ifs-smart-search--listening .ifs-smart-search__field{--border:var(--color-border-strong)}
+/* IF-11 recording: the input hugs the words so the "…" follows them (browsers without field-sizing show it at the end) */
+.ifs-smart-search--recording .ifs-smart-search__input{flex:0 1 auto;field-sizing:content;min-width:var(--size-8)}
+.ifs-smart-search__more{flex:none;color:var(--color-text-soft);font:var(--font-body-m-regular)}
 /* Focus (keyboard): default border + focus ring */
 .ifs-smart-search--kbd .ifs-smart-search__field,.ifs-smart-search[data-state=focus] .ifs-smart-search__field{
   --border:var(--color-border-input);--ring:var(--focus-ring)}

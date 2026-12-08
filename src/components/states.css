@@ -49,6 +49,12 @@
 /* Skeleton blocks (the Skeleton component): shape bar | circle | block */
 .ifs-sk--bar,.ifs-sk--circle,.ifs-sk--block{display:block;flex:none;border-radius:var(--radius-control)}
 .ifs-sk--circle{border-radius:var(--radius-pill)}
+/* IF-19: a field skeleton = the label bar (Label/M line height) over a box at the field height, the field shell gaps */
+.ifs-sk-field{display:flex;flex-direction:column;gap:var(--space-200)}
+.ifs-sk-field--m{gap:var(--space-150)}
+.ifs-sk-field__label{width:40%;height:var(--size-14)}
+.ifs-sk-field__box{width:100%;height:var(--size-control-l)}
+.ifs-sk-field--m .ifs-sk-field__box{height:var(--size-control-m)}
 .ifs-sk--block{border-radius:var(--radius-card)}
 .ifs-loading-region{position:relative}
 .ifs-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:calc(-1 * var(--size-1));overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

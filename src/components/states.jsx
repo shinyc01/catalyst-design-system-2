@@ -99,8 +99,15 @@ function LoadingMore({ children = 'Loading more…', className, ...rest }) {
 // component that owns the async data (stat card, content card, table cells already have Figma Loading variants: use those).
 // Use this only to compose a skeleton for an owning component that has no Loading variant.
 // One skeleton look (L1, Nov 24): static shapes on the skeleton fill with a slow pulse (.ifs-sk); every Loading variant uses the same.
-// Props: width, height, shape bar|circle|block. Always aria-hidden, never focusable, never contains text.
-function Skeleton({ width = '100%', height = 16, shape = 'bar', className, style }) {
+// Props: width, height, shape bar|circle|block|field. Always aria-hidden, never focusable, never contains text.
+// shape="field" (2.0.11, IF-19; Figma Form card "loading shows skeletons in place of the fields"): a label bar over a box at the field
+// height; size l (default) | m picks the box height (--size-control-l / -m); width = the field width.
+function Skeleton({ width = '100%', height = 16, shape = 'bar', size = 'l', className, style }) {
+  if (shape === 'field') return (
+    <span aria-hidden="true" className={IFS.cx('ifs-sk-field', `ifs-sk-field--${size === 'm' ? 'm' : 'l'}`, className)} style={{ width, ...style }}>
+      <span className="ifs-sk ifs-sk--bar ifs-sk-field__label" />
+      <span className="ifs-sk ifs-sk--bar ifs-sk-field__box" />
+    </span>);
   return <span aria-hidden="true" className={IFS.cx('ifs-sk', `ifs-sk--${shape}`, className)} style={{ width, height, ...style }} />;
 }
 

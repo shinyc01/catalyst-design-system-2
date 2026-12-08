@@ -24,6 +24,53 @@ function FieldWarningIcon() { return <IFS.Icon name="status-warning-triangle-fil
 // Hidden from screen readers, which hear "required" from the control's native `required` / `aria-required`.
 function RequiredMark() { return <span className="ifs-field__required" aria-hidden="true">*</span>; }
 
+// IF-4 (Figma "the help icon opens a tooltip", WCAG 1.4.13 / 3.3.5; rule 14.11): the hint icon is a focusable 24 target with the kit
+// Tooltip on hover and keyboard focus (was a native title on an image). Shared by TextField, TextArea, NumberField, PhoneField and Slider.
+function FieldHint({ hint, className }) {
+  const ref = React.useRef(null);
+  return <>
+    <button ref={ref} type="button" className={IFS.cx('ifs-field__hint', className)} aria-label={typeof hint === 'string' ? hint : undefined}>
+      <IFS.Icon name="system-question-hint" size={16} />
+    </button>
+    {IFS.Tooltip && <IFS.Tooltip anchor={ref} type="bottom" arrow="center" content={hint} />}
+  </>;
+}
+
+// IF-18 (Figma Form card: "while it sends, the primary button shows the loader and the form locks"): IFS.Form busy locks every kit field
+// inside (text fields and the select family read-only, the quiet box of rule 14.23; checkboxes, radios and switches ignore changes) and sets
+// aria-busy. Props: busy, plus any <form> attribute (onSubmit …). The primary button's loader is the screen's (`Button loading`).
+const FormsBusyCtx = React.createContext(false);
+function Form({ busy = false, children, className, ...rest }) {
+  return (
+    <FormsBusyCtx.Provider value={!!busy}>
+      <form aria-busy={busy || undefined} className={IFS.cx('ifs-form', className)} {...rest}>{children}</form>
+    </FormsBusyCtx.Provider>
+  );
+}
+const useFormBusy = () => React.useContext(FormsBusyCtx);
+
+// IF-17 (Figma Form card + rule 14.4): the note at the top of a form with any required field. Body/M in text soft. children = the text.
+function RequiredNote({ children = 'Fields marked * are required.', className, ...rest }) {
+  return <p className={IFS.cx('ifs-required-note', className)} {...rest}>{children}</p>;
+}
+
+// IF-20 (Figma Form card a11y + rules 14.4 / 9.19): on submit, focus the first field in error (scrolled into view) and announce the count once,
+// politely, as an ICU plural ("3 fields need attention"). container = an element or a selector (default the page). Returns the count.
+function focusFirstError(container, { announce = true } = {}) {
+  if (typeof document === 'undefined') return 0;
+  const root = typeof container === 'string' ? document.querySelector(container) : container || document;
+  if (!root) return 0;
+  const bad = [...root.querySelectorAll('[aria-invalid="true"]')].filter(el => el.getClientRects().length && !el.closest('[inert]'));
+  if (!bad.length) return 0;
+  const fields = new Set(bad.map(el => el.closest('fieldset, .ifs-field, .ifs-check-field, .ifs-check') || el));
+  const first = bad[0];
+  const target = first.matches('input, textarea, select, button, [tabindex]') ? first : first.querySelector('input, textarea, select, button, [tabindex]') || first;
+  if (target.scrollIntoView) target.scrollIntoView({ block: 'center' });
+  if (target.focus) target.focus({ preventScroll: true });
+  if (announce && IFS.announce) IFS.announce(IFS.format.plural(fields.size, { one: '# field needs attention', other: '# fields need attention' }));
+  return fields.size;
+}
+
 // The message line under a field (shared by every field shell: TextField, TextArea, NumberField, PhoneField, the select family; internal).
 // Error (owner Dec 7, rule 9.3): the danger edge, icon and message always come together; `error` is the message, or `true` to use the
 // description as the message. An error with no message would be the red edge alone, so it warns in the console.
@@ -64,7 +111,7 @@ function FormsFieldShell({ kind, size, label, hint, description, error, warning,
       {(label != null || hint) && (
         <div className="ifs-field__title">
           <label className="ifs-field__label" htmlFor={id}>{label}{required && label != null && <RequiredMark />}</label>
-          {hint && <span className="ifs-field__hint" title={hint} aria-label={hint} role="img"><IFS.Icon name="system-question-hint" size={16} /></span>}
+          {hint && <FieldHint hint={hint} />}
         </div>
       )}
       {children}
@@ -82,23 +129,44 @@ const formsDescribed = (p, count) => fieldMessage(p).msg != null || count != nul
 // suffix (Figma textRight: a code or unit, rule 8.26), cooper (Figma State=Cooper ring), generating (Cooper Generating: loader),
 // required (rule 14.4: draws the * marker after the label and sets the native `required`, so screen readers say "required"),
 // value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only), plus any <input> attribute.
-function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly, iconLeft, iconRight, suffix, cooper, generating, required,
-  value, defaultValue = '', onChange, state, className, style, id, type = 'text', ...rest }) {
+// 2.0.11 (Figma spec check): icons are 16 at L and M (IF-3, was 20 at L); iconRight takes up to 2 icon names at L (an array, Figma
+// show-right-icon + show-right-icon2; M shows the first, IF-2); clearable (IF-1, Figma right icon "like clear"): a ghost S "Clear" button
+// once there is text, and Esc clears; the Cooper mark (cooper) stays until the person edits the value (IF-5, rule 8.61): the first edit drops
+// it and calls onCooperChange(false). Inside IFS.Form busy the field is read-only (IF-18).
+// useCooperMark: the Cooper mark shown until the first edit (TextField, TextArea, PhoneField).
+function useCooperMark(cooper, onCooperChange) {
+  const [edited, setEdited] = React.useState(false);
+  React.useEffect(() => { if (cooper) setEdited(false); }, [cooper]);
+  const onEdit = () => { if (cooper && !edited) { setEdited(true); onCooperChange && onCooperChange(false); } };
+  return [!!cooper && !edited, onEdit];
+}
+function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, generating, required,
+  clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest }) {
   const autoId = React.useId();
   const fid = id || autoId;
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
-  const iconSize = size === 'm' ? 16 : 20;
+  const busy = useFormBusy();
+  const readOnly = readOnlyProp || busy;
+  const iconSize = 16; // IF-3: 16 at both sizes (Figma 210:77542, 226:75455)
   const ref = React.useRef(null);
+  const [marked, onEdit] = useCooperMark(cooper, onCooperChange);
+  const filled = val != null && val !== '';
+  const canClear = clearable && filled && !disabled && !readOnly;
+  const clear = e => { setVal('', e); onEdit(); ref.current && ref.current.focus(); };
+  const rights = (Array.isArray(iconRight) ? iconRight : iconRight ? [iconRight] : []).slice(0, size === 'm' ? 1 : 2);
   return (
     <FormsFieldShell kind="text" size={size} label={label} hint={hint} description={description} error={error} warning={warning} disabled={disabled} readOnly={readOnly}
-      cooper={cooper || generating} state={state} id={fid} required={required} name={rest['data-ifs-name'] || 'TextField'} className={className} style={style}>
-      <div className="ifs-field__control" onMouseDown={e => { if (e.target !== ref.current) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
+      cooper={marked || generating} state={state} id={fid} required={required} name={rest['data-ifs-name'] || 'TextField'} className={className} style={style}>
+      <div className="ifs-field__control" onMouseDown={e => { if (e.target !== ref.current && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
         {iconLeft && <IFS.Icon name={iconLeft} size={iconSize} />}
         <input ref={ref} id={fid} type={type} className="ifs-field__input" value={val} disabled={disabled} readOnly={readOnly} required={required || undefined}
           aria-invalid={error ? true : undefined} aria-describedby={formsDescribed({ error, warning, description }) ? `${fid}-desc` : undefined}
-          onChange={e => setVal(e.target.value, e)} {...rest} />
+          onChange={e => { onEdit(); setVal(e.target.value, e); }}
+          onKeyDown={e => { onKeyDown && onKeyDown(e); if (!e.defaultPrevented && e.key === 'Escape' && canClear) { e.preventDefault(); clear(e); } }} {...rest} />
         {suffix != null && <span className="ifs-field__suffix">{suffix}</span>}
-        {iconRight && <IFS.Icon name={iconRight} size={iconSize} />}
+        {canClear && <IFS.IconButton icon="system-close" type="ghost" size="s" label="Clear" tabIndex={-1} className="ifs-field__clear"
+          onMouseDown={e => e.preventDefault()} onClick={clear} />}
+        {rights.map((n, i) => <IFS.Icon key={i} name={n} size={iconSize} />)}
         {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
     </FormsFieldShell>
@@ -112,8 +180,13 @@ function TextField({ size = 'l', label, hint, description, error, warning, disab
 // form larger, a dialog or chat input smaller (a number in px, or a CSS length; default 400 at l, 160 at m, the sizes the owner saw).
 // maxLength: the count "n / max" shows at the end of the description line, only when there is a limit; past the limit it turns red and
 // the field shows the error "Shorten it to {max} characters" (or your `error`). The limit is not enforced while typing, so pasted text can be shortened.
-function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly, iconLeft, cooper, generating, required, maxHeight, maxLength,
+// suffix (2.0.11, IF-6; Figma show-right-text): a code or unit at the top end of the box. cooper + onCooperChange: the mark stays until the
+// first edit (IF-5). Read-only inside IFS.Form busy (IF-18).
+function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, generating, required, maxHeight, maxLength,
   value, defaultValue = '', onChange, state, className, style, id, ...rest }) {
+  const busy = useFormBusy();
+  const readOnly = readOnlyProp || busy;
+  const [marked, onEdit] = useCooperMark(cooper, onCooperChange);
   const autoId = React.useId();
   const fid = id || autoId;
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
@@ -134,12 +207,13 @@ function TextArea({ size = 'l', label, hint, description, error, warning, disabl
   const count = maxLength != null ? <span className={IFS.cx('ifs-field__count', over && 'is-over')}>{fmt(len)} / {fmt(maxLength)}</span> : null;
   return (
     <FormsFieldShell kind="area" size={size} label={label} hint={hint} description={description} error={err} warning={warning} disabled={disabled} readOnly={readOnly}
-      cooper={cooper || generating} state={state} id={fid} required={required} count={count} name="TextArea" className={className} style={style}>
+      cooper={marked || generating} state={state} id={fid} required={required} count={count} name="TextArea" className={className} style={style}>
       <div ref={box} className="ifs-field__control" style={{ maxHeight: mh }} onMouseDown={e => { if (e.target !== ref.current) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
         {iconLeft && <IFS.Icon name={iconLeft} size={size === 'm' ? 16 : 20} />}
         <textarea ref={ref} id={fid} className="ifs-field__input" value={val} disabled={disabled} readOnly={readOnly} required={required || undefined}
           aria-invalid={err ? true : undefined} aria-describedby={formsDescribed({ error: err, warning, description }, count) ? `${fid}-desc` : undefined}
-          onChange={e => setVal(e.target.value, e)} {...rest} />
+          onChange={e => { onEdit(); setVal(e.target.value, e); }} {...rest} />
+        {suffix != null && <span className="ifs-field__suffix">{suffix}</span>}
         {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
     </FormsFieldShell>
@@ -205,8 +279,19 @@ function NumberField({ value, defaultValue = null, onChange, format = 'number', 
 // scope + onScopeRemove (2-E, owner Dec 8): a type / scope filter at the start of the field (global search: only "Assets"), drawn as the
 // kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
 // A clear (×) button appears once there is text; Escape also clears.
-function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, scope, onScopeRemove, disabled, state, className, style, ...rest }) {
+// resultCount (2.0.11, IF-9; Figma "the number of results is announced", 4.1.3, rule 9.19): the screen passes the number of results for the
+// current text, and the field announces it politely once typing pauses ("12 results"; 0 = No results for “text”); resultLabel(count, text)
+// words it ("12 investments found").
+function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, className, style, ...rest }) {
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
+  React.useEffect(() => {
+    if (resultCount == null || val == null || val === '') return undefined;
+    const t = setTimeout(() => {
+      const said = resultLabel ? resultLabel(resultCount, val) : resultCount === 0 ? `No results for “${val}”` : IFS.format.plural(resultCount, { one: '# result', other: '# results' });
+      IFS.announce && IFS.announce(said);
+    }, 500);
+    return () => clearTimeout(t);
+  }, [val, resultCount]);
   const ref = React.useRef(null);
   const filled = val !== '' && val != null;
   const scoped = scope != null && scope !== false && scope !== '';
@@ -261,7 +346,11 @@ const FormsCheckCtx = React.createContext(null);
 // Props: children = label (omit for the bare 16px atom), checked / defaultChecked / onChange(checked, event),
 // indeterminate (Figma Type=Indeterminate), disabled, error (3-A, Dec 8: a single checkbox's own message under the box in Body/M, with the
 // icon, and the danger edge on the box), value (inside a CheckboxGroup), state hover|pressed|focus (gallery only), plus <input> attributes (name…).
-function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, disabled, error, children, state, className, style, value, ...rest }) {
+// description (2.0.11, IF-13; Figma show-text-hint): a hint under the label in Body/M, text soft, linked with aria-describedby; an error replaces it.
+// The option label is Label/M/medium in --color-text-label (IF-14, Figma molecule label; was Body/M in text soft). Inside IFS.Form busy it ignores changes.
+function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, disabled, error, description, children, state, className, style, value, onClick, ...rest }) {
+  const busy = useFormBusy();
+  const descId = React.useId();
   const group = React.useContext(FormsCheckCtx);
   const inGroup = group && value !== undefined;
   const [selfOn, setSelfOn] = useFormsValue(checked, defaultChecked, onChange);
@@ -276,16 +365,20 @@ function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, di
   const filled = on || indeterminate;
   const errMsg = typeof error === 'string' && error ? error : null;
   React.useEffect(() => { if (error && !errMsg && !inGroup) fieldMessage({ error, name: 'Checkbox' }); }, [error]);
+  const desc = !errMsg && description != null && !bare;
   const box = (
     <label data-state={state} style={errMsg ? undefined : style}
-      className={IFS.cx('ifs-check', 'ifs-checkbox', filled && 'ifs-checkbox--on', bare && 'ifs-check--bare', dis && 'ifs-check--disabled', invalid && 'is-invalid', !errMsg && className)}>
+      className={IFS.cx('ifs-check', 'ifs-checkbox', filled && 'ifs-checkbox--on', bare && 'ifs-check--bare', dis && 'ifs-check--disabled', invalid && 'is-invalid', desc && 'ifs-check--described', !errMsg && className)}>
       <input ref={ref} type="checkbox" className="ifs-check__input" checked={!!on} disabled={dis} value={value}
-        aria-checked={indeterminate ? 'mixed' : undefined} aria-invalid={invalid || undefined} aria-describedby={errMsg ? errId : undefined}
-        onChange={e => setOn(e.target.checked, e)} {...rest} />
+        aria-checked={indeterminate ? 'mixed' : undefined} aria-invalid={invalid || undefined} aria-describedby={errMsg ? errId : desc ? descId : undefined}
+        aria-readonly={busy || undefined} onClick={e => { if (busy) e.preventDefault(); onClick && onClick(e); }}
+        onChange={e => { if (!busy) setOn(e.target.checked, e); }} {...rest} />
       <span className="ifs-check__box" aria-hidden="true">
         {indeterminate ? <IFS.Icon name="system-minus" size={12} /> : on ? <IFS.Icon name="system-check" size={12} /> : null}
       </span>
-      {!bare && <span className="ifs-check__label">{children}</span>}
+      {!bare && (desc
+        ? <span className="ifs-check__text"><span className="ifs-check__label">{children}</span><span className="ifs-check__desc" id={descId}>{description}</span></span>
+        : <span className="ifs-check__label">{children}</span>)}
     </label>
   );
   if (!errMsg) return box;
@@ -309,7 +402,7 @@ function CheckboxGroup({ options, children, value, defaultValue = [], onChange, 
     <FormsCheckCtx.Provider value={{ values: list, toggle, disabled, invalid: !!error }}>
       <FormsGroup kind="checkbox" role="group" label={label} description={description} error={error} required={required} disabled={disabled}
         direction={direction} className={className} style={style}>
-        {options ? options.map(o => <Checkbox key={String(o.value)} value={o.value} disabled={o.disabled}>{o.label}</Checkbox>) : children}
+        {options ? options.map(o => <Checkbox key={String(o.value)} value={o.value} disabled={o.disabled} description={o.description}>{o.label}</Checkbox>) : children}
       </FormsGroup>
     </FormsCheckCtx.Provider>
   );
@@ -318,8 +411,11 @@ function CheckboxGroup({ options, children, value, defaultValue = [], onChange, 
 // Figma: radio-button-molecule (1387:222956), using radio-button-atom (210:113374)
 // Props: children = label (omit for the bare atom), value, checked, name, disabled, onChange(value, event),
 // state hover|pressed|focus (gallery only). Usually rendered by RadioGroup.
-function Radio({ value, checked, defaultChecked, name, onChange, disabled, children, state, className, style, ...rest }) {
+// description (2.0.11, IF-15; Figma show-text-hint): a hint under the label (Body/M, text soft, aria-describedby). Label/M/medium label (IF-14).
+function Radio({ value, checked, defaultChecked, name, onChange, disabled, description, children, state, className, style, onClick, ...rest }) {
   const group = React.useContext(FormsRadioCtx);
+  const busy = useFormBusy();
+  const descId = React.useId();
   const isOn = group ? group.value === value : checked !== undefined ? checked : undefined;
   const bare = children == null;
   const [selfOn, setSelfOn] = React.useState(!!defaultChecked);
@@ -327,11 +423,15 @@ function Radio({ value, checked, defaultChecked, name, onChange, disabled, child
   const dis = disabled || (group && group.disabled);
   return (
     <label data-state={state} style={style}
-      className={IFS.cx('ifs-check', 'ifs-radio', on && 'ifs-radio--on', bare && 'ifs-check--bare', dis && 'ifs-check--disabled', group && group.invalid && 'is-invalid', className)}>
+      className={IFS.cx('ifs-check', 'ifs-radio', on && 'ifs-radio--on', bare && 'ifs-check--bare', dis && 'ifs-check--disabled', group && group.invalid && 'is-invalid', description != null && !bare && 'ifs-check--described', className)}>
       <input type="radio" className="ifs-check__input" name={group ? group.name : name} value={value} checked={on} disabled={dis}
-        onChange={e => { if (group) group.set(value, e); else { setSelfOn(true); onChange && onChange(value, e); } }} {...rest} />
+        aria-describedby={description != null && !bare ? descId : undefined} aria-readonly={busy || undefined}
+        onClick={e => { if (busy) e.preventDefault(); onClick && onClick(e); }}
+        onChange={e => { if (busy) return; if (group) group.set(value, e); else { setSelfOn(true); onChange && onChange(value, e); } }} {...rest} />
       <span className="ifs-check__box" aria-hidden="true"><span className="ifs-check__dot" /></span>
-      {!bare && <span className="ifs-check__label">{children}</span>}
+      {!bare && (description != null
+        ? <span className="ifs-check__text"><span className="ifs-check__label">{children}</span><span className="ifs-check__desc" id={descId}>{description}</span></span>
+        : <span className="ifs-check__label">{children}</span>)}
     </label>
   );
 }
@@ -350,7 +450,7 @@ function RadioGroup({ options, children, value, defaultValue, onChange, name, di
     <FormsRadioCtx.Provider value={{ value: val, set: setVal, name: name || autoName, disabled, invalid: !!error }}>
       <FormsGroup kind="radio" role="radiogroup" label={label} description={description} error={error} required={required} disabled={disabled}
         direction={direction} groupProps={{ 'aria-label': label == null ? ariaLabel : undefined }} className={className} style={style}>
-        {options ? options.map(o => <Radio key={o.value} value={o.value} disabled={o.disabled}>{o.label}</Radio>) : children}
+        {options ? options.map(o => <Radio key={o.value} value={o.value} disabled={o.disabled} description={o.description}>{o.label}</Radio>) : children}
       </FormsGroup>
     </FormsRadioCtx.Provider>
   );
@@ -360,17 +460,21 @@ function RadioGroup({ options, children, value, defaultValue, onChange, name, di
 // Props: children = label (omit for the bare atom), description (Figma "Show text"), size m (24px) | s (12px)
 // ("l" accepted: the atom calls 24px "L"), checked / defaultChecked / onChange(checked, event), disabled,
 // state hover|pressed|focus (gallery only). Renders a <button role="switch">.
-function Switch({ size = 'm', checked, defaultChecked = false, onChange, disabled, children, description, state, className, style, id, ...rest }) {
+// loading (2.0.11, IF-16; Figma Usage "if it takes time, keep the switch in its new position and show the progress"): the screen sets it
+// right after onChange; the knob stays in the new position and shows the loader, aria-busy is set and clicks are ignored until it is false.
+// Inside IFS.Form busy it ignores clicks.
+function Switch({ size = 'm', checked, defaultChecked = false, onChange, disabled, loading = false, children, description, state, className, style, id, onClick, ...rest }) {
   const [on, setOn] = useFormsValue(checked, defaultChecked, onChange);
+  const busy = useFormBusy();
   const autoId = React.useId();
   const sid = id || autoId;
   const s = size === 's' ? 's' : 'l';
   const btn = (
-    <button type="button" role="switch" id={sid} aria-checked={!!on} disabled={disabled} data-state={state}
+    <button type="button" role="switch" id={sid} aria-checked={!!on} disabled={disabled} data-state={state} aria-busy={loading || undefined}
       aria-labelledby={children != null ? `${sid}-label` : undefined}
-      className={IFS.cx('ifs-switch', `ifs-switch--${s}`, children == null && className)} style={children == null ? style : undefined}
-      onClick={e => setOn(!on, e)} {...rest}>
-      <span className="ifs-switch__knob" />
+      className={IFS.cx('ifs-switch', `ifs-switch--${s}`, loading && 'is-loading', children == null && className)} style={children == null ? style : undefined}
+      onClick={e => { onClick && onClick(e); if (loading || busy) { e.preventDefault(); return; } setOn(!on, e); }} {...rest}>
+      <span className="ifs-switch__knob">{loading && <IFS.Icon name="system-loader" size={12} className="ifs-switch__loader" />}</span>
     </button>
   );
   if (children == null) return btn;
@@ -385,5 +489,5 @@ function Switch({ size = 'm', checked, defaultChecked = false, onChange, disable
   );
 }
 
-Object.assign(IFS, { RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch });
-export { RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch };
+Object.assign(IFS, { FieldHint, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch });
+export { FieldHint, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch };

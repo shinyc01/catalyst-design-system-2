@@ -11,6 +11,13 @@
 .ifs-field__label{flex:1;min-width:0;color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
 .ifs-field__required{margin-inline-start:var(--space-50);color:inherit /* the required marker (rule 14.4): the label's own colour, so it never reads as an error */}
 .ifs-field__hint{color:var(--color-icon-softer);display:inline-flex;cursor:help}
+/* IF-4: the hint icon is a button with a 24 target (16 icon + 4 round it, pulled back by the same 4, so the title row keeps its height) */
+:is(.ifs-field__hint,.ifs-slider__hint){flex:none;align-items:center;justify-content:center;margin:calc(-1 * var(--space-100));padding:var(--space-100);border:0;
+  background:none;border-radius:var(--radius-control);font:inherit;outline:none}
+:is(.ifs-field__hint,.ifs-slider__hint):hover{color:var(--color-icon-soft)}
+:is(.ifs-field__hint,.ifs-slider__hint):focus-visible{box-shadow:var(--focus-ring)}
+/* IF-17: "Fields marked * are required." at the top of a form (rule 14.4) */
+.ifs-required-note{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-field__desc{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-field--m .ifs-field__desc{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 
@@ -33,6 +40,7 @@
 .ifs-field__suffix{flex:none;color:var(--color-text-soft) /* fix decided Dec 8: the soft text role (was the on-solid soft role: 1.41:1 in Light; now Light 8.45, Dark 10.73) */;font:var(--font-body-l-regular);letter-spacing:var(--font-body-l-regular-tracking)}
 .ifs-field--m .ifs-field__suffix{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
 .ifs-field__loader{flex:none;color:var(--color-icon)}
+.ifs-field__clear{flex:none;margin-block:calc(-1 * var(--space-100))} /* IF-1: the ghost S clear button, as Select */
 
 /* TextArea: starts at its size's height, content top-aligned; 2-D (owner Dec 8): grows with the text to its max-height (set inline from
    the maxHeight prop), then the textarea scrolls inside */
@@ -120,10 +128,16 @@
   --ring:0 0 0 0 transparent;
   position:relative;display:inline-flex;align-items:center;box-sizing:border-box;min-height:var(--size-control-m) /* checkbox / radio row 36 / 32 / 28 */;
   gap:var(--space-200);padding:var(--space-150) var(--space-100);border-radius:var(--radius-control);
-  color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;
+  color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* IF-14: Label/M/medium in the label role (Figma checkbox / radio molecule label; was Body/M in text soft) */;
   box-shadow:var(--ring);cursor:pointer;user-select:none;transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
 .ifs-check--bare{padding:0;min-height:0;gap:0}
+/* IF-13 / IF-15: a hint under the option label (Body/M, text soft); the box sits on the label's first line */
+.ifs-check--described{align-items:flex-start}
+.ifs-check--described .ifs-check__box{margin-block-start:calc((1lh - var(--size-16)) / 2)}
+.ifs-check__text{display:flex;flex-direction:column;gap:var(--space-50);min-width:0}
+.ifs-check__desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
+.ifs-check--disabled .ifs-check__desc{color:var(--color-text-disabled)}
 .ifs-check__input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .ifs-check__box{
   --box-fill:transparent;--box-border:var(--color-border-control);--box-ring:0 0 0 0 transparent;
@@ -192,6 +206,13 @@
 }
 .ifs-switch__knob{position:absolute;top:50%;inset-inline-start:var(--size-6);width:var(--size-12);height:var(--size-12);border-radius:50%;background:var(--knob);transform:translateY(-50%);transition:inset-inline-start var(--motion-duration-100) var(--motion-ease-standard),width var(--motion-duration-100) var(--motion-ease-standard),height var(--motion-duration-100) var(--motion-ease-standard)}
 .ifs-switch--s{width:var(--size-22);height:var(--size-12)}
+/* IF-16 loading: the knob keeps its new position and shows the loader in place of the dot */
+.ifs-switch__knob{display:flex;align-items:center;justify-content:center}
+.ifs-switch.is-loading{cursor:progress}
+.ifs-switch.is-loading .ifs-switch__knob{background:none;width:var(--size-12);height:var(--size-12);color:var(--knob)}
+.ifs-switch[aria-checked=true].is-loading .ifs-switch__knob{inset-inline-start:var(--size-24)}
+.ifs-switch--s[aria-checked=true].is-loading .ifs-switch__knob{inset-inline-start:var(--size-10)}
+.ifs-switch--s.is-loading .ifs-switch__knob{inset-inline-start:0}
 .ifs-switch--s .ifs-switch__knob{inset-inline-start:0.1875rem;width:0.4375rem;height:0.4375rem}
 .ifs-switch:not([aria-checked=true]){--border:var(--color-border-strong)} /* G2 (Nov 25): off = the strong edge, core 450 (was soft) */
 .ifs-switch:hover,.ifs-switch[data-state=hover],.ifs-switch-row:hover .ifs-switch{--fill:var(--color-state-strong-hover) /* rest 10 */;--border:var(--color-border-control) /* G2: hover 60 */}
@@ -237,3 +258,4 @@
   --fill:transparent;background-color:transparent;background-image:none;cursor:default;
   box-shadow:var(--ring,0 0 0 0 transparent),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-field--readonly .ifs-field__input{cursor:default}
+.ifs-switch[aria-checked=true] .ifs-loader{--ifs-loader-rest:var(--color-icon-loader-rest-inverse)} /* IF-16: the loader on the white "on" fill, as on a Primary button */

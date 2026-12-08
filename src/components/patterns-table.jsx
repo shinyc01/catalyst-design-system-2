@@ -84,11 +84,12 @@ function SearchModal({ title = 'Suggested questions', items = [], activeIndex = 
 // Props: type text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens),
 // placeholder, value / defaultValue / onChange(value), onSubmit(value) on Enter or suggestion pick, onClear,
 // suggestions (strings or {label,type,query}; shown in a search-modal while focused), suggestionsTitle, listening (voice: "…" state),
+// recording (IF-11: the mic is on and words are arriving: keeps the listening look and a trailing "…" after the text; clear stays available; Figma 2145:4545),
 // disabled, width (default 360, Figma), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
 // state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageTop and ExploreHeader pass "/", rule 9.18).
 // The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
 function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear,
-  suggestions, suggestionsTitle = 'Suggested questions', listening, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest }) {
+  suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest }) {
   const [val, setVal] = usePtValue(value, defaultValue, onChange);
   const [mode, setMode] = usePtValue(type, defaultType, onTypeChange);
   const [open, setOpen] = React.useState(false);
@@ -99,6 +100,14 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
   const filled = val !== '' && val != null;
   const [heard, setHeard] = React.useState(false); // voice turned on from the mic button → listening ("…") until text arrives
   const isListening = mode === 'voice' && !filled && (listening !== undefined ? !!listening : heard);
+  const isRecording = !!recording && filled && !disabled;
+  const micOn = isListening || isRecording;
+  const wasOn = React.useRef(false);
+  React.useEffect(() => { // IF-10: say when the mic turns on and off (WCAG 4.1.3; Figma 15421:2994)
+    if (micOn === wasOn.current) return;
+    if (micOn || wasOn.current) IFS.announce(micOn ? 'Listening' : 'Stopped listening');
+    wasOn.current = micOn;
+  }, [micOn]);
   const items = (suggestions || []);
   const showList = open && !disabled && items.length > 0;
   usePtDismiss(ref, open, React.useCallback(() => setOpen(false), []));
@@ -115,7 +124,7 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
   const clear = () => { setVal(''); onClear && onClear(); input.current && input.current.focus(); };
   return (
     <div ref={ref} className={ptCx('ifs-smart-search', `ifs-smart-search--${mode}`, size === 's' && 'ifs-smart-search--s', filled && 'ifs-smart-search--filled',
-      isListening && 'ifs-smart-search--listening', disabled && 'ifs-smart-search--disabled', kbd && 'ifs-smart-search--kbd', className)}
+      micOn && 'ifs-smart-search--listening', isRecording && 'ifs-smart-search--recording', disabled && 'ifs-smart-search--disabled', kbd && 'ifs-smart-search--kbd', className)}
       data-state={state} style={{ width: IFS.remOf(width), ...style }}>
       <div className="ifs-smart-search__field" onMouseDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); input.current && input.current.focus(); } }}>
         <span className="ifs-smart-search__lead">
@@ -125,6 +134,7 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
             role="combobox" aria-expanded={showList} aria-controls={showList ? listId : undefined} aria-autocomplete="list"
             onFocus={() => { setKbd(ptKeyboard); setOpen(true); }} onBlur={() => setKbd(false)}
             onChange={e => { setVal(e.target.value); setOpen(true); setActive(-1); }} onKeyDown={onKeyDown} {...rest} />
+          {isRecording && <span className="ifs-smart-search__more" aria-hidden="true">…</span>}
         </span>
         {filled && !disabled
           ? <IFS.IconButton icon="system-close" label="Clear" type="ghost" size="s" className="ifs-smart-search__clear" onClick={clear} />
