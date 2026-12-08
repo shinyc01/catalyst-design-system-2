@@ -19,7 +19,6 @@
 /* 2.0.11: a list in a tooltip (the hidden values of a MultiSelect "+N"), one value per line */
 .ifs-tooltip__lines{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0;padding:0;list-style:none}
 .ifs-tooltip-float{display:inline-flex;pointer-events:none}
-.ifs-tooltip-float > .ifs-tooltip--passive{pointer-events:none} /* SC-2: an option name tooltip never blocks the next row */
 .ifs-tooltip--grey{--tt-fill:var(--color-surface-elevation-2)}
 .ifs-tooltip__body{display:flex;align-items:center;gap:var(--space-100);padding:var(--space-50) var(--space-200);
   border-radius:var(--radius-control);background:var(--tt-fill);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));
@@ -34,13 +33,16 @@
 .ifs-tooltip--top .ifs-tooltip__arrow{clip-path:polygon(50% 0,100% 100%,0 100%)}
 .ifs-tooltip--left{flex-direction:row-reverse}
 .ifs-tooltip--right{flex-direction:row}
-.ifs-tooltip--left .ifs-tooltip__arrow,.ifs-tooltip--right .ifs-tooltip__arrow{width:5px;height:8.6px}
+.ifs-tooltip--end{flex-direction:row-reverse;align-items:center} /* SC-2: beside a list on its end side, the arrow on the bubble's start side (logical) */
+.ifs-tooltip--left .ifs-tooltip__arrow,.ifs-tooltip--right .ifs-tooltip__arrow,.ifs-tooltip--end .ifs-tooltip__arrow{width:5px;height:8.6px}
 .ifs-tooltip--left .ifs-tooltip__arrow{clip-path:polygon(100% 0,100% 100%,0 50%)}
 .ifs-tooltip--right .ifs-tooltip__arrow{clip-path:polygon(0 0,100% 50%,0 100%)}
+.ifs-tooltip--end .ifs-tooltip__arrow{clip-path:polygon(100% 0,100% 100%,0 50%)}
+.ifs-tooltip--end:dir(rtl) .ifs-tooltip__arrow{clip-path:polygon(0 0,100% 50%,0 100%)}
 .ifs-tooltip--top.ifs-tooltip--arrow-left,.ifs-tooltip--bottom.ifs-tooltip--arrow-left{align-items:flex-start}
 .ifs-tooltip--top.ifs-tooltip--arrow-right,.ifs-tooltip--bottom.ifs-tooltip--arrow-right{align-items:flex-end}
 .ifs-tooltip--arrow-left .ifs-tooltip__arrow,.ifs-tooltip--arrow-right .ifs-tooltip__arrow{margin:0 var(--space-200)}
-.ifs-tooltip--left .ifs-tooltip__arrow,.ifs-tooltip--right .ifs-tooltip__arrow{margin:0}
+.ifs-tooltip--left .ifs-tooltip__arrow,.ifs-tooltip--right .ifs-tooltip__arrow,.ifs-tooltip--end .ifs-tooltip__arrow{margin:0}
 /* Anchored placement: arrow tip points at the trigger's centre */
 .ifs-tooltip-anchor > .ifs-tooltip{position:absolute}
 .ifs-tooltip-anchor > .ifs-tooltip--bottom{bottom:calc(100% + var(--space-100))}

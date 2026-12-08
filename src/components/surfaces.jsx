@@ -86,6 +86,9 @@ function useSurfaceId(p) { return React.useMemo(() => `${p}-${++surfUid}`, []); 
 // (a select list, the tags in a field) never cuts it. It listens to the anchor's own hover (the same 300 wait and 100 grace, and the bubble is
 // hoverable); `active` shows it at once while true (keyboard focus on a field, the keyboard-active option); `when(el)` is checked at show
 // time (IFS.isTruncated for a cut-off value). Default side: under the anchor (type "top", arrow at the start), above it when there is no room.
+// beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
+// side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
+// host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
 function Tooltip(props) {
   if (props.anchor !== undefined) return <TooltipAt {...props} />;
   return <TooltipWrap {...props} />;
@@ -93,7 +96,7 @@ function Tooltip(props) {
 // Is the text in `el` cut off (ellipsis)? For anchored tooltips on truncated values (SC-1, SC-2, SC-13).
 function isTruncated(el) { return !!el && (el.scrollWidth > el.clientWidth + 1); }
 // listen={false}: only `active` shows it (a host that tracks hover itself); escape={false}: Esc is left to the host (a list that closes on Esc).
-function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arrow = 'left', when, active, listen = true, escape = true, className,
+function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arrow = 'left', when, active, listen = true, escape = true, className, beside, onBubbleHover,
   delay = IFS.motionMs('--motion-duration-300', 300) }) {
   const getEl = () => (typeof anchor === 'function' ? anchor() : anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor);
   const [hover, setHover] = React.useState(false);
@@ -140,6 +143,17 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arr
       const a = getEl(), b = bubbleRef.current; if (!a || !b) return;
       const r = a.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight, gap = 4 /* --space-100 */, edge = 8;
       const vw = document.documentElement.clientWidth;
+      const rtlB = getComputedStyle(a).direction === 'rtl';
+      const side = beside ? (typeof beside === 'function' ? beside() : beside && 'current' in beside ? beside.current : beside) : null;
+      if (side) {
+        const L = side.getBoundingClientRect();
+        const room = rtlB ? L.left - gap - edge : vw - L.right - gap - edge;
+        if (room >= bw) {
+          const y = Math.max(edge, Math.min(r.top + r.height / 2 - bh / 2, window.innerHeight - bh - edge));
+          setPlace({ beside: true, rtl: rtlB, x: rtlB ? vw - L.left + gap : L.right + gap, y });
+          return;
+        }
+      }
       const below = type !== 'bottom';
       const flip = below ? r.bottom + gap + bh > window.innerHeight && r.top - gap - bh >= 0 : r.top - gap - bh < 0;
       const down = below ? !flip : flip;
@@ -153,12 +167,13 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arr
     return () => { window.removeEventListener('scroll', calc, true); window.removeEventListener('resize', calc); };
   }, [shown, content]);
   if (!shown || typeof document === 'undefined') return null;
-  const side = place ? (place.down ? 'top' : 'bottom') : (type === 'bottom' ? 'bottom' : 'top');
-  const pos = !place ? { visibility: 'hidden', top: 0 } : { ...(place.down ? { top: place.y } : { bottom: place.y }),
+  const side = place ? (place.beside ? 'end' : place.down ? 'top' : 'bottom') : (type === 'bottom' ? 'bottom' : 'top');
+  const pos = !place ? { visibility: 'hidden', top: 0 } : { ...(place.beside || place.down ? { top: place.y } : { bottom: place.y }),
     ...(place.rtl ? { right: place.x } /* ltr: fixed placement measured from the anchor */ : { left: place.x } /* ltr: fixed placement measured from the anchor */) };
   return ReactDOM.createPortal(
     <span ref={bubbleRef} className="ifs-tooltip-float" style={{ position: 'fixed', zIndex: 'var(--z-index-tooltip)', ...pos }}
-      onMouseEnter={() => clearTimeout(timer.current)} onMouseLeave={leave}>
+      onMouseEnter={() => { clearTimeout(timer.current); onBubbleHover && onBubbleHover(true); }} onMouseLeave={() => { leave(); onBubbleHover && onBubbleHover(false); }}
+      onMouseDown={e => { if (beside) e.preventDefault(); /* keep focus in the field whose list it names */ }}>
       <span role="tooltip" id={id} className={IFS.cx('ifs-tooltip', `ifs-tooltip--${side}`, `ifs-tooltip--arrow-${arrow}`, color === 'grey' && 'ifs-tooltip--grey', className)}>
         <span className="ifs-tooltip__body">{content}{hotkey && <span className="ifs-tooltip__hotkey">{hotkey}</span>}</span>
         <span className="ifs-tooltip__arrow" />

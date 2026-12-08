@@ -142,14 +142,16 @@ function Trigger({ size, label, placeholder, filled, children, iconLeft, isOpen,
 }
 
 // Figma: single-select-list-atom (153:61939) / multiple-select-list-atom (3273:32692) inside the list molecules.
-// 2.0.11 (Figma spec check): a cut-off option name shows in IFS.Tooltip on hover and on the keyboard-active option (SC-2; not hoverable, so it
-// never blocks the next row: the full name is also the option's accessible name); loadingRows = skeleton rows for options still loading (SC-5);
+// 2.0.11 (Figma spec check): a cut-off option name shows in IFS.Tooltip on hover and on the keyboard-active option (SC-2, owner Dec 8: beside
+// the list on its end side when there is room, so it covers no rows, else below / above; hoverable like every kit tooltip, WCAG 1.4.13); loadingRows = skeleton rows for options still loading (SC-5);
 // option slots (SC-6): flag (country code or flag SVG), suffix (suggest text, text soft), status (indicator dot warning|danger|success|info, with
 // statusLabel for screen readers), shortcut, iconRight.
 function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition, listSize, listTitle, listRef, empty, loadingRows = 0 }) {
   const [tipIdx, setTipIdx] = useState(-1);
-  const tipTimer = useRef();
-  useEffect(() => () => clearTimeout(tipTimer.current), []);
+  const tipTimer = useRef(), hideTimer = useRef();
+  useEffect(() => () => { clearTimeout(tipTimer.current); clearTimeout(hideTimer.current); }, []);
+  const tipGrace = () => IFS.motionMs('--motion-duration-100', 100);
+  const hideTip = () => { clearTimeout(hideTimer.current); hideTimer.current = setTimeout(() => setTipIdx(-1), tipGrace()); };
   const tipAt = tipIdx >= 0 ? tipIdx : active;
   const tipOpt = tipAt >= 0 ? opts[tipAt] : null;
   const labelEl = () => (listRef && listRef.current && tipAt >= 0 ? listRef.current.querySelector(`[data-index="${tipAt}"] .ifs-select__option-label`) : null);
@@ -169,8 +171,8 @@ function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition,
           <div key={o.action ? `a${i}` : String(o.value)} id={`${id}-${i}`} data-index={i} role="option" aria-selected={o.action ? undefined : sel} aria-disabled={o.disabled || undefined}
             className={cx('ifs-select__option', sel && 'is-selected', i === active && 'is-active', o.disabled && 'is-disabled', o.action && 'ifs-select__option--action', o.danger && 'is-danger', o.description && 'has-description')}
             onClick={() => !o.disabled && onPick(o)}
-            onMouseEnter={() => { clearTimeout(tipTimer.current); tipTimer.current = setTimeout(() => setTipIdx(i), IFS.motionMs('--motion-duration-300', 300)); }}
-            onMouseLeave={() => { clearTimeout(tipTimer.current); setTipIdx(-1); }}>
+            onMouseEnter={() => { clearTimeout(tipTimer.current); if (i === tipIdx) clearTimeout(hideTimer.current); tipTimer.current = setTimeout(() => { clearTimeout(hideTimer.current); setTipIdx(i); }, IFS.motionMs('--motion-duration-300', 300)); }}
+            onMouseLeave={() => { clearTimeout(tipTimer.current); hideTip(); }}>
             {multi && !o.action && <span className="ifs-select__check" aria-hidden="true">{sel && <IFS.Icon name="system-check" size={12} />}</span>}
             {o.icon && <IFS.Icon name={o.icon} size={listSize === 'l' ? 16 : 12} />}
             {o.flag && IFS.Flag && <IFS.Flag code={!String(o.flag).includes('<') ? o.flag : undefined} flag={String(o.flag).includes('<') ? o.flag : undefined} />}
@@ -191,7 +193,8 @@ function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition,
           <IFS.Skeleton width={['70%', '55%', '80%'][k % 3]} height="0.75rem" />
         </div>))}
       {IFS.Tooltip && <IFS.Tooltip anchor={labelEl} listen={false} escape={false} content={tipOpt && tipOpt.label} active={!!tipOpt && !tipOpt.divider && tipOpt.title == null}
-        when={el => IFS.isTruncated(el)} className="ifs-tooltip--passive" />}
+        when={el => IFS.isTruncated(el)} beside={() => listRef && listRef.current}
+        onBubbleHover={on => { if (on) clearTimeout(hideTimer.current); else hideTip(); }} />}
     </div>
   );
 }
@@ -686,7 +689,7 @@ function dateBlocker(dd) {
 // and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.
 // Year grid (owner Dec 8, SO-9): in the month view the year title opens a grid of 12 years in the same panel (no popover on a popover);
 // the arrows step 12 years; pick a year, then a month, then a day. Keys: arrows (3 columns), PageUp / PageDown 12 years, Home / End, Enter; Esc goes back a level.
-// disabledDates (owner Dec 8, SO-U1): the days a screen blocks: an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.
+// disabledDates (owner Dec 8, SO-U1): the days a screen blocks (none by default; the kit never fixes dates such as holidays): an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.
 // Blocked days (and days outside min / max) stay focusable for the arrow keys, look disabled, are named "…, unavailable" and cannot be picked.
 function Calendar({ value, defaultValue = null, onChange, range = false, month, defaultMonth, onMonthChange, today = new Date(),
   events = {}, weekStartsOn: weekStartProp, min, max, disabledDates, autoFocus, fill, className, ...rest }) {
