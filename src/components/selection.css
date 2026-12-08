@@ -361,3 +361,6 @@ button.ifs-calendar__title:focus-visible{outline:none;box-shadow:var(--focus-rin
 .ifs-select__search > .ifs-select__tags{flex:1 1 auto;min-width:0}
 .ifs-select__search > .ifs-select__tags + .ifs-select__input,.ifs-select__search > .ifs-select__value + .ifs-select__input{flex:0 0 var(--size-24)}
 .ifs-select__list-count{margin-inline-start:var(--space-100)} /* SC-16: the count beside "Selected" (counter-atom) */
+/* Tags shrink with … so "+N" and ✕ always stay in view (2.0.11); the full name shows in the truncation tooltip */
+.ifs-select__tag--shrink{flex:0 1 auto;min-width:var(--size-40)}
+.ifs-select__tag-label{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

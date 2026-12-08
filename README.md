@@ -243,6 +243,8 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `DatePicker`: closing the calendar (Esc or a click outside) keeps a valid typed date; Esc no longer throws the typing away.
     - `Calendar` month view: each month cell takes a whole grid cell when the calendar sizes to its content (the date picker with Apply), so the picked fill is whole.
     - `TimePicker`: leaving the field (Tab, or the list closing while focus is elsewhere) applies a valid typed time, or shows the field error.
+    - Select family: a list opened by a click or tap has no active option (no focus ring, rule 7.3) until an arrow key (rule 14.26).
+    - MultiSelect tags shrink with … (the full name in a tooltip), so "+N" and ✕ always stay in view.
 
 - **2.0.10** (Dec 8): three owner decisions of Nov 30 that 2.0.9 missed (found by the review-page audit).
   - **Changed**

@@ -221,9 +221,14 @@ function Tags({ items, max, active }) {
     return () => ro && ro.disconnect();
   }, [key, max]);
   const shown = items.slice(0, fit), rest = items.slice(fit);
+  const tagRefs = useRef([]);
   return (
     <span className="ifs-select__tags" ref={boxRef}>
-      {shown.map(o => <span key={String(o.value)} className="ifs-select__tag">{o.label}</span>)}
+      {shown.map((o, i) => <span key={String(o.value)} ref={el => (tagRefs.current[i] = el)} className="ifs-select__tag ifs-select__tag--shrink">
+        <span className="ifs-select__tag-label">{o.label}</span>
+        {IFS.Tooltip && <IFS.Tooltip anchor={() => tagRefs.current[i]} content={o.label}
+          when={el => IFS.isTruncated(el && el.querySelector('.ifs-select__tag-label'))} /* a long tag ends in … and names itself on hover (SC-1 tooltip) */ />}
+      </span>)}
       {rest.length > 0 && <span ref={plusRef} className="ifs-select__tag">+{rest.length}</span>}
       {rest.length > 0 && IFS.Tooltip && <IFS.Tooltip anchor={plusRef} active={active} content={<span className="ifs-tooltip__lines">{rest.map(o => <span key={String(o.value)}>{o.label}</span>)}</span>} />}
       <span className="ifs-select__tags-measure" ref={measRef} aria-hidden="true">
@@ -238,19 +243,25 @@ function Tags({ items, max, active }) {
 function useDropdown({ open, defaultOpen, onOpenChange, disabled, opts, firstIndex }) {
   const [isOpen, setOpenRaw] = useControlled(open, defaultOpen, onOpenChange);
   const [active, setActive] = useState(-1);
-  const setOpen = v => { if (disabled && v) return; if (v !== isOpen) setOpenRaw(v); if (!v) setActive(-1); };
+  const [scrollTo, setScrollTo] = useState(-1); // the row to show on open; a pointer open shows it without making it active (no ring, rule 7.3)
+  const setOpen = v => { if (disabled && v) return; if (v !== isOpen) setOpenRaw(v); if (!v) { setActive(-1); setScrollTo(-1); } };
   const move = (from, dir) => {
     const n = opts.length; if (!n) return -1;
     for (let k = 1; k <= n; k++) { const i = ((from < 0 ? (dir > 0 ? -1 : n) : from) + dir * k + n * k) % n; if (!opts[i].disabled) return i; }
     return -1;
   };
-  return { isOpen, setOpen, active, setActive, move, open: () => { setOpen(true); setActive(firstIndex()); } };
+  // open(byPointer): a click or tap opens with no active option (no ring until the arrow keys); the keyboard opens on the first / picked option
+  const openList = (byPointer = false) => { setOpen(true); const i = firstIndex(); setScrollTo(i); setActive(byPointer ? -1 : i); };
+  // step(dir): ↓ / ↑; the first arrow after a pointer open lands on the row that open showed
+  const step = dir => setActive(a => (a < 0 && scrollTo >= 0 && opts[scrollTo] && !opts[scrollTo].disabled ? scrollTo : move(a, dir)));
+  return { isOpen, setOpen, active, setActive, move, open: openList, step, scrollTo };
 }
-function scrollActive(listRef, active) {
+function scrollActive(listRef, active, scrollTo = -1, isOpen = true) {
+  const at = active >= 0 ? active : scrollTo;
   useEffect(() => {
-    const el = listRef.current && listRef.current.querySelector(`[data-index="${active}"]`);
+    const el = listRef.current && listRef.current.querySelector(`[data-index="${at}"]`);
     if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
-  }, [active]);
+  }, [at, isOpen]);
 }
 
 // The multi-select list (SC-16, owner Dec 8): with picks in `snap`, "Selected" (with the live count) and the picked options first, then the
@@ -308,7 +319,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   if (!dd.isOpen) snapRef.current = values; // the next open takes this order
   const closeList = () => { dd.setOpen(false); if (search) setQuery(null); };
   useOutside(dd.isOpen, [rootRef, floatRef], closeList);
-  scrollActive(listRef, dd.active);
+  scrollActive(listRef, dd.active, dd.scrollTo, dd.isOpen);
   // SC-17 + SC-12: a searchable list says its result count once typing pauses
   const nResults = search && q ? opts.filter(o => !o.divider && o.title == null && !o.action).length : null;
   useEffect(() => {
@@ -343,7 +354,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   const onSearchKeyDown = e => {
     if (disabled || readOnly) return;
     const k = e.key;
-    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.setActive(dd.move(dd.active, k === 'ArrowDown' ? 1 : -1)); }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.step(k === 'ArrowDown' ? 1 : -1); }
     else if ((k === 'Enter' || (k === ' ' && dd.active >= 0)) && dd.isOpen) { e.preventDefault(); if (dd.active >= 0 && opts[dd.active]) pick(opts[dd.active]); }
     else if (k === 'Escape' && dd.isOpen) { e.preventDefault(); e.stopPropagation(); dd.setOpen(false); }
     else if (k === 'Tab') closeList();
@@ -352,7 +363,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   const onKeyDown = e => {
     if (disabled || readOnly) return;
     const k = e.key;
-    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.setActive(dd.move(dd.active, k === 'ArrowDown' ? 1 : -1)); }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.step(k === 'ArrowDown' ? 1 : -1); }
     else if ((k === 'Home' || k === 'End') && dd.isOpen) { e.preventDefault(); dd.setActive(dd.move(-1, k === 'Home' ? 1 : -1)); }
     else if (k === 'Enter' || k === ' ') { e.preventDefault(); if (dd.isOpen && dd.active >= 0) pick(opts[dd.active]); else if (dd.isOpen) dd.setOpen(false); else dd.open(); }
     else if (k === 'Escape' && dd.isOpen) { e.preventDefault(); e.stopPropagation(); dd.setOpen(false); }
@@ -393,13 +404,13 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
         clearable={clearable && !readOnly} onClear={() => { if (search && q) { setQuery(''); dd.setActive(-1); } else { clear(); if (search) setQuery(null); } if (search && inputRef.current) inputRef.current.focus(); } /* SC-15: ✕ clears a typed query first, the picks stay */} state={state} triggerRef={trigRef}
         input={searchInput} showClear={search && !!q}
         {...(search ? {
-          onClick: () => { if (!disabled && !readOnly) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(); } } // owner Dec 8: opens on click or tap, never on Tab
+          onClick: () => { if (!disabled && !readOnly) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(true); } } // owner Dec 8: opens on click or tap, never on Tab
         } : {
           role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': dd.isOpen, 'aria-controls': dd.isOpen ? listId : undefined, 'aria-invalid': error ? true : undefined,
           'aria-required': required || undefined, 'aria-readonly': readOnly || undefined, ...fld.aria, 'aria-activedescendant': dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined,
           onFocus: e => { setKbd(!!(e.currentTarget.matches && e.currentTarget.matches(':focus-visible'))); onFocus && onFocus(e); },
           onBlur: e => { setKbd(false); onBlur && onBlur(e); },
-          onClick: () => { if (!disabled && !readOnly) dd.isOpen ? dd.setOpen(false) : dd.open(); }, onKeyDown, ...rest })}
+          onClick: e => { if (!disabled && !readOnly) dd.isOpen ? dd.setOpen(false) : dd.open(e.detail > 0); }, onKeyDown, ...rest })}
         flag={!multi && filled ? selOpts[0].flag : undefined}>
         {content}
       </Trigger>
@@ -468,11 +479,11 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
     firstIndex: () => { const i = opts.findIndex(o => o.value === val && !o.disabled); return i >= 0 ? i : opts.findIndex(o => !o.disabled); } });
   const close = () => { dd.setOpen(false); setQuery(null); };
   useOutside(dd.isOpen, [rootRef, floatRef], close);
-  scrollActive(listRef, dd.active);
+  scrollActive(listRef, dd.active, dd.scrollTo, dd.isOpen);
   const pick = o => { setVal(o.value, o); close(); };
   const onKeyDown = e => {
     const k = e.key;
-    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.setActive(dd.move(dd.active, k === 'ArrowDown' ? 1 : -1)); }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.step(k === 'ArrowDown' ? 1 : -1); }
     else if (k === 'Enter' && dd.isOpen && dd.active >= 0 && opts[dd.active]) { e.preventDefault(); pick(opts[dd.active]); }
     else if (k === 'Escape' && dd.isOpen) { e.preventDefault(); e.stopPropagation(); close(); }
     else if (k === 'Tab' && dd.isOpen) close();
@@ -484,7 +495,7 @@ function Combobox({ options = [], value, defaultValue = null, onChange, defaultO
       <Trigger size={size} label={label} filled={!!selected} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error} triggerRef={trigRef}
         disabled={disabled} required={required} clearable={clearable} state={state} showClear={!!query /* SC-11: ✕ also clears a typed query */}
         onClear={() => { if (query) { setQuery(''); dd.setActive(-1); inputRef.current && inputRef.current.focus(); } else { setVal(null); setQuery(null); } }}
-        onClick={() => { if (!disabled) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(); } }}
+        onClick={() => { if (!disabled) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(true); } }}
         input={<input ref={inputRef} className="ifs-select__input" value={text} placeholder={placeholder} disabled={disabled}
           role="combobox" aria-autocomplete="list" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined /* audit final L7: only while the list (or its Searching… status) is in the page */} {...fld.aria} aria-required={required || undefined}
           aria-invalid={error ? true : undefined} aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
@@ -997,7 +1008,7 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
     .filter(v => !digits || (hour12 ? label12(v) : format(v)).replace(/\D/g, '').startsWith(digits))
     .map(v => ({ value: v, label: hour12 ? label12(v) : format(v) }));
   const dd = useDropdown({ disabled, opts, firstIndex: () => { if (!val) return -1; const i = opts.findIndex(o => tpMin(o.value) >= tpMin(val)); return i; } }); // opens on the applied time, or the next suggestion after it
-  scrollActive(listRef, dd.active);
+  scrollActive(listRef, dd.active, dd.scrollTo, dd.isOpen);
   useEffect(() => { if (val) setPeriod(tpMin(val) >= 720 ? 'pm' : 'am'); }, [val]);
   const example = format('09:30');
   const read = t => {
@@ -1020,7 +1031,7 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
   useOutside(dd.isOpen, [rootRef, floatRef], () => { commit(); close(); });
   const onKeyDown = e => {
     const k = e.key;
-    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.setActive(dd.move(dd.active, k === 'ArrowDown' ? 1 : -1)); }
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.step(k === 'ArrowDown' ? 1 : -1); }
     else if (k === 'Enter') {
       e.preventDefault();
       if (dd.isOpen && dd.active >= 0 && opts[dd.active]) pick(opts[dd.active]);
@@ -1045,7 +1056,7 @@ function TimePicker({ value, defaultValue = null, onChange, label = 'Time', plac
       <Trigger size={size} label={label} filled={filled} iconLeft="system-clock-time" isOpen={dd.isOpen} error={err} disabled={disabled} required={required}
         clearable={clearable} state={state} showClear={!!query}
         onClear={() => { if (query) { setQuery(''); setTypedErr(null); dd.setActive(-1); } else { setVal(null); setQuery(null); setTypedErr(null); } inputRef.current && inputRef.current.focus(); }}
-        onClick={() => { if (!disabled) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(); } }}
+        onClick={() => { if (!disabled) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(true); } }}
         input={<input ref={inputRef} className="ifs-select__input" value={shown} placeholder={placeholder} disabled={disabled} inputMode="text"
           autoComplete="off" spellCheck={false} role="combobox" aria-autocomplete="list" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined}
           {...fld.aria} aria-required={required || undefined} aria-invalid={err ? true : undefined}

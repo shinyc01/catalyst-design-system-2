@@ -1,0 +1,4 @@
+import{I as s}from"./selection-BInd5eBz.js";import{I as a}from"./theme-light-BirU99v8.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(n=>n.name==="ChipRow"),f={title:"Selection/ChipRow",component:a.ChipRow,tags:["autodocs"],parameters:{docs:{description:{component:'**Figma:** none (kit-only: filter chips on one line, the rest behind "+N", 3-B, owner Dec 8)'}}}},e={name:"All variants & states",render:()=>i.render()};var r,o,t;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(o=e.parameters)==null?void 0:o.docs)==null?void 0:t.source}}};const u=["AllVariants"];export{e as AllVariants,u as __namedExportsOrder,f as default};
