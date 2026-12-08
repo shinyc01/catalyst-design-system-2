@@ -20,11 +20,9 @@
 .ifs-chat-header__title{font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking);color:var(--color-text);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ifs-chat-header__actions{display:flex;align-items:center;flex:none}
-.ifs-chat-header .ifs-icon-button--active{--fill:var(--color-state-selected)} /* an open toggle (history) is current: 10 (rule 7.1) */
+.ifs-chat-header .ifs-icon-button--active{--fill:var(--color-state-selected)} /* an open toggle (history) is current: 10 (rule 7.1). Fill only, no bottom line (10-F fix 1, 2.0.10; owner Nov 30: the open look is the fill only) */
 .ifs-chat-header .ifs-icon-button--active:hover{--fill:var(--color-state-hover)}
 .ifs-chat-header .ifs-icon-button--active:active{--fill:var(--color-state-pressed)} /* pressed 5 beats the hover above (T4-2) */
-.ifs-chat-header .ifs-icon-button--active{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
-  background-repeat:no-repeat;background-size:100% var(--border-width-default);background-position:center bottom} /* Q1 (Nov 30): the second "on" cue, the bottom line of a tool toggle (button.css) */
 
 /* ---------- user-message-molecule ---------- */
 .ifs-user-msg{display:flex;justify-content:flex-end;align-items:flex-start;gap:var(--space-100);padding-block:0 var(--space-200);padding-inline:var(--space-700) 0}
