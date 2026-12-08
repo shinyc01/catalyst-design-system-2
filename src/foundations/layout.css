@@ -213,12 +213,12 @@
 /* Materials (G3, Nov 25; rule 4.2). Map glass: a map container declares its base map (data-base-map="dark|light|imagery" on the element that holds the
    map and its slots; CanvasBackground baseMap sets it on the canvas itself; IFS.setBaseMap on <html> for the snackbar stack only). The UI follows the light / dark setting, never the base map: on a map
    that matches the theme, map glass is --color-surface-map-glass (black 40); on one that doesn't (light street map or imagery in Dark), it is
-   --color-surface-overlay (black 85). Light-theme counterparts come with L01. Map glass = floating bar, map tools (the map cluster and ToolGroup),
+   --color-surface-overlay (black 85). In Light (theme-light.css, rule 1.5) both are white 85. Map glass = floating bar, map tools (the map cluster and ToolGroup),
    the Cooper panel, the Explore panel (Drawer; 3-C3, owner Dec 8), map popovers and the snackbar over a map. */
 /* --map-glass is a local custom property (like --fill or --pin), not a token. Safe default (user decision, Nov 25): a map that does not
    declare what it is ("undeclared") gets the mismatched glass, black 85; only a map that declares it matches the theme gets black 40. */
 [data-base-map]{--map-glass:var(--color-surface-overlay)}
-[data-base-map="dark"]{--map-glass:var(--color-surface-map-glass)} /* Dark theme; the Light counterpart (a light map) comes with L01 */
+[data-base-map="dark"]{--map-glass:var(--color-surface-map-glass)} /* Dark theme; in Light a light base map is the matching one (theme-light.css) */
 /* A map container (.ifs-slots) that declares nothing, itself or on a container around it, is undeclared too: black 85 (rule 4.2; audit Nov 30) */
 .ifs-slots:not([data-base-map]):not(:not(html)[data-base-map] *){--map-glass:var(--color-surface-overlay)}
 :is(:not(html)[data-base-map],.ifs-slots) :is(.ifs-floating-bar,.ifs-map-cluster,.ifs-chat-panel:not(.ifs-cooper-dock > .ifs-chat-panel),.ifs-drawer,.ifs-popover,.ifs-snackbar){background-color:var(--map-glass)} /* .ifs-drawer: 3-C2 + 3-C3 (owner Dec 8, keeps G3) */
