@@ -29,36 +29,74 @@
   --fill:var(--color-background-neutral-stronger-pressed);--stroke-shadow:0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-icon-button--primary{color:var(--color-icon-inverse)}
 
-.ifs-button--secondary,.ifs-icon-button--secondary{
-  --fill:var(--color-background-neutral-soft);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button)} /* Dec 3: base edge, so it shows on its own 10 fill on a card */
+.ifs-button--secondary,.ifs-icon-button--secondary{ /* 1-B5 F toned down by 1-B7 I (Dark) and 1-B6 B (Light), owner Dec 7: its own fill and edge roles, so it reads apart from the Tertiary */
+  --fill:var(--color-background-button-secondary);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button)}
 .ifs-button--secondary:hover,.ifs-button--secondary[data-state=hover],.ifs-icon-button--secondary:hover,.ifs-icon-button--secondary[data-state=hover]{
-  --fill:var(--color-state-strong-hover); /* rule 7.1: rest 10, hover 20 (strong hover) */--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button-hover)}
+  --fill:var(--color-background-button-secondary-hover);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button-hover)}
 .ifs-button--secondary:active,.ifs-button--secondary[data-state=pressed],.ifs-icon-button--secondary:active,.ifs-icon-button--secondary[data-state=pressed]{
-  --fill:var(--color-state-pressed);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+  --fill:var(--color-background-button-secondary-pressed);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-icon-button--secondary{color:var(--color-icon)}
 
-.ifs-button--tertiary,.ifs-icon-button--tertiary{
-  --fill:var(--color-background-neutral-soft-inverse);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button)}
+.ifs-button--tertiary,.ifs-icon-button--tertiary{ /* 1-B1 B3 (owner Dec 7): own edge roles (Light gets an edge too) */
+  --fill:var(--color-background-neutral-soft-inverse);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button-tertiary)}
 .ifs-button--tertiary:hover,.ifs-button--tertiary[data-state=hover],.ifs-icon-button--tertiary:hover,.ifs-icon-button--tertiary[data-state=hover]{
-  --fill:var(--color-state-hover);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button-hover)}
+  --fill:var(--color-state-control-hover);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button-tertiary-hover)} /* 1-B3 D: the control hover */
 .ifs-button--tertiary:active,.ifs-button--tertiary[data-state=pressed],.ifs-icon-button--tertiary:active,.ifs-icon-button--tertiary[data-state=pressed]{
-  --fill:var(--color-state-pressed);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+  --fill:var(--color-state-control-pressed);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button-tertiary-pressed)}
 .ifs-icon-button--tertiary{color:var(--color-icon)}
 
 .ifs-button--ghost,.ifs-icon-button--ghost{backdrop-filter:none;-webkit-backdrop-filter:none;
   --fill:var(--color-background-transparent);--stroke-shadow:0 0 0 var(--border-width-default) var(--color-border-transparent)}
-.ifs-button--ghost:hover,.ifs-button--ghost[data-state=hover],.ifs-icon-button--ghost:hover,.ifs-icon-button--ghost[data-state=hover]{--fill:var(--color-state-hover)}
-.ifs-button--ghost:active,.ifs-button--ghost[data-state=pressed],.ifs-icon-button--ghost:active,.ifs-icon-button--ghost[data-state=pressed]{--fill:var(--color-state-pressed)} /* rule 7.1: pressed 5, always */
-/* A tool toggle that is on (state="pressed" + aria-pressed=true: map tools, the canvas draw bar) is selected: the current fill (rule 7.1);
-   hover still brightens it, pressing shows 5 */
-.ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]{--fill:var(--color-state-selected)}
-.ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]:hover{--fill:var(--color-state-hover)}
-.ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]:active{--fill:var(--color-state-pressed)}
-/* Q1 (Nov 30): the second "on" cue (WCAG 1.4.11: the selected fill alone is 1.11:1 on the page): a straight 1 px --color-border-strong (core 450) line along the bottom edge, a
-   background layer clipped by the corners like the field bottom line (forms.css); it stays on hover and press (3.63:1 on the selected fill on the page, 3.18 in a card; Dec 3) */
-.ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
-  background-repeat:no-repeat;background-size:100% var(--border-width-default);background-position:center bottom}
+.ifs-button--ghost:hover,.ifs-button--ghost[data-state=hover],.ifs-icon-button--ghost:hover,.ifs-icon-button--ghost[data-state=hover]{--fill:var(--color-state-control-hover)} /* 1-B3 D (owner Dec 7): the control hover (rows and menus keep rule 7.1's) */
+.ifs-button--ghost:active,.ifs-button--ghost[data-state=pressed],.ifs-icon-button--ghost:active,.ifs-icon-button--ghost[data-state=pressed]{--fill:var(--color-state-control-pressed)} /* 1-B3 D: the control pressed, below hover in Dark, darker in Light */
+
+/* 1-B4 D (owner Dec 7): the Secondary, Tertiary and Ghost labels soften while pressed (the press affordance); the Light Secondary, on its
+   40% pressed fill, one step less (--color-text-button-secondary-pressed). Disabled (below) wins; an open menu trigger keeps its rest label (below). */
+.ifs-button--secondary:is(:active,[data-state=pressed]){color:var(--color-text-button-secondary-pressed)}
+.ifs-button--tertiary:is(:active,[data-state=pressed]),.ifs-button--ghost:is(:active,[data-state=pressed]){color:var(--color-text-soft)}
+
+/* 1-I1 (owner Dec 7, MO): a tool toggle that is on (state="pressed" + aria-pressed=true: map tools; one on at a time) shows a solid fill and
+   no line: Dark core 750 with a black icon (9.37:1 or more), Light muted purple 400 with a white icon (5.42:1). Hover keeps it; pressed steps
+   one back. Replaces the Nov 30 selected fill and its 1 px line along the bottom. Toggles that can be on many at once (row pin, FollowButton)
+   fill their icon instead (.ifs-icon-toggle, below). */
+.ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]{--fill:var(--color-background-toggle-on);color:var(--color-icon-toggle-on)}
+.ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]:hover{--fill:var(--color-background-toggle-on)}
+.ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]:active{--fill:var(--color-background-toggle-on-pressed)}
 .ifs-icon-button--ghost{color:var(--color-icon-soft)}
+/* Icon toggles that fill their icon when on (row pin, FollowButton; owner Dec 7): off is always shown (never hover-only) in its own soft colour,
+   and never darkens on row hover, on focus or right after it is turned off; on = the filled icon (chat-pin-filled, bookmark-filled) in the
+   ghost icon colour. They hover and press like any ghost icon button, on and off (1-B3 D). */
+.ifs-icon-button.ifs-icon-toggle[aria-pressed=false]:not(:disabled,[aria-disabled=true]){color:var(--color-icon-toggle-off)}
+
+/* Menu trigger open (owner Dec 7; replaces the Nov 30 selected fill, never built): a button that opens a menu (aria-haspopup="menu" +
+   aria-expanded="true", which IFS.Menu sets on its trigger) takes the open fill while the menu shows, one step above its hover:
+   Ghost / Tertiary (the ⋯ More button) Dark white 20, Light muted purple 500 at 40; Secondary Dark white 40, Light 40 (1-S1 Stronger);
+   Primary Light muted purple 400, Dark keeps pressed. It keeps its rest label colour: the 1-B4 soft label is for the click only (the soft
+   label on the open fill failed text contrast: Dark Secondary 3.13:1, Light Ghost / Tertiary 4.19:1). */
+:is(.ifs-button--ghost,.ifs-icon-button--ghost,.ifs-button--tertiary,.ifs-icon-button--tertiary)[aria-haspopup=menu][aria-expanded=true]{--fill:var(--color-state-control-open)}
+:is(.ifs-button--secondary,.ifs-icon-button--secondary)[aria-haspopup=menu][aria-expanded=true]{--fill:var(--color-background-button-secondary-open)}
+:is(.ifs-button--primary,.ifs-icon-button--primary)[aria-haspopup=menu][aria-expanded=true]{--fill:var(--color-background-button-primary-open)}
+:is(.ifs-button--secondary,.ifs-button--tertiary,.ifs-button--ghost)[aria-haspopup=menu][aria-expanded=true]:not(:disabled,[aria-disabled=true]){color:var(--color-text)}
+/* The caret flips (1-S1 Flip, owner Dec 7): a menu trigger's caret turns to point up while the menu is open and back when it closes,
+   200 ms standard ease; none with reduced motion. The SplitButton caret half, and a Button whose iconRight is a down caret (button.jsx marks it). */
+.ifs-button__caret,.ifs-split-button>.ifs-menu>.ifs-icon-button svg{transition:transform var(--motion-duration-200) var(--motion-ease-standard)}
+[aria-expanded=true]>.ifs-button__caret,.ifs-split-button>.ifs-menu>.ifs-icon-button[aria-expanded=true] svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){.ifs-button__caret,.ifs-split-button>.ifs-menu>.ifs-icon-button svg{transition:none}}
+
+/* SplitButton (1-S1 B + Stronger + Flip, 1-S2 B; owner Dec 7). The base layout is in patterns-approval.css.
+   Shape B, Secondary: one outline round the whole button and one full-height divider, both in the Secondary edge colour; the halves lose
+   their own edges, and hover / press show in the fill of that half only. Primary keeps its two fills with the 1 px gap. Open: above. */
+.ifs-split-button:has(>.ifs-menu>.ifs-icon-button--secondary){gap:0}
+.ifs-split-button:has(>.ifs-menu>.ifs-icon-button--secondary)::after{content:"";position:absolute;inset:0;border-radius:var(--radius-control);
+  box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-button);pointer-events:none;z-index:2}
+.ifs-split-button:has(>.ifs-menu>.ifs-icon-button--secondary:disabled)::after{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-softer)}
+.ifs-split-button:has(>.ifs-menu>.ifs-icon-button--secondary) :is(.ifs-button--secondary,.ifs-icon-button--secondary):is(*,:hover,:active,[data-state]){--stroke-shadow:0 0 0 0 transparent}
+.ifs-split-button>.ifs-menu>.ifs-icon-button--secondary{background-image:linear-gradient(var(--color-border-button),var(--color-border-button));
+  background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:left center} /* ltr: the divider on the caret half's start edge */
+[dir=rtl] .ifs-split-button>.ifs-menu>.ifs-icon-button--secondary{background-position:right center}
+.ifs-split-button>.ifs-menu>.ifs-icon-button--secondary:disabled{background-image:linear-gradient(var(--color-border-softer),var(--color-border-softer))}
+/* 1-S2 B: the focused half sits above its neighbour, so its whole focus ring shows (rule 7.3); stacking only, no change at rest */
+.ifs-split-button :is(.ifs-button,.ifs-icon-button):is(:focus-visible,[data-state=focus]){position:relative;z-index:1}
 
 /* Accent (Cooper): a solid base (--color-cooper-button-shade) + radial gradients (glow, second glow, rim).
    Gradient geometry converted from Figma's gradientTransform (approximate to ~1px).
@@ -67,10 +105,13 @@
    from outside the end edge to the bottom end side; leaving plays it back. 0.5 s; reduced motion: no movement.
    Registered properties so the glow positions animate instead of jumping. */
 @property --cg-x{syntax:'<percentage>';inherits:false;initial-value:99%}
-@property --cg-y{syntax:'<percentage>';inherits:false;initial-value:88%}
+@property --cg-y{syntax:'<percentage>';inherits:false;initial-value:120%}
 @property --cg-h{syntax:'<percentage>';inherits:false;initial-value:200%}
 @property --cg2-x{syntax:'<percentage>';inherits:false;initial-value:175%}
+/* 1-B2 D (owner Dec 7): at rest the glow centre sits 120% down (was 88%) and --cg-rest-x across (99%; Light 110%, theme-light.css, so the copper
+   starts later as in Dark; RTL mirrors it); the resting glow colour is --color-cooper-button-glow (Dark cooper 600). Hover and press unchanged. */
 .ifs-button--cooper{--glow:var(--color-cooper-button-glow);--stroke-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);
+  --cg-rest-x:99%;--cg-x:var(--cg-rest-x);--cg-y:120%;
   --cg-dur:calc(var(--motion-duration-300) + var(--motion-duration-200));
   background:
     radial-gradient(ellipse 86% 98% at 50% 2%,var(--color-cooper-button-rim-center),71%,var(--color-cooper-button-rim)), /* 71% hint: the rim fades like Figma draws it (Figma blends unpremultiplied, so the tint stays near the edge; owner Dec 4) */
@@ -84,7 +125,7 @@
 .ifs-button--cooper:is(:hover,[data-state=hover]){--glow:var(--color-cooper-button-glow-hover)}
 .ifs-button--cooper:is(:active,[data-state=pressed]){--glow:var(--color-cooper-button-glow-pressed)}
 [dir=rtl] .ifs-button--cooper:is(:hover,:active,[data-state=hover],[data-state=pressed]){--cg-x:80%;--cg2-x:18%}
-[dir=rtl] .ifs-button--cooper{--cg-x:1%;--cg2-x:-75%}
+[dir=rtl] .ifs-button--cooper{--cg-x:calc(100% - var(--cg-rest-x));--cg2-x:-75%}
 @media (prefers-reduced-motion: reduce){.ifs-button--cooper{transition:none}}
 
 /* Disabled */

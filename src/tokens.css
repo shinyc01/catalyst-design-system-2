@@ -97,8 +97,11 @@
 --color-border-selected:var(--palette-core-1000);
 --color-border-transparent:var(--palette-white-alpha-0);
 --color-border-softer:var(--palette-core-200); /* owner Dec 4: the same as the soft line (core 150 was too faint to see); was core 150 */
---color-border-button:var(--color-border); /* owner Dec 4: secondary / tertiary button edge at rest (own role so Light can be softer; Dark = the base edge) */
---color-border-button-hover:var(--color-border-strong); /* owner Dec 4: secondary / tertiary button edge on hover (Dark = the strong edge) */
+--color-border-button:var(--palette-core-600); /* the Secondary button edge at rest: 1-B5 F toned down by 1-B7 I (owner Dec 7), core 600 (was the base edge, core 300); the Tertiary has its own edge roles since 1-B1 */
+--color-border-button-hover:var(--palette-core-750); /* the Secondary button edge on hover: 1-B7 I (owner Dec 7), core 750 (was the strong edge) */
+--color-border-button-tertiary:var(--color-border); /* 1-B1 B3 (owner Dec 7): the Tertiary edge at rest, its own role (no longer shared with the Secondary); Dark unchanged */
+--color-border-button-tertiary-hover:var(--color-border-strong); /* 1-B1 B3: the Tertiary edge on hover; Dark unchanged */
+--color-border-button-tertiary-pressed:var(--color-border-soft); /* 1-B1 B3: the Tertiary edge while pressed; Dark unchanged */
 --color-border-input:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, the base edge step #4d4d4d (was white 10): the edge sits on the field's own fill, so the soft step vanished on a card (1.02); base gives 1.30 to 1.77 against the fill */
 --color-border-input-hover:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look; 3.19+ (was white 40) */ /* Nov 30: 20 → 40, so hover reads apart from the rest border. The field families draw only the bottom line (strong-hover), so this shows on popover search, RoleSelect and select-list rows */
 --color-border-input-focus:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, the active line and the TextArea typing edge (was white 55); 5.31:1 or more on every surface */
@@ -154,7 +157,7 @@
 --color-background-transparent:var(--palette-black-alpha-0);
 --color-background-neutral-strong:var(--palette-white-alpha-20);
 --color-background-size-option-selected:var(--palette-core-600); /* the filled bars of the widget builder Resize S / M / L options (#999, the text-softer grey; final check TK-9, Nov 30). Renamed Dec 1 from -on (rule 11.6: a state is never "on"; TD-4); the old name is an alias until 3.0 */
---color-background-neutral-strong-hover:var(--palette-white-alpha-30); /* D3 (2.0.7): CircularButton hover, white 30 (the same step as the field line) */
+--color-background-neutral-strong-hover:var(--palette-white-alpha-30); /* D3 (2.0.7): white 30 (the same step as the field line); the CircularMenu buttons read the Secondary button roles since 1-C1 (Dec 7) */
 /* One state pattern (decided Nov 26, 2.0.7; rule 7.1): every interactive component on the neutral fills keeps only its own rest fill and
    takes its hover, pressed and current fills from these four. White-fill controls (primary, chip and switch on, checkbox, radio) keep the
    white ladder 100 → 75 → 60; disabled fills are unchanged. */
@@ -162,6 +165,24 @@
 --color-state-strong-hover:var(--palette-white-alpha-20); /* hover when the rest fill is already 10 or 15 (Dec 3: 10 added, since hover is 8), so hover still steps up */
 --color-state-pressed:var(--palette-white-alpha-5); /* pressed, always */
 --color-state-selected:var(--palette-white-alpha-5); /* Dec 3 (owner, Y): was 10; under hover (8), the same fill as pressed; the white label is its second cue */
+/* The control set (1-B3 D, owner Dec 7; rule 7.1): Ghost and Tertiary buttons and icon buttons (Button, IconButton, the presets) hover and press
+   one step stronger than rows and menus, which keep the four above. Open = a menu trigger while its menu shows (owner Dec 7). */
+--color-state-control-hover:var(--palette-white-alpha-15); /* 1-B3 D: Ghost / Tertiary hover (rows and menus stay white 8) */
+--color-state-control-pressed:var(--palette-white-alpha-10); /* 1-B3 D: Ghost / Tertiary pressed, below hover but not rest (white 5 on a fill-less Ghost looked like rest) */
+--color-state-control-open:var(--palette-white-alpha-20); /* menu trigger open (owner Dec 7): Ghost / Tertiary (the ⋯ More button), one step above their hover */
+/* Button fills (owner Dec 7): the Secondary reads apart from the Tertiary (1-B5 F toned down by 1-B7 I); open = a menu trigger while its menu shows */
+--color-background-button-secondary:var(--palette-white-alpha-20); /* 1-B7 I: Secondary rest white 20 (was the neutral soft fill, white 10) */
+--color-background-button-secondary-hover:var(--palette-white-alpha-30); /* 1-B7 I: Secondary hover white 30 (was the strong hover, white 20) */
+--color-background-button-secondary-pressed:var(--palette-white-alpha-5); /* Secondary pressed, unchanged (white 5, the pressed state) */
+--color-background-button-secondary-open:var(--palette-white-alpha-40); /* 1-S1 Stronger + menu trigger open (owner Dec 7): Secondary one step above hover (2.10:1 from rest) */
+--color-background-button-primary-open:var(--palette-white-alpha-60); /* menu trigger open (owner Dec 7): Dark Primary keeps its pressed fill (white 60) */
+--color-text-button-secondary-pressed:var(--palette-core-750); /* 1-B4 D (owner Dec 7): the soft pressed label (= --color-text-soft); Light softens one step less */
+/* A tool toggle that is on (1-I1, owner Dec 7: one at a time, map tools): a solid fill and a black icon, no line; and the off look of
+   icon toggles that can be on many at once (row pin, FollowButton: always shown, never darker on row hover or focus; owner Dec 7) */
+--color-background-toggle-on:var(--palette-core-750); /* 1-I1: on fill (9.37:1 or more against the surface) */
+--color-background-toggle-on-pressed:var(--palette-core-600); /* 1-I1: on, while pressed (one step back) */
+--color-icon-toggle-on:var(--palette-core-0); /* 1-I1: the icon on the on fill (black) */
+--color-icon-toggle-off:var(--palette-core-550); /* pin / follow off (owner Dec 7): the softer icon colour, 4.48:1 on a row */
 --color-background-info-soft:var(--palette-info-500-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-info:var(--palette-info-500-alpha-25); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-background-accent-purple-soft:var(--palette-purple-500-alpha-10);
@@ -220,7 +241,7 @@
 --color-cooper-speaking-edge:var(--palette-black-alpha-24); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-cooper-button-fill:var(--palette-black-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-cooper-button-fill-pressed:var(--palette-black-alpha-60); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
---color-cooper-button-glow:var(--palette-cooper-500);
+--color-cooper-button-glow:var(--palette-cooper-600); /* the resting glow: 1-B2 D (owner Dec 7), one step softer, cooper 600 (was cooper 500); hover still brightens to cooper 500 */
 --color-cooper-button-glow-hover:var(--palette-cooper-500);
 --color-cooper-button-glow-pressed:var(--palette-cooper-700);
 --color-cooper-button-glow-edge:var(--palette-black-alpha-0);
