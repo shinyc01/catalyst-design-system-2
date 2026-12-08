@@ -142,10 +142,12 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
 // ───────────────────────────── icon-button-following ─────────────────────────────
 // Figma: icon-button-following (c0ebbac2a918ba61c650647fc685736391388744) — follow / unfollow a record (ghost S icon button).
 // Props: following / defaultFollowing / onChange(following), disabled.
+// An icon toggle (owner Dec 7, as the row pin): off = the outline bookmark, always shown in --color-icon-toggle-off (never darker on row
+// hover or focus); on = bookmark-filled in the ghost icon colour (.ifs-icon-toggle, button.css).
 function FollowButton({ following, defaultFollowing = false, onChange, label, className, ...rest }) {
   const [on, setOn] = usePtValue(following, defaultFollowing, onChange);
   return <IFS.IconButton icon={on ? 'bookmark-filled' : 'bookmark'} type="ghost" size="s" aria-pressed={on}
-    label={label || (on ? 'Unfollow' : 'Follow')} className={className} onClick={e => { e.stopPropagation(); setOn(!on); }} {...rest} />;
+    label={label || (on ? 'Unfollow' : 'Follow')} className={ptCx('ifs-icon-toggle', className)} onClick={e => { e.stopPropagation(); setOn(!on); }} {...rest} />;
 }
 
 // ───────────────────────────── Column filter ─────────────────────────────
@@ -601,8 +603,9 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
           {canDrag && <span className="ifs-data-table__handle ifs-data-table__hover" role="button" tabIndex={-1} aria-label={`Drag ${label}`} onPointerDown={e => startRowDrag(e, r)} onClick={e => e.stopPropagation()}>
             <IFS.Icon name="system-drag-and-drop" size={16} /></span>}
           <IFS.Tooltip content={r.pinned ? 'Unpin' : 'Pin to top'} type="bottom">
-            <IFS.IconButton icon={r.pinned ? 'chat-pin' : 'chat-pin'} type="ghost" size="s" label={r.pinned ? 'Unpin' : 'Pin'} aria-pressed={!!r.pinned}
-              className={ptCx('ifs-data-table__pin', r.pinned ? 'is-pinned' : 'ifs-data-table__hover')} onClick={e => { e.stopPropagation(); togglePin(r); }} />
+            {/* Row pin (owner Dec 7): an icon toggle like FollowButton: always shown (never hover-only); pinned = chat-pin-filled */}
+            <IFS.IconButton icon={r.pinned ? 'chat-pin-filled' : 'chat-pin'} type="ghost" size="s" label={r.pinned ? 'Unpin' : 'Pin'} aria-pressed={!!r.pinned}
+              className={ptCx('ifs-data-table__pin', 'ifs-icon-toggle', r.pinned && 'is-pinned')} onClick={e => { e.stopPropagation(); togglePin(r); }} />
           </IFS.Tooltip>
         </span>}
         {r.icon && <IFS.Icon name={r.icon} size={16} className="ifs-data-table__icon" />}
