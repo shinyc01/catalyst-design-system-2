@@ -125,7 +125,7 @@ export default IFS_GALLERY;
     <Row label="options">
       <Chip indicator="warning">Indicator</Chip>
       <Chip counter={3}>Counter</Chip>
-      <Chip onRemove={() => {}}>Removable</Chip>
+      <Chip kind="input" onRemove={() => {}}>Input (removable)</Chip>
     </Row>
   </> });
 
@@ -135,7 +135,7 @@ export default IFS_GALLERY;
     return <>
       <Row label="one line · +N opens the compact popover (each chip still removable) · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
         <div style={{ width: 480, display: 'flex', alignItems: 'center', gap: 'var(--space-200)' }}>
-          <ChipRow label="Map filters" style={{ flex: 1 }}>{chips.map(n => <Chip key={n} onRemove={() => setChips(chips.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
+          <ChipRow label="Map filters" style={{ flex: 1 }}>{chips.map(n => <Chip key={n} kind="input" onRemove={() => setChips(chips.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
           <IFS.Button type="ghost" size="s" onClick={() => setChips(FILTERS)}>Reset</IFS.Button>
         </div>
       </Row>

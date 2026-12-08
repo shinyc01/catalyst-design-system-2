@@ -116,10 +116,10 @@ export default IFS_GALLERY;
     <Row label="controlled search (clearable)" top><SurfPopoverSearch /></Row>
     <Row label='size="s": compact, small pick lists (3-B, owner Dec 8) · with and without a title' top>
       <Popover inline size="s" title="More filters" count={4}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n => <IFS.Chip key={n} onRemove={() => {}}>{n}</IFS.Chip>)}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n => <IFS.Chip key={n} kind="input" onRemove={() => {}}>{n}</IFS.Chip>)}</div>
       </Popover>
       <Popover inline size="s" showClose={false}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review'].map(n => <IFS.Chip key={n} onRemove={() => {}}>{n}</IFS.Chip>)}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review'].map(n => <IFS.Chip key={n} kind="input" onRemove={() => {}}>{n}</IFS.Chip>)}</div>
       </Popover>
     </Row>
     <Live>

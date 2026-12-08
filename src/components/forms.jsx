@@ -316,7 +316,7 @@ function Search({ placeholder = 'Search', value, defaultValue = '', onChange, on
       className={IFS.cx('ifs-search', filled && 'ifs-search--filled', (filled || filter) && 'ifs-search--has-action', scoped && 'ifs-search--scoped', disabled && 'ifs-search--disabled', className)}
       onMouseDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
       <IFS.Icon name="system-search" size={12} />
-      {scoped && <IFS.Chip selected className="ifs-search__scope" disabled={disabled} onRemove={removeScope}
+      {scoped && <IFS.Chip kind="input" className="ifs-search__scope" disabled={disabled} onRemove={removeScope}
         aria-label={typeof scope === 'string' ? `${scope} filter, press Delete to remove` : undefined}>{scope}</IFS.Chip>}
       <input ref={ref} type="search" role="searchbox" className="ifs-search__input" placeholder={placeholder} value={val} disabled={disabled}
         aria-label={rest['aria-label'] || placeholder}

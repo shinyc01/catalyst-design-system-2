@@ -592,24 +592,32 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
 
 // Figma: chips (832:235895)
 // Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),
-// indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter), onRemove (makes the right icon a
-// remove control, default system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
-// kind selection (default: on or off, aria-pressed) | suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once": no on state, no
-// aria-pressed, no ✕; it only calls onClick). Never mix the two kinds in one group.
-let chipWarnedRemove = false;
-function Chip({ children, kind = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest }) {
-  const suggestion = kind === 'suggestion';
+// indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma show-counter), onRemove (input chips: the ✕, default
+// system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
+// kind (C-3, owner Dec 8: chips that behave differently are told apart):
+//   selection (default): a filter value that toggles on and off (aria-pressed);
+//   input: a value someone chose (the Search scope chip, an applied filter): the selected fill plus the ✕ (Figma removable chip); it never
+//     toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);
+//   suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once"): no on state, no aria-pressed, no ✕; it only calls onClick.
+// A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.
+let chipWarnedRemove = false, chipWarnedSelRemove = false;
+function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest }) {
+  const suggestion = kindProp === 'suggestion';
+  const input = kindProp === 'input' || (kindProp === 'selection' && !!onRemoveProp);
   const onRemove = suggestion ? undefined : onRemoveProp;
   useEffect(() => {
-    if (suggestion && onRemoveProp && !chipWarnedRemove && typeof console !== 'undefined') { chipWarnedRemove = true; console.warn('IFS.Chip: a suggestion chip has no ✕ (it runs once); onRemove is ignored.'); }
+    if (typeof console === 'undefined') return;
+    if (suggestion && onRemoveProp && !chipWarnedRemove) { chipWarnedRemove = true; console.warn('IFS.Chip: a suggestion chip has no ✕ (it runs once); onRemove is ignored.'); }
+    if (kindProp === 'selection' && onRemoveProp && !chipWarnedSelRemove) { chipWarnedSelRemove = true; console.warn('IFS.Chip: onRemove on a selection chip is deprecated (2.0.11, until 3.0); use kind="input" (a chosen value, remove only). It behaves as input now.'); }
   }, []);
   const [selRaw, setSel] = useControlled(selected, defaultSelected, onChange);
-  const sel = suggestion ? false : selRaw;
+  const sel = suggestion ? false : input ? true : selRaw;
   const rightIcon = iconRight || (onRemove ? 'system-close' : null);
   const name = typeof children === 'string' || typeof children === 'number' ? String(children) : rest['aria-label'];
   return (
-    <button type="button" aria-pressed={suggestion ? undefined : sel} disabled={disabled} data-state={state} className={cx('ifs-chip', sel && 'is-selected', suggestion && 'ifs-chip--suggestion', className)}
-      onClick={e => { onClick && onClick(e); if (!e.defaultPrevented && !suggestion) setSel(!sel); }}
+    <button type="button" aria-pressed={suggestion || input ? undefined : sel} disabled={disabled} data-state={state}
+      className={cx('ifs-chip', sel && 'is-selected', suggestion && 'ifs-chip--suggestion', input && 'ifs-chip--input', className)}
+      onClick={e => { onClick && onClick(e); if (!e.defaultPrevented && !suggestion && !input) setSel(!sel); }}
       onKeyDown={e => { onKeyDown && onKeyDown(e); if (onRemove && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); onRemove(); } }} {...rest}>
       {indicator && <span className={cx('ifs-chip__indicator', `ifs-chip__indicator--${indicator}`)} />}
       {iconLeft && <IFS.Icon name={iconLeft} size={12} />}
