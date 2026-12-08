@@ -85,6 +85,49 @@ function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction
 }
 
 /* ------------------------------------------------------------------------------------------ */
+// ToolGroup (3-C, owner Dec 8; no Figma set yet): a group of tools, ghost IconButtons size M in one box, vertical (default) or horizontal.
+// mode "actions" (default): plain buttons, no selected state (zoom, layers). mode "single": pick one, one tool stays on (aria-pressed;
+// clicking the on tool keeps it on): the on tool renders state="pressed" + aria-pressed so it takes the shared tool-on look (1-I1, button.css).
+// The box is the kit map cluster look (soft line, shadow, blur, 2 padding); on a map it takes --map-glass (3-C2 + 3-C3, owner Dec 8: the Nov 25
+// rule G3, foundations/layout.css). SegmentedControl stays for switching a view; ToolGroup is for tools.
+// Keyboard (WAI-ARIA toolbar): one tab stop; arrow keys along the group (↑ / ↓ vertical, ← / → horizontal, mirrored in RTL), Home / End.
+// Hover, press, focus and the tooltip are every icon button's.
+// Props: items = [{ value, icon, label (accessible name + tooltip), disabled, onClick }], mode actions|single, value / defaultValue / onChange(value, item)
+// (single), orientation vertical|horizontal, label (the toolbar's accessible name).
+function ToolGroup({ items = [], mode = 'actions', value, defaultValue = null, onChange, orientation = 'vertical', label, className, ...rest }) {
+  const [v, setV] = useCanvasValue(value, defaultValue, onChange);
+  const boxRef = React.useRef(null);
+  const single = mode === 'single';
+  const enabled = items.map((it, i) => (it.disabled ? -1 : i)).filter(i => i >= 0);
+  const onIdx = single ? items.findIndex(it => it.value === v && !it.disabled) : -1;
+  const [focusIdx, setFocusIdx] = React.useState(null);
+  const stop = focusIdx != null && enabled.includes(focusIdx) ? focusIdx : onIdx >= 0 ? onIdx : enabled[0];
+  const onKeyDown = e => {
+    const rtl = orientation === 'horizontal' && e.currentTarget.matches(':dir(rtl)');
+    const keys = orientation === 'vertical' ? { ArrowDown: 1, ArrowUp: -1 } : { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 };
+    const at = enabled.indexOf(stop);
+    let next = null;
+    if (keys[e.key]) next = enabled[(at + keys[e.key] + enabled.length) % enabled.length];
+    else if (e.key === 'Home') next = enabled[0];
+    else if (e.key === 'End') next = enabled[enabled.length - 1];
+    if (next == null) return;
+    e.preventDefault(); setFocusIdx(next); const b = boxRef.current && boxRef.current.children[next]; b && b.focus();
+  };
+  return (
+    <div ref={boxRef} role="toolbar" aria-label={label} aria-orientation={orientation} onKeyDown={onKeyDown}
+      className={IFS.cx('ifs-map-cluster', 'ifs-tool-group', `ifs-tool-group--${orientation}`, className)} {...rest}>
+      {items.map((it, i) => {
+        const on = single && it.value === v;
+        return <IFS.IconButton key={it.value != null ? String(it.value) : i} type="ghost" size="m" icon={it.icon} label={it.label}
+          disabled={it.disabled} tabIndex={i === stop ? 0 : -1} state={on ? 'pressed' : undefined} aria-pressed={single ? on : undefined}
+          onFocus={() => setFocusIdx(i)}
+          onClick={e => { if (single && !on) setV(it.value, it); if (it.onClick) it.onClick(e, it); }} />;
+      })}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------ */
 // Figma: node-button (1851:191153)
 // Contextual menu shown on hover over a framework node; the action depends on the node
 // (collapsed → Expand, expanded → Collapse). Acts on that node only — not for global toolbar actions.
@@ -738,7 +781,7 @@ function watchMapSlots() {
 }
 if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchMapSlots); else watchMapSlots(); }
 
-Object.assign(IFS, { ValueMapButton, MapToolbar, MapToolCluster, MapToolButton, MapToolDivider, NodeHoverActions, AddNodeButton,
+Object.assign(IFS, { ValueMapButton, ToolGroup, MapToolbar, MapToolCluster, MapToolButton, MapToolDivider, NodeHoverActions, AddNodeButton,
   NodeCard, SidebarNodeCard, MapPin, CanvasBackground, CanvasConnector, DropZone, SankeyNode, SankeyHeader, Sankey, TimelinePhase, TimelineChart, placeMapSlots, watchMapSlots });
-export { ValueMapButton, MapToolbar, MapToolCluster, MapToolButton, MapToolDivider, NodeHoverActions, AddNodeButton,
+export { ValueMapButton, ToolGroup, MapToolbar, MapToolCluster, MapToolButton, MapToolDivider, NodeHoverActions, AddNodeButton,
   NodeCard, SidebarNodeCard, MapPin, CanvasBackground, CanvasConnector, DropZone, SankeyNode, SankeyHeader, Sankey, TimelinePhase, TimelineChart, placeMapSlots, watchMapSlots };

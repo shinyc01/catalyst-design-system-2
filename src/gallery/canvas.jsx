@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { ValueMapButton, MapToolbar, NodeHoverActions, AddNodeButton, NodeCard, SidebarNodeCard, MapPin, CanvasBackground, CanvasConnector,
+  const { ValueMapButton, ToolGroup, MapToolbar, NodeHoverActions, AddNodeButton, NodeCard, SidebarNodeCard, MapPin, CanvasBackground, CanvasConnector,
     DropZone, SankeyNode, SankeyHeader, Sankey, TimelinePhase, TimelineChart } = IFS;
   const Row = ({ label, children, top, nowrap }) => <div className="g-row" style={{ ...(top ? { alignItems: 'flex-start' } : null), ...(nowrap ? { flexWrap: 'nowrap' } : null) }}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Col = ({ children }) => <IFS.Stack gap="400">{children}</IFS.Stack>;
@@ -19,6 +19,22 @@ export default IFS_GALLERY;
 
   IFS_GALLERY.push({ name: 'MapToolbar', figma: 'explore-map-button (7404:34866) + explore-map-button-base (7404:34867)', render: () => <>
     <Row label="default" top><MapToolbar /><MapToolbar defaultTool="area" /></Row>
+  </> });
+
+  const TG_ZOOM = [{ value: 'in', icon: 'system-plus', label: 'Zoom in' }, { value: 'out', icon: 'system-minus', label: 'Zoom out' }];
+  const TG_TOOLS = [{ value: 'pointer', icon: 'map-tool-bar-cursor', label: 'Pointer' }, { value: 'lasso', icon: 'map-tool-bar-lasso', label: 'Lasso select' }, { value: 'area', icon: 'map-tool-bar-select-area', label: 'Select area' }];
+  IFS_GALLERY.push({ name: 'ToolGroup', figma: 'none (kit-only: ghost icon buttons M in the map cluster box; pick one or actions, 3-C, owner Dec 8)', render: () => <>
+    <Row label="actions (vertical) · pick one (vertical, horizontal): arrow keys move along the group" top>
+      <ToolGroup label="Zoom" items={TG_ZOOM} />
+      <ToolGroup label="Map tools" mode="single" defaultValue="pointer" items={TG_TOOLS} />
+      <ToolGroup label="Map tools" mode="single" orientation="horizontal" defaultValue="lasso" items={TG_TOOLS} />
+    </Row>
+    {['dark', 'light'].map(m => <Row key={m} label={`on a declared ${m} map: --map-glass (3-C2, rule 4.2)`} top>
+      <div data-base-map={m} style={{ display: 'flex', gap: 'var(--space-300)', padding: 'var(--space-300)', borderRadius: 'var(--radius-card)', background: 'var(--color-surface-nested)' }}>
+        <ToolGroup label="Zoom" items={TG_ZOOM} />
+        <ToolGroup label="Map tools" mode="single" defaultValue="pointer" items={TG_TOOLS} />
+      </div>
+    </Row>)}
   </> });
 
   IFS_GALLERY.push({ name: 'NodeHoverActions', figma: 'node-button (1851:191153)', render: () => <>
