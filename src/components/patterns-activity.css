@@ -20,7 +20,7 @@
 .ifs-compare-list__label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 .ifs-compare-list__item.is-selected{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: a selected list row is 5 with a white label (Figma draws no selected row) */
-/* Q1 (Nov 30; final check M-13): the selected row gets the second cue, the start-edge line of the nav item (navigation.css) */
+/* Q1 (Nov 30; final check M-13): the selected row gets the second cue, a 1 px start-edge line (NavItem and NavBar item dropped theirs in 4-N1, owner Dec 4; this row keeps it) */
 .ifs-compare-list__item.is-selected{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
   background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
 .ifs-compare-list__item.is-selected:dir(rtl){background-position:100% 0}

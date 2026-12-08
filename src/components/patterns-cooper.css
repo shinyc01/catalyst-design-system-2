@@ -207,8 +207,8 @@ button.ifs-chat-card:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-hrow--active,.ifs-hrow--selected{background-color:var(--color-state-selected);color:var(--color-text)} /* rule 7.1: current 5, hover 8, pressed 5 */
 .ifs-hrow:hover,.ifs-hrow[data-state=hover]{background-color:var(--color-state-hover);color:var(--color-text)}
 .ifs-hrow:active{background-color:var(--color-state-pressed)}
-/* Q1 (Nov 30; final check A11Y H5 and M-13): the current and the selected history row get the second cue, the start-edge line of the nav item
-   (navigation.css); it stays on hover and press. Forced colours: Highlight, like the current nav item. */
+/* Q1 (Nov 30; final check A11Y H5 and M-13): the current and the selected history row get the second cue, a 1 px start-edge line
+   (copied from the nav item, which dropped it in 4-N1, owner Dec 4; whether these rows drop it too is open); it stays on hover and press. Forced colours: Highlight, like the current nav item. */
 .ifs-hrow--active,.ifs-hrow--selected{background-image:linear-gradient(var(--color-border-strong),var(--color-border-strong));
   background-repeat:no-repeat;background-size:var(--border-width-default) 100%;background-position:0 0}
 :is(.ifs-hrow--active,.ifs-hrow--selected):dir(rtl){background-position:100% 0}
