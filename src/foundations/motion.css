@@ -5,7 +5,7 @@
    changes · 300 the tooltip's pointer wait. Closing is one step faster than opening (except push panels, 200 both ways).
    Curves by purpose: standard (on-screen changes) · enter (opening) · exit (closing) · linear (loops).
    Distances: 2 = the small drop or rise of anything opening · 16 = arrivals (snackbars, notifications, from the end side).
-   Loops: spin 1600 (one round of the loader; it no longer rotates, Dec 3) · pulse 1600 (skeletons) · blink 1000 (the Cooper caret). Never animates: the focus ring, numbers and chart data, page changes.
+   Loops: spin 1600 (one round of the loader; it no longer rotates, Dec 3) · pulse 1600 (skeletons) · blink 1000 (the Cooper caret) · evidence 5250 (the EvidenceButton hover loop, 1-E1 L6). Never animates: the focus ring, numbers and chart data, page changes.
    ========================================================================== */
 :root{
   --motion-duration-0:0ms;--motion-duration-50:50ms;--motion-duration-100:100ms;--motion-duration-200:200ms;--motion-duration-300:300ms;
@@ -15,6 +15,7 @@
   /* The loader's lines (Dec 3): dash 1.75 of the 16 grid at rest, 2.5 for the moving line (colours: --color-icon-loader-rest, solid) */
   --motion-loop-spin-dash-rest:1.75;--motion-loop-spin-dash-long:2.5;
   --motion-loop-blink:1000ms; /* the Cooper text caret: 1 s a blink, as before the loader slowed (no longer tied to the spinner) */
+  --motion-loop-evidence:5250ms; /* 1-E1 L6 (owner Dec 7): one round of the EvidenceButton hover loop (twinkle 1.125 s, in 1.2 s, rest 0.6 s, out 1.2 s, twinkle) */
 }
 /* The end side for arrivals and drawers: +1 in LTR, -1 in RTL */
 :root{--motion-end:1}

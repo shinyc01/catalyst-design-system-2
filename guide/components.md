@@ -8,7 +8,8 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 
 | Need | Use | Not |
 |---|---|---|
-| Any action or navigation move | `Button` (types: rule 14.2) | inline links (rule 14.1) |
+| An action on this screen | `Button` (types: rule 14.2) | a link |
+| A move to another page (open an object, go to a screen, an action done on another page) | `LinkButton` (rule 14.1; 1-L1, owner Dec 7) | `Button`, `Button href` (deprecated) |
 | An action where a label won't fit | `IconButton` + tooltip | `Button` without label |
 | 2–4 directional actions on a canvas node | `CircularMenu` | a menu |
 | Open Cooper | `FtaButton`; quick prompts `PromptButton` | — |
@@ -53,25 +54,38 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 
 ## Action
 
-Family note: `button` and `icon-button` have no atom/molecule split. `circular-button-molecule` is a building block of `circular-button-organism`. Icon-button presets (`-notification`, `-comment`, `-arrow`, `-filter`) are ready-made icon buttons with an indicator dot.
+Family note: `button` and `icon-button` have no atom/molecule split. `circular-button-molecule` is part of `circular-button-organism` (`CircularMenu`; folded Dec 7, owner). **Icon button presets** (owner Dec 7: the name for the ready-made icon buttons; kit code names unchanged): `NotificationButton`, `CommentButton`, `FilterButton`, `ArrowButton` (with an indicator dot), `FollowButton` (DataTable) and `EvidenceButton` (Evidence chain). They take the IconButton looks below.
+
+Looks (owner Dec 7; rule 7.1): Ghost and Tertiary hover and press with the control set (`--color-state-control-hover` / `-pressed`: Dark white 15 / 10, Light muted purple 500 at 15 / 20; 1-B3 D). Secondary has its own fill and edge (`--color-background-button-secondary*`, `--color-border-button*`: Dark white 20 + core 600 edge, hover white 30 + core 750, pressed white 5; Light muted purple 10 / 20 / 40 with a muted purple 200 / 300 edge; 1-B7 I, 1-B6 B). Tertiary has its own edge roles, so Light shows an edge too (`--color-border-button-tertiary*`: Light core 850, hover 750, pressed 900; 1-B1 B3). While pressed, Secondary, Tertiary and Ghost labels turn `--color-text-soft` (Light Secondary core 200; 1-B4 D). **Opens a menu:** a trigger with `aria-haspopup="menu"` + `aria-expanded="true"` (`Menu` sets both) takes the open fill while the menu shows, one step above its hover: Ghost / Tertiary Dark white 20, Light muted purple 500 at 40 (`--color-state-control-open`); Secondary Dark white 40, Light 40 (`--color-background-button-secondary-open`); Primary Light muted purple 400, Dark keeps pressed (`--color-background-button-primary-open`); the label keeps its rest colour; a down caret at the end (`iconRight` `arrow-caret-down-filled` or `arrow-chevron-down`) turns up while open (200 ms, none with reduced motion).
 
 ### button · `Button`
-Use: Every action and every navigation move (rule 14.1). Types and sizes: rule 14.2; icon sizes: rule 6.1. `loading` while its action runs: the loader replaces the left icon, `aria-busy`, not clickable, label stays (rule 7.1). `href`: a move renders as a link (`<a href>`) with the Ghost look by default (rule 14.1). `disabled` + `disabledReason`: focusable, the reason in a tooltip and always as the button's screen-reader description; a permanent reason (a permission) also as visible text near the button (rule 9.10).
+Use: Every action on this screen (rule 14.1; 1-L1, owner Dec 7). A move to another page is a `LinkButton` (below). Types and sizes: rule 14.2; icon sizes: rule 6.1. `loading` while its action runs: the loader replaces the left icon, `aria-busy`, not clickable, label stays (rule 7.1). `disabled` + `disabledReason`: focusable, the reason in a tooltip and always as the button's screen-reader description; a permanent reason (a permission) also as visible text near the button (rule 9.10). Cooper type at rest (1-B2 D, owner Dec 7): the glow sits 120% down, Dark in cooper 600, Light 110% across; hover and press unchanged.
+Deprecated: `href` (2.0.9, until 3.0; warns once): use `LinkButton`. It still renders `<a href>` with the Ghost look.
 Don't: Links inside user-authored content or to external resources — those stay links.
 
+### link-button · `LinkButton`
+Use (1-L1, owner Dec 7; rule 14.1; not in Figma yet): a move to another page with the Button look on a real link (`<a href>`): open an object, go to a screen, or an action that happens on another page. Types and sizes as `Button` (default Ghost, M). `arrow-right` at the end (flips in RTL) says it happens on another page; the label says where it goes ("Open scenario", "Go to budgets") or names the action ("Edit budget"). `external` (or `target="_blank"`): a page that opens in a new tab shows `chat-external-link` instead, adds visually hidden "(opens in a new tab)" and `rel="noopener noreferrer"`. `disabled` stays a link (`<a aria-disabled>`, no href); `disabledReason` as on Button (rule 9.10).
+Don't: Actions on this screen (`Button`); text links in a sentence (rule 8.14); going up a level (`PageHeader onBack`, rule 14.1).
+
 ### icon-button · `IconButton`
-Use: An action in a dense context where a label won't fit. Tooltip + aria-label: rule 9.2. Usual: ghost square S, the code default since 2.0.7 (was M; map tool buttons and the bottom-sheet upload pass `size="m"`).
+Use: An action in a dense context where a label won't fit. Tooltip + aria-label: rule 9.2. Usual: ghost square S, the code default since 2.0.7 (was M; map tool buttons and the bottom-sheet upload pass `size="m"`). Looks: the family note above.
+Tool toggle on (1-I1, owner Dec 7; one on at a time, e.g. map tools: `state="pressed"` + `aria-pressed`): a solid fill and no line: Dark core 750 with a black icon, pressed core 600; Light muted purple 400 with a white icon, pressed muted purple 500 (`--color-background-toggle-on*`, `--color-icon-toggle-on`); hover keeps it. Toggles that can be on many at once (the row pin, `FollowButton`) take `.ifs-icon-toggle`: off = the outline icon, always shown in `--color-icon-toggle-off` (Dark and Light core 550; never darker on row hover or focus); on = the filled icon (`chat-pin-filled`, `bookmark-filled`) in the ghost icon colour; they hover like any ghost icon button.
+Evidence (`EvidenceButton`, 1-E1 L6, owner Dec 7, decided for now): `cooper-evidence-icon` is a dot field in one colour; while hovered or focused it loops (5.25 s, `--motion-loop-evidence`): the data twinkle, turn and gather into the Cooper dot (Dark cooper 400, Light cooper-light 600, `--color-cooper-evidence-hover`) and open back out; none with reduced motion.
 
 ### circular-button-molecule · `CircularButton`
-Use: One directional trigger inside `circular-button-organism`; not placed alone.
-States (D3, 2.0.7): rest white 20 (`--color-background-neutral-strong`), hover white 30 (`--color-background-neutral-strong-hover`), pressed `--color-state-pressed` (5, the one state pattern, rule 7.1); `--color-border-strong` edge and white ink in every state; hotkey text-soft at rest and pressed, white on hover.
+Part of `CircularMenu` (folded Dec 7, owner: never placed alone). **Deprecated:** `IFS.CircularButton` still works until 3.0 (warns once); pass `actions` to `CircularMenu`. The direction buttons are described there.
 
 ### circular-button-organism · `CircularMenu`
 Use: A small fixed set (2–4) of related actions tied to a point on a canvas/map node, each with direction + keyboard shortcut, for fast repeat use.
+Direction buttons (the folded `circular-button-molecule`): the Secondary button fills (`--color-background-button-secondary*`): Dark rest white 20, hover 30, pressed 5 (D3, unchanged); Light rest muted purple 10, hover 20, pressed muted purple 500 at 40 (1-C1 C, owner Dec 7); `--color-border-strong` edge and white ink in every state; hotkey text-soft at rest and pressed, white on hover. Keys: the Keyboard shortcuts section of the Interaction foundation.
 Don't: More than ~4 actions; actions not memorable by position; primary page actions (those belong in toolbars/labelled buttons).
 
+### header-pattern main action · `SplitButton`
+Use (pattern helper, approval chain): the page's main action with a caret menu of related actions (Approve ▾ → Request revisions). Built from Button + IconButton + Menu.
+Looks (1-S1 B + Stronger + Flip, 1-S2 B; owner Dec 7): Secondary = one outline round the whole button and one full-height divider in the Secondary edge colour; the halves lose their own edges and hover / press fill that half only. Primary keeps its two fills with the 1 px gap. Open: the caret half takes the open fill (Secondary Dark white 40, Light muted purple 500 at 40; Primary Light muted purple 400, Dark pressed) and the caret turns to point up (200 ms standard ease; none with reduced motion). The focused half sits on top, so its whole focus ring shows (rule 7.3).
+
 ### icon-button-notification · `NotificationButton`
-Use: The bell in `NavBar`; True shows the unread dot.
+Use: The bell in `NavBar`; True shows the unread dot. Its `system-notification` 16 was redrawn 1.15× about the middle (owner Dec 7) to match the other presets.
 
 ### icon-button-comment · `CommentButton`
 Use: Opening comments; True shows a new-comment dot.
@@ -423,7 +437,7 @@ Notes: the text at the row's end is `end` (2.0.7; `right` still works, deprecate
 Use: Interactive risk status chip on cards, rows, assets.
 
 ### hotkey-atom · `Hotkey`
-Use: Keyboard-shortcut label inside tooltips, menus and circular buttons.
+Folded into the Interaction foundation (owner Dec 7): see Interaction → Keyboard shortcuts (where each shortcut shows, how to write it, rule 8.41; the rules, 9.18). The kit keeps `IFS.Hotkey`, the key label inside the CircularMenu direction buttons.
 
 ### counter-atom · `Counter`
 Use: Numeric count on tabs, chips, segmented controls.
@@ -791,7 +805,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 2. Tab and segment counts follow the search; tabs with zero results hide while a search has results.
 3. Only date and number columns sort. Text columns are narrowed with the column filter. Headers show only the controls a column supports. Empty dates and numbers sort last in both directions.
 4. Two table types on one component. **Standard:** default order Last modified, newest first; sort toggles ↓ ↔ ↑, no "off"; no pin, rank or drag. **Ranked** (Build library): the user's manual order with pinned rows on top; sort is a temporary override ↓ → ↑ → off. Turn ranking on only where users set priorities.
-5. Pins: pinned rows always show the pin (hover: Unpin); no limit; a new pin joins the bottom of the pinned group; while sorted, pinned and unpinned groups sort separately. Dragging within a zone reorders; across zones pins or unpins; a thin drop line marks the spot. Drag is off while a sort, search or filter is active.
+5. Pins: the pin shows on every row, never hover-only (owner Dec 7): off = the outline `chat-pin` in `--color-icon-toggle-off`, never darker on row hover or focus; pinned = `chat-pin-filled` (hover: Unpin); no limit; a new pin joins the bottom of the pinned group; while sorted, pinned and unpinned groups sort separately. Dragging within a zone reorders; across zones pins or unpins; a thin drop line marks the spot. Drag is off while a sort, search or filter is active.
 6. Filters: chips for a finite vocabulary (status, type, owner, segment); a From/To range for numbers, currency, percentages and dates; never both on one column. Chips show only values present in the table, about 6–8 at most (smart search covers the rest); Ideas and Collaboration chips are generated by AI from keywords or frequent values; users don't manage them. The default is All; picking a chip deselects All. The header shows "Filter n" and Clear all; the funnel shows a dot while active; click outside closes.
 7. Chips + period (Horizon, Modified) combine with AND. A horizon matches when it overlaps the period. Modified presets: Last 7 / 30 / 90 days and This year, from today in the user's time zone, one at a time. Custom periods include both ends and apply on Apply.
 8. Ranges: bounds optional and inclusive ("from X up", "up to X"); arrows step one unit (1, 0.1 for ratios, $0.1M for currency) and repeat while held; a value applies live and commits on blur.
@@ -925,7 +939,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Evidence chain
 
 **For:** Cooper's glass box: the sources and reasoning behind one value Cooper filled in, and how sure Cooper is. On every field, block or card Cooper wrote; not for human content or as a document viewer.
-**Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16; in a card header via `DataVizCard header.slot` or `ContentCard iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` M full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `EmptyState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph; optional info `Badge`) · `evidenceZone(value)`.
+**Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16, loops while hovered or focused: 1-E1 L6; in a card header via `DataVizCard header.slot` or `ContentCard iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` M full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `EmptyState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph; optional info `Badge`) · `evidenceZone(value)`.
 **Rules:**
 1. The trigger shows wherever Cooper-written content exists, at every confidence level (never hidden because confidence is high).
 2. From a card: the drawer floats over the content area top-end, one `--layout-float-inset` (the page margin, rule 3.18) in from the page header, the end edge and the bottom sheet; the screen places it (`Drawer floating` uses the same inset). Another card's button switches the chain; the same button, ✕ or Esc closes it and focus returns. From System confidence: it opens in the panel's place, below the nav bar, over the page header, ending one `--layout-float-inset` above the bottom sheet. One chain at a time; its trigger shows as expanded.

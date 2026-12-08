@@ -82,11 +82,12 @@ function ScrollBar({ location = 'top', height = 300, className }) {
 // Arrow icon per direction: each arrow points at the hub (Figma defaults).
 const EXTRAS_ARROW = { /* ltr: lookup keys, not a style */ left: 'arrow-right', right: 'arrow-left', top: 'arrow-down', bottom: 'arrow-up' };
 
-// Figma: circular-button-molecule (72:9983)
+// Figma: circular-button-molecule (72:9983): CircularMenu's direction button. Folded into CircularMenu (owner Dec 7): it is only ever used
+// inside it, so it is internal (CircularMenuButton). IFS.CircularButton still works, deprecated until 3.0 (warns once): use CircularMenu.
 // Props: direction left|right|top|bottom (Figma Type = which side of the hub it sits on), children = button label,
 // hotkey (hotkey-atom text; absent = show-hotkey off), icon (arrow swap; defaults point at the hub), disabled,
 // state hover|pressed|focus (gallery), plus any <button> attribute.
-function CircularButton({ direction = 'left', children, hotkey, icon, state, className, ...rest }) {
+function CircularMenuButton({ direction = 'left', children, hotkey, icon, state, className, ...rest }) {
   const label = <span className="ifs-circular-button__label">{children}{hotkey && <Hotkey>{hotkey}</Hotkey>}</span>;
   const arrow = <span className="ifs-circular-button__arrow"><IFS.Icon name={icon || EXTRAS_ARROW[direction]} size={16} /></span>;
   const arrowFirst = direction === 'right' || direction === 'bottom';
@@ -95,6 +96,12 @@ function CircularButton({ direction = 'left', children, hotkey, icon, state, cla
       {arrowFirst ? <>{arrow}{label}</> : <>{label}{arrow}</>}
     </button>
   );
+}
+
+let circularButtonWarned = false;
+function CircularButton(props) {
+  if (!circularButtonWarned && typeof console !== 'undefined') { circularButtonWarned = true; console.warn('[IFS] CircularButton is deprecated (2.0.9, until 3.0): it is part of CircularMenu; pass actions to IFS.CircularMenu.'); }
+  return <CircularMenuButton {...props} />;
 }
 
 const EXTRAS_DIR_DEG = { top: 0, /* ltr: lookup keys, not a style */ right: 90, bottom: 180, left: 270 };
@@ -113,7 +120,8 @@ function extrasMatchShortcut(e, s) {
 // A radial menu of 2–4 directional actions around a point on a canvas node (more than 4 → use a menu).
 // Props: actions = [{ direction top|right|bottom|left, label, hotkey (display text, e.g. "⌘1"),
 //   shortcut (key combo, e.g. "Mod+1"; works while the menu is mounted), onSelect, disabled }],
-// onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery),
+// onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery; an action's own `state`
+// hover|pressed|focus forces that look on its direction button — gallery),
 // autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.
 function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest }) {
   if (actions.length > 4 && typeof console !== 'undefined') console.warn('[IFS] CircularMenu supports 2–4 actions; use a menu for more.');
@@ -144,18 +152,18 @@ function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, class
         <span className="ifs-circular-menu__core" />
       </div>
       {list.map(a => (
-        <CircularButton key={a.direction} direction={a.direction} hotkey={a.hotkey} icon={a.icon} disabled={a.disabled}
+        <CircularMenuButton key={a.direction} direction={a.direction} hotkey={a.hotkey} icon={a.icon} disabled={a.disabled}
           role="menuitem" aria-keyshortcuts={a.shortcut ? a.shortcut.replace(/Mod/i, extrasIsMac() ? 'Meta' : 'Control') : undefined}
-          state={hover === a.direction ? 'hover' : undefined}
+          state={hover === a.direction ? 'hover' : a.state}
           onMouseEnter={() => !a.disabled && setHot(a.direction)} onMouseLeave={() => setHot(null)}
           onFocus={() => setHot(a.direction)} onBlur={() => setHot(null)}
-          onClick={() => fire(a)} data-dir={a.direction}>{a.label}</CircularButton>
+          onClick={() => fire(a)} data-dir={a.direction}>{a.label}</CircularMenuButton>
       ))}
       <ExtrasRefCollector refs={refs} />
     </div>
   );
 }
-// Collects the rendered action buttons by direction (CircularButton is a plain function component).
+// Collects the rendered action buttons by direction (CircularMenuButton is a plain function component).
 function ExtrasRefCollector({ refs }) {
   const self = React.useRef(null);
   React.useLayoutEffect(() => {

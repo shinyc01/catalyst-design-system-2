@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { CircularButton, CircularMenu, NotificationButton, CommentButton, FilterButton, ArrowButton, Counter, Hotkey, ScrollArea, ScrollBar,
+  const { CircularMenu, NotificationButton, CommentButton, FilterButton, ArrowButton, Counter, Hotkey, ScrollArea, ScrollBar,
     PhoneField, Slider, FormCard, IconPicker, Weekday, Weekdays, Logo } = IFS;
   const Row = ({ label, children }) => <div className="g-row"><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const dirs = ['left', 'right', 'top', 'bottom'];
@@ -14,17 +14,12 @@ export default IFS_GALLERY;
     { direction: 'top', label: '{label}', hotkey: '⌘K' }, { direction: 'bottom', label: '{label}', hotkey: '⌘K' },
   ].slice(0, n);
 
-  IFS_GALLERY.push({ name: 'CircularButton', figma: 'circular-button-molecule (72:9983)', render: () => <>
-    {[undefined, 'hover', 'pressed', 'disabled', 'focus'].map(s => (
-      <Row key={s || 'default'} label={s || 'default'}>
-        {dirs.map(d => <CircularButton key={d} direction={d} hotkey="⌘K" state={s === 'disabled' ? undefined : s} disabled={s === 'disabled'}>{'{label}'}</CircularButton>)}
-      </Row>
-    ))}
-  </> });
-
   IFS_GALLERY.push({ name: 'CircularMenu', figma: 'circular-button-organism (72:10235)', render: () => <>
     <Row label="4 / 3 / 2 buttons">{[4, 3, 2].map(n => <CircularMenu key={n} actions={acts(n)} />)}</Row>
     <Row label="hover">{dirs.map(d => <CircularMenu key={d} actions={acts(4)} hover={d} />)}</Row>
+    {/* Direction buttons (circular-button-molecule 72:9983; part of CircularMenu since Dec 7, IFS.CircularButton deprecated): rest, hover, pressed, disabled, focus */}
+    <Row label="direction buttons: default / hover / pressed / disabled / focus">{[undefined, 'hover', 'pressed', 'disabled', 'focus'].map(st => (
+      <CircularMenu key={st || 'default'} actions={acts(4).map(a => ({ ...a, state: st === 'disabled' ? undefined : st, disabled: st === 'disabled' }))} />))}</Row>
     <Row label="live (Mod+1…4)"><CircularMenu actions={[
       { direction: 'top', label: 'Expand', hotkey: '⌘1', shortcut: 'Mod+1' }, { direction: 'right', label: 'Connect', hotkey: '⌘2', shortcut: 'Mod+2' },
       { direction: 'bottom', label: 'Collapse', hotkey: '⌘3', shortcut: 'Mod+3' }, { direction: 'left', label: 'Back', hotkey: '⌘4', shortcut: 'Mod+4', disabled: true },

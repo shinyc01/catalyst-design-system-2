@@ -9,7 +9,7 @@ export default {
   component: IFS["Hotkey"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** hotkey-atom (67:6150)\n\n\nUse: Keyboard-shortcut label inside tooltips, menus and circular buttons." } },
+    docs: { description: { component: "**Figma:** hotkey-atom (67:6150)\n\n\nFolded into the Interaction foundation (owner Dec 7): see Interaction → Keyboard shortcuts (where each shortcut shows, how to write it, rule 8.41; the rules, 9.18). The kit keeps `IFS.Hotkey`, the key label inside the CircularMenu direction buttons." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=67-6150"},
     
   },
