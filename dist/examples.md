@@ -2686,7 +2686,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Cell title="categories (instant)" w={280}><IFS.FilterPanel kind="categories" value={cat} onChange={setCat} groups={[
           { id: 'status', label: 'Status', options: chips(['Open', 'In review', 'Approved']) },
           { id: 'severity', label: 'Severity', options: chips(['Critical', 'High', 'Moderate', 'Low']) },
-          { id: 'sort', label: 'Sort by', multiple: false, defaultValue: 'Newest', options: chips(['Newest', 'Oldest', 'Highest risk']) }]} /></Cell>
+          { id: 'sort', label: 'Sort by', kind: 'sort', multiple: false, defaultValue: 'Newest', options: chips(['Newest', 'Oldest', 'Highest risk']) }]} /></Cell>
         <Cell title="fields (Reset + Apply)" w={280}><IFS.FilterPanel kind="fields" value={flt} onChange={setFlt}>
           {(d, set) => <>
             <IFS.Select label="Owner" options={['A. Singh', 'P. Nair', 'M. Rivera']} value={d.owner || null} onChange={v => set('owner', v)} />
@@ -3072,6 +3072,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     </Row>
     <Row label="typed date that cannot be read (SO-8)"><div style={{ width: 240 }}><DatePicker label="Due date" error="Enter a date, for example Feb 18, 2026" /></div></Row>
     <Row label="month view: click the title (SO-9)" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /></Row>
+    <Row label="blocked days (SO-U1): single dates + weekends" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
+      disabledDates={d => d.getDay() === 0 || d.getDay() === 6 || ['2026-02-16', '2026-02-20'].includes(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)} /></Row>
   </> });
 ```
 
@@ -3093,6 +3095,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     </Row>
     <Row label="typed date that cannot be read (SO-8)"><div style={{ width: 240 }}><DatePicker label="Due date" error="Enter a date, for example Feb 18, 2026" /></div></Row>
     <Row label="month view: click the title (SO-9)" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)} defaultValue={new Date(2026, 1, 18)} /></Row>
+    <Row label="blocked days (SO-U1): single dates + weekends" style={{ alignItems: 'flex-start' }}><Calendar defaultMonth={feb} today={new Date(2026, 1, 12)}
+      disabledDates={d => d.getDay() === 0 || d.getDay() === 6 || ['2026-02-16', '2026-02-20'].includes(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)} /></Row>
   </> });
 ```
 

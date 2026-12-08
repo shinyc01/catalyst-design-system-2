@@ -2417,7 +2417,9 @@ range { value: { from, to }, onChange, step, min, max, unit } (numeric columns: 
 Reset goes back to the applied range, Apply (or Enter) calls range.onChange, closing discards the draft),
 resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls between the fixed header and footer, SO-20),
 onClearAll, inline (gallery), width (default 240).
-`function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = [], onChange, multiple = true, period, search, range, resultCount, maxHeight = 400, onClearAll, width = 240, inline = true, className, style })`
+One surface (SO-U5, owner Dec 8): ColumnFilter is FilterPanel's "column" kind (`FilterPanel kind="column"` takes these props); onMoreFilters adds a
+"More filters" button at the end of the list that the screen uses to open its full FilterPanel (moreFiltersLabel to rename it).
+`function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = [], onChange, multiple = true, period, search, range, resultCount, maxHeight = 400, onClearAll, onMoreFilters, moreFiltersLabel = 'More filters', width = 240, inline = true, className, style })`
 
 ### FilterPanel
 **Tier:** Pattern helper
@@ -2427,12 +2429,14 @@ map or a special table that needs filters beyond its columns (rule 14.5: tables 
 kind "simple" (instant): options [{ value, label }], value [] / defaultValue / onChange(values), multiple (default true); "All" first, as ColumnFilter.
 kind "categories" (instant, SO-17): groups [{ id, label, options, multiple (default true: OR inside the group), defaultValue (single groups,
   e.g. Sort by "Newest": the value the group returns to) }], value { [id]: values[] } / defaultValue / onChange(value). Groups combine as AND;
-  an active group (not at its default) gets its own ✕ ("Clear {label}"). The count adds the values picked in multi groups and 1 per changed single group.
+  an active group (not at its default) gets its own ✕ ("Clear {label}"). The count adds the values picked in multi groups and 1 per changed single group; sort groups never count (FP-2).
 kind "fields" (deferred, SO-18): value (the applied filters, an object) / defaultValue / onChange(applied) on Apply; children(draft, set(id, value), errors)
   draws the fields; validate(draft) → { [id]: message }: Apply stays enabled (rule 14.4), shows the errors and focuses the first; Reset goes back to
   the applied filters (onReset), closing (unmounting) discards the draft. The count is the number of applied fields that hold a value.
+kind "column" (SO-U5, owner Dec 8): the column filter (chips, custom period, search, From / To range): every ColumnFilter prop; IFS.ColumnFilter is this kind.
+A group with kind "sort" (FP-2, owner Dec 8; e.g. Sort by) orders the results and never counts as a filter: the count adds filter values only.
 Common: title ("Filter"), resultCount (said with the filter count, SO-21), onClearAll, maxHeight (default 400, SO-20), width (default 280), inline.
-`function FilterPanel({ kind = 'simple', title = 'Filter', options = [], groups = [], multiple = true, value, defaultValue, onChange, children, validate, onReset, resultCount, onClearAll, maxHeight = 400, width = 280, inline = true, className, style })`
+`function FilterPanel(props) { return props.kind === 'column' ? <ColumnFilter {...props} /> : <FilterPanelBase {...props} />; }`
 
 ### CollaborationBadge
 **Tier:** Pattern helper
@@ -2806,7 +2810,11 @@ today (Date), events ({ 'YYYY-MM-DD': ['danger','warning','info'] }), weekStarts
 Keyboard: arrows move a day/week, PageUp/PageDown change month, Home/End week start/end, Enter/Space select.
 Month and year view (2.0.11, SO-9; Figma anatomy item 1): the month title is a button that opens a grid of the 12 months with the year
 and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.
-`function Calendar({ value, defaultValue = null, onChange, range = false, month, defaultMonth, onMonthChange, today = new Date(), events = {}, weekStartsOn: weekStartProp, min, max, autoFocus, fill, className, ...rest })`
+Year grid (owner Dec 8, SO-9): in the month view the year title opens a grid of 12 years in the same panel (no popover on a popover);
+the arrows step 12 years; pick a year, then a month, then a day. Keys: arrows (3 columns), PageUp / PageDown 12 years, Home / End, Enter; Esc goes back a level.
+disabledDates (owner Dec 8, SO-U1): the days a screen blocks: an array of Dates or 'YYYY-MM-DD' strings, or a function (date) → true.
+Blocked days (and days outside min / max) stay focusable for the arrow keys, look disabled, are named "…, unavailable" and cannot be picked.
+`function Calendar({ value, defaultValue = null, onChange, range = false, month, defaultMonth, onMonthChange, today = new Date(), events = {}, weekStartsOn: weekStartProp, min, max, disabledDates, autoFocus, fill, className, ...rest })`
 
 ### DatePicker
 **Tier:** Component
@@ -2821,7 +2829,7 @@ typeable (2.0.11, SO-8; Figma "the date can always be typed"; default true, fals
 date is read on Enter or when leaving the field (parse(text) → Date | null; default: the locale's numeric order, ISO, or a month name), the
 calendar moves to it while typing, and a date it can't read, or one outside min / max, shows the field error. A range is typed as two dates
 with "–" between them. Click or type: the calendar opens and focus stays in the field; ↓ (or Alt+↓) moves focus into the calendar.
-`function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder, format = d => IFS.format.date(d), parse = dpParse, range = false, clearable = true, typeable: typeableProp, iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply', error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest })`
+`function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder, format = d => IFS.format.date(d), parse = dpParse, range = false, clearable = true, typeable: typeableProp, iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply', error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, disabledDates, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest })`
 
 ### TimePicker
 **Tier:** Component
@@ -2831,7 +2839,7 @@ Props: value "HH:mm" (24-hour, or null) / defaultValue / onChange(value), label 
 step (minutes between suggestions, default 15: :00 :15 :30 :45), min / max ("HH:mm"), hour12 (default: as the locale writes times, rule 8.30),
 format(value) (default IFS.format.time; with hour12 set, the locale's time in that clock), clearable, error, warning, disabled, required, description, listPosition, aria-label.
 The list: an AM / PM SegmentedControl on top (12-hour locales only; the 24-hour list has no switch), then the suggestions narrowed by what is
-typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes, a / p switch the period.
+typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes and keeps the typed time (TP-2), a / p switch the period.
 The accessible name adds the format (", hh:mm" or ", hh:mm AM or PM"); a time that cannot be read is explained under the field. Not for durations:
 use a NumberField with a unit.
 `function TimePicker({ value, defaultValue = null, onChange, label = 'Time', placeholder, size = 'm', step = 15, min, max, hour12: hour12Prop, format: formatProp, clearable = true, error, warning, disabled, required, description, listPosition = 'down', state, className, style, id, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest })`
