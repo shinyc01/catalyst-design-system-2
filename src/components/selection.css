@@ -227,14 +227,7 @@
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));
 }
 .ifs-calendar__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);height:calc(var(--size-control-s) + var(--space-100))}
-.ifs-calendar__title{display:inline-flex;align-items:center;gap:var(--space-100);color:var(--color-text);
-  font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking)} /* Heading/H3: month and year one level down (Nov 19, was H2) */
-.ifs-calendar__title .ifs-icon{color:var(--color-icon)}
-/* SO-9: the month and year title is a button that opens the month view (Figma calendar date-picker months) */
-button.ifs-calendar__title{margin:0;padding-block:0;padding-inline:var(--space-100);border:0;border-radius:var(--radius-control);background:none;cursor:pointer;height:var(--size-control-s)}
-button.ifs-calendar__title:hover{background:var(--color-state-hover)}
-button.ifs-calendar__title:active{background:var(--color-state-pressed)}
-button.ifs-calendar__title:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ifs-calendar__title{display:contents} /* owner Dec 8 (calendar header research): the title is the kit ghost Button S, no caret (Fluent 2 / SAP / Ant pattern) */
 .ifs-calendar__months{display:flex;flex-direction:column;gap:var(--space-150);min-width:calc(7 * var(--size-32) + 6 * var(--space-150))} /* the day grid's width, so a month cell is a whole grid cell when the calendar sizes to its content (date picker with Apply) */
 .ifs-calendar__month-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-150)}
 .ifs-calendar__month-row .ifs-calendar__date.ifs-calendar__month{width:auto;justify-self:stretch;height:var(--size-40)} /* month and year cells fill their grid cell in every calendar, fill included (the fill rule centres day cells) */

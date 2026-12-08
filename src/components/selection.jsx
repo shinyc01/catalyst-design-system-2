@@ -684,7 +684,7 @@ function dateBlocker(dd) {
 // Figma: date-picker-molecule (3406:9510) with date-atom (1440:5201) cells
 // Props: value/defaultValue/onChange (Date; with range=true {start, end}), month/defaultMonth/onMonthChange (any Date in that month),
 // today (Date), events ({ 'YYYY-MM-DD': ['danger','warning','info'] }), weekStartsOn (default: the user's locale, IFS.format.weekStart(); 0 = Sunday, 1 = Monday), min/max (Dates).
-// Keyboard: arrows move a day/week, PageUp/PageDown change month, Home/End week start/end, Enter/Space select.
+// Keyboard: arrows move a day/week, PageUp/PageDown change month (Shift: a year), Home/End week start/end, Enter/Space select.
 // Month and year view (2.0.11, SO-9; Figma anatomy item 1): the month title is a button that opens a grid of the 12 months with the year
 // and previous / next year; picking a month goes back to its days; Esc goes back without a change; the change is announced.
 // Year grid (owner Dec 8, SO-9): in the month view the year title opens a grid of 12 years in the same panel (no popover on a popover);
@@ -736,7 +736,7 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
     const map = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, ArrowUp: -7, ArrowDown: 7 };
     let next = null;
     if (map[e.key] != null) next = addDays(d, map[e.key]);
-    else if (e.key === 'PageUp' || e.key === 'PageDown') { const n = e.key === 'PageUp' ? -1 : 1; next = new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate())); }
+    else if (e.key === 'PageUp' || e.key === 'PageDown') { const n = (e.key === 'PageUp' ? -1 : 1) * (e.shiftKey ? 12 : 1); /* Shift: a year (APG) */ next = new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate())); }
     else if (e.key === 'Home') next = addDays(d, -((d.getDay() - weekStartsOn + 7) % 7));
     else if (e.key === 'End') next = addDays(d, 6 - ((d.getDay() - weekStartsOn + 7) % 7));
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(d); return; }
@@ -787,15 +787,17 @@ function Calendar({ value, defaultValue = null, onChange, range = false, month, 
   return (
     <div className={cx('ifs-calendar', fill && 'ifs-calendar--fill', months && 'ifs-calendar--months', className)} {...rest}>
       <div className="ifs-calendar__head">
-        <button ref={titleRef} type="button" className="ifs-calendar__title" aria-expanded={months || years}
-          aria-label={years ? `${yearSpan}, choose a year` : months ? `${year}, choose a year` : `${title}, choose a month and year`}
-          onClick={() => (years ? (setMode('months'), kbd.current = false) : months ? (setMode('years'), kbd.current = false) : openMonths())}>
-          {years ? yearSpan : months ? year : title}<IFS.Icon name={months || years ? 'arrow-caret-up-filled' : 'arrow-caret-down-filled'} size={16} />
-        </button>
+        <span className="ifs-calendar__title" ref={el => { titleRef.current = el && el.querySelector('button'); }}>
+          <IFS.Button type="ghost" size="s" aria-expanded={months || years}
+            aria-label={years ? `${yearSpan}, back to days` : months ? `${year}, choose a year` : `${title}, choose month and year`}
+            onClick={() => { kbd.current = false; if (years) setMode('days'); else if (months) setMode('years'); else openMonths(); }}>
+            {years ? yearSpan : months ? String(year) : title}
+          </IFS.Button>
+        </span>
         <span className="ifs-sr-only" aria-live="polite">{said}</span>
         <span className="ifs-calendar__nav">
-          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-left" label={years ? 'Previous 12 years' : months ? 'Previous year' : 'Previous month'} onClick={() => (years ? setYear(year - 12) : months ? setYear(year - 1) : goMonth(-1))} />
-          <IFS.IconButton type="secondary" size="s" icon="arrow-chevron-right" label={years ? 'Next 12 years' : months ? 'Next year' : 'Next month'} onClick={() => (years ? setYear(year + 12) : months ? setYear(year + 1) : goMonth(1))} />
+          <IFS.IconButton type="ghost" size="s" icon="arrow-chevron-left" label={years ? 'Previous 12 years' : months ? 'Previous year' : 'Previous month'} onClick={() => (years ? setYear(year - 12) : months ? setYear(year - 1) : goMonth(-1))} />
+          <IFS.IconButton type="ghost" size="s" icon="arrow-chevron-right" label={years ? 'Next 12 years' : months ? 'Next year' : 'Next month'} onClick={() => (years ? setYear(year + 12) : months ? setYear(year + 1) : goMonth(1))} />
         </span>
       </div>
       {years ? (
