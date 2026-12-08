@@ -69,14 +69,17 @@
 .ifs-icon-button.ifs-icon-toggle[aria-pressed=false]:not(:disabled,[aria-disabled=true]){color:var(--color-icon-toggle-off)}
 
 /* Menu trigger open (owner Dec 7; replaces the Nov 30 selected fill, never built): a button that opens a menu (aria-haspopup="menu" +
-   aria-expanded="true", which IFS.Menu sets on its trigger) takes the open fill while the menu shows, one step above its hover:
+   aria-expanded="true", which IFS.Menu sets on its trigger) takes the open fill while the menu shows. 2.0.10 (11-F; owner Nov 30: a button
+   that opens a popover, menu or panel gets the open look, fill only): a trigger that opens a dialog or popover (aria-haspopup="dialog" +
+   aria-expanded="true": IFS.Popover's trigger, the CollaboratorsButton, the DocumentsContext documents button, the approval table's
+   filter funnel) takes the same look. One step above its hover:
    Ghost / Tertiary (the ⋯ More button) Dark white 20, Light muted purple 500 at 40; Secondary Dark white 40, Light 40 (1-S1 Stronger);
    Primary Light muted purple 400, Dark keeps pressed. It keeps its rest label colour: the 1-B4 soft label is for the click only (the soft
    label on the open fill failed text contrast: Dark Secondary 3.13:1, Light Ghost / Tertiary 4.19:1). */
-:is(.ifs-button--ghost,.ifs-icon-button--ghost,.ifs-button--tertiary,.ifs-icon-button--tertiary)[aria-haspopup=menu][aria-expanded=true]{--fill:var(--color-state-control-open)}
-:is(.ifs-button--secondary,.ifs-icon-button--secondary)[aria-haspopup=menu][aria-expanded=true]{--fill:var(--color-background-button-secondary-open)}
-:is(.ifs-button--primary,.ifs-icon-button--primary)[aria-haspopup=menu][aria-expanded=true]{--fill:var(--color-background-button-primary-open)}
-:is(.ifs-button--secondary,.ifs-button--tertiary,.ifs-button--ghost)[aria-haspopup=menu][aria-expanded=true]:not(:disabled,[aria-disabled=true]){color:var(--color-text)}
+:is(.ifs-button--ghost,.ifs-icon-button--ghost,.ifs-button--tertiary,.ifs-icon-button--tertiary):is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]{--fill:var(--color-state-control-open)}
+:is(.ifs-button--secondary,.ifs-icon-button--secondary):is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]{--fill:var(--color-background-button-secondary-open)}
+:is(.ifs-button--primary,.ifs-icon-button--primary):is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]{--fill:var(--color-background-button-primary-open)}
+:is(.ifs-button--secondary,.ifs-button--tertiary,.ifs-button--ghost):is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]:not(:disabled,[aria-disabled=true]){color:var(--color-text)}
 /* The caret flips (1-S1 Flip, owner Dec 7): a menu trigger's caret turns to point up while the menu is open and back when it closes,
    200 ms standard ease; none with reduced motion. The SplitButton caret half, and a Button whose iconRight is a down caret (button.jsx marks it). */
 .ifs-button__caret,.ifs-split-button>.ifs-menu>.ifs-icon-button svg{transition:transform var(--motion-duration-200) var(--motion-ease-standard)}
