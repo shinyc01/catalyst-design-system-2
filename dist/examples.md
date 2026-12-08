@@ -1582,43 +1582,20 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### Step
-(from the Stepper example)
+### StageProgress
 ```jsx
-  IFS_GALLERY.push({ name: 'Stepper', figma: 'stepper-molecule (1219:169725), stepper-organism (3029:22750)', render: () => {
+  IFS_GALLERY.push({ name: 'StageProgress', figma: 'stepper-molecule (1219:169725), stepper-organism (3029:22750)', render: () => {
     const [cur, setCur] = React.useState(0);
     return <>
       {['completed', 'in-progress', 'not-started'].map(s => (
         <Row key={s} label={s}>
-          <Box w={128}><Step status={s}>Text</Step></Box>
-          <Box w={128}><Step status={s} state="hover" tooltip="text">Text</Step></Box>
-          <Box w={128}><Step status={s} active>Text</Step></Box>
+          <Box w={128}><StageProgress steps={[{ label: 'Text', status: s }]} /></Box>
+          <Box w={128}><StageProgress steps={[{ label: 'Text', status: s, state: 'hover', tooltip: 'text' }]} /></Box>
         </Row>
       ))}
-      <Row label="organism"><Box w={264}><Stepper current={0} steps={[{ label: 'Text' }, { label: 'Text' }, { label: 'Text' }]} /></Box></Row>
+      <Row label="organism"><Box w={264}><StageProgress current={0} steps={[{ label: 'Text' }, { label: 'Text' }, { label: 'Text' }]} /></Box></Row>
       <Row label="with button">
-        <Box w={360}><Stepper current={cur} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l, tooltip: `${l} step` }))} /></Box>
-        <IFS.Button size="s" type="secondary" onClick={() => setCur(c => (c + 1) % 5)}>Next step</IFS.Button>
-      </Row>
-    </>;
-  } });
-```
-
-### Stepper
-```jsx
-  IFS_GALLERY.push({ name: 'Stepper', figma: 'stepper-molecule (1219:169725), stepper-organism (3029:22750)', render: () => {
-    const [cur, setCur] = React.useState(0);
-    return <>
-      {['completed', 'in-progress', 'not-started'].map(s => (
-        <Row key={s} label={s}>
-          <Box w={128}><Step status={s}>Text</Step></Box>
-          <Box w={128}><Step status={s} state="hover" tooltip="text">Text</Step></Box>
-          <Box w={128}><Step status={s} active>Text</Step></Box>
-        </Row>
-      ))}
-      <Row label="organism"><Box w={264}><Stepper current={0} steps={[{ label: 'Text' }, { label: 'Text' }, { label: 'Text' }]} /></Box></Row>
-      <Row label="with button">
-        <Box w={360}><Stepper current={cur} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l, tooltip: `${l} step` }))} /></Box>
+        <Box w={360}><StageProgress current={cur} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l, tooltip: `${l} step` }))} /></Box>
         <IFS.Button size="s" type="secondary" onClick={() => setCur(c => (c + 1) % 5)}>Next step</IFS.Button>
       </Row>
     </>;
@@ -1691,7 +1668,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     </div>
     <div style={{ width: 1200, marginTop: 'var(--space-300)' }}>
       <PageHeader title="Q1 2026 Strategy Framework" status={<Status>Draft</Status>}
-        center={<Stepper current={1} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }]} />}
+        center={<StageProgress current={1} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }]} />}
         actions={<IFS.Button type="primary" size="s">Publish</IFS.Button>} />
     </div>
   </> });
@@ -2005,7 +1982,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
                   <IFS.Button type="primary" size="s">Review</IFS.Button>
                 </IFS.Inline>} />
               <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
-                <IFS.Stepper steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /></div>
+                <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /></div>
             </div>
             <div style={{ isolation: 'isolate' }}><IFS.CanvasHeader columns={COLS} /></div>
             <div style={{ position: 'relative', minHeight: 0, isolation: 'isolate' }}>

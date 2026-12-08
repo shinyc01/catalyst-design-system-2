@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.9, generated 2026-12-08. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.10, generated 2026-12-08. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -1336,20 +1336,27 @@ Props: items [{ label, onClick, disabled }], current (index of the current crumb
 back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left). Crumbs after `current` render as Type=Next.
 `function Breadcrumb({ items = [], current, onSelect, back = true, className, ...rest })`
 
+### StageProgress
+**Tier:** Component
+**In handovers:** placed 15× (Plan) · usual: State=Default (100%)
+Figma: stepper-organism (3029:22750), renamed StageProgress (owner Nov 30, 4-D: clearer than Stepper, no clash with ProgressBar /
+ProgressRing). A lifecycle progress indicator, not an interactive stepper: it shows which stage is done, which one you're in and
+which are still ahead. Steps are not clickable (rule 14.10); a button or a completion event moves it on.
+Props: steps [{ label, tooltip, status, state }], current (index of the in-progress stage; earlier = completed, later = not started),
+or give each step its own `status`; a step's `state` is for the gallery (hover shows its tooltip).
+Deprecated: active (2.0.10, until 3.0; warns once): the highlight fill is removed (owner Nov 30), so it does nothing.
+`function StageProgress({ steps = [], current = 0, active, className, ...rest })`
+
 ### Step
 **Tier:** Component
 **In handovers:** placed 20× (Value, Explore) · usual: state=not started (30%)
-Figma: stepper-molecule (1219:169725). Non-interactive.
-Props: status completed|in-progress|not-started (Figma State), active (Figma Active=Yes), tooltip (shown on hover, Figma Hover=True), state.
-`function Step({ status = 'not-started', active, tooltip, state, children, className })`
+Step: the old name of a StageProgress stage (owner Nov 30, 4-D), deprecated until 3.0 (warns once): pass steps to StageProgress.
+`function Step({ active, ...props })`
 
 ### Stepper
 **Tier:** Component
-**In handovers:** placed 15× (Plan) · usual: State=Default (100%)
-Figma: stepper-organism (3029:22750). Shows progress only — steps are not clickable (Figma rule); advance it from a button.
-Props: steps [{ label, tooltip }], current (index of the in-progress step; earlier = completed, later = not started),
-or give each step its own `status`. active = index of a highlighted step (Figma Active=Yes), optional.
-`function Stepper({ steps = [], current = 0, active, className, ...rest })`
+Stepper: the old name of StageProgress (owner Nov 30, 4-D), deprecated until 3.0 (warns once): use StageProgress.
+`function Stepper(props)`
 
 ### Pager
 **Tier:** Component
@@ -1401,18 +1408,18 @@ user = { initials, name } or avatar (node), actions (node: replaces the default 
 Figma: page-header (1588:1971) — Level-3 header at the top of the content area (the instance the Map overview screen uses;
 page-header-pattern / header-pattern are near-duplicates). Props: title, id (Figma ID), onBack (Figma "Show button back"),
 onTitleMenu (the title menu ▾ after the title and ID: opens the entity's ActivityPanel; required on an entity header, rule 12.1), status (node, e.g. an indicator), views (node, a `SegmentedControl size="s"` of icons; a divider precedes it),
-center (node, centred between left and right: e.g. the Stepper), actions (node, right side: e.g. Cooper chip, Share, primary button).
+center (node, centred between left and right: e.g. StageProgress), actions (node, right side: e.g. Cooper chip, Share, primary button).
 The blur sits on a ::before layer, so fixed popovers/modals opened from header actions aren't trapped by it.
 Narrow widths (Nov 19, measured on the header itself):
-  1100+   one row as drawn: title · id · status · views | stepper | actions · primary.
-  1100+   the stepper stays in the bar (centred when there is room, else between the title side and the buttons).
-  < 1100  (or when it can't fit at all) the stepper leaves the bar and opens in a
+  1100+   one row as drawn: title · id · status · views | StageProgress | actions · primary.
+  1100+   StageProgress stays in the bar (centred when there is room, else between the title side and the buttons).
+  < 1100  (or when it can't fit at all) StageProgress leaves the bar and opens in a
           popover from the status (hover shows, click pins; a "Progress" button when there is no status). Decided Nov 19:
           no separate row for it.
-  < 720   (or whenever one row doesn't fit even without the stepper) two rows. Row 1: back, title (truncates, never hidden).
+  < 720   (or whenever one row doesn't fit even without StageProgress) two rows. Row 1: back, title (truncates, never hidden).
           Row 2, starting under the title (not under back): id + status together, views, the other actions, primary last.
 Props: title, id, onBack, backLabel (the back button's name and tooltip, default "Back"; name the destination: "Back to Value frameworks",
-rule 14.1 / WCAG 2.4.4), onTitleMenu, status, views, center (e.g. the Stepper), actions (secondary actions), primaryAction (the
+rule 14.1 / WCAG 2.4.4), onTitleMenu, status, views, center (e.g. StageProgress), actions (secondary actions), primaryAction (the
 main button: always visible, last), progressLabel.
 `function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status, views: viewsIn, center, actions, primaryAction, progressLabel = 'Progress', className, ...rest })`
 
