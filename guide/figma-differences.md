@@ -127,12 +127,13 @@ The kit followed the Figma interaction specs (reports in `prototypes/phase1-prep
 | Where | Figma | Kit | Figma pass |
 |---|---|---|---|
 | Option tooltip (SC-2) | a tooltip on a cut-off option | the tooltip is passive (the pointer cannot rest on it) so it never covers the next row | none, or note it on the list spec |
-| Calendar month view (SO-9) | a month / year view from the title | a 3 × 4 month grid; the arrows step by year (no separate year grid) | check the month view frame |
+| Calendar month and year views (SO-9) | a month / year view from the title | the title steps days → months → a 12-year grid in the same popover (owner Dec 8); the arrows step by month, year or 12 years | add a year-grid frame |
+| Disabled dates (SO-U1) | not drawn | `disabledDates` (dates or a function): the disabled day look, read "unavailable" | add a disabled date atom |
 | IconPicker names (SO-15) | only "Folder" is named | Folder, Book, Heart, Briefcase, Pin, Building, Calendar, Star, Mail, Light bulb, Location, Trend, Person, Flame | name the icon-picker variants the same |
 | IconPicker disabled (SO-13) | icon `color/icon/soft` | `--color-icon-disabled` with the softer border | bind the disabled atom to icon/disabled |
 | TimePicker AM / PM (SO-22, U-6) | the switch is always drawn | shown only in 12-hour locales | add a 24-hour frame without the switch |
 | TimePicker field (SO-22) | `text-field-organism` | the select-family field shell (the same look, plus the list button) | none |
-| Filter panel (SO-17, SO-18) | Filter composition, no component set | `FilterPanel` kinds simple / categories / fields on the ColumnFilter surface | make it a component set if the owner wants it in Figma |
+| Filter panel (SO-17, SO-18, SO-U5) | Filter composition, no component set | `FilterPanel` kinds column / simple / categories / fields on one surface; sort groups never count (FP-2) | make it a component set if the owner wants it in Figma |
 | Combobox list opening (SC-U2, owner Dec 8; rule 14.26) | "opens on focus" (Anatomy 6, 15459:11557) | opens on click, tap, typing, ↓ or Alt+↓; never on Tab or by code | change the anatomy note to match |
 | Multiple combobox (SC-14 to SC-17) | its own component set (3375:17604) | `MultiSelect searchable`: the MultiSelect field and list with a search input | none (one list, one trigger) |
 | Filter edge shadow (SO-20) | a shadow at a cut-off edge | `--color-shadow-elevation-1`, 2 down, 8 blur | bind to an effect style |

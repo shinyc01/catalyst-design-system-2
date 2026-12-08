@@ -219,7 +219,9 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `FilterPanel` (SO-17, SO-18): kinds `simple`, `categories` (labelled chip groups, AND across groups, a ✕ per active group, single groups with a default such as Sort by) and `fields` (a draft with Reset and Apply; `validate` errors on Apply).
     - Anchored `Tooltip` (`anchor`, `when`, `active`) and `IFS.isTruncated`: tooltips on cut-off select values and options, the "+N" tag, the quiet "N selected" and icon-only segments (SC-1, SC-2, SC-7, SC-8, SC-13, SO-2).
     - Select family: `optionsLoading` skeleton rows (SC-5); option slots `flag`, `suffix`, `status` + `statusLabel`, `shortcut`, `iconRight` (SC-6); the picked count and the Combobox result count are announced (SC-10, SC-12); clearing two or more values shows an Undo snackbar (SC-9).
-    - `DatePicker` `typeable` and `parse` (SO-8); `Calendar` month view from the title (SO-9).
+    - `DatePicker` `typeable` and `parse` (SO-8); `Calendar` month and year views from the title, in the same popover: days → months → a 12-year grid (SO-9, owner Dec 8).
+    - `Calendar` and `DatePicker` `disabledDates` (SO-U1): single dates or a function; the days look disabled, are read "unavailable" and cannot be picked or typed.
+    - `FilterPanel kind="column"` (SO-U5): the column filter is one of FilterPanel's kinds; `ColumnFilter` keeps working, and `onMoreFilters` opens the screen's FilterPanel. Category groups take `kind: 'sort'` (FP-2).
     - `Chip kind="suggestion"` (SO-4); `SegmentedControl` option `indicator` + `indicatorLabel` (SO-1).
     - `TextField` `clearable` (IF-1), two end icons at L (IF-2), `onCooperChange` (IF-5); `TextArea` `suffix` (IF-6); `Search` `resultCount` (IF-9); `Checkbox` and `Radio` `description` (IF-13, IF-15); `Switch` `loading` (IF-16).
     - Form helpers: `FieldHint` (IF-4), `RequiredNote` (IF-17), `Form busy` + `useFormBusy` (IF-18), `Skeleton shape="field"` (IF-19), `IFS.focusFirstError` (IF-20).
@@ -236,8 +238,11 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `IconPicker` picks the first icon when nothing is chosen (SO-14).
     - `MultiSelect` opens with the picked options on top under "Selected" with the count (a snapshot on open; owner Dec 8, SC-16).
     - Looks: chip side padding 8 (SO-6); the unselected segment hover has no line (SO-3); the calendar day is Label/M/medium (SO-11) and the weekday Body/M/regular (SO-12); checkbox and radio option labels are Label/M/medium in `--color-text-label` (IF-14); `TextField` L icons are 16 (IF-3).
+    - The FilterPanel count counts filter values only; a sort group never counts (FP-2).
+    - `TimePicker`: Esc keeps the typed time and applies it, as `DatePicker` does (TP-2).
+    - A `SegmentedControl` icon beside a label is 16 (was 12; SO-U3).
   - **Removed**
-    - Native `title` tooltips on select values, options, tags and segments (replaced by `Tooltip`).
+    - Native `title` tooltips on select values, options, tags, segments and IconPicker icons (replaced by `Tooltip`; IP-1).
   - **Fixed**
     - Typeable fields show the focus ring on keyboard focus only (rule 7.3): `TimePicker`, the typeable `DatePicker` and `Combobox` (Combobox drew it on a mouse click too; the typeable DatePicker drew none on Tab).
     - `DatePicker`: closing the calendar (Esc or a click outside) keeps a valid typed date; Esc no longer throws the typing away.
@@ -245,6 +250,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `TimePicker`: leaving the field (Tab, or the list closing while focus is elsewhere) applies a valid typed time, or shows the field error.
     - Select family: a list opened by a click or tap has no active option (no focus ring, rule 7.3) until an arrow key (rule 14.26).
     - MultiSelect tags shrink with … (the full name in a tooltip), so "+N" and ✕ always stay in view.
+    - `DatePicker` opened by ↓ moves focus into the calendar (the popover is hidden on its first frame, so the focus is retried on the next one; also in 2.0.10).
 
 - **2.0.10** (Dec 8): three owner decisions of Nov 30 that 2.0.9 missed (found by the review-page audit).
   - **Changed**

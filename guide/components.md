@@ -238,7 +238,7 @@ Notes: `iconOnly` (2.0.6) shows each option's icon only, 16 in a square segment,
 Don't: More than 5 options — use `single-select-organism`.
 
 Narrow (2.0.7, rule 14.6): with counters it becomes a `Select` ("Label (count)") below 600; `narrowSelect` turns this on or off (`DataTable` passes `false` and keeps its own pair). Every option needs `label` or `ariaLabel` (console warning otherwise). States: rule 7.1 (selected 5 with its `--color-border-strong` outline, hover 8, pressed 5; the outline stays on hover and press).
-2.0.11: icon-only segments name themselves in a Tooltip (SO-2); `o.indicator` + `o.indicatorLabel` (SO-1).
+2.0.11: icon-only segments name themselves in a Tooltip (SO-2); `o.indicator` + `o.indicatorLabel` (SO-1); an icon beside a label is 16, as in icon-only segments (SO-U3).
 
 ### chips · `Chip`
 Use: A clickable token for one value. Selection chip = an applied filter value, removable with ✕. Suggestion chip = a fire-once next action or prompt, no ✕, no checked state. Group logic: rule 14.5.
@@ -260,7 +260,7 @@ Use: Icon grid content; building block.
 
 ### icon-picker-organism · `IconPicker`
 Use: Choosing an icon for a user-created object (e.g. chat folder) from a curated set; single-select. Place it inside `popover-organism`.
-2.0.11: items may be `{ name, label, disabled }`; `disabled` on the picker; it picks the first icon when nothing is chosen (SO-14); every icon has a name (SO-15); the set includes the flame (SO-16).
+2.0.11: items may be `{ name, label, disabled }`; `disabled` on the picker; it picks the first icon when nothing is chosen (SO-14); every icon has a name (SO-15), shown in the kit `Tooltip` on hover and keyboard focus, not the native `title` (IP-1); the set includes the flame (SO-16).
 
 ### weekday-atom · `Weekday`, `Weekdays`
 Use: Weekday header cell in the calendar; names and first day from the locale (rule 8.29).
@@ -271,12 +271,14 @@ Use: One day cell in the calendar.
 ### date-picker-molecule · `Calendar`, `DatePicker`
 Use: Single date: clicking a day commits and closes, no Apply. Range: two clicks, then Apply. The field is typeable and stays in sync with the grid; the header opens a month/year view.
 Notes: `Calendar` month/year title: rule 2.4. `fill` takes the full card width (Command calendar): date cells keep 32 and spread.
-2.0.11 code: `typeable` (default on, off for quiet; Enter or leaving the field reads it; `parse` for other formats; SO-8), `showApply` (default on for a range, SO-10), the month view from the title (arrows by month, PageUp / PageDown by year, Esc back to days; SO-9).
+2.0.11 code: `typeable` (default on, off for quiet; Enter or leaving the field reads it; `parse` for other formats; SO-8), `showApply` (default on for a range, SO-10), the title steps through the views in the same popover, never a popover on a popover (SO-9): days → months → a 12-year grid; picking a year goes to its months, picking a month to its days (year, then month, then day). The ‹ › arrows stay (by month, by year, by 12 years); in the grids the arrow keys move across rows, PageUp / PageDown by year (months) or 12 years (years), Esc goes back one view. The picked fill fits its cell.
+`disabledDates` (SO-U1): an array of dates (`Date` or "YYYY-MM-DD") or a function `date => true` (weekends, holidays). Those days look disabled, stay reachable by the arrow keys, are read "…, unavailable" and cannot be picked; a typed one shows "{date} is not available. Choose another date". `min` / `max` work the same way.
 
 
 ### time picker · `TimePicker`
 Use: A time of day in a form or filter (2.0.11, SO-22; Figma Time picker composition 15497:12972). Not for durations: use `NumberField` with a unit.
 Behaviour: typeable (any valid time; a pick is never forced); the list suggests round times (`step`, default 15) narrowed by what is typed, with a ✓ on the applied time; in 12-hour locales an AM / PM `SegmentedControl` sits on top of the list (a / p also switch it). The time shows as the locale writes it (rule 8.30); `value` is "HH:mm". The accessible name adds the format; a time that cannot be read is explained under the field.
+Esc closes the list and keeps the typed time, applying it when it reads, as `DatePicker` does (TP-2).
 Props: `value` / `defaultValue` / `onChange`, `label` ("Time"), `size` m | l | xl, `step`, `min` / `max`, `hour12`, `format`, plus the field props.
 ## Search
 
@@ -498,13 +500,13 @@ Use: Per-column sort control; one active sort at a time, active column shows ↑
 
 ### table-filter-atom · `Table`
 Use: Per-column funnel filter, composable with tab filters.
-`ColumnFilter` (2.0.11): a From / To range is deferred, with Reset + Apply (SO-18); the custom period waits for Apply (rule 14.5); the body scrolls between the fixed header and footer with an edge shadow (SO-20, `maxHeight`); the filter count (and `resultCount`) is said politely (SO-21).
+`ColumnFilter` (2.0.11): a From / To range is deferred, with Reset + Apply (SO-18); the custom period waits for Apply (rule 14.5); the body scrolls between the fixed header and footer with an edge shadow (SO-20, `maxHeight`); the filter count (and `resultCount`) is said politely (SO-21). It is `FilterPanel`'s `column` kind (one surface, SO-U5): `<FilterPanel kind="column">` takes the same props, and the `ColumnFilter` name keeps working. `onMoreFilters` adds a "More filters" button (`moreFiltersLabel`) at the end of the body that opens the screen's `FilterPanel`.
 
 
 ### filter panel · `FilterPanel`
 Use: The filter surface for a map or a special table that needs filters beyond its columns (rule 14.5; tables filter with their column filters). Same list surface as `ColumnFilter` (2.0.11; Figma Filter 15494:12716).
-Kinds: `simple` (chips, instant, "All" first) · `categories` (labelled chip groups, instant: groups combine as AND, multi groups as OR, a single group returns to its `defaultValue` such as Sort by "Newest"; an active group has its own ✕; SO-17) · `fields` (deferred: `children(draft, set, errors)` draws the fields, Reset goes back to the applied filters, Apply commits, closing discards; `validate` errors show on Apply, which stays enabled, rule 14.4; SO-18).
-Common: header with the count and Clear all, a scrolling body between the fixed header and footer with edge shadows (`maxHeight`, SO-20), the count and `resultCount` said politely (SO-21).
+Kinds: `column` (the column filter, same props as `ColumnFilter`; SO-U5) · `simple` (chips, instant, "All" first) · `categories` (labelled chip groups, instant: groups combine as AND, multi groups as OR, a single group returns to its `defaultValue` such as Sort by "Newest"; an active group has its own ✕; SO-17; a group with `kind: 'sort'` is a sort, not a filter: it never adds to the count, FP-2) · `fields` (deferred: `children(draft, set, errors)` draws the fields, Reset goes back to the applied filters, Apply commits, closing discards; `validate` errors show on Apply, which stays enabled, rule 14.4; SO-18).
+Common: header with the count (filter values only; sorts never count, FP-2) and Clear all, a scrolling body between the fixed header and footer with edge shadows (`maxHeight`, SO-20), the count and `resultCount` said politely (SO-21).
 ### table-header-molecule · `Table`
 Use: Sticky column header: short, muted labels in sentence case; align to the column's content.
 
