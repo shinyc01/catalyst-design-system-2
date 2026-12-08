@@ -5,7 +5,7 @@ import { IFS } from './components/index.js';
 
 IFS.version = '2.0.8';
 IFS.DENSITIES = ['spacious', 'comfortable', 'compact'];
-// Theme (C3, Nov 23): sets data-theme on <html> (or a given element). Only Dark has values today; Light comes right after phase 1.
+// Theme (C3, Nov 23): sets data-theme on <html> (or a given element): 'dark' (default) or 'light' (L01, theme-light.css, rule 1.5).
 IFS.setTheme = (t, el = document.documentElement) => { el.setAttribute('data-theme', t); return t; };
 // Density is a user setting: sets data-density on <html> (or a given element) and remembers it.
 IFS.setDensity = (d, el = document.documentElement) => {
