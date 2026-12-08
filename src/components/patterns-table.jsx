@@ -183,7 +183,7 @@ function RangeField({ value, onChange, placeholder, step = 1, min, max, startAt,
   );
 }
 
-// SO-20: the filter body scrolls between a fixed header and footer; a shadow shows at an edge that cuts content off
+// SO-20: the filter body scrolls under a fixed header; a shadow shows at an edge that cuts content off
 // (Figma Filter usage "Scroll" 15494:12784). Returns [ref, { top, bottom }, onScroll].
 function usePtEdges() {
   const ref = React.useRef(null);
@@ -213,8 +213,9 @@ function usePtFilterSay(count, resultCount) {
     return () => clearTimeout(t);
   }, [count, resultCount]);
 }
-// The shared filter surface: header (title, count, Clear all), the scrolling body, and an optional Reset + Apply footer (internal).
-function PtFilterSurface({ label, title, count, onClearAll, footer, inline, width, maxHeight, className, style, bodyProps, children }) {
+// The shared filter surface: header (title, count, Clear all) and the scrolling body. Every filter applies at once (owner Dec 8, rule 14.5):
+// no Apply and no Reset; Clear all is the only reset.
+function PtFilterSurface({ label, title, count, onClearAll, inline, width, maxHeight, className, style, bodyProps, children }) {
   const [bodyRef, edges, onScroll] = usePtEdges();
   return (
     <div role="dialog" aria-label={label} className={ptCx('ifs-column-filter', inline && 'ifs-column-filter--inline', className)}
@@ -225,7 +226,6 @@ function PtFilterSurface({ label, title, count, onClearAll, footer, inline, widt
         {count > 0 && <IFS.Button type="ghost" size="s" className="ifs-column-filter__clear" onClick={onClearAll}>Clear all</IFS.Button>}
       </div>
       <div ref={bodyRef} className="ifs-column-filter__body" onScroll={onScroll} {...bodyProps}>{children}</div>
-      {footer && <div className={ptCx('ifs-column-filter__footer', edges.bottom && 'is-cut')}>{footer}</div>}
     </div>
   );
 }
@@ -235,10 +235,10 @@ const ptFilterEmpty = v => v == null || v === '' || (Array.isArray(v) && !v.leng
 // a custom period (DatePicker range), a search field (search-regular-organism) or a From/To range.
 // Props: title ("Filter"), options [{ value, label }] (chips; "All" is added first and is on when nothing is selected),
 // value [] / defaultValue / onChange(values), multiple (default true; false = presets, one at a time),
-// period { value, onChange, placeholder } (custom period; combines with chips by AND; the range waits for Apply, rule 14.5), search { placeholder } (filters the chips),
-// range { value: { from, to }, onChange, step, min, max, unit } (numeric columns: never combined with chips; deferred (SO-18): From / To collect as a draft,
-// Reset goes back to the applied range, Apply (or Enter) calls range.onChange, closing discards the draft),
-// resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls between the fixed header and footer, SO-20),
+// period { value, onChange, placeholder } (custom period; combines with chips by AND; applies on its second click, rule 14.5), search { placeholder } (filters the chips),
+// range { value: { from, to }, onChange, step, min, max, unit } (numeric columns: never combined with chips; From / To apply on Enter or when
+// you leave the field, not on every key; owner Dec 8, rule 14.5),
+// resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls under the fixed header, SO-20),
 // onClearAll, inline (gallery), width (default 240).
 // One surface (SO-U5, owner Dec 8): ColumnFilter is FilterPanel's "column" kind (`FilterPanel kind="column"` takes these props); onMoreFilters adds a
 // "More filters" button at the end of the list that the screen uses to open its full FilterPanel (moreFiltersLabel to rename it).
@@ -260,14 +260,10 @@ function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = []
     if (!multiple) return setSel(cur[0] === v ? [] : [v]);
     setSel(cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]);
   };
-  const applyRange = () => range && range.onChange && range.onChange({ ...applied, from: draft.from, to: draft.to });
+  const applyRange = () => { if (range && range.onChange && (draft.from !== applied.from || draft.to !== applied.to)) range.onChange({ ...applied, from: draft.from, to: draft.to }); };
   const clearAll = () => { setSel([]); setQ(''); setDraft({ from: null, to: null }); range && range.onChange && range.onChange({ from: null, to: null }); period && period.onChange && period.onChange(null); onClearAll && onClearAll(); };
-  const footer = range && <>
-    <IFS.Button type="secondary" size="m" onClick={() => setDraft(applied)}>Reset</IFS.Button>
-    <IFS.Button type="primary" size="m" onClick={applyRange}>Apply</IFS.Button>
-  </>;
   return (
-    <PtFilterSurface label={`${title} column`} title={title} count={count} onClearAll={clearAll} footer={footer} inline={inline} width={width} maxHeight={maxHeight} className={className} style={style}>
+    <PtFilterSurface label={`${title} column`} title={title} count={count} onClearAll={clearAll} inline={inline} width={width} maxHeight={maxHeight} className={className} style={style}>
         {search && <IFS.Search placeholder={search.placeholder || 'Search'} value={q} onChange={v => setQ(v)} filter={!!search.onFilter} onFilter={search.onFilter} style={{ width: '100%' }} />}
         {options.length > 0 && (
           <div className="ifs-column-filter__chips" role="group" aria-label={`${title} options`}>
@@ -276,11 +272,12 @@ function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = []
           </div>
         )}
         {/* rule 8.46 (audit final H08): no instruction placeholder; the visible label says what to pick */}
-        {period && <IFS.DatePicker range showApply size="m" label={period.label || 'Custom period'} placeholder={period.placeholder} value={period.value || null}
+        {period && <IFS.DatePicker range size="m" label={period.label || 'Custom period'} placeholder={period.placeholder} value={period.value || null}
           onChange={v => period.onChange && period.onChange(v && v.start && v.end ? v : (v && v.start ? v : null))} format={period.format}
           style={{ width: '100%' }} />}
         {range && (
-          <div className="ifs-column-filter__range" onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); applyRange(); } }}>
+          <div className="ifs-column-filter__range" onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); applyRange(); } }}
+            onBlur={e => { if (e.target.tagName === 'INPUT') applyRange(); }}>
             <span className="ifs-column-filter__label">Range</span>
             <div className="ifs-column-filter__range-fields">
               <label className="ifs-column-filter__range-item"><span className="ifs-column-filter__label">From</span>
@@ -304,9 +301,11 @@ function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = []
 // kind "categories" (instant, SO-17): groups [{ id, label, options, multiple (default true: OR inside the group), defaultValue (single groups,
 //   e.g. Sort by "Newest": the value the group returns to) }], value { [id]: values[] } / defaultValue / onChange(value). Groups combine as AND;
 //   an active group (not at its default) gets its own ✕ ("Clear {label}"). The count adds the values picked in multi groups and 1 per changed single group; sort groups never count (FP-2).
-// kind "fields" (deferred, SO-18): value (the applied filters, an object) / defaultValue / onChange(applied) on Apply; children(draft, set(id, value), errors)
-//   draws the fields; validate(draft) → { [id]: message }: Apply stays enabled (rule 14.4), shows the errors and focuses the first; Reset goes back to
-//   the applied filters (onReset), closing (unmounting) discards the draft. The count is the number of applied fields that hold a value.
+// kind "fields" (instant, owner Dec 8; was deferred, SO-18): value (the applied filters, an object) / defaultValue / onChange(applied);
+//   children(values, set(id, value), errors) draws the fields. A pick (select, date, chip) applies at once; a typed value applies on Enter or
+//   when you leave the field, not on every key. validate(values) → { [id]: message }: an invalid value shows its error and is not applied
+//   (Enter also moves focus to the first error, rule 14.4). No Apply and no Reset (onReset is no longer called); Clear all is the only reset.
+//   The count is the number of applied fields that hold a value.
 // kind "column" (SO-U5, owner Dec 8): the column filter (chips, custom period, search, From / To range): every ColumnFilter prop; IFS.ColumnFilter is this kind.
 // A group with kind "sort" (FP-2, owner Dec 8; e.g. Sort by) orders the results and never counts as a filter: the count adds filter values only.
 // Common: title ("Filter"), resultCount (said with the filter count, SO-21), onClearAll, maxHeight (default 400, SO-20), width (default 280), inline.
@@ -320,9 +319,10 @@ function FilterPanelBase({ kind = 'simple', title = 'Filter', options = [], grou
   const gVal = g => (cur[g.id] != null ? [].concat(cur[g.id]) : gDefault(g));
   const gActive = g => { const v = gVal(g), d = gDefault(g); return v.length !== d.length || v.some(x => !d.includes(x)); };
   const [draft, setDraft] = React.useState(kind === 'fields' ? cur : null);
+  const draftRef = React.useRef(kind === 'fields' ? cur : null); // the latest typed values, read when Enter or leaving a field applies them
   const [errors, setErrors] = React.useState({});
   const appliedKey = kind === 'fields' ? JSON.stringify(cur) : '';
-  React.useEffect(() => { if (kind === 'fields') { setDraft(cur); setErrors({}); } }, [appliedKey]);
+  React.useEffect(() => { if (kind === 'fields') { draftRef.current = cur; setDraft(cur); setErrors({}); } }, [appliedKey]);
   const bodyRef = React.useRef(null);
   const [focusErr, setFocusErr] = React.useState(0);
   React.useEffect(() => { if (focusErr && IFS.focusFirstError) IFS.focusFirstError(bodyRef.current); }, [focusErr]);
@@ -341,20 +341,24 @@ function FilterPanelBase({ kind = 'simple', title = 'Filter', options = [], grou
   const clearAll = () => {
     if (kind === 'simple') setVal([]);
     else if (kind === 'categories') setVal(Object.fromEntries(groups.map(g => [g.id, gDefault(g)])));
-    else { setVal({}); setDraft({}); setErrors({}); }
+    else { setVal({}); draftRef.current = {}; setDraft({}); setErrors({}); }
     onClearAll && onClearAll();
   };
-  const set = (id, v) => { setDraft(d => ({ ...(d || {}), [id]: v })); setErrors(e => { if (!e[id]) return e; const n = { ...e }; delete n[id]; return n; }); };
-  const apply = () => {
-    const errs = (validate && validate(draft || {})) || {};
-    if (Object.keys(errs).some(k => errs[k])) { setErrors(errs); setFocusErr(n => n + 1); return; }
-    setErrors({}); setVal({ ...(draft || {}) });
+  const textLike = el => !!el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox', 'radio', 'button'].includes(el.type)));
+  const apply = moveFocus => {
+    const d = draftRef.current || {};
+    const errs = (validate && validate(d)) || {};
+    if (Object.keys(errs).some(k => errs[k])) { setErrors(errs); if (moveFocus) setFocusErr(n => n + 1); return; }
+    setErrors({});
+    if (JSON.stringify(d) !== JSON.stringify(cur)) setVal({ ...d });
   };
-  const reset = () => { setDraft(cur); setErrors({}); onReset && onReset(); };
-  const footer = kind === 'fields' && <>
-    <IFS.Button type="secondary" size="m" onClick={reset}>Reset</IFS.Button>
-    <IFS.Button type="primary" size="m" onClick={apply}>Apply</IFS.Button>
-  </>;
+  const set = (id, v) => {
+    const d = { ...(draftRef.current || {}), [id]: v };
+    draftRef.current = d; setDraft(d);
+    setErrors(e => { if (!e[id]) return e; const n = { ...e }; delete n[id]; return n; });
+    const a = typeof document !== 'undefined' && document.activeElement;
+    if (!(textLike(a) && bodyRef.current && bodyRef.current.contains(a))) apply(false); // a pick applies now; typing waits for Enter or leaving the field
+  };
   let body = null;
   if (kind === 'simple') {
     const toggle = v => (v === '__all' ? setVal([]) : !multiple ? setVal(cur[0] === v ? [] : [v]) : setVal(cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]));
@@ -377,9 +381,10 @@ function FilterPanelBase({ kind = 'simple', title = 'Filter', options = [], grou
     body = typeof children === 'function' ? children(draft || {}, set, errors) : children;
   }
   return (
-    <PtFilterSurface label={title} title={title} count={count} onClearAll={clearAll} footer={footer} inline={inline} width={width} maxHeight={maxHeight}
+    <PtFilterSurface label={title} title={title} count={count} onClearAll={clearAll} inline={inline} width={width} maxHeight={maxHeight}
       className={ptCx('ifs-filter-panel', `ifs-filter-panel--${kind}`, className)} style={style}
-      bodyProps={kind === 'fields' ? { onKeyDown: e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); apply(); } } } : undefined}>
+      bodyProps={kind === 'fields' ? { onKeyDown: e => { if (e.key === 'Enter' && textLike(e.target)) { e.preventDefault(); apply(true); } },
+        onBlur: e => { if (textLike(e.target)) apply(false); } } : undefined}>
       <div ref={bodyRef} className="ifs-filter-panel__content">{body}</div>
     </PtFilterSurface>
   );
