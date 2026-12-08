@@ -21,13 +21,32 @@ export default IFS_GALLERY;
     ['disabled', { disabled: true, defaultValue: 'placeholder' }],
     ['focus (keyboard)', { state: 'focus' }],
     ['cooper', { cooper: true }],
-    ['cooper generating', { generating: true, defaultValue: 'place' }],
+    ['cooper writing (IF-U3: no loader; aria-busy)', { cooperWriting: true, defaultValue: 'place' }],
     ['required (rule 14.4)', { required: true }],
   ].map(([n, p]) => (
     <Row key={n} label={n}>
       {['l', 'm'].map(z => <C key={z} size={z} style={W} label="{heading-input}" hint="More info" placeholder="{placeholder}" description="{text}" {...p} />)}
     </Row>
   ));
+
+  // IF-U3 (owner Dec 8): Cooper writes in real time. A simulated stream: the screen grows `value` word by word with cooperWriting on,
+  // then keeps `cooper` so the mark stays until the first edit (IF-5).
+  const CooperStream = ({ C, text, ...p }) => {
+    const words = React.useMemo(() => text.split(' '), [text]);
+    const [n, setN] = React.useState(-1);
+    const [val, setVal] = React.useState('');
+    const timer = React.useRef();
+    React.useEffect(() => () => clearInterval(timer.current), []);
+    const start = () => {
+      clearInterval(timer.current); setN(0); setVal('');
+      let i = 0;
+      timer.current = setInterval(() => { i += 1; setN(i); setVal(words.slice(0, i).join(' ')); if (i >= words.length) { clearInterval(timer.current); setN(-1); } }, 90);
+    };
+    return <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-200)', alignItems: 'flex-start' }}>
+      <C style={W} {...p} value={val} onChange={v => setVal(v)} cooperWriting={n >= 0} cooper={n < 0 && val !== ''} />
+      <IFS.Button type="secondary" size="s" onClick={start} disabled={n >= 0}>Write with Cooper</IFS.Button>
+    </div>;
+  };
 
   IFS_GALLERY.push({ name: 'TextField', figma: 'text-field-organism (210:77559)', render: () => <>
     {fieldStates(TextField)}
@@ -40,6 +59,7 @@ export default IFS_GALLERY;
       <TextField style={W} label="Name" clearable defaultValue="Northgate feeder" />
       <TextField size="l" style={W} label="Amount" iconRight={['system-star-favourite', 'system-heart']} placeholder="0.00" />
     </Row>
+    <Row label="Cooper writes in real time (IF-U3, simulated stream)"><CooperStream C={TextField} label="Investment name" text="Replace North Substation transformer T2" /></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'TextArea', figma: 'text-area-organism (3024:9383)', render: () => <>
@@ -50,6 +70,8 @@ export default IFS_GALLERY;
       <TextArea size="m" style={W} label="Comment for the reviewer" maxHeight={160} description="No limit: grows to 160, then scrolls." defaultValue={'Line 1\nLine 2\nLine 3\nLine 4\nLine 5\nLine 6\nLine 7\nLine 8'} />
       <TextArea size="m" style={W} label="Summary" maxLength={40} defaultValue="Past the limit: the count turns red and the error shows." />
     </Row>
+    <Row label="Cooper writes in real time (IF-U3, simulated stream)"><CooperStream C={TextArea} label="Business case"
+      text="Replaces the 1968 transformer at North Substation. The 2025 inspection rated failure risk high, and a failure would cut power to 4,200 customers." /></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'NumberField', figma: 'none yet (code first: 2-B, owner Dec 7 + Dec 8; built on text-field-organism)', render: () => <>

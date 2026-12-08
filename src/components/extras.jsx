@@ -241,7 +241,7 @@ function ExtrasFlag({ code, flag }) {
 // warning (2-C, Dec 8: a message with the triangle icon; the edge stays, saving is allowed), readOnly (2-A: the quiet box; the country stays as it is), disabled, required (* marker + native required),
 // placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 // country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
-// cooper / generating (Cooper states), state hover|focus|typing (gallery), id, name, plus <input> attributes.
+// cooper (the Cooper mark until the first edit) / generating (Cooper writing: aria-busy, no loader, IF-U3), state hover|focus|typing (gallery), id, name, plus <input> attributes.
 // 2.0.11 (Figma spec check): the country list is searchable (IF-7: a search field at its top filters by name, code and dial code; arrows,
 // Enter and Esc work from it); onChange's info also says whether the number is `complete` (its digits fill the country's mask) and gives
 // `message`, the built-in error to show on submit ("Enter a 10-digit number"; null when complete or empty; IF-8); the Cooper mark stays until
@@ -340,10 +340,9 @@ function PhoneField({ size = 'l', label, hint, description, error, warning, disa
           <span className="ifs-phone__divider" aria-hidden="true" />
           <input ref={input} id={fid} type="tel" inputMode="tel" autoComplete="tel-national" className="ifs-field__input"
             value={val} disabled={disabled} required={required || undefined} placeholder={placeholder != null ? placeholder : (c.mask || '').replace(/#/g, '0')}
-            aria-invalid={error ? true : undefined} aria-describedby={msg != null ? `${fid}-desc` : undefined}
+            aria-busy={generating || undefined} aria-invalid={error ? true : undefined} aria-describedby={msg != null ? `${fid}-desc` : undefined}
             onChange={e => { if (marked) { setCooperEdited(true); onCooperChange && onCooperChange(false); } emit(e.target.value.replace(/\D/g, ''), c, e); }} {...rest} />
         </div>
-        {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
       {msg != null && <p className={IFS.cx('ifs-field__desc', tone === 'warning' && 'ifs-field__desc--warning')} id={`${fid}-desc`}>{tone === 'error' && <IFS.FieldErrorIcon />}{tone === 'warning' && <IFS.FieldWarningIcon />}{msg}</p>}
     </div>

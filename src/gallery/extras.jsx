@@ -62,7 +62,7 @@ export default IFS_GALLERY;
         <PhoneField size={z} label="Disabled" hint="Hint" description="{text}" disabled />
         <PhoneField size={z} label="Focus" hint="Hint" description="{text}" state="focus" />
         <PhoneField size={z} label="Cooper" hint="Hint" description="{text}" cooper />
-        <PhoneField size={z} label="Cooper Generating" hint="Hint" description="{text}" generating defaultValue="(123)" />
+        <PhoneField size={z} label="Cooper writing" hint="Hint" description="{text}" generating defaultValue="(123)" />
       </div>
     ))}
   </> });

@@ -127,7 +127,7 @@ const formsDescribed = (p, count) => fieldMessage(p).msg != null || count != nul
 // error (a message string that replaces the description, or true to show the description as the error: edge, icon and message always together, rule 9.3),
 // warning (2-C, Dec 8: a message under the field in the warning colour with the triangle icon; the edge stays, saving is allowed; error wins),
 // readOnly (2-A, Dec 7: the quiet box, still focusable and copyable), disabled, iconLeft / iconRight (icon names),
-// suffix (Figma textRight: a code or unit, rule 8.26), cooper (Figma State=Cooper ring), generating (Cooper Generating: loader),
+// suffix (Figma textRight: a code or unit, rule 8.26), cooper (Figma State=Cooper ring), cooperWriting (IF-U3: Cooper writes in real time, no loader; see useCooperWriting),
 // required (rule 14.4: draws the * marker after the label and sets the native `required`, so screen readers say "required"),
 // value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only), plus any <input> attribute.
 // 2.0.11 (Figma spec check): icons are 16 at L and M (IF-3, was 20 at L); iconRight takes up to 2 icon names at L (an array, Figma
@@ -141,34 +141,47 @@ function useCooperMark(cooper, onCooperChange) {
   const onEdit = () => { if (cooper && !edited) { setEdited(true); onCooperChange && onCooperChange(false); } };
   return [!!cooper && !edited, onEdit];
 }
-function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, generating, required,
+// IF-U3 (owner Dec 8): while Cooper writes into a field there is no loader; the text appears as it is written. The screen streams it in
+// by growing `value` (word by word or chunk by chunk) with cooperWriting on. Meanwhile the field shows the Cooper mark, is aria-busy and
+// read-only (the person cannot type into text that is still arriving); when cooperWriting turns off, cooperDoneLabel is said once
+// (default "Cooper finished writing {label}"). Pass `cooper` as well to keep the mark until the first edit (IF-5). `generating` is the old
+// name and now means the same (no loader).
+function useCooperWriting(writing, doneLabel, label) {
+  const was = React.useRef(!!writing);
+  React.useEffect(() => {
+    if (was.current && !writing) IFS.announce(doneLabel || (typeof label === 'string' && label ? `Cooper finished writing ${label}` : 'Cooper finished writing'));
+    was.current = !!writing;
+  }, [writing]);
+}
+function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required,
   clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest }) {
   const autoId = React.useId();
   const fid = id || autoId;
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
+  const writing = !!(cooperWriting || generating);
+  useCooperWriting(writing, cooperDoneLabel, label);
   const busy = useFormBusy();
-  const readOnly = readOnlyProp || busy;
+  const readOnly = readOnlyProp || busy || writing;
   const iconSize = 16; // IF-3: 16 at both sizes (Figma 210:77542, 226:75455)
   const ref = React.useRef(null);
-  const [marked, onEdit] = useCooperMark(cooper, onCooperChange);
+  const [marked, onEdit] = useCooperMark(cooper || writing, onCooperChange);
   const filled = val != null && val !== '';
   const canClear = clearable && filled && !disabled && !readOnly;
   const clear = e => { setVal('', e); onEdit(); ref.current && ref.current.focus(); };
   const rights = (Array.isArray(iconRight) ? iconRight : iconRight ? [iconRight] : []).slice(0, size === 'm' ? 1 : 2);
   return (
     <FormsFieldShell kind="text" size={size} label={label} hint={hint} description={description} error={error} warning={warning} disabled={disabled} readOnly={readOnly}
-      cooper={marked || generating} state={state} id={fid} required={required} name={rest['data-ifs-name'] || 'TextField'} className={className} style={style}>
+      cooper={marked || writing} state={state} id={fid} required={required} name={rest['data-ifs-name'] || 'TextField'} className={className} style={style}>
       <div className="ifs-field__control" onMouseDown={e => { if (e.target !== ref.current && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
         {iconLeft && <IFS.Icon name={iconLeft} size={iconSize} />}
         <input ref={ref} id={fid} type={type} className="ifs-field__input" value={val} disabled={disabled} readOnly={readOnly} required={required || undefined}
-          aria-invalid={error ? true : undefined} aria-describedby={formsDescribed({ error, warning, description }) ? `${fid}-desc` : undefined}
+          aria-busy={writing || undefined} aria-invalid={error ? true : undefined} aria-describedby={formsDescribed({ error, warning, description }) ? `${fid}-desc` : undefined}
           onChange={e => { onEdit(); setVal(e.target.value, e); }}
           onKeyDown={e => { onKeyDown && onKeyDown(e); if (!e.defaultPrevented && e.key === 'Escape' && canClear) { e.preventDefault(); clear(e); } }} {...rest} />
         {suffix != null && <span className="ifs-field__suffix">{suffix}</span>}
         {canClear && <IFS.IconButton icon="system-close" type="ghost" size="s" label="Clear" tabIndex={-1} className="ifs-field__clear"
           onMouseDown={e => e.preventDefault()} onClick={clear} />}
         {rights.map((n, i) => <IFS.Icon key={i} name={n} size={iconSize} />)}
-        {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
     </FormsFieldShell>
   );
@@ -176,18 +189,20 @@ function TextField({ size = 'l', label, hint, description, error, warning, disab
 
 // Figma: text-area-organism (3024:9383)
 // Props: size l (starts 140 tall) | m (starts 100), label, hint, placeholder, description, error, warning, readOnly, disabled, iconLeft,
-// cooper, generating, required (the * marker + native `required`, as TextField), value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only).
+// cooper, cooperWriting (IF-U3, as TextField), required (the * marker + native `required`, as TextField), value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only).
 // 2-D (owner Dec 8): the box grows with the text up to `maxHeight`, then scrolls inside; it never grows without end. Set it per use: a page
 // form larger, a dialog or chat input smaller (a number in px, or a CSS length; default 400 at l, 160 at m, the sizes the owner saw).
 // maxLength: the count "n / max" shows at the end of the description line, only when there is a limit; past the limit it turns red and
 // the field shows the error "Shorten it to {max} characters" (or your `error`). The limit is not enforced while typing, so pasted text can be shortened.
 // suffix (2.0.11, IF-6; Figma show-right-text): a code or unit at the top end of the box. cooper + onCooperChange: the mark stays until the
 // first edit (IF-5). Read-only inside IFS.Form busy (IF-18).
-function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, generating, required, maxHeight, maxLength,
+function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, maxHeight, maxLength,
   value, defaultValue = '', onChange, state, className, style, id, ...rest }) {
+  const writing = !!(cooperWriting || generating);
+  useCooperWriting(writing, cooperDoneLabel, label);
   const busy = useFormBusy();
-  const readOnly = readOnlyProp || busy;
-  const [marked, onEdit] = useCooperMark(cooper, onCooperChange);
+  const readOnly = readOnlyProp || busy || writing;
+  const [marked, onEdit] = useCooperMark(cooper || writing, onCooperChange);
   const autoId = React.useId();
   const fid = id || autoId;
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
@@ -208,14 +223,13 @@ function TextArea({ size = 'l', label, hint, description, error, warning, disabl
   const count = maxLength != null ? <span className={IFS.cx('ifs-field__count', over && 'is-over')}>{fmt(len)} / {fmt(maxLength)}</span> : null;
   return (
     <FormsFieldShell kind="area" size={size} label={label} hint={hint} description={description} error={err} warning={warning} disabled={disabled} readOnly={readOnly}
-      cooper={marked || generating} state={state} id={fid} required={required} count={count} name="TextArea" className={className} style={style}>
+      cooper={marked || writing} state={state} id={fid} required={required} count={count} name="TextArea" className={className} style={style}>
       <div ref={box} className="ifs-field__control" style={{ maxHeight: mh }} onMouseDown={e => { if (e.target !== ref.current) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
         {iconLeft && <IFS.Icon name={iconLeft} size={size === 'm' ? 16 : 20} />}
         <textarea ref={ref} id={fid} className="ifs-field__input" value={val} disabled={disabled} readOnly={readOnly} required={required || undefined}
-          aria-invalid={err ? true : undefined} aria-describedby={formsDescribed({ error: err, warning, description }, count) ? `${fid}-desc` : undefined}
+          aria-busy={writing || undefined} aria-invalid={err ? true : undefined} aria-describedby={formsDescribed({ error: err, warning, description }, count) ? `${fid}-desc` : undefined}
           onChange={e => { onEdit(); setVal(e.target.value, e); }} {...rest} />
         {suffix != null && <span className="ifs-field__suffix">{suffix}</span>}
-        {generating && <IFS.Icon name="system-loader" size={12} className="ifs-field__loader" title="Generating" />}
       </div>
     </FormsFieldShell>
   );

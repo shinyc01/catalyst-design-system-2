@@ -39,7 +39,6 @@
 .ifs-field__input::placeholder{color:var(--color-text-placeholder);opacity:1}
 .ifs-field__suffix{flex:none;color:var(--color-text-soft) /* fix decided Dec 8: the soft text role (was the on-solid soft role: 1.41:1 in Light; now Light 8.45, Dark 10.73) */;font:var(--font-body-l-regular);letter-spacing:var(--font-body-l-regular-tracking)}
 .ifs-field--m .ifs-field__suffix{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
-.ifs-field__loader{flex:none;color:var(--color-icon)}
 .ifs-field__clear{flex:none;margin-block:calc(-1 * var(--space-100))} /* IF-1: the ghost S clear button, as Select */
 
 /* TextArea: starts at its size's height, content top-aligned; 2-D (owner Dec 8): grows with the text to its max-height (set inline from
@@ -128,7 +127,7 @@
   --ring:0 0 0 0 transparent;
   position:relative;display:inline-flex;align-items:center;box-sizing:border-box;min-height:var(--size-control-m) /* checkbox / radio row 36 / 32 / 28 */;
   gap:var(--space-200);padding:var(--space-150) var(--space-100);border-radius:var(--radius-control);
-  color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* IF-14: Label/M/medium in the label role (Figma checkbox / radio molecule label; was Body/M in text soft) */;
+  color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* IF-14 (owner Dec 8): Body/M/regular in the body text colour; Label M was too strong (2.0.10 had Body/M in text soft) */;
   box-shadow:var(--ring);cursor:pointer;user-select:none;transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
 .ifs-check--bare{padding:0;min-height:0;gap:0}
