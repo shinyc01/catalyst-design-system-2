@@ -7,7 +7,7 @@
    2. Roles  change with density (Spacious / Comfortable / Compact):
              --space-inset    20 / 16 / 12  padding, on all four sides, of every container part:
                                             cards, panels, drawers, popovers
-             --space-inset-l  24 / 20 / 16  modals and form cards (2.0.3)
+             --space-inset-l  24 / 20 / 16  modals (2.0.3; form cards retired Dec 8)
              --space-table-x  20 / 16 / 16  table card edge and table cell sides (2.0.3)
              --space-stack    16 / 12 /  8  gap between blocks inside a container
              --space-section  40 / 32 / 24  gap between the sections of a page

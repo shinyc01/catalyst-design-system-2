@@ -82,7 +82,7 @@
 --color-border-soft:var(--palette-core-200); /* Dec 3 (owner, rule 1.4): solid, B: today's 10% look on a card (was white 10) */
 --color-border:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, B: today's 20% look on a card (was white 20) */
 --color-border-strong:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look on the page; 3.19+ on every surface (was white 40) */
---color-border-floating:var(--palette-core-200); /* Q2 (owner, Dec 1): the solid 1 px edge of the level 2 glass surfaces (menus, popovers, select lists, date picker, snackbar, floating drawer and bar, form card, compare list, search modal). #333333 is white 20 on black, but solid: it looks the same over light content, where a see-through edge would vanish (rule 4.2) */
+--color-border-floating:var(--palette-core-200); /* Q2 (owner, Dec 1): the solid 1 px edge of the level 2 glass surfaces (menus, popovers, select lists, date picker, snackbar, floating drawer and bar, compare list, search modal). #333333 is white 20 on black, but solid: it looks the same over light content, where a see-through edge would vanish (rule 4.2) */
 --color-border-soft-inverse:var(--palette-black-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-inverse:var(--palette-black-alpha-20); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-strong-inverse:var(--palette-black-alpha-40); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
@@ -321,7 +321,7 @@
 --radius-150:/* deprecated: a step with no role, used nowhere (SP4, Nov 30); removed in 3.0 */6px;
 --radius-50:2px; /* marks (Figma radius/50) */
 /* Radius roles (B2, Nov 23): mark 2 (chart marks, tiny skeletons) · control 4 (every control at every size, segmented, menu items, tooltip, fields inside floating cards) ·
-   card 4 (every card, table card) · floating 8 (popover, menu, snackbar, alert, modal, drawer, floating bar, form card, comment thread) ·
+   card 4 (every card, table card) · floating 8 (popover, menu, snackbar, alert, modal, drawer, floating bar, comment thread) ·
    floating-l 12 (Cooper chat and agent window) · pill (chips, badges, avatars, switch, counters). Nested: outer radius − padding, never below control. */
 --radius-mark:var(--radius-50);--radius-control:var(--radius-100);--radius-card:var(--radius-100);--radius-floating:var(--radius-200);--radius-floating-l:var(--radius-300);--radius-pill:var(--radius-full);
 /* reserved (Figma roles, not read by the kit yet; final check TK-27): --z-index-base, --z-index-sticky, --z-index-panels, --z-index-selection-overlay */
@@ -355,7 +355,7 @@
 --elevation-3:0 12px 16px -2px var(--color-shadow-elevation-3); /* the shadow colours are roles (--color-shadow-elevation-*), so Light can retheme them (C3) */
 /* Elevation roles (C1, Nov 23). Dark: the modal level is lighter (white 5 over the scrim); level 2 is the dark glass told apart by its solid edge (--color-border-floating, Q2 Dec 1) and shadow; shadows only for things that float.
    0 page · 1 raised (cards, docked panels) · 2 floating (popover, menu, select list, date picker, tooltip, snackbar, floating bar and drawer,
-   form card, map panels, Cooper chat and button) · 3 modal (over the scrim; also dragged items). Light sets its own shadow values later. */
+   map panels, Cooper chat and button) · 3 modal (over the scrim; also dragged items). Light sets its own shadow values later. */
 --elevation-raised:none; /* reserved: level 1 has no shadow; no kit component reads it yet */
 --elevation-floating:0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow); /* Q2 (Dec 1): the solid level 2 edge (was --color-border-soft, white 10) */
 --elevation-modal:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow);

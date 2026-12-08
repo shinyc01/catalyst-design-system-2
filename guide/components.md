@@ -13,13 +13,15 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | 2–4 directional actions on a canvas node | `CircularMenu` | a menu |
 | Open Cooper | `FtaButton`; quick prompts `PromptButton` | — |
 | Single-line / multi-line text | `TextField` / `TextArea` | — |
+| An amount or a count | `NumberField` (2-B, Dec 8) | `TextField` |
 | Phone number | `PhoneField` | `TextField` |
 | Search (default: tables, libraries, pages) | `SmartSearch` (AI search: keywords or natural language) | — |
 | Simple keyword search, when the use case needs no AI (column filters, small lists) | `Search` | — |
-| A form on a page | `FormCard` | `Modal` (blocking task) |
+| A form on a page (sign-in too) | a title and fields on a `ContentCard` (FormCard retired, 2-F, Dec 8) | `Modal` (blocking task) |
 | One of 2–5 options, all visible | `SegmentedControl` | `Tabs` (peer views of a page) |
 | One of many options | `Select`; typeable or long → `Combobox` | `SegmentedControl` |
 | Several options | `MultiSelect`; typeable or long → multiple combobox | a `Checkbox` list |
+| A few labelled options in a form, any number | `CheckboxGroup` (3-A, Dec 8) | `MultiSelect` (long lists) |
 | Immediate on/off setting | `Switch` | `Checkbox` (selecting items) |
 | One of a few labelled options in a form | `Radio` / `RadioGroup` | `SegmentedControl` |
 | Value on a scale or range | `Slider` | `TextField` |
@@ -106,43 +108,80 @@ Don't: Global toolbar actions.
 ### add-node-button · `AddNodeButton`
 Use: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.
 
-## Inputs & Forms
+## Inputs
 
-Family note: organisms are the fields to place. `checkbox`, `radio-button`, `switch`, `slider` have atom (bare control) → molecule (control + label); use the molecule in forms. The molecule variants suit secondary contexts (drawers, modals).
+Grouped by use (owner Dec 8; was "Inputs & Forms" and "Selection"): **fields** (TextField, NumberField, TextArea, PhoneField, Select, MultiSelect, Combobox, DatePicker), **choices** (Checkbox, Radio, Switch, Slider, SegmentedControl, Chip) and **pickers** (IconPicker, Weekday, Calendar). Search and SmartSearch are their own group (next section). Organisms are the fields to place. `checkbox`, `radio-button`, `switch`, `slider` have atom (bare control) → molecule (control + label); use the molecule in forms. The molecule variants suit secondary contexts (drawers, modals). A form is a title and fields on a `ContentCard` (FormCard retired, 2-F, Dec 8; sign-in too).
+
+The select family: the `-atom` sets are the closed field and list rows; `-list-molecule` is the popup list; place the organisms. Size by surface: rule 14.3. Time Picker and Filter are documented compositions with no component set.
+
+Every field (owner Dec 7 + Dec 8; rules 14.20–14.24): **label** = Label/M/medium in `--color-text-label` (= `--color-text`) at every size and in every state but disabled (3-J); descriptions and hints stay `--color-text-soft`. **Error** = the danger edge, icon and message together (`error="message"`, or `error` with a `description` that becomes the message; an error with no message warns in the console, rule 9.3). **Warning** (`warning="message"`, 2-C) = the triangle icon `status-warning-triangle-filled` + the message in `--color-text-warning`, the edge unchanged, saving allowed; error wins. **Read-only** (`readOnly`, 2-A) = the quiet box: no fill, no bottom line, a soft outline (`--color-border-soft`), full-contrast text, still focusable and copyable. On `TextField`, `TextArea`, `NumberField`, `PhoneField`, `Select`, `MultiSelect`, `Combobox` (no read-only yet) and `DatePicker` (warning).
 
 ### text-field-organism · `TextField`
-Use: Single-line input. L full-page forms, M drawers, modals, embedded surfaces (rule 14.3). Cooper / Cooper Generating states show Cooper-filled values. `required`: the * marker after the label (aria-hidden) and the native `required` (rule 14.4); the same prop on `TextArea`, `PhoneField`, `Select`, `Combobox` and `DatePicker`.
+Use: Single-line input. L full-page forms, M drawers, modals, embedded surfaces (rule 14.3). Cooper / Cooper Generating states show Cooper-filled values (Generating keeps the kit spinner for now, Dec 7). `required`: the * marker after the label (aria-hidden) and the native `required` (rule 14.4); the same prop on `TextArea`, `PhoneField`, `Select`, `Combobox` and `DatePicker`. `suffix` holds a code or unit (rule 8.26) in `--color-text-soft` (fix, Dec 8). `error`, `warning`, `readOnly`: the family rules above. For amounts and counts use `NumberField`.
 Boundary (G2 C3, Nov 25; every field family: Select, Combobox, MultiSelect, DatePicker, Search, SmartSearch, RangeField, RoleSelect): rounded fill with a straight 1 px `--color-border-input-strong` (solid #737373 since Dec 3, was 30%) line along the bottom, hover `-strong-hover` (#8c8c8c); active (focused, typing or list open; Dec 3) `--color-border-input-focus` (#999999), so you can tell which field you are on; in the error state the boundary is the danger outline alone, and the icon and message still follow (rule 7.1); focus = the ring plus the #999999 line; disabled keeps a solid #262626 line (`--color-border-input-disabled`) (rule 9.14).
 
+### number-field · `NumberField`
+Use: Amounts and counts in a form (2-B, owner Dec 7 + Dec 8; no Figma component yet, built on the TextField shell). Follows the number rules: tabular figures (2.11); thousands separators when you leave the field, plain digits while you type (8.27); a true minus (8.25); the code or unit as `suffix` (8.26; `format="money"` shows the currency code); money shows the exact amount in the field and the compact amount under it from $10,000 ("$2.4M", 8.25). Start-aligned in the field; tables stay end-aligned (rule 14.22). ↑ / ↓ step by `step` (Shift: 10 steps). `min` / `max` give the normal field error ("Enter an amount of $0 or more"); your `error` wins.
+Props: `value` / `defaultValue` (number or null) / `onChange(number | null, event)`, `format` number|money, `currency`, `min`, `max`, `step`, `decimals`, `suffix`, and every TextField prop (`size`, `label`, `description`, `error`, `warning`, `readOnly`, `disabled`, `required`).
+
 ### mobile-number-field-organism · `PhoneField`
-Use: Phone numbers; supports country/region selection and international format. L full page, M compact.
+Use: Phone numbers; supports country/region selection and international format. L full page, M compact. `warning` and `readOnly` as every field (read-only: the country can't change and its caret goes).
 
 ### text-area-organism · `TextArea`
-Use: Multi-line text. L full page (grows 140→300px), M compact (100→260px); then scrolls internally. Width 140–400px.
+Use: Multi-line text. L full page (starts 140 tall), M compact (starts 100). Width 140–400px. Grows with the text up to `maxHeight`, then scrolls inside; it never grows without end (2-D, owner Dec 8). Set `maxHeight` per use: a page form larger (default 400 at L), a dialog or chat input smaller (default 160 at M). `maxLength` shows the count "n / max" at the end of the description line, only when there is a limit; past it the count turns red and the field shows "Shorten it to {max} characters" (the limit isn't enforced while typing, so pasted text can be shortened).
 
-### search-regular-organism · `Search`
-Use: Simple keyword/name search where the use case needs no AI (column filters, small lists). The default search is `SmartSearch`; which one is the screen's call by use case (Nov 20).
+### single-select-atom · `Select`
+Use: The closed dropdown field; part of `single-select-organism`. Use alone only for quiet toolbar / footer selectors (`variant="quiet"`) or XL view selectors.
 
-### smart-search-organism · `SmartSearch`
-Use: The default search (AI search): keywords or natural-language queries, where the system interprets intent instead of only matching names.
-Notes: Keep it visually distinct from column filters.
+### single-select-list-atom · `Select`, `Menu`
+Use: One option row in a single-select popup.
 
-### form-card-organism · `FormCard`
-Use: A surface that wraps a form: header (title, optional description, one optional action) → optional divider → body (fields) → optional footer (actions).
-Notes: Width and padding: rules 3.17, 3.2 (`inset-l`); `--radius-floating`, elevation 2 (rules 4.1, 4.2). The "a form on a page" wording vs a card built like a dialog is still open (rules §15). Height hugs content up to the viewport, then the body scrolls between pinned header and footer. Validation: rule 14.4: each error inline, focus on the first, one polite count ("3 fields need attention"); no summary list. Fields are required unless `required: false`; a required field shows the * marker after its label and the form shows "Fields marked * are required." at the top. Loading = field skeletons; submitting = primary spinner, the fields lock read-only and keep their normal look (no dimming; Dec 3, owner: the button's loader is the saving signal, as in Polaris, GOV.UK and USWDS). `primaryAction.label` names the action (rule 8.10: "Send for approval", "Create scenario"); there is no "Submit" default (2.0.7), it falls back to "Save".
+### single-select-list-molecule · `Select`, `Menu`
+Use: The option popup. Group headers only when the list mixes kinds or sources (Recent / Suggested / Results).
+Code: `Select`'s option list, and `Menu`: the same list as a command menu anchored to a trigger (rule 14.9; sizes and the 4 offset rule 3.8). Motion: the list opens with a 2 drop in 100 and fades out in 50 (rule 5.1). Items take an icon, shortcut, description, danger, disabled with a reason, a selected check, dividers, section titles and submenus. Pattern helpers such as SplitButton are built on it.
+
+### single-select-organism · `Select`
+Use: Choosing one option from a list. Empty, it shows nothing: no default placeholder (rule 8.46). `required` marks it (rule 14.4).
+Don't: 2–5 options that should all be visible — use `segmented-control-organism`; long lists the user needs to type into — use `signle-combobox-organism`.
+
+Field shell (2.0.7, final audit H1; also `MultiSelect`, `Combobox`, `DatePicker`): `label` shows above the field at m / l (prefix at xl, placeholder text on the quiet variant), `required` draws the *; `description`, an `error` message or a `warning` sits under it at m / l / xl, linked with `aria-describedby` (the quiet variant shows only an error message, with its icon: final check Nov 30); a console warning when there is no `label`, `aria-label` or `aria-labelledby`. The list's `aria-controls` is set only while open.
+Sizes and variant (3-D, owner Dec 8): `size` m | l | xl is the field height; `variant="quiet"` is the text-style trigger for toolbars and footers (M height, no box), which takes the open fill `--color-state-open-quiet` while its list is open, as menu triggers do; field Selects (M, L, XL) keep their brighter line instead. `size="s"` is a **deprecated alias** of `variant="quiet"` for one release (2.0.9; one console warning). Select picks a value and shows it; a menu button runs actions and its label never changes; both open the shared menu list. XL takes the same solid field line as M / L (decided Dec 3). `readOnly`: the quiet box, no caret, still focusable (2-A).
+
+### multiple-select-atom · `MultiSelect`
+Use: The closed multi-select field showing chips + "+N"; part of `multiple-select-organism`.
+
+### multiple-select-list-atom · `MultiSelect`
+Use: One checkable option row in a multi-select popup.
+
+### multiple-select-list-molecule · `MultiSelect`
+Use: The multi-select option popup.
+
+### multiple-select-organism · `MultiSelect`
+Use: Choosing several options.
+Notes: Editing happens in the popup (keyboard: rule 9.7). ✕ / Delete clears all, recoverable via an Undo toast. The tags stay inside the field; as many as fit (at most `maxTags`), then "+N" with the hidden names as its tooltip (3-F, Dec 8). The quiet variant shows "N selected".
+
+### signle-combobox-organism · `Combobox`
+Use: Single choice where the user types to filter the list.
+Notes: "No results" shows the headline with the query; suggestions only when real fallbacks exist. Popup sizes to content.
+
+### multiple-combobox-organism
+Use: Several choices with type-to-filter.
+Notes: While searching the field shows the query, not the selection; clearing the query keeps selections; selected items are grouped on top on open and don't jump while open.
 
 ### checkbox-atom · `Checkbox`
 Use: Bare checkbox inside tables, list rows and cards; supports indeterminate for parent rows.
 
-### checkbox-molecule · `Checkbox`
-Use: Labelled checkbox in forms — selecting any number of items.
+### checkbox-molecule · `Checkbox`, `CheckboxGroup`
+Use: Labelled checkbox in forms — selecting any number of items. A single checkbox can carry its own `error` (the message under the box in Body/M, with the icon; the box takes the danger edge).
 Don't: An immediate on/off setting — use `switch-molecule`.
+Group (3-A, owner Dec 8): `CheckboxGroup` is a fieldset: `label` (the field label, 3-J), * when `required`, `description` = the hint under it in Body/M (the field description style); an `error` replaces the hint in place (icon + text) and the boxes take the danger edge. `options` or `<Checkbox value>` children; `value` is an array.
 
 ### radio-button-atom · `Radio`
 Use: Bare radio inside list rows (e.g. single-select filter categories).
 
-### radio-button-molecule · `Radio`
+### radio-button-molecule · `Radio`, `RadioGroup`
 Use: Labelled exclusive choice among a few options in a form.
+Group (3-J / 3-A, owner Dec 8): `RadioGroup`'s `label` is visible (a fieldset legend, the field label look; it was only the accessible name), with `description`, `error` and `required` as `CheckboxGroup`; the circles take the danger edge in error. A group a visible heading already names passes `aria-label` instead.
 
 ### switch-atom · `Switch`
 Use: Bare toggle inside cards/rows (e.g. map layer cards).
@@ -157,48 +196,7 @@ Use: The slider thumb; building block only.
 Use: Default = one thumb, zero is the floor, fill length = magnitude. Range = two thumbs, choosing an interval. Centered = zero in the middle, fill left for negative, right for positive.
 
 ### slider-organism · `Slider`
-Use: A slider as a form field, with title, value and hint; put the right `slider-molecule` type in its slot.
-
-## Selection
-
-The `-atom` sets are the closed field and list rows; `-list-molecule` is the popup list; place the organisms. Size by surface: rule 14.3. Time Picker and Filter are documented compositions with no component set.
-
-### single-select-atom · `Select`
-Use: The closed dropdown field; part of `single-select-organism`. Use alone only for S toolbar/footer selectors or XL view selectors.
-
-### single-select-list-atom · `Select`, `Menu`
-Use: One option row in a single-select popup.
-
-### single-select-list-molecule · `Select`, `Menu`
-Use: The option popup. Group headers only when the list mixes kinds or sources (Recent / Suggested / Results).
-Code: `Select`'s option list, and `Menu`: the same list as a command menu anchored to a trigger (rule 14.9; sizes and the 4 offset rule 3.8). Motion: the list opens with a 2 drop in 100 and fades out in 50 (rule 5.1). Items take an icon, shortcut, description, danger, disabled with a reason, a selected check, dividers, section titles and submenus. Pattern helpers such as SplitButton are built on it.
-
-### single-select-organism · `Select`
-Use: Choosing one option from a list. Empty, it shows nothing: no default placeholder (rule 8.46). `required` marks it (rule 14.4).
-Don't: 2–5 options that should all be visible — use `segmented-control-organism`; long lists the user needs to type into — use `signle-combobox-organism`.
-
-Field shell (2.0.7, final audit H1; also `MultiSelect`, `Combobox`, `DatePicker`): `label` shows above the field at m / l (prefix at xl, placeholder text at s), `required` draws the *; `description` or an `error` string sits under it at m / l / xl, linked with `aria-describedby` (at s only an `error` string, with its icon: final check Nov 30); a console warning when there is no `label`, `aria-label` or `aria-labelledby`. The list's `aria-controls` is set only while open.
-
-### multiple-select-atom · `MultiSelect`
-Use: The closed multi-select field showing chips + "+N"; part of `multiple-select-organism`.
-
-### multiple-select-list-atom · `MultiSelect`
-Use: One checkable option row in a multi-select popup.
-
-### multiple-select-list-molecule · `MultiSelect`
-Use: The multi-select option popup.
-
-### multiple-select-organism · `MultiSelect`
-Use: Choosing several options.
-Notes: Editing happens in the popup (keyboard: rule 9.7). ✕ / Delete clears all, recoverable via an Undo toast.
-
-### signle-combobox-organism · `Combobox`
-Use: Single choice where the user types to filter the list.
-Notes: "No results" shows the headline with the query; suggestions only when real fallbacks exist. Popup sizes to content.
-
-### multiple-combobox-organism
-Use: Several choices with type-to-filter.
-Notes: While searching the field shows the query, not the selection; clearing the query keeps selections; selected items are grouped on top on open and don't jump while open.
+Use: A slider as a form field, with title, value and hint; put the right `slider-molecule` type in its slot. The title is the control label (Label/M/medium, 14, `--color-text-label`; was 16 in text softer, 3-J, Dec 8).
 
 ### segmented-control-atom
 Use: One segment; building block.
@@ -235,6 +233,18 @@ Use: One day cell in the calendar.
 ### date-picker-molecule · `Calendar`, `DatePicker`
 Use: Single date: clicking a day commits and closes, no Apply. Range: two clicks, then Apply. The field is typeable and stays in sync with the grid; the header opens a month/year view.
 Notes: `Calendar` month/year title: rule 2.4. `fill` takes the full card width (Command calendar): date cells keep 32 and spread.
+
+## Search
+
+Its own group (owner Dec 8): `Search` and `SmartSearch`.
+
+### search-regular-organism · `Search`
+Use: Simple keyword/name search where the use case needs no AI (column filters, small lists). The default search is `SmartSearch`; which one is the screen's call by use case (Nov 20).
+Scope filter (2-E, owner Dec 8): `scope` puts a type / scope filter at the start of the field (global search: only "Assets"), drawn as the kit's removable `Chip`; its ✕, Delete on the chip or Backspace in the empty field call `onScopeRemove`. Part of Search, not its own component.
+
+### smart-search-organism · `SmartSearch`
+Use: The default search (AI search): keywords or natural-language queries, where the system interprets intent instead of only matching names.
+Notes: Keep it visually distinct from column filters.
 
 ## Navigation
 
@@ -349,7 +359,7 @@ Use: A person or Cooper anywhere in the UI (header user menu, cards, comments).
 Use: Live multiplayer cursor with name label; one stable colour per user (rule 10.1). Real positions (`positions`, or `x` / `y`) follow each update in 100 ms; `simulate` (made-up movement) glides 1.4 s, for demos only (rule 5.1).
 
 ### content-card-organism · `ContentCard`
-Use: Every content card (content, selectable, settings, link, media; rule 14.8); vary it with props. M in primary areas, dashboards and full-width lists; S nested in drawers, side panels, popovers and dense lists. Short info beside the title ("9d left", a count, a date) goes in `meta`, not the description (rule 14.17).
+Use: Every content card (content, selectable, settings, link, media; rule 14.8); vary it with props. A form is a title and fields on a ContentCard, sign-in too (FormCard retired, 2-F, Dec 8): `title`, the fields in `bottom`, the actions after them (Cancel tertiary, the primary last; rule 14.2). A slot's children can shrink (`min-width:0`), so a form column never grows past the card (Dec 8). M in primary areas, dashboards and full-width lists; S nested in drawers, side panels, popovers and dense lists. Short info beside the title ("9d left", a count, a date) goes in `meta`, not the description (rule 14.17).
 
 ### stat-card-organism · `StatCard`
 Use: One key metric: title + value + optional trend or badge; `compare` for from → to. Size M by default (Nov 25) and the only size on dashboards and in the widget builder, there with the description inline; `size="s"` for dense page layouts (rule 2.6). Read-only: no hover, focus, selected or disabled; only a loading skeleton. Type: rules 2.4, 2.6.

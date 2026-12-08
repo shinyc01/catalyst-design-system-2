@@ -129,7 +129,7 @@ const finalOf = n => { const seen = new Set(); while (depMap.has(n) && !seen.has
 // an old name whose target is itself deprecated in place has no replacement to point at (TD-10, Dec 1)
 const deprecated = [...depPairs.map(([a, b]) => (inPlaceDep.has(finalOf(b)) ? `${a} (deprecated, no replacement; removed in 3.0)` : `${a} → ${finalOf(b)}`)), ...[...inPlaceDep].map(([a, why]) => `${a} (${why})`), ...depClasses];
 writeFileSync(join(root, 'dist/tokens.txt'), [
-  '# CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass), the run-time properties the kit sets from JS (--float-top, --float-bottom, --chat-bottom-h) and the --ifs-form-card-max-h override hook are not listed (rule 11.6).',
+  '# CSS custom properties (Dark mode). Names: every token starts with a type word from one list (rule 11.6): color, space, size, radius, border-width, font, motion, z-index, blur, elevation, layout, shadow, focus; primitives palette. Local helpers (--slot-*, --span-*, --panel-cols, --cooper-compact-*, --map-glass), the run-time properties the kit sets from JS (--float-top, --float-bottom, --chat-bottom-h) are not listed (rule 11.6).',
   '# Spacing scale: --space-100 = 4px, 200 = 8px, 400 = 16px, 600 = 24px. Components use colour roles only (--color-*), never --palette-*.',
   ...tokens, '', '# Text-style classes (Figma text styles) and effect classes', ...classes, '',
   '# Deprecated names (still work until 3.0; use the name after the arrow)', ...deprecated, ''].join('\n'));

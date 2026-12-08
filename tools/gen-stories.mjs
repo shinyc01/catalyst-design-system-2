@@ -11,7 +11,7 @@ const FILE = 'https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-Sys
 // Sections whose figma string contains "[patterns]" point at the IFS Design System Patterns file instead.
 const PATTERNS_FILE = 'https://www.figma.com/design/KmmVU2D0kqWr0dC1xXNzWw/IFS-Design-System-Patterns?node-id=';
 const FAMILY = {
-  button: 'Action', extras: 'Action & Input Extras', forms: 'Inputs & Forms', selection: 'Selection', navigation: 'Navigation',
+  button: 'Action', extras: 'Action & Input Extras', forms: 'Inputs' /* owner Dec 8: "Inputs" (was Inputs & Forms) */, selection: 'Selection', navigation: 'Navigation',
   surfaces: 'Surfaces & Feedback', states: 'Content States & Cooper', data: 'Data Display', activity: 'Activity & Collaboration',
   charts: 'Data Visualisation', canvas: 'Map & Canvas', layout: 'Layout',
 };

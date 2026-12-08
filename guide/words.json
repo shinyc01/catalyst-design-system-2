@@ -620,7 +620,7 @@
     },
     {
       "use": "Save",
-      "for": "keeping edits; the FormCard fallback label",
+      "for": "keeping edits",
       "avoid": [
         "Submit",
         "Apply (for forms)",
