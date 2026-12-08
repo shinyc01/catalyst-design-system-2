@@ -162,7 +162,8 @@ function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition,
       {opts.length === 0 && empty}
       {opts.map((o, i) => {
         if (o.divider) return <div key={`d${i}`} role="separator" className="ifs-select__divider" />;
-        if (o.title != null) return <div key={`t${i}`} role="presentation" className="ifs-select__list-title">{o.title}</div>;
+        if (o.title != null) return <div key={`t${i}`} role="presentation" className="ifs-select__list-title">{o.title}
+          {o.counter != null && IFS.Counter && <IFS.Counter className="ifs-select__list-count">{o.counter}</IFS.Counter>}</div>;
         const sel = !o.action && isSelected(o);
         return (
           <div key={o.action ? `a${i}` : String(o.value)} id={`${id}-${i}`} data-index={i} role="option" aria-selected={o.action ? undefined : sel} aria-disabled={o.disabled || undefined}
@@ -252,23 +253,69 @@ function scrollActive(listRef, active) {
   }, [active]);
 }
 
+// The multi-select list (SC-16, owner Dec 8): with picks in `snap`, "Selected" (with the live count) and the picked options first, then the
+// rest under listTitle (or after a divider), keeping the options' own groups; `q` filters (searchable), dropping groups left empty. 3-E titles + dividers.
+function msList(base, snap, q, { selectedTitle, listTitle, count, filter }) {
+  const isItem = o => !o.divider && o.title == null && !o.action;
+  const keep = o => !q || (isItem(o) && filter(o, q));
+  const picked = base.filter(o => isItem(o) && snap.includes(o.value) && keep(o));
+  const raw = base.filter(o => !(isItem(o) && snap.includes(o.value)) && (o.title != null ? true : o.divider ? !q : o.action ? !q : keep(o)));
+  let rest = [];
+  raw.forEach((o, i) => { // a group title stays only while its group still has a row
+    if (o.title != null) { let j = i + 1, has = false; while (j < raw.length && raw[j].title == null) { if (!raw[j].divider) { has = true; break; } j++; } if (!has) return; }
+    rest.push(o);
+  });
+  while (rest.length && rest[0].divider) rest = rest.slice(1);
+  const out = [];
+  if (picked.length) out.push({ title: selectedTitle, counter: count, disabled: true }, ...picked);
+  if (rest.length) {
+    if (rest[0].title == null && listTitle) out.push({ title: listTitle, disabled: true });
+    else if (rest[0].title == null && picked.length) out.push({ divider: true, disabled: true });
+    out.push(...rest);
+  }
+  return groupDividers(out);
+}
+
 // Base for Select and MultiSelect.
 function SelectBase({ multi, options = [], value, defaultValue, onChange, open, defaultOpen = false, onOpenChange,
   size: sizeProp = 'm', variant, label, placeholder, iconLeft, clearable = true, loading, error, warning, disabled, readOnly, required, maxTags = 5,
   listPosition = 'down', listTitle, listSize = 's', optionsLoading, state, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy,
+  searchable = false, selectedTitle = 'Selected', resultsTitle = 'Results', emptyTitle, filter = (o, q) => String(o.label).toLowerCase().includes(q.toLowerCase()),
   onFocus, onBlur, ...rest }) {
   const { quiet, sz: size } = useQuiet(sizeProp, variant, multi ? 'MultiSelect' : 'Select');
-  const [kbd, setKbd] = useState(false); // keyboard focus on the field: shows the value / "+N" / "N selected" tooltip (SC-1, SC-7, SC-8)
-  const opts = useMemo(() => groupDividers(options.map(norm)), [options]);
+  const search = multi && searchable;
+  if (search && listTitle === undefined) listTitle = 'Suggested'; // Figma multiple combobox: Selected, then Suggested
+  const [kbdState, setKbd] = useState(false); // keyboard focus on the field: shows the value / "+N" / "N selected" tooltip (SC-1, SC-7, SC-8)
+  const [kbdInput, kbdOnFocus, kbdOnBlur] = useKbdFocus(onFocus, onBlur); // searchable: the input takes focus (rule 7.3 ring on keyboard only)
+  const kbd = search ? kbdInput : kbdState;
+  const [query, setQuery] = useState(null); // searchable: null / '' = not typing, the tags show
+  const q = search && query ? query : '';
   const [val, setVal] = useControlled(value, defaultValue !== undefined ? defaultValue : (multi ? [] : null), onChange);
   const values = multi ? (val || []) : (val == null ? [] : [val]);
+  // Selected on top (SC-16, owner Dec 8): a multi-select list opens with the picked options first, under "Selected" with the count, then the rest.
+  // The order is a snapshot taken on open, so nothing moves while the list is open; it re-sorts on the next open.
+  const snapRef = useRef(values);
+  const opts = useMemo(() => multi ? msList(options.map(norm), snapRef.current, q, { selectedTitle, listTitle: q ? resultsTitle : listTitle, count: values.length, filter })
+    : groupDividers(options.map(norm)), [options, multi, q, values.length, snapRef.current, listTitle, resultsTitle, selectedTitle]);
+  const grouped = multi && opts.length > 0 && opts[0].title === selectedTitle && opts[0].counter != null;
   const isSelected = o => !o.divider && o.title == null && values.includes(o.value);
   const listId = useUid('ifs-select-list');
-  const rootRef = useRef(null), trigRef = useRef(null), listRef = useRef(null), floatRef = useRef(null);
+  const rootRef = useRef(null), trigRef = useRef(null), listRef = useRef(null), floatRef = useRef(null), inputRef = useRef(null);
   const dd = useDropdown({ open, defaultOpen, onOpenChange, disabled: disabled || readOnly, opts,
-    firstIndex: () => { const i = opts.findIndex(o => !o.action && isSelected(o) && !o.disabled); return i >= 0 ? i : opts.findIndex(o => !o.disabled); } });
-  useOutside(dd.isOpen, [rootRef, floatRef], () => dd.setOpen(false));
+    firstIndex: () => {
+      const list = multi ? msList(options.map(norm), values, q, { selectedTitle, listTitle: q ? resultsTitle : listTitle, count: values.length, filter }) : opts;
+      const i = list.findIndex(o => !o.action && isSelected(o) && !o.disabled); return i >= 0 ? i : list.findIndex(o => !o.disabled); } });
+  if (!dd.isOpen) snapRef.current = values; // the next open takes this order
+  const closeList = () => { dd.setOpen(false); if (search) setQuery(null); };
+  useOutside(dd.isOpen, [rootRef, floatRef], closeList);
   scrollActive(listRef, dd.active);
+  // SC-17 + SC-12: a searchable list says its result count once typing pauses
+  const nResults = search && q ? opts.filter(o => !o.divider && o.title == null && !o.action).length : null;
+  useEffect(() => {
+    if (!q || !nResults) return undefined;
+    const t = setTimeout(() => IFS.announce && IFS.announce(IFS.format.plural(nResults, { one: '# result', other: '# results' })), 500);
+    return () => clearTimeout(t);
+  }, [q, nResults]);
 
   // SC-10 (4.1.2, 4.1.3): a multi-select announces its count after each toggle ("3 selected"), once the toggling pauses
   const countTimer = useRef();
@@ -286,6 +333,22 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
     if (multi && prev.length >= 2 && IFS.toast) IFS.toast({ title: IFS.format.plural(prev.length, { one: '# value cleared', other: '# values cleared' }),
       secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setVal(prev) } });
   };
+  // Backspace in an empty search removes the last pick only, with the same Undo snackbar (SC-9)
+  const removeLast = () => {
+    const prev = values;
+    setVal(values.slice(0, -1)); sayCount(values.length - 1);
+    if (IFS.toast) IFS.toast({ title: IFS.format.plural(1, { one: '# value cleared', other: '# values cleared' }),
+      secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setVal(prev) } });
+  };
+  const onSearchKeyDown = e => {
+    if (disabled || readOnly) return;
+    const k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); if (!dd.isOpen) dd.open(); else dd.setActive(dd.move(dd.active, k === 'ArrowDown' ? 1 : -1)); }
+    else if ((k === 'Enter' || (k === ' ' && dd.active >= 0)) && dd.isOpen) { e.preventDefault(); if (dd.active >= 0 && opts[dd.active]) pick(opts[dd.active]); }
+    else if (k === 'Escape' && dd.isOpen) { e.preventDefault(); e.stopPropagation(); dd.setOpen(false); }
+    else if (k === 'Tab') closeList();
+    else if (k === 'Backspace' && !query && values.length && clearable) { e.preventDefault(); removeLast(); }
+  };
   const onKeyDown = e => {
     if (disabled || readOnly) return;
     const k = e.key;
@@ -297,7 +360,9 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
     else if ((k === 'Backspace' || k === 'Delete') && clearable && values.length) { e.preventDefault(); clear(); }
   };
 
-  const selOpts = opts.filter(o => !o.action && !o.divider && isSelected(o));
+  const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: multi ? 'MultiSelect' : 'Select',
+    focus: () => (search ? inputRef.current : trigRef.current) && (search ? inputRef.current : trigRef.current).focus() });
+  const selOpts = options.map(norm).filter(o => !o.action && !o.divider && isSelected(o)); // tags in option order, as before
   const filled = selOpts.length > 0;
   let content = null;
   const countRef = useRef(null);
@@ -309,26 +374,40 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   else if (filled && multi)
     content = <Tags items={selOpts} max={maxTags} active={tipOn} />;
   else if (filled) content = selOpts[0].label;
+  const searchInput = search ? (
+    <span className="ifs-select__search">
+      {!q && content /* SC-15: while typing the query replaces the tags; an empty query brings them back (the picks stay) */}
+      <input ref={inputRef} className="ifs-select__input" value={query || ''} placeholder={filled ? undefined : placeholder} disabled={disabled} readOnly={readOnly}
+        autoComplete="off" spellCheck={false} role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined}
+        {...fld.aria} aria-required={required || undefined} aria-invalid={error ? true : undefined} aria-readonly={readOnly || undefined}
+        aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
+        onChange={e => { setQuery(e.target.value); if (!dd.isOpen) dd.setOpen(true); dd.setActive(-1); }}
+        onKeyDown={onSearchKeyDown} onFocus={kbdOnFocus} onBlur={kbdOnBlur} {...rest} />
+    </span>) : null;
   const valueEl = () => trigRef.current && trigRef.current.querySelector('.ifs-select__value');
 
-  const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: multi ? 'MultiSelect' : 'Select', focus: () => trigRef.current && trigRef.current.focus() });
   return fld.wrap(
-    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, fld.rootClass)} style={fld.rootStyle}>
+    <div ref={rootRef} id={id} className={cx('ifs-select', `ifs-select--${size}`, search && 'ifs-combobox', search && 'ifs-select--searchable', search && kbd && 'ifs-select--kbd', fld.rootClass)} style={fld.rootStyle}>
       <Trigger size={size} label={label} placeholder={placeholder /* rule 8.46: empty shows nothing; the label says what to pick */}
         filled={filled} iconLeft={iconLeft} isOpen={dd.isOpen} loading={loading} error={error} disabled={disabled} readOnly={readOnly} required={required}
-        clearable={clearable && !readOnly} onClear={clear} state={state} triggerRef={trigRef}
-        role="combobox" aria-haspopup="listbox" aria-expanded={dd.isOpen} aria-controls={dd.isOpen ? listId : undefined} aria-invalid={error ? true : undefined} aria-required={required || undefined} aria-readonly={readOnly || undefined}
-        {...fld.aria} aria-activedescendant={dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined}
-        flag={!multi && filled ? selOpts[0].flag : undefined}
-        onFocus={e => { setKbd(!!(e.currentTarget.matches && e.currentTarget.matches(':focus-visible'))); onFocus && onFocus(e); }}
-        onBlur={e => { setKbd(false); onBlur && onBlur(e); }}
-        onClick={() => { if (!disabled && !readOnly) dd.isOpen ? dd.setOpen(false) : dd.open(); }} onKeyDown={onKeyDown} {...rest}>
+        clearable={clearable && !readOnly} onClear={() => { if (search && q) { setQuery(''); dd.setActive(-1); } else { clear(); if (search) setQuery(null); } if (search && inputRef.current) inputRef.current.focus(); } /* SC-15: ✕ clears a typed query first, the picks stay */} state={state} triggerRef={trigRef}
+        input={searchInput} showClear={search && !!q}
+        {...(search ? {
+          onClick: () => { if (!disabled && !readOnly) { inputRef.current && inputRef.current.focus(); if (!dd.isOpen) dd.open(); } } // owner Dec 8: opens on click or tap, never on Tab
+        } : {
+          role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': dd.isOpen, 'aria-controls': dd.isOpen ? listId : undefined, 'aria-invalid': error ? true : undefined,
+          'aria-required': required || undefined, 'aria-readonly': readOnly || undefined, ...fld.aria, 'aria-activedescendant': dd.isOpen && dd.active >= 0 ? `${listId}-${dd.active}` : undefined,
+          onFocus: e => { setKbd(!!(e.currentTarget.matches && e.currentTarget.matches(':focus-visible'))); onFocus && onFocus(e); },
+          onBlur: e => { setKbd(false); onBlur && onBlur(e); },
+          onClick: () => { if (!disabled && !readOnly) dd.isOpen ? dd.setOpen(false) : dd.open(); }, onKeyDown, ...rest })}
+        flag={!multi && filled ? selOpts[0].flag : undefined}>
         {content}
       </Trigger>
       {!multi && filled && IFS.Tooltip && <IFS.Tooltip anchor={trigRef} active={tipOn} content={selOpts[0].label} when={() => IFS.isTruncated(valueEl())} />}
       {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} flip /* SC-3: opens above when there is no room below */>
         <OptionList id={listId} opts={opts} isSelected={isSelected} active={dd.active} onPick={pick} multi={multi}
-          listPosition={listPosition} listSize={listSize} listTitle={listTitle} listRef={listRef} loadingRows={optionsLoading} />
+          listPosition={listPosition} listSize={listSize} listTitle={grouped || multi ? null : listTitle /* multi: msList places the titles */} listRef={listRef} loadingRows={optionsLoading}
+          empty={search && q ? <div className="ifs-select__empty-state" role="status"><div className="ifs-select__empty-title">{emptyTitle || `No results for “${q}”`}</div></div> : null} />
       </Floating>}
     </div>
   );
@@ -350,6 +429,13 @@ function Select(props) { return <SelectBase {...props} multi={false} />; }
 // Figma: multiple-select-organism (3273:33904) = multiple-select-atom (3200:7897) + multiple-select-list-molecule (3273:33695)
 // Same props as Select; value is an array. 3-F (owner Dec 8): the tags stay inside the field; as many as fit (at most maxTags, default 5), then "+N"
 // with the hidden names as its tooltip. The quiet variant shows "N selected". List stays open while picking.
+// Selected on top (2.0.11, SC-16, owner Dec 8): the list opens with the picks first under "Selected" with the count (selectedTitle), then the rest
+// (under listTitle, or after a divider; the options' own groups kept); the order is a snapshot on open, nothing moves while it is open.
+// searchable (2.0.11, Figma multiple-combobox-organism 3375:17604, SC-14 to SC-17; owner Dec 8): a search input in the field. The tags show
+// until you type; the query replaces them while typing and an empty query brings them back (the picks stay); ✕ clears the query first.
+// The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (rule 14.26); Space or Enter toggles the active option and the list
+// stays open; Backspace in an empty search removes the last pick (Undo snackbar); the result and picked counts are announced.
+// listTitle defaults to "Suggested", resultsTitle "Results" while typing, emptyTitle, filter(option, query).
 function MultiSelect(props) { return <SelectBase {...props} multi={true} />; }
 
 // Figma: signle-combobox-organism (3375:5415). Type to filter.
