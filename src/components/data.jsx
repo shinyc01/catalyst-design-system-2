@@ -157,7 +157,8 @@ function ReadinessStatus({ type = 'done', children, end: endIn, right, indicator
 // Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
 // badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
 // compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
-// without `from` only the `to` column shows). The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
+// without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
+// arrow as "to". The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
 // Dashboards (Nov 25): one variant, size="m" descriptionPosition="inline" — its height comes from its content (--space-inset all round,
 // title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.
 // Row of stat cards (B7, owner Dec 9; Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with `cards` = [StatCard props] draws the row:
@@ -182,7 +183,7 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
           {loading ? <span className="ifs-skeleton-bar ifs-sk" style={{ flex: 1, height: 'var(--size-14)' }} /> : <span className="ifs-stat-card__title">{title}</span>}
           {trend != null && (
             <span className={IFS.cx('ifs-stat-card__trend', trendDirection === 'down' && 'ifs-stat-card__trend--down')}>
-              <IFS.Icon name="arrow-caret-up-filled" size={12} />{trend}
+              <IFS.Icon name="arrow-caret-up-filled" size={12} /><span className="ifs-sr-only">{trendDirection === 'down' ? 'Down ' : 'Up '}</span>{trend}
             </span>
           )}
           {badge && !loading && <Badge color="red" size="s" {...badge} />}
@@ -199,7 +200,7 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
                 {compare.fromLabel && <span className="ifs-stat-card__cap">{compare.fromLabel}</span>}
                 <span className="ifs-stat-card__value">{compare.from}</span>
               </span>
-              <span className="ifs-stat-card__arrow"><IFS.Icon name="arrow-right" size={12} /></span>
+              <span className="ifs-stat-card__arrow"><IFS.Icon name="arrow-right" size={12} /><span className="ifs-sr-only"> to </span></span>
             </>}
             <span className="ifs-stat-card__col">
               {compare.toLabel && <span className="ifs-stat-card__cap">{compare.toLabel}</span>}
@@ -236,18 +237,60 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
 // href → the card opens that page. 5-C (owner Dec 9): with onClick / href and buttons, slots or a control (or any href), the card uses the
 // stretched-target pattern (as NodeCard, FileCard, NotificationCard): one real button / link on the title stretched over the card, the other
 // buttons beside it as their own tab stops; no button inside a button. No visual change.
+// Title (CD-3, rule 2.12): a string title stays on one line with "…"; when it is cut, the kit Tooltip shows the full title on hover and on
+// keyboard focus (the card's open button, the card, or the cut title itself, which then becomes focusable). A node title keeps its own layout.
+// Control (CD-1): a checkbox, radio or switch passed as `control` with no label of its own is named by the card title (aria-labelledby).
+// Move (CD-4): draggable makes the card a real drag source (HTML5 drag; onDragStart / onDragEnd), with the drag look while it is dragged, and
+// a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
+// (onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
+// rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
+let ccUid = 0;
 function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction,
-  selected, cooper, loading, state, onClick, href, className, ...rest }) {
+  selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest }) {
+  const ref = React.useRef(null);
+  const textRef = React.useRef(null);
+  const titleId = React.useMemo(() => `ifs-content-card-title-${++ccUid}`, []);
   const bsize = size === 's' ? 's' : 'm';
+  const movable = !!draggable && !loading;
+  const plain = typeof title === 'string' || typeof title === 'number' ? String(title) : null;
   const hasMain = loading || title != null || description != null || avatar || control || iconLeft || iconRight || iconButton;
-  const stretch = !loading && title != null && (href || (onClick && (tertiaryAction || primaryAction || iconButton || control || top || bottom)));
+  const stretch = !loading && title != null && (href || (onClick && (movable || tertiaryAction || primaryAction || iconButton || control || top || bottom)));
   const pressed = onClick && !href && selected != null ? !!selected : undefined;
-  const titleNode = !stretch ? title : href
-    ? <a className="ifs-content-card__open" href={href} onClick={onClick}>{title}</a>
-    : <button type="button" className="ifs-content-card__open" aria-pressed={pressed} onClick={onClick}>{title}</button>;
+  const mv = IFS.useCardMove(ref, { enabled: movable, title, onMove, onMoveEnd, fallback: 'Card', who: 'ContentCard' });
+  const [dragging, setDragging] = React.useState(false);
+  const [cut, setCut] = React.useState(false);
+  const [tipOn, setTipOn] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = textRef.current; if (!el) { setCut(false); return undefined; }
+    const check = () => setCut(IFS.isTruncated(el));
+    check();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    ro && ro.observe(el);
+    return () => ro && ro.disconnect();
+  }, [plain]);
+  const rootFocusable = movable || (!stretch && onClick);
+  const text = plain != null && !loading
+    ? <span ref={textRef} className="ifs-content-card__title-text t-truncate" tabIndex={cut && !stretch && !rootFocusable ? 0 : undefined}>{title}</span>
+    : title;
+  const titleNode = !stretch ? text : href
+    ? <a className="ifs-content-card__open" href={href} onClick={onClick}>{text}</a>
+    : <button type="button" className="ifs-content-card__open" aria-pressed={pressed} onClick={onClick}>{text}</button>;
+  const titleSpan = <span id={titleId} className="ifs-content-card__title">{titleNode}</span>;
+  const named = React.isValidElement(control) && title != null && control.props.children == null && !control.props['aria-label'] && !control.props['aria-labelledby'];
+  const controlNode = named ? React.cloneElement(control, { 'aria-labelledby': titleId }) : control;
+  const moveProps = movable ? {
+    tabIndex: 0, role: 'group', 'aria-label': `${plain != null ? plain : 'Card'}, card. Space to move.`, onKeyDown: mv.onKeyDown,
+    draggable: true,
+    onDragStart: e => { setDragging(true); onDragStart && onDragStart(e); },
+    onDragEnd: e => { setDragging(false); onDragEnd && onDragEnd(e); },
+  } : { draggable, onDragStart, onDragEnd };
+  const focusTip = e => { const t = e.target; setTipOn(t.matches(':focus-visible') && (t === ref.current || t === textRef.current || t.classList.contains('ifs-content-card__open'))); onFocus && onFocus(e); };
+  const blurTip = e => { setTipOn(false); onBlur && onBlur(e); };
   return (
-    <div {...(stretch ? {} : dataClickable(onClick, { 'aria-pressed': pressed }))} data-state={state} aria-busy={loading || undefined}
-      className={IFS.cx('ifs-content-card', `ifs-content-card--${size}`, stretch && 'ifs-content-card--stretched', selected && 'ifs-content-card--selected', cooper && 'ifs-content-card--cooper', loading && 'ifs-content-card--loading ifs-sk', className)} {...rest}>
+    <div ref={ref} {...(stretch ? {} : dataClickable(onClick, { 'aria-pressed': pressed }))} {...moveProps} data-state={state} aria-busy={loading || undefined}
+      className={IFS.cx('ifs-content-card', `ifs-content-card--${size}`, stretch && 'ifs-content-card--stretched', selected && 'ifs-content-card--selected', cooper && 'ifs-content-card--cooper', loading && 'ifs-content-card--loading ifs-sk',
+        movable && 'ifs-content-card--movable', (dragging || mv.picked) && 'is-dragging', className)}
+      style={mv.style ? { ...style, ...mv.style } : style} onFocus={focusTip} onBlur={blurTip} {...rest}>
       {top && <div className="ifs-content-card__slot">{top}</div>}
       {hasMain && <div className="ifs-content-card__main">
         {avatar && !loading && <Avatar size="l" {...avatar} />}
@@ -258,10 +301,10 @@ function ContentCard({ size = 'm', title, description, meta, avatar, control, ic
           </> : <>
             <div className="ifs-content-card__head">
               {iconLeft
-                ? <span className="ifs-content-card__lead"><IFS.Icon name={iconLeft} size={16} /><span className="ifs-content-card__title">{titleNode}</span></span>
-                : <span className="ifs-content-card__title">{titleNode}</span>}
+                ? <span className="ifs-content-card__lead"><IFS.Icon name={iconLeft} size={16} />{titleSpan}</span>
+                : titleSpan}
               {meta != null && <span className="ifs-content-card__meta">{meta}</span>}
-              {control}
+              {controlNode}
               {iconRight && <IFS.Icon name={iconRight} size={16} />}
               {iconButton && IFS.IconButton && <IFS.IconButton type="ghost" size="s" {...iconButton} onClick={e => { e.stopPropagation(); iconButton.onClick && iconButton.onClick(e); }} />}
             </div>
@@ -269,6 +312,7 @@ function ContentCard({ size = 'm', title, description, meta, avatar, control, ic
           </>}
         </div>
       </div>}
+      {cut && plain != null && IFS.Tooltip && <IFS.Tooltip anchor={textRef} content={plain} active={tipOn} when={IFS.isTruncated} />}
       {bottom && <div className="ifs-content-card__slot">{bottom}</div>}
       {(tertiaryAction || primaryAction) && (
         <div className="ifs-content-card__buttons">

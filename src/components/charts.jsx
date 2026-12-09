@@ -321,13 +321,14 @@ function DataVizHeader({ title, subtitle, state, segments, segmentValue, default
 // Every step is announced (IFS.announce, rule 9.19). Until a dashboard places it, a step shows as a --size-24 nudge.
 const MOVE_THRESHOLD = 4; // px: the pointer travel before a press becomes a drag (item 9)
 const MOVE_SKIP = 'button, a, input, select, textarea, [role=radio], [role=menu], [role=menuitem], [role=switch], [tabindex]:not(.ifs-dv-card)';
-function useCardMove(ref, { enabled, title, onMove, onMoveEnd, onDragEnd }) {
+// Shared as IFS.useCardMove (CD-4: ContentCard's keyboard move); fallback / who name the card kind in the fallback name and the warning.
+function useCardMove(ref, { enabled, title, onMove, onMoveEnd, onDragEnd, fallback = 'Chart', who = 'DataVizCard' }) {
   const [picked, setPicked] = React.useState(false);
   const [off, setOff] = React.useState([0, 0]);
   const offRef = React.useRef(off); offRef.current = off;
-  const name = typeof title === 'string' ? title : 'Chart';
+  const name = typeof title === 'string' ? title : fallback;
   // rule 9.23: never "Chart" as a name; the move announcements need a string title (audit Nov 30)
-  React.useEffect(() => { if (enabled && typeof title !== 'string') warnOnce('move-title', 'IFS.DataVizCard: a movable card needs a string title; the move announcements fall back to "Chart" (rule 9.23)'); }, [enabled, typeof title]);
+  React.useEffect(() => { if (enabled && typeof title !== 'string') warnOnce(`move-title-${who}`, `IFS.${who}: a movable card needs a string title; the move announcements fall back to "${fallback}" (rule 9.23)`); }, [enabled, typeof title]);
   const say = t => IFS.announce && IFS.announce(t);
   const pick = () => { if (!ref.current) return; setPicked(true); setOff([0, 0]); ref.current.focus({ preventScroll: true });
     say(`Picked up ${name}. Use the arrow keys to move it, Space to drop, Esc to cancel.`); };
@@ -1847,7 +1848,7 @@ function EvidenceStrength({ value = 0, thresholds = [70, 90], min = 50, title = 
 Object.assign(IFS, {
   DataVizBar, DataVizGroupedBar, DataVizLine, DataVizIndicator, ValueLabel, LegendSwatch, Legend, DataVizHeader, DataVizCard, DataVizTooltip,
   ColumnChart, HistogramChart, BarChart, GroupedColumnChart, StackedColumnChart, LineChart, AreaChart, PieChart, DonutChart, ScatterChart, BubbleChart,
-  GaugeChart, WaterfallChart, FunnelChart, HeatmapChart, ProgressRing, EvidenceStrength,
+  GaugeChart, WaterfallChart, FunnelChart, HeatmapChart, ProgressRing, EvidenceStrength, useCardMove,
 });
 export {
   DataVizBar, DataVizGroupedBar, DataVizLine, DataVizIndicator, ValueLabel, LegendSwatch, Legend, DataVizHeader, DataVizCard, DataVizTooltip,

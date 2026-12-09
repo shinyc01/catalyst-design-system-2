@@ -86,12 +86,12 @@ export default IFS_GALLERY;
       <StatCard style={{ width: 286 }} descriptionPosition="inline" title="Title" value="Value" description="Description" trend="3%" />
       <StatCard style={{ width: 286 }} descriptionPosition="inline" size="s" title="Title" value="Value" description="Description" trend="3%" />
     </Row>
-    <Row label="compare (from → to)">
+    <Row label='compare (from → to; the arrow is read "to", CD-5)'>
       <StatCard style={{ width: 286 }} title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' }} />
       <StatCard style={{ width: 286 }} size="s" title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B' }} />
       <StatCard style={{ width: 286 }} title="Risk score" compare={{ to: '6.4', toLabel: 'Current' }} description="No baseline selected" />
     </Row>
-    <Row label="badge / down">
+    <Row label='badge / down (the trend is read "Down 12%", CD-5)'>
       <StatCard style={{ width: 286 }} title="Budget" value="$4.2M" description="of $5M" trend="12%" trendDirection="down" badge={{ children: 'Over' }} />
     </Row>
   </> });
@@ -130,8 +130,26 @@ export default IFS_GALLERY;
       <ContentCard style={{ width: 332 }} onClick={() => {}} title="Grid reliability review" description="Opens the review"
         iconButton={{ icon: 'system-dots-horizont', label: 'More actions' }} />
     </Row>
+    <Row label="long title: one line with … and the full title in the Tooltip (CD-3, rule 2.12; hover or Tab to it)" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 240 }} title="Northgate substation transformer replacement and feeder upgrade" description="Not clickable: the cut title takes focus" />
+      <ContentCard style={{ width: 240 }} onClick={() => {}} title="Grid reliability review for the northern service territory" description="Clickable"
+        primaryAction={{ children: 'Open' }} />
+    </Row>
+    <Row label="control named by the title (CD-1)" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 240 }} size="s" title="Include in scenario" description="Checkbox" control={<IFS.Checkbox />} />
+      <ContentCard style={{ width: 240 }} size="s" title="Show on map" description="Switch" control={<IFS.Switch size="s" />} />
+    </Row>
+    <CardMoveDemo />
     <CardDemo />
   </> });
+  function CardMoveDemo() {
+    const [last, setLast] = React.useState('Drag a card, or Tab to it and press Space, the arrow keys, then Space (Esc cancels).');
+    return <Row label="draggable (CD-4): drag look while dragged; keyboard move" style={{ alignItems: 'flex-start' }}>
+      {['Pump station 4', 'Feeder 12'].map(t => <ContentCard key={t} style={{ width: 240 }} size="s" title={t} description="Draggable card" draggable
+        onDragEnd={() => setLast(`${t} dragged`)} onMoveEnd={({ col, row, cancelled }) => setLast(cancelled ? `${t}: cancelled` : `${t}: moved ${col}, ${row}`)} />)}
+      <span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>{last}</span>
+    </Row>;
+  }
 
   const columns = [
     { key: 'name', title: 'Investment', sortable: true, type: 'description', sortValue: r => r.name.text, width: '1.4fr' },

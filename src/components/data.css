@@ -216,7 +216,10 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-content-card:is([role=button],.ifs-content-card--stretched):hover,.ifs-content-card[data-state=hover]{--fill:var(--color-surface-raised-hover)}
 .ifs-content-card:is([role=button],.ifs-content-card--stretched):active,.ifs-content-card[data-state=pressed]{--fill:var(--color-surface-raised-pressed);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border)}
 .ifs-content-card--selected,.ifs-content-card[data-state=selected]{--fill:var(--color-surface-raised);--stroke:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
-.ifs-content-card[data-state=drag]{--fill:var(--color-surface-raised-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
+.ifs-content-card[data-state=drag],.ifs-content-card.is-dragging{--fill:var(--color-surface-raised-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
+/* CD-4: a draggable card (draggable) takes the drag look while it is dragged or picked up by the keyboard, above its neighbours (SP3) */
+.ifs-content-card--movable{cursor:grab}
+.ifs-content-card.is-dragging{z-index:var(--z-index-max);cursor:grabbing}
 /* 5-C (owner Dec 9): the stretched target, one real button / link on the title over the whole card; the other parts sit above it */
 .ifs-content-card__open{all:unset;cursor:pointer}
 .ifs-content-card__open::after{content:"";position:absolute;inset:0;border-radius:inherit}
@@ -236,6 +239,11 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-content-card__text{display:flex;flex-direction:column;gap:var(--space-100);flex:1;min-width:0}
 .ifs-content-card__head{display:flex;align-items:center;gap:var(--space-150);min-height:var(--size-control-s)} /* LP1 (Nov 30): at least the s step, 28 / 24 / 24, with or without the S icon button (was 20) */
 .ifs-content-card__title{flex:1;min-width:0;color:var(--color-text)}
+/* CD-3 (rule 2.12): a string title is one line with "…" (.t-truncate) and the full title in the kit Tooltip; on a stretched card the text sits
+   above the open button's ::after so the pointer reaches it (the click still lands on the button around it) */
+.ifs-content-card__title-text{display:block}
+.ifs-content-card--stretched .ifs-content-card__title-text{position:relative;z-index:1}
+.ifs-content-card__open:has(> .ifs-content-card__title-text){display:block;inline-size:100%} /* a button sizes to its content even as a block (it would never cut); the full title width */
 /* meta: short info at the end of the title row (Nov 20, rule 14.17); the title keeps priority, the meta truncates first */
 .ifs-content-card__meta{flex:0 1 auto;min-width:0;max-width:50%;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ifs-content-card--m .ifs-content-card__title{font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking)} /* H4: every card title (Nov 19, 2.0.3; was Label/M/medium) */
