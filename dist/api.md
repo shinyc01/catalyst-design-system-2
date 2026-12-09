@@ -3142,7 +3142,8 @@ Hook form: const show = useSnackbar(); show({ title: 'Saved' })
 **Tier:** Component
 The one snackbar timing (rule 14.12), for IFS.toast and any pattern that shows its own Snackbar (Documents feedback):
 useSnackbarTiming({ action, duration, onClose }) → handlers to spread on the snackbar's wrapper (hover / focus hold it).
-`function useSnackbarTiming({ action, duration, onClose, order })`
+restart (FB-12): a changing value starts the timer again from the full time (IFS.toast with the same title and text as one showing).
+`function useSnackbarTiming({ action, duration, onClose, order, restart })`
 
 ### Overlay
 **Tier:** Component

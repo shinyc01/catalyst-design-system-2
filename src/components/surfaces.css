@@ -20,13 +20,12 @@
 .ifs-tooltip__lines{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0;padding:0;list-style:none}
 .ifs-tooltip-float{display:inline-flex;pointer-events:none}
 .ifs-tooltip--grey{--tt-fill:var(--color-surface-elevation-2)}
-.ifs-tooltip__body{display:flex;align-items:center;gap:var(--space-100);padding:var(--space-50) var(--space-200);
-  border-radius:var(--radius-control);background:var(--tt-fill);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));
+.ifs-tooltip__body{display:flex;align-items:center;gap:var(--space-150) /* FB-3: the gap before the hotkey */;padding:var(--space-100) var(--space-200) /* FB-2: 28 high */;
+  border-radius:var(--radius-control);background:var(--tt-fill) /* FB-9: no blur on the bubble or the arrow */;
   color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking); /* Body/M/regular */
   white-space:normal;overflow-wrap:break-word;text-align:start /* rule 8.48: 1–2 sentences wrap inside the 20rem bubble */}
-.ifs-tooltip__hotkey{flex:none;white-space:nowrap;color:var(--color-text-softer)} /* hotkey-atom; G2 #9: live text, not disabled */
-.ifs-tooltip__arrow{flex:none;width:8.6px;height:5px;background:var(--tt-fill);clip-path:polygon(0 0,100% 0,50% 100%);
-  backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
+.ifs-tooltip__hotkey{flex:none;white-space:nowrap;color:var(--color-text-softer);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking)} /* hotkey-atom; G2 #9: live text, not disabled; FB-4 Body/S/regular */
+.ifs-tooltip__arrow{flex:none;width:8.6px;height:5px;background:var(--tt-fill);clip-path:polygon(0 0,100% 0,50% 100%)}
 /* Figma Type = side the arrow is on. Arrow = where along that side (8px inset). */
 .ifs-tooltip--bottom{flex-direction:column}
 .ifs-tooltip--top{flex-direction:column-reverse}
@@ -56,7 +55,7 @@
 /* ---------- InlineNotification (was Alert; A17, owner Dec 9) ---------- */
 /* It sits inline at the full width of its region (was a fixed 18.9375rem floating box). Its look (E / F / D) is still open: today's look kept, classes stay .ifs-alert* */
 .ifs-alert{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-stack);box-sizing:border-box;
-  width:100%;padding:var(--space-inset);padding-inline-end:var(--space-700) /* Figma Error variant leaves 32px for the close button */;
+  width:100%;padding:var(--space-stack) /* FB-10 (Figma refresh Dec 9) */;padding-inline-end:var(--space-700) /* Figma Error variant leaves 32px for the close button */;
   border-radius:var(--radius-floating);background:var(--color-surface-primary);color:var(--color-text)}
 /* Effect styles inner-shadow/map-highlight/*: each type glows in its own status colour (info = info 500 at 40, the "evaluated" highlight) */
 .ifs-alert--error{box-shadow:var(--shadow-map-highlight-critical)}

@@ -101,13 +101,14 @@ function Tooltip(props) {
 function isTruncated(el) { return !!el && (el.scrollWidth > el.clientWidth + 1); }
 // listen={false}: only `active` shows it (a host that tracks hover itself); escape={false}: Esc is left to the host (a list that closes on Esc).
 function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arrow = 'left', when, active, listen = true, escape = true, className, beside, onBubbleHover,
-  describe = true, delay = IFS.motionMs('--motion-duration-300', 300) }) {
+  describe = true, id: idIn, point, delay = IFS.motionMs('--motion-duration-300', 300) }) {
   const getEl = () => (typeof anchor === 'function' ? anchor() : anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor);
   const [hover, setHover] = React.useState(false);
   const [dismissed, setDismissed] = React.useState(false);
   const [place, setPlace] = React.useState(null);
   const timer = React.useRef(), bound = React.useRef(null), bubbleRef = React.useRef(null);
-  const id = useSurfaceId('ifs-tooltip');
+  const ownId = useSurfaceId('ifs-tooltip');
+  const id = idIn || ownId;
   const grace = () => IFS.motionMs('--motion-duration-100', 100);
   const leave = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setHover(false), grace()); };
   // listen on the anchor element itself (re-bound when the element changes)
@@ -179,6 +180,12 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arr
       const below = type !== 'bottom';
       const flip = below ? r.bottom + gap + bh > window.innerHeight && r.top - gap - bh >= 0 : r.top - gap - bh < 0;
       const down = below ? !flip : flip;
+      if (point) { // FB-5: the wrap-mode tooltip: the arrow tip points at the trigger's centre (as before), flipped and clamped like this one
+        const c = r.left + r.width / 2, off = 12.3 /* --space-200 inset + half the 8.6 arrow */;
+        const raw = arrow === 'center' ? c - bw / 2 : arrow === 'right' ? c + off - bw : c - off;
+        setPlace({ down, rtl: false, x: Math.max(edge, Math.min(raw, vw - bw - edge)), y: down ? r.bottom + gap : window.innerHeight - r.top + gap });
+        return;
+      }
       const rtl = getComputedStyle(a).direction === 'rtl';
       const start = arrow === 'center' ? (rtl ? vw - r.right + (r.width - bw) / 2 : r.left + (r.width - bw) / 2) : rtl ? vw - r.right : r.left;
       const x = Math.max(edge, Math.min(start, vw - bw - edge));
@@ -207,10 +214,15 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arr
       </span>
     </span>, document.body);
 }
+// FB-5 (Figma refresh Dec 9): a top / bottom wrap-mode bubble renders like the anchored one (at the end of <body>, fixed to its trigger),
+// so it flips to the other side when there is no room and keeps 8 from the window edge; the arrow still points at the trigger's centre.
+// left / right keep the absolute placement inside the anchor. FB-7: it shows at once only on keyboard focus (:focus-visible); a mouse
+// click that focuses the trigger waits like hover.
 function TooltipWrap({ content, hotkey, color = 'black', type = 'bottom', arrow = 'center', delay = IFS.motionMs('--motion-duration-300', 300) /* M3: the pointer wait, the only delay */, open, defaultOpen, onOpenChange, inline, children, className }) {
   const [shown, setShown] = useSurfaceState(open, defaultOpen, onOpenChange);
   const id = useSurfaceId('ifs-tooltip');
   const timer = React.useRef();
+  const anchorRef = React.useRef(null);
   const side = type === 'left' || type === 'right';
   const bubble = (
     <span role="tooltip" id={id} className={IFS.cx('ifs-tooltip', `ifs-tooltip--${type}`, !side && `ifs-tooltip--arrow-${arrow}`, color === 'grey' && 'ifs-tooltip--grey', className)}>
@@ -230,14 +242,17 @@ function TooltipWrap({ content, hotkey, color = 'black', type = 'bottom', arrow 
   if (inline) return bubble;
   const show = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setShown(true), shown ? 0 : delay); };
   const hide = () => { clearTimeout(timer.current); setShown(false); };
-  // pointer out: a short grace, so the pointer can cross the gap onto the bubble (the bubble is inside the anchor, so resting on it keeps it open)
+  // pointer out: a short grace, so the pointer can cross the gap onto the bubble (resting on the bubble keeps it open)
   const leave = () => { clearTimeout(timer.current); if (shown) timer.current = setTimeout(() => setShown(false), IFS.motionMs('--motion-duration-100', 100)); };
   const child = React.Children.only(children);
   return (
-    <span className="ifs-tooltip-anchor" onMouseEnter={show} onMouseLeave={leave}
-      onFocus={() => { clearTimeout(timer.current); setShown(true); }} onBlur={hide}>
+    <span ref={anchorRef} className="ifs-tooltip-anchor" onMouseEnter={show} onMouseLeave={leave}
+      onFocus={e => { if (e.target.matches && e.target.matches(':focus-visible')) { clearTimeout(timer.current); setShown(true); } else show(); }} onBlur={hide}>
       {React.cloneElement(child, { 'aria-describedby': shown ? id : child.props['aria-describedby'] /* keeps the child's own description (Button disabledReason) while hidden */ })}
-      {shown && bubble}
+      {shown && side && bubble}
+      {!side && <TooltipAt anchor={anchorRef} id={id} content={content} hotkey={hotkey} color={color} type={type} arrow={arrow} point
+        listen={false} escape={false} describe={false} active={shown} className={className}
+        onBubbleHover={on => { if (on) clearTimeout(timer.current); else leave(); }} />}
     </span>
   );
 }
@@ -361,7 +376,8 @@ const toastEscStack = []; // the open snackbars: { order, close }; the highest o
 let toastOrder = 0; // one counter for IFS.toast and patterns' own snackbars, so "newest" holds across both
 // The one snackbar timing (rule 14.12), for IFS.toast and any pattern that shows its own Snackbar (Documents feedback):
 // useSnackbarTiming({ action, duration, onClose }) → handlers to spread on the snackbar's wrapper (hover / focus hold it).
-function useSnackbarTiming({ action, duration, onClose, order }) {
+// restart (FB-12): a changing value starts the timer again from the full time (IFS.toast with the same title and text as one showing).
+function useSnackbarTiming({ action, duration, onClose, order, restart }) {
   const ms = action ? Math.max(TOAST_ACTION_MIN, duration || 0)
     : Math.min(TOAST_INFO_MAX, Math.max(TOAST_INFO_MIN, duration || TOAST_INFO)); // no action: 5–7 s whatever is passed (rule 14.12)
   const [held, setHeld] = React.useState(false);
@@ -377,19 +393,21 @@ function useSnackbarTiming({ action, duration, onClose, order }) {
     toastEscStack.push(esc);
     return () => { toastCommandSubs.delete(f); const i = toastEscStack.indexOf(esc); if (i >= 0) toastEscStack.splice(i, 1); };
   }, []);
+  const lastRestart = React.useRef(restart);
+  if (lastRestart.current !== restart) { lastRestart.current = restart; left.current = ms; armed.current = false; }
   React.useEffect(() => {
     if (held || !ms || armed.current) return undefined;
     const started = Date.now();
     const h = setTimeout(() => { if (action) armed.current = true; else closeRef.current && closeRef.current(); }, left.current);
     return () => { clearTimeout(h); left.current = Math.max(0, left.current - (Date.now() - started)); };
-  }, [held]);
+  }, [held, restart]);
   return { onMouseEnter: () => setHeld(true), onMouseLeave: () => setHeld(false), onFocus: () => setHeld(true), onBlur: () => setHeld(false) };
 }
 function SurfToastItem({ t }) {
   const close = () => surfDismissToast(t.id);
-  const hold = useSnackbarTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order });
+  const hold = useSnackbarTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order, restart: t.restart });
   const wrap = a => a && { ...a, onClick: e => { a.onClick && a.onClick(e); close(); } };
-  const { id, order, duration, description, leaving, announce, ...props } = t;
+  const { id, order, duration, description, leaving, announce, restart, ...props } = t;
   return (
     <div className={leaving ? 'is-leaving' : undefined} {...hold}>
       <Snackbar {...props} primaryAction={wrap(t.primaryAction)} secondaryAction={wrap(t.secondaryAction)} onClose={close}>{description}</Snackbar>
@@ -445,6 +463,14 @@ function surfToast(opts) {
     document.body.appendChild(host);
     surfToasts.root = ReactDOM.createRoot(host);
     surfToasts.root.render(<SurfToastStack />);
+  }
+  // FB-12 (Figma refresh Dec 9): the same title and text as a snackbar still showing restarts that one's timer: no second snackbar, no
+  // second announcement.
+  const same = surfToasts.list.find(t => !t.leaving && textOf(t.title) === textOf(opts.title) && textOf(t.description) === textOf(opts.description));
+  if (same) {
+    surfToasts.list = surfToasts.list.map(t => (t === same ? { ...t, restart: (t.restart || 0) + 1 } : t));
+    surfToastEmit();
+    return same.id;
   }
   const id = ++surfToasts.seq;
   const action = hasAction(opts);
