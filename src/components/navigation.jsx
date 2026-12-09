@@ -231,12 +231,13 @@ function SideNav({ title, items = [], value, defaultValue, onSelect, expanded, d
 }
 
 // Figma: tab (1440:5039). Props: size m|l, selected, disabled, count (Figma show-counter + counter value), state.
+// NV-7 (Figma refresh Dec 9): the counter is part of the name with a hidden ", " before it ("Open, 12").
 function Tab({ size = 'm', selected, disabled, count, state, children, className, ...rest }) {
   return (
     <button type="button" role="tab" aria-selected={!!selected} tabIndex={selected ? 0 : -1} disabled={disabled} data-state={state}
       className={IFS.cx('ifs-tab', `ifs-tab--${size}`, className)} {...rest}>
       <span>{children}</span>
-      {count != null && <span className="ifs-tab__counter">{count}</span>}
+      {count != null && <><span className="ifs-sr-only">, </span><span className="ifs-tab__counter">{count}</span></>}
     </button>
   );
 }
@@ -247,7 +248,13 @@ function Tab({ size = 'm', selected, disabled, count, state, children, className
 // Overflow (4-B / 4-B2, owner Dec 9): tabs that don't fit go into "More" on every device (no scroll). "More" sits right after the last visible
 // tab and looks like a tab ("More" + 16 chevron, no count); it opens the kit Menu with each hidden tab and its count, in order. The selected tab
 // always stays in the row: picking a hidden one swaps it in (it takes the last visible place). moreLabel (default "More").
-function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', className, style, ...rest }) {
+// Panels (NV-6, Figma refresh Dec 9): each tab has an id ("{id}-tab-{value}"); render the content in IFS.TabPanel with the same `tabsId`
+// (= Tabs `id`) and `value`: role="tabpanel", aria-labelledby its tab, tabIndex 0 while it holds nothing focusable. A tab gets
+// aria-controls only when its panel is on the page. id (optional; one is made when it is left out).
+function tabIds(base, value) { const v = String(value).replace(/[^A-Za-z0-9_-]/g, '_'); return { tab: `${base}-tab-${v}`, panel: `${base}-panel-${v}` }; }
+function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', id: idIn, className, style, ...rest }) {
+  const autoId = 'ifs-tabs-' + React.useId().replace(/:/g, '');
+  const base = idIn || autoId;
   const first = (items.find(i => !i.disabled) || {}).value;
   const [current, setCurrent] = useNavControlled(value, defaultValue !== undefined ? defaultValue : first, onChange);
   const ref = React.useRef(null), wrap = React.useRef(null), measure = React.useRef(null);
@@ -301,6 +308,14 @@ function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel
     const el = ref.current && ref.current.querySelector(`[data-value="${CSS.escape(String(next.value))}"]`);
     el && el.focus();
   };
+  // NV-6: aria-controls only for a panel that is on the page (an id reference to nothing is an error)
+  React.useLayoutEffect(() => {
+    const list = ref.current; if (!list) return;
+    list.querySelectorAll('[role=tab][data-panel]').forEach(t => {
+      const pid = t.getAttribute('data-panel');
+      if (document.getElementById(pid)) t.setAttribute('aria-controls', pid); else t.removeAttribute('aria-controls');
+    });
+  });
   const moreTab = props => (
     <button type="button" className={IFS.cx('ifs-tab', `ifs-tab--${size}`, 'ifs-tabs__more')} {...props}>
       <span>{moreLabel}</span><IFS.Icon name="arrow-chevron-down" size={16} />
@@ -310,13 +325,13 @@ function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel
     <div ref={wrap} className={IFS.cx('ifs-tabs', className)} style={style}>
       <div role="tablist" ref={ref} onKeyDown={onKeyDown} className="ifs-tabs__list" {...rest}>
         {shown.map(it => (
-          <Tab key={it.value} data-value={it.value} size={size} selected={it.value === current} disabled={it.disabled} count={it.count}
+          <Tab key={it.value} data-value={it.value} id={tabIds(base, it.value).tab} data-panel={tabIds(base, it.value).panel} size={size} selected={it.value === current} disabled={it.disabled} count={it.count}
             onClick={() => setCurrent(it.value)}>{it.label}</Tab>
         ))}
       </div>
       {hidden.length > 0 && (
         <IFS.Menu align="start" label={`${hidden.length} more tabs`} trigger={moreTab({ 'aria-label': `${moreLabel}: ${hidden.length} more tabs` })}
-          items={hidden.map(it => ({ label: it.label, shortcut: it.count != null ? String(it.count) : undefined, disabled: it.disabled,
+          items={hidden.map(it => ({ label: it.label, shortcut: it.count != null ? <><span className="ifs-sr-only">, </span>{it.count}</> : undefined /* NV-7: "Label, 12" */, disabled: it.disabled,
             onClick: () => setCurrent(it.value) }))} />
       )}
       <div ref={measure} className="ifs-tabs__measure" aria-hidden="true" inert="">
@@ -324,6 +339,20 @@ function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel
         {moreTab({ 'data-measure-more': '', tabIndex: -1 })}
       </div>
     </div>
+  );
+}
+
+// TabPanel (NV-6): the content of one tab. Props: tabsId (the Tabs `id`), value (the tab's value), children; hidden while its tab is not
+// selected when `selected` is false. tabIndex 0 only while it holds nothing focusable (WAI-ARIA tabs pattern).
+const TAB_FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+function TabPanel({ tabsId, value, selected = true, children, className, ...rest }) {
+  const ref = React.useRef(null);
+  const [empty, setEmpty] = React.useState(true);
+  React.useLayoutEffect(() => { const el = ref.current; if (el) setEmpty(!el.querySelector(TAB_FOCUSABLE)); });
+  const ids = tabIds(tabsId, value);
+  return (
+    <div ref={ref} role="tabpanel" id={ids.panel} aria-labelledby={ids.tab} tabIndex={empty ? 0 : undefined} hidden={!selected || undefined}
+      className={IFS.cx('ifs-tab-panel', className)} {...rest}>{children}</div>
   );
 }
 
@@ -419,7 +448,20 @@ let stageActiveWarned = false;
 // Props: steps [{ label, tooltip, status, state }], current (index of the in-progress stage; earlier = completed, later = not started),
 // or give each step its own `status`; a step's `state` is for the gallery (hover shows its tooltip).
 // Deprecated: active (2.0.10, until 3.0; warns once): the highlight fill is removed (owner Nov 30), so it does nothing.
+// NV-9 (Figma refresh Dec 9): when `current` (or a step's status) changes after the first render, the new state is announced once,
+// politely: "{label}, in progress" (or "{label}, completed" when the last stage is done). Nothing is said on the first render.
 function StageProgress({ steps = [], current = 0, active, className, ...rest }) {
+  const statusOf = (s, i) => s.status || (i < current ? 'completed' : i === current ? 'in-progress' : 'not-started');
+  const sig = steps.map((s, i) => statusOf(s, i)).join('|');
+  const lastSig = React.useRef(sig);
+  React.useEffect(() => {
+    if (lastSig.current === sig) return;
+    lastSig.current = sig;
+    const at = steps.findIndex((s, i) => statusOf(s, i) === 'in-progress');
+    const done = at < 0 && steps.length && statusOf(steps[steps.length - 1], steps.length - 1) === 'completed';
+    const s = at >= 0 ? steps[at] : done ? steps[steps.length - 1] : null;
+    if (s && typeof s.label === 'string' && IFS.announce) IFS.announce(`${s.label}, ${at >= 0 ? 'in progress' : 'completed'}`);
+  }, [sig]);
   if (active != null && !stageActiveWarned && typeof console !== 'undefined') { stageActiveWarned = true; console.warn('[IFS] StageProgress active is deprecated (2.0.10, until 3.0): the highlight fill is removed, so it does nothing; the current stage is the in-progress one.'); }
   return (
     <ol aria-label="Progress" className={IFS.cx('ifs-stage-progress', className)} {...rest}>
@@ -467,9 +509,10 @@ function Pager({ page, defaultPage = 1, onChange, total = 1, percent, progress, 
       <div className="ifs-pager__actions">
         {onShowAll && <IFS.Button type="tertiary" size="s" iconLeft="list" onClick={onShowAll}>{showAllLabel}</IFS.Button>}
         <div className="ifs-pager__steps">
-          <IFS.IconButton icon="arrow-chevron-left" label={`Previous ${item}`} size="s" disabled={p <= 1} onClick={() => setP(p - 1)} />
+          {/* NV-10 (Figma refresh Dec 9): at an end the button is aria-disabled, so focus stays on it; a click does nothing */}
+          <IFS.IconButton icon="arrow-chevron-left" label={`Previous ${item}`} size="s" aria-disabled={p <= 1 || undefined} onClick={() => { if (p > 1) setP(p - 1); }} />
           <span className="ifs-pager__divider" aria-hidden="true" />
-          <IFS.IconButton icon="arrow-chevron-right" label={`Next ${item}`} size="s" disabled={p >= total} onClick={() => setP(p + 1)} />
+          <IFS.IconButton icon="arrow-chevron-right" label={`Next ${item}`} size="s" aria-disabled={p >= total || undefined} onClick={() => { if (p < total) setP(p + 1); }} />
         </div>
       </div>
     </div>
@@ -477,11 +520,28 @@ function Pager({ page, defaultPage = 1, onChange, total = 1, percent, progress, 
 }
 
 // Figma: canvas-container-atom (1440:5305) — one column heading of the canvas header. Optional action = { icon, label, onClick }.
-function CanvasColumn({ children, action, className, ...rest }) {
+// NV-11 (Figma refresh Dec 9): the label is a heading (role="heading", aria-level from CanvasColumns `headingLevel`, default 2, or its own
+// `level`). NV-12: a cut name gets the kit Tooltip with the full name on hover and focus, and is focusable only while it is cut (as a stage).
+const CanvasLevel = React.createContext(2);
+function CanvasColumn({ children, action, level, className, ...rest }) {
+  const ctxLevel = React.useContext(CanvasLevel);
+  const label = React.useRef(null);
+  const [cut, setCut] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = label.current; if (!el) return undefined;
+    const check = () => setCut(IFS.isTruncated(el));
+    check();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    ro && ro.observe(el);
+    return () => ro && ro.disconnect();
+  }, [children]);
   return (
     <div className={IFS.cx('ifs-canvas-column', className)} {...rest}>
       <div className="ifs-canvas-column__inner">
-        <span className="ifs-canvas-column__label">{children}</span>
+        <span ref={label} role="heading" aria-level={level || ctxLevel} className="ifs-canvas-column__label" tabIndex={cut ? 0 : undefined}
+          onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>{children}</span>
+        {cut && typeof children === 'string' && IFS.Tooltip && <IFS.Tooltip anchor={label} content={children} active={focused} when={IFS.isTruncated} />}
         {action && <IFS.IconButton icon={action.icon} label={action.label} size="s" onClick={action.onClick} />}
       </div>
     </div>
@@ -490,15 +550,18 @@ function CanvasColumn({ children, action, className, ...rest }) {
 
 // Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.
 // CanvasColumns (B1, owner Dec 9; was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).
-// Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true).
-function CanvasColumns({ columns, children, ruler = true, className, ...rest }) {
+// Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true), headingLevel (NV-11, default 2).
+// NV-13 (Figma refresh Dec 9): the strip sticks to the top of its scrolling area (it has its own surface).
+function CanvasColumns({ columns, children, ruler = true, headingLevel = 2, className, ...rest }) {
   return (
+    <CanvasLevel.Provider value={headingLevel}>
     <div className={IFS.cx('ifs-canvas-header', className)} {...rest}>
       <div className="ifs-canvas-header__columns">{/* plain labels: no row / columnheader roles, there is no table around them (axe aria-required-parent) */}
         {children || (columns || []).map((c, i) => <CanvasColumn key={i}>{c}</CanvasColumn>)}
       </div>
       {ruler && <div className="ifs-canvas-header__ruler" aria-hidden="true" />}
     </div>
+    </CanvasLevel.Provider>
   );
 }
 let canvasHeaderWarned = false;
@@ -768,8 +831,9 @@ function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
 // Tertiary S, users-group, "3/5") + icon-button-comment.
 // Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
 // default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
+// NV-18 (Figma refresh Dec 9): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).
 function MapHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5', onCollaborators, onComments, hasNewComments,
-  children, actions, className, ...rest }) {
+  cooper, children, actions, className, ...rest }) {
   return (
     <div className={IFS.cx('ifs-explore-header', 'ifs-entity-header--map', className)} {...rest}>
       <div className="ifs-explore-header__bar">
@@ -779,6 +843,7 @@ function MapHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5
       </div>
       {children != null && <div className="ifs-explore-header__left">{children}</div>}
       <div className="ifs-explore-header__right">
+        {cooper}
         {actions || <>
           {collaborators != null && <IFS.Button type="tertiary" size="s" iconLeft="users-group" onClick={onCollaborators}
             aria-label={`Collaborators ${collaborators}`}>{collaborators}</IFS.Button>}
@@ -981,7 +1046,7 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
 }
 
 Object.assign(IFS, {
-  NavItem, NavSubtitle, Tree, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager,
+  NavItem, NavSubtitle, Tree, SideNav, Tab, Tabs, TabPanel, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager,
   CanvasColumn, CanvasColumns, CanvasHeader, NavBarItem, NavBar, EntityHeader, PageHeader, PageTop, AppShell,
 });
-export { NavItem, NavSubtitle, Tree, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager, CanvasColumn, CanvasColumns, CanvasHeader, NavBarItem, NavBar, EntityHeader, PageHeader, PageTop, AppShell };
+export { NavItem, NavSubtitle, Tree, SideNav, Tab, Tabs, TabPanel, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager, CanvasColumn, CanvasColumns, CanvasHeader, NavBarItem, NavBar, EntityHeader, PageHeader, PageTop, AppShell };

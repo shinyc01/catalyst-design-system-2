@@ -18,6 +18,10 @@
 .ifs-sidenav__menu{display:flex;flex-direction:column;gap:var(--space-100)}
 .ifs-sidenav__title{display:flex;align-items:center;gap:var(--space-100);height:calc(var(--size-control-s) + var(--space-100));box-sizing:border-box;
   padding:var(--space-100) var(--space-200) 0}
+/* NV-4 (Figma refresh Dec 9): the title row stays at the top while the side nav scrolls. It reaches up over the side nav's top padding
+   (the same place at rest) and paints the chrome background, so rows scroll under it. */
+.ifs-sidenav__title{position:sticky;top:0;z-index:1;margin-top:calc(-1 * var(--space-300));height:calc(var(--size-control-s) + var(--space-100) + var(--space-300));
+  padding-top:calc(var(--space-100) + var(--space-300));background:var(--color-surface-overlay)}
 .ifs-sidenav__title-text{flex:1;min-width:0;margin:0;color:var(--color-text);
   font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -28,7 +32,7 @@
 .ifs-sidenav__content + .ifs-sidenav__slot{padding-top:0}
 /* View=Collapsed: 48px wide, only the expand button */
 .ifs-sidenav--collapsed{width:var(--layout-region-rail)}
-.ifs-sidenav--collapsed .ifs-sidenav__title{padding:var(--space-100) 0 0}
+.ifs-sidenav--collapsed .ifs-sidenav__title{padding:calc(var(--space-100) + var(--space-300)) 0 0} /* NV-4: the sticky title reaches over the top padding */
 
 /* ---------- navigation-panel-atom ---------- */
 /* Parent / Child / Submenu: 40px row, inner 28px title with 4/8 padding, radius 4 */
@@ -226,7 +230,7 @@
 .ifs-pager__divider{width:var(--border-width-default);height:var(--size-14);background:var(--color-border);flex:none}
 
 /* ---------- CanvasColumns: canvas-header + canvas-container-atom ---------- */
-.ifs-canvas-header{display:flex;flex-direction:column;width:100%}
+.ifs-canvas-header{display:flex;flex-direction:column;width:100%;position:sticky;top:0;z-index:var(--z-index-sticky)} /* NV-13: sticks to the top of its scrolling area */
 .ifs-canvas-header__columns{box-sizing:border-box;display:flex;align-items:center;height:1.875rem;padding:var(--space-50) 0;
   background:var(--color-surface-elevation-1);backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
 [dir="rtl"] .ifs-canvas-header__columns{direction:ltr} /* ltr: the columns line up with the canvas, which keeps LTR coordinates */
@@ -334,7 +338,7 @@
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
 .ifs-page-top__eyebrow .ifs-icon{flex:none}
 .ifs-page-top__heading{margin:0;color:var(--color-text);font:var(--font-heading-h2-medium);letter-spacing:var(--font-heading-h2-medium-tracking)}
-.ifs-page-top__description{margin:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);max-width:var(--font-measure)}
+.ifs-page-top__description{margin:0;color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);max-width:var(--font-measure)} /* NV-20 (Figma refresh Dec 9): Label/M/medium, as Figma 2079:4053 and api.md */
 .ifs-page-top__actions{display:flex;align-items:center;gap:var(--space-200);flex:none}
 .ifs-page-top__tabs{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-stack);min-height:var(--size-40);min-width:0}
 .ifs-page-top__tabs > .ifs-tabs{flex:0 1 auto;min-width:0}

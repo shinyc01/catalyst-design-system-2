@@ -1426,6 +1426,7 @@ children = Figma Content slot: custom content shown under the rows.
 **Tier:** Component
 **In handovers:** placed 950× (Build, Plan, Value, Explore) · usual: Size m (36) 41% / l (40) 32%
 Figma: tab (1440:5039). Props: size m|l, selected, disabled, count (Figma show-counter + counter value), state.
+NV-7 (Figma refresh Dec 9): the counter is part of the name with a hidden ", " before it ("Open, 12").
 `function Tab({ size = 'm', selected, disabled, count, state, children, className, ...rest })`
 
 ### Tabs
@@ -1437,7 +1438,14 @@ Arrow keys / Home / End move between tabs (automatic activation).
 Overflow (4-B / 4-B2, owner Dec 9): tabs that don't fit go into "More" on every device (no scroll). "More" sits right after the last visible
 tab and looks like a tab ("More" + 16 chevron, no count); it opens the kit Menu with each hidden tab and its count, in order. The selected tab
 always stays in the row: picking a hidden one swaps it in (it takes the last visible place). moreLabel (default "More").
-`function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', className, style, ...rest })`
+Panels (NV-6, Figma refresh Dec 9): each tab has an id ("{id}-tab-{value}"); render the content in IFS.TabPanel with the same `tabsId`
+(= Tabs `id`) and `value`: role="tabpanel", aria-labelledby its tab, tabIndex 0 while it holds nothing focusable. A tab gets
+aria-controls only when its panel is on the page. id (optional; one is made when it is left out).
+`function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', id: idIn, className, style, ...rest })`
+
+### TabPanel
+**Tier:** Component
+`function TabPanel({ tabsId, value, selected = true, children, className, ...rest })`
 
 ### Crumb
 **Tier:** Component
@@ -1467,6 +1475,8 @@ which are still ahead. Steps are not clickable (rule 14.10); a button or a compl
 Props: steps [{ label, tooltip, status, state }], current (index of the in-progress stage; earlier = completed, later = not started),
 or give each step its own `status`; a step's `state` is for the gallery (hover shows its tooltip).
 Deprecated: active (2.0.10, until 3.0; warns once): the highlight fill is removed (owner Nov 30), so it does nothing.
+NV-9 (Figma refresh Dec 9): when `current` (or a step's status) changes after the first render, the new state is announced once,
+politely: "{label}, in progress" (or "{label}, completed" when the last stage is done). Nothing is said on the first render.
 `function StageProgress({ steps = [], current = 0, active, className, ...rest })`
 
 ### Step
@@ -1495,21 +1505,25 @@ item (2.0.7: the noun paged through, default "issue": "Previous issue" / "Next i
 **Tier:** Component
 **In handovers:** only inside other components (2,730×); don't place on its own
 Figma: canvas-container-atom (1440:5305) — one column heading of the canvas header. Optional action = { icon, label, onClick }.
-`function CanvasColumn({ children, action, className, ...rest })`
+NV-11 (Figma refresh Dec 9): the label is a heading (role="heading", aria-level from CanvasColumns `headingLevel`, default 2, or its own
+`level`). NV-12: a cut name gets the kit Tooltip with the full name on hover and focus, and is focusable only while it is cut (as a stage).
+`function CanvasColumn({ children, action, level, className, ...rest })`
 
 ### CanvasColumns
 **Tier:** Component
 **In handovers:** placed 184× (Value, Plan) · usual: State=Default (100%)
 Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.
 CanvasColumns (B1, owner Dec 9; was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).
-Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true).
-`function CanvasColumns({ columns, children, ruler = true, className, ...rest })`
+Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true), headingLevel (NV-11, default 2).
+NV-13 (Figma refresh Dec 9): the strip sticks to the top of its scrolling area (it has its own surface).
+`function CanvasColumns({ columns, children, ruler = true, headingLevel = 2, className, ...rest })`
 
 ### CanvasHeader
 **Tier:** Component
 Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.
 CanvasColumns (B1, owner Dec 9; was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).
-Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true).
+Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true), headingLevel (NV-11, default 2).
+NV-13 (Figma refresh Dec 9): the strip sticks to the top of its scrolling area (it has its own surface).
 `function CanvasHeader(props)`
 
 ### NavBarItem
@@ -1541,6 +1555,7 @@ control height --size-control-s, "Search") + icon-button-filter (round, same hei
 Tertiary S, users-group, "3/5") + icon-button-comment.
 Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
 default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
+NV-18 (Figma refresh Dec 9): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).
 `function EntityHeader({ variant, ...props })`
 
 ### PageHeader

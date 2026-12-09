@@ -312,7 +312,7 @@ Use: One sidebar row, the Figma atom: section (Parent), sub-section (Child), gro
 Notes: States as every nav row (rule 7.1, A8 owner Dec 9): rest `--color-text-soft`, hover `--color-state-control-hover`, pressed and current `--color-state-control-pressed`, current with `--color-text`; no start-edge line (4-N1; the nav bar item the same). The child corner arrow is gone. `NavSubtitle` is the group title: it shares the list group title type with menus (12 bold capitals, `--color-text-group-title`; 3-E3, owner Dec 8) and keeps its own room (30 high, 12 above, 4 below; rows stay 40). A divider sits between groups: above every subtitle that follows other rows (a `SideNav` section, or a `NavSubtitle` placed after nav items).
 
 ### navigation-panel-organism · `SideNav`
-Use: Level 2 navigation (what it lists and when it shows: rule 14.19). One sidebar for all levels; only the list changes. Only its header (level title + collapse) is sticky when the list scrolls. Exactly one item is current. Folding: rule 3.19.
+Use: Level 2 navigation (what it lists and when it shows: rule 14.19). One sidebar for all levels; only the list changes. Only its header (level title + collapse) is sticky when the list scrolls (built NV-4, Dec 10: it stays at the top on the chrome background). Exactly one item is current. Folding: rule 3.19.
 Build (A8, owner Dec 9): `SideNav` is the shell (title, collapse, sections with `NavSubtitle`, the Content slot); its rows are a `Tree` with no icons, 40 high (`size="m"`, `--size-nav-row`). Items: `{ id, label, href, children, disabled, cooper, action }`; a row with `children` is a group (with `href` its label opens the page and only the caret opens it; without, the whole row opens it); `{ type: 'section', label, action, items }` is a titled section. The Plan folder tree is `SideNav icons size="s"`. `type: 'submenu'` items and `SideNavTree` are deprecated until 3.0 (they warn once). `hasNew` (NV-U2) puts a dot on the collapsed rail's expand button for the rare case that a page inside changed; no default use.
 
 ### Tree · `Tree` (kit-only)
@@ -325,19 +325,20 @@ Use: One tab; use `show-counter` for table filter tabs.
 ### tab-organism · `Tabs`
 Use: Switching between peer views of one page; also the library table filter with counts (rule 14.6).
 Overflow (4-B / 4-B2, owner Dec 9): tabs never scroll. The tabs that don't fit go into "More" on every device: it sits right after the last visible tab, looks like a tab ("More" + 16 chevron) and shows no count; it opens the kit `Menu` with each hidden tab and its count. The selected tab always stays in the row (picking a hidden one swaps it into the last visible place). `moreLabel` renames it.
+Panels (NV-6, Dec 10): each tab has an id; put the content in `TabPanel tabsId={Tabs id} value={tab value}` (`role="tabpanel"`, named by its tab, a tab stop while it holds nothing focusable); a tab points to its panel (`aria-controls`) when the panel is on the page. Counters are read as part of the name, "Open, 12", in the row and in the More menu (NV-7).
 Don't: Stage or section navigation, or step progress.
 
 ### canvas-container-atom · `CanvasColumn`
 Use: One column label (240×26, e.g. "Enterprise Goals") inside `canvas-header`. Not the mini-map (not in the DS, rule 14.16).
 
 ### canvas-header · `CanvasColumns`
-Use: Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the `EntityHeader` on map views. Renamed from `CanvasHeader` (B1, owner Dec 9: it is not a page header); `CanvasHeader` is an alias until 3.0 (warns once).
+Use: Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the `EntityHeader` on map views. Renamed from `CanvasHeader` (B1, owner Dec 9: it is not a page header); `CanvasHeader` is an alias until 3.0 (warns once). Each column label is a heading (`headingLevel`, default 2; NV-11); a cut name gets the kit Tooltip and is focusable while cut (NV-12); the strip sticks to the top of its scrolling area (NV-13).
 
 ### sunkey-canvas-header · `Sankey`
 Use: Column header for the Sankey canvas view.
 
 ### stepper-organism + stepper-molecule · `StageProgress`
-Use: A lifecycle progress indicator, not an interactive stepper (owner Nov 30, 4-D): it shows which stage is done, which one you're in and which are still ahead; any number of stages. Not clickable, no focus, disabled or error stage; a button or completion event moves it on (rule 14.10). Height 38 / 38 / 34 (Spacious 38), so the thin header is 46 / 46 / 42; every stage is a fixed 128, in its own row and in the header (A5 and B3, owner Dec 9; was: fit labels, at least 88, in the header); a cut name gets the ellipsis and the kit Tooltip with the full name on hover and focus (rule 8.72: names fit 128, one word where possible).
+Use: A lifecycle progress indicator, not an interactive stepper (owner Nov 30, 4-D): it shows which stage is done, which one you're in and which are still ahead; any number of stages. Not clickable, no focus, disabled or error stage; a button or completion event moves it on (rule 14.10). Height 38 / 38 / 34 (Spacious 38), so the thin header is 46 / 46 / 42; every stage is a fixed 128, in its own row and in the header (A5 and B3, owner Dec 9; was: fit labels, at least 88, in the header); a cut name gets the ellipsis and the kit Tooltip with the full name on hover and focus (rule 8.72: names fit 128, one word where possible). When `current` or a stage's status changes after the first render it is announced once, politely ("Approval, in progress"; NV-9).
 Deprecated (2.0.10, until 3.0; each warns once): `Stepper` (the old name), `Step` (the stage is part of `StageProgress`; pass `steps`), and `active` (the highlight fill is removed, so it does nothing).
 States (S3, Nov 24): in progress = the one solid white bar (`--color-border-selected`), white icon, Label/M/medium; completed = check, bar and label in solid #cccccc, core 750 (Dec 3; was white 75%) (`--color-icon-completed`, bar `--color-border-completed`, label `--color-text-completed`; Dec 3), regular label; not started = faint bar, dotted icon and label both soft grey (`--color-icon-soft` / `--color-text-soft`, solid), regular (Dec 3: completed and not started share one weight).
 
@@ -349,7 +350,7 @@ Use: The whole trail, only where a screen truly needs it; going up one level is 
 
 ### pagination-organism · `Pager`
 Use: A record pager for item-by-item content (Trace report). Never for tables (rule 14.6).
-Notes (2.0.7): `item` (default "issue") names what it pages: buttons "Previous {item}" / "Next {item}", and a screen-reader count "{Item} 1 of 2" (the visible "1 / 2" is hidden from it).
+Notes (2.0.7): `item` (default "issue") names what it pages: buttons "Previous {item}" / "Next {item}", and a screen-reader count "{Item} 1 of 2" (the visible "1 / 2" is hidden from it). At an end the button is `aria-disabled` (focus stays on it, a click does nothing; NV-10).
 
 ## Feedback
 
@@ -713,11 +714,11 @@ Use: The thin header inside one entity (rules 12.1, 12.3). Was the thin `PageHea
 Notes: `onBack` + `backLabel` (2.0.7, default "Back"): the back button goes up one level and is named for where it goes, "Back to {parent}"; the name is also its tooltip (rule 14.1). An icon-only `views` switch is named by the header (group "View", each option from its icon or label).
 
 ### page-top · `PageHeader`
-Use: The intro of a broad page (rule 12.1). **Name change in 2.0.12 (B1, owner Dec 9):** `PageHeader` now means this broad-page header (it was `PageTop`, a deprecated alias until 3.0 that warns once); the thin header inside one entity is `EntityHeader`. The CSS classes keep `ifs-page-top` / `ifs-page-header` until the prefix rename. DataTable's `pageTop` prop keeps its name and renders a `PageHeader`. Also the Command home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and "Create ▾", no search).
+Use: The intro of a broad page (rule 12.1). **Name change in 2.0.12 (B1, owner Dec 9):** `PageHeader` now means this broad-page header (it was `PageTop`, a deprecated alias until 3.0 that warns once); the thin header inside one entity is `EntityHeader`. The CSS classes keep `ifs-page-top` / `ifs-page-header` until the prefix rename. DataTable's `pageTop` prop keeps its name and renders a `PageHeader`. Also the Command home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and "Create ▾", no search). The description is Label/M/medium in `--color-text-soft` (NV-20).
 Don't: A single object's page (→ `EntityHeader`).
 
 ### explore-header-pattern · `EntityHeader variant="map"`
-Use: The Explore and Study map bar (rules 12.1, 12.6); see `EntityHeader`.
+Use: The Explore and Study map bar (rules 12.1, 12.6); see `EntityHeader`. `cooper` (a `CooperChip`) sits first on the end side, before collaborators and comments (NV-18).
 
 ### value-bottom-sheet-organism · `ContextBar`
 Use: One entity's context documents at the bottom of the content area: Cooper's context, N Documents, upload (where: rule 14.18); read-only (no upload) once a framework is Active. The orb and prompts sit in it only so the two don't clash. Renamed from `BottomSheet` (4-E, owner Dec 9); `BottomSheet` is a deprecated alias until 3.0 (warns once). `type="documents"` is the default (`"value"` still works); `type="base"` is deprecated until 3.0: a page with no entity has no bar (4-E2), and passes AppShell `cooper={{ prompts, onPrompt, onCooper }}` so the orb and prompts (`PromptButton` M + `FtaButton`) float at the bottom end and the content gets bottom padding (`CooperFloat`).
