@@ -380,15 +380,19 @@ Overlay (B8, owner Dec 9; Figma overlay-background 338:21403): the dimming scrim
 ### floating-bar-organism · `FloatingBar`
 Use: Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (the alternative is Secondary M, then one Primary M; SF-U3, owner Dec 9; rule 14.2) + ✕ to clear.
 Notes: Multi-select shows a count and only actions valid for the whole set.
+Keyboard (SF-2): an ARIA toolbar named after the selection, as `ToolGroup`: one tab stop; ← / → (mirrored in RTL) and Home / End move across its buttons and ✕; Esc clears the selection.
+Announced (SF-1, rule 9.19): when the bar appears, or its item text changes while it is open, the item text ("675 assets") is said once, politely (`IFS.announce`); nothing on other re-renders. An `inline` bar (gallery) is not announced.
 
 ### panel-organism · `Panel`
 Use: Rule 14.14. Examples: confidence rail, inspector, reading pane. Full height, a divider (not a shadow) on its edge; widths and mode rules 3.17–3.18.
 Over mode (A13, owner Dec 9): a Panel over the content (`panelMode="over"`, or the rail expanded over a narrow content area) takes the floating glass in Dark too, as the Drawer: `--color-surface-elevation-1` + `--blur-glass` (level 2, rule 4.2). Collapsed rail (SF-U2): one button, expand with the status dot; no evidence button (figma-differences).
+Name (SF-3): the open panel's region is named by its title through `aria-labelledby`, whether `title` is a string or a node; the collapsed rail, which shows no title, keeps `aria-label` with the title's text.
 
 ### popover-organism · `Popover`
 Use: Rule 14.14 (width rule 3.17). Trigger: gets `aria-haspopup="dialog"` and `aria-expanded`; while the popover shows, a `Button` or `IconButton` trigger takes the open look (as menu triggers; 2.0.10, 11-F). Examples: detail preview, small picker, quick action list, view switcher, display settings, searchable list behind a count ("16 documents").
 `size="s"` (owner Dec 8, 3-B compact popover): for small pick lists such as the chip row's "+N": 280 wide (`--layout-popover-width-s`), a compact header (8 / 8 / 4 / 12, no divider; the title Label/M/medium in `--color-text-soft`; a 16 counter in Label/S/medium; ✕), content 4 / 12 / 12; the title stays optional.
 Motion: drops 2 over 100, 4 from its trigger; fades out in 50 (rules 5.1, 3.8).
+Name (SF-4): `role="dialog"` is named by its title (`aria-labelledby`, a string or a node); with no title, by its trigger (the trigger keeps its own `id`, else gets one). An `inline` popover with no title takes `aria-label` or `aria-labelledby`. Focus moves to its first field, else to its title (rules 9.17–9.18), never to the trigger that names it.
 
 ### menu · `Menu`
 Use: The one shared list (owner Dec 8): the items, groups, dividers, checks and keys that menu buttons (`Menu` with a `trigger` or `more`), `Select`, `MultiSelect` and `Combobox` open; it sits with `Popover` among the containers and overlays. Rules 14.9 (the list), 9.7 (keys), 3.8 (offsets). Figma: `single-select-list-molecule` and `-atom` (Selection).
@@ -398,6 +402,7 @@ Trigger: gets `aria-haspopup="menu"` and `aria-expanded`; its open look is the m
 
 ### drawer-organism · `Drawer`
 Use: Rule 14.14. Example: node details on the map. Three states (SF-U1, owner Dec 9; the Cooper chat's logic, orb → small → large): folded (header only), small (380, `--layout-region-panel`) and large (600, the large panel width `--layout-region-panel-l`); a second header button switches small ↔ large (`size` / `defaultSize` / `onSizeChange`, `resizable`). It never fills the content area. `floating` sits one `--layout-float-inset` in, below the header and above the context bar (rule 3.18).
+Blocking (SF-5, rule 14.14): `dismissible={false}` hides ✕ and collapse, and Esc and the overlay click do nothing; the screen closes it (`open={false}`) when the task is done. Informative: `collapsible={false}` (close only); actionable: the default (collapse + close).
 Motion: slides in from its edge over 200; slides back out in 100; reduced motion fades (rules 5.1, 9.11).
 
 ### canvas-background · `CanvasBackground`

@@ -1,4 +1,5 @@
 import React from 'react';
+import ReactDOM from 'react-dom'; // the anchored Tooltip and the toasts portal through it (CD-3: in Storybook there is no global ReactDOM)
 import { IFS } from './registry.js';
 // Figma "Feedback" + "Surfaces" pages: tooltip, alert, snackbar, overlay, modal, drawer, panel, popover, floating bar.
 
@@ -40,7 +41,8 @@ function useSurfaceFocus(ref, active, { onEscape, trap = false } = {}) {
     const el = ref.current;
     const field = el.querySelector(SURF_FIELD);
     const titleId = el.getAttribute('aria-labelledby');
-    const title = titleId && document.getElementById(titleId);
+    const named = titleId && document.getElementById(titleId);
+    const title = named && el.contains(named) ? named : null; // SF-4: a popover with no title is named by its trigger, which is not a title to focus
     if (!field && title && !title.hasAttribute('tabindex')) title.setAttribute('tabindex', '-1');
     (field || title || el).focus({ preventScroll: true });
     const restoreInert = trap ? surfInertOthers(el) : null;
@@ -483,10 +485,12 @@ function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryActi
 // showClose (show-button-close), tabs (node, show-tabs), subtitle + segmented (node, show-subtitle /
 // show-segmented-control), children (Content slot), side right|left, overlay none|strong|base,
 // height, inline (renders in place — gallery). Esc closes.
+// dismissible (default true; SF-5, rule 14.14 "blocking"): false hides ✕ and collapse, and Esc and the overlay click do nothing, until the
+// screen closes it (open=false) when the task is done.
 // Three states (SF-U1, owner Dec 9; the same logic as the Cooper chat, orb → small → large): folded (expanded=false: header only), small
 // (today's width, --layout-region-panel 380) and large (the large panel width, --layout-region-panel-l 600). size / defaultSize small|large /
 // onSizeChange; resizable (default true) shows the second header button that switches small ↔ large.
-function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true,
+function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, dismissible = true,
   size, defaultSize = 'small', onSizeChange, resizable = true,
   tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style }) {
   const [isOpen, setOpen] = useSurfaceState(open, defaultOpen, onOpenChange);
@@ -495,7 +499,8 @@ function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpan
   const large = sz === 'large';
   const ref = React.useRef();
   const titleId = useSurfaceId('ifs-drawer-title');
-  useSurfaceFocus(ref, !inline && isOpen, { onEscape: () => setOpen(false), trap: overlay !== 'none' });
+  const close = () => { if (dismissible) setOpen(false); }; // SF-5: a blocking drawer ignores Esc and the overlay click
+  useSurfaceFocus(ref, !inline && isOpen, { onEscape: close, trap: overlay !== 'none' });
   const ex = IFS.useExit(isOpen, '--motion-duration-100'); // M3: drawers slide out in 100
   if (!inline && !ex.mounted) return null;
   const panel = (
@@ -507,9 +512,9 @@ function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpan
         <div className="ifs-surface__actions">
           {resizable && isExp && <IFS.IconButton icon={large ? 'arrow-horizontal-collapse' : 'arrow-horizontal-expand'} label={large ? 'Make smaller' : 'Make larger'}
             aria-pressed={large} type="ghost" size="s" onClick={() => setSz(large ? 'small' : 'large')} />}
-          {collapsible && <IFS.IconButton icon={isExp ? 'arrow-diagonal-collapse' : 'arrow-diagonal-expand'} label={isExp ? 'Collapse' : 'Expand'}
+          {collapsible && dismissible && <IFS.IconButton icon={isExp ? 'arrow-diagonal-collapse' : 'arrow-diagonal-expand'} label={isExp ? 'Collapse' : 'Expand'}
             aria-expanded={isExp} type="ghost" size="s" onClick={() => setExp(!isExp)} />}
-          {showClose && <IFS.IconButton icon="system-close" label="Close" type="ghost" size="s" onClick={() => setOpen(false)} />}
+          {showClose && dismissible && <IFS.IconButton icon="system-close" label="Close" type="ghost" size="s" onClick={close} />}
         </div>
       </div>
       {tabs && <div className="ifs-drawer__tabs">{tabs}</div>}
@@ -521,7 +526,7 @@ function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpan
     </div>
   );
   if (inline || overlay === 'none') return panel;
-  return <><Overlay type={overlay} onClick={() => setOpen(false)} />{panel}</>;
+  return <><Overlay type={overlay} onClick={close} />{panel}</>;
 }
 
 // Figma: panel-organism (4305:365421); collapsed rail = sidebar-organism View=Collapsed as the pattern screens draw it.
@@ -531,9 +536,11 @@ function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpan
 // onEvidence, onClose (shows ✕ instead of the collapse toggle; the panel then never collapses), collapsible (default true: every panel can fold;
 // false only when a screen is specifically asked to stay open: no toggle, always open; rule 3.18, Nov 20), full (fills the content area),
 // children (Content slot). Lives in the page layout: no scrim, no focus trap.
+// Name (SF-3): the open panel's region is named by its title (aria-labelledby on the h2), a string or a node; the rail by aria-label.
 function Panel({ title, actions, expanded, defaultExpanded = true, onExpandedChange, dot, showEvidence = true, onEvidence, onClose, collapsible = true, full, children, className, style }) {
   const [isExp, setExp] = useSurfaceState(expanded, expanded === undefined ? defaultExpanded : undefined, onExpandedChange);
-  const label = typeof title === 'string' ? title : undefined;
+  const titleId = useSurfaceId('ifs-panel-title');
+  const label = textOf(title) || undefined; // SF-3: the collapsed rail has no title on screen, so it keeps aria-label (the title's text, also for a node)
   if (!isExp && !onClose && collapsible) return (
     <aside className={IFS.cx('ifs-panel', 'ifs-panel--collapsed', className)} style={style} aria-label={label}>
       <IFS.ArrowButton direction="left" type="ghost" dot={dot} label={label ? `Expand ${label.toLowerCase()}` : 'Expand panel'}
@@ -541,9 +548,9 @@ function Panel({ title, actions, expanded, defaultExpanded = true, onExpandedCha
     </aside>
   );
   return (
-    <aside className={IFS.cx('ifs-panel', full && 'ifs-panel--full', className)} style={style} aria-label={label}>
+    <aside className={IFS.cx('ifs-panel', full && 'ifs-panel--full', className)} style={style} aria-labelledby={title != null ? titleId : undefined}>
       <div className="ifs-panel__header">
-        <h2 className="ifs-surface__title">{title}</h2>
+        <h2 id={titleId} className="ifs-surface__title">{title}</h2>
         <div className="ifs-panel__buttons">
           {actions}
           {showEvidence && <IFS.EvidenceButton onClick={onEvidence} />}
@@ -565,9 +572,12 @@ Panel.panelMode = 'push'; // AppShell panel mode by job (Nov 19): a docked panel
 // search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),
 // the field is the kit Search (5-P1, Dec 9: ✕ once it has text, Esc clears), onFilter (show-filter: the in-field FilterButton; filtersApplied = its dot),
 // children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.
+// Name (SF-4): role="dialog" is named by the title (aria-labelledby, a string or a node); with no title, by the trigger. An inline popover
+// with no title takes aria-label / aria-labelledby from the screen.
 // size m (default) | s: the compact popover for small pick lists (3-B compact popover, owner Dec 8): 280 wide, a compact header (title Label/M in
 // text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's "+N" uses it.
-function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, className, style }) {
+function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline,
+  'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, className, style }) {
   const [isOpen, setOpen] = useSurfaceState(open, defaultOpen, onOpenChange);
   const [innerQ, setInnerQ] = React.useState('');
   const q = searchValue !== undefined ? searchValue : innerQ;
@@ -576,6 +586,9 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', si
   const ref = React.useRef();
   const anchor = React.useRef();
   const id = useSurfaceId('ifs-popover');
+  // SF-4: the dialog is named by its title; with no title, by its trigger (the trigger keeps its own id, else gets one)
+  const triggerId = (trigger && trigger.props && trigger.props.id) || `${id}-trigger`;
+  const named = title != null ? `${id}-title` : trigger ? triggerId : undefined;
   useSurfaceFocus(ref, !inline && isOpen, { onEscape: () => setOpen(false) });
   React.useEffect(() => {
     if (inline || !isOpen) return;
@@ -593,11 +606,11 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', si
     if (dx) el.style.translate = `${dx}px 0`;
   }, [ex.mounted, inline]);
   const card = (inline || ex.mounted) && (
-    <div ref={ref} id={id} role="dialog" aria-label={typeof title === 'string' ? title : undefined} tabIndex={-1}
+    <div ref={ref} id={id} role="dialog" aria-labelledby={ariaLabelledby || (ariaLabel ? undefined : named)} aria-label={ariaLabel} tabIndex={-1}
       className={IFS.cx('ifs-popover', size === 's' && 'ifs-popover--s', align === 'end' && 'ifs-popover--end', !inline && ex.leaving && 'is-leaving', className)} style={{ width: IFS.remOf(width), ...style }}>
       {(title != null || showClose) && <div className="ifs-popover__header">
         <div className="ifs-popover__title">
-          {title != null && <span className="ifs-surface__title">{title}</span>}
+          {title != null && <span id={`${id}-title`} className="ifs-surface__title">{title}</span>}
           {count != null && <span className="ifs-popover__counter">{count}</span>}
         </div>
         {showClose && <IFS.IconButton icon="system-close" label="Close" type="ghost" size="s" onClick={() => setOpen(false)} />}
@@ -614,7 +627,7 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', si
   return (
     <span ref={anchor} className="ifs-popover-anchor">
       {trigger && React.cloneElement(trigger, {
-        'aria-haspopup': 'dialog', 'aria-expanded': isOpen, 'aria-controls': isOpen ? id : undefined,
+        id: triggerId, 'aria-haspopup': 'dialog', 'aria-expanded': isOpen, 'aria-controls': isOpen ? id : undefined,
         onClick: e => { trigger.props.onClick && trigger.props.onClick(e); setOpen(!isOpen); },
       })}
       {card}
@@ -622,12 +635,45 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', si
   );
 }
 
+// One tab stop across a toolbar's buttons (SF-2): the same keys as ToolGroup (canvas.jsx), for a toolbar whose buttons come from a node
+// (actions), so it works on the DOM: the last focused button (else the first) keeps tabIndex 0, the rest -1; ← / → (RTL mirrored), Home / End.
+const TOOLBAR_ITEMS = 'button:not([disabled]),a[href],input:not([disabled]),[role=button]:not([aria-disabled=true])';
+function useToolbarKeys(ref, active) {
+  const last = React.useRef(null);
+  const items = () => (ref.current ? [...ref.current.querySelectorAll(TOOLBAR_ITEMS)] : []);
+  React.useLayoutEffect(() => {
+    if (!active) return;
+    const list = items(); if (!list.length) return;
+    const stop = list.includes(last.current) ? last.current : list[0];
+    list.forEach(b => { b.tabIndex = b === stop ? 0 : -1; });
+  });
+  const onKeyDown = e => {
+    const list = items(); const at = list.indexOf(document.activeElement); if (at < 0) return;
+    const rtl = e.currentTarget.matches(':dir(rtl)');
+    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+    const next = step ? list[(at + step + list.length) % list.length] : e.key === 'Home' ? list[0] : e.key === 'End' ? list[list.length - 1] : null;
+    if (!next) return;
+    e.preventDefault();
+    list.forEach(b => { b.tabIndex = b === next ? 0 : -1; });
+    last.current = next; next.focus();
+  };
+  const onFocus = e => { const list = items(); if (list.includes(e.target)) { last.current = e.target; list.forEach(b => { b.tabIndex = b === e.target ? 0 : -1; }); } };
+  return { onKeyDown, onFocus };
+}
+
 // Figma: floating-bar-organism (7405:22521)
 // Props: category (type label, e.g. "Folder"), categoryIcon (default "chat-folder"), item (name or "3 items selected"),
 // badge (node next to the item, e.g. an indicator), secondaryAction / primaryAction = { label, onClick }
 // (Secondary M + Primary M, SF-U3) or actions (node), onClose (✕ and Escape — clears the selection),
 // open (default true), inline (in place instead of fixed top-centre — gallery).
+// Keyboard (SF-2, the ARIA toolbar pattern, as ToolGroup): one tab stop; ← / → (mirrored in RTL) and Home / End move across its buttons and ✕.
+// Announced (SF-1, rule 9.19): when the bar appears, or its item text changes while it is open, the item text is said once, politely
+// (IFS.announce); other re-renders say nothing. An inline bar (gallery) is not announced.
 function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, secondaryAction, primaryAction, actions, onClose, open = true, inline, className, style }) {
+  const barRef = React.useRef(null);
+  const keys = useToolbarKeys(barRef, open);
+  const said = textOf(item);
+  React.useEffect(() => { if (!inline && open && said && IFS.announce) IFS.announce(said); }, [open, said, inline]);
   React.useEffect(() => {
     if (inline || !open || !onClose) return;
     const onKey = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault() /* handled: the snackbar Esc steps aside (A11Y M1, Dec 1) */; onClose(e); } };
@@ -636,7 +682,7 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
   }, [open, inline, onClose]);
   if (!open) return null;
   return (
-    <div role="toolbar" aria-label={typeof item === 'string' ? item : 'Selection'} className={IFS.cx('ifs-floating-bar', !inline && 'ifs-floating-bar--floating', className)} style={style}>
+    <div ref={barRef} role="toolbar" aria-label={said || 'Selection'} onKeyDown={keys.onKeyDown} onFocus={keys.onFocus} className={IFS.cx('ifs-floating-bar', !inline && 'ifs-floating-bar--floating', className)} style={style}>
       <div className="ifs-floating-bar__context">
         {category != null && <div className="ifs-floating-bar__category">{categoryIcon && <IFS.Icon name={categoryIcon} size={12} />}{category}</div>}
         <div className="ifs-floating-bar__item">{item}{badge}</div>

@@ -88,6 +88,7 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'Drawer', figma: 'drawer-organism (4394:21241)', render: () => <SurfDemoDrawer /> });
   function SurfDemoDrawer() {
     const [open, setOpen] = React.useState(false);
+    const [blocking, setBlocking] = React.useState(false);
     return <>
       <Row label="small · folded (header only)" top>
         <Drawer inline height={709} title="{title}" tabs={<Tabs />} subtitle="{Subtitle}" segmented={<Seg />} />
@@ -100,6 +101,13 @@ export default IFS_GALLERY;
         <Button type="primary" onClick={() => setOpen(true)}>Open drawer</Button>
         <Drawer open={open} onOpenChange={setOpen} title="Node details" subtitle="Pump station 4"><Filler>Esc or ✕ closes. The arrows button switches small ↔ large; the diagonal button folds it to the header.</Filler></Drawer>
       </Live>
+      <Row label="blocking: dismissible={false} (SF-5, rule 14.14)">
+        <Button onClick={() => setBlocking(true)}>Open blocking drawer</Button>
+        <Drawer open={blocking} onOpenChange={setBlocking} dismissible={false} overlay="strong" title="Finish the import">
+          <Filler h={80}>No ✕ and no collapse; Esc and the overlay click do nothing. The task closes it.</Filler>
+          <Button type="primary" onClick={() => setBlocking(false)}>Finish import</Button>
+        </Drawer>
+      </Row>
     </>;
   }
 
@@ -115,6 +123,11 @@ export default IFS_GALLERY;
     <Row label="actions + onClose (✕ instead of collapse)" top>
       <IFS.Inline gap="600" style={{ height: 240 }}>
         <Panel title="Details" showEvidence={false} onClose={() => {}} actions={<Button type="tertiary" size="s" iconLeft="system-plus">Add</Button>} />
+      </IFS.Inline>
+    </Row>
+    <Row label="title as a node: the region is named by it (SF-3, aria-labelledby)" top>
+      <IFS.Inline gap="600" style={{ height: 240 }}>
+        <Panel title={<>Open questions <IFS.Counter size="s">3</IFS.Counter></>} showEvidence={false} />
       </IFS.Inline>
     </Row>
     <Row label="live"><span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>The panels above collapse with |→ and expand from the 48px rail’s ←|.</span></Row>
@@ -134,7 +147,7 @@ export default IFS_GALLERY;
       <Popover inline size="s" title="More filters" count={4}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n => <IFS.Chip key={n}>{n}</IFS.Chip>)}</div>
       </Popover>
-      <Popover inline size="s" showClose={false}>
+      <Popover inline size="s" showClose={false} aria-label="Applied filters">
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review'].map(n => <IFS.Chip key={n}>{n}</IFS.Chip>)}</div>
       </Popover>
     </Row>
@@ -142,18 +155,24 @@ export default IFS_GALLERY;
       <Popover trigger={<Button iconRight="arrow-chevron-down">16 Documents</Button>} title="Documents" count={16} search onFilter={() => {}}>
         <Filler h={80}>Esc, outside click or ✕ closes.</Filler>
       </Popover>
+      <Popover trigger={<Button iconRight="arrow-chevron-down">Sort</Button>} showClose={false} size="s">
+        <Filler h={40}>No title: the dialog is named by its trigger, "Sort" (SF-4).</Filler>
+      </Popover>
     </Live>
   </> });
 
   IFS_GALLERY.push({ name: 'FloatingBar', figma: 'floating-bar-organism (7405:22521)', render: () => <SurfDemoFloatingBar /> });
   function SurfDemoFloatingBar() {
     const [open, setOpen] = React.useState(false);
+    const [n, setN] = React.useState(675);
     const badge = <span className="t-label-m-medium" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-100)', height: 16, padding: '0 var(--space-150)', borderRadius: 'var(--radius-pill)', background: 'var(--color-background-danger-soft)', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft)', color: 'var(--color-text-danger)' }}>● 3</span>;
     return <>
       <Row label="default"><FloatingBar inline category="Folder" item="Item" badge={badge} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => {}} /></Row>
       <Live>
-        <Button type="primary" onClick={() => setOpen(true)}>Select 675 assets</Button>
-        <FloatingBar open={open} category="Selected" item="675 assets" secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => setOpen(false)} />
+        <Button type="primary" onClick={() => { setN(675); setOpen(true); }}>Select 675 assets</Button>
+        <Button disabled={!open} onClick={() => setN(v => v + 1)}>Add one more</Button>
+        <span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>Announced once when it appears and when the item changes (SF-1). Tab reaches it once; ← / → and Home / End move across its buttons (SF-2).</span>
+        <FloatingBar open={open} category="Selected" item={`${n} assets`} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => setOpen(false)} />
       </Live>
     </>;
   }
