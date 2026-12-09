@@ -246,6 +246,24 @@ function Tags({ items, max, active, listOpen }) { // listOpen: the field's list 
 }
 
 // Keyboard + open state shared by the dropdowns.
+// Typeahead (3-G, owner Dec 9; WAI-ARIA APG menu and listbox): a printable key moves to the next enabled item whose label starts with what was
+// typed; keys typed within 500 ms build a word ("pl" → "Plan"); the same letter again cycles through the items that start with it. Group titles,
+// dividers and disabled items are skipped. Shared by Menu and the Select / MultiSelect lists. Returns the item index or -1.
+const isTypeKey = e => e.key.length === 1 && e.key !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey;
+function useTypeahead() {
+  const buf = useRef(''), at = useRef(0);
+  return (key, labels, current) => {
+    const now = Date.now();
+    buf.current = now - at.current < 500 ? buf.current + key.toLowerCase() : key.toLowerCase();
+    at.current = now;
+    const same = buf.current.split('').every(c => c === buf.current[0]);
+    const q = same ? buf.current[0] : buf.current;
+    const n = labels.length, start = same || current < 0 ? current + 1 : current;
+    for (let k = 0; k < n; k++) { const i = (((start + k) % n) + n) % n; const l = labels[i]; if (l != null && l.toLowerCase().startsWith(q)) return i; }
+    return -1;
+  };
+}
+const labelText = o => (o == null || o.disabled || o.divider || o.title != null ? null : typeof o.label === 'string' || typeof o.label === 'number' ? String(o.label).trim() : null);
 function useDropdown({ open, defaultOpen, onOpenChange, disabled, opts, firstIndex }) {
   const [isOpen, setOpenRaw] = useControlled(open, defaultOpen, onOpenChange);
   const [active, setActive] = useState(-1);
@@ -260,7 +278,10 @@ function useDropdown({ open, defaultOpen, onOpenChange, disabled, opts, firstInd
   const openList = (byPointer = false) => { setOpen(true); const i = firstIndex(); setScrollTo(i); setActive(byPointer ? -1 : i); };
   // step(dir): ↓ / ↑; the first arrow after a pointer open lands on the row that open showed
   const step = dir => setActive(a => (a < 0 && scrollTo >= 0 && opts[scrollTo] && !opts[scrollTo].disabled ? scrollTo : move(a, dir)));
-  return { isOpen, setOpen, active, setActive, move, open: openList, step, scrollTo };
+  const ta = useTypeahead();
+  // type(key): typeahead (3-G); opens the list first when it is closed (APG select-only combobox)
+  const type = key => { const i = ta(key, opts.map(labelText), active); if (!isOpen) setOpen(true); if (i >= 0) { setActive(i); setScrollTo(i); } };
+  return { isOpen, setOpen, active, setActive, move, open: openList, step, scrollTo, type };
 }
 function scrollActive(listRef, active, scrollTo = -1, isOpen = true) {
   const at = active >= 0 ? active : scrollTo;
@@ -375,6 +396,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
     else if (k === 'Escape' && dd.isOpen) { e.preventDefault(); e.stopPropagation(); dd.setOpen(false); }
     else if (k === 'Tab' && dd.isOpen) dd.setOpen(false);
     else if ((k === 'Backspace' || k === 'Delete') && clearable && values.length) { e.preventDefault(); clear(); }
+    else if (isTypeKey(e)) { e.preventDefault(); dd.type(k); } // typeahead (3-G)
   };
 
   const fld = useSelectField({ size, label, description, error, warning, required, disabled, ariaLabel, labelledBy, className, style, name: multi ? 'MultiSelect' : 'Select',
@@ -1178,8 +1200,10 @@ function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub
   const btns = useRef([]);
   const enabled = () => btns.current.map((b, k) => (b && !b.disabled ? k : -1)).filter(k => k >= 0);
   const focusAt = i => { const b = btns.current[i]; b && b.focus(); };
+  const ta = useTypeahead();
   const onKeyDown = (e, i, it) => {
     const en = enabled(), at = en.indexOf(i);
+    if (isTypeKey(e)) { const j = ta(e.key, items.map((x, k) => (en.includes(k) ? labelText(x) : null)), i); if (j >= 0) { e.preventDefault(); focusAt(j); } return; } // typeahead (3-G)
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); focusAt(en[(at + (e.key === 'ArrowDown' ? 1 : -1) + en.length) % en.length]); }
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); focusAt(e.key === 'Home' ? en[0] : en[en.length - 1]); }
     else if (it.items && (e.key === (submenuSide === 'left' ? 'ArrowLeft' : 'ArrowRight'))) { e.preventDefault(); setSub && setSub(i); }
@@ -1233,7 +1257,8 @@ function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub
 // Item extras: destructive (red, moved last after a divider), copy (a "Copy link" item: shows "Copied" ✓ for 2 s and stays open),
 // submenu (same as items), href (4-A, Dec 9: the item is a link, for a menu of pages). width (px) only for a one-off fixed width; prefer size.
 // The one menu of the kit (2.0.3: replaces ActionMenu, CommentMenu, CooperMenu and the comment/thread ⋯ menus).
-// Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger.
+// Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger, a letter moves to the next item
+// starting with it (typeahead, 3-G).
 function Menu({ items = [], trigger, more, anchor, inline = false, open, defaultOpen = false, onOpenChange, onSelect, align = 'end', position = 'down',
   size = 's', width, label = 'Menu', className, style }) {
   const [isOpen, setOpenRaw] = useControlled(open, defaultOpen, onOpenChange);

@@ -174,7 +174,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 
 /* ================= StatCard — stat-card-organism (3643:35055) ================= */
 .ifs-stat-card{display:flex;flex-direction:column;box-sizing:border-box;border-radius:var(--radius-card);
-  background:var(--color-surface-raised);box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft)}
+  background:var(--color-surface-raised)} /* A13 (owner Dec 9): no edge on any card; the raised fill alone (was a 1 px --color-border-soft edge) */
 .ifs-stat-card--m{gap:var(--space-100) /* the value's line height adds ~8px of its own, so 4 reads as about the padding */;padding:var(--space-inset)}
 .ifs-stat-card--s{gap:var(--space-100);padding:var(--space-inset)}
 /* The dashboard stat card (Nov 25): M with the description inline; title → value one --space-inset (20 / 16 / 12), so with --space-inset all

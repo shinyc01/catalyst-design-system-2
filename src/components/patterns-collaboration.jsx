@@ -242,7 +242,7 @@ function InviteCollaboratorModal({ open, person, mode = 'invite', title, default
   return (
     <IFS.Modal open={open} onOpenChange={v => { if (!v) onCancel && onCancel(); }} title={title || (mode === 'edit' ? 'Edit collaborator' : 'Invite collaborator')} width={440} inline={inline}
       footer={<>
-        <IFS.Button type="tertiary" size="l" onClick={onCancel}>Cancel</IFS.Button>
+        <IFS.Button type="secondary" size="l" onClick={onCancel}>Cancel</IFS.Button>
         <IFS.Button type="primary" size="l" onClick={submit}>
           {mode === 'invite' ? 'Invite' : 'Save'}</IFS.Button>
       </>}>

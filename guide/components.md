@@ -370,16 +370,18 @@ Family note: all surfaces are organisms with a free content slot; the slot holds
 
 ### modal-organism · `Modal`
 Use: Rule 14.13. Examples: confirm a collaborator and role, a critical decision, a short Save/Cancel form.
+Footer (5-A part, owner Dec 9): Secondary L + Primary L (no Tertiary); its width and alignment are still open.
 Focus (rules 9.17–9.18): opens on its first field, else its title (never ✕); traps Tab and makes the page behind `inert`; returns focus to the trigger (or its nearest container) on close. A drawer with a scrim does the same.
 Motion: rises 2 over 200 and the scrim fades in over 200; both fade out in 100 (rule 5.1).
 Overlay (B8, owner Dec 9; Figma overlay-background 338:21403): the dimming scrim is part of the Modal, set with its `overlay` prop: `strong` (default, `--color-overlay-screen-strong` + `--blur-40`), `base` (no blur) or `none`. It has no page of its own; `IFS.Overlay` stays in the kit for the Modal and the Cooper panel, its only two uses.
 
 ### floating-bar-organism · `FloatingBar`
-Use: Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (secondary buttons, then one primary) + ✕ to clear.
+Use: Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (the alternative is Secondary M, then one Primary M; SF-U3, owner Dec 9; rule 14.2) + ✕ to clear.
 Notes: Multi-select shows a count and only actions valid for the whole set.
 
 ### panel-organism · `Panel`
 Use: Rule 14.14. Examples: confidence rail, inspector, reading pane. Full height, a divider (not a shadow) on its edge; widths and mode rules 3.17–3.18.
+Over mode (A13, owner Dec 9): a Panel over the content (`panelMode="over"`, or the rail expanded over a narrow content area) takes the floating glass in Dark too, as the Drawer: `--color-surface-elevation-1` + `--blur-glass` (level 2, rule 4.2). Collapsed rail (SF-U2): one button, expand with the status dot; no evidence button (figma-differences).
 
 ### popover-organism · `Popover`
 Use: Rule 14.14 (width rule 3.17). Trigger: gets `aria-haspopup="dialog"` and `aria-expanded`; while the popover shows, a `Button` or `IconButton` trigger takes the open look (as menu triggers; 2.0.10, 11-F). Examples: detail preview, small picker, quick action list, view switcher, display settings, searchable list behind a count ("16 documents").
@@ -393,7 +395,7 @@ Groups (3-E, 3-E2): `{ title }` draws a list group title (12 bold capitals, trac
 Trigger: gets `aria-haspopup="menu"` and `aria-expanded`; its open look is the menu trigger open look (buttons).
 
 ### drawer-organism · `Drawer`
-Use: Rule 14.14. Example: node details on the map. Can expand to fill the content area. `floating` sits one `--layout-float-inset` in, below the header and above the context bar (rule 3.18).
+Use: Rule 14.14. Example: node details on the map. Three states (SF-U1, owner Dec 9; the Cooper chat's logic, orb → small → large): folded (header only), small (380, `--layout-region-panel`) and large (600, the large panel width `--layout-region-panel-l`); a second header button switches small ↔ large (`size` / `defaultSize` / `onSizeChange`, `resizable`). It never fills the content area. `floating` sits one `--layout-float-inset` in, below the header and above the context bar (rule 3.18).
 Motion: slides in from its edge over 200; slides back out in 100; reduced motion fades (rules 5.1, 9.11).
 
 ### canvas-background · `CanvasBackground`
@@ -427,6 +429,7 @@ Use: Every content card (content, selectable, settings, link, media; rule 14.8);
 ### stat-card-organism · `StatCard`
 Use: One key metric, or a row of them: title + value + optional trend or badge; `compare` for from → to. Size M by default (Nov 25) and the only size on dashboards and in the widget builder, there with the description inline; `size="s"` for dense page layouts (rule 2.6). Read-only: no hover, focus, selected or disabled; only a loading skeleton. Type: rules 2.4, 2.6.
 Dashboards and the widget builder (Nov 25): one variant only, `size="m" descriptionPosition="inline"` (never mixed with below-description cards or with S). Its height comes from its content (`--space-inset` all round, title → value `--space-inset`) and is the dashboard row unit `--size-data-viz-row` (116 / 100 / 84). The description (inline or below) is `--color-text-soft`; keep inline descriptions short (they never wrap or truncate).
+Edge (A13, owner Dec 9): none, as every card (ContentCard and HomeRowCard have none either): the raised fill alone (was a 1 px `--color-border-soft` edge). It is read-only, so no hover or selected look depends on the edge.
 Row of stat cards (B7, owner Dec 9; Figma stat-cards-row 12:104002): `StatCard cards={[...]}` draws the row, equal width on the grid: `rows={1}` every card on one line, `rows={2}` two per line. StatCard and the row are one component; `StatCardsRow` (the old row) is a deprecated alias until 3.0 (warns once).
 
 ### marker-atom · `TimelineMarker`
@@ -824,7 +827,7 @@ Use: The product shell: nav bar, side nav, page header, content, optional panel,
 Use: Layout spacing between things in a screen (rule 3.12). Layout helpers, not components (B10, owner Dec 9): documented in Foundations › Spacing.
 
 ### scroll-bar-atom · `ScrollArea`, `ScrollBar`
-Use: Custom scrollbar inside scrolling surfaces (popover, drawer): an 8 track with a 4 bar in place of the native scrollbar. A helper, not a component (B9, owner Dec 9): the scrollbar look is documented in Foundations › Layout; `ScrollBar` draws the bar alone for static mocks.
+Use: Custom scrollbar inside scrolling surfaces (popover, drawer): an 8 track with a 4 bar in place of the native scrollbar. The thumb is `--color-border-strong` (DD-U2, owner Dec 9; was `--color-background-neutral`, 1.26–1.62:1), as the kit scrollbar (`.ifs-scroll`) of panels, drawers, popovers and modals: 4.04 on the Dark page, 3.63 raised, 4.38 on the drawer / popover glass; Light 4.25 page, 4.74 white popover, 4.66 drawer glass (WCAG 1.4.11). It can still be dragged. A helper, not a component (B9, owner Dec 9): the scrollbar look is documented in Foundations › Layout; `ScrollBar` draws the bar alone for static mocks.
 
 ### Formatting · `IFS.format`
 Use: Every number, amount, percentage, date, time and fiscal year a screen shows (rules section 8).

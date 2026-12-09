@@ -439,7 +439,7 @@ function Overlay({ type = 'strong', inline, className, ...rest }) {
 
 // Figma: modal-organism (4169:208596)
 // Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),
-// secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Tertiary L + Primary L, split footer),
+// secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
 // footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,
 // overlay strong|base|none, width, inline (renders the card in place without overlay — gallery).
 function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryAction, primaryAction, footer, dismissible = true, overlay = 'strong', width, inline, className, style }) {
@@ -460,7 +460,7 @@ function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryActi
       <div className="ifs-modal__body ifs-scroll">{children}</div>
       {(footer || secondaryAction || primaryAction) && <div className="ifs-modal__footer">
         {footer || <>
-          {secondaryAction && <IFS.Button type="tertiary" size="l" iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
+          {secondaryAction && <IFS.Button type="secondary" size="l" /* 5-A (owner Dec 9): Secondary + Primary, no Tertiary */ iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
           {primaryAction && <IFS.Button type="primary" size="l" iconLeft={primaryAction.iconLeft} disabled={primaryAction.disabled} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
         </>}
       </div>}
@@ -479,10 +479,16 @@ function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryActi
 // showClose (show-button-close), tabs (node, show-tabs), subtitle + segmented (node, show-subtitle /
 // show-segmented-control), children (Content slot), side right|left, overlay none|strong|base,
 // height, inline (renders in place — gallery). Esc closes.
+// Three states (SF-U1, owner Dec 9; the same logic as the Cooper chat, orb → small → large): folded (expanded=false: header only), small
+// (today's width, --layout-region-panel 380) and large (the large panel width, --layout-region-panel-l 600). size / defaultSize small|large /
+// onSizeChange; resizable (default true) shows the second header button that switches small ↔ large.
 function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true,
+  size, defaultSize = 'small', onSizeChange, resizable = true,
   tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style }) {
   const [isOpen, setOpen] = useSurfaceState(open, defaultOpen, onOpenChange);
   const [isExp, setExp] = useSurfaceState(expanded, expanded === undefined ? defaultExpanded : undefined, onExpandedChange);
+  const [sz, setSz] = useSurfaceState(size, size === undefined ? defaultSize : undefined, onSizeChange);
+  const large = sz === 'large';
   const ref = React.useRef();
   const titleId = useSurfaceId('ifs-drawer-title');
   useSurfaceFocus(ref, !inline && isOpen, { onEscape: () => setOpen(false), trap: overlay !== 'none' });
@@ -490,11 +496,13 @@ function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpan
   if (!inline && !ex.mounted) return null;
   const panel = (
     <div ref={ref} role="dialog" /* a div, not aside: aside may not take role dialog (axe aria-allowed-role) */ aria-modal={!inline && overlay !== 'none' ? 'true' : undefined} aria-labelledby={titleId} tabIndex={-1}
-      className={IFS.cx('ifs-drawer', `ifs-drawer--${side}`, !inline && 'ifs-drawer--floating', !inline && ex.leaving && 'is-leaving', !isExp && 'ifs-drawer--collapsed', className)}
+      className={IFS.cx('ifs-drawer', `ifs-drawer--${side}`, !inline && 'ifs-drawer--floating', !inline && ex.leaving && 'is-leaving', !isExp && 'ifs-drawer--collapsed', isExp && large && 'ifs-drawer--large', className)}
       style={{ height, ...style }}>
       <div className="ifs-drawer__header">
         <h2 id={titleId} className="ifs-surface__title">{title}</h2>
         <div className="ifs-surface__actions">
+          {resizable && isExp && <IFS.IconButton icon={large ? 'arrow-horizontal-collapse' : 'arrow-horizontal-expand'} label={large ? 'Make smaller' : 'Make larger'}
+            aria-pressed={large} type="ghost" size="s" onClick={() => setSz(large ? 'small' : 'large')} />}
           {collapsible && <IFS.IconButton icon={isExp ? 'arrow-diagonal-collapse' : 'arrow-diagonal-expand'} label={isExp ? 'Collapse' : 'Expand'}
             aria-expanded={isExp} type="ghost" size="s" onClick={() => setExp(!isExp)} />}
           {showClose && <IFS.IconButton icon="system-close" label="Close" type="ghost" size="s" onClick={() => setOpen(false)} />}
@@ -619,7 +627,7 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', si
 // Figma: floating-bar-organism (7405:22521)
 // Props: category (type label, e.g. "Folder"), categoryIcon (default "chat-folder"), item (name or "3 items selected"),
 // badge (node next to the item, e.g. an indicator), secondaryAction / primaryAction = { label, onClick }
-// (Tertiary M + Primary M) or actions (node), onClose (✕ and Escape — clears the selection),
+// (Secondary M + Primary M, SF-U3) or actions (node), onClose (✕ and Escape — clears the selection),
 // open (default true), inline (in place instead of fixed top-centre — gallery).
 function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, secondaryAction, primaryAction, actions, onClose, open = true, inline, className, style }) {
   React.useEffect(() => {
@@ -638,7 +646,7 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
       <span className="ifs-floating-bar__divider" aria-hidden="true" />
       <div className="ifs-floating-bar__buttons">
         {actions || <>
-          {secondaryAction && <IFS.Button type="tertiary" size="m" onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
+          {secondaryAction && <IFS.Button type="secondary" size="m" onClick={secondaryAction.onClick} /* SF-U3 (owner Dec 9): the alternative is Secondary, rule 14.2 */>{secondaryAction.label}</IFS.Button>}
           {primaryAction && <IFS.Button type="primary" size="m" onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
         </>}
       </div>

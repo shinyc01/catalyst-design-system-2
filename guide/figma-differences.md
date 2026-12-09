@@ -138,6 +138,10 @@ The kit followed the Figma interaction specs (reports in `prototypes/phase1-prep
 | Filter panel (SO-17, SO-18, SO-U5) | Filter composition, no component set | `FilterPanel` kinds column / simple / categories / fields on one surface, all instant with no Apply or Reset (owner Dec 8); sort groups never count (FP-2) | make it a component set if the owner wants it in Figma |
 | Combobox list opening (SC-U2, owner Dec 8; rule 14.26) | "opens on focus" (Anatomy 6, 15459:11557) | opens on click, tap, typing, ↓ or Alt+↓; never on Tab or by code | change the anatomy note to match |
 | Multiple combobox (SC-14 to SC-17) | its own component set (3375:17604) | `MultiSelect searchable`: the MultiSelect field and list with a search input | none (one list, one trigger) |
+| Panel collapsed rail (SF-U2, owner Dec 9) | two buttons: the evidence button above the expand button (4305:365420) | one button: expand, with the status dot; no evidence button on the rail | drop the evidence button from the rail |
+| Stat card edge (A13, owner Dec 9) | a 1 px soft stroke round stat-card-organism | no edge on any card: the raised fill alone | remove the stroke |
+| Drawer sizes (SF-U1, owner Dec 9) | Expanded true / false | folded, small (380) and large (600, the large panel width), a second header button switches small ↔ large | add a Size=Large variant and the button |
+| Modal and FloatingBar alternative action (5-A part, SF-U3, owner Dec 9) | Tertiary | Secondary, then one Primary (rule 14.2) | swap the button type |
 | Filter edge shadow (SO-20) | a shadow at a cut-off edge | `--color-shadow-elevation-1`, 2 down, 8 blur | bind to an effect style |
 
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)

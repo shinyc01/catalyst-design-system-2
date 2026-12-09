@@ -76,13 +76,16 @@ export default IFS_GALLERY;
   function SurfDemoDrawer() {
     const [open, setOpen] = React.useState(false);
     return <>
-      <Row label="Expanded true / false" top>
+      <Row label="small · folded (header only)" top>
         <Drawer inline height={709} title="{title}" tabs={<Tabs />} subtitle="{Subtitle}" segmented={<Seg />} />
         <Drawer inline title="{title}" defaultExpanded={false} />
       </Row>
+      <Row label="large (600, the large panel width)" top>
+        <Drawer inline height={400} title="{title}" defaultSize="large" subtitle="{Subtitle}" />
+      </Row>
       <Live>
         <Button type="primary" onClick={() => setOpen(true)}>Open drawer</Button>
-        <Drawer open={open} onOpenChange={setOpen} title="Node details" subtitle="Pump station 4"><Filler>Esc or ✕ closes. Diagonal button collapses to the header.</Filler></Drawer>
+        <Drawer open={open} onOpenChange={setOpen} title="Node details" subtitle="Pump station 4"><Filler>Esc or ✕ closes. The arrows button switches small ↔ large; the diagonal button folds it to the header.</Filler></Drawer>
       </Live>
     </>;
   }
