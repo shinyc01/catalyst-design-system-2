@@ -1162,8 +1162,9 @@ function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub
       {items.map((it, i) => {
         if (it.divider) return <div key={`d${i}`} role="separator" className="ifs-menu__divider" />;
         if (it.title) return <div key={`t${i}`} role="presentation" className="ifs-menu__title">{it.title}</div>;
+        const Tag = it.href && !it.items ? 'a' : 'button'; // 4-A (Dec 9): an item with href is a link (a menu of pages, e.g. the breadcrumb's hidden levels)
         const b = (
-          <button key={`i${i}`} ref={el => (btns.current[i] = el)} type="button" role={it.selected != null ? 'menuitemcheckbox' : 'menuitem'}
+          <Tag key={`i${i}`} ref={el => (btns.current[i] = el)} type={Tag === 'button' ? 'button' : undefined} href={Tag === 'a' ? it.href : undefined} role={it.selected != null ? 'menuitemcheckbox' : 'menuitem'}
             aria-checked={it.selected != null ? !!it.selected : undefined} disabled={it.disabled} aria-haspopup={it.items ? 'menu' : undefined}
             aria-expanded={it.items ? sub === i : undefined} data-state={it.state}
             className={cx('ifs-menu__item', (it.danger || it.destructive) && 'is-danger', it.selected && 'is-selected', sub === i && 'is-open', it.description && 'has-description')}
@@ -1179,7 +1180,7 @@ function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub
             {it.shortcut && <span className="ifs-menu__shortcut">{it.shortcut}</span>}
             {it.items && <IFS.Icon name={submenuSide === 'left' ? 'arrow-caret-left-filled' : 'arrow-caret-right-filled'} size={16} className="ifs-menu__caret" />}
             {it.selected && <IFS.Icon name="system-check" size={12} className="ifs-menu__check" />}
-          </button>
+          </Tag>
         );
         return it.disabled && it.reason && IFS.Tooltip
           ? <IFS.Tooltip key={`i${i}`} content={it.reason} type="right"><span className="ifs-menu__wrap">{b}</span></IFS.Tooltip> : b;
@@ -1203,7 +1204,7 @@ function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub
 // size s (200, action menus) | l (320 = popover width, items with descriptions), label (accessible name).
 // more (true or a label): the standard "more actions" trigger, a ghost S IconButton with ⋯ (system-dots-horizont).
 // Item extras: destructive (red, moved last after a divider), copy (a "Copy link" item: shows "Copied" ✓ for 2 s and stays open),
-// submenu (same as items). width (px) only for a one-off fixed width; prefer size.
+// submenu (same as items), href (4-A, Dec 9: the item is a link, for a menu of pages). width (px) only for a one-off fixed width; prefer size.
 // The one menu of the kit (2.0.3: replaces ActionMenu, CommentMenu, CooperMenu and the comment/thread ⋯ menus).
 // Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger.
 function Menu({ items = [], trigger, more, anchor, inline = false, open, defaultOpen = false, onOpenChange, onSelect, align = 'end', position = 'down',

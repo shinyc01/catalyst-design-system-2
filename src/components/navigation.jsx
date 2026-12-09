@@ -210,33 +210,50 @@ function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel
   );
 }
 
-// Figma: breadcrumb-atom (3492:9413). Props: type previous|current|next, icon (Figma show-icon-left, previous only), disabled, state.
-function Crumb({ type = 'previous', icon, disabled, state, children, className, ...rest }) {
+// Figma: breadcrumb-atom (3492:9413). Props: type previous|current (next: deprecated until 3.0, warns once; the trail ends at the
+// current page, NV-U6), icon (Figma show-icon-left, previous only), href (4-A, Dec 9: a link; a button only for an in-page action), disabled, state.
+// Height --size-control-s (4-T1), Label/M medium (NV-8). The current crumb is plain text with aria-current="page", not focusable (NV-U5).
+let crumbNextWarned = false;
+function Crumb({ type = 'previous', icon, href, disabled, state, children, className, ...rest }) {
   if (type === 'current') return (
     <span aria-current="page" aria-disabled={disabled || undefined} data-state={state}
       className={IFS.cx('ifs-crumb', 'ifs-crumb--current', className)} {...rest}>{children}</span>
   );
-  return (
-    <button type="button" disabled={disabled} data-state={state} className={IFS.cx('ifs-crumb', `ifs-crumb--${type}`, className)} {...rest}>
-      {icon && <IFS.Icon name="arrow-chevron-left" size={16} />}
-      <span>{children}</span>
-    </button>
-  );
+  if (type === 'next' && !crumbNextWarned && typeof console !== 'undefined') { crumbNextWarned = true; console.warn('[IFS] Crumb type="next" is deprecated (2.0.12, until 3.0): the trail ends at the current page (NV-U6).'); }
+  const cls = IFS.cx('ifs-crumb', `ifs-crumb--${type}`, className);
+  const inner = <>{icon && <IFS.Icon name="arrow-chevron-left" size={16} />}<span>{children}</span></>;
+  if (href && !disabled) return <a href={href} data-state={state} className={cls} {...rest}>{inner}</a>;
+  return <button type="button" disabled={disabled} data-state={state} className={cls} {...rest}>{inner}</button>;
 }
 
 // Figma: breadcrumb-organism (67:4698).
-// Props: items [{ label, onClick, disabled }], current (index of the current crumb, default last), onSelect(index, item),
-// back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left). Crumbs after `current` render as Type=Next.
+// Props: items [{ label, href, onClick, disabled }], current (index of the current crumb, default last), onSelect(index, item),
+// back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left).
+// NV-U6 (Dec 9): the trail ends at the current page; items after `current` are not shown (they used to render as Type=Next).
+// 4-C (Dec 9): from 5 levels the middle folds: first, "…" (ghost S IconButton "Show hidden levels", opening the kit Menu with each hidden
+// level as a link, in order), parent, current.
 function Breadcrumb({ items = [], current, onSelect, back = true, className, ...rest }) {
   const cur = current != null ? current : items.length - 1;
+  const trail = items.slice(0, cur + 1);
+  const pick = (it, i) => () => { it.onClick && it.onClick(); onSelect && onSelect(i, it); };
+  const crumb = (it, i) => (
+    <Crumb type={i === cur ? 'current' : 'previous'} icon={back && i === 0 && i !== cur} href={i === cur ? undefined : it.href} disabled={it.disabled}
+      onClick={i === cur ? undefined : pick(it, i)}>{it.label}</Crumb>
+  );
+  const fold = trail.length >= 5;
+  const hidden = fold ? trail.slice(1, cur - 1) : [];
+  const shown = fold ? [0, null, cur - 1, cur] : trail.map((_, i) => i);
   return (
     <nav aria-label="Breadcrumb" className={IFS.cx('ifs-breadcrumb', className)} {...rest}>
       <ol className="ifs-breadcrumb__list">
-        {items.map((it, i) => (
-          <li key={i}>
-            {i > 0 && <span className="ifs-breadcrumb__sep" aria-hidden="true" />}
-            <Crumb type={i === cur ? 'current' : i < cur ? 'previous' : 'next'} icon={back && i === 0 && i !== cur} disabled={it.disabled}
-              onClick={i === cur ? undefined : () => { it.onClick && it.onClick(); onSelect && onSelect(i, it); }}>{it.label}</Crumb>
+        {shown.map((i, k) => (
+          <li key={i == null ? 'fold' : i}>
+            {k > 0 && <span className="ifs-breadcrumb__sep" aria-hidden="true" />}
+            {i == null
+              ? <IFS.Menu align="start" label="Hidden levels"
+                  trigger={<IFS.IconButton icon="system-dots-horizont" type="ghost" size="s" label="Show hidden levels" className="ifs-breadcrumb__fold" />}
+                  items={hidden.map((it, h) => ({ label: it.label, href: it.href, disabled: it.disabled, onClick: pick(it, h + 1) }))} />
+              : crumb(trail[i], i)}
           </li>
         ))}
       </ol>
@@ -367,8 +384,9 @@ function CanvasHeader({ columns, children, ruler = true, className, ...rest }) {
   );
 }
 
-// Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: active, disabled, state.
-function NavBarItem({ active, disabled, state, children, className, ...rest }) {
+// Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: active, disabled, href (4-A, Dec 9: a link), state.
+function NavBarItem({ active, disabled, href, state, children, className, ...rest }) {
+  if (href && !disabled) return <a href={href} aria-current={active ? 'page' : undefined} data-state={state} className={IFS.cx('ifs-navbar__item', className)} {...rest}>{children}</a>;
   return (
     <button type="button" disabled={disabled} aria-current={active ? 'page' : undefined} data-state={state}
       className={IFS.cx('ifs-navbar__item', className)} {...rest}>{children}</button>
@@ -380,7 +398,7 @@ function NavBarItem({ active, disabled, state, children, className, ...rest }) {
 // One bar (2.0.3: replaces NavBarCollapsed and ResponsiveNavBar). It collapses by its own width: below collapseBelow (px,
 // default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, A6 Dec 9; was secondary) that
 // opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
-// Props: stages [{ value, label, disabled }], value / defaultValue / onChange, collapsed (force true/false; omit = by width),
+// Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 // collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
 // logo (node; defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications,
 // user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
@@ -416,11 +434,11 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
         <nav aria-label="Stages">
           {isCollapsed
             ? <IFS.Menu align="start" label={menuLabel} open={menuOpen} defaultOpen={defaultMenuOpen} onOpenChange={onMenuOpenChange}
-                items={stages.map(s => ({ label: s.label, disabled: s.disabled, selected: navStage(s.value) === current, onClick: () => setCurrent(s.value) }))}
+                items={stages.map(s => ({ label: s.label, disabled: s.disabled, href: s.href, selected: navStage(s.value) === current, onClick: () => setCurrent(s.value) }))}
                 trigger={<IFS.IconButton icon="system-hamburger-menu" type="ghost" size="s" /* A6 (Dec 9): ghost, as the buttons beside it; open = the menu-trigger open fill */ label={currentLabel ? `${menuLabel}: ${currentLabel}` : menuLabel} />} />
             : <ul className="ifs-navbar__list">
                 {stages.map(s => (
-                  <li key={s.value}><NavBarItem active={navStage(s.value) === current} disabled={s.disabled} onClick={() => setCurrent(s.value)}>{s.label}</NavBarItem></li>
+                  <li key={s.value}><NavBarItem active={navStage(s.value) === current} disabled={s.disabled} href={s.href} onClick={() => setCurrent(s.value)}>{s.label}</NavBarItem></li>
                 ))}
               </ul>}
         </nav>

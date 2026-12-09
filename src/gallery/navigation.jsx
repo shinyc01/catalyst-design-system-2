@@ -99,14 +99,16 @@ export default IFS_GALLERY;
   } });
 
   IFS_GALLERY.push({ name: 'Breadcrumb', figma: 'breadcrumb-atom (3492:9413), breadcrumb-organism (67:4698)', render: () => <>
-    {['previous', 'current', 'next'].map(t => (
+    {['previous', 'current'].map(t => (
       <Row key={t} label={t}>
         {[undefined, 'hover', 'focus'].map(s => <Crumb key={s || 'd'} type={t} icon={t === 'previous'} state={s}>{`{${t}}`}</Crumb>)}
         <Crumb type={t} icon={t === 'previous'} disabled>{`{${t}}`}</Crumb>
       </Row>
     ))}
     <Row label="organism"><Breadcrumb items={[{ label: '{previous}' }, { label: '{current}' }]} /></Row>
-    <Row label="3 levels"><Breadcrumb items={[{ label: 'Portfolio' }, { label: 'Frameworks' }, { label: 'Q1 2026 Strategy' }]} /></Row>
+    <Row label="3 levels, links (4-A: href)"><Breadcrumb items={[{ label: 'Portfolio', href: '#portfolio' }, { label: 'Frameworks', href: '#frameworks' }, { label: 'Q1 2026 Strategy' }]} /></Row>
+    <Row label="6 levels: the middle folds into “…” (4-C)" style={{ height: 200, alignItems: 'flex-start' }}><Breadcrumb items={[{ label: 'Portfolio', href: '#p' }, { label: 'Frameworks', href: '#f' }, { label: 'Strategy', href: '#s' },
+      { label: 'Objectives', href: '#o' }, { label: 'Grid reliability', href: '#g' }, { label: 'Northgate substation' }]} /></Row>
   </> });
 
   // StageProgress (was Stepper; owner Nov 30, 4-D): shows progress only. Its stage is internal (no Step of its own); no active highlight.

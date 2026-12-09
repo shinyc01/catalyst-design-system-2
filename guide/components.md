@@ -330,11 +330,11 @@ Use: A lifecycle progress indicator, not an interactive stepper (owner Nov 30, 4
 Deprecated (2.0.10, until 3.0; each warns once): `Stepper` (the old name), `Step` (the stage is part of `StageProgress`; pass `steps`), and `active` (the highlight fill is removed, so it does nothing).
 States (S3, Nov 24): in progress = the one solid white bar (`--color-border-selected`), white icon, Label/M/medium; completed = check, bar and label in solid #cccccc, core 750 (Dec 3; was white 75%) (`--color-icon-completed`, bar `--color-border-completed`, label `--color-text-completed`; Dec 3), regular label; not started = faint bar, dotted icon and label both soft grey (`--color-icon-soft` / `--color-text-soft`, solid), regular (Dec 3: completed and not started share one weight).
 
-### breadcrumb-atom · `Breadcrumb`
-Use: One crumb; building block.
+### breadcrumb-atom · `Crumb`
+Use: One crumb; building block. Height `--size-control-s` (4-T1), Label/M medium (NV-8); with `href` a link, a button only for an in-page action (4-A). The current crumb is plain text (`aria-current="page"`), not focusable (NV-U5). `type="next"` is deprecated until 3.0 (warns once): the trail ends at the current page (NV-U6).
 
 ### breadcrumb-organism · `Breadcrumb`
-Use: The whole trail, only where a screen truly needs it; going up one level is the page header's back button (rule 14.1). Keyboard: rule 9.8.
+Use: The whole trail, only where a screen truly needs it; going up one level is the page header's back button (rule 14.1). Keyboard: rule 9.8. Items take `href` (links; Ctrl / ⌘-click opens a new tab). The trail ends at the current page (items after `current` are not shown). From 5 levels the middle folds (4-C, owner Dec 9): first, "…" (ghost S, "Show hidden levels", opening the kit `Menu` with each hidden level as a link, in order), parent, current.
 
 ### pagination-organism · `Pager`
 Use: A record pager for item-by-item content (Trace report). Never for tables (rule 14.6).

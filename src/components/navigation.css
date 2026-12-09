@@ -112,9 +112,10 @@
   background:var(--color-surface-elevation-1);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-breadcrumb__list{display:flex;align-items:center;gap:var(--space-100);margin:0;padding:0;list-style:none}
 .ifs-breadcrumb__list > li{display:flex;align-items:center;gap:var(--space-100)}
+.ifs-breadcrumb .ifs-menu{display:inline-flex} /* the 4-C "…" fold */
 .ifs-breadcrumb__sep{width:var(--size-2);height:var(--size-2);border-radius:50%;background:var(--color-icon-softer);flex:none}
-.ifs-crumb{display:inline-flex;align-items:center;gap:var(--space-50);height:calc(var(--size-control-s) - var(--space-100));margin:0;padding:0;border:0;background:none;
-  font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:nowrap;color:var(--color-text-softer);cursor:pointer;
+.ifs-crumb{display:inline-flex;align-items:center;gap:var(--space-50);height:var(--size-control-s) /* 4-T1 (Dec 9) */;margin:0;padding:0;border:0;background:none;text-decoration:none;
+  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M medium (NV-8, Dec 9) */;white-space:nowrap;color:var(--color-text-softer);cursor:pointer;
   border-radius:var(--radius-control) /* shapes the focus ring */}
 .ifs-crumb .ifs-icon{color:var(--color-icon-softer)}
 .ifs-crumb:hover,.ifs-crumb[data-state=hover]{color:var(--color-text)}
@@ -204,7 +205,7 @@
 .ifs-navbar__logo-fallback{display:inline-flex;align-items:center;width:9.75rem;height:1.875rem;font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking);white-space:nowrap} /* Heading/H3: wordmark fallback */
 .ifs-navbar__list{display:flex;align-items:center;gap:var(--space-200);margin:0;padding:0;list-style:none}
 .ifs-navbar__item{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--space-100);height:var(--size-control-m);
-  padding:var(--space-150) var(--space-250);margin:0;border:0;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap;
+  padding:var(--space-150) var(--space-250);margin:0;border:0;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap;text-decoration:none;
   background:var(--color-background-transparent);color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
 /* A6 (owner Dec 9): the ghost-button states (1-B3 D) and the SideNav text: the other stages rest in --color-text-soft and turn --color-text on
