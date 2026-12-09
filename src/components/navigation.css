@@ -130,7 +130,7 @@
 /* ---------- StageProgress (was Stepper; owner Nov 30, 4-D): stepper-organism + stepper-molecule. A lifecycle progress indicator,
    not a control: no hover-as-control, focus, disabled or error stage ---------- */
 .ifs-stage-progress{display:flex;align-items:center;margin:0;padding:0;list-style:none}
-/* stepper-molecule: fixed w128, hug height (branch) */
+/* stepper-molecule: fixed w128, hug height (branch); A5 / B3 (Dec 9): 128 in the standalone row and in the page header */
 .ifs-stage-progress > li{flex:0 0 8rem;min-width:0;display:flex}
 .ifs-stage{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-150);flex:1;min-width:0;
   padding:var(--space-100);border-radius:var(--radius-control)}
@@ -139,7 +139,8 @@
 .ifs-stage__text{display:flex;align-items:center;gap:var(--space-100);min-width:0;color:var(--color-text);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
 .ifs-stage__text .ifs-icon{color:var(--color-icon)}
-.ifs-stage__label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ifs-stage__label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;border-radius:var(--radius-control)}
+.ifs-stage__label:focus-visible{outline:none;box-shadow:var(--focus-ring)} /* A5: a cut label is focusable, so its Tooltip opens from the keyboard */
 .ifs-stage__line{height:var(--size-4);border-radius:var(--radius-pill);overflow:hidden}
 /* S3 (Nov 24, B monochrome): the current step is the one solid white bar with a white icon and a medium label; completed steps step
    back to the completed grey, core 750 (check and bar) with a regular label, so done-so-far reads as one bar; not started stays faint */
@@ -231,11 +232,9 @@
 .ifs-page-header__bar--center{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
 .ifs-page-header__center{display:flex;align-items:center;justify-content:center;min-width:0}
 .ifs-page-header__bar:not(.ifs-page-header__bar--center) > .ifs-page-header__center{flex:none} /* not centred: StageProgress keeps its width; the title truncates */
-/* In the bar the stages fit their labels (owner Nov 30, 4-D; was 352 = 4 × 88, which cut "Appr…"): each stage takes its label's width,
-   at least Figma's 88 */
+/* In the bar the stages are a fixed 128 each, as the standalone row (B3, owner Dec 9; replaces 4-D, Nov 30: fit labels, min 88); a cut name
+   gets the ellipsis and the kit Tooltip */
 .ifs-page-header__center > .ifs-stage-progress{width:auto}
-.ifs-page-header__center > .ifs-stage-progress > li{flex:0 0 auto;min-width:calc(var(--size-80) + var(--size-8))}
-.ifs-page-header__center > .ifs-stage-progress .ifs-stage__label{overflow:visible;text-overflow:clip}
 .ifs-page-header__bar--center .ifs-page-header__right{justify-content:flex-end;min-width:0}
 .ifs-page-header__left{display:flex;align-items:center;gap:var(--space-300);min-width:0}
 .ifs-page-header__text{display:flex;align-items:center;gap:var(--space-200);min-width:0}

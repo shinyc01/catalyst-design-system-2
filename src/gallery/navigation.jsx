@@ -121,8 +121,11 @@ export default IFS_GALLERY;
       ))}
       <Row label="organism"><Box w={264}><StageProgress current={0} steps={[{ label: 'Text' }, { label: 'Text' }, { label: 'Text' }]} /></Box></Row>
       <Row label="with button">
-        <Box w={360}><StageProgress current={cur} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l, tooltip: `${l} step` }))} /></Box>
+        <Box w={512}><StageProgress current={cur} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l, tooltip: `${l} step` }))} /></Box>
         <IFS.Button size="s" type="secondary" onClick={() => setCur(c => (c + 1) % 5)}>Next step</IFS.Button>
+      </Row>
+      <Row label="a name longer than 128: ellipsis + Tooltip on hover and focus (A5; rule 8.72: keep names to one word)">
+        <Box w={384}><StageProgress current={1} steps={[{ label: 'Input' }, { label: 'Investment readiness review' }, { label: 'Approve' }]} /></Box>
       </Row>
     </>;
   } });

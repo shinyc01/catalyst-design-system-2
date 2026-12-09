@@ -148,7 +148,7 @@ export default IFS_GALLERY;
       status={<IFS.Indicator type={tone} size="xs">{label}</IFS.Indicator>}
       views={<IFS.Inline gap="1100" align="center">
         <IFS.SegmentedControl size="s" defaultValue="overview" aria-label="View" options={[{ value: 'overview', iconLeft: 'overview', ariaLabel: 'Overview' }, { value: 'map', iconLeft: 'node-map', ariaLabel: 'Node map' }, { value: 'flow', iconLeft: 'capital-flow', ariaLabel: 'Capital flow' }]} />
-        <div style={{ width: 352 }}><IFS.StageProgress current={step} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l }))} /></div>
+        <div style={{ width: 512 }}><IFS.StageProgress current={step} steps={['Input', 'Shape', 'Review', 'Approve'].map(l => ({ label: l }))} /></div>
       </IFS.Inline>}
       actions={<>
         <IFS.CollaboratorsButton accepted={3} invited={5} />

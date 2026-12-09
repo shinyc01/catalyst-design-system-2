@@ -250,12 +250,26 @@ function Breadcrumb({ items = [], current, onSelect, back = true, className, ...
 // No focus, disabled or error state (owner Nov 30): it shows progress, it is not a control.
 const STAGE_ICON = { 'completed': 'status-success-filled', 'in-progress': 'select-active-filled', 'not-started': 'select-empty-filled' };
 const STAGE_SR = { 'completed': 'completed', 'in-progress': 'in progress', 'not-started': 'not started' };
+// A5 (owner Dec 9): every stage is a fixed 128 wide; a cut label gets the ellipsis and the kit Tooltip with the full name, on hover and on
+// focus (a cut label becomes focusable so the keyboard can reach its name; stage names should fit 128, rule 8.72).
 function StageProgressStep({ status = 'not-started', tooltip, state, children, className }) {
+  const label = React.useRef(null);
+  const [cut, setCut] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = label.current; if (!el) return undefined;
+    const check = () => setCut(IFS.isTruncated(el));
+    check();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(check) : null;
+    ro && ro.observe(el);
+    return () => ro && ro.disconnect();
+  }, [children]);
   return (
     <div data-state={state} className={IFS.cx('ifs-stage', `ifs-stage--${status}`, className)}>
       <div className="ifs-stage__text">
         <IFS.Icon name={STAGE_ICON[status]} size={16} />
-        <span className="ifs-stage__label">{children}</span>
+        <span ref={label} className="ifs-stage__label" tabIndex={cut ? 0 : undefined} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>{children}</span>
+        {cut && typeof children === 'string' && <IFS.Tooltip anchor={label} content={children} active={focused} when={IFS.isTruncated} />}
         <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>, {STAGE_SR[status]}</span>
       </div>
       <div className="ifs-stage__line" />
