@@ -93,13 +93,13 @@
 /* ================= data-viz-card-organism (4457:33030) ================= */
 .ifs-dv-card{position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;min-width:0;
   padding:var(--space-inset) /* every card: inset 20 / 16 / 12 (was 16 / 20 / 20, fixed) */;border-radius:var(--radius-card);
-  background:var(--color-surface-raised);box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft)}
+  background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-dv-card:not(.ifs-dv-card--chart):not(.ifs-dv-card--cooper):not(.ifs-dv-card--drag):hover,.ifs-dv-card--hover:not(.ifs-dv-card--chart){
   background:var(--color-surface-raised-hover);box-shadow:0 0 0 var(--border-width-default) var(--color-border)}
 .ifs-dv-card--drag{background:var(--color-surface-raised-hover);box-shadow:0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-dv-card__content{display:flex;flex-direction:column;gap:var(--space-stack);min-width:0}
 /* Cooper, not focus: 4px outside gradient ring + 2px ring-gap, card itself --color-surface-secondary + --color-border-soft */
-.ifs-dv-card--cooper:not(.ifs-dv-card--chart){background:var(--color-surface-secondary);box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),0 0 0 var(--border-width-selected) var(--color-ring-gap)}
+.ifs-dv-card--cooper:not(.ifs-dv-card--chart){background:var(--color-surface-secondary);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft),0 0 0 var(--border-width-selected) var(--color-ring-gap)}
 .ifs-dv-card--cooper::before{content:"";position:absolute;inset:calc(-1 * var(--size-6));padding:var(--border-width-emphasis);border-radius:calc(var(--radius-card) + var(--size-6));pointer-events:none;
   background:linear-gradient(225deg,var(--color-cooper-text),var(--color-text));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
@@ -107,7 +107,7 @@
 /* variant="chart": the card every core chart is drawn in (2.0.6, D1 / D2): the container rule (inset on all four sides, stack gap between
    header, plot and legend) and a fixed height (default = 3 dashboard rows of 116 / 100 / 84 + 2 page gaps, 380 / 332 / 284 at a 16 gap, rule 10.3; large = 2 default cards + the page gap); the plot fills what is left */
 .ifs-dv-card--chart{gap:var(--space-stack);padding:var(--space-inset);height:var(--size-data-viz-card);overflow:visible;
-  background:var(--color-surface-secondary);box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft)}
+  background:var(--color-surface-secondary);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-dv-card--chart.ifs-dv-card--large{height:var(--size-data-viz-card-large)}
 .ifs-dv-card--chart.ifs-dv-card--auto{height:auto} /* the `height` escape hatch: the plot has a fixed height and the card hugs it */
 .ifs-dv-card--chart:hover,.ifs-dv-card--chart.ifs-dv-card--hover{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}

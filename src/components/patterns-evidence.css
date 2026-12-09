@@ -2,7 +2,7 @@
    Tokens only; where Figma differs, see guide/figma-differences.md. */
 
 /* ================= source-card (fafdbabd…; Patterns copies 12:192927, 31:74307, 31:74839) ================= */
-.ifs-source-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-200);box-sizing:border-box;width:100%;
+.ifs-source-card{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-200);box-sizing:border-box;width:100%;
   padding:var(--space-200);border-radius:var(--radius-card);background:var(--color-surface-secondary);color:var(--color-text)}
 .ifs-source-card__head{display:flex;align-items:center;gap:var(--space-200);max-width:100%;min-width:0}
 .ifs-source-card__head > .ifs-button{max-width:100%;min-width:0}

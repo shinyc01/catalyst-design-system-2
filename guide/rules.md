@@ -227,6 +227,8 @@ Docked panels sit flush against the content-area edge; the page beside them keep
 | 2 floating | `--elevation-floating` (the solid edge `--color-border-floating` + shadow; Q2, Dec 1) | popover, menu, select list, date picker, tooltip, snackbar, floating bar and floating drawer, map panels, Cooper chat and button |
 | 3 modal | `--elevation-modal` | modal (over the scrim), dragged items |
 
+**Card edge (B1, owner Dec 9; replaces A13's "no edge"):** every card (StatCard, ContentCard, TableCard, the chart card, WidgetCard, ReadinessCard, HomeRowCard, SourceCard, UserCard, VersionCard, NodeCard, the approval, version and timeline cards) draws one thin inside line at rest, `inset 0 0 0 var(--border-width-default) var(--color-border-soft)`, on its fill. Hover, selected, focus and drag keep their own edge or ring. Not cards: Cooper's chat and confirm bubbles, the legacy FileCard, comment threads, floating lists (level 2 has its own edge).
+
 `--elevation-1|2|3` are the shadow primitives behind them. Z-index bands (`--z-index-*`), lowest to highest:
 
 | Band | Value | Holds |

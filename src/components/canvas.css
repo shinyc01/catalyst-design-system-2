@@ -53,7 +53,7 @@
 
 /* ---------- node-card (1440:4401) ---------- */
 .ifs-node-card{
-  --nc-fill:var(--color-background-neutral-soft);--nc-stroke:transparent;--nc-shadow:0 0 0 0 transparent;--nc-ring:0 0 0 0 transparent;
+  --nc-fill:var(--color-background-neutral-soft);--nc-stroke:var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;--nc-shadow:0 0 0 0 transparent;--nc-ring:0 0 0 0 transparent;
   --nc-title:var(--color-text);--nc-caption:var(--color-text-softer);
   position:relative;display:flex;flex:none;align-items:flex-start;gap:var(--space-150);width:200px;min-height:5.5rem;box-sizing:border-box; /* px width on purpose: canvas nodes sit at canvas coordinates; the height grows with text */
   padding:var(--space-200);border-radius:var(--radius-card);background:var(--nc-fill);cursor:pointer;user-select:none;
@@ -264,7 +264,7 @@
 .ifs-sankey__fit{position:absolute;left:var(--space-400);bottom:var(--space-400)} /* ltr: sankey geometry */
 
 /* ---------- timiline-phase-molecule (3967:1765) / timeline-chart-organism (3967:38286) ---------- */
-.ifs-timeline-chart{--phase-col:20rem;display:flex;flex-direction:column;border-radius:var(--radius-card);background:var(--color-surface-secondary);overflow:hidden}
+.ifs-timeline-chart{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;--phase-col:20rem;display:flex;flex-direction:column;border-radius:var(--radius-card);background:var(--color-surface-secondary);overflow:hidden}
 .ifs-timeline-chart__head{display:flex;height:var(--size-64);background:var(--color-surface-overlay)}
 .ifs-timeline-chart__phase-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-200);flex:none;width:var(--phase-col);box-sizing:border-box;
   padding:calc(var(--space-200) + var(--size-1)) var(--space-300) var(--space-200);box-shadow:inset calc(-1 * var(--border-width-default)) calc(-1 * var(--border-width-default)) 0 var(--color-border-soft);

@@ -20,7 +20,7 @@
 }
 
 /* ---------- HomeRowCard: home-row-card-organism (244:117301) ---------- */
-.ifs-home-row-card{position:relative;box-sizing:border-box;display:flex;align-items:stretch;width:100%;
+.ifs-home-row-card{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;position:relative;box-sizing:border-box;display:flex;align-items:stretch;width:100%;
   border-radius:var(--radius-card);background:var(--color-surface-secondary);color:var(--color-text);
   outline:none;transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-home-row-card:has(> .ifs-home-row-card__open){cursor:pointer}

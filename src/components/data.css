@@ -173,8 +173,8 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-indicator--xs.ifs-indicator--loading{height:var(--size-14)}
 
 /* ================= StatCard — stat-card-organism (3643:35055) ================= */
-.ifs-stat-card{display:flex;flex-direction:column;box-sizing:border-box;border-radius:var(--radius-card);
-  background:var(--color-surface-raised)} /* A13 (owner Dec 9): no edge on any card; the raised fill alone (was a 1 px --color-border-soft edge) */
+.ifs-stat-card{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;display:flex;flex-direction:column;box-sizing:border-box;border-radius:var(--radius-card);
+  background:var(--color-surface-raised)}
 .ifs-stat-card--m{gap:var(--space-100) /* the value's line height adds ~8px of its own, so 4 reads as about the padding */;padding:var(--space-inset)}
 .ifs-stat-card--s{gap:var(--space-100);padding:var(--space-inset)}
 /* The dashboard stat card (Nov 25): M with the description inline; title → value one --space-inset (20 / 16 / 12), so with --space-inset all
@@ -206,7 +206,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-stat-card--s .ifs-stat-card__arrow{font:var(--font-heading-h3-medium);height:1lh}
 
 /* ================= ContentCard — content-card-organism (3643:32067) ================= */
-.ifs-content-card{--fill:var(--color-surface-raised);--stroke:0 0 0 0 transparent;--ring:0 0 0 0 transparent;
+.ifs-content-card{--fill:var(--color-surface-raised);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;--ring:0 0 0 0 transparent;
   position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;padding:var(--space-inset);
   border-radius:var(--radius-card);background:var(--fill);box-shadow:var(--ring),var(--stroke);color:var(--color-text);text-align:start;
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
@@ -260,7 +260,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* ================= Table — table-card-organism (4835:4031) and its parts ================= */
 /* Table card: ONE card for every table (IFS.Table with title/tabs/search, and IFS.DataTable). Figma table-card-organism.
    Padding inset, gap stack; the same in both, so a change reaches every table. */
-.ifs-table-card{position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;min-width:0;padding:var(--space-table-x);border-radius:var(--radius-card);background:var(--color-surface-table-card)}
+.ifs-table-card{box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft) /* B1 (owner Dec 9): every card has the thin line */;position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;min-width:0;padding:var(--space-table-x);border-radius:var(--radius-card);background:var(--color-surface-table-card)}
 .ifs-table-card__name{color:var(--color-text);font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking)} /* Heading/H4 */
 .ifs-table-card__bar{display:flex;flex-wrap:wrap /* WCAG 1.4.10: the search drops below the tabs when both don't fit */;align-items:center;justify-content:space-between;gap:var(--space-stack);min-height:var(--size-40)}
 .ifs-table-card__bar > :last-child:not(:first-child){width:22.5rem;flex:none}
