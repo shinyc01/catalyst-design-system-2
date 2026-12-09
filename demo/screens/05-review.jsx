@@ -65,7 +65,7 @@ const reviewSections = [
 
 function ScreenReview({ bp, height }) {
   const { AppShell, NavBar, SideNav, PageHeader, Indicator, SegmentedControl, StageProgress, CollaboratorsButton, CommentButton, Button,
-    SplitButton, StatCardsRow, Tabs, InvestmentValueImpact, TableReview, Panel, ReadinessEvaluation, BottomSheet, EmptyState } = IFS;
+    SplitButton, StatCardsRow, Tabs, InvestmentValueImpact, TableReview, Panel, ReadinessEvaluation, ContextBar, EmptyState } = IFS;
   const toast = useToast();
   const [tab, setTab] = React.useState('impact');
   const [approved, setApproved] = React.useState(false);
@@ -99,7 +99,7 @@ function ScreenReview({ bp, height }) {
         navBar={<NavBar stages={reviewStages} defaultValue="value" onChange={navStage} hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />}
         sideNav={<SideNav title="Value" defaultCollapsed items={[{ id: 'active', label: 'Active framework' }]} onSelect={goValueNav} />}
         header={header}
-        bottom={<BottomSheet prompts={['Explain me the value impact', 'Evaluate publish risk']} onPrompt={l => toast(l)} onCooper={() => toast('Cooper')} />}
+        bottom={<ContextBar prompts={['Explain me the value impact', 'Evaluate publish risk']} onPrompt={l => toast(l)} onCooper={() => toast('Cooper')} />}
         panel={ // through AppShell: below md (1024) the push panel folds to its rail and expands over the content (F-29, WCAG 1.4.10)
           <Panel title="Readiness evaluation" onEvidence={() => toast('Evidence chain')}>
             <ReadinessEvaluation

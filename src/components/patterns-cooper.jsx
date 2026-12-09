@@ -287,7 +287,7 @@ function CooperMessage({ status = 'answered', step, reasoning = [], reasoningOpe
 
 // ============================================================ the three chat sizes
 
-// Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the bottom sheet.
+// Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the context bar.
 // Props: type voice|text|fab (Figma Type: Voice opens by default; FAB button = Cooper avatar only),
 // value / defaultValue / onChange (text), onSend(text), onTypeChange(type) (mic ↔ keyboard), onAttach, onExpand (hover control:
 // "Expand to floating window"), speech (voice transcript; replaces the placeholder while the user talks), onFab (type=fab),
@@ -745,7 +745,7 @@ const genericAnswer = q => ({
 });
 
 // CooperChat — the whole Cooper chat behaviour (pattern component; Patterns "Chat" section 67:121910).
-// Sizes: closed (avatar + prompt chips in the bottom sheet) → bar (chat-collapsed-bar, voice by default) → compact (floating window)
+// Sizes: closed (avatar + prompt chips in the context bar) → bar (chat-collapsed-bar, voice by default) → compact (floating window)
 // → full (floating panel, one page margin in). Sending a message adds a UserMessage, then a CooperMessage that runs Analysing (Step n of total) →
 // Streaming → Answered; Stop interrupts (keeps the user message; partial answer stays + Regenerate; before any text: Try again).
 // Props: size / defaultSize / onSizeChange ('closed'|'bar'|'compact'|'full'), mode / defaultMode ('voice'|'text'),
@@ -753,7 +753,7 @@ const genericAnswer = q => ({
 // (default canned answers), prompts (empty-state chips in the full panel), renderPanel (wrap the full panel, e.g. with HistoryPanel),
 // onHistory, historyOpen, speed (ms per streamed word, default 40; 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom),
 // fullInset (space around the full panel; default the page margin, the same inset as Explore's map tools, rule 13.3; Nov 20), title / defaultTitle / onTitleChange, onNewChat,
-// apiRef receives { send(question), setSize(size) } — e.g. bottom-sheet prompt chips send straight into the chat.
+// apiRef receives { send(question), setSize(size) } — e.g. context-bar prompt chips send straight into the chat.
 function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultMode = 'voice', onModeChange, messages, defaultMessages = [], onMessagesChange,
   answer, prompts = ['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?'],
   onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--layout-float-inset)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className }) {

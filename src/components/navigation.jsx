@@ -646,7 +646,8 @@ function PageTop({ title, description, eyebrow, actions, tabs, search, headingLe
 // (+ optional CanvasHeader) on top, a scrolling content area and an optional side panel on the right.
 // Bar, sidebar, header and panel stay put; only content scrolls.
 // Props: navBar, sideNav, header (nodes), panel (node, e.g. <Panel>; right of the content, below the header), bottom (node,
-// e.g. a bottom sheet), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
+// the ContextBar of a page inside one entity, or the MapBar), cooper (4-E2, owner Dec 9: on a page with no entity, no bar; { prompts, onPrompt,
+// showPrompts, onCooper, cooperIndicator } floats the orb and prompts at the bottom end and pads the content; ignored when `bottom` is set), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
 // title + module + product (rule 9.27, WCAG 2.4.2): set the browser tab title "{title} – {module} – {product}" while the shell is shown; product defaults to "IFS Copperleaf", a second product passes its own name
 // (title = the page's own name; module omitted on a module's landing page); the old title comes back on unmount.
 // Panel mode (decided Nov 19, guide/rules.md 3.18): set by the panel's JOB, not the screen.
@@ -676,7 +677,7 @@ function useShellDismiss(ref, active, onDismiss) {
 // G4 (rule 9.16): a "Skip to content" link is the shell's first tab stop, shown on focus; it moves focus to <main>.
 let shellUid = 0;
 const SHELL_PRODUCT = 'IFS Copperleaf';
-function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bottom, children, height, skipLabel = 'Skip to content', title, module, product = SHELL_PRODUCT, className, style, ...rest }) {
+function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bottom, cooper, children, height, skipLabel = 'Skip to content', title, module, product = SHELL_PRODUCT, className, style, ...rest }) {
   React.useEffect(() => {
     if (typeof document === 'undefined' || (title == null && module == null)) return undefined;
     const before = document.title;
@@ -736,7 +737,7 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
   useShellDismiss(panelRef, over && !!onPanelClose, React.useCallback(() => onPanelClose && onPanelClose(), [onPanelClose]));
 
   // C4 (Nov 23): floating surfaces (floating drawer, over panels, Cooper chat) sit one --layout-float-inset below the page header and
-  // above the bottom sheet. AppShell measures both and sets --float-top / --float-bottom (px from the window edges) on the
+  // above the context bar. AppShell measures both and sets --float-top / --float-bottom (px from the window edges) on the
   // shell and on <html>, so surfaces rendered in a portal read them too.
   const headRef = React.useRef(null), bottomRef = React.useRef(null);
   React.useLayoutEffect(() => {
@@ -764,7 +765,7 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
 
   return (
     <div ref={ref} data-size={size}
-      className={IFS.cx('ifs-app-shell', navOverlay && 'ifs-app-shell--nav-overlay', pushRail && 'ifs-app-shell--panel-rail', overShown && 'ifs-app-shell--panel-over', className)}
+      className={IFS.cx('ifs-app-shell', cooper && !bottom && 'ifs-app-shell--cooper-float', navOverlay && 'ifs-app-shell--nav-overlay', pushRail && 'ifs-app-shell--panel-rail', overShown && 'ifs-app-shell--panel-over', className)}
       style={height ? { height, ...style } : style} {...rest}>
       <a className="ifs-skip-link ifs-button ifs-button--primary ifs-button--s" href={`#${mainId}`}
         onClick={e => { const m = document.getElementById(mainId); if (m) { e.preventDefault(); m.focus(); } }}><span className="ifs-button__label">{skipLabel}</span></a>
@@ -774,6 +775,7 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
         {header && <div ref={headRef} className="ifs-app-shell__header">{header}</div>}
         <div className="ifs-app-shell__body">
           <main id={mainId} tabIndex={-1} className="ifs-app-shell__content">{children}</main>
+          {cooper && !bottom && (React.isValidElement(cooper) ? cooper : <IFS.CooperFloat {...(cooper === true ? {} : cooper)} />)}
           {pex.mounted && <div ref={panelRef} className={IFS.cx('ifs-app-shell__panel', pushing && 'ifs-app-shell__panel--push', pex.leaving && 'is-leaving')}
             onAnimationEnd={e => { if (e.target === e.currentTarget) redraw(); }}>{panel ? side : lastPanel.current}</div>}
         </div>

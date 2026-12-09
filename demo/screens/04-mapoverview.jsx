@@ -84,7 +84,7 @@ function MapovTree() {
 
 function ScreenMapoverview({ bp, height }) {
   const { AppShell, NavBar, SideNav, PageHeader, CanvasHeader, CanvasBackground, ValueMapButton, Indicator, SegmentedControl,
-    StageProgress, Button, CollaboratorsButton, CommentButton, BottomSheet, DocumentsContext, useDocuments, TraceReport, useIssueReport } = IFS;
+    StageProgress, Button, CollaboratorsButton, CommentButton, ContextBar, DocumentsContext, useDocuments, TraceReport, useIssueReport } = IFS;
   const toast = useToast();
   const wide = bp >= 2560;
   const home = wide ? { x: -65, y: -5, zoom: MAPOV_Z * 1.31 } : { x: 0, y: -8, zoom: MAPOV_Z };
@@ -118,7 +118,7 @@ function ScreenMapoverview({ bp, height }) {
             primaryAction={<Button type="primary" size="s" onClick={() => goScreen('review')}>Review</Button>} />
           <CanvasHeader columns={mapovColumns} />
         </>}
-        bottom={<BottomSheet type="value" left={<DocumentsContext controller={docs} />}
+        bottom={<ContextBar left={<DocumentsContext controller={docs} />}
           prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} onPrompt={p => toast(p)} onCooper={() => toast('Cooper')} />}>
         {/* The trace report sits in the map's end slot (rule 13.11): beside the map when wide, over it below 1100, a bottom sheet below 720 */}
         <div className={IFS.cx('ifs-slots', shown && 'has-right')} style={{ position: 'relative', height: '100%' }}>

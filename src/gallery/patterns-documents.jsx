@@ -263,7 +263,7 @@ export default IFS_GALLERY;
           <IFS.DocumentsDropArea controller={c} style={{ overflow: 'auto', minHeight: 0 }}><InvestmentOverview /></IFS.DocumentsDropArea>
           <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)' }}><IFS.IconButton type="tertiary" size="s" icon="arrow-bar-left" label="Open panel" /></div>
         </div>
-        <IFS.BottomSheet type="value" style={{ position: 'relative' }} left={<IFS.DocumentsContext controller={c} popoverOffset={48} />}
+        <IFS.ContextBar style={{ position: 'relative' }} left={<IFS.DocumentsContext controller={c} popoverOffset={48} />}
           prompts={['Generate Annualized outcome risk by risk type chart', 'Compare to best practice']} />
         <IFS.DocumentsFeedback controller={c} />
       </div>
@@ -299,7 +299,7 @@ export default IFS_GALLERY;
                 {!draft && nodes.map(([t, title, n], i) => <div key={t} style={{ position: 'absolute', left: 52 + i * 240, top: 360 }}><IFS.NodeCard type={t} title={title} counter={n} /></div>)}
               </IFS.CanvasBackground>
             </IFS.DocumentsDropArea>
-            <IFS.BottomSheet type="value" style={{ position: 'relative' }} left={<IFS.DocumentsContext controller={c} popoverOffset={54} />}
+            <IFS.ContextBar style={{ position: 'relative' }} left={<IFS.DocumentsContext controller={c} popoverOffset={54} />}
               prompts={draft ? [] : ['Walk me through this framework', 'What hasn’t been updated in a while?']} />
           </div>
         </div>

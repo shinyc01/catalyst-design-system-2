@@ -199,7 +199,7 @@ export default IFS_GALLERY;
           <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)', boxShadow: 'inset var(--border-width-default) 0 0 var(--color-border-soft)' }}>
             <IFS.IconButton type="tertiary" size="s" icon="arrow-bar-left" label="Open panel" /></div>
         </div>
-        <IFS.BottomSheet type="value" style={{ position: 'relative' }} documents={{ label: '16 documents', icon: 'system-file', onClick: noop }} onUpload={noop}
+        <IFS.ContextBar style={{ position: 'relative' }} documents={{ label: '16 documents', icon: 'system-file', onClick: noop }} onUpload={noop}
           prompts={['Find similar past ideas', 'What could block this idea?']} />
       </div>
     );
@@ -304,7 +304,7 @@ export default IFS_GALLERY;
               </IFS.Stack>
               <SystemConfidence onEvidence={() => set(!open)} evidenceOpen={open} />
             </div>
-            <IFS.BottomSheet type="value" style={{ position: 'relative' }} documents={{ label: '16 documents', icon: 'system-file', onClick: noop }}
+            <IFS.ContextBar style={{ position: 'relative' }} documents={{ label: '16 documents', icon: 'system-file', onClick: noop }}
               prompts={['Explain me the value impact', 'Evaluate publish risk']} />
           </div>
         </div>

@@ -256,7 +256,7 @@
    "segmented-control-icon (882a35e9…, 244:119673) → IconButton secondary, or SegmentedControl with icon options",
    "compare-quick-stat-card (35bab075… = stat-capital-flow-card) → StatCard in StatCardsRow",
    "tableHeader / tableCell (609b40c3… / 81b10bef…) → DataTable",
-   "Evidence-strip-bar/all actions (4512b2ec…) → BottomSheet type=value",
+   "Evidence-strip-bar/all actions (4512b2ec…) → ContextBar",
    "ai smart search → SmartSearch",
    "page-top → PageTop (Build's is a detached copy: title only, Tabs L)",
    "explore-header (ae9026ad…, used here) → ExploreHeader; the published explore-header-pattern (0f49a18b…, 7205:33581) has four toggles",
@@ -282,7 +282,7 @@
    "Not built: timeline set (2d17d0e2) and the Chat interactions widgets (other families)"
   ] },
   "Documents": { "source": "Patterns › page Documents 12:101272, section 12:111195", "consolidated": [
-   "Evidence-strip-bar/all actions (4512b2ec) → BottomSheet type=value",
+   "Evidence-strip-bar/all actions (4512b2ec) → ContextBar",
    "content-card-organism with Top/Bottom slots (investment cards) → DataVizCard",
    "chart-strategic-objectives-breakdown By budget → VerticalBarChartItem; investment value → BarChartItem",
    "tableHeader / tableCell (9c9ffe32, 4f4be618) in the investment card → plain key/value rows",
@@ -292,7 +292,7 @@
    "change-position-overlay → DropZone (move-and-drop-background)",
    "widget frames (content-card-organism M, 6 padding, header slot) → WidgetFrame on DataVizCard / DataVizHeader",
    "widgets drawer frame → Drawer",
-   "coverage-item (747d414e…) → BottomSheet type=value inProgress",
+   "coverage-item (747d414e…) → ContextBar inProgress",
    "tableHeader / tableCell → Table; ⋮ menu (single-select-list-molecule) → Menu",
    "Not built: Switcher (90875214…) in widget-view-change-position; identity (457552c0…); Generate / Edit widget with Cooper (331:512992, 331:516733)"
   ] },
@@ -314,7 +314,7 @@
    "tableHeader / tableCell (da7b4eb4, 609b40c3, 9c9ffe32 / 688040eb, 81b10bef, 4f4be618) → Table",
    "badge (452878e4) → Badge white m; counter (d1fbe5eb) → Counter",
    "chart-header (b323b777) → DataVizHeader; cooper-evidence (23c26b5d) → Panel evidence button",
-   "sidebar-organism (9e6ee63e) → Panel; sidebar-value (7d91409b) / sidebar-pattern → SideNav; header-pattern → PageHeader; value-bottom-sheet-organism / Evidence-strip-bar → BottomSheet",
+   "sidebar-organism (9e6ee63e) → Panel; sidebar-value (7d91409b) / sidebar-pattern → SideNav; header-pattern → PageHeader; value-bottom-sheet-organism / Evidence-strip-bar → ContextBar",
    "single-select-list-molecule → SplitButton menu / Menu; snackbar-organism → toast; modal-organism + overlay → Modal; text-area-organism → TextArea; search + chips → the chain filter; empty-state-organism → EmptyState",
    "stat → StatCardsRow + StatCard (compare)",
    "the page's local chain table (157:106020, 157:114827) → ApprovalChainTable; approval-chain-item (40e7aa77) is the separate ApprovalChain timeline",
@@ -329,7 +329,7 @@
   ] },
   "Evidence chain": { "source": "Patterns › page Evidence Chain 12:339982, section 31:74911 (from a card 31:74912, from system confidence 31:76687, tabs 31:77235, confidence states 31:78104, peer benchmark empty 297:75583)", "consolidated": [
    "hand-drawn Evidence strength frame (31:76682) → EvidenceStrength",
-   "Evidence-strip-bar/all actions (4512b2ec) → BottomSheet type=value",
+   "Evidence-strip-bar/all actions (4512b2ec) → ContextBar",
    "three local source card sets (fafdbabd 12:192927, c199d918 31:74307, 8c43da20 31:74839) → SourceCard",
    "modal-organism used as the drawer on the empty-state frames (297:76633) → EvidenceChainDrawer",
    "tabItem (f15b3452) → SegmentedControl s",

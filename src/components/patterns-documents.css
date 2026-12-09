@@ -121,7 +121,7 @@ button.ifs-vbar{cursor:pointer}
 .ifs-docs-popover__empty{display:flex;align-items:center;justify-content:center;min-height:7.5rem;color:var(--color-text);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
 
-/* Cooper's context (left side of the value bottom sheet) with the popover anchored above the bar. */
+/* Cooper's context (left side of the ContextBar) with the popover anchored above the bar. */
 .ifs-docs-context{position:static;display:flex;align-items:center}
 .ifs-docs-context__pop{position:fixed;z-index:var(--z-index-popover)}
 .ifs-docs-context__file{display:none}

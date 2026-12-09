@@ -5,7 +5,7 @@ import { IFS } from './registry.js';
 // Patterns › Documents (Patterns file KmmVU2D0kqWr0dC1xXNzWw, page 12:101272, section 12:111195).
 // 1. IFS DS components the kit lacked: map pins (dot, pole, defect, flow) and the bar-chart items.
 // 2. Pattern composites for "Cooper's context" documents: useDocuments (state + rules), DocumentRow, DocumentsPopover,
-//    DocumentsContext (bottom-sheet left side + popover + upload), DocumentsDropArea (drag & drop), DocumentsFeedback (alerts/snackbars).
+//    DocumentsContext (the ContextBar left side + popover + upload), DocumentsDropArea (drag & drop), DocumentsFeedback (alerts/snackbars).
 
 const cx = (...a) => a.filter(Boolean).join(' ');
 function useCtl(value, defaultValue, onChange) {
@@ -331,9 +331,9 @@ function DocumentsPopover({ documents = [], count, editable = true, onClose, onO
   );
 }
 
-// Pattern: DocumentsContext — the left side of the value bottom sheet: "Cooper’s context", the progress bar (required context,
+// Pattern: DocumentsContext — the left side of the ContextBar: "Cooper’s context", the progress bar (required context,
 // until 100 %), the documents button ("1 Document" / "N Documents"; hidden at 0; spinner while uploading), the Upload icon-button
-// (editable only) and the popover 4px above the bar (portalled, fixed). Pass it as BottomSheet `left`.
+// (editable only) and the popover 4px above the bar (portalled, fixed). Pass it as ContextBar `left`.
 // Props: controller (useDocuments()), popoverOffset (px from the bar's left edge, default 12), title (default "Cooper’s context").
 function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper’s context", className }) {
   const input = React.useRef(null);
@@ -344,7 +344,7 @@ function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper�
   React.useLayoutEffect(() => {
     if (!c.open) { setPos(null); return; }
     const place = () => {
-      const bar = root.current && (root.current.closest('.ifs-bottom-sheet') || root.current);
+      const bar = root.current && (root.current.closest('.ifs-context-bar') || root.current);
       if (!bar) return;
       const r = bar.getBoundingClientRect();
       setPos({ /* ltr: popover placed from getBoundingClientRect */ left: r.left + popoverOffset, bottom: window.innerHeight - r.top + 4 });
@@ -368,9 +368,9 @@ function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper�
   const showBar = c.required && c.coverage < 100;
   const hasRows = c.docs.length > 0;
   return (
-    <div ref={root} className={cx('ifs-bottom-sheet__left', 'ifs-docs-context', className)}>
-      <div className="ifs-bottom-sheet__context">
-        <span className="ifs-bottom-sheet__context-title">{title}</span>
+    <div ref={root} className={cx('ifs-context-bar__left', 'ifs-docs-context', className)}>
+      <div className="ifs-context-bar__context">
+        <span className="ifs-context-bar__context-title">{title}</span>
         {showBar && (
           <div className="ifs-coverage">
             <IFS.ProgressBar value={c.coverage} label="Cooper’s context coverage" />
@@ -378,7 +378,7 @@ function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper�
           </div>
         )}
       </div>
-      <div className="ifs-bottom-sheet__buttons">
+      <div className="ifs-context-bar__buttons">
         {hasRows && (
           <IFS.Button type="tertiary" iconLeft={c.uploading ? 'system-loader' : 'system-file'}
             aria-expanded={c.open} aria-haspopup="dialog" onClick={() => c.setOpen(!c.open)}>{docLabel(c.count)}</IFS.Button>

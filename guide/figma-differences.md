@@ -11,7 +11,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Gradient (kit) | Stops (roles) |
 |---|---|
 | Cooper button (`button.css`) | `--color-cooper-button-rim-center` → `-rim`; `--color-cooper-button-glow` (`-hover`, `-pressed`) → `-glow-edge`; over `--color-cooper-button-shade` |
-| Cooper glass glow (`patterns-cooper.css`, `states.css` Cooper bar) | `--color-cooper-glow-center` → `--color-cooper-glow-edge` |
+| Cooper glass glow (`patterns-cooper.css`, `states.css` ContextBar and MapBar) | `--color-cooper-glow-center` → `--color-cooper-glow-edge` |
 | Cooper text and ring (Cooper chip, Cooper titles, Cooper card and field rings) | `--color-cooper-text` → `--color-text` |
 | Cooper chat fade (`patterns-cooper.css`) | transparent → `--color-cooper-insight-strong` |
 | Cooper avatar art (`data.css`) | `--color-cooper-art-light` → `-pink` → `-copper` → `-violet` |

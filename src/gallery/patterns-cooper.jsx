@@ -99,7 +99,7 @@ export default IFS_GALLERY;
       </div>
     );
   }
-  const sheetProps = { type: 'value', documents: { label: '16 documents' } };
+  const sheetProps = { documents: { label: '16 documents' } };
 
   /* ================================================================ components */
 
@@ -266,7 +266,7 @@ export default IFS_GALLERY;
         <p className="t-body-m-regular" style={{ color: 'var(--color-text-softer)', margin: '0 0 var(--space-300)' }}>
           Click the Cooper avatar (or press Ctrl+. / ⌘.) → collapsed bar (voice by default; keyboard icon switches to text) → send → floating window with Analysing, streaming and Stop →
           window icon docks it as the side panel; − collapses back to the avatar. Prompt chips send straight away.</p>
-        <MapScreen sheet={<IFS.BottomSheet {...sheetProps} prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} showPrompts={!open} showCooper={!open}
+        <MapScreen sheet={<IFS.ContextBar {...sheetProps} prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} showPrompts={!open} showCooper={!open}
           onCooper={() => { setMode('voice'); setSize('bar'); }} onPrompt={p => { setMode('text'); api.current.send(p); }} />}>
           <CooperChat size={size} onSizeChange={setSize} mode={mode} onModeChange={setMode} apiRef={api} />
         </MapScreen>
@@ -282,7 +282,7 @@ export default IFS_GALLERY;
         <p className="t-body-m-regular" style={{ color: 'var(--color-text-softer)', margin: '0 0 var(--space-300)' }}>
           Docked full panel with an answered message. Click a follow-up or type a question: a user bubble appears, then Cooper runs Step 1 of 2…, streams, and answers; press Stop to interrupt (Try again / Regenerate).
           Hover your message to copy or edit it. Drag a file onto the panel to attach it. <button type="button" className="t-body-m-regular" style={{ color: 'var(--color-text-soft)', background: 'none', border: 0, textDecoration: 'underline', cursor: 'pointer' }} onClick={() => setKey(key + 1)}>Reset</button></p>
-        <MapScreen key={key} sheet={<IFS.BottomSheet {...sheetProps} showPrompts={false} showCooper={false} />}>
+        <MapScreen key={key} sheet={<IFS.ContextBar {...sheetProps} showPrompts={false} showCooper={false} />}>
           <CooperChat defaultSize="full" defaultMode="text" defaultMessages={seeded} defaultTitle="Current strategy overview" />
         </MapScreen>
       </div>
@@ -304,7 +304,7 @@ export default IFS_GALLERY;
         <p className="t-body-m-regular" style={{ color: 'var(--color-text-softer)', margin: '0 0 var(--space-300)' }}>
           History docks left of the side panel (history icon in the chat header). Hover a chat for ⋯ (Pin, Rename, Move to folder, Select, Delete → Trash).
           Folders ⋯ creates folders with an icon; smart folders (Reminders, Recommendations, Trash) open in a second column; Search opens the search overlay.</p>
-        <MapScreen sheet={<IFS.BottomSheet {...sheetProps} showPrompts={false} showCooper={false} />}>
+        <MapScreen sheet={<IFS.ContextBar {...sheetProps} showPrompts={false} showCooper={false} />}>
           <CooperChat defaultSize="full" defaultMode="text" messages={msgs} onMessagesChange={setMsgs} title={title} onTitleChange={setTitle}
             historyOpen={historyOpen} onHistory={setHistoryOpen} onNewChat={() => open(null)}
             renderPanel={panel => historyOpen ? <div className="ifs-cooper-dock ifs-cooper-surface">
@@ -325,7 +325,7 @@ export default IFS_GALLERY;
           The “N Recommendations” chip opens Cooper’s window. Expand an item, Explore or Shape to walk through them, Decline / Do it; the count updates and the chip disappears at 0.
           Ask opens the Cooper chat (the two are never open together).</p>
         <MapScreen recCount={list.length} recSelected={open} onRecs={() => { setChat('closed'); setOpen(!open); }}
-          sheet={<IFS.BottomSheet {...sheetProps} prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} showPrompts={chat === 'closed' && !open} showCooper={chat === 'closed' && !open} onCooper={() => { setOpen(false); setChat('bar'); }} />}>
+          sheet={<IFS.ContextBar {...sheetProps} prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} showPrompts={chat === 'closed' && !open} showCooper={chat === 'closed' && !open} onCooper={() => { setOpen(false); setChat('bar'); }} />}>
           {open && list.length > 0 && <div className="ifs-cooper-float ifs-cooper-fade" style={{ top: 8, right: 8, maxHeight: 'calc(100% - 16px)', display: 'flex' }}>
             <CooperRecommendations recommendations={list} onRecommendationsChange={setList} onClose={() => setOpen(false)} onDone={() => setOpen(false)}
               onAsk={() => { setOpen(false); setChat('full'); }} />

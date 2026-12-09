@@ -112,41 +112,48 @@
 .ifs-cooper-chip:disabled .ifs-cooper-chip__label{background:none;color:var(--color-text-disabled)}
 .ifs-cooper-chip:disabled .ifs-icon{color:var(--color-icon-disabled)} /* Dec 3 (owner, rule 1.4): solid, the same grey as its label (was the browser's disabled colour at 50%) */
 
-/* ---------- Bottom sheets ---------- */
-.ifs-bottom-sheet{display:flex;align-items:center;gap:var(--space-300);width:100%;height:var(--size-40);box-sizing:border-box;container-type:inline-size;
+/* ---------- ContextBar (was BottomSheet, 4-E Dec 9) and MapBar (B2): one bar shell ---------- */
+.ifs-context-bar{display:flex;align-items:center;gap:var(--space-300);width:100%;height:var(--size-40);box-sizing:border-box;container-type:inline-size;
   padding:var(--space-100) var(--space-300);
   background:var(--color-surface-overlay);box-shadow:inset 0 var(--border-width-default) 0 var(--color-border-soft);
   backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
-.ifs-bottom-sheet--base{justify-content:flex-end}
-.ifs-bottom-sheet--value,.ifs-bottom-sheet--explore{justify-content:space-between}
-.ifs-bottom-sheet--explore{padding-inline-start:var(--space-150)}
-.ifs-bottom-sheet__agent{display:flex;align-items:center;gap:var(--space-150);flex:0 1 auto;min-width:0;margin-inline-start:auto}
-.ifs-bottom-sheet__agent > :not(.ifs-bottom-sheet__prompts){flex:none}
-.ifs-bottom-sheet__prompts{display:flex;align-items:center;gap:var(--space-100);min-width:0}
-.ifs-bottom-sheet__prompts > *{flex:none}
+.ifs-context-bar--base{justify-content:flex-end}
+.ifs-context-bar--documents,.ifs-context-bar--map{justify-content:space-between}
+.ifs-context-bar--map{padding-inline-start:var(--space-150)}
+.ifs-context-bar__agent{display:flex;align-items:center;gap:var(--space-150);flex:0 1 auto;min-width:0;margin-inline-start:auto}
+.ifs-context-bar__agent > :not(.ifs-context-bar__prompts){flex:none}
+.ifs-context-bar__prompts{display:flex;align-items:center;gap:var(--space-100);min-width:0}
+.ifs-context-bar__prompts > *{flex:none}
 /* Narrow (Nov 19): the prompts hide; the Cooper button stays */
-@container (max-width:719px){.ifs-bottom-sheet__prompts{display:none}}
+@container (max-width:719px){.ifs-context-bar__prompts{display:none}}
 /* Sideways scroll when space runs out (no visible bar); 4px inner padding keeps focus rings (--focus-ring, 1 out) unclipped */
-.ifs-bottom-sheet__scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:var(--space-100);margin:calc(-1 * var(--space-100))} /* a spacing step (final check TK-24) */
-.ifs-bottom-sheet__scroller::-webkit-scrollbar{display:none}
-.ifs-bottom-sheet__left{display:flex;align-items:center;gap:var(--space-300);flex:0 1 auto}
-.ifs-bottom-sheet__left > *{flex:none}
-.ifs-bottom-sheet__left > .ifs-bottom-sheet__context{flex:0 1 auto}
-.ifs-bottom-sheet__context{display:flex;align-items:center;gap:var(--space-200)}
-.ifs-bottom-sheet__context-title{color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap}
-.ifs-bottom-sheet__buttons{display:flex;align-items:center;gap:var(--space-150)}
+.ifs-context-bar__scroller{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:var(--space-100);margin:calc(-1 * var(--space-100))} /* a spacing step (final check TK-24) */
+.ifs-context-bar__scroller::-webkit-scrollbar{display:none}
+.ifs-context-bar__left{display:flex;align-items:center;gap:var(--space-300);flex:0 1 auto}
+.ifs-context-bar__left > *{flex:none}
+.ifs-context-bar__left > .ifs-context-bar__context{flex:0 1 auto}
+.ifs-context-bar__context{display:flex;align-items:center;gap:var(--space-200)}
+.ifs-context-bar__context-title{color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap}
+.ifs-context-bar__buttons{display:flex;align-items:center;gap:var(--space-150)}
 .ifs-coverage{display:flex;align-items:center;gap:var(--space-250);width:11.875rem;flex:0 1 11.875rem;min-width:6rem;box-sizing:border-box;padding:var(--space-100);border-radius:var(--radius-control)}
 .ifs-coverage .ifs-progress{flex:1 1 auto;width:auto}
 .ifs-coverage__value{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)}
-.ifs-bottom-sheet__map{display:flex;align-items:center;gap:var(--space-400);min-width:0;flex:0 1 auto}
-.ifs-bottom-sheet__fields{display:flex;align-items:center;gap:var(--space-400);min-width:0}
-.ifs-bottom-sheet__fields > *,.ifs-bottom-sheet__map > :not(.ifs-bottom-sheet__fields){flex:none}
+.ifs-context-bar__map{display:flex;align-items:center;gap:var(--space-400);min-width:0;flex:0 1 auto}
+.ifs-context-bar__fields{display:flex;align-items:center;gap:var(--space-400);min-width:0}
+.ifs-context-bar__fields > *,.ifs-context-bar__map > :not(.ifs-context-bar__fields){flex:none}
 .ifs-map-field{display:flex;flex-direction:column;gap:var(--space-100)}
 .ifs-map-field__label{padding-inline-start:var(--space-150);color:var(--color-text-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);white-space:nowrap}
 .ifs-map-field__row{display:flex;align-items:center;gap:var(--space-50);height:var(--size-16)}
 .ifs-map-field__value{padding:0 var(--space-150);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);white-space:nowrap}
-.ifs-bottom-sheet__divider{width:var(--border-width-default);height:var(--size-20);margin:0 var(--space-50);background:var(--color-border);flex:none}
-.ifs-bottom-sheet__tools{display:flex;align-items:center;gap:var(--space-100)}
+.ifs-context-bar__divider{width:var(--border-width-default);height:var(--size-20);margin:0 var(--space-50);background:var(--color-border);flex:none}
+.ifs-context-bar__tools{display:flex;align-items:center;gap:var(--space-100)}
+/* 4-E2 (owner Dec 9): pages with no entity have no bar; the orb and prompts float at the bottom end of the content area (AppShell cooper) */
+.ifs-cooper-float{position:absolute;z-index:var(--z-index-sticky);inset-inline-end:var(--layout-float-inset);inset-block-end:var(--layout-float-inset);
+  display:flex;align-items:center;gap:var(--space-150);max-width:calc(100% - 2 * var(--layout-float-inset));container-type:inline-size;pointer-events:none}
+.ifs-cooper-float > *{pointer-events:auto}
+.ifs-cooper-float__prompts{display:flex;align-items:center;gap:var(--space-100);min-width:0;overflow:hidden}
+.ifs-cooper-float__prompts > *{flex:none}
+@container content (max-width:719px){.ifs-cooper-float__prompts{display:none}} /* narrow: the prompts hide, the orb stays (as in the bar) */
 
 /* zoom-slider-atom (3275:483): 20 ticks 4px apart, the current one 16px tall with a marker */
 .ifs-zoom{position:relative;display:inline-flex;align-items:center;gap:var(--size-3);width:var(--size-80);height:var(--size-16);padding:0 var(--space-50);box-sizing:border-box;cursor:pointer} /* map zoom scale geometry on size tokens (final check TK-23) */

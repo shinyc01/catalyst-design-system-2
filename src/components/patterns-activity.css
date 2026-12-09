@@ -67,7 +67,7 @@
 /* Over panel (rule 3.18, C1, C2, C4): no scrim, the page stays usable; one --layout-float-inset in, on the floating level, so menus and popovers draw above it */
 .ifs-activity-panel--overlay,.ifs-activity-panel--contained{inset-inline-end:var(--layout-float-inset);height:auto;max-width:calc(100% - 2 * var(--layout-float-inset));
   z-index:var(--z-index-floating);box-shadow:var(--elevation-floating) /* level 2: solid edge + shadow (Q2, owner Dec 1: Cooper and over panels too) */}
-.ifs-activity-panel--overlay{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset))} /* below the header, above the bottom sheet (AppShell sets --float-top / --float-bottom) */
+.ifs-activity-panel--overlay{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset))} /* below the header, above the context bar (AppShell sets --float-top / --float-bottom) */
 .ifs-activity-panel--contained{position:absolute;inset-block:var(--layout-float-inset)} /* in from the edges of its positioned content area */
 .ifs-activity-panel--static{position:relative}
 .ifs-activity-panel > .ifs-panel{flex:1 1 auto;height:auto}

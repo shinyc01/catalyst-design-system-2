@@ -43,7 +43,7 @@
      with backdrop-filter: blur in src/components, Nov 25; add a new glass surface here). Buttons keep the system button colours. */
   *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
   :is(.ifs-cpin,.ifs-chat-panel,
-  .ifs-add-node,.ifs-add-node--typing,.ifs-apc-panel--popover,.ifs-bottom-sheet,.ifs-calendar,.ifs-canvas-header__columns,.ifs-chat-panel__bottom,
+  .ifs-add-node,.ifs-add-node--typing,.ifs-apc-panel--popover,.ifs-context-bar,.ifs-calendar,.ifs-canvas-header__columns,.ifs-chat-panel__bottom,
     .ifs-circular-button__arrow,.ifs-circular-button__label,.ifs-circular-menu__core,.ifs-circular-menu__hub,.ifs-column-filter,.ifs-comment-edit,
     .ifs-compare-header__box,.ifs-compare-list,.ifs-composer-molecule .ifs-composer,.ifs-cooper-surface,.ifs-cpin--read,
     .ifs-datepicker__popover--apply,.ifs-drawer,.ifs-dv-card--movable.is-lifted,.ifs-dv-card--movable.is-picked,.ifs-dv-tooltip,.ifs-explore-header,.ifs-file-card__tile,.ifs-floating-bar,

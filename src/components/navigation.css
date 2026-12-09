@@ -314,9 +314,11 @@
 .ifs-app-shell--panel-rail .ifs-app-shell__panel{position:absolute;inset-block:0;inset-inline-end:0;z-index:2;box-shadow:var(--elevation-floating-shadow)} /* C1 level 2; the panel draws its own edge */
 .ifs-app-shell--panel-rail .ifs-app-shell__panel,.ifs-app-shell--panel-rail .ifs-app-shell__panel > .ifs-panel{max-width:100%} /* expanded over a narrow content area (below 380): never wider than it (F-29, WCAG 1.4.10) */
 /* Over panel (evidence chain, activity, Cooper full chat): over the end of the content, no scrim, the page stays usable */
-/* C4: an over panel floats one --layout-float-inset in from the edges of the content area (so below the header and above the bottom sheet); C1 level 2 */
+/* C4: an over panel floats one --layout-float-inset in from the edges of the content area (so below the header and above the context bar); C1 level 2 */
 .ifs-app-shell--panel-over .ifs-app-shell__panel{position:absolute;inset-block:var(--layout-float-inset);inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-floating);max-width:calc(100% - 2 * var(--layout-float-inset));box-shadow:var(--elevation-floating) /* level 2: solid edge + shadow (Q2, owner Dec 1: Cooper and over panels too) */}
 .ifs-app-shell__bottom{flex:none}
+/* 4-E2 (Dec 9): with the floating orb (AppShell cooper, pages with no entity) the content gets bottom padding, so nothing hides under it (48 orb + 2 insets) */
+.ifs-app-shell--cooper-float .ifs-app-shell__content{padding-block-end:calc(var(--size-48) + 2 * var(--layout-float-inset))}
 
 /* StageProgress icons: the success icon's green becomes the completed grey (S3; core 750 since Dec 3); the check reads as a cut-out */
 .ifs-stage--completed .ifs-stage__text .ifs-icon path:first-child{fill:var(--color-icon-completed)}

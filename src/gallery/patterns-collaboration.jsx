@@ -134,7 +134,7 @@ export default IFS_GALLERY;
                 {NODES.map(([t, title, n], i) => <div key={t} style={{ position: 'absolute', left: 140 + i * 240, top: 360 }}><IFS.NodeCard type={t} title={title} counter={n} /></div>)}
               </IFS.CanvasBackground>
             </div>
-            <IFS.BottomSheet type="value" style={{ position: 'relative' }} documents={{ label: '3 documents', icon: 'system-file' }} onUpload={() => {}}
+            <IFS.ContextBar style={{ position: 'relative' }} documents={{ label: '3 documents', icon: 'system-file' }} onUpload={() => {}}
               prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} />
           </div>
         </div>

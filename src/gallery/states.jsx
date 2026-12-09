@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, BottomSheet, Button, StatCard } = IFS;
+  const { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ContextBar, MapBar, Button, StatCard } = IFS;
   const states = [undefined, 'hover', 'pressed', 'focus'];
   const Row = ({ label, children }) => <div className="g-row"><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Cell = ({ title, children, h }) => (
@@ -88,15 +88,19 @@ export default IFS_GALLERY;
 
   const prompts = ['Compare to peer', 'Compare to best practice'];
   const Labeled = ({ label, children }) => <IFS.Stack gap="200"><span className="g-label t-body-m-regular" style={{ width: 'auto' }}>{label}</span>{children}</IFS.Stack>;
-  IFS_GALLERY.push({ name: 'BottomSheet', figma: 'base-bottom-sheet-organism (4406:25590), value-bottom-sheet-organism (789:37502), explore-bottom-sheet (72:4676)', render: () => <IFS.Stack gap="600" style={{ width: 1141 }}>
-    <Labeled label="type=base"><BottomSheet prompts={prompts} /></Labeled>
-    <Labeled label="value, in progress"><BottomSheet type="value" inProgress coverage={10} prompts={prompts} documents={{ label: '3 documents' }} onUpload={() => {}} /></Labeled>
-    <Labeled label="value, not in progress"><BottomSheet type="value" prompts={prompts} documents={{ label: '3 documents' }} onUpload={() => {}} /></Labeled>
-    <Labeled label="value, Active (read-only)"><BottomSheet type="value" prompts={prompts} documents={{ label: '16 documents' }} /></Labeled>
-    <Labeled label="type=explore"><BottomSheet type="explore" prompts={['What’s this signal?', 'Open overnight log']} /></Labeled>
-    <Labeled label="600px wide: left side and prompts scroll sideways, nothing overflows"><IFS.Stack gap="300" style={{ width: 600 }}>
-      <BottomSheet type="value" inProgress coverage={10} prompts={prompts} documents={{ label: '3 documents' }} onUpload={() => {}} />
-      <BottomSheet type="explore" prompts={['What’s this signal?', 'Open overnight log']} />
+  IFS_GALLERY.push({ name: 'ContextBar', figma: 'value-bottom-sheet-organism (789:37502); was BottomSheet (4-E, owner Dec 9)', render: () => <IFS.Stack gap="600" style={{ width: 1141 }}>
+    <Labeled label="in progress"><ContextBar inProgress coverage={10} prompts={prompts} documents={{ label: '3 documents' }} onUpload={() => {}} /></Labeled>
+    <Labeled label="not in progress"><ContextBar prompts={prompts} documents={{ label: '3 documents' }} onUpload={() => {}} /></Labeled>
+    <Labeled label="Active (read-only)"><ContextBar prompts={prompts} documents={{ label: '16 documents' }} /></Labeled>
+    <Labeled label="600px wide: the left side shrinks, then the prompts hide; nothing overflows"><IFS.Stack gap="300" style={{ width: 600 }}>
+      <ContextBar inProgress coverage={10} prompts={prompts} documents={{ label: '3 documents' }} onUpload={() => {}} />
     </IFS.Stack></Labeled>
+    <Labeled label="a page with no entity: no bar; the orb and prompts float at the bottom end (AppShell cooper, 4-E2)">
+      <div style={{ position: 'relative', height: 120, background: 'var(--color-surface-page)', borderRadius: 'var(--radius-card)' }}><IFS.CooperFloat prompts={prompts} /></div>
+    </Labeled>
+  </IFS.Stack> });
+  IFS_GALLERY.push({ name: 'MapBar', figma: 'explore-bottom-sheet (72:4676); was BottomSheet type="explore" (B2, owner Dec 9)', render: () => <IFS.Stack gap="600" style={{ width: 1141 }}>
+    <Labeled label="default"><MapBar prompts={['What’s this signal?', 'Open overnight log']} /></Labeled>
+    <Labeled label="600px wide: the map fields scroll sideways, then the prompts hide"><div style={{ width: 600 }}><MapBar prompts={['What’s this signal?', 'Open overnight log']} /></div></Labeled>
   </IFS.Stack> });
 }

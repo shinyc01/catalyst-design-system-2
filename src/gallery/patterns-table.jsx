@@ -202,7 +202,7 @@ export default IFS_GALLERY;
   const BuildShell = ({ children, aside, header }) => (
     <IFS.AppShell height={900} header={header}
       navBar={<IFS.NavBar stages={STAGES} defaultValue="build" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />}
-      bottom={<IFS.BottomSheet prompts={['Brief me', 'What needs my input first?']} />}>
+      cooper={{ prompts: ['Brief me', 'What needs my input first?'] }}>
       <div style={{ display: 'flex', minHeight: '100%' }}>
         <IFS.Stack gap="500" style={{ flex: 1, minWidth: 0, padding: 'var(--space-300)' }}>{children}</IFS.Stack>
         {aside}
@@ -262,7 +262,7 @@ export default IFS_GALLERY;
           sideNav={<IFS.SideNav title="Value" defaultValue="vf" items={[{ id: 'active', label: 'Active framework' },
             { type: 'section', label: 'Library', items: [{ id: 'sf', label: 'Strategy framework' }, { id: 'vf', label: 'Value framework' }, { id: 'vm', label: 'Value models' }] },
             { id: 'hp', label: 'Human Performance' }]} />}
-          bottom={<IFS.BottomSheet prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} />}
+          cooper={{ prompts: ['Walk me through this framework', 'What hasn’t been updated in a while?'] }}
 >
           <IFS.Stack gap="500" style={{ padding: 'var(--space-300)' }}>
             <DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
@@ -309,7 +309,7 @@ export default IFS_GALLERY;
         header={<IFS.PageHeader title="Southern Feeder Replacement" id="INV-2025-0842" onBack={() => {}} backLabel="Back to Investments" onTitleMenu={() => {}} status={<IFS.Indicator type="purple" size="xs">Refining</IFS.Indicator>}
           views={<div style={{ width: 360 }}><IFS.StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label => ({ label }))} /></div>}
           actions={<><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for approval</IFS.Button></>} />}
-        bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file' }} onUpload={() => {}} prompts={['Explain gaps in confidence', 'Draft value assessment']} />}>
+        bottom={<IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file' }} onUpload={() => {}} prompts={['Explain gaps in confidence', 'Draft value assessment']} />}>
         <IFS.Stack gap="300" style={{ padding: 'var(--space-300) var(--space-1000)' }}>
           <PageTop title="Investment details" description="Core investment details, context, and current status">
             <IFS.Tabs items={[{ value: 'g', label: 'General' }, { value: 'c', label: 'Cost and schedule' }, { value: 'r', label: 'Relationships' }]} defaultValue="r" />

@@ -41,7 +41,7 @@ const libraryTabs = {
 };
 
 function ScreenLibrary({ bp, height }) {
-  const { AppShell, NavBar, SideNav, BottomSheet, Button, IconButton, DataTable, Indicator, Badge } = IFS;
+  const { AppShell, NavBar, SideNav, Button, IconButton, DataTable, Indicator, Badge } = IFS;
   const toast = useToast();
   const [section, setSection] = React.useState('sf');
   const [rows, setRows] = React.useState(libraryRows);
@@ -67,8 +67,8 @@ function ScreenLibrary({ bp, height }) {
           onSearch={() => toast('Search')} onSettings={() => toast('Settings')} onNotifications={() => toast('Notifications')} />}
         sideNav={<SideNav title="Value" items={libraryNav} value={section}
           onSelect={goValueNav} />}
-        bottom={<BottomSheet prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} cooperIndicator={false}
-          onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+        cooper={{ prompts: ['Walk me through this framework', 'What hasn’t been updated in a while?'],
+          onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
         <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--layout-page-gap)', paddingBottom: 'var(--layout-page-gap)' }}>
           <DataTable variant="standard" rows={rows} onRowsChange={setRows} filterTabs={libraryTabs}
             pageTop={{ title: 'Strategy framework', description: 'Published, archived, and draft strategy frameworks',

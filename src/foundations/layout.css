@@ -17,7 +17,7 @@
 :root{
   --layout-bp-sm:600px;--layout-bp-md:1024px;--layout-bp-lg:1440px;--layout-bp-xl:1920px; /* reserved: JS and docs tokens (CSS can't read tokens in @media) */
   --layout-columns:4;--layout-page-margin:var(--space-400);--layout-page-gap:var(--space-400);
-  --layout-float-inset:var(--layout-page-margin); /* C4: floating panels, the snackbar stack and map slots sit one page margin in, below the header, above the bottom sheet, from the window edge */
+  --layout-float-inset:var(--layout-page-margin); /* C4: floating panels, the snackbar stack and map slots sit one page margin in, below the header, above the context bar, from the window edge */
   --layout-max-content-width:100rem; /* 1600: the page content cap (rule 3.15; moved here from tokens.css, audit run 2 T2-20) */
   --layout-max-content-width-wide:140rem; /* 2240: the cap of .ifs-page--wide (rule 3.15, 2.0.7) */
   /* Regions: min / default / max. Push the content at md and up; overlay below md. */
@@ -33,8 +33,8 @@
   --layout-popover-width-s:17.5rem; /* 280: the compact popover (Popover size="s") for small pick lists, e.g. the chip row's +N (3-B compact popover, owner Dec 8) */
   /* Menus: two widths (2.0.3). S for action menus (Carbon 180–288, Material 112–280); L = the popover width, for items with descriptions */
   --layout-menu-width-s:12.5rem;--layout-menu-width-l:var(--layout-popover-width);
-  /* Cooper: the full chat can be dragged from the panel width (--layout-region-panel, 380) up to 720 (rule 3.17); the compact window opens from the orb's spot: --layout-float-inset from the end, above the bottom sheet (C4) */
-  --layout-chat-width-max:45rem;--cooper-compact-end:var(--layout-float-inset);--cooper-compact-bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset)); /* C4: the compact chat opens from the orb's spot (its bottom-end corner where the orb's was), above the bottom sheet */
+  /* Cooper: the full chat can be dragged from the panel width (--layout-region-panel, 380) up to 720 (rule 3.17); the compact window opens from the orb's spot: --layout-float-inset from the end, above the context bar (C4) */
+  --layout-chat-width-max:45rem;--cooper-compact-end:var(--layout-float-inset);--cooper-compact-bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset)); /* C4: the compact chat opens from the orb's spot (its bottom-end corner where the orb's was), above the context bar */
 }
 @media (min-width:600px){:root{--layout-columns:8;--layout-page-margin:var(--space-600)}}
 @media (min-width:1024px){:root{--layout-columns:12}}

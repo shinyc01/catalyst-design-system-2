@@ -211,29 +211,53 @@ const DEFAULT_MAP_TOOLS = [
   { icon: 'system-world-web', label: 'Globe view' },
 ];
 
-// Figma: base-bottom-sheet-organism (4406:25590), value-bottom-sheet-organism (789:37502), explore-bottom-sheet (72:4676)
-// The Cooper entry point at the bottom of the content area, 40px tall, full width. Place it in AppShell's `bottom` slot.
-// Props (all types): type base|documents|explore (base = broad pages; documents = every page inside one entity, rule 14.18;
-// 'value' is the old name for documents and still works; explore = Explore tab),
-// prompts (labels → PromptButton M; Figma shows two), onPrompt(label), showPrompts (default true), showCooper (show-cooper, default true),
-// onCooper (FAB click), cooperIndicator (FAB Show indicator; Figma sheets turn it off).
-// type="documents" (or "value"): inProgress (Figma In progress: shows the coverage bar), coverage 0–100, cooperContext (cooper-context, default true),
-//   documents = { label, icon, onClick } (show-documents-button, tertiary M), onUpload (show-upload-button; omit on an Active framework = read-only).
-// type="explore": fields [{ key, label, options, value, zoom }], values/onFieldChange(key, value), zoom/onZoomChange, lastSync,
-//   tools [{ icon, label, onClick }] (ghost S icon buttons). `left` replaces the whole left side for any type.
-// Narrow widths (e.g. 600px): the left side shrinks first (coverage bar, then the map fields scroll sideways), then the
-// prompts scroll sideways; the FAB, buttons and map tools never get cut.
-function BottomSheet({ type = 'base', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false,
-  inProgress = false, coverage = 0, cooperContext = true, documents, onUpload,
-  fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS,
-  left, className, ...rest }) {
-  if (type === 'documents') type = 'value'; // same sheet, clearer name (Nov 20)
+// The bar shell (40 tall, full width, glass, the top hairline) and its Cooper end (prompts + the orb), shared by ContextBar and MapBar.
+function BarAgent({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false }) {
+  return (
+    <div className="ifs-context-bar__agent">
+      {showPrompts && prompts.length > 0 && (
+        <div className="ifs-context-bar__prompts ifs-context-bar__scroller">
+          {prompts.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
+        </div>
+      )}
+      <FtaButton stroke={false} indicator={cooperIndicator} onClick={onCooper} />
+    </div>
+  );
+}
+function BarShell({ kind, label, left, showCooper = true, prompts, onPrompt, showPrompts, onCooper, cooperIndicator, className, ...rest }) {
+  return (
+    <div role="region" aria-label={label} className={IFS.cx('ifs-context-bar', `ifs-context-bar--${kind}`, kind === 'map' && 'ifs-map-bar', className)} {...rest}>
+      {left}
+      {showCooper && <BarAgent prompts={prompts} onPrompt={onPrompt} showPrompts={showPrompts} onCooper={onCooper} cooperIndicator={cooperIndicator} />}
+    </div>
+  );
+}
+
+// Figma: value-bottom-sheet-organism (789:37502); renamed ContextBar (owner Dec 9, 4-E; was BottomSheet).
+// One entity's context documents at the bottom of the content area (Cooper's context, N Documents, upload), 40 tall, full width,
+// in AppShell's `bottom` slot, on every page inside one entity (rule 14.18). The orb and prompts sit in it only so the two don't clash.
+// Pages with no entity (PageTop pages: Command, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell `cooper`, 4-E2).
+// Props: prompts (labels → PromptButton M), onPrompt(label), showPrompts (default true), showCooper (default true), onCooper (FAB click),
+// cooperIndicator (FAB Show indicator; Figma bars turn it off), inProgress (shows the coverage bar), coverage 0–100, cooperContext (default true),
+// documents = { label, icon, onClick } (tertiary M), onUpload (omit on an Active framework = read-only), left (replaces the whole left side,
+// e.g. DocumentsContext). type: "documents" (default; "value" is the old name and still works); "base" is deprecated until 3.0 (warns once:
+// pages with no entity float the orb instead); "explore" is deprecated until 3.0 (warns once: use MapBar).
+// Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then the prompts hide; the FAB and buttons never get cut.
+let ctxBaseWarned = false, ctxExploreWarned = false, bottomSheetWarned = false;
+function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false,
+  inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, left, className, ...rest }) {
+  if (type === 'explore') {
+    if (!ctxExploreWarned && typeof console !== 'undefined') { ctxExploreWarned = true; console.warn('[IFS] ContextBar type="explore" is deprecated (2.0.12, until 3.0): the map bar is its own part; use IFS.MapBar.'); }
+    return <MapBar prompts={prompts} onPrompt={onPrompt} showPrompts={showPrompts} showCooper={showCooper} onCooper={onCooper} cooperIndicator={cooperIndicator} left={left} className={className} {...rest} />;
+  }
+  if (type === 'base' && !ctxBaseWarned && typeof console !== 'undefined') { ctxBaseWarned = true; console.warn('[IFS] ContextBar type="base" is deprecated (2.0.12, until 3.0): pages with no entity have no bar; pass AppShell cooper={{ prompts, onPrompt, onCooper }} so the orb and prompts float at the bottom end.'); }
+  const base = type === 'base';
   let leftSide = left;
-  if (leftSide === undefined && type === 'value' && cooperContext) {
+  if (leftSide === undefined && !base && cooperContext) {
     leftSide = (
-      <div className="ifs-bottom-sheet__left">
-        <div className="ifs-bottom-sheet__context">
-          <span className="ifs-bottom-sheet__context-title">Cooper’s context</span>
+      <div className="ifs-context-bar__left">
+        <div className="ifs-context-bar__context">
+          <span className="ifs-context-bar__context-title">Cooper’s context</span>
           {inProgress && (
             <div className="ifs-coverage">
               <IFS.ProgressBar value={coverage} label="Cooper’s context coverage" />
@@ -241,56 +265,73 @@ function BottomSheet({ type = 'base', prompts = [], onPrompt, showPrompts = true
             </div>
           )}
         </div>
-        <div className="ifs-bottom-sheet__buttons">
+        <div className="ifs-context-bar__buttons">
           {documents && <IFS.Button type="tertiary" iconLeft={documents.icon === undefined ? 'system-file' : documents.icon} onClick={documents.onClick}>{documents.label}</IFS.Button>}
           {onUpload && <IFS.Tooltip content="Upload documents"><IFS.IconButton type="tertiary" size="m" icon="system-upload" label="Upload documents" onClick={onUpload} /></IFS.Tooltip>}
         </div>
       </div>
     );
   }
-  if (leftSide === undefined && type === 'explore') {
-    leftSide = (
-      <div className="ifs-bottom-sheet__map">
-        <div className="ifs-bottom-sheet__fields ifs-bottom-sheet__scroller">
-        {fields.map(f => (
-          <div key={f.key} className="ifs-map-field">
-            <span className="ifs-map-field__label">{f.label}</span>
-            <div className="ifs-map-field__row">
-              <IFS.Select variant="quiet" listPosition="up" aria-label={f.label} options={f.options || []} /* rule 8.46 (audit final H09): no placeholder; the visible label is above */
-                value={values ? (values[f.key] ?? null) : undefined} defaultValue={f.value ?? null}
-                onChange={v => onFieldChange && onFieldChange(f.key, v)} />
-              {f.zoom && <ZoomSlider value={zoom} defaultValue={defaultZoom} onChange={onZoomChange} />}
-            </div>
+  return <BarShell kind={base ? 'base' : 'documents'} label={base ? 'Cooper' : 'Context'} left={leftSide} showCooper={showCooper} prompts={prompts} onPrompt={onPrompt}
+    showPrompts={showPrompts} onCooper={onCooper} cooperIndicator={cooperIndicator} className={className} {...rest} />;
+}
+
+// Figma: explore-bottom-sheet (72:4676); its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
+// The Explore / Study map bar: map fields, zoom, last sync, map tools, and the orb. It reuses the bar shell.
+// Props: fields [{ key, label, options, value, zoom }], values / onFieldChange(key, value), zoom / defaultZoom / onZoomChange, lastSync,
+// tools [{ icon, label, onClick }] (ghost S icon buttons), left (replaces the whole left side), prompts / onPrompt / showPrompts / showCooper /
+// onCooper / cooperIndicator as ContextBar. Narrow: the map fields scroll sideways, then the prompts hide; the FAB and map tools never get cut.
+function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS,
+  prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, left, className, ...rest }) {
+  const leftSide = left !== undefined ? left : (
+    <div className="ifs-context-bar__map">
+      <div className="ifs-context-bar__fields ifs-context-bar__scroller">
+      {fields.map(f => (
+        <div key={f.key} className="ifs-map-field">
+          <span className="ifs-map-field__label">{f.label}</span>
+          <div className="ifs-map-field__row">
+            <IFS.Select variant="quiet" listPosition="up" aria-label={f.label} options={f.options || []} /* rule 8.46 (audit final H09): no placeholder; the visible label is above */
+              value={values ? (values[f.key] ?? null) : undefined} defaultValue={f.value ?? null}
+              onChange={v => onFieldChange && onFieldChange(f.key, v)} />
+            {f.zoom && <ZoomSlider value={zoom} defaultValue={defaultZoom} onChange={onZoomChange} />}
           </div>
-        ))}
-        {lastSync != null && <div className="ifs-map-field">
-          <span className="ifs-map-field__label">Last sync</span>
-          <div className="ifs-map-field__row"><span className="ifs-map-field__value">{lastSync}</span></div>
-        </div>}
         </div>
-        <span className="ifs-bottom-sheet__divider" aria-hidden="true" />
-        <div className="ifs-bottom-sheet__tools">
-          {tools.map(t => <IFS.Tooltip key={t.icon} content={t.label}><IFS.IconButton size="s" icon={t.icon} label={t.label} onClick={t.onClick} /></IFS.Tooltip>)}
-        </div>
+      ))}
+      {lastSync != null && <div className="ifs-map-field">
+        <span className="ifs-map-field__label">Last sync</span>
+        <div className="ifs-map-field__row"><span className="ifs-map-field__value">{lastSync}</span></div>
+      </div>}
       </div>
-    );
-  }
+      <span className="ifs-context-bar__divider" aria-hidden="true" />
+      <div className="ifs-context-bar__tools">
+        {tools.map(t => <IFS.Tooltip key={t.icon} content={t.label}><IFS.IconButton size="s" icon={t.icon} label={t.label} onClick={t.onClick} /></IFS.Tooltip>)}
+      </div>
+    </div>
+  );
+  return <BarShell kind="map" label="Map" left={leftSide} showCooper={showCooper} prompts={prompts} onPrompt={onPrompt} showPrompts={showPrompts}
+    onCooper={onCooper} cooperIndicator={cooperIndicator} className={className} {...rest} />;
+}
+
+// BottomSheet: the old name of ContextBar (owner Dec 9, 4-E), deprecated until 3.0 (warns once). type explore → MapBar, base → the
+// deprecated base bar, documents / value → ContextBar.
+function BottomSheet({ type = 'base', ...props }) {
+  if (!bottomSheetWarned && typeof console !== 'undefined') { bottomSheetWarned = true; console.warn('[IFS] BottomSheet is deprecated (2.0.12, until 3.0): it is renamed ContextBar (one entity\'s context documents); the map bar is IFS.MapBar; pages with no entity float the orb (AppShell cooper).'); }
+  if (type === 'explore') return <MapBar {...props} />;
+  return <ContextBar type={type === 'value' ? 'documents' : type} {...props} />;
+}
+
+// 4-E2 (owner Dec 9): on a page with no entity the orb and prompts float at the bottom end (PromptButton M + FtaButton), no bar.
+// AppShell renders it from its `cooper` prop and gives the content bottom padding so nothing hides under it.
+function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className }) {
   return (
-    <div role="region" aria-label="Cooper" className={IFS.cx('ifs-bottom-sheet', `ifs-bottom-sheet--${type}`, className)} {...rest}>
-      {leftSide}
-      {showCooper && (
-        <div className="ifs-bottom-sheet__agent">
-          {showPrompts && prompts.length > 0 && (
-            <div className="ifs-bottom-sheet__prompts ifs-bottom-sheet__scroller">
-              {prompts.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
-            </div>
-          )}
-          <FtaButton stroke={false} indicator={cooperIndicator} onClick={onCooper} />
-        </div>
-      )}
+    <div role="region" aria-label="Cooper" className={IFS.cx('ifs-cooper-float', className)}>
+      {showPrompts && prompts.length > 0 && <div className="ifs-cooper-float__prompts">
+        {prompts.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
+      </div>}
+      <FtaButton indicator={cooperIndicator} onClick={onCooper} />
     </div>
   );
 }
 
-Object.assign(IFS, { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ZoomSlider, BottomSheet });
-export { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ZoomSlider, BottomSheet };
+Object.assign(IFS, { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ZoomSlider, ContextBar, MapBar, BottomSheet, CooperFloat });
+export { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ZoomSlider, ContextBar, MapBar, BottomSheet, CooperFloat };

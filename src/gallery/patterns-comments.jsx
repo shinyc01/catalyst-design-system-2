@@ -260,7 +260,7 @@ export default IFS_GALLERY;
                   onOpen={t => focusOn(t)} onResolve={resolve} onUnresolve={unresolve} onCopyLink={copyLink} onClose={() => { setPanel(false); setDraft(null); }} />
               </div>}
             </div>
-            <IFS.BottomSheet type="value" style={{ position: 'relative' }} documents={{ label: '3 documents', icon: 'system-file' }} onUpload={() => {}}
+            <IFS.ContextBar style={{ position: 'relative' }} documents={{ label: '3 documents', icon: 'system-file' }} onUpload={() => {}}
               prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} />
           </div>
         </div>

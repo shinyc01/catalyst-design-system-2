@@ -62,7 +62,7 @@ function DashboardLegend({ proj }) {
 
 function ScreenDashboard({ bp, height }) {
   const { AppShell, NavBar, SideNav, PageHeader, Indicator, SegmentedControl, CooperChip, StatCardsRow, StatCard, DataVizCard,
-    BarChartItem, StackedColumnChart, DonutChart, BottomSheet } = IFS;
+    BarChartItem, StackedColumnChart, DonutChart, ContextBar } = IFS;
   const toast = useToast();
   const [nav, setNav] = React.useState('active');
   const [view, setView] = React.useState('overview');
@@ -88,7 +88,7 @@ function ScreenDashboard({ bp, height }) {
         navBar={<NavBar stages={dashboardStages} defaultValue="value" onChange={navStage} hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />}
         sideNav={<SideNav title="Value" items={dashboardNav} value={nav} onSelect={id => (id === 'active' ? setNav(id) : goValueNav(id))} />}
         header={header}
-        bottom={<BottomSheet prompts={['Generate Cooper from chart', 'Compare to best practice']} onPrompt={l => toast(l)} onCooper={() => toast('Cooper')} />}>
+        bottom={<ContextBar prompts={['Generate Cooper from chart', 'Compare to best practice']} onPrompt={l => toast(l)} onCooper={() => toast('Cooper')} />}>
         <IFS.Stack gap="page-gap" style={{ boxSizing: 'border-box', width: '100%', maxWidth: 'calc(var(--layout-max-content-width-wide) + 2 * var(--layout-page-margin))' /* a dashboard: the wide cap (rule 3.15) */, margin: '0 auto', padding: 'var(--layout-page-gap) var(--layout-page-margin)' }}>
           <div className="ifs-grid">{dashboardStats.map(c => <StatCard key={c.title} size="m" className="ifs-span-3" {...c} />)}</div>
 

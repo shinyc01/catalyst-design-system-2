@@ -231,7 +231,7 @@ export default IFS_GALLERY;
               <IFS.Button type="secondary" size="s">Dismiss</IFS.Button>
               <IFS.Button type="primary" size="s">Send for approval</IFS.Button>
             </>} />}
-          bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file' }} onUpload={() => {}}
+          bottom={<IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file' }} onUpload={() => {}}
             prompts={['Generate Annualized outcome risk by risk type chart', 'Compare to best practice']} />}>
           <div style={{ display: 'flex', minHeight: '100%' }}>
             <IFS.Stack gap="300" style={{ flex: 1, minWidth: 0, padding: 'var(--space-300)' }}>
@@ -276,7 +276,7 @@ export default IFS_GALLERY;
               <IFS.Button type="secondary" size="s">Export</IFS.Button>
               <IFS.Button type="primary" size="s">Publish</IFS.Button>
             </>} />}
-          bottom={<IFS.BottomSheet type="value" inProgress coverage={80} documents={{ label: '3 documents', icon: 'system-file' }} onUpload={() => {}}
+          bottom={<IFS.ContextBar inProgress coverage={80} documents={{ label: '3 documents', icon: 'system-file' }} onUpload={() => {}}
             prompts={['What needs my review?', "What’s due this week?"]} />}>
           <div style={{ padding: 'var(--space-300)' }}>
             <WidgetBoard value={layout} onChange={setLayout} widgets={REPORT_WIDGETS} />

@@ -29,7 +29,7 @@ const cooperDocs = [
 
 function ScreenCooper({ bp, height }) {
   const { AppShell, NavBar, SideNav, PageHeader, CanvasHeader, CanvasBackground, NodeCard, CanvasConnector, ValueMapButton,
-    Indicator, SegmentedControl, CooperChip, BottomSheet, DocumentsContext, useDocuments,
+    Indicator, SegmentedControl, CooperChip, ContextBar, DocumentsContext, useDocuments,
     ChatFullPanel, ChatCompactPanel, UserMessage, CooperMessage } = IFS;
   const toast = useToast();
   const wide = bp >= 2560;
@@ -84,7 +84,7 @@ function ScreenCooper({ bp, height }) {
             actions={<CooperChip selected={recSel} onClick={() => { setRecSel(s => !s); toast('4 Recommendations'); }}>4 Recommendations</CooperChip>} />
           <CanvasHeader columns={cooperColumns} />
         </>}
-        bottom={<BottomSheet type="value" left={<DocumentsContext controller={docs} />} showPrompts={false} prompts={[]}
+        bottom={<ContextBar left={<DocumentsContext controller={docs} />} showPrompts={false} prompts={[]}
           onCooper={() => setChat(c => (c === 'closed' ? 'full' : 'closed'))} />}>
         <div style={{ position: 'relative', height: '100%' }}>
           <CanvasBackground apiRef={api} view={view} onViewChange={setView} aria-label="Strategy framework map" style={{ position: 'absolute', inset: 0 }}

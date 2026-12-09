@@ -122,7 +122,7 @@ export default IFS_GALLERY;
         header={<IFS.PageHeader title="Copy of Q1 2026 Enterprise Value Framework" onBack={noop} backLabel="Back to Value frameworks" onTitleMenu={noop} status={status}
           views={<div style={{ width: 344 }}><IFS.StageProgress steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={stage} /></div>}
           actions={actions} />}
-        bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file', onClick: noop }} prompts={['Explain me the value impact', 'Evaluate publish risk']} />}>
+        bottom={<IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file', onClick: noop }} prompts={['Explain me the value impact', 'Evaluate publish risk']} />}>
         <div style={{ display: 'flex', height: '100%', minHeight: 0 }}>{children || <ReviewContent />}{panel}</div>
       </IFS.AppShell>
     );
@@ -171,7 +171,7 @@ export default IFS_GALLERY;
           views={<div style={{ width: 344 }}><IFS.StageProgress steps={['Input', 'Shape', 'Review', 'Approve'].map(label => ({ label }))} current={1} /></div>}
           actions={<><IFS.CollaboratorsButton accepted={1} invited={1} /><IFS.CommentButton /><IFS.Button type="primary" size="s" disabled={shown}>Review</IFS.Button></>} />
           <IFS.CanvasHeader columns={COLS} /></>}
-        bottom={<IFS.BottomSheet type="value" documents={{ label: '3 documents', icon: 'system-file', onClick: noop }} onUpload={noop} prompts={['Walk me through this framework', "What hasn’t been updated in a while?"]} />}>
+        bottom={<IFS.ContextBar documents={{ label: '3 documents', icon: 'system-file', onClick: noop }} onUpload={noop} prompts={['Walk me through this framework', "What hasn’t been updated in a while?"]} />}>
         <div style={{ position: 'relative', height: '100%' }}>
           <IFS.CanvasBackground defaultView={{ x: 0, y: 0, zoom: 1 }} overlay={<div style={{ position: 'absolute', left: 12, bottom: 12 }}><IFS.ValueMapButton /></div>}>
             <div style={{ position: 'absolute', left: 520, top: 60 }}><IFS.NodeCard type="strategic-objective" title="Social" /></div>

@@ -212,7 +212,7 @@ export default IFS_GALLERY;
           </div>
           <IFS.CanvasHeader columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} />
         </>}
-        bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file' }} prompts={PROMPTS} />}>
+        bottom={<IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file' }} prompts={PROMPTS} />}>
         <div style={{ position: 'relative', height: '100%', minHeight: 640 }}>
           <IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }} overlay={<div style={{ position: 'absolute', insetInlineStart: 14, bottom: 14 }}><IFS.ValueMapButton type="shape" /></div>}>
             {MAP_NODES.map(([t, ttl, n], i) => <div key={t} style={{ position: 'absolute', left: 52 + i * 240, top: 340 }}><IFS.NodeCard type={t} title={ttl} counter={n} /></div>)}
@@ -238,7 +238,7 @@ export default IFS_GALLERY;
       },
     };
     const library = (
-      <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE} bottom={<IFS.BottomSheet prompts={PROMPTS} />}>
+      <IFS.AppShell height={900} navBar={NAV} sideNav={SIDE} cooper={{ prompts: PROMPTS }}>
         <IFS.Stack gap="500" style={{ padding: 'var(--space-300)' }}>
           <IFS.DataTable variant="standard" rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
             pageTop={{ title: 'Strategy framework', description: 'Published, archived, and draft strategy frameworks', actions: <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button> }}
@@ -270,7 +270,7 @@ export default IFS_GALLERY;
             views={<IFS.SegmentedControl size="s" value="compare" onChange={v => v !== 'compare' && setScreen({ kind: 'map', fw: r.id })}
               options={[{ value: 'grid', iconLeft: 'overview' }, { value: 'map', iconLeft: 'node-map' }, { value: 'compare', iconLeft: 'compare' }]} />}
             actions={<IFS.CooperChip />} />}
-          bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file' }} prompts={['Summarize risks', 'Explain Best in class']} />}>
+          bottom={<IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file' }} prompts={['Summarize risks', 'Explain Best in class']} />}>
           <div>
             <CompareView groups={COMPARE_GROUPS} value={screen.baseline} onChange={b => setScreen({ ...screen, baseline: b })}
               stats={statsFor(screen.baseline)} sankey={sankeyFor(screen.baseline, curName)} height={520} />

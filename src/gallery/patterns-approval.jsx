@@ -179,7 +179,7 @@ export default IFS_GALLERY;
       navBar={<IFS.NavBar stages={STAGES} defaultValue="value" hasNotifications user={user} />}
       sideNav={<IFS.SideNav title="Value" items={VALUE_NAV} defaultValue="strategy" defaultCollapsed />}
       header={header}
-      bottom={<IFS.BottomSheet type="value" documents={{ label: '16 documents', icon: 'system-file' }} prompts={prompts} />}>
+      bottom={<IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file' }} prompts={prompts} />}>
       <div style={{ display: 'flex', height: '100%', minHeight: 0, position: 'relative' }}>{children}</div>
     </IFS.AppShell>
   );

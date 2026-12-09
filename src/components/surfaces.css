@@ -104,7 +104,7 @@
 .ifs-drawer{display:flex;flex-direction:column;width:var(--layout-region-panel);min-width:min(var(--layout-region-panel-min),100%);max-width:min(var(--layout-region-panel-max),100%);overflow:hidden;
   border-radius:var(--radius-floating);background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass (was white 5) */;color:var(--color-text);
   box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));outline:none}
-/* C4: one floating inset (= page margin), below the header, above the bottom sheet, from the window edge. C1 level 2. */
+/* C4: one floating inset (= page margin), below the header, above the context bar, from the window edge. C1 level 2. */
 .ifs-drawer--floating{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));bottom:calc(var(--float-bottom, 0px) + var(--layout-float-inset));z-index:var(--z-index-floating);box-shadow:var(--elevation-floating);animation:ifs-slide-in-end var(--motion-duration-200) var(--motion-ease-enter)}
 .ifs-drawer--floating.ifs-drawer--right{inset-inline-end:var(--layout-float-inset)}
 .ifs-drawer--floating.ifs-drawer--left{inset-inline-start:var(--layout-float-inset)}
