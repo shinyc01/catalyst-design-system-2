@@ -133,7 +133,9 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arr
   const shown = (hover || !!active) && !dismissed && !!el && content != null && content !== '' && (!when || when(el));
   React.useEffect(() => {
     if (!shown || !escape) return undefined;
-    const k = e => { if (e.key === 'Escape') { e.stopPropagation(); clearTimeout(timer.current); setDismissed(true); setHover(false); } };
+    // Esc dismisses it; when the focused control has an open list or popup, that Esc is also the control's (it closes the list too)
+    const k = e => { if (e.key === 'Escape') { const f = document.activeElement;
+      if (!(f && f.getAttribute && f.getAttribute('aria-expanded') === 'true')) e.stopPropagation(); clearTimeout(timer.current); setDismissed(true); setHover(false); } };
     document.addEventListener('keydown', k, true);
     return () => document.removeEventListener('keydown', k, true);
   }, [shown]);
@@ -145,6 +147,9 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arr
       const vw = document.documentElement.clientWidth;
       const rtlB = getComputedStyle(a).direction === 'rtl';
       const side = beside ? (typeof beside === 'function' ? beside() : beside && 'current' in beside ? beside.current : beside) : null;
+      // scrolled out of view (the page, or the list it sits in): a hover tooltip closes, a held one hides until its anchor is back
+      const clip = side ? side.getBoundingClientRect() : null;
+      if (r.bottom <= 0 || r.top >= window.innerHeight || (clip && (r.bottom <= clip.top || r.top >= clip.bottom))) { setPlace(null); setHover(false); return; }
       if (side) {
         const L = side.getBoundingClientRect();
         const room = rtlB ? L.left - gap - edge : vw - L.right - gap - edge;
@@ -163,8 +168,13 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arr
       setPlace({ down, rtl, x, y: down ? r.bottom + gap : window.innerHeight - r.top + gap });
     };
     calc();
+    // while shown, it also watches its anchor every frame: a floating list (Select, Combobox) moves only once React re-renders it from
+    // its own scroll handler, after this one ran, so the bubble follows the list wherever and whenever it moves (as floating-ui autoUpdate)
+    let raf = 0, last = '';
+    const watch = () => { const a = getEl(); if (a) { const r = a.getBoundingClientRect(), key = r.top + ',' + r.left; if (key !== last) { last = key; calc(); } } raf = requestAnimationFrame(watch); };
+    raf = requestAnimationFrame(watch);
     window.addEventListener('scroll', calc, true); window.addEventListener('resize', calc);
-    return () => { window.removeEventListener('scroll', calc, true); window.removeEventListener('resize', calc); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', calc, true); window.removeEventListener('resize', calc); };
   }, [shown, content]);
   if (!shown || typeof document === 'undefined') return null;
   const side = place ? (place.beside ? 'end' : place.down ? 'top' : 'bottom') : (type === 'bottom' ? 'bottom' : 'top');
