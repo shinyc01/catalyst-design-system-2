@@ -40,8 +40,8 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | A whole trail, only where a screen truly needs it | `Breadcrumb` | — |
 | Step through items one at a time | `Pager` | table pagination |
 | Short hint on hover / focus | `Tooltip` | `Popover` (interactive) |
-| Error / warning | `Alert` | `Snackbar` (the result of the user's own action, Undo) |
-| News the user didn't cause (approved, finished) | Notification (`NotificationCard` in the tray) + a live `Snackbar` | a success `Alert` (rule 14.12) |
+| Info / warning / error about this region, while you view it | `InlineNotification` (was `Alert`) | `Snackbar` (the result of the user's own action, Undo) |
+| News the user didn't cause (approved, finished) | Notification (`NotificationCard` in the tray) + a live `Snackbar` with the person's avatar | a success `InlineNotification` (rule 14.12) |
 | Blocking task | `Modal` | `Drawer` |
 | Larger on-demand task, same view | `Drawer` | `Panel` (always on) |
 | Always-on side context | `Panel` | `Drawer` |
@@ -51,7 +51,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Any content card | `ContentCard` (M main, S nested) | legacy card sets |
 | One key metric | `StatCard` (`cards` for a row of them) | `ContentCard` |
 | Records | `DataTable` (static: `Table`) | card lists |
-| Nothing to show | `EmptyState` | a blank region, an alert |
+| Nothing to show | `EmptyState` | a blank region, an inline notification |
 | Loading | skeleton in the owning component; `Spinner` for unknown shape | — |
 | Chart on a dashboard | `DataVizCard` + a core chart | legacy named charts |
 | Layout spacing in a screen | `Stack`, `Inline` | hand-written flex + gap |
@@ -357,11 +357,12 @@ Text (rule 8.48): 1–2 short sentences, about 150 characters at most; it wraps 
 Don't: Essential content, headings, links, buttons or forms (→ popover).
 Anchored mode (2.0.11): `anchor` (an element, ref or function) shows the bubble for that element without wrapping it, in a portal that flips above when there is no room; `when(el)` (e.g. `IFS.isTruncated`) and `active` (keyboard focus) decide when. Used for cut-off values, "+N" tags and icon-only segments.
 
-### alert-organism · `Alert`
-Use: Rule 14.12.
+### alert-organism · `InlineNotification`
+Use: Rule 14.12. Only when something on the page really needs your attention while you view it (A17, owner Dec 9). Types: `info`, `warning`, `error` (info added Dec 9). It sits inline at the full width of the region it is about, at its top, not a floating box. Status icons (`showIcon`): warning is the triangle `status-warning-triangle-filled`, info is `status-info-filled`. Its look (E, F or D) is still open; today's look is kept, each type glowing in its own status colour.
+Renamed from `Alert` (Dec 9; the old name wasn't clear): `IFS.Alert` still works, deprecated until 3.0 (warns once). Classes stay `.ifs-alert*` until the look is decided.
 
 ### snackbar-organism · `Snackbar`
-Use: Rule 14.12; show one with `IFS.toast`. Placement: the one top-end stack, rule 4.2 (one page margin in, below the header, 8 apart, newest on top).
+Use: Rule 14.12; show one with `IFS.toast`. The snackbar notification (A17, owner Dec 9) covers two cases: the result of your own action (title only, no avatar, e.g. "Optimization completed"; an optional action such as Undo) and something done elsewhere or by someone else (`avatar`, Avatar M 32, + title; when it closes by itself it stays in the tray as a `NotificationCard`). The title only (Label/M/medium): no details, place or time (`children` still renders a line for older screens; don't use it in new ones). `status="warning"|"error"` adds that status icon before the title (option A, muted: no bar or glow); default none. The close is a ghost icon button, "Dismiss". Width 25rem (400), at most 100%. Placement: the one top-end stack, rule 4.2 (one page margin in, below the header, 8 apart, newest on top).
 Timing (rule 14.12, G5): with an action at least 10 s, then until the user's next command elsewhere (a click on a control, an edit, a navigation); without one 5 s by default (5–7 s); hover and focus hold it; Esc closes the newest one without moving focus (rule 9.6); one action snackbar at a time. A pattern that renders its own Snackbar uses `IFS.useSnackbarTiming({ action, duration, onClose })`. No live role of its own: `IFS.toast` announces it (rule 9.19).
 Motion: slides in 16 from the end side over 100; closes with a fade and 16 back to the end side in 50 (rule 5.1).
 
@@ -545,7 +546,7 @@ Use: A table row (header or content) holding cells.
 Use: Every data table (`Table`; `DataTable` adds the Table pattern's behaviour). Rules 3.7, 3.22, 14.6–14.7. Selected rows: a 2 outline (rule 1.1).
 
 ### notification-card · `NotificationCard`
-Use: Notification tray card. Type = what happened; Read = unread dot + contrast; show-critical adds the error status.
+Use: Notification tray card. Type = what happened; Read = unread dot + contrast; show-critical adds the error status. The same layout as the snackbar with an avatar (A17, owner Dec 9): title Label/M/medium (was Label/L/medium), avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.
 Notes: Sits loose on the page, outside any documented frame.
 
 ## Data Visualisation
@@ -724,7 +725,7 @@ Use: The Explore / Study map bar: map fields, zoom, last sync, map tools, the or
 ## Content States (pattern page)
 
 ### empty-state-organism · `EmptyState`
-Use: A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: rule 7.2; copy: rule 8.22. Errors (L3): a load failure shows `cause="error"` (section) in the frame of the region that failed, `size="full"` only when the whole page has nothing; partial data keeps its content with a warning `Alert` above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (NQ1, rules section 15); 2.0.8 keeps today's look.
+Use: A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: rule 7.2; copy: rule 8.22. Errors (L3): a load failure shows `cause="error"` (section) in the frame of the region that failed, `size="full"` only when the whole page has nothing; partial data keeps its content with a warning `InlineNotification` above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (NQ1, rules section 15); 2.0.8 keeps today's look.
 
 ### Skeleton · `Skeleton`, `LoadingRegion`
 Use: One skeleton look for every loading variant (L1, Nov 24): static shapes on `--color-background-skeleton` (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on `--motion-loop-pulse` (1.6 s, linear); no shimmer. The class is `.ifs-sk`; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. `Skeleton` only for an owning component without a Loading variant; `LoadingRegion` around the component that owns the async data. Which indicator, when: rule 8.23.
@@ -926,12 +927,12 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Documents
 
 **For:** the files attached to a record (investment, value framework) that build Cooper's context. They live in the ContextBar, never on their own page; not a general file manager.
-**Parts:** `ContextBar` with `DocumentsContext` ("Cooper’s context", optional coverage `ProgressBar`, documents Tertiary M `Button`, Upload Tertiary M `IconButton`) · `DocumentsPopover` (`Popover` "Documents" + `Counter`, search, ✕) of `DocumentRow`s (`FileCard` row: name, upload date; hover ⋯ Download / Remove when editable, Download when read-only; error rows Remove + Try again; uploading rows skeleton) · `DocumentsDropArea` (`DropZone` + `NodeCard type="document"` ghosts while dragging) · `DocumentsFeedback` (error `Alert`s, newest on top, in the one top-end snackbar stack below the page header, rule 4.2; the removal snackbar with Undo goes through `IFS.toast`, rule 14.12) · state `useDocuments({ defaultDocuments, editable, required })`.
+**Parts:** `ContextBar` with `DocumentsContext` ("Cooper’s context", optional coverage `ProgressBar`, documents Tertiary M `Button`, Upload Tertiary M `IconButton`) · `DocumentsPopover` (`Popover` "Documents" + `Counter`, search, ✕) of `DocumentRow`s (`FileCard` row: name, upload date; hover ⋯ Download / Remove when editable, Download when read-only; error rows Remove + Try again; uploading rows skeleton) · `DocumentsDropArea` (`DropZone` + `NodeCard type="document"` ghosts while dragging) · `DocumentsFeedback` (error `Snackbar`s, `status="error"`, newest on top, in the one top-end snackbar stack below the page header, rule 4.2; the removal snackbar with Undo goes through `IFS.toast`, rule 14.12) · state `useDocuments({ defaultDocuments, editable, required })`.
 **Rules:**
 1. The button reads "1 document" / "N documents" (an ICU plural) and is hidden at 0. The popover opens 4 above the context bar, clear of canvas tools, at most 360 tall: 1–7 documents no scroll, 8–9 scroll, 10+ search appears. Newest upload first. Search filters by name; no match "No results for “{query}”" with no counter.
 2. A row opens a preview in a separate window; Download downloads; ✕, Esc or outside click closes the popover.
 3. Attach by Upload (multiple files) or by dropping files on the content (purple dashed overlay while dragging). Each file is checked first; a rejected file never enters the list or the count. Accepted files show as loading rows and the button icon spins; on success the count goes up and the list opens with the new file on top.
-4. Rejection messages (error `Alert`; nothing is left to fix, so it closes on the next action or ✕, rule 14.12): title «Can’t add “{file}”» + body «Supported formats are {list}.» (PDF, DOCX, XLSX, PPTX, TXT, CSV) or «The file is {size}, the limit is {limit}.» (25 MB, no Retry); several: title «{n} of {total} files added» + body «{m} files were skipped: unsupported format or too large.» (an ICU plural) + See details.
+4. Rejection messages (error `Snackbar`, `role="alert"`; nothing is left to fix, so it closes on the next action or ✕, rule 14.12): title «Can’t add “{file}”» + body «Supported formats are {list}.» (PDF, DOCX, XLSX, PPTX, TXT, CSV) or «The file is {size}, the limit is {limit}.» (25 MB, no Retry); several: title «{n} of {total} files added» + body «{m} files were skipped: unsupported format or too large.» (an ICU plural) + See details.
 5. Network failure: the row stays with "Didn’t upload" + Try again, uncounted and outside Cooper's context until it uploads; retry resends that file, one row at a time; completed files stay; the row goes only when removed.
 6. Remove (editable): the row goes, the count drops, snackbar "Document removed" + Undo (rule 14.12).
 7. Empty: depends on whether Cooper's context is required to leave the stage. Required: coverage bar + Upload (the bar fills as documents are processed; 25% per usable document). Optional: Upload only. The counter appears with the first document and the list replaces the empty state; at 100% coverage the empty state gives way to the normal state.
