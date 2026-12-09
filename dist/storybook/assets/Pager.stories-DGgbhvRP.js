@@ -1,4 +1,4 @@
-import{I as n}from"./navigation-CV3B3-EG.js";import{I as o}from"./theme-light-CSk3UzKg.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(s=>s.name==="Pager"),u={title:"Navigation/Pager",component:o.Pager,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** pagination-organism (3497:9660)
+import{I as n}from"./navigation-De3FRc3w.js";import{I as o}from"./theme-light-CSk3UzKg.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(s=>s.name==="Pager"),u={title:"Navigation/Pager",component:o.Pager,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** pagination-organism (3497:9660)
 
 
 Use: A record pager for item-by-item content (Trace report). Never for tables (rule 14.6).

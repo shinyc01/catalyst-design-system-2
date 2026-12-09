@@ -1,4 +1,4 @@
-import{I as o}from"./navigation-CV3B3-EG.js";import{I as r}from"./theme-light-CSk3UzKg.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=o.find(n=>n.name==="Tabs"),b={title:"Navigation/Tabs",component:r.Tabs,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** tab (1440:5039), tab-organism (3412:32038)
+import{I as o}from"./navigation-De3FRc3w.js";import{I as r}from"./theme-light-CSk3UzKg.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=o.find(n=>n.name==="Tabs"),b={title:"Navigation/Tabs",component:r.Tabs,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** tab (1440:5039), tab-organism (3412:32038)
 
 
 Use: One tab; use \`show-counter\` for table filter tabs.

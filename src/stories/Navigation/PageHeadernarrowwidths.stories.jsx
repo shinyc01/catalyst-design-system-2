@@ -2,14 +2,14 @@
 import sections from '../../gallery/navigation.jsx';
 import { IFS } from '../../components/index.js';
 
-const section = sections.find(s => s.name === "PageTop");
+const section = sections.find(s => s.name === "PageHeader: narrow widths");
 
 export default {
-  title: "Navigation/PageTop",
-  component: IFS["PageTop"],
+  title: "Navigation/PageHeader: narrow widths",
+  component: IFS["PageHeader: narrow widths"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** page-top (244:117279, key c5e4c474…)" } },
+    docs: { description: { component: "**Figma:** Nov 19 rule: below 720 the tabs and search go onto separate rows" } },
     
     
   },

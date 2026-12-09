@@ -1,8 +1,8 @@
-import{j as e,M as s}from"./index-juTNTy-a.js";import{useMDXComponents as i}from"./react-DL7Mpk60.js";import"./iframe-Dk0itBja.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-DMiPp6uX.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";import"./index-cS34vJOP.js";import"./index-Bhqu_tAV.js";function r(t){const n={code:"code",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...i(),...t.components};return e.jsxs(e.Fragment,{children:[`
+import{j as e,M as i}from"./index-iCJEmlyp.js";import{useMDXComponents as r}from"./react-DL7Mpk60.js";import"./iframe-CGvYoyS4.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-DMiPp6uX.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";import"./index-cS34vJOP.js";import"./index-Bhqu_tAV.js";function s(t){const n={code:"code",h1:"h1",h2:"h2",li:"li",p:"p",strong:"strong",ul:"ul",...r(),...t.components};return e.jsxs(e.Fragment,{children:[`
 `,`
-`,e.jsx(s,{title:"Review queue"}),`
+`,e.jsx(i,{title:"Review queue"}),`
 `,e.jsx(n.h1,{id:"review-queue",children:"Review queue"}),`
-`,e.jsxs(n.p,{children:["59 items to check, on 42 stories. Each one is a place where Figma disagrees with itself, something was invented or approximated, or a legacy part was kept. When frames and notes disagreed, the notes won. Open the story, compare it with the Design tab, then remove the item from ",e.jsx(n.code,{children:"review"})," in ",e.jsx(n.code,{children:"guide/figma.json"}),"."]}),`
+`,e.jsxs(n.p,{children:["64 items to check, on 43 stories. Each one is a place where Figma disagrees with itself, something was invented or approximated, or a legacy part was kept. When frames and notes disagreed, the notes won. Open the story, compare it with the Design tab, then remove the item from ",e.jsx(n.code,{children:"review"})," in ",e.jsx(n.code,{children:"guide/figma.json"}),"."]}),`
 `,e.jsx(n.h2,{id:"activity--collaborationcommentthread",children:e.jsx("a",{href:"./index.html?path=/docs/activity-collaboration-commentthread--docs",target:"_top",children:"Activity & Collaboration/CommentThread"})}),`
 `,e.jsxs(n.ul,{children:[`
 `,e.jsx(n.li,{children:"The Cooper-mode composer ring uses the same 225° diagonal gradient. Verify its direction against the Comments Cooper input in Figma."}),`
@@ -32,6 +32,14 @@ import{j as e,M as s}from"./index-juTNTy-a.js";import{useMDXComponents as i}from
 `,e.jsx(n.h2,{id:"navigationsidenav",children:e.jsx("a",{href:"./index.html?path=/docs/navigation-sidenav--docs",target:"_top",children:"Navigation/SideNav"})}),`
 `,e.jsxs(n.ul,{children:[`
 `,e.jsxs(n.li,{children:["Handovers vs the Nav bar pattern: the Nav bar pattern says Build has no sections and therefore no sidebar, yet the Build handover places ",e.jsx(n.code,{children:"sidebar-organism"})," on most screens (~1,000 instances). The kit follows the pattern note. Which is right?"]}),`
+`]}),`
+`,e.jsx(n.h2,{id:"navigationpageheader",children:e.jsx("a",{href:"./index.html?path=/docs/navigation-pageheader--docs",target:"_top",children:"Navigation/PageHeader"})}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsxs(n.li,{children:["Two masters in Patterns: standalone ",e.jsx(n.code,{children:"page-top"})," 95:18889 and component set 244:117279 (set key c5e4c474…). The set's variant and the standalone share key 771d8425…; the set only adds the ",e.jsx(n.code,{children:"cooper"})," eyebrow and the ",e.jsx(n.code,{children:"show search"})," / ",e.jsx(n.code,{children:"Show button"})," booleans. Neither turned up in a search of the published IFS Design System library. The kit follows the set."]}),`
+`,e.jsxs(n.li,{children:["The Command instance (244:119970) overrides the row gap to 12 (master 20) and its title row has no button. The kit passes ",e.jsx(n.code,{children:"style=&#123;&#123; gap: 12 &#125;&#125;"}),"."]}),`
+`,e.jsxs(n.li,{children:["The Build / Idea Pad page-top (244:120196, 95:106508 and the other Idea Pad frames) is a detached frame, not an instance: title only, description hidden, tabs ",e.jsx(n.code,{children:"Size=L (40)"})," squeezed to 36. The kit uses ",e.jsx(n.code,{children:'Tabs size="l"'})," at 40, so the content sits 4px lower."]}),`
+`,e.jsxs(n.li,{children:["The Cooper eyebrow uses ",e.jsx(n.code,{children:"cooper-icons State=Insight"}),"; the kit draws ",e.jsx(n.code,{children:"cooper-system-icon"})," Insight (same artwork). The eyebrow text is ",e.jsx(n.code,{children:"text/tertiary"}),"; the earlier hand-built intro used secondary."]}),`
+`,e.jsxs(n.li,{children:["Older instances still hold the legacy ",e.jsx(n.code,{children:"tab"})," / ",e.jsx(n.code,{children:"counter"})," / ",e.jsx(n.code,{children:"ai smart search"})," parts; the set uses ",e.jsx(n.code,{children:"tab"})," Size=M (36), ",e.jsx(n.code,{children:"counter-atom"})," S and ",e.jsx(n.code,{children:"smart-search-organism"}),"."]}),`
 `]}),`
 `,e.jsx(n.h2,{id:"more-componentsactivity--versionscomparedropdownlist",children:e.jsx("a",{href:"./index.html?path=/docs/more-components-activity-versions-comparedropdownlist--docs",target:"_top",children:"More components/Activity & versions/CompareDropdownList"})}),`
 `,e.jsxs(n.ul,{children:[`
@@ -187,8 +195,4 @@ import{j as e,M as s}from"./index-juTNTy-a.js";import{useMDXComponents as i}from
 `,e.jsx(n.h2,{id:"exampleswidget-builderreport-widgets--resize-drag--drop-rules",children:e.jsx("a",{href:"./index.html?path=/docs/examples-widget-builder-report-widgets-resize-drag-drop-rules--docs",target:"_top",children:"Examples/Widget builder/Report widgets — resize, drag & drop rules"})}),`
 `,e.jsxs(n.ul,{children:[`
 `,e.jsx(n.li,{children:"Two charts in one row: the old frame 331:507955 shows a resize handle between them; the rules (413:56466) lock them at ½ + ½. The kit locks them (notes win)."}),`
-`]}),`
-`,e.jsx(n.h2,{id:"not-matched-to-a-story",children:"Not matched to a story"}),`
-`,e.jsxs(n.ul,{children:[`
-`,e.jsx(n.li,{children:"PageHeader"}),`
-`]})]})}function j(t={}){const{wrapper:n}={...i(),...t.components};return n?e.jsx(n,{...t,children:e.jsx(r,{...t})}):r(t)}export{j as default};
+`]})]})}function j(t={}){const{wrapper:n}={...r(),...t.components};return n?e.jsx(n,{...t,children:e.jsx(s,{...t})}):s(t)}export{j as default};
