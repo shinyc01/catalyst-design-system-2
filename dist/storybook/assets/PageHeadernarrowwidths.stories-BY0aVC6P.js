@@ -1,0 +1,4 @@
+import{I as s}from"./navigation-DlvKCthk.js";import{I as n}from"./theme-light-BRQar6lz.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=s.find(o=>o.name==="PageHeader: narrow widths"),g={title:"Navigation/PageHeader: narrow widths",component:n["PageHeader: narrow widths"],tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Nov 19 rule: below 720 the tabs and search go onto separate rows"}}}},r={name:"All variants & states",render:()=>i.render()};var e,a,t;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(a=r.parameters)==null?void 0:a.docs)==null?void 0:t.source}}};const h=["AllVariants"];export{r as AllVariants,h as __namedExportsOrder,g as default};

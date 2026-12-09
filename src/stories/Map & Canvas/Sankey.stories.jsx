@@ -9,7 +9,7 @@ export default {
   component: IFS["Sankey"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** sankey-organism (4457:53304)\n\n\nUse: Flow: how a total splits through stages (budget allocation, value decomposition, goal → objective → model lineage); band width = value." } },
+    docs: { description: { component: "**Figma:** sankey-organism (4457:53304)\n\n\nUse: Flow: how a total splits through stages (budget allocation, value decomposition, goal → objective → model lineage); band width = value.\n\nFigma refresh (Dec 10): `compact` (the 24-high strip, Figma Expanded=False) and the zoom ruler under the strip (`ruler`; NV-14); column names in `--color-text-soft` (NV-15: at least 4.5:1 on page, card and card in card, Dark and Light); focus highlights a path as hover does and a source block is a tab stop (DV-10); with `onNodeClick` nodes are buttons, Enter / Space (DV-11); with more than one source block a period legend under the strip (each source's colour and `period`; DV-13); the body scrolls when the content is taller than `height`, strip and Fit stay put (DV-14); `node.disabled` is passed on (DV-15)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=4457-53304"},
     
   },

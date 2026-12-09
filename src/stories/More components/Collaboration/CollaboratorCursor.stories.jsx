@@ -9,7 +9,7 @@ export default {
   component: IFS["CollaboratorCursor"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** cursor-atom (55:1645)\n\n\nUse: Live multiplayer cursor with name label; one stable colour per user (rule 10.1). Real positions (`positions`, or `x` / `y`) follow each update in 100 ms; `simulate` (made-up movement) glides 1.4 s, for demos only (rule 5.1)." } },
+    docs: { description: { component: "**Figma:** cursor-atom (55:1645)\n\n\nUse: Live multiplayer cursor with name label; one stable colour per user (rule 10.1). Real positions (`positions`, or `x` / `y`) follow each update in 100 ms; `simulate` (made-up movement) glides 1.4 s, for demos only (rule 5.1).\n\nFigma refresh (Dec 10): cursors are hidden from screen readers (`label` makes one a named image; DD-8); a person off the visible layer is parked at its edge with the pointer turned toward them (DD-5); a cursor fades out when the person leaves or goes idle (`idle`; reduced motion: no fade; DD-6); \"{name} joined\" / \"{name} left\" is announced politely, gathered over a second (DD-7)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=55-1645"},
     
   },

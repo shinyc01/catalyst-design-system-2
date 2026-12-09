@@ -9,7 +9,7 @@ export default {
   component: IFS["CanvasColumns"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** canvas-header (1440:5321), canvas-container-atom (1440:5305)\n\n\nUse: Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the `EntityHeader` on map views. Renamed from `CanvasHeader` (B1, owner Dec 9: it is not a page header); `CanvasHeader` is an alias until 3.0 (warns once).\n\n\nUse: One column label (240×26, e.g. \"Enterprise Goals\") inside `canvas-header`. Not the mini-map (not in the DS, rule 14.16)." } },
+    docs: { description: { component: "**Figma:** canvas-header (1440:5321), canvas-container-atom (1440:5305)\n\n\nUse: Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the `EntityHeader` on map views. Renamed from `CanvasHeader` (B1, owner Dec 9: it is not a page header); `CanvasHeader` is an alias until 3.0 (warns once). Each column label is a heading (`headingLevel`, default 2; NV-11); a cut name gets the kit Tooltip and is focusable while cut (NV-12); the strip sticks to the top of its scrolling area (NV-13).\n\n\nUse: One column label (240×26, e.g. \"Enterprise Goals\") inside `canvas-header`. Not the mini-map (not in the DS, rule 14.16)." } },
     design: [{"name":"canvas-header","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1440-5321"},{"name":"canvas-container-atom","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1440-5305"}],
     
   },

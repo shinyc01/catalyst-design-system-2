@@ -9,7 +9,7 @@ export default {
   component: IFS["NodeCard"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** node-card (1440:4401)\n\n\nUse: The node on the framework/map canvas — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).\n\n\nStructure (2.0.7, final audit M4): selecting is one `aria-pressed` button stretched over the card (`.ifs-node-card__main`, named by the title or person); Open, Delete, the checkbox and edit buttons are its siblings. The skeleton is `role=\"img\"`." } },
+    docs: { description: { component: "**Figma:** node-card (1440:4401)\n\n\nUse: The node on the framework/map canvas — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).\n\n\nStructure (2.0.7, final audit M4): selecting is one `aria-pressed` button stretched over the card (`.ifs-node-card__main`, named \"{type}, {title}\", e.g. \"Strategic objective, Grid reliability\"; CD-6, Dec 10); Open, Delete, the checkbox and edit buttons are its siblings. The skeleton is `role=\"img\"`.\n\nMove (CD-7): with `draggable`, `onMove` or `onMoveEnd` the handle is a \"Move {title}\" button: Space picks the node up, arrows move it one step, Space drops, Esc cancels, each announced. Pressed (CD-8): a solid node keeps its type fill and its edge steps up to `--color-border` (`state=\"pressed\"` in the gallery)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1440-4401"},
     
   },

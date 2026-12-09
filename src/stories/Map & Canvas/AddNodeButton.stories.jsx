@@ -9,7 +9,7 @@ export default {
   component: IFS["AddNodeButton"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** add-node-button (2879:7311)\n\n\nUse: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon." } },
+    docs: { description: { component: "**Figma:** add-node-button (2879:7311)\n\n\nUse: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button (AC-17). `disabled` + `disabledReason`: focusable, the reason in a tooltip and as its description (AC-18, rule 9.10)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=2879-7311"},
     
   },

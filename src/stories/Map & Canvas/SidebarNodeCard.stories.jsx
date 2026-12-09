@@ -9,7 +9,7 @@ export default {
   component: IFS["SidebarNodeCard"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** sidebar-node-card (2667:6608)\n\n\nUse: Draggable node in a side list, dropped onto the canvas." } },
+    docs: { description: { component: "**Figma:** sidebar-node-card (2667:6608)\n\n\nUse: Draggable node in a side list, dropped onto the canvas. A specific component (Figma lists it under Specific; CD-19, Dec 10). `onAdd` (CD-9): Enter, Space or a click places the node without dragging and announces \"{title} added to the canvas\" (`addedMessage` to change or silence it)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=2667-6608"},
     
   },

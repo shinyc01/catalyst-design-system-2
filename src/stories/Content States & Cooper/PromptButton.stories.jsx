@@ -9,7 +9,7 @@ export default {
   component: IFS["PromptButton"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** prompt-button (67:2937)\n\n\nUse: Quick prompt placed near the Cooper FAB for fast interaction.\n\nDon't: General actions — use `button`." } },
+    docs: { description: { component: "**Figma:** prompt-button (67:2937)\n\n\nUse: Quick prompt placed near the Cooper FAB for fast interaction. A row of prompts is a group named \"Suggested questions\" (AC-12: the context bar, the floating corner and the empty chat panel).\n\nDon't: General actions — use `button`." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=67-2937"},
     
   },

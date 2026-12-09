@@ -9,7 +9,7 @@ export default {
   component: IFS["Indicator"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** indicator-molecule (1074:180251)\n\n\nUse: Dot + text status label (e.g. \"● Active\" next to a page title). Types: the status words (rule 1.1; hue words still work); `archive` = neutral dot + `--color-text-softer`." } },
+    docs: { description: { component: "**Figma:** indicator-molecule (1074:180251)\n\n\nUse: Dot + text status label (e.g. \"● Active\" next to a page title). Types: the status words (rule 1.1; hue words still work); `archive` = neutral dot + `--color-text-softer`.\n\n`announce` (opt-in, DD-4, Dec 10; also on `ReadinessStatus` and `RiskStatus`): when the status changes or leaves loading after the first render, the new label is announced once, politely (WCAG 4.1.3). Use it where the change matters while the user is on the page." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1074-180251"},
     
   },

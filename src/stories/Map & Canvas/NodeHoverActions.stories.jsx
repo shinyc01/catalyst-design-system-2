@@ -9,7 +9,7 @@ export default {
   component: IFS["NodeHoverActions"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** node-button (1851:191153)\n\n\nUse: Contextual control shown on hover over a framework node; the action depends on node type/state (collapsed → Expand, expanded → Collapse). Acts on that node only.\n\nDon't: Global toolbar actions." } },
+    docs: { description: { component: "**Figma:** node-button (1851:191153)\n\n\nUse: Contextual control shown on hover over a framework node; the action depends on node type/state (collapsed → Expand, expanded → Collapse). Acts on that node only.\n\nShown by `NodeCard hoverActions` (AC-15, Dec 10): beside the node on its end side while the pointer is on the node or the menu and while focus is in the card; a short grace lets the pointer cross the gap; Esc closes it (focus back to the node). Keyboard (AC-16, rule 9.7): one tab stop, ↑ / ↓, Home / End, Enter or Space runs an action. Rows are 24 high (Figma's \"32\" is a slip, figma-differences).\n\nDon't: Global toolbar actions." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1851-191153"},
     
   },
