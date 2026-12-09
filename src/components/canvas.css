@@ -85,6 +85,7 @@
    3.70 on it over the page and 3.16 over a card (Dec 3 audit); text-soft 5.6 or more */
 .ifs-node-card:not(.ifs-node-card--solid):is(:hover,[data-state=hover],.ifs-node-card--drag){--nc-caption:var(--color-text-soft)}
 .ifs-node-card:not(.ifs-node-card--solid):not(.ifs-node-card--drag):active,.ifs-node-card:not(.ifs-node-card--solid)[data-state=pressed]{--nc-fill:var(--color-state-pressed)} /* rule 7.1 (T4-13) */
+.ifs-node-card--solid:not(.ifs-node-card--drag):active,.ifs-node-card--solid[data-state=pressed]{--nc-stroke:var(--color-border)} /* CD-8 (Figma refresh Dec 9): pressed keeps the type fill, edge white 10 → 20 */
 .ifs-node-card--drag{--nc-stroke:var(--color-border-strong)!important;--nc-shadow:var(--elevation-modal-shadow) /* C1: dragged items are level 3 */;cursor:grabbing}
 /* Rings (Figma "Inner Focus Wrapper"): Select = 3px ring-gap + 1px white; Focus = --focus-ring;
    Cooper = 3px ring-gap + 1px cooper→white gradient. Select and Cooper use --color-ring-gap (the same page-coloured gap): they are not focus. Text switches to primary / tertiary inside a ring. */
@@ -126,6 +127,9 @@
 .ifs-node-card__icons{gap:var(--space-100)}
 .ifs-node-card__grip{display:inline-flex;align-items:center;justify-content:center;width:var(--size-target-min);height:var(--size-target-min);color:var(--color-icon-softer);cursor:grab} /* same as the table drag handle: 16 icon in a 24 box (Nov 19) */
 .ifs-node-card__grip{border-radius:var(--radius-control)}
+button.ifs-node-card__grip{all:unset;display:inline-flex;align-items:center;justify-content:center;width:var(--size-target-min);height:var(--size-target-min);
+  border-radius:var(--radius-control);color:var(--color-icon-softer);cursor:grab;position:relative;z-index:1} /* CD-7: the keyboard move handle, above the main button */
+button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-node-card__grip:hover{background:var(--color-state-hover);color:var(--color-icon-soft)}
 .ifs-node-card__grip:active{background:var(--color-state-pressed)}
 /* Open / Delete / Save / Cancel are standard ghost IconButtons S, like everywhere else (Nov 19, were 12px custom icons) */

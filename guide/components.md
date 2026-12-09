@@ -462,34 +462,44 @@ Use: Line between timeline markers; building block.
 Use: The timeline base: build any activity/timeline entry type from slots (rule 14.8).
 
 Legacy cards (rule 14.8). Legacy sets with no kit component: question-card, portfolio-card, submodel-card, impact-usage-card, photo-item, photo-gallery, capex-card, create-card, duplicate-framework-card. Kit-built legacy cards follow.
+Recipes for the legacy sets (K13, owner Dec 8; CD-20, Dec 10): build them from kit parts, no new component.
+- portfolio-card (1440:5847): `ContentCard` with the portfolio name as the title (link to the portfolio), one cut-off line of key figures as the description ("$2.14B · 87 investments · …"), and a `Badge` at the end for its mode ("Auto-action"); loading = the ContentCard skeleton.
+- create-card (1557:2849): `ContentCard` with `onClick`, the title saying what it does ("Upload a document") and a description of what happens next; the arrow shows on hover; disabled gives the reason (rule 9.10).
+- duplicate-framework-card (2479:26951): `ContentCard` with a `Checkbox` in `control` (named by the title) for picking one or several frameworks; disabled gives the reason.
+- capex-card (2095:9245): a folding `ContentCard` (caret + title + `Checkbox` in the head; open: description, a `Badge` for the goal it aligns with, then sections of `StatCard` S values and label / value rows).
+- impact-usage-card (1440:5297): `ReadinessStatus` for the state plus a `ProgressBar` (with its value) under a title; no card of its own.
+- submodel-card (2670:6376): the `NodeCard` family on the canvas; in a side list, `SidebarNodeCard`.
 
 ### version-card · `VersionCard`
 Use: A version entry with change list.
+`onClick` (CD-15, Dec 10) opens the version: one button stretched over the card (`openLabel`, default the label), with the focus ring; the buttons sit above it. Without it the card has no hover or pressed fill.
 
 ### file-card · `FileCard`
 Use: An uploaded document.
 
-With `onClick` (2.0.7, final audit M4) the open action is one button stretched over the card, the actions its siblings; the loading card is `role="img"` ("Loading {name}").
+With `onClick` (2.0.7, final audit M4) the open action is one button stretched over the card, the actions its siblings; the loading card is `role="img"` ("Loading {name}"). Pressing it shows the `--color-surface-raised-pressed` step (CD-14, Dec 10).
 
 ### stat-capital-flow-card · `StatCard compare`
 Use: Capital-flow metric.
 
 ### collaborator · `CollaboratorRow`
-Use: A collaborator row with invite status.
+Use: A collaborator row with invite status. A specific component (Figma lists it under Specific; CD-19, Dec 10), not a legacy card.
+The row is a group named by the person, not a tab stop; its role select and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus (CD-13).
 
 ### user-card · `UserCard`
-Use: An assigned person / owner.
+Use: An assigned person / owner. The badge follows `type` by default: "Assigned" / "Owner" (CD-12). With `onClick` the open action is one button stretched over the card, Edit its sibling (CD-11). `draggable` and / or `onMove` / `onMoveEnd` make the handle a "Move {name}" button with the keyboard move (Space, arrows, Space, Esc; announced; CD-10).
 
 ### source-card · `SourceCard`
-Use: Evidence/source behind a Cooper answer.
+Use: Evidence/source behind a Cooper answer. `date` sits at the end of the head row in soft text (CD-16); `content="image"` shows `src` with required `alt` (CD-17; a map thumbnail comes with the phase 2 Explore panels).
 
 ### sidebar-node-card · `SidebarNodeCard`
-Use: Draggable node in a side list, dropped onto the canvas.
+Use: Draggable node in a side list, dropped onto the canvas. A specific component (Figma lists it under Specific; CD-19, Dec 10). `onAdd` (CD-9): Enter, Space or a click places the node without dragging and announces "{title} added to the canvas" (`addedMessage` to change or silence it).
 
 ### node-card · `NodeCard`
 Use: The node on the framework/map canvas — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).
 
-Structure (2.0.7, final audit M4): selecting is one `aria-pressed` button stretched over the card (`.ifs-node-card__main`, named by the title or person); Open, Delete, the checkbox and edit buttons are its siblings. The skeleton is `role="img"`.
+Structure (2.0.7, final audit M4): selecting is one `aria-pressed` button stretched over the card (`.ifs-node-card__main`, named "{type}, {title}", e.g. "Strategic objective, Grid reliability"; CD-6, Dec 10); Open, Delete, the checkbox and edit buttons are its siblings. The skeleton is `role="img"`.
+Move (CD-7): with `draggable`, `onMove` or `onMoveEnd` the handle is a "Move {title}" button: Space picks the node up, arrows move it one step, Space drops, Esc cancels, each announced. Pressed (CD-8): a solid node keeps its type fill and its edge steps up to `--color-border` (`state="pressed"` in the gallery).
 
 ### approval-chain-timeline · `ApprovalChain`
 Use: One step in the display-only approval history in `ActivityPanel` (rule 14.9).
@@ -553,7 +563,7 @@ Use: A table row (header or content) holding cells.
 Use: Every data table (`Table`; `DataTable` adds the Table pattern's behaviour). Rules 3.7, 3.22, 14.6–14.7. Selected rows: a 2 outline (rule 1.1).
 
 ### notification-card · `NotificationCard`
-Use: Notification tray card. Type = what happened; Read = unread dot + contrast; show-critical adds the error status. The same layout as the snackbar with an avatar (A17, owner Dec 9): title Label/M/medium (was Label/L/medium), avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.
+Use: Notification tray card. Type = what happened; Read = the unread dot and a hidden "Unread" (the same text colours in both; CD-U2); a card turns Read once it is opened (the screen sets `unread={false}`; CD-A1, Dec 10); show-critical adds the error status. The same layout as the snackbar with an avatar (A17, owner Dec 9): title Label/M/medium (was Label/L/medium), avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.
 Notes: Sits loose on the page, outside any documented frame.
 
 ## Data Visualisation

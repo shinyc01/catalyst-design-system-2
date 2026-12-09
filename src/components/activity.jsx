@@ -581,22 +581,29 @@ function CommentThread({ number = '#00', comments, defaultComments = [], onComme
 
 /* ===================================================== People & files (legacy cards) ===================================================== */
 
-const actKeyClick = onClick => onClick ? {
-  role: 'button', tabIndex: 0, onClick,
-  onKeyDown: e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick(e); } },
-} : {};
-
-// Figma: user-card (1440:5059) — legacy (guide: "can be content-card-organism").
-// Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label, default "Owner"),
-// date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button), draggable (assigned drag handle),
+// Figma: user-card (1440:5059) — a specific card for a person on an item (assigned / owner).
+// Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: "Assigned" /
+// "Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button),
 // loading, state hover|drag|focus (gallery), onClick.
-function UserCard({ type = 'assigned', name, position, avatar, badge = 'Owner', date, checked, onEdit, loading, state, onClick, className, ...rest }) {
+// CD-11 (Figma refresh Dec 9): with onClick the open action is one real button stretched over the card; Edit is its sibling, not inside it.
+// CD-10: draggable (assigned; HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button ("Move {name}"): Space picks it up,
+// arrows move, Space drops, Esc cancels, announced (IFS.useCardMove; onMove({ col, row }), onMoveEnd({ col, row, cancelled })).
+function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest }) {
   const owner = type === 'owner';
+  const label = badge === undefined ? (owner ? 'Owner' : 'Assigned') : badge;
+  const gripRef = React.useRef(null);
+  const movable = !owner && !loading && !!(draggable || onMove || onMoveEnd);
+  const mv = IFS.useCardMove(gripRef, { enabled: movable, title: name, onMove, onMoveEnd, fallback: 'Person', who: 'UserCard' });
   return (
-    <div className={actCx('ifs-user-card', `ifs-user-card--${type}`, loading && 'ifs-user-card--loading', className)} data-state={state}
-      aria-busy={loading || undefined} {...actKeyClick(onClick)} {...rest}>
+    <div className={actCx('ifs-user-card', `ifs-user-card--${type}`, loading && 'ifs-user-card--loading', onClick && 'ifs-user-card--clickable', className)}
+      data-state={mv.picked ? 'drag' : state} draggable={!owner && draggable ? true : undefined} style={mv.style ? { ...style, ...mv.style } : style}
+      aria-busy={loading || undefined} {...rest}>
+      {onClick && !loading && <button type="button" className="ifs-user-card__open" aria-label={typeof name === 'string' ? name : undefined} onClick={onClick} />}
       <div className="ifs-user-card__main">
-        {!owner && <IFS.Icon name="system-drag-and-drop" size={16} className="ifs-user-card__drag" />}
+        {!owner && (movable
+          ? <button ref={gripRef} type="button" className="ifs-user-card__drag ifs-user-card__grip" aria-label={`Move ${typeof name === 'string' ? name : 'person'}`}
+              aria-pressed={mv.picked} onKeyDown={mv.onKeyDown}><IFS.Icon name="system-drag-and-drop" size={16} /></button>
+          : <IFS.Icon name="system-drag-and-drop" size={16} className="ifs-user-card__drag" />)}
         {loading ? <span className="ifs-user-card__sk-avatar ifs-sk" /> : <IFS.Avatar size="m" name={name} {...avatar} />}
         <div className="ifs-user-card__text">
           {loading ? <><span className="ifs-skeleton-bar ifs-sk" style={{ width: '8.5625rem', height: 'var(--size-14)' }} /><span className="ifs-skeleton-bar ifs-sk" style={{ width: 'var(--size-80)', height: 'var(--size-14)' }} /></> : <>
@@ -608,7 +615,7 @@ function UserCard({ type = 'assigned', name, position, avatar, badge = 'Owner', 
       <div className={actCx('ifs-user-card__side', owner && 'ifs-user-card__side--owner')}>
         {loading ? <span className="ifs-skeleton-bar ifs-sk" style={{ width: 'var(--size-32)', height: 'var(--size-20)', borderRadius: 'var(--radius-pill)' }} /> : <>
           {checked && <IFS.Icon name="system-check" size={16} className="ifs-user-card__check" />}
-          {badge && <IFS.Badge color="white" size="m">{badge}</IFS.Badge>}
+          {label && <IFS.Badge color="white" size="m">{label}</IFS.Badge>}
         </>}
         {!owner && <IFS.IconButton type="ghost" size="s" icon="system-edit-rename" label="Edit" onClick={e => { e.stopPropagation(); onEdit && onEdit(e); }} />}
         {owner && date != null && (loading ? <span className="ifs-skeleton-bar ifs-sk" style={{ width: '8.125rem', height: 'var(--size-14)' }} /> : <span className="ifs-user-card__date">{date}</span>)}
@@ -617,14 +624,17 @@ function UserCard({ type = 'assigned', name, position, avatar, badge = 'Owner', 
   );
 }
 
-// Figma: collaborator (1440:6097) — legacy (guide: "can be content-card-organism").
+// Figma: collaborator (1440:6097) — a specific row for a person on the collaborators list (CD-19, Dec 10).
+// CD-13 (Figma refresh Dec 9): the row is not a Tab stop and has no action of its own: it is a group named by the person; its role select
+// and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.
 // Props: type joined|awaiting|recommended, name, position, avatar = Avatar props (default: Green joined, Awaiting, Black recommended),
 // role / defaultRole / roles / onRoleChange (dropdown-item; joined + awaiting), iconButton = { icon, label, onClick } (show-icon-button),
 // onAdd (recommended: "+" shown on hover/focus), loading, state hover|focus (gallery).
 function Collaborator({ type = 'joined', name, position, avatar, role, defaultRole, roles, onRoleChange, iconButton, onAdd, loading, state, className, ...rest }) {
   const avType = type === 'joined' ? 'green' : type === 'awaiting' ? 'awaiting' : 'black';
   return (
-    <div className={actCx('ifs-collab', `ifs-collab--${type}`, className)} data-state={state} aria-busy={loading || undefined} tabIndex={0} {...rest}>
+    <div className={actCx('ifs-collab', `ifs-collab--${type}`, className)} data-state={state} aria-busy={loading || undefined}
+      role="group" aria-label={typeof name === 'string' ? name : undefined} {...rest}>
       <div className="ifs-collab__inner">
         {loading ? <span className="ifs-collab__sk-avatar ifs-sk" /> : <IFS.Avatar size="m" name={name} type={avType} state={state === 'hover' ? 'hover' : undefined} {...avatar} />}
         <div className="ifs-collab__text">
@@ -673,7 +683,7 @@ function FileCardName({ name }) {
   return cut ? <IFS.Tooltip content={s} arrow="left">{text}</IFS.Tooltip> : text;
 }
 
-// Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism").
+// Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism"). CD-14: the open button has a pressed step.
 // Props: name (long names truncate in the middle, full name as tooltip), date, error (State=error: red tile + delete / retry),
 // loading, onDownload (shown on hover/focus), onDelete, onRetry, onClick (open), actions (node replacing the right-hand buttons,
 // e.g. a Menu with more or Tooltip-wrapped icon-buttons; shown on hover/focus, always on error), active (keeps the hover look and
@@ -718,10 +728,13 @@ function FileCard({ name, date, error, loading, onDownload, onDelete, onRetry, o
 // Figma: version-card (2104:4022) — legacy (guide: "can be content-card-organism").
 // Props: label (caption, default "Ready to publish"), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),
 // secondaryAction / primaryAction = Button props incl. children (default "Schedule" / "Publish"), loading, state hover (gallery).
+// onClick (CD-15, Figma refresh Dec 9): opens the version: one real button stretched over the card (named by openLabel, default the
+// label), with the focus ring; the buttons sit above it. Without onClick the card has no hover or pressed fill.
 function VersionCard({ label = 'Ready to publish', items = [], secondaryAction = { children: 'Schedule' }, primaryAction = { children: 'Publish' },
-  loading, state, className, ...rest }) {
+  loading, state, onClick, openLabel, className, ...rest }) {
   return (
-    <div className={actCx('ifs-version-card', loading && 'ifs-version-card--loading ifs-sk', className)} data-state={state} aria-busy={loading || undefined} {...rest}>
+    <div className={actCx('ifs-version-card', loading && 'ifs-version-card--loading ifs-sk', onClick && 'ifs-version-card--clickable', className)} data-state={state} aria-busy={loading || undefined} {...rest}>
+      {onClick && !loading && <button type="button" className="ifs-version-card__open" aria-label={openLabel || (typeof label === 'string' ? label : undefined)} onClick={onClick} />}
       <div className="ifs-version-card__body">
         {loading ? <span className="ifs-skeleton-bar ifs-sk" style={{ width: '6rem', height: 'var(--size-12)' }} /> : <span className="ifs-version-card__label">{label}</span>}
         <div className="ifs-version-card__list">

@@ -179,7 +179,15 @@
 .ifs-user-card[data-state=drag]{background:var(--color-background-neutral);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-user-card[data-state=drag] .ifs-user-card__drag{color:var(--color-icon)}
 .ifs-user-card:focus-visible,.ifs-user-card[data-state=focus]{outline:none;box-shadow:var(--focus-ring),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
-.ifs-user-card[role=button]{cursor:pointer}
+.ifs-user-card--clickable{position:relative;cursor:pointer}
+/* CD-11: the open button stretches over the card; the handle, badge and Edit sit above it */
+.ifs-user-card__open{all:unset;position:absolute;inset:0;border-radius:var(--radius-card);cursor:pointer}
+.ifs-user-card:has(> .ifs-user-card__open:focus-visible){outline:none;box-shadow:var(--focus-ring),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+.ifs-user-card--clickable :is(.ifs-user-card__main,.ifs-user-card__side){position:relative;pointer-events:none}
+.ifs-user-card--clickable :is(.ifs-user-card__grip,.ifs-icon-button){pointer-events:auto}
+button.ifs-user-card__grip{all:unset;display:inline-flex;align-items:center;justify-content:center;width:var(--size-target-min);height:var(--size-target-min);
+  border-radius:var(--radius-control);color:var(--color-icon-softer);cursor:grab} /* CD-10: the keyboard move handle */
+button.ifs-user-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-user-card__main{display:flex;align-items:center;gap:var(--space-200);min-width:0}
 .ifs-user-card__drag{color:var(--color-icon-softer);flex:none;cursor:grab}
 .ifs-user-card__text{display:flex;flex-direction:column;gap:var(--space-50);min-width:0}
@@ -199,7 +207,7 @@
 .ifs-collab__name{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 .ifs-collab__position{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
 .ifs-collab__buttons{display:flex;align-items:center;gap:var(--space-150);flex:none}
-.ifs-collab:focus-visible,.ifs-collab[data-state=focus]{box-shadow:var(--focus-ring)}
+.ifs-collab:has(:focus-visible),.ifs-collab[data-state=focus]{box-shadow:var(--focus-ring)} /* CD-13: the row rings while one of its controls has keyboard focus */
 /* Recommended hover: inner row gets --color-surface-tertiary + "+" */
 .ifs-collab--recommended:hover,.ifs-collab--recommended:focus-within,.ifs-collab--recommended[data-state=hover]{padding:var(--space-50) var(--space-200)}
 .ifs-collab--recommended:hover .ifs-collab__inner,.ifs-collab--recommended:focus-within .ifs-collab__inner,.ifs-collab--recommended[data-state=hover] .ifs-collab__inner{
@@ -215,6 +223,7 @@
 .ifs-file-card__open::after{content:"";position:absolute;inset:0;border-radius:var(--radius-card)}
 .ifs-file-card--clickable .ifs-file-card__actions{position:relative;z-index:1}
 .ifs-file-card:has(> .ifs-file-card__open:focus-visible){box-shadow:var(--focus-ring)}
+.ifs-file-card:not(.ifs-file-card--error):has(> .ifs-file-card__open:active){background:var(--color-surface-raised-pressed)} /* CD-14: pressed step, as VersionCard, until K12 / 7-D */
 .ifs-file-card:not(.ifs-file-card--error):hover,.ifs-file-card:not(.ifs-file-card--error):focus-within,.ifs-file-card[data-state=hover],.ifs-file-card--active{
   background:var(--color-surface-secondary);padding-inline-end:var(--space-200)}
 .ifs-file-card:focus-visible{box-shadow:var(--focus-ring)}
@@ -238,8 +247,14 @@
 /* ================= VersionCard — version-card (2104:4022), legacy ================= */
 .ifs-version-card{display:flex;flex-direction:column;gap:var(--space-stack);padding:var(--space-inset);border-radius:var(--radius-card);
   background:var(--color-surface-secondary);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
-.ifs-version-card:hover,.ifs-version-card[data-state=hover]{background:var(--color-surface-raised-hover)}
-.ifs-version-card:active,.ifs-version-card[data-state=pressed]{background:var(--color-surface-raised-pressed)}
+/* CD-15: hover and pressed only when the card opens something (onClick); the open button stretches over it */
+.ifs-version-card--clickable{position:relative;cursor:pointer}
+.ifs-version-card__open{all:unset;position:absolute;inset:0;border-radius:var(--radius-card);cursor:pointer}
+.ifs-version-card--clickable :is(.ifs-version-card__body,.ifs-version-card__buttons){position:relative;pointer-events:none}
+.ifs-version-card--clickable .ifs-version-card__buttons .ifs-button{pointer-events:auto}
+.ifs-version-card:has(> .ifs-version-card__open:focus-visible){box-shadow:var(--focus-ring),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+.ifs-version-card--clickable:hover,.ifs-version-card[data-state=hover]{background:var(--color-surface-raised-hover)}
+.ifs-version-card--clickable:active,.ifs-version-card[data-state=pressed]{background:var(--color-surface-raised-pressed)}
 .ifs-version-card__body{display:flex;flex-direction:column;gap:var(--space-150)}
 .ifs-version-card__label{color:var(--color-text-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
 .ifs-version-card__list{display:flex;flex-direction:column;gap:var(--space-150)}

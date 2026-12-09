@@ -234,16 +234,21 @@ Your own reply's ⋯ = Edit / Delete (12:46616). Edit → inline editor with Can
 ### UserCard
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: user-card (1440:5059) — legacy (guide: "can be content-card-organism").
-Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label, default "Owner"),
-date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button), draggable (assigned drag handle),
+Figma: user-card (1440:5059) — a specific card for a person on an item (assigned / owner).
+Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: "Assigned" /
+"Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button),
 loading, state hover|drag|focus (gallery), onClick.
-`function UserCard({ type = 'assigned', name, position, avatar, badge = 'Owner', date, checked, onEdit, loading, state, onClick, className, ...rest })`
+CD-11 (Figma refresh Dec 9): with onClick the open action is one real button stretched over the card; Edit is its sibling, not inside it.
+CD-10: draggable (assigned; HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button ("Move {name}"): Space picks it up,
+arrows move, Space drops, Esc cancels, announced (IFS.useCardMove; onMove({ col, row }), onMoveEnd({ col, row, cancelled })).
+`function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest })`
 
 ### Collaborator
 **Tier:** Component
 **In handovers:** placed 9× (Value) · usual: type recommended 100%
-Figma: collaborator (1440:6097) — legacy (guide: "can be content-card-organism").
+Figma: collaborator (1440:6097) — a specific row for a person on the collaborators list (CD-19, Dec 10).
+CD-13 (Figma refresh Dec 9): the row is not a Tab stop and has no action of its own: it is a group named by the person; its role select
+and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.
 Props: type joined|awaiting|recommended, name, position, avatar = Avatar props (default: Green joined, Awaiting, Black recommended),
 role / defaultRole / roles / onRoleChange (dropdown-item; joined + awaiting), iconButton = { icon, label, onClick } (show-icon-button),
 onAdd (recommended: "+" shown on hover/focus), loading, state hover|focus (gallery).
@@ -252,7 +257,7 @@ onAdd (recommended: "+" shown on hover/focus), loading, state hover|focus (galle
 ### FileCard
 **Tier:** Component
 **In handovers:** placed 4× (Explore) · usual: state=Default (100%)
-Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism").
+Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism"). CD-14: the open button has a pressed step.
 Props: name (long names truncate in the middle, full name as tooltip), date, error (State=error: red tile + delete / retry),
 loading, onDownload (shown on hover/focus), onDelete, onRetry, onClick (open), actions (node replacing the right-hand buttons,
 e.g. a Menu with more or Tooltip-wrapped icon-buttons; shown on hover/focus, always on error), active (keeps the hover look and
@@ -265,7 +270,9 @@ the actions visible, e.g. while its menu is open), state hover (gallery).
 Figma: version-card (2104:4022) — legacy (guide: "can be content-card-organism").
 Props: label (caption, default "Ready to publish"), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),
 secondaryAction / primaryAction = Button props incl. children (default "Schedule" / "Publish"), loading, state hover (gallery).
-`function VersionCard({ label = 'Ready to publish', items = [], secondaryAction = { children: 'Schedule' }, primaryAction = { children: 'Publish' }, loading, state, className, ...rest })`
+onClick (CD-15, Figma refresh Dec 9): opens the version: one real button stretched over the card (named by openLabel, default the
+label), with the focus ring; the buttons sit above it. Without onClick the card has no hover or pressed fill.
+`function VersionCard({ label = 'Ready to publish', items = [], secondaryAction = { children: 'Schedule' }, primaryAction = { children: 'Publish' }, loading, state, onClick, openLabel, className, ...rest })`
 
 ### 
 **Tier:** Component
@@ -489,17 +496,23 @@ Props:
   "isolate-path", "submodel") or NodeHoverActions props ({ type, actions, onAction }). It shows while the pointer is on the node or the
   menu and while focus is inside the card, stays through a short grace (--motion-duration-100, rule 14.11) so the pointer can cross the
   gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.
-`function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user, selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange, editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd, onOpen, onDelete, onClick, hoverActions, className, style, ...rest })`
+  CD-6 (Figma refresh Dec 9): the node's name is "{type}, {title}" (e.g. "Strategic objective, Grid reliability"), with or without a badge.
+  CD-7: with draggable, onMove or onMoveEnd the drag handle is a button ("Move {title}"): Space picks the node up, arrows move it one
+  --size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove); onMove({ col, row }), onMoveEnd({ col, row, cancelled }).
+  CD-8: state "pressed" (and :active) on a solid node keeps the type fill and steps the edge up to --color-border.
+`function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user, selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange, editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd, onOpen, onDelete, onClick, hoverActions, onMove, onMoveEnd, className, style, ...rest })`
 
 ### SidebarNodeCard
 **Tier:** Component
 **In handovers:** placed 180× (Value, Build) · usual: open no 100% · type value model 100%
 ------------------------------------------------------------------------------------------ 
-Figma: sidebar-node-card (2667:6608) — a node in a side list, dragged onto the canvas.
-Figma marks it legacy ("can be content-card-organism"); kept because the canvas drag flow uses it.
+Figma: sidebar-node-card (2667:6608) — a node in a side list, dragged onto the canvas. A specific component (Figma lists it under
+Specific, "use this"; CD-19, Dec 10).
 Props: title, description, cooper (Cooper ring), dragData (string put on dataTransfer as text/plain),
 onDragStart/onDragEnd, state hover|drag|focus|cooper-hover|cooper-drag (forced, gallery).
-`function SidebarNodeCard({ title = '{card-title}', description, cooper, dragData, state, onDragStart, onDragEnd, className, ...rest })`
+onAdd (CD-9, Figma refresh Dec 9): the way without dragging: Enter, Space or a click places the node (the screen decides where) and
+"{title} added to the canvas" is announced; addedMessage overrides the words (null = none, when the screen announces it).
+`function SidebarNodeCard({ title = '{card-title}', description, cooper, dragData, state, onDragStart, onDragEnd, onAdd, addedMessage, onClick, onKeyDown, className, ...rest })`
 
 ### MapPin
 **Tier:** Component
@@ -2380,7 +2393,10 @@ Props: type file|user (Figma Type) — file: `title` on a Tertiary S button (ico
 content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph), children = the excerpt,
 badge = label (or { label, icon }) of the claim it supports (badge-atom black S, info colour, system-access-point),
 loading (Figma Loading=True skeleton).
-`function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, loading, className, ...rest })`
+date (CD-16, Figma refresh Dec 9): when the source is from, at the end of the head row in soft text (a Date goes through IFS.format.date).
+content="image" (CD-17): src + alt (required; the image is the evidence), children = an optional caption under it. A map thumbnail waits
+for the phase 2 Explore panels.
+`function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, date, src, alt, loading, className, ...rest })`
 
 ### EvidenceSection
 **Tier:** Pattern helper

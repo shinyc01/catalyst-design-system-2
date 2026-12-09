@@ -6,6 +6,9 @@
   padding:var(--space-200);border-radius:var(--radius-card);background:var(--color-surface-secondary);color:var(--color-text)}
 .ifs-source-card__head{display:flex;align-items:center;gap:var(--space-200);max-width:100%;min-width:0}
 .ifs-source-card__head > .ifs-button{max-width:100%;min-width:0}
+.ifs-source-card__head:has(.ifs-source-card__date){align-self:stretch}
+.ifs-source-card__date{margin-inline-start:auto;flex:none;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* CD-16: Body/M/regular, soft */
+.ifs-source-card__image{display:block;align-self:stretch;max-width:100%;height:auto;border-radius:var(--radius-control)} /* CD-17 */
 .ifs-source-card__name{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text); /* Label/M/medium */
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ifs-source-card__text{align-self:stretch;margin:0;color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */

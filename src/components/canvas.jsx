@@ -233,12 +233,22 @@ function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason,
 //   "isolate-path", "submodel") or NodeHoverActions props ({ type, actions, onAction }). It shows while the pointer is on the node or the
 //   menu and while focus is inside the card, stays through a short grace (--motion-duration-100, rule 14.11) so the pointer can cross the
 //   gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.
+//   CD-6 (Figma refresh Dec 9): the node's name is "{type}, {title}" (e.g. "Strategic objective, Grid reliability"), with or without a badge.
+//   CD-7: with draggable, onMove or onMoveEnd the drag handle is a button ("Move {title}"): Space picks the node up, arrows move it one
+//   --size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove); onMove({ col, row }), onMoveEnd({ col, row, cancelled }).
+//   CD-8: state "pressed" (and :active) on a solid node keeps the type fill and steps the edge up to --color-border.
 const NODE_SOLID = ['strategic-objective', 'value-model', 'enterprise-goal', 'value-framework', 'measure'];
+const NODE_TYPE_LABEL = { 'strategic-objective': 'Strategic objective', 'value-model': 'Value model', 'enterprise-goal': 'Enterprise goal',
+  'value-framework': 'Value framework', measure: 'Measure', subnode: 'Subnode', document: 'Document', user: 'Person' };
 function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user,
   selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange,
   editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd,
-  onOpen, onDelete, onClick, hoverActions, className, style, ...rest }) {
+  onOpen, onDelete, onClick, hoverActions, onMove, onMoveEnd, className, style, ...rest }) {
   const [sel, setSel] = useCanvasValue(selected, defaultSelected, onSelectedChange);
+  const gripRef = React.useRef(null);
+  const movable = !!(draggable || onMove || onMoveEnd) && !disabled && !editing;
+  const nodeName = type === 'user' ? (user && user.name) || title : title;
+  const mv = IFS.useCardMove(gripRef, { enabled: movable, title: nodeName, onMove, onMoveEnd, fallback: 'Node', who: 'NodeCard' });
   const [dragging, setDragging] = React.useState(false);
   const [menuHover, setMenuHover] = React.useState(false), [menuFocus, setMenuFocus] = React.useState(false), [menuOff, setMenuOff] = React.useState(false);
   const menuTimer = React.useRef(), mainRef = React.useRef(null);
@@ -295,16 +305,16 @@ function NodeCard({ type = 'strategic-objective', state, title = '{card-title}',
   return (
     // A11Y M4 (final audit): the card's main action (select) is one real toggle button stretched over the card; Open, Delete, the checkbox
     // and the edit buttons are its siblings, so no interactive element sits inside another
-    <div data-state={forcedHover ? 'hover' : st === 'focus' ? 'focus' : undefined} aria-disabled={isDis || undefined}
+    <div data-state={forcedHover ? 'hover' : st === 'focus' ? 'focus' : st === 'pressed' ? 'pressed' : undefined} aria-disabled={isDis || undefined}
       draggable={draggable && !isDis && !isEdit ? true : undefined}
       onDragStart={e => { setDragging(true); if (onDragStart) onDragStart(e); }}
       onDragEnd={e => { setDragging(false); if (onDragEnd) onDragEnd(e); }}
       className={IFS.cx('ifs-node-card', `ifs-node-card--${type}`, solid && 'ifs-node-card--solid',
         ring && `ifs-node-card--ring-${ring}`, isDrag && 'ifs-node-card--drag', isDis && 'ifs-node-card--disabled',
-        isOut && 'ifs-node-card--out', isCheck && 'ifs-node-card--checkbox', isEdit && 'ifs-node-card--edit', className)}
-      style={style} {...rest} {...hoverOn}>
+        isOut && 'ifs-node-card--out', isCheck && 'ifs-node-card--checkbox', isEdit && 'ifs-node-card--edit', mv.picked && 'ifs-node-card--drag', className)}
+      style={mv.style ? { ...style, ...mv.style } : style} {...rest} {...hoverOn}>
       {!isEdit && <button ref={mainRef} type="button" className="ifs-node-card__main" aria-pressed={!!isSel} disabled={isDis || undefined}
-        aria-label={type === 'user' ? (user && user.name) || title : title}
+        aria-label={typeof nodeName === 'string' ? `${NODE_TYPE_LABEL[type] || type}, ${nodeName}` : nodeName}
         onClick={e => { if (isDis || isEdit) return; if (onClick) onClick(e); setSel(!sel, e); }} />}
       {isCheck && <span onClick={e => e.stopPropagation()} className="ifs-node-card__check">
         <IFS.Checkbox checked={checked} defaultChecked={defaultChecked} onChange={onCheckedChange} aria-label={`Select ${title}`} /></span>}
@@ -319,7 +329,10 @@ function NodeCard({ type = 'strategic-objective', state, title = '{card-title}',
         <IFS.IconButton icon="chat-external-link" type="ghost" size="s" label="Open" onClick={e => { e.stopPropagation(); if (onOpen) onOpen(e); }} />
         {type === 'document' && <IFS.IconButton icon="system-trash-delete" type="ghost" size="s" label="Delete" onClick={e => { e.stopPropagation(); if (onDelete) onDelete(e); }} />}
       </span>}
-      {actions && <span className="ifs-node-card__side ifs-node-card__hover ifs-node-card__grip" aria-hidden="true"><IFS.Icon name="system-drag-and-drop" size={16} /></span>}
+      {actions && (movable
+        ? <button ref={gripRef} type="button" className="ifs-node-card__side ifs-node-card__hover ifs-node-card__grip" aria-label={`Move ${typeof nodeName === 'string' ? nodeName : 'node'}`}
+            aria-pressed={mv.picked} onKeyDown={mv.onKeyDown} onClick={e => e.stopPropagation()}><IFS.Icon name="system-drag-and-drop" size={16} /></button>
+        : <span className="ifs-node-card__side ifs-node-card__hover ifs-node-card__grip" aria-hidden="true"><IFS.Icon name="system-drag-and-drop" size={16} /></span>)}
       {menuOpen && <NodeHoverActions {...menuProps} className={IFS.cx('ifs-node-card__menu', menuProps.className)}
         onEscape={() => { setMenuOff(true); mainRef.current && mainRef.current.focus(); }} />}
     </div>
@@ -332,16 +345,20 @@ function NodeTitleInput({ value, onChange, onCommit, onCancel, focus }) {
 }
 
 /* ------------------------------------------------------------------------------------------ */
-// Figma: sidebar-node-card (2667:6608) — a node in a side list, dragged onto the canvas.
-// Figma marks it legacy ("can be content-card-organism"); kept because the canvas drag flow uses it.
+// Figma: sidebar-node-card (2667:6608) — a node in a side list, dragged onto the canvas. A specific component (Figma lists it under
+// Specific, "use this"; CD-19, Dec 10).
 // Props: title, description, cooper (Cooper ring), dragData (string put on dataTransfer as text/plain),
 // onDragStart/onDragEnd, state hover|drag|focus|cooper-hover|cooper-drag (forced, gallery).
-function SidebarNodeCard({ title = '{card-title}', description, cooper, dragData, state, onDragStart, onDragEnd, className, ...rest }) {
+// onAdd (CD-9, Figma refresh Dec 9): the way without dragging: Enter, Space or a click places the node (the screen decides where) and
+// "{title} added to the canvas" is announced; addedMessage overrides the words (null = none, when the screen announces it).
+function SidebarNodeCard({ title = '{card-title}', description, cooper, dragData, state, onDragStart, onDragEnd, onAdd, addedMessage, onClick, onKeyDown, className, ...rest }) {
   const [dragging, setDragging] = React.useState(false);
   const isDrag = dragging || state === 'drag' || state === 'cooper-drag';
   const isCooper = cooper || state === 'cooper-hover' || state === 'cooper-drag';
   return (
     <div role="button" tabIndex={0} draggable aria-roledescription="draggable node"
+      onClick={onAdd ? e => { onAdd(e); const m = addedMessage !== undefined ? addedMessage : typeof title === 'string' ? `${title} added to the canvas` : null; if (m && IFS.announce) IFS.announce(m); if (onClick) onClick(e); } : onClick}
+      onKeyDown={onAdd ? e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } if (onKeyDown) onKeyDown(e); } : onKeyDown}
       data-state={state === 'hover' || state === 'cooper-hover' ? 'hover' : state === 'focus' ? 'focus' : undefined}
       onDragStart={e => { setDragging(true); if (e.dataTransfer) e.dataTransfer.setData('text/plain', dragData || title); if (onDragStart) onDragStart(e); }}
       onDragEnd={e => { setDragging(false); if (onDragEnd) onDragEnd(e); }}

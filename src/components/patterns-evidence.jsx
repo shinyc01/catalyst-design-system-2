@@ -20,7 +20,11 @@ function useCtl(value, def, onChange) {
 // content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph), children = the excerpt,
 // badge = label (or { label, icon }) of the claim it supports (badge-atom black S, info colour, system-access-point),
 // loading (Figma Loading=True skeleton).
-function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, loading, className, ...rest }) {
+// date (CD-16, Figma refresh Dec 9): when the source is from, at the end of the head row in soft text (a Date goes through IFS.format.date).
+// content="image" (CD-17): src + alt (required; the image is the evidence), children = an optional caption under it. A map thumbnail waits
+// for the phase 2 Explore panels.
+let srcAltWarned = false;
+function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, date, src, alt, loading, className, ...rest }) {
   if (loading) {
     return (
       <div className={cx('ifs-source-card', 'ifs-source-card--loading', className)} aria-busy="true" {...rest}>
@@ -31,6 +35,7 @@ function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, 
     );
   }
   const b = badge == null ? null : typeof badge === 'string' ? { label: badge } : badge;
+  if (content === 'image' && !alt && !srcAltWarned && typeof console !== 'undefined' && (srcAltWarned = true)) console.warn('IFS.SourceCard: content="image" needs alt text (the image is the evidence)');
   return (
     <div className={cx('ifs-source-card', `ifs-source-card--${type}`, className)} {...rest}>
       <div className="ifs-source-card__head">
@@ -38,7 +43,9 @@ function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, 
           <IFS.Avatar size="s" type="auto" {...user} />
           <span className="ifs-source-card__name">{user.name}</span>
         </> : <IFS.Button type="tertiary" size="s" iconLeft={icon || undefined} onClick={onOpen} title={typeof title === 'string' ? title : undefined}>{title}</IFS.Button>}
+        {date != null && <span className="ifs-source-card__date">{date instanceof Date && IFS.format ? IFS.format.date(date) : date}</span>}
       </div>
+      {content === 'image' && src && <img className="ifs-source-card__image" src={src} alt={alt || ''} />}
       {children != null && <p className={cx('ifs-source-card__text', content === 'quote' && 'ifs-source-card__text--quote')}>{children}</p>}
       {b && <IFS.Badge className="ifs-source-card__badge" color="info" size="s" iconLeft={b.icon === undefined ? 'system-access-point' : b.icon || undefined}>{b.label}</IFS.Badge>}
     </div>
