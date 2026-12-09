@@ -98,7 +98,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - Table groups open / collapsed / locked; `ApprovalChainTable stages` for several approval stages.
   - The kit places the map's top and bottom bars itself (`placeMapSlots`), no flash; StagedAppShell removed; Storybook Foundations pages.
   - Workflow panels start open, and every panel can fold (`Panel collapsible={false}` only when a screen is asked to stay open).
-  - Feedback: Alerts are error or warning only; success = snackbar for the user's own action, notification (tray + live snackbar) for news.
+  - Feedback (Dec 9): two components. Snackbar = your own action, or news from elsewhere (closes into the tray as a NotificationCard); InlineNotification (was Alert) = info, warning or error about this page that needs your attention.
   - Small `SegmentedControl` at the control height outside, with full-height hit layers; widgets a page gap apart; the full Cooper chat floats one page margin in (over).
   - `SmartSearch` is the default search; modal footers have one Primary; Evidence 90% is Review; collaboration Save always on; component text is the screen's content.
 
