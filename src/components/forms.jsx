@@ -141,25 +141,78 @@ function useCooperMark(cooper, onCooperChange) {
   const onEdit = () => { if (cooper && !edited) { setEdited(true); onCooperChange && onCooperChange(false); } };
   return [!!cooper && !edited, onEdit];
 }
-// IF-U3 (owner Dec 8): while Cooper writes into a field there is no loader; the text appears as it is written. The screen streams it in
-// by growing `value` (word by word or chunk by chunk) with cooperWriting on. Meanwhile the field shows the Cooper mark, is aria-busy and
-// read-only (the person cannot type into text that is still arriving); when cooperWriting turns off, cooperDoneLabel is said once
-// (default "Cooper finished writing {label}"). Pass `cooper` as well to keep the mark until the first edit (IF-5). `generating` is the old
-// name and now means the same (no loader).
-function useCooperWriting(writing, doneLabel, label) {
-  const was = React.useRef(!!writing);
+// IF-U3 (owner Dec 8, round 5): while Cooper writes into a field there is no loader; the text types itself in, letter by letter, with a
+// typing caret at its end, the way Claude writes a document. The screen only grows `value` (in chunks, as they stream) with cooperWriting on;
+// the kit buffers what arrives and reveals it at a steady rate, catching up smoothly when it falls behind. Meanwhile the field shows the Cooper
+// mark, is aria-busy and read-only. When cooperWriting turns off, the rest types out, the caret goes, and cooperDoneLabel is said once after
+// the last letter (default "Cooper finished writing {label}"). prefers-reduced-motion: each chunk shows as it arrives, with no caret.
+// Pass `cooper` as well to keep the mark until the first edit (IF-5). `generating` is the old name and means the same.
+const formsReduced = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// IFS.useTypewriter(text, on, { cps }) → [shown, typing]: reveals a growing text letter by letter (cps letters a second, faster when behind).
+// Off (and caught up) it returns the text as is; a text that no longer starts with what is shown jumps to the text.
+function useTypewriter(text, on, { cps = 60 } = {}) {
+  const target = text == null ? '' : String(text);
+  const live = React.useRef({ target, on }); live.current = { target, on };
+  const shownRef = React.useRef(target);
+  const [shown, setShown] = React.useState(target);
+  const [running, setRunning] = React.useState(false);
   React.useEffect(() => {
-    if (was.current && !writing) IFS.announce(doneLabel || (typeof label === 'string' && label ? `Cooper finished writing ${label}` : 'Cooper finished writing'));
-    was.current = !!writing;
-  }, [writing]);
+    if (on && !running && !formsReduced()) { if (!target.startsWith(shownRef.current)) { shownRef.current = ''; setShown(''); } setRunning(true); }
+    else if (!running) { shownRef.current = target; setShown(target); }
+  }, [on, target]);
+  React.useEffect(() => {
+    if (!running) return undefined;
+    const id = setInterval(() => {
+      const { target: t, on: o } = live.current, cur = shownRef.current;
+      let next = cur;
+      if (!t.startsWith(cur)) next = t;
+      else if (cur.length < t.length) next = t.slice(0, cur.length + 1 + Math.floor((t.length - cur.length) / 24)); // 1 a tick, more when far behind
+      else if (!o) { setRunning(false); return; }
+      if (next !== cur) { shownRef.current = next; setShown(next); }
+    }, 1000 / cps);
+    return () => clearInterval(id);
+  }, [running]);
+  return [running ? shown : target, running];
+}
+// The Cooper writing state of a text field: the typed-out text, whether it is still writing, and the one announcement at the end.
+function useCooperWriting(writing, value, doneLabel, label) {
+  const [shown, typing] = useTypewriter(value, writing);
+  const busy = !!writing || typing;
+  const was = React.useRef(busy);
+  React.useEffect(() => {
+    if (was.current && !busy) IFS.announce(doneLabel || (typeof label === 'string' && label ? `Cooper finished writing ${label}` : 'Cooper finished writing'));
+    was.current = busy;
+  }, [busy]);
+  return [shown, busy, busy && !formsReduced()];
+}
+// The typing caret at the end of the text in an input or textarea (measured with a hidden mirror of the field's text box).
+function FieldCaret({ inputRef, text }) {
+  const [pos, setPos] = React.useState(null);
+  React.useLayoutEffect(() => {
+    const el = inputRef.current;
+    if (!el || !el.parentNode) return;
+    const area = el.tagName === 'TEXTAREA';
+    if (area) el.scrollTop = el.scrollHeight; else el.scrollLeft = el.scrollWidth; // keep the end in view while it writes
+    const cs = getComputedStyle(el), m = document.createElement('div');
+    ['font', 'letterSpacing', 'lineHeight', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'borderTopWidth', 'borderRightWidth', /* ltr: the mirror copies the field's physical box to measure it */
+      'borderBottomWidth', 'borderLeftWidth', 'boxSizing', 'textIndent', 'direction', 'overflowWrap', 'wordBreak', 'tabSize'].forEach(k => { m.style[k] = cs[k]; });
+    Object.assign(m.style, { position: 'absolute', visibility: 'hidden', top: '0', left: '0', borderStyle: 'solid', overflow: 'hidden', whiteSpace: area ? 'pre-wrap' : 'pre', width: area ? cs.width : 'auto' }); /* ltr: the mirror sits at the box's physical origin; the caret is placed from physical offsets */
+    m.textContent = text;
+    const end = document.createElement('span'); end.textContent = '​'; m.appendChild(end);
+    el.parentNode.appendChild(m);
+    const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+    setPos({ x: el.offsetLeft + end.offsetLeft - el.scrollLeft, y: el.offsetTop + end.offsetTop - el.scrollTop, h: lh });
+    m.remove();
+  }, [text]);
+  if (!pos) return null;
+  return <span className="ifs-field__caret" aria-hidden="true" style={{ height: pos.h, transform: `translate(${pos.x}px, ${pos.y}px)` }} />;
 }
 function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required,
   clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest }) {
   const autoId = React.useId();
   const fid = id || autoId;
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
-  const writing = !!(cooperWriting || generating);
-  useCooperWriting(writing, cooperDoneLabel, label);
+  const [shownVal, writing, caret] = useCooperWriting(cooperWriting || generating, val, cooperDoneLabel, label);
   const busy = useFormBusy();
   const readOnly = readOnlyProp || busy || writing;
   const iconSize = 16; // IF-3: 16 at both sizes (Figma 210:77542, 226:75455)
@@ -174,10 +227,11 @@ function TextField({ size = 'l', label, hint, description, error, warning, disab
       cooper={marked || writing} state={state} id={fid} required={required} name={rest['data-ifs-name'] || 'TextField'} className={className} style={style}>
       <div className="ifs-field__control" onMouseDown={e => { if (e.target !== ref.current && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
         {iconLeft && <IFS.Icon name={iconLeft} size={iconSize} />}
-        <input ref={ref} id={fid} type={type} className="ifs-field__input" value={val} disabled={disabled} readOnly={readOnly} required={required || undefined}
+        <input ref={ref} id={fid} type={type} className="ifs-field__input" value={writing ? shownVal : val} disabled={disabled} readOnly={readOnly} required={required || undefined}
           aria-busy={writing || undefined} aria-invalid={error ? true : undefined} aria-describedby={formsDescribed({ error, warning, description }) ? `${fid}-desc` : undefined}
           onChange={e => { onEdit(); setVal(e.target.value, e); }}
           onKeyDown={e => { onKeyDown && onKeyDown(e); if (!e.defaultPrevented && e.key === 'Escape' && canClear) { e.preventDefault(); clear(e); } }} {...rest} />
+        {caret && <FieldCaret inputRef={ref} text={shownVal} />}
         {suffix != null && <span className="ifs-field__suffix">{suffix}</span>}
         {canClear && <IFS.IconButton icon="system-close" type="ghost" size="s" label="Clear" tabIndex={-1} className="ifs-field__clear"
           onMouseDown={e => e.preventDefault()} onClick={clear} />}
@@ -198,14 +252,13 @@ function TextField({ size = 'l', label, hint, description, error, warning, disab
 // first edit (IF-5). Read-only inside IFS.Form busy (IF-18).
 function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, maxHeight, maxLength,
   value, defaultValue = '', onChange, state, className, style, id, ...rest }) {
-  const writing = !!(cooperWriting || generating);
-  useCooperWriting(writing, cooperDoneLabel, label);
-  const busy = useFormBusy();
-  const readOnly = readOnlyProp || busy || writing;
-  const [marked, onEdit] = useCooperMark(cooper || writing, onCooperChange);
   const autoId = React.useId();
   const fid = id || autoId;
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
+  const [shownVal, writing, caret] = useCooperWriting(cooperWriting || generating, val, cooperDoneLabel, label);
+  const busy = useFormBusy();
+  const readOnly = readOnlyProp || busy || writing;
+  const [marked, onEdit] = useCooperMark(cooper || writing, onCooperChange);
   const ref = React.useRef(null), box = React.useRef(null);
   const mh = maxHeight == null ? (size === 'm' ? '10rem' : '25rem') : typeof maxHeight === 'number' ? `${maxHeight / 16}rem` : maxHeight;
   // Grow: back to the CSS start height, then add what the text overflows by; the box's max-height stops it, and the textarea scrolls.
@@ -215,7 +268,7 @@ function TextArea({ size = 'l', label, hint, description, error, warning, disabl
     b.style.height = '';
     const extra = ta.scrollHeight - ta.clientHeight;
     if (extra > 0) b.style.height = `${b.getBoundingClientRect().height + extra}px`;
-  }, [val, mh, size]);
+  }, [val, shownVal, mh, size]);
   const len = String(val == null ? '' : val).length;
   const over = maxLength != null && len > maxLength;
   const fmt = n => (IFS.format ? IFS.format.number(n) : String(n));
@@ -226,9 +279,10 @@ function TextArea({ size = 'l', label, hint, description, error, warning, disabl
       cooper={marked || writing} state={state} id={fid} required={required} count={count} name="TextArea" className={className} style={style}>
       <div ref={box} className="ifs-field__control" style={{ maxHeight: mh }} onMouseDown={e => { if (e.target !== ref.current) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
         {iconLeft && <IFS.Icon name={iconLeft} size={size === 'm' ? 16 : 20} />}
-        <textarea ref={ref} id={fid} className="ifs-field__input" value={val} disabled={disabled} readOnly={readOnly} required={required || undefined}
+        <textarea ref={ref} id={fid} className="ifs-field__input" value={writing ? shownVal : val} disabled={disabled} readOnly={readOnly} required={required || undefined}
           aria-busy={writing || undefined} aria-invalid={err ? true : undefined} aria-describedby={formsDescribed({ error: err, warning, description }, count) ? `${fid}-desc` : undefined}
           onChange={e => { onEdit(); setVal(e.target.value, e); }} {...rest} />
+        {caret && <FieldCaret inputRef={ref} text={shownVal} />}
         {suffix != null && <span className="ifs-field__suffix">{suffix}</span>}
       </div>
     </FormsFieldShell>
@@ -504,5 +558,5 @@ function Switch({ size = 'm', checked, defaultChecked = false, onChange, disable
   );
 }
 
-Object.assign(IFS, { FieldHint, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch });
+Object.assign(IFS, { useTypewriter, useCooperWriting, FieldCaret, FieldHint, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch });
 export { FieldHint, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch };

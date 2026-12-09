@@ -241,14 +241,14 @@ function ExtrasFlag({ code, flag }) {
 // warning (2-C, Dec 8: a message with the triangle icon; the edge stays, saving is allowed), readOnly (2-A: the quiet box; the country stays as it is), disabled, required (* marker + native required),
 // placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 // country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
-// cooper (the Cooper mark until the first edit) / generating (Cooper writing: aria-busy, no loader, IF-U3), state hover|focus|typing (gallery), id, name, plus <input> attributes.
+// cooper (the Cooper mark until the first edit) / cooperWriting (or generating) + cooperDoneLabel (Cooper writing: the number types in with a caret, as TextField; IF-U3), state hover|focus|typing (gallery), id, name, plus <input> attributes.
 // 2.0.11 (Figma spec check): the country list is searchable (IF-7: a search field at its top filters by name, code and dial code; arrows,
 // Enter and Esc work from it); onChange's info also says whether the number is `complete` (its digits fill the country's mask) and gives
 // `message`, the built-in error to show on submit ("Enter a 10-digit number"; null when complete or empty; IF-8); the Cooper mark stays until
 // the first edit (IF-5, onCooperChange(false)); read-only inside IFS.Form busy.
 const extrasMaskDigits = mask => (mask ? (mask.match(/#/g) || []).length : 0);
 function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange,
-  country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, onCooperChange, generating, state, className, style, id, readOnly: readOnlyProp, ...restIn }) {
+  country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, state, className, style, id, readOnly: readOnlyProp, ...restIn }) {
   const busy = IFS.useFormBusy ? IFS.useFormBusy() : false;
   const rest = { ...restIn, readOnly: readOnlyProp || busy || undefined };
   const [cooperEdited, setCooperEdited] = React.useState(false);
@@ -261,6 +261,7 @@ function PhoneField({ size = 'l', label, hint, description, error, warning, disa
   const [code, setCode] = useExtrasValue(country, defaultCountry, onCountryChange);
   const c = countries.find(x => x.code === code) || countries[0];
   const [val, setVal] = useExtrasValue(value, defaultValue, onChange);
+  const [shownVal, writing, caret] = IFS.useCooperWriting(cooperWriting || generating, val, cooperDoneLabel, label);
   const [open, setOpen] = React.useState(false);
   const [active, setActive] = React.useState(0);
   const wrap = React.useRef(null), input = React.useRef(null), btn = React.useRef(null), list = React.useRef(null);
@@ -298,7 +299,7 @@ function PhoneField({ size = 'l', label, hint, description, error, warning, disa
   const { msg, tone } = IFS.fieldMessage({ error, warning, description, name: 'PhoneField' });
   return (
     <div data-state={state} style={style}
-      className={IFS.cx('ifs-field', 'ifs-field--text', `ifs-field--${size}`, 'ifs-phone', error && 'ifs-field--error', disabled && 'ifs-field--disabled', rest.readOnly && !disabled && 'ifs-field--readonly', (marked || generating) && 'ifs-field--cooper', className)}>
+      className={IFS.cx('ifs-field', 'ifs-field--text', `ifs-field--${size}`, 'ifs-phone', error && 'ifs-field--error', disabled && 'ifs-field--disabled', rest.readOnly && !disabled && 'ifs-field--readonly', (marked || writing) && 'ifs-field--cooper', className)}>
       {(label != null || hint) && (
         <div className="ifs-field__title">
           <label className="ifs-field__label" htmlFor={fid}>{label}{required && label != null && <IFS.RequiredMark />}</label>
@@ -339,9 +340,10 @@ function PhoneField({ size = 'l', label, hint, description, error, warning, disa
         <div className="ifs-phone__body">
           <span className="ifs-phone__divider" aria-hidden="true" />
           <input ref={input} id={fid} type="tel" inputMode="tel" autoComplete="tel-national" className="ifs-field__input"
-            value={val} disabled={disabled} required={required || undefined} placeholder={placeholder != null ? placeholder : (c.mask || '').replace(/#/g, '0')}
-            aria-busy={generating || undefined} aria-invalid={error ? true : undefined} aria-describedby={msg != null ? `${fid}-desc` : undefined}
-            onChange={e => { if (marked) { setCooperEdited(true); onCooperChange && onCooperChange(false); } emit(e.target.value.replace(/\D/g, ''), c, e); }} {...rest} />
+            value={writing ? shownVal : val} disabled={disabled} required={required || undefined} placeholder={placeholder != null ? placeholder : (c.mask || '').replace(/#/g, '0')}
+            aria-busy={writing || undefined} aria-invalid={error ? true : undefined} aria-describedby={msg != null ? `${fid}-desc` : undefined}
+            onChange={e => { if (marked) { setCooperEdited(true); onCooperChange && onCooperChange(false); } emit(e.target.value.replace(/\D/g, ''), c, e); }} {...rest} readOnly={rest.readOnly || writing || undefined} />
+          {caret && <IFS.FieldCaret inputRef={input} text={shownVal} />}
         </div>
       </div>
       {msg != null && <p className={IFS.cx('ifs-field__desc', tone === 'warning' && 'ifs-field__desc--warning')} id={`${fid}-desc`}>{tone === 'error' && <IFS.FieldErrorIcon />}{tone === 'warning' && <IFS.FieldWarningIcon />}{msg}</p>}

@@ -21,7 +21,7 @@ export default IFS_GALLERY;
     ['disabled', { disabled: true, defaultValue: 'placeholder' }],
     ['focus (keyboard)', { state: 'focus' }],
     ['cooper', { cooper: true }],
-    ['cooper writing (IF-U3: no loader; aria-busy)', { cooperWriting: true, defaultValue: 'place' }],
+    ['cooper writing (IF-U3: typing caret, no loader; aria-busy)', { cooperWriting: true, defaultValue: 'place' }],
     ['required (rule 14.4)', { required: true }],
   ].map(([n, p]) => (
     <Row key={n} label={n}>
@@ -29,8 +29,8 @@ export default IFS_GALLERY;
     </Row>
   ));
 
-  // IF-U3 (owner Dec 8): Cooper writes in real time. A simulated stream: the screen grows `value` word by word with cooperWriting on,
-  // then keeps `cooper` so the mark stays until the first edit (IF-5).
+  // IF-U3 (owner Dec 8): Cooper writes in real time. A simulated stream: the screen grows `value` in chunks of a few words with cooperWriting
+  // on; the kit types it out letter by letter with a caret. Then it keeps `cooper` so the mark stays until the first edit (IF-5).
   const CooperStream = ({ C, text, ...p }) => {
     const words = React.useMemo(() => text.split(' '), [text]);
     const [n, setN] = React.useState(-1);
@@ -40,7 +40,7 @@ export default IFS_GALLERY;
     const start = () => {
       clearInterval(timer.current); setN(0); setVal('');
       let i = 0;
-      timer.current = setInterval(() => { i += 1; setN(i); setVal(words.slice(0, i).join(' ')); if (i >= words.length) { clearInterval(timer.current); setN(-1); } }, 90);
+      timer.current = setInterval(() => { i = Math.min(words.length, i + 3); setN(i); setVal(words.slice(0, i).join(' ')); if (i >= words.length) { clearInterval(timer.current); setN(-1); } }, 400);
     };
     return <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-200)', alignItems: 'flex-start' }}>
       <C style={W} {...p} value={val} onChange={v => setVal(v)} cooperWriting={n >= 0} cooper={n < 0 && val !== ''} />

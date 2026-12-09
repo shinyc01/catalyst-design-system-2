@@ -119,7 +119,7 @@
 .ifs-phone__flag{display:inline-block;flex:none;width:var(--size-20);height:var(--size-14);border-radius:var(--size-1) /* flag artwork corner, not a radius role */;overflow:hidden}
 .ifs-phone__flag svg{display:block;width:100%;height:100%}
 .ifs-phone__flag--none{background:var(--color-surface-tertiary)}
-.ifs-phone__body{display:flex;align-items:center;flex:1;min-width:0;gap:var(--space-200)}
+.ifs-phone__body{position:relative;display:flex;align-items:center;flex:1;min-width:0;gap:var(--space-200)}
 .ifs-field--m .ifs-phone__body{gap:var(--space-150)}
 /* "IconButton" frame in Figma: 1px --color-border divider, 20px tall, 2px side padding */
 .ifs-phone__divider{flex:none;width:var(--border-width-default);height:var(--size-20);margin:0 var(--space-50);background:var(--color-border)}
