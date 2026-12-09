@@ -470,7 +470,7 @@ function DocumentsFeedback({ controller: c, top }) {
   return <>
     {host ? createPortal(stack, host) : stack}
     {details && (
-      <IFS.Modal open onOpenChange={o => !o && setDetails(null)} title="Skipped files" width={420}
+      <IFS.Modal open onOpenChange={o => !o && setDetails(null)} title="Skipped files" size="s"
         primaryAction={{ label: 'Close', onClick: () => setDetails(null) }}>
         <ul className="ifs-docs-details">{details.map(d => <li key={d.name}><span className="ifs-docs-details__name">{d.name}</span><span className="ifs-docs-details__why">{d.why}</span></li>)}</ul>
       </IFS.Modal>

@@ -329,7 +329,7 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
         {body}
       </IFS.Panel>
       <IFS.IconButton className="ifs-activity-panel__close" icon="system-close" label={`Close ${title.toLowerCase()}`} type="ghost" size="s" onClick={() => setOpen(false)} />
-      <IFS.Modal open={!!restoreOf} onOpenChange={o => !o && setRestoreOf(null)} overlay="base" width={440} title="Restore this version?"
+      <IFS.Modal open={!!restoreOf} onOpenChange={o => !o && setRestoreOf(null)} overlay="base" size="s" title="Restore this version?"
         secondaryAction={{ label: 'Cancel', onClick: () => setRestoreOf(null) }}
         primaryAction={{ label: 'Restore', onClick: () => { const v = restoreOf; setRestoreOf(null); onRestore && onRestore(v); } }}>
         {restoreOf && <div className="ifs-activity-panel__restore">

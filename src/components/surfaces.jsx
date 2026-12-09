@@ -441,8 +441,12 @@ function Overlay({ type = 'strong', inline, className, ...rest }) {
 // Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),
 // secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
 // footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,
-// overlay strong|base|none, width, inline (renders the card in place without overlay — gallery).
-function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryAction, primaryAction, footer, dismissible = true, overlay = 'strong', width, inline, className, style }) {
+// overlay strong|base|none, size s|m|l (5-B, owner Dec 9, by task; rule 3.17): s 400 (default; a confirmation or one decision, at most 1–2 fields),
+// m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin.
+// width: deprecated until 3.0 (warns once; use size). inline (renders the card in place without overlay — gallery).
+let modalWidthWarned = false;
+function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryAction, primaryAction, footer, dismissible = true, overlay = 'strong', size = 's', width, inline, className, style }) {
+  if (width != null && !modalWidthWarned && typeof console !== 'undefined') { modalWidthWarned = true; console.warn('[IFS] Modal width is deprecated (2.0.12, until 3.0): use size="s" (400) | "m" (600) | "l" (880), chosen by the task.'); }
   const [isOpen, setOpen] = useSurfaceState(open, defaultOpen, onOpenChange);
   const ref = React.useRef();
   const titleId = useSurfaceId('ifs-modal-title');
@@ -452,7 +456,7 @@ function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryActi
   if (!inline && !ex.mounted) return null;
   const card = (
     <div ref={ref} role="dialog" aria-modal={inline ? undefined : 'true'} aria-labelledby={titleId} tabIndex={-1}
-      className={IFS.cx('ifs-modal', !inline && ex.leaving && 'is-leaving', className)} style={{ width: IFS.remOf(width), ...style }}>
+      className={IFS.cx('ifs-modal', `ifs-modal--${size}`, !inline && ex.leaving && 'is-leaving', className)} style={{ width: IFS.remOf(width), ...style }}>
       <div className="ifs-modal__header">
         <h2 id={titleId} className="ifs-surface__title">{title}</h2>
         {dismissible && <IFS.IconButton icon="system-close" label="Close" type="ghost" size="s" onClick={close} />}

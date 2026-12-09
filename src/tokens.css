@@ -83,6 +83,7 @@
 --color-border-soft:var(--palette-core-200); /* Dec 3 (owner, rule 1.4): solid, B: today's 10% look on a card (was white 10) */
 --color-border:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, B: today's 20% look on a card (was white 20) */
 --color-border-strong:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look on the page; 3.19+ on every surface (was white 40) */
+--color-scroll-thumb:var(--palette-core-450); /* DD-U2 (owner Dec 9): the scrollbar thumb (ScrollArea and the kit scrollbar .ifs-scroll); 4.04 page, 3.63 raised, 3.18 raised in raised, 4.38 drawer / popover glass (WCAG 1.4.11; was --color-background-neutral, 1.26–1.62) */
 --color-border-floating:var(--palette-core-200); /* Q2 (owner, Dec 1): the solid 1 px edge of the level 2 glass surfaces (menus, popovers, select lists, date picker, snackbar, floating drawer and bar, compare list, search modal). #333333 is white 20 on black, but solid: it looks the same over light content, where a see-through edge would vanish (rule 4.2) */
 --color-border-soft-inverse:var(--palette-black-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-inverse:var(--palette-black-alpha-20); /* reserved (Figma role): not read by the kit yet (final check TK-27) */

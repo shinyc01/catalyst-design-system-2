@@ -30,6 +30,7 @@
   --layout-content-min:50rem; /* narrowest page area beside a pushed panel before the side nav folds to its rail (Nov 19: 800px = 50rem, so 1440 with a 380 panel keeps the nav open) */
   /* Overlay widths */
   --layout-popover-width:20rem;--layout-modal-width-m:27.5rem;--layout-modal-width-l:37.5rem;
+  --layout-modal-size-s:25rem;--layout-modal-size-m:37.5rem;--layout-modal-size-l:55rem; /* 5-B (owner Dec 9): Modal size s 400 (a confirmation or one decision) / m 600 (a form with several fields) / l 880 (wide content: a table, a compare view); rule 3.17 */
   --layout-popover-width-s:17.5rem; /* 280: the compact popover (Popover size="s") for small pick lists, e.g. the chip row's +N (3-B compact popover, owner Dec 8) */
   /* Menus: two widths (2.0.3). S for action menus (Carbon 180–288, Material 112–280); L = the popover width, for items with descriptions */
   --layout-menu-width-s:12.5rem;--layout-menu-width-l:var(--layout-popover-width);
@@ -84,7 +85,7 @@
 /* ---------- Panels: fixed sizes (hybrid). Cards and page regions use the columns; panels and overlays use this list ----------
      side panel / drawer   380   (min 320, max half the content area)   --layout-region-panel
      large panel           600   (Study)                 --layout-region-panel-l
-     modal                 440 / 600                     --layout-modal-width-m / -l
+     modal                 400 / 600 / 880 (by task)     --layout-modal-size-s / -m / -l (5-B; -width-m / -l 440 / 600 stay for popovers)
      popover               320                           --layout-popover-width
      compact popover       280                           --layout-popover-width-s (Popover size="s", owner Dec 8)
    Docked panels sit flush against the content-area edge. Floating panels on a map sit in slots (below). */

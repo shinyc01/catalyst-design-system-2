@@ -87,6 +87,7 @@
 --color-border-soft:var(--palette-core-900); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, nearest look (Dec 3 draft: core-850) */
 --color-border:var(--palette-core-850); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, nearest look (Dec 3 draft: core-750) */
 --color-border-strong:var(--palette-core-450); /* Figma Light: solid lines, owner Dec 7 (option B): 2.68 -> 4.7 card / 3.2+ on pressed and hovered surfaces (core 500 failed there, 2.67) (Dec 3 draft: core-500) */
+--color-scroll-thumb:var(--palette-core-550); /* DD-U2 Light (owner Dec 9): core 550 */
 --color-border-floating:var(--palette-core-850); /* level 2 edge */
 --color-border-soft-inverse:var(--palette-white-alpha-10); /* reserved */
 --color-border-inverse:var(--palette-white-alpha-20); /* reserved */

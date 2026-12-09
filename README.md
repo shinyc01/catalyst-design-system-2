@@ -227,7 +227,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Focus ring (7-F E): one 2 px ring drawn first, offsets redrawn; `--color-focus-inner` no longer drawn.
     - Search and SmartSearch: a full 1 px edge, no fill, 16 magnifier, Tertiary S buttons, in-field FilterButton with the dot; SmartSearch opens on click or typing, never on Tab. Every search on a popover, panel, drawer or list menu is `Search` (5-P1).
     - Nav rows (side nav, tree, nav bar): rest text-soft, control hover / pressed fills, current = pressed fill + full text; no start-edge line. NavBar hamburger is ghost S.
-    - Containers: Dark over panel takes the floating glass; StatCard has no edge; FloatingBar and Modal footer alternative is Secondary; scroll thumb `--color-border-strong` (3:1).
+    - Containers: Dark over panel takes the floating glass; StatCard has no edge; FloatingBar alternative is Secondary; Modal footer Secondary + Primary at the end, hugging (5-A); Modal `size` s 400 / m 600 / l 880 by task, default s, `width` deprecated (5-B); new role `--color-scroll-thumb` (Dark core 450, Light core 550, DD-U2).
     - Docs: Overlay is documented on Modal; ScrollArea / ScrollBar and Stack / Inline are layout helpers (Foundations), not components.
 
 - **2.0.11** (Dec 8): the Figma interaction specs for the fields, choices and pickers (the Dec 8 spec check: SC-, SO-, IF- gaps).

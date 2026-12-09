@@ -240,7 +240,7 @@ function InviteCollaboratorModal({ open, person, mode = 'invite', title, default
   const changed = access !== defaultAccess || text !== defaultBrief;
   const submit = () => { if (mode === 'edit' && !changed) { onCancel && onCancel(); return; } onSubmit && onSubmit({ access, brief: text }); };
   return (
-    <IFS.Modal open={open} onOpenChange={v => { if (!v) onCancel && onCancel(); }} title={title || (mode === 'edit' ? 'Edit collaborator' : 'Invite collaborator')} width={440} inline={inline}
+    <IFS.Modal open={open} onOpenChange={v => { if (!v) onCancel && onCancel(); }} title={title || (mode === 'edit' ? 'Edit collaborator' : 'Invite collaborator')} size="s" inline={inline}
       footer={<>
         <IFS.Button type="secondary" size="l" onClick={onCancel}>Cancel</IFS.Button>
         <IFS.Button type="primary" size="l" onClick={submit}>
@@ -270,7 +270,7 @@ function InviteCollaboratorModal({ open, person, mode = 'invite', title, default
 function RemoveCollaboratorModal({ open, person, title = "Remove this collaborator?", body, onCancel, onConfirm, inline }) { // title: the screen's text (section 8 intro: component text is the screen's content)
   if (!person) return null;
   return (
-    <IFS.Modal open={open} onOpenChange={v => { if (!v) onCancel && onCancel(); }} title={title} width={440} inline={inline}
+    <IFS.Modal open={open} onOpenChange={v => { if (!v) onCancel && onCancel(); }} title={title} size="s" inline={inline}
       secondaryAction={{ label: 'Cancel', onClick: onCancel }} primaryAction={{ label: 'Remove', onClick: onConfirm }}>
       <div className="ifs-collab-remove">
         <div className="ifs-collab-remove__card">

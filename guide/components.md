@@ -371,7 +371,8 @@ Family note: all surfaces are organisms with a free content slot; the slot holds
 
 ### modal-organism · `Modal`
 Use: Rule 14.13. Examples: confirm a collaborator and role, a critical decision, a short Save/Cancel form.
-Footer (5-A part, owner Dec 9): Secondary L + Primary L (no Tertiary); its width and alignment are still open.
+Footer (5-A, owner Dec 9): Secondary L + Primary L (no Tertiary), at the end of the footer, each hugging its label (rule 14.13).
+Size (5-B, owner Dec 9; rule 3.17): `size="s"` 400 (the default: a confirmation or one decision, at most 1–2 fields), `"m"` 600 (a form with several fields), `"l"` 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin. `width` is deprecated until 3.0 (warns once).
 Focus (rules 9.17–9.18): opens on its first field, else its title (never ✕); traps Tab and makes the page behind `inert`; returns focus to the trigger (or its nearest container) on close. A drawer with a scrim does the same.
 Motion: rises 2 over 200 and the scrim fades in over 200; both fade out in 100 (rule 5.1).
 Overlay (B8, owner Dec 9; Figma overlay-background 338:21403): the dimming scrim is part of the Modal, set with its `overlay` prop: `strong` (default, `--color-overlay-screen-strong` + `--blur-40`), `base` (no blur) or `none`. It has no page of its own; `IFS.Overlay` stays in the kit for the Modal and the Cooper panel, its only two uses.
@@ -828,7 +829,7 @@ Use: The product shell: nav bar, side nav, page header, content, optional panel,
 Use: Layout spacing between things in a screen (rule 3.12). Layout helpers, not components (B10, owner Dec 9): documented in Foundations › Spacing.
 
 ### scroll-bar-atom · `ScrollArea`, `ScrollBar`
-Use: Custom scrollbar inside scrolling surfaces (popover, drawer): an 8 track with a 4 bar in place of the native scrollbar. The thumb is `--color-border-strong` (DD-U2, owner Dec 9; was `--color-background-neutral`, 1.26–1.62:1), as the kit scrollbar (`.ifs-scroll`) of panels, drawers, popovers and modals: 4.04 on the Dark page, 3.63 raised, 4.38 on the drawer / popover glass; Light 4.25 page, 4.74 white popover, 4.66 drawer glass (WCAG 1.4.11). It can still be dragged. A helper, not a component (B9, owner Dec 9): the scrollbar look is documented in Foundations › Layout; `ScrollBar` draws the bar alone for static mocks.
+Use: Custom scrollbar inside scrolling surfaces (popover, drawer): an 8 track with a 4 bar in place of the native scrollbar. The thumb is its own role `--color-scroll-thumb` (DD-U2, owner Dec 9), as the kit scrollbar (`.ifs-scroll`) of panels, drawers, popovers and modals. Dark = core 450 (was `--color-background-neutral`, 1.26–1.62:1): 4.04 on the page, 3.63 raised, 3.18 raised in raised, 4.38 on the drawer / popover glass (WCAG 1.4.11). Light = core 550 (owner Dec 9). It can still be dragged. A helper, not a component (B9, owner Dec 9): the scrollbar look is documented in Foundations › Layout; `ScrollBar` draws the bar alone for static mocks.
 
 ### Formatting · `IFS.format`
 Use: Every number, amount, percentage, date, time and fiscal year a screen shows (rules section 8).

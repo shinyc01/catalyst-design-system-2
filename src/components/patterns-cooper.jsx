@@ -941,7 +941,7 @@ function CooperHistory({ chats, defaultChats = [], onChatsChange, folders, defau
   const folderTitle = { reminders: 'Reminders', recommendations: 'Recommendations', trash: 'Trash' }[open] || (fols.find(f => f.id === open) || {}).name;
   const inFolder = open === 'trash' ? list.filter(c => c.trashed) : open === 'reminders' || open === 'recommendations' ? live.filter(c => c.smart === open) : live.filter(c => c.folder === open);
   const confirm = (title, body, primary, onPrimary) => (
-    <IFS.Modal open title={title} width={438} onOpenChange={o => !o && setModal(null)}
+    <IFS.Modal open title={title} size="s" onOpenChange={o => !o && setModal(null)}
       secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: primary, onClick: onPrimary }}>{body}</IFS.Modal>
   );
   return (

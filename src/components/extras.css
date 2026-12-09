@@ -24,7 +24,7 @@
 .ifs-scroll-area__track{position:absolute;top:0;inset-inline-end:0;bottom:0;width:var(--size-8);padding:0 var(--space-50);box-sizing:border-box;opacity:1;transition:opacity var(--motion-duration-50) var(--motion-ease-standard)} /* px: scrollbar geometry */
 .ifs-scroll-area__track[hidden]{display:none}
 .ifs-scroll-area__bar{position:absolute;inset-inline-start:var(--space-50);inset-inline-end:var(--space-50);top:0;min-height:var(--size-24);
-  border-radius:var(--radius-pill);background:var(--color-border-strong) /* DD-U2 (owner Dec 9): 3:1 on every surface, WCAG 1.4.11 (was --color-background-neutral, 1.26–1.62) */;
+  border-radius:var(--radius-pill);background:var(--color-scroll-thumb) /* DD-U2 (owner Dec 9): its own role, tokens.css */;
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));cursor:default;touch-action:none}
 /* Gallery: show the Figma atom alone */
 .ifs-scroll-bar{position:relative;display:inline-flex;width:var(--size-8);padding:0 var(--space-50);box-sizing:border-box;flex:none}

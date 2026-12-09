@@ -228,11 +228,11 @@ export default IFS_GALLERY;
           {chainMode === 'popover' && <ApprovalChainPanel mode="popover" style={{ top: 4, insetInlineEnd: 12 }}
             onExpandedChange={f => setChainMode(f ? 'full' : 'popover')} onClose={() => setChainMode(null)}>{table}</ApprovalChainPanel>}
         </Shell>
-        <IFS.Modal open={modal === 'approve'} onOpenChange={o => !o && setModal(null)} title="Approve this framework?" width={440} overlay="base"
+        <IFS.Modal open={modal === 'approve'} onOpenChange={o => !o && setModal(null)} title="Approve this framework?" size="s" overlay="base"
           secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Approve', onClick: approve }}>
           <p className="t-body-l-regular" style={{ margin: 0 }}><b>“{FRAMEWORK}”</b> moves to the next step once you approve it.</p>
         </IFS.Modal>
-        <IFS.Modal open={modal === 'info'} onOpenChange={o => !o && setModal(null)} title="Request revisions" width={440} overlay="base"
+        <IFS.Modal open={modal === 'info'} onOpenChange={o => !o && setModal(null)} title="Request revisions" size="s" overlay="base"
           secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Request revisions', onClick: requestInfo }}>
           <p className="t-body-l-regular" style={{ margin: '0 0 var(--space-300)' }}>Say what needs to change before this idea can move forward. It returns to Shape, marked Needs revision.</p>
           <IFS.TextArea size="l" label="Note" value={note} onChange={setNote} placeholder="Add the FY27 cost breakdown for Alternative B." />
@@ -289,11 +289,11 @@ export default IFS_GALLERY;
               <ApprovalChainPanel mode="sidebar" collapsed={collapsed} onCollapsedChange={setCollapsed} onExpandedChange={f => setMode(f ? 'full' : 'sidebar')}>{table}</ApprovalChainPanel>
             </>}
         </Shell>
-        <IFS.Modal open={modal === 'publish'} onOpenChange={o => !o && setModal(null)} title="Publish this framework?" width={440} overlay="base"
+        <IFS.Modal open={modal === 'publish'} onOpenChange={o => !o && setModal(null)} title="Publish this framework?" size="s" overlay="base"
           secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Publish', onClick: publish }}>
           <p className="t-body-l-regular" style={{ margin: 0 }}><b>“{FRAMEWORK}”</b> becomes active. Further changes need a new version.</p>
         </IFS.Modal>
-        <IFS.Modal open={modal === 'send'} onOpenChange={o => !o && setModal(null)} title="Send this framework for review?" width={440} overlay="base"
+        <IFS.Modal open={modal === 'send'} onOpenChange={o => !o && setModal(null)} title="Send this framework for review?" size="s" overlay="base"
           secondaryAction={{ label: 'Cancel', onClick: () => setModal(null) }} primaryAction={{ label: 'Send for review', onClick: sendAgain }}>
           <p className="t-body-l-regular" style={{ margin: 0 }}>Reviewers see the current state of <b>“{FRAMEWORK}”</b> and can give feedback. Their earlier approvals are reset.</p>
         </IFS.Modal>
