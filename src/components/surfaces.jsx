@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom'; // the anchored Tooltip and the toasts portal through it (CD-3: in Storybook there is no global ReactDOM)
 import { IFS } from './registry.js';
-// Figma "Feedback" + "Surfaces" pages: tooltip, alert, snackbar, overlay, modal, drawer, panel, popover, floating bar.
+// Figma "Feedback" + "Surfaces" pages: tooltip, inline notification (alert-organism), snackbar, overlay, modal, drawer, panel, popover, floating bar.
 
 // Controlled/uncontrolled boolean state (open, expanded).
 function useSurfaceState(value, defaultValue, onChange) {
@@ -227,19 +227,21 @@ function TooltipWrap({ content, hotkey, color = 'black', type = 'bottom', arrow 
   );
 }
 
-const SURF_ALERT_ICON = { error: 'status-error-filled', warning: 'status-warning-filled', success: 'status-success-filled' };
+// A17 (owner Dec 9): every warning uses the triangle; info has its own filled icon (status-info-filled).
+const SURF_STATUS_ICON = { error: 'status-error-filled', warning: 'status-warning-triangle-filled', info: 'status-info-filled', success: 'status-success-filled' };
 
-// Figma: alert-organism (1440:5440)
-// Props: type error|warning (success = Figma variant only: screens never use a success Alert, rule 14.12), title, children = Body text, showIcon (Figma show-icon, default off),
-// action = button label (Primary S; absent = show-button off), onAction, onClose (shows the close
-// icon-button; Figma show-close-icon), closable=false to hide it.
-function Alert({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest }) {
+// Figma: alert-organism (1440:5440); renamed InlineNotification (A17, owner Dec 9: "Alert" wasn't clear). IFS.Alert is a deprecated alias until 3.0.
+// A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
+// Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
+// showIcon (Figma show-icon, default off), action = button label (Primary S; absent = show-button off), onAction, onClose (shows the close
+// icon-button; Figma show-close-icon), closable=false to hide it. Its look (E / F / D) is still open; the classes stay .ifs-alert* until then.
+function InlineNotification({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest }) {
   const type = t === 'danger' ? 'error' : t; // C1 status word
   return (
     <div role={type === 'error' ? 'alert' : 'status'} className={IFS.cx('ifs-alert', `ifs-alert--${type}`, className)} {...rest}>
       <div className="ifs-alert__text">
         <div className="ifs-alert__header">
-          {showIcon && <IFS.Icon name={SURF_ALERT_ICON[type]} size={16} className="ifs-alert__icon" />}
+          {showIcon && SURF_STATUS_ICON[type] && <IFS.Icon name={SURF_STATUS_ICON[type]} size={16} className="ifs-alert__icon" />}
           <span className="ifs-alert__title">{title}</span>
         </div>
         {children != null && <div className="ifs-alert__body">{children}</div>}
@@ -249,18 +251,31 @@ function Alert({ type: t = 'error', title, children, showIcon = false, action, o
     </div>
   );
 }
+let alertWarned = false;
+// Alert: the old name of InlineNotification (owner Dec 9, A17), deprecated until 3.0 (warns once): use InlineNotification.
+function Alert(props) {
+  if (!alertWarned && typeof console !== 'undefined') { alertWarned = true; console.warn('[IFS] Alert is deprecated (2.0.12, until 3.0): it is renamed InlineNotification; use IFS.InlineNotification.'); }
+  return <InlineNotification {...props} />;
+}
 
 // Figma: snackbar-organism (3795:29459)
-// Props: title, children = description (Content slot), secondaryAction / primaryAction = { label, onClick }
-// (Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'), onClose (close icon-button; showClose=false hides it).
+// The snackbar notification (A17, owner Dec 9): the result of your own action (title only, e.g. "Optimization completed", an optional action
+// such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
+// Props: title (Label/M/medium; the title only: no details, place or time), avatar = Avatar props (someone else's event; size m, 32),
+// status warning|error (the status icon before the title; default none, no bar or glow: option A, muted),
+// secondaryAction / primaryAction = { label, onClick } (Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'),
+// onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = a description line: still supported, but the snackbar shows the title only.
 // Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the
 // message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
-function Snackbar({ title, children, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest }) {
+function Snackbar({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest }) {
   const hasActions = secondaryAction || primaryAction || showClose;
+  const status = s === 'danger' ? 'error' : s; // C1 status word
+  const icon = (status === 'warning' || status === 'error') && SURF_STATUS_ICON[status];
   return (
-    <div className={IFS.cx('ifs-snackbar', className)} {...rest}>
+    <div className={IFS.cx('ifs-snackbar', icon && `ifs-snackbar--${status}`, className)} {...rest}>
+      {avatar && <span className="ifs-snackbar__lead"><IFS.Avatar size="m" {...avatar} /></span>}
       <div className="ifs-snackbar__text">
-        {title != null && <div className="ifs-snackbar__title">{title}</div>}
+        {title != null && <div className="ifs-snackbar__title">{icon && <IFS.Icon name={icon} size={16} className="ifs-snackbar__icon" />}{title}</div>}
         {children != null && <div className="ifs-snackbar__desc">{children}</div>}
       </div>
       {hasActions && <div className="ifs-snackbar__actions">
@@ -702,5 +717,5 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
   );
 }
 
-Object.assign(IFS, { Tooltip, isTruncated, Alert, Snackbar, toast: surfToast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
-export { Tooltip, Alert, Snackbar, surfToast as toast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };
+Object.assign(IFS, { Tooltip, isTruncated, InlineNotification, Alert, Snackbar, toast: surfToast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
+export { Tooltip, InlineNotification, Alert, Snackbar, surfToast as toast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };

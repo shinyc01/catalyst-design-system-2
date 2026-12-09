@@ -1,4 +1,4 @@
-/* Figma: tooltip-organism (67:6151), alert-organism (1440:5440), snackbar-organism (3795:29459),
+/* Figma: tooltip-organism (67:6151), alert-organism (1440:5440) = InlineNotification, snackbar-organism (3795:29459),
    modal-organism (4169:208596), overlay-background (338:21403), drawer-organism (4394:21241),
    panel-organism (4305:365421), popover-organism (4394:56471), floating-bar-organism (7405:22521) */
 
@@ -53,13 +53,15 @@
 .ifs-tooltip-anchor > .ifs-tooltip--left{left:calc(100% + var(--space-100));top:50%;transform:translateY(-50%)} /* ltr: tooltip placement; revisit with popover placement */
 .ifs-tooltip-anchor > .ifs-tooltip--right{right:calc(100% + var(--space-100));top:50%;transform:translateY(-50%)} /* ltr: tooltip placement; revisit with popover placement */
 
-/* ---------- Alert ---------- */
-.ifs-alert{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-stack);
-  width:18.9375rem;max-width:100%;padding:var(--space-inset);padding-inline-end:var(--space-700) /* Figma Error variant leaves 32px for the close button */;
+/* ---------- InlineNotification (was Alert; A17, owner Dec 9) ---------- */
+/* It sits inline at the full width of its region (was a fixed 18.9375rem floating box). Its look (E / F / D) is still open: today's look kept, classes stay .ifs-alert* */
+.ifs-alert{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-stack);box-sizing:border-box;
+  width:100%;padding:var(--space-inset);padding-inline-end:var(--space-700) /* Figma Error variant leaves 32px for the close button */;
   border-radius:var(--radius-floating);background:var(--color-surface-primary);color:var(--color-text)}
-/* Effect styles inner-shadow/map-highlight/* — not in tokens.css yet */
+/* Effect styles inner-shadow/map-highlight/*: each type glows in its own status colour (info = info 500 at 40, the "evaluated" highlight) */
 .ifs-alert--error{box-shadow:var(--shadow-map-highlight-critical)}
 .ifs-alert--warning{box-shadow:var(--shadow-map-highlight-moderate)}
+.ifs-alert--info{box-shadow:var(--shadow-map-highlight-evaluated)}
 .ifs-alert--success{box-shadow:var(--shadow-map-highlight-resolved)}
 .ifs-alert__text{display:flex;flex-direction:column;gap:var(--space-100);align-self:stretch;min-width:0}
 .ifs-alert__header{display:flex;align-items:center;gap:var(--space-100)}
@@ -68,6 +70,7 @@
 .ifs-alert__close{position:absolute;top:var(--space-100);inset-inline-end:var(--space-100)}
 .ifs-alert--error .ifs-alert__icon{color:var(--color-icon-danger)}
 .ifs-alert--warning .ifs-alert__icon{color:var(--color-icon-warning)}
+.ifs-alert--info .ifs-alert__icon{color:var(--color-icon-info)}
 .ifs-alert--success .ifs-alert__icon{color:var(--color-icon-success)}
 
 /* ---------- Snackbar ---------- */
@@ -76,7 +79,10 @@
   box-shadow:var(--elevation-floating); /* C1 level 2: floating */
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 .ifs-snackbar__text{display:flex;flex-direction:column;gap:var(--space-100);flex:none;max-width:60%}
+.ifs-snackbar__lead{display:flex;flex:none} /* A17: someone else's event, Avatar M (32) */
 .ifs-snackbar__title{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text)} /* Label/M/medium */
+/* A17 warning / error (option A, muted): the status icon before the title only, no bar or glow */
+.ifs-snackbar--warning .ifs-snackbar__title,.ifs-snackbar--error .ifs-snackbar__title{display:flex;align-items:center;gap:var(--space-100)}
 .ifs-snackbar__desc{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)} /* Body/M/regular */
 .ifs-snackbar__actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-200);flex:1 1 auto;min-width:0}
 /* C3: top-end, below the page or Explore header (--float-top, measured), one page margin from the window edge; newest on top */

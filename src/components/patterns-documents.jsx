@@ -5,7 +5,7 @@ import { IFS } from './registry.js';
 // Patterns › Documents (Patterns file KmmVU2D0kqWr0dC1xXNzWw, page 12:101272, section 12:111195).
 // 1. IFS DS components the kit lacked: map pins (dot, pole, defect, flow) and the bar-chart items.
 // 2. Pattern composites for "Cooper's context" documents: useDocuments (state + rules), DocumentRow, DocumentsPopover,
-//    DocumentsContext (the ContextBar left side + popover + upload), DocumentsDropArea (drag & drop), DocumentsFeedback (alerts/snackbars).
+//    DocumentsContext (the ContextBar left side + popover + upload), DocumentsDropArea (drag & drop), DocumentsFeedback (error snackbars).
 
 const cx = (...a) => a.filter(Boolean).join(' ');
 function useCtl(value, defaultValue, onChange) {
@@ -436,7 +436,8 @@ function DocumentsDropArea({ controller: c, children, className, style, ...rest 
 }
 
 // Pattern: DocumentsFeedback — top-right stack under the page header (place it inside the screen, which must be position:relative).
-// Errors = alert-organism Type=Error with the error icon; they don't auto-dismiss and close on ✕ or on the user's next action.
+// Errors = an error Snackbar (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
+// don't auto-dismiss and close on ✕ or on the user's next action.
 // "Several files, some rejected" adds "See details" (a modal listing each rejected file and why).
 // Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one snackbar timing (rule 14.12: at least
 // 10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action snackbar; ✕ dismisses.
@@ -462,8 +463,8 @@ function DocumentsFeedback({ controller: c, top }) {
   const stack = (
     <div ref={ref} className="ifs-docs-feedback">{/* no live role: errors are role=alert themselves (rule 9.19, nothing read twice) */}
       {c.feedback.map(f => f.kind === 'alert'
-        ? <IFS.Alert key={f.id} type="error" showIcon title={f.title} onClose={() => c.dismiss(f.id)}
-            action={f.details ? 'See details' : undefined} onAction={() => { setDetails(f.details); c.dismiss(f.id); }}>{f.body}</IFS.Alert>
+        ? <IFS.Snackbar key={f.id} role="alert" status="error" title={f.title} onClose={() => c.dismiss(f.id)}
+            primaryAction={f.details ? { label: 'See details', onClick: () => { setDetails(f.details); c.dismiss(f.id); } } : undefined}>{f.body}</IFS.Snackbar>
         : null)}
     </div>
   );

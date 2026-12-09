@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { Tooltip, Alert, Snackbar, Modal, Drawer, Panel, Popover, FloatingBar, Overlay, Button, IconButton } = IFS;
+  const { Tooltip, InlineNotification, Snackbar, Modal, Drawer, Panel, Popover, FloatingBar, Overlay, Button, IconButton } = IFS;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : undefined}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Live = ({ children }) => <Row label="live">{children}</Row>;
   const Filler = ({ h = 120, children }) => <div className="t-body-m-regular" style={{ color: 'var(--color-text-softer)', minHeight: h }}>{children}</div>;
@@ -27,25 +27,30 @@ export default IFS_GALLERY;
     </Live>
   </> });
 
-  IFS_GALLERY.push({ name: 'Alert', figma: 'alert-organism (1440:5440)', render: () => <SurfDemoAlert /> });
-  function SurfDemoAlert() {
+  IFS_GALLERY.push({ name: 'InlineNotification', figma: 'alert-organism (1440:5440)', render: () => <SurfDemoInline /> });
+  function SurfDemoInline() {
     const [shown, setShown] = React.useState(true);
+    const Region = ({ children }) => <div style={{ width: 480, display: 'flex', flexDirection: 'column', gap: 'var(--space-200)' }}>{children}</div>;
     return <>
-      <Row label="types" top>
-        {['error', 'warning', 'success'].map(t => <Alert key={t} type={t} title="title" action="{label}">text</Alert>)}
-      </Row>
-      <Row label="show-icon" top>
-        {['error', 'warning', 'success'].map(t => <Alert key={t} type={t} showIcon title="Item can’t be added here">Drop it on a framework node instead.</Alert>)}
-      </Row>
-      <Live>{shown ? <Alert type="warning" title="Unsaved changes" onClose={() => setShown(false)}>Save the draft before you leave this page.</Alert> : <Button onClick={() => setShown(true)}>Show alert again</Button>}</Live>
+      <Row label="types (full width of its region)" top><Region>
+        {['info', 'warning', 'error'].map(t => <InlineNotification key={t} type={t} title="title" action="{label}" closable={false}>text</InlineNotification>)}
+      </Region></Row>
+      <Row label="show-icon" top><Region>
+        <InlineNotification type="info" showIcon closable={false} title="You’re viewing version 12" action="Restore version">Changes are read-only. Restore this version to edit it.</InlineNotification>
+        <InlineNotification type="warning" showIcon closable={false} title="This plan is out of date" action="Re-run optimization">Unit costs changed after the last optimization. Re-run it before you review.</InlineNotification>
+        <InlineNotification type="error" showIcon closable={false} title="Couldn’t load the spend forecast" action="Try again">The chart shows last week’s numbers. Check your connection and try again.</InlineNotification>
+      </Region></Row>
+      <Live><Region>{shown ? <InlineNotification type="warning" showIcon title="Unsaved changes" onClose={() => setShown(false)}>Save the draft before you leave this page.</InlineNotification> : <Button onClick={() => setShown(true)}>Show it again</Button>}</Region></Live>
     </>;
   }
 
   IFS_GALLERY.push({ name: 'Snackbar', figma: 'snackbar-organism (3795:29459)', render: () => <>
-    <Row label="default"><Snackbar title="{title}" secondaryAction={{ label: '{label}' }} primaryAction={{ label: '{label}' }}>placeholder</Snackbar></Row>
-    <Row label="minimal"><Snackbar title="Investment saved">Changes are live for your team.</Snackbar></Row>
-    <Row label="action iconLeft"><Snackbar title="Widget removed" secondaryAction={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></Row>
-    <Live><Button type="primary" onClick={() => IFS.toast({ title: 'Investment archived', description: 'Moved to archive', primaryAction: { label: 'Undo' } })}>Show toast</Button></Live>
+    <Row label="your own action (title only)"><Snackbar title="Optimization completed" primaryAction={{ label: 'View results' }} /></Row>
+    <Row label="action iconLeft"><Snackbar title="3 investments deferred" secondaryAction={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></Row>
+    <Row label="someone else’s event (avatar)"><Snackbar avatar={{ initials: 'MC', name: 'Mia Chen' }} title="Mia Chen approved Substation 12 rebuild" /></Row>
+    <Row label="status warning"><Snackbar status="warning" title="Item can’t be added here" /></Row>
+    <Row label="status error"><Snackbar status="error" title="Upload failed" primaryAction={{ label: 'Try again' }} /></Row>
+    <Live><Button type="primary" onClick={() => IFS.toast({ title: 'Investment archived', primaryAction: { label: 'Undo' } })}>Show toast</Button></Live>
   </> });
 
   IFS_GALLERY.push({ name: 'Modal', figma: 'modal-organism (4169:208596) + overlay-background (338:21403)', render: () => <SurfDemoModal /> });
