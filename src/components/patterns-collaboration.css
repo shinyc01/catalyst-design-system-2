@@ -2,7 +2,7 @@
 
 /* ---- cursor-atom: cursor-pointer 16 + pill (min 18 tall) offset 16 right, Body/S/regular ---- */
 .ifs-cursor{--cu:var(--color-collaboration-user-1);display:inline-flex;flex-direction:column;align-items:flex-start;pointer-events:none;user-select:none}
-.ifs-cursor__pointer{flex:none;width:var(--size-16);height:var(--size-16);overflow:visible}
+.ifs-cursor__pointer{flex:none;width:var(--size-16);height:var(--size-16);overflow:visible;transform:rotate(var(--cursor-turn,0deg))} /* DD-5: a parked cursor turns toward the person */
 .ifs-cursor__pill{position:relative;display:inline-flex;align-items:center;gap:var(--space-200);margin-left:var(--space-400);min-height:var(--size-18);box-sizing:border-box; /* ltr: pill sits right of the cursor art, which points up-left */
   padding:var(--space-50) var(--space-150);border-radius:var(--radius-pill);background:var(--cu);color:var(--color-text);
   box-shadow:var(--shadow-cursor);overflow:hidden;white-space:nowrap}
@@ -11,8 +11,8 @@
 .ifs-cursor--cooper .ifs-cursor__pill{gap:var(--space-100)}
 .ifs-cursor__visual{position:absolute;inset:0;width:100%;height:100%}
 .ifs-cursor__cooper{position:relative;flex:none}
-.ifs-cursor--placed{position:absolute;left:0;top:0;transition:transform var(--motion-duration-100) var(--motion-ease-standard);will-change:transform} /* ltr: canvas coordinates. MP1 (Nov 30): a real position follows each presence update in 100 ms (short smoothing, under ~260 ms lag); reduced motion jumps (motion.css) */
-.ifs-cursor--wander{transition-duration:1.4s;transition-timing-function:cubic-bezier(.45,.05,.35,1)} /* MP1: demo only (LiveCursors simulate): the made-up wander glides 1.4 s on its own curve, the one exception in rule 5.1 */
+.ifs-cursor--placed{position:absolute;left:0;top:0;transition:transform var(--motion-duration-100) var(--motion-ease-standard),opacity var(--motion-duration-200) var(--motion-ease-standard);will-change:transform} /* ltr: canvas coordinates. MP1 (Nov 30): a real position follows each presence update in 100 ms (short smoothing, under ~260 ms lag); reduced motion jumps (motion.css) */
+.ifs-cursor--wander{transition-duration:1.4s,var(--motion-duration-200);transition-timing-function:cubic-bezier(.45,.05,.35,1)} /* MP1: demo only (LiveCursors simulate): the made-up wander glides 1.4 s on its own curve, the one exception in rule 5.1 */
 .ifs-cursor--u1{--cu:var(--color-collaboration-user-1)} .ifs-cursor--u2{--cu:var(--color-collaboration-user-2)} .ifs-cursor--u3{--cu:var(--color-collaboration-user-3)}
 .ifs-cursor--u4{--cu:var(--color-collaboration-user-4)} .ifs-cursor--u5{--cu:var(--color-collaboration-user-5)} .ifs-cursor--u6{--cu:var(--color-collaboration-user-6)}
 .ifs-cursor--u7{--cu:var(--color-collaboration-user-7)} .ifs-cursor--u8{--cu:var(--color-collaboration-user-8)} .ifs-cursor--u9{--cu:var(--color-collaboration-user-9)}
@@ -20,6 +20,8 @@
 .ifs-cursor--u13{--cu:var(--color-collaboration-user-13)} .ifs-cursor--u14{--cu:var(--color-collaboration-user-14)} .ifs-cursor--u15{--cu:var(--color-collaboration-user-15)}
 .ifs-cursor--u16{--cu:var(--color-collaboration-user-16)}
 
+.ifs-cursor--faded{opacity:0} /* DD-6: left or idle */
+@media (prefers-reduced-motion:reduce){.ifs-live-cursors .ifs-cursor--placed{transition:none!important}} /* DD-6: no fade */
 .ifs-live-cursors{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:var(--z-index-floating)} /* C2: other people's cursors belong to the page (a modal scrim covers them) */
 .ifs-cursor--cooper{z-index:var(--z-index-max)} /* C2: Cooper acts for the user, so its cursor sits above every layer */
 

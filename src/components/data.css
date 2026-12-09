@@ -298,6 +298,10 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table__th-btn{all:unset;position:relative;display:inline-flex;min-height:var(--size-target-min);align-items:center;gap:var(--space-200);min-width:0;cursor:pointer;border-radius:var(--radius-control)}
 /* Header text: one line; truncates with … when the column is narrower than the text (full text in the tooltip) */
 .ifs-table__th-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ifs-table__hint{all:unset;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-target-min);height:var(--size-target-min);
+  border-radius:var(--radius-control);color:var(--color-icon-soft);cursor:help} /* DD-14 */
+.ifs-table__hint:hover{color:var(--color-icon)}
+.ifs-table__hint:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-table__th-btn:focus-visible{box-shadow:var(--focus-ring)}
 /* table-sort-atom (1440:5921) */
 .ifs-table-sort{position:relative;display:inline-flex;flex:none;width:var(--size-16);height:var(--size-16);color:var(--color-icon-softer)}

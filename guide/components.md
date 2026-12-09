@@ -426,6 +426,7 @@ Use: Dashboard edit mode: widgets become draggable tiles and the background show
 Place `content-card-organism`, `stat-card-organism` and `table-card-organism`. Status, table and activity sets go atom → molecule → organism; place organisms and molecules.
 
 ### badge-atom · `Badge`
+No fill (DD-1, Dec 10): `color="ghost"` (Figma Color=Ghost, S only); `"false"` / `false` still work until 3.0.
 Use: A small read-only marker of status or category attached to another object (Passed / At risk / Failed; Active / Draft / Archived; Critical / Recommended). Status words and colours: rule 1.1. Heights S / M / L = ladder xs / s / m (rule 3.5); S is the code default since 2.0.7 (was M). Rules 2.10, 1.1.
 Don't: The primary content (→ text). Don't badge everything.
 
@@ -437,6 +438,7 @@ Use: A person or Cooper anywhere in the UI (header user menu, cards, comments).
 
 ### cursor-atom · `CollaboratorCursor`, `LiveCursors`
 Use: Live multiplayer cursor with name label; one stable colour per user (rule 10.1). Real positions (`positions`, or `x` / `y`) follow each update in 100 ms; `simulate` (made-up movement) glides 1.4 s, for demos only (rule 5.1).
+Figma refresh (Dec 10): cursors are hidden from screen readers (`label` makes one a named image; DD-8); a person off the visible layer is parked at its edge with the pointer turned toward them (DD-5); a cursor fades out when the person leaves or goes idle (`idle`; reduced motion: no fade; DD-6); "{name} joined" / "{name} left" is announced politely, gathered over a second (DD-7).
 
 ### content-card-organism · `ContentCard`
 Use: Every content card (content, selectable, settings, link, media; rule 14.8); vary it with props. A form is a title and fields on a ContentCard, sign-in too (FormCard retired, 2-F, Dec 8): `title`, the fields in `bottom`, the actions after them (Cancel tertiary, the primary last; rule 14.2). A slot's children can shrink (`min-width:0`), so a form column never grows past the card (Dec 8). M in primary areas, dashboards and full-width lists; S nested in drawers, side panels, popovers and dense lists. Short info beside the title ("9d left", a count, a date) goes in `meta`, not the description (rule 14.17).
@@ -521,6 +523,7 @@ Use: Readiness/completion gates: ready, passed, waiting, not begun (StageProgres
 
 ### indicator-molecule · `Indicator`
 Use: Dot + text status label (e.g. "● Active" next to a page title). Types: the status words (rule 1.1; hue words still work); `archive` = neutral dot + `--color-text-softer`.
+`announce` (opt-in, DD-4, Dec 10; also on `ReadinessStatus` and `RiskStatus`): when the status changes or leaves loading after the first render, the new label is announced once, politely (WCAG 4.1.3). Use it where the change matters while the user is on the page.
 
 ### status-readiness-molecule · `ReadinessStatus`
 Use: Labelled readiness row (label + readiness icon/text).
@@ -534,6 +537,7 @@ Folded into the Interaction foundation (owner Dec 7): see Interaction → Keyboa
 
 ### counter-atom · `Counter`
 Use: Numeric count on tabs, chips, segmented controls.
+With `indicator` the dot is also said in words after the number, `indicatorLabel` (default "new": "12, new"; DD-19, Dec 10).
 
 ### table-sort-atom · `Table`
 Use: Per-column sort control; one active sort at a time, active column shows ↑/↓.
@@ -561,6 +565,7 @@ Use: A table row (header or content) holding cells.
 
 ### table-card-organism · `Table`, `DataTable`
 Use: Every data table (`Table`; `DataTable` adds the Table pattern's behaviour). Rules 3.7, 3.22, 14.6–14.7. Selected rows: a 2 outline (rule 1.1).
+Figma refresh (Dec 10): a column with no `width` takes its width from its type (rule 3.22; DD-10); `loading` (+ `loadingRows`, default 5) draws skeleton cells shaped by column type with `aria-busy` (DataTable passes its `loading`; DD-13); a column `hint` adds a 16 question-hint button ("About {title}") after the title with the text in the kit Tooltip (DD-14).
 
 ### notification-card · `NotificationCard`
 Use: Notification tray card. Type = what happened; Read = the unread dot and a hidden "Unread" (the same text colours in both; CD-U2); a card turns Read once it is opened (the screen sets `unread={false}`; CD-A1, Dec 10); show-critical adds the error status. The same layout as the snackbar with an avatar (A17, owner Dec 9): title Label/M/medium (was Label/L/medium), avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.

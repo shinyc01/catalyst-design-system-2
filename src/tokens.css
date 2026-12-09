@@ -329,7 +329,7 @@
 --white-alpha-50:var(--palette-white-alpha-50);
 
 /* 5. Measurements (the spacing scale and the size ruler live in foundations/spacing.css) */
-/* Table column widths by content type (reserved: rule 3.22 cites them for screens; no kit component reads them yet) */
+/* Table column widths by content type (rule 3.22; Table reads them for a column with no width since 2.0.12, DD-10) */
 --layout-table-col-primary-min:15rem;--layout-table-col-primary-max:30rem;--layout-table-col-short-min:7.5rem;--layout-table-col-short-max:12.5rem;
 --layout-table-col-user-min:10rem;--layout-table-col-user-max:15rem;--layout-table-col-number-min:6rem;--layout-table-col-number-max:10rem;
 --layout-table-col-date:8.5rem;--layout-table-col-check:2.75rem;--layout-table-col-action:3rem;

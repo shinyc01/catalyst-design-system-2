@@ -843,7 +843,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const toolbar = (tabsNode || searchNode || configurable) && <TableToolbar filter={tabsNode} search={searchNode} onConfigure={configurable && !toolbarOutside ? () => setSettingsOpen(true) : undefined} />;
 
   let body;
-  if (loading) body = <IFS.Table columns={tableCols.map(c => ({ ...c, render: () => <IFS.Skeleton width={c.name ? '50%' : '60%'} height={12} />, filter: undefined }))} rows={[1, 2, 3, 4, 5].map(i => ({ [rowKey]: `sk${i}` }))} rowKey={rowKey} />;
+  if (loading) body = <IFS.Table columns={tableCols.map(c => ({ ...c, filter: undefined }))} rows={[]} loading rowKey={rowKey} />; /* DD-13: Table draws the skeleton cells */
   else if (searching) body = <div className="ifs-data-table__searching" role="status">Searching…</div>;
   else if (noSearchMatch) body = <IFS.EmptyState cause="no-results-similar" heading={`No results for “${applied}”`} body="You might be looking for" suggestions={search.noResults || []}
     onSuggestion={l => runSearch(l)} />;

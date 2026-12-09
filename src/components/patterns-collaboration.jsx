@@ -22,17 +22,19 @@ const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;
 // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill.
 // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"),
 //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion
-//   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (accessible name).
+//   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name).
+// DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by the avatars and
+// CollaboratorsButton. Pass `label` to make one a named image. turn (deg) rotates the pointer (LiveCursors' edge parking).
 // Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma.
 const DARK_TEXT = []; // G2 (Nov 25): every collaboration colour takes white text (≥ 4.5:1), so no cursor uses dark text
-function CollaboratorCursor({ user = 1, name, x, y, wander, className, style, ...rest }) {
+function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, className, style, ...rest }) {
   const cooper = user === 'cooper';
   const n = cooper ? 9 : Math.min(16, Math.max(1, +user || 1));
   const placed = x != null || y != null;
   return (
-    <span role="img" aria-label={`${cooper ? 'Cooper' : name}'s cursor`} {...rest}
+    <span {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} {...rest}
       className={ccx('ifs-cursor', `ifs-cursor--u${n}`, cooper && 'ifs-cursor--cooper', DARK_TEXT.includes(n) && !cooper && 'ifs-cursor--dark', placed && 'ifs-cursor--placed', placed && wander && 'ifs-cursor--wander', className)}
-      style={placed ? { transform: `translate(${x || 0}px, ${y || 0}px)`, ...style } : style}>
+      style={placed ? { transform: `translate(${x || 0}px, ${y || 0}px)`, ...(turn ? { '--cursor-turn': `${turn}deg` } : null), ...style } : style}>
       <IFS.Icon name="cursor-pointer" size={16} className="ifs-cursor__pointer" />
       <span className="ifs-cursor__pill">
         {cooper && <IFS.Icon name="cooper-visual-icon" variant="rectangle" size={18} className="ifs-cursor__visual" />}
@@ -45,13 +47,19 @@ function CollaboratorCursor({ user = 1, name, x, y, wander, className, style, ..
 
 // ───────────────────────────── LiveCursors ─────────────────────────────
 // Pattern component: layer over a canvas that shows the cursors of the other people who are online.
-// Props: users [{ id, name, avatar: { type } | user }], simulate (default true: each cursor wanders between random points,
+// Props: users [{ id, name, avatar: { type } | user, idle }], simulate (default true: each cursor wanders between random points,
 //   like a remote user moving, gliding 1.4 s between them: a demo-only exception, rule 5.1; pass positions instead to drive them from real
-//   presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y } }, interval (ms, simulate only).
+//   presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y, idle } }, interval (ms, simulate only).
 // The current user never sees their own cursor (inferred).
+// Figma refresh Dec 9: DD-5 a person off the visible layer is parked at its edge, the pointer turned toward where they are, the name kept;
+// DD-6 a cursor fades out (--motion-duration-200) when the person leaves or goes idle (`idle` on the user or the position; reduced motion:
+// no fade); DD-7 "{name} joined" / "{name} left" is announced politely, gathered over a second, never on the first render.
+const CURSOR_FADE = '--motion-duration-200';
 function LiveCursors({ users = [], simulate = true, positions, interval = 1400, className, style }) {
   const ref = React.useRef(null);
   const [pos, setPos] = React.useState({});
+  const [size, setSize] = React.useState(null);
+  const [gone, setGone] = React.useState([]); // people who just left: shown fading out
   const key = users.map(u => u.id).join('|');
   React.useEffect(() => {
     if (!simulate || positions) return undefined;
@@ -68,12 +76,63 @@ function LiveCursors({ users = [], simulate = true, positions, interval = 1400, 
     }), interval);
     return () => clearInterval(t);
   }, [key, simulate, positions, interval]);
+  // DD-5: the layer's size, to park off-screen cursors at its edge
+  React.useLayoutEffect(() => {
+    const el = ref.current; if (!el) return undefined;
+    const m = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    m();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(m) : null;
+    ro && ro.observe(el);
+    return () => ro && ro.disconnect();
+  }, []);
+  // DD-6 / DD-7: who joined or left since the last render
+  const prev = React.useRef(null), lastAt = React.useRef({}), pending = React.useRef([]), sayTimer = React.useRef();
+  React.useEffect(() => {
+    const now = users;
+    if (prev.current) {
+      const ids = new Set(now.map(u => u.id));
+      const before = new Set(prev.current.map(u => u.id));
+      const left = prev.current.filter(u => !ids.has(u.id));
+      const joined = now.filter(u => !before.has(u.id));
+      if (left.length) {
+        const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) {
+          const items = left.map(u => ({ u, at: lastAt.current[u.id] })).filter(g => g.at);
+          setGone(g => [...g.filter(x => !ids.has(x.u.id)), ...items]);
+          setTimeout(() => setGone(g => g.filter(x => !items.includes(x))), IFS.motionMs(CURSOR_FADE, 200));
+        }
+      }
+      if (joined.length || left.length) {
+        pending.current.push(...joined.map(u => `${u.name} joined`), ...left.map(u => `${u.name} left`));
+        clearTimeout(sayTimer.current);
+        sayTimer.current = setTimeout(() => { const t = pending.current.join('. '); pending.current = []; if (t && IFS.announce) IFS.announce(t); }, 1000);
+      }
+    }
+    prev.current = now;
+  }, [key]);
+  React.useEffect(() => () => clearTimeout(sayTimer.current), []);
   const at = positions || pos;
+  const edge = 16; // the pointer art's box (--size-16): a parked cursor stays fully inside the layer
+  const place = p => {
+    if (!size || !size.w) return { x: p.x, y: p.y, turn: 0 };
+    const x = Math.min(Math.max(p.x, 0), size.w - edge), y = Math.min(Math.max(p.y, 0), size.h - edge);
+    if (x === p.x && y === p.y) return { x, y, turn: 0 };
+    // the art points up-left (-135°); turn it toward the real position
+    return { x, y, turn: Math.round(Math.atan2(p.y - y, p.x - x) * 180 / Math.PI + 135) };
+  };
+  const cursor = (u, p, extra) => {
+    if (p) lastAt.current[u.id] = p;
+    const q = place(p);
+    const idle = u.idle || p.idle;
+    return <CollaboratorCursor key={u.id} name={u.name}
+      user={u.user || (u.cooper ? 'cooper' : collaborationUser(u.avatar && u.avatar.type))} x={q.x} y={q.y} turn={q.turn}
+      className={ccx(q.turn && 'ifs-cursor--parked', (idle || extra) && 'ifs-cursor--faded')}
+      {...(positions ? null : { wander: true, style: { transitionDuration: `${interval}ms, var(${CURSOR_FADE})` } })} />;
+  };
   return (
     <div ref={ref} className={ccx('ifs-live-cursors', className)} style={style} aria-label="People on this framework now">
-      {users.map(u => at[u.id] && <CollaboratorCursor key={u.id} name={u.name}
-        user={u.user || (u.cooper ? 'cooper' : collaborationUser(u.avatar && u.avatar.type))} x={at[u.id].x} y={at[u.id].y}
-        {...(positions ? null : { wander: true, style: { transitionDuration: `${interval}ms` } })} />)}
+      {users.map(u => at[u.id] && cursor(u, at[u.id]))}
+      {gone.map(g => cursor(g.u, g.at, true))}
     </div>
   );
 }

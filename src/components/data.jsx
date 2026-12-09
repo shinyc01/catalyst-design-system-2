@@ -24,12 +24,13 @@ function StatusIndicator({ state = 'default', stroke, label, className, ...rest 
 }
 
 // Figma: badge-atom (83:52162)
-// Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|false|loading (Figma "False" = no fill, sentence-case Label/M/medium caption; info = black fill
+// DD-1 (Figma refresh Dec 9): color="ghost" is the name of the no-fill badge (Figma Color=Ghost); "false" / false stay as aliases until 3.0.
+// Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|ghost|loading (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill
 // with --color-text-info + --color-icon-info, as the Patterns source-card draws it), borderless (drops the black badge's --color-border edge —
 // the library's Black variant has that stroke hidden), size l|m|s (default s since 2.0.7, rule 14.15; was m), iconLeft / iconRight (icon names; Figma default shows system-star-favourite on the left),
 // indicator = status-indicator state (show-indicator), avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
 function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, indicator, avatar, flag, children, className, ...rest }) {
-  color = { danger: 'red', success: 'green', warning: 'orange', neutral: 'white' }[color] || color; // C1 status words (hue words stay as aliases)
+  color = color === false || color === 'ghost' ? 'false' : { danger: 'red', success: 'green', warning: 'orange', neutral: 'white' }[color] || color; // C1 status words (hue words stay as aliases); ghost → the .ifs-badge--false class
   const sz = color === 'false' ? 's' : size;
   const iconSize = sz === 's' ? 12 : 16;
   if (color === 'loading') return <span aria-hidden="true" className={IFS.cx('ifs-badge', 'ifs-badge--loading', `ifs-badge--${size}`, 'ifs-sk', className)} {...rest} />;
@@ -92,8 +93,20 @@ const RISK = {
   success: ['status-success-filled', 'Auto-resolved'], warning: ['status-warning-triangle-filled', 'Moderate risk'],
   error: ['status-error-filled', 'Critical risk'],
 };
-function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, className, ...rest }) {
+// DD-4 (Figma refresh Dec 9; WCAG 4.1.3): announce (opt-in) says the new label once, politely, when the status changes or leaves loading
+// after the first render (the same prop on ReadinessStatus and Indicator). Use it where the change matters while the user is on the page.
+function useStatusAnnounce(on, key, text) {
+  const last = React.useRef(key);
+  React.useEffect(() => {
+    if (last.current === key) return;
+    last.current = key;
+    if (on && text && IFS.announce) IFS.announce(text);
+  }, [key]);
+}
+function statusText(n) { return typeof n === 'string' || typeof n === 'number' ? String(n) : ''; }
+function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, announce, className, ...rest }) {
   type = { danger: 'error' }[type] || type; // C1 status words
+  useStatusAnnounce(announce, `${type}|${loading ? 1 : 0}`, loading ? '' : statusText(children != null ? children : (RISK[type] || RISK.success)[1]));
   if (!RISK[type]) console.warn(`[IFS] RiskStatus has no type "${type}" (success, warning or danger; info was removed Dec 3)`);
   if (loading) return <span aria-hidden="true" className={IFS.cx('ifs-risk', 'ifs-risk--loading', 'ifs-sk', className)} {...rest} />;
   const [icon, def] = RISK[type] || RISK.success;
@@ -111,8 +124,9 @@ function RiskStatus({ type = 'success', state, disabled, loading, onClick, child
 // Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
 // orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
 // buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
-function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, className, ...rest }) {
+function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest }) {
   type = { danger: 'error' }[type] || type; // C1 status words (info, success, warning, neutral have their own classes)
+  useStatusAnnounce(announce, `${type}|${statusText(children)}`, type === 'loading' ? '' : statusText(children)); // DD-4
   return (
     <span className={IFS.cx('ifs-indicator', `ifs-indicator--${type}`, `ifs-indicator--${size}`, className)} {...rest}>
       <span className="ifs-status-indicator" />
@@ -127,9 +141,10 @@ function Indicator({ type = 'orange', size = 's', children, buttonRight, onButto
 // the old words done|error still work as aliases, children = label (Figma Label),
 // end = text at the end of the row (Right-section=Text; renamed from `right` in 2.0.7, rule 11.4: `right` still works, deprecated until 3.0)
 // OR indicators = [{ type, label }] (Right-section=Status, XS indicators).
-function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, className, ...rest }) {
+function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, announce, className, ...rest }) {
   const end = endIn !== undefined ? endIn : right; // deprecated alias (2.0.7 → 3.0)
   type = { success: 'done', danger: 'error' }[type] || type; // C1 status words
+  useStatusAnnounce(announce, `${type}|${statusText(children)}`, type === 'loading' ? '' : statusText(children)); // DD-4
   const t = dataKey(type);
   const icon = t === 'done' ? 'status-success-filled' : t === 'warning' ? 'status-warning-triangle-filled' : t === 'error' ? 'status-error-filled' : null;
   const loading = t === 'loading';
@@ -375,6 +390,12 @@ function renderCell(col, row) {
 //   title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.
 //   rowHeight = content-row min height in px (default 60, Figma content-row-molecule),
 //   rowProps(row) → { className, style, ...attributes } merged onto that content row (drag states, data-* hooks).
+// Figma refresh Dec 9:
+//   DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
+//     user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
+//     at least 240; other text columns stay flexible.
+//   DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
+//   DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
 // The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
 const filterName = c => {
   const t = c.filterLabel != null ? c.filterLabel : (typeof c.title === 'string' || typeof c.title === 'number') ? String(c.title) : '';
@@ -384,7 +405,7 @@ const filterName = c => {
 };
 function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup,
   sort, defaultSort = null, onSortChange,
-  selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, className, ...rest }) {
+  selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, className, ...rest }) {
   // M3 (Nov 23): when the rows change (a tab change, a filter), the new rows show at once and only the table height glides
   // (200, standard), so nothing below jumps. Reduced motion snaps.
   const glideRef = React.useRef(null), lastH = React.useRef(null);
@@ -422,13 +443,35 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   // Columns keep a minimum width (Nov 19, reflow / 400% zoom): flexible columns never squash below --layout-table-col-short-min;
   // when the card is narrower than the columns need, the table scrolls sideways inside its card instead. Fixed widths are in rem.
   const flexCol = fr => `minmax(max(var(--layout-table-col-short-min), var(--layout-table-col-flex-min)), ${fr})`; // 120, or 160 when the user enlarges text
-  const cols = columns.map(c => c.width == null ? flexCol('1fr') : typeof c.width === 'number' ? `calc(${c.width / 16}rem * var(--layout-density-scale))`
+  const byType = c => { // DD-10
+    const t = c.type === 'date' || c.kind === 'date' ? 'date' : c.type;
+    if (c.key === primaryKey) return 'minmax(max(var(--layout-table-col-primary-min), var(--layout-table-col-flex-min)), 1fr)';
+    if (t === 'number') return 'minmax(var(--layout-table-col-number-min), var(--layout-table-col-number-max))';
+    if (t === 'user' || t === 'user-description') return 'minmax(var(--layout-table-col-user-min), var(--layout-table-col-user-max))';
+    if (t === 'date') return 'var(--layout-table-col-date)';
+    if (t === 'badge' || t === 'status' || t === 'check') return 'minmax(var(--layout-table-col-short-min), var(--layout-table-col-short-max))';
+    return flexCol('1fr');
+  };
+  const cols = columns.map(c => c.width == null ? byType(c) : typeof c.width === 'number' ? `calc(${c.width / 16}rem * var(--layout-density-scale))`
     : /^\d*\.?\d+fr$/.test(String(c.width).trim()) ? flexCol(String(c.width).trim()) : c.width).join(' ');
   const groupOf = typeof groupBy === 'function' ? groupBy : groupBy ? r => r[groupBy] : null;
   const groups = [];
   if (groupOf) { const map = new Map(); (groupOrder || []).forEach(g => { map.set(g, []); groups.push([g, map.get(g)]); });
     sorted.forEach(r => { const g = groupOf(r); if (!map.has(g)) { map.set(g, []); groups.push([g, map.get(g)]); } map.get(g).push(r); }); }
 
+  const skeletonCell = (c, i) => { // DD-13: the cell's shape while loading
+    const t = c.type || 'text';
+    if (t === 'user' || t === 'user-description') return <><IFS.Skeleton shape="circle" width="var(--size-24)" height="var(--size-24)" /><IFS.Skeleton width="60%" height="var(--size-12)" /></>;
+    if (t === 'badge' || t === 'status') return <IFS.Skeleton shape="block" width="var(--size-64)" height="var(--size-20)" />;
+    if (t === 'number') return <IFS.Skeleton width="var(--size-48)" height="var(--size-12)" />;
+    return <IFS.Skeleton width={c.key === primaryKey ? '50%' : i % 2 ? '40%' : '60%'} height="var(--size-12)" />;
+  };
+  const skeletonRows = loading ? Array.from({ length: loadingRows }, (_, r) => (
+    <div role="row" key={`sk${r}`} className="ifs-table__row ifs-table__row--content">
+      {columns.map((c, i) => <div role="cell" key={c.key} className={IFS.cx('ifs-table__td', `ifs-table__td--${c.type || 'text'}`, alignOf(c) && `ifs-table__td--${alignOf(c)}`)}>{skeletonCell(c, i + r)}</div>)}
+    </div>)) : null;
+  const hintOf = c => c.hint && IFS.Tooltip ? <IFS.Tooltip content={c.hint}><button type="button" className="ifs-table__hint"
+    aria-label={`About ${typeof c.title === 'string' || typeof c.title === 'number' ? c.title : c.filterLabel || 'this column'}`}><IFS.Icon name="system-question-hint" size={16} /></button></IFS.Tooltip> : null;
   const renderRow = row => {
     const id = row[rowKey];
     const sel = selectedId != null && id === selectedId;
@@ -453,6 +496,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
                   <span className="ifs-table__th-label" title={typeof c.title === 'string' ? c.title : undefined}>{c.title}</span><TableSort dir={dir} />
                 </button>
               ) : c.title != null && c.title !== '' ? <span className="ifs-table__th-label" title={typeof c.title === 'string' ? c.title : undefined}>{c.title}</span> : c.title}
+              {hintOf(c)}
               {c.filter && <IFS.IconButton icon="system-filter" type="ghost" size="s" label={filterName(c)} onClick={c.filter.onClick}
                 className={IFS.cx('ifs-table-filter', c.filter.applied && 'ifs-table-filter--applied')} />}
             </div>
@@ -461,9 +505,9 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
       </div>
   );
   const table = (
-    <div ref={glideRef} role="table" className={IFS.cx('ifs-table', !(title || tabs || search) && className)} style={{ '--cols': cols, ...(rowHeight != null && { '--ifs-table-row-h': `${rowHeight / 16}rem` }) }} {...(title || tabs || search ? {} : rest)}>
+    <div ref={glideRef} role="table" aria-busy={loading || undefined} className={IFS.cx('ifs-table', !(title || tabs || search) && className)} style={{ '--cols': cols, ...(rowHeight != null && { '--ifs-table-row-h': `${rowHeight / 16}rem` }) }} {...(title || tabs || search ? {} : rest)}>
       {!(groupOf && headerPerGroup) && headerRow}
-      {groupOf ? groups.map(([g, rs]) => {
+      {loading ? skeletonRows : groupOf ? groups.map(([g, rs]) => {
         const info = (groupInfo && groupInfo(g, rs)) || {};
         const open = !info.locked && !collapsed.has(g);
         return (

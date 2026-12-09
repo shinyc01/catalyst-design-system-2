@@ -19,11 +19,13 @@ function Hotkey({ children = '⌘/', className, ...rest }) {
 }
 
 // Figma: counter-atom (88:24147)
-// Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a StatusIndicator state), children = number.
-function Counter({ size = 's', indicator, children, className, ...rest }) {
+// Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a StatusIndicator state), children = number,
+// indicatorLabel (DD-19, Figma refresh Dec 9; WCAG 1.4.1): the dot said in words after the number, default "new" ("12, new").
+function Counter({ size = 's', indicator, indicatorLabel = 'new', children, className, ...rest }) {
   return (
     <span className={IFS.cx('ifs-counter', size === 'm' && 'ifs-counter--m', className)} {...rest}>
       {children}
+      {indicator && indicatorLabel && <span className="ifs-sr-only">, {indicatorLabel}</span>}
       {indicator && <IFS.StatusIndicator state={indicator === true ? 'blue' : indicator} />}
     </span>
   );

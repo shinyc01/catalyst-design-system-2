@@ -932,7 +932,8 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 363× (Explore, Build, Command, Plan, Value) · usual: Color white 84% · Size s (20) 64%
 Figma: badge-atom (83:52162)
-Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|false|loading (Figma "False" = no fill, sentence-case Label/M/medium caption; info = black fill
+DD-1 (Figma refresh Dec 9): color="ghost" is the name of the no-fill badge (Figma Color=Ghost); "false" / false stay as aliases until 3.0.
+Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|ghost|loading (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill
 with --color-text-info + --color-icon-info, as the Patterns source-card draws it), borderless (drops the black badge's --color-border edge —
 the library's Black variant has that stroke hidden), size l|m|s (default s since 2.0.7, rule 14.15; was m), iconLeft / iconRight (icon names; Figma default shows system-star-favourite on the left),
 indicator = status-indicator state (show-indicator), avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
@@ -959,11 +960,9 @@ onClick makes it a button with Figma Hover/Pressed/Focus states.
 ### RiskStatus
 **Tier:** Component
 **In handovers:** only inside other components (378×); don't place on its own
-Figma: status-risk-molecule (69:1729)
-Props: type success|warning|danger (the status words, rule 1.1; the old word error still works as an alias; info / evaluated removed Dec 3:
-unused, and its purple icon didn't match the blue info text), state hover|focus (forced, gallery) , disabled, loading,
-children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk), onClick → button.
-`function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, className, ...rest })`
+DD-4 (Figma refresh Dec 9; WCAG 4.1.3): announce (opt-in) says the new label once, politely, when the status changes or leaves loading
+after the first render (the same prop on ReadinessStatus and Indicator). Use it where the change matters while the user is on the page.
+`function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, announce, className, ...rest })`
 
 ### ReadinessStatus
 **Tier:** Component
@@ -973,7 +972,7 @@ Props: type success|warning|danger (the status words, rule 1.1; danger = red, e.
 the old words done|error still work as aliases, children = label (Figma Label),
 end = text at the end of the row (Right-section=Text; renamed from `right` in 2.0.7, rule 11.4: `right` still works, deprecated until 3.0)
 OR indicators = [{ type, label }] (Right-section=Status, XS indicators).
-`function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, className, ...rest })`
+`function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, announce, className, ...rest })`
 
 ### Indicator
 **Tier:** Component
@@ -982,7 +981,7 @@ Figma: indicator-molecule (1074:180251)
 Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
 orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
 buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
-`function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, className, ...rest })`
+`function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest })`
 
 ### StatCard
 **Tier:** Component
@@ -1046,8 +1045,14 @@ Props:
   title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.
   rowHeight = content-row min height in px (default 60, Figma content-row-molecule),
   rowProps(row) → { className, style, ...attributes } merged onto that content row (drag states, data-* hooks).
+Figma refresh Dec 9:
+  DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
+    user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
+    at least 240; other text columns stay flexible.
+  DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
+  DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
 The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
-`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, className, ...rest })`
+`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, className, ...rest })`
 
 ### NotificationCard
 **Tier:** Component
@@ -1086,8 +1091,9 @@ Props: children = hotkey text (Figma "hotkey", default "⌘/").
 **Tier:** Component
 **In handovers:** placed 1,548× (Build, Value, Command, Explore, Plan) · usual: Size s (18) 65%
 Figma: counter-atom (88:24147)
-Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a StatusIndicator state), children = number.
-`function Counter({ size = 's', indicator, children, className, ...rest })`
+Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a StatusIndicator state), children = number,
+indicatorLabel (DD-19, Figma refresh Dec 9; WCAG 1.4.1): the dot said in words after the number, default "new" ("12, new").
+`function Counter({ size = 's', indicator, indicatorLabel = 'new', children, className, ...rest })`
 
 ### ScrollArea
 **Tier:** Component
@@ -1811,18 +1817,23 @@ Examples (read before using any component below — shows the data shapes props 
 Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill.
 Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"),
   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion
-  jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (accessible name).
+  jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name).
+DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by the avatars and
+CollaboratorsButton. Pass `label` to make one a named image. turn (deg) rotates the pointer (LiveCursors' edge parking).
 Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma.
-`function CollaboratorCursor({ user = 1, name, x, y, wander, className, style, ...rest })`
+`function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, className, style, ...rest })`
 
 ### LiveCursors
 **Tier:** Pattern helper
 ───────────────────────────── LiveCursors ─────────────────────────────
 Pattern component: layer over a canvas that shows the cursors of the other people who are online.
-Props: users [{ id, name, avatar: { type } | user }], simulate (default true: each cursor wanders between random points,
+Props: users [{ id, name, avatar: { type } | user, idle }], simulate (default true: each cursor wanders between random points,
   like a remote user moving, gliding 1.4 s between them: a demo-only exception, rule 5.1; pass positions instead to drive them from real
-  presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y } }, interval (ms, simulate only).
+  presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y, idle } }, interval (ms, simulate only).
 The current user never sees their own cursor (inferred).
+Figma refresh Dec 9: DD-5 a person off the visible layer is parked at its edge, the pointer turned toward where they are, the name kept;
+DD-6 a cursor fades out (--motion-duration-200) when the person leaves or goes idle (`idle` on the user or the position; reduced motion:
+no fade); DD-7 "{name} joined" / "{name} left" is announced politely, gathered over a second, never on the first render.
 `function LiveCursors({ users = [], simulate = true, positions, interval = 1400, className, style })`
 
 ### CollaboratorsButton
@@ -1905,7 +1916,7 @@ Pattern component: modal-organism "Remove this collaborator?": person card (avat
 
 ### collaborationUser
 **Tier:** Pattern helper
-`const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;  // ───────────────────────────── cursor-atom ───────────────────────────── // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill. // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"), //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion //   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (accessible name). // Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma. const DARK_TEXT = []; // G2 (Nov 25): every collaboration colour takes white text (≥ 4.5:1), so no cursor uses dark text function CollaboratorCursor({ user = 1, name, x, y, wander, c`
+`const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;  // ───────────────────────────── cursor-atom ───────────────────────────── // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill. // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"), //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion //   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name). // DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by the avatars and // CollaboratorsButton. Pass `label` to make one a named image. turn (deg) rotates the pointer (LiveCursors' edge p`
 
 ## patterns-comments
 

@@ -242,7 +242,7 @@ function ReadinessSection({ title, badge, count, open, defaultOpen = false, onOp
       <button type="button" className="ifs-readiness-section__head" aria-expanded={isOpen} aria-controls={id} onClick={() => setOpen(!isOpen)}>
         <IFS.Icon name={isOpen ? 'arrow-caret-down-filled' : 'arrow-caret-right-filled'} size={16} />
         <span className="ifs-readiness-section__title">{title}</span>
-        {b && <IFS.Badge color="false" size="s" iconLeft={b.icon} className={apCx('ifs-readiness-section__badge', b.tone && `ifs-readiness-section__badge--${b.tone}`)}>{b.label}</IFS.Badge>}
+        {b && <IFS.Badge color="ghost" size="s" iconLeft={b.icon} className={apCx('ifs-readiness-section__badge', b.tone && `ifs-readiness-section__badge--${b.tone}`)}>{b.label}</IFS.Badge>}
         {count != null && <IFS.Counter size="m">{count}</IFS.Counter>}
       </button>
       {isOpen && children != null && <div id={id} className="ifs-readiness-section__body">{children}</div>}

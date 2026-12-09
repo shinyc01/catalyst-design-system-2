@@ -868,7 +868,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     ))}
     <Row label="info">{['l', 'm', 's'].map(z => <Badge key={z} color="info" size={z} iconLeft="system-access-point">{'{label}'}</Badge>)}</Row>
     <Row label="black borderless">{['l', 'm', 's'].map(z => <Badge key={z} color="black" borderless size={z} iconLeft="system-star-favourite">{'{label}'}</Badge>)}</Row>
-    <Row label="false"><Badge color="false" iconLeft="system-star-favourite">{'{label}'}</Badge></Row>
+    <Row label="ghost"><Badge color="ghost" iconLeft="system-star-favourite">{'{label}'}</Badge></Row>
     <Row label="loading">{['l', 'm', 's'].map(z => <Badge key={z} color="loading" size={z} />)}</Row>
     <Row label="extras">
       <Badge indicator="blue">Indicator</Badge>
