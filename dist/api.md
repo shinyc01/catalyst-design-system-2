@@ -284,6 +284,8 @@ Props: type primary|secondary|tertiary|ghost|cooper (Figma "Accent (Cooper)"), s
 iconLeft / iconRight = icon names (Figma show-icon-* + Icon swap), children = Button label.
 Leave out children for Figma show-label=false.
 loading (S2, Nov 24): the loader (system-loader, eight lines since Dec 3) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.
+AC-1 / AC-2 (Figma refresh Dec 9): when loading turns on, "{label}, loading" is announced once, politely (never on a re-render or at mount);
+iconRight hides while loading (Figma's Loading variants are narrower).
 disabledReason (rule 9.10, Nov 26): with `disabled`, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks
 it ("Only portfolio owners can publish"). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).
 The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it
@@ -311,8 +313,15 @@ plus any <a> attribute.
 **In handovers:** placed 1,999× (Value, Explore, Build, Plan, Command) · usual: Shape square 88% · Type ghost 66% · Size s (24) 90%
 Figma: icon-button (71:4250)
 Props: icon (required), type ghost|primary|secondary|tertiary, size l|m|s (default s since 2.0.7, rules 6.2 / 14.15; was m), shape square|circle.
-Always pass a `label` — it becomes the accessible name and tooltip.
-`function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className, ...rest })`
+Always pass a `label` — it becomes the accessible name and the tooltip.
+AC-3 (Figma refresh Dec 9; NV-5): the tooltip is the kit IFS.Tooltip (anchored, so nothing wraps the button), not a native title: shown after
+the pointer wait and at once on keyboard focus, above the button. tooltip: false = no tooltip (a caller that shows its own), or a string /
+node to show instead of the label; hotkey (tooltip hotkey text); tooltipColor "grey" on black surfaces (FB-8: ContextBar, MapBar).
+The tooltip hides while the button's own menu or popover is open (aria-expanded=true).
+AC-4: loading = the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, "{label}, loading" announced once.
+AC-5: disabledReason (rule 9.10), as on Button: with `disabled` it stays focusable (aria-disabled), the tooltip shows the label and the
+reason, and the reason is its description at all times (a hidden copy, aria-describedby).
+`const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className, tooltip, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref)`
 
 ### EvidenceButton
 **Tier:** Component
@@ -366,8 +375,14 @@ inside a cluster, gaps separate clusters."
 MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
-`function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction, className, ...rest })`
+MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+"Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
+`function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction, zoomInDisabled, zoomOutDisabled, openPanel = null, className, onKeyDown, onFocus, ...rest })`
 
 ### MapToolCluster
 **Tier:** Component
@@ -380,7 +395,13 @@ inside a cluster, gaps separate clusters."
 MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
+MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+"Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
 `function MapToolCluster({ children, label, className, ...rest })`
 
 ### MapToolButton
@@ -394,8 +415,14 @@ inside a cluster, gaps separate clusters."
 MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
-`function MapToolButton({ icon, label, active, className, ...rest })`
+MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+"Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
+`function MapToolButton({ icon, label, active, haspopup, expanded, className, ...rest })`
 
 ### MapToolDivider
 **Tier:** Component
@@ -408,7 +435,13 @@ inside a cluster, gaps separate clusters."
 MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
+MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+"Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
 `function MapToolDivider() { return <span className="ifs-map-cluster__divider" role="separator" />; }`
 
 ### NodeHoverActions
@@ -419,8 +452,10 @@ Figma: node-button (1851:191153)
 Contextual menu shown on hover over a framework node; the action depends on the node
 (collapsed → Expand, expanded → Collapse). Acts on that node only — not for global toolbar actions.
 Props: type expand|collapse|isolate-path|submodel (Figma Type; Submodel = Isolate path + Open formula),
-actions = [{ id, icon, label }] to override the preset, onAction(id).
-`function NodeHoverActions({ type = 'expand', actions, onAction, className, ...rest })`
+actions = [{ id, icon, label }] to override the preset, onAction(id), label (the menu's accessible name, default "Node actions").
+Keyboard (AC-16, Figma refresh Dec 9; rule 9.7 menu pattern): one tab stop; ↑ / ↓ move between the actions, Home / End jump to the
+first / last, Enter or Space runs one. Shown from NodeCard `hoverActions` (AC-15); onEscape is called on Esc.
+`function NodeHoverActions({ type = 'expand', actions, onAction, onEscape, label = 'Node actions', className, onKeyDown, onFocus, ...rest })`
 
 ### AddNodeButton
 **Tier:** Component
@@ -429,9 +464,11 @@ actions = [{ id, icon, label }] to override the preset, onAction(id).
 Figma: add-node-button (2879:7311)
 Creates a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.
 Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.
-Props: onAdd(name), onCancel, placeholder (none by default; an example name only, rule 8.46), disabled, editing / defaultEditing / onEditingChange,
-state hover|pressed|typing (forced, gallery), label (accessible name, default "Add node").
-`function AddNodeButton({ onAdd, onCancel, placeholder, disabled, editing, defaultEditing = false, onEditingChange, state, label = 'Add node', defaultValue = '', className, ...rest })`
+Props: onAdd(name), onCancel, placeholder (none by default; an example name only, rule 8.46), disabled, disabledReason (AC-18, rule 9.10:
+with `disabled` it stays focusable, aria-disabled, the tooltip says why and the reason is its description), editing / defaultEditing /
+onEditingChange, state hover|pressed|typing (forced, gallery), label (accessible name, default "Add node").
+AC-17 (Figma refresh Dec 9): after confirm or cancel, focus goes back to the Add node button when it was in the field.
+`function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason, editing, defaultEditing = false, onEditingChange, state, label = 'Add node', defaultValue = '', className, ...rest })`
 
 ### NodeCard
 **Tier:** Component
@@ -448,7 +485,11 @@ Props:
   checkbox + checked/defaultChecked/onCheckedChange (Figma Checkbox), editing + onRename(title)/onCancelEdit (Figma Edit),
   cooper (Cooper ring), outOfFocus (dimmed), disabled, loading (= Skeleton).
   state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery).
-`function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user, selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange, editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd, onOpen, onDelete, onClick, className, style, ...rest })`
+  hoverActions (AC-15, Figma refresh Dec 9): the node's action menu (NodeHoverActions) beside the card: a type ("expand", "collapse",
+  "isolate-path", "submodel") or NodeHoverActions props ({ type, actions, onAction }). It shows while the pointer is on the node or the
+  menu and while focus is inside the card, stays through a short grace (--motion-duration-100, rule 14.11) so the pointer can cross the
+  gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.
+`function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user, selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange, editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd, onOpen, onDelete, onClick, hoverActions, className, style, ...rest })`
 
 ### SidebarNodeCard
 **Tier:** Component
@@ -1071,6 +1112,8 @@ Props: actions = [{ direction top|right|bottom|left, label, hotkey (display text
 onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery; an action's own `state`
 hover|pressed|focus forces that look on its direction button — gallery),
 autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.
+AC-8 (Figma refresh Dec 9): a single-key shortcut (no Mod / Ctrl / Alt) runs only when IFS.shortcutAllowed(e) (not in a text field, shortcuts
+on; rule 9.18). AC-9: focus goes back to where it was before the menu opened, on Esc and after an action, when focus was in the menu.
 `function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest })`
 
 ### NotificationButton
@@ -2951,7 +2994,9 @@ Props: stroke (Figma Stroke: true = 48px glass ring for non-black surfaces; fals
 indicator (Show indicator), label (tooltip + accessible name, Figma tooltip "{label}" with a hotkey), hotkey (default IFS.cooperHotkey: Ctrl+. or
 ⌘. by platform, Nov 25; Figma's "/" moved to search, rule 9.18), state hover|pressed|focus (gallery),
 disabled, onClick. The FAB hides while Cooper chat is open (one entry point).
-`function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey = IFS.cooperHotkey, tooltip = true, state, className, ...rest })`
+AC-10 (Figma refresh Dec 9): with `indicator` the accessible name adds ", new insight" (the dot alone is not read); the tooltip stays plain.
+tooltipColor: "grey" on a black surface (FB-8; the bar's orb passes it).
+`function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest })`
 
 ### PromptButton
 **Tier:** Component
@@ -3033,6 +3078,8 @@ time (IFS.isTruncated for a cut-off value). Default side: under the anchor (type
 beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
 side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
 host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
+FB-6 (Figma refresh Dec 9): while shown, the anchored bubble adds its id to the anchor's aria-describedby (removed when it hides), except
+when its text is the anchor's accessible name already; describe={false} turns this off (IconButton: the tooltip is its label).
 `function Tooltip(props)`
 
 ### InlineNotification

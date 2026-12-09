@@ -5,6 +5,8 @@ import { IFS } from './registry.js';
 // iconLeft / iconRight = icon names (Figma show-icon-* + Icon swap), children = Button label.
 // Leave out children for Figma show-label=false.
 // loading (S2, Nov 24): the loader (system-loader, eight lines since Dec 3) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.
+// AC-1 / AC-2 (Figma refresh Dec 9): when loading turns on, "{label}, loading" is announced once, politely (never on a re-render or at mount);
+// iconRight hides while loading (Figma's Loading variants are narrower).
 // disabledReason (rule 9.10, Nov 26): with `disabled`, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks
 // it ("Only portfolio owners can publish"). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).
 // The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it
@@ -15,12 +17,21 @@ import { IFS } from './registry.js';
 // A down caret as iconRight (arrow-caret-down-filled, arrow-chevron-down) on a menu trigger turns up while the menu is open (1-S1 Flip, button.css).
 const BUTTON_CARETS = new Set(['arrow-caret-down-filled', 'arrow-chevron-down']);
 let buttonHrefWarned = false;
+// Announce once, politely, when `loading` turns on (AC-1, AC-4); at mount and on re-renders it says nothing.
+function useLoadingAnnounce(loading, label) {
+  const was = React.useRef(!!loading);
+  React.useEffect(() => {
+    if (loading && !was.current && IFS.announce) IFS.announce(`${typeof label === 'string' && label ? label : 'Action'}, loading`);
+    was.current = !!loading;
+  }, [loading]);
+}
 function Button({ type, size = 'm', iconLeft, iconRight, loading, children, state, className, onClick, disabled, disabledReason, href, ...rest }) {
   const rid = 'ifs-dr-' + React.useId().replace(/:/g, '');
   if (href) {
     if (!buttonHrefWarned && typeof console !== 'undefined') { buttonHrefWarned = true; console.warn('[IFS] Button href is deprecated (2.0.9, until 3.0): a move to another page is IFS.LinkButton (rule 14.1).'); }
     return buttonLink({ type: type || 'ghost', size, iconLeft, iconRight, children, state, className, onClick, disabled, disabledReason, href, rid, rest });
   }
+  useLoadingAnnounce(!href && loading, typeof children === 'string' ? children : rest['aria-label']);
   if (type == null) type = 'secondary';
   const iconSize = size === 's' ? 12 : 16;
   const lead = loading ? 'system-loader' : iconLeft;
@@ -32,7 +43,7 @@ function Button({ type, size = 'm', iconLeft, iconRight, loading, children, stat
       onClick={loading || soft ? e => e.preventDefault() : onClick} {...rest} aria-describedby={soft ? rid : rest['aria-describedby']}>
       {lead && <IFS.Icon name={lead} size={iconSize} />}
       {children != null && <span className="ifs-button__label">{children}</span>}
-      {iconRight && <IFS.Icon name={iconRight} size={iconSize} className={BUTTON_CARETS.has(iconRight) ? 'ifs-button__caret' : undefined} />}
+      {iconRight && !loading && <IFS.Icon name={iconRight} size={iconSize} className={BUTTON_CARETS.has(iconRight) ? 'ifs-button__caret' : undefined} />}
       {soft && <span id={rid} hidden>{disabledReason}</span>}
     </button>
   );
@@ -77,15 +88,37 @@ function LinkButton({ href, type = 'ghost', size = 'm', iconLeft, external, chil
 
 // Figma: icon-button (71:4250)
 // Props: icon (required), type ghost|primary|secondary|tertiary, size l|m|s (default s since 2.0.7, rules 6.2 / 14.15; was m), shape square|circle.
-// Always pass a `label` — it becomes the accessible name and tooltip.
-function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className, ...rest }) {
+// Always pass a `label` — it becomes the accessible name and the tooltip.
+// AC-3 (Figma refresh Dec 9; NV-5): the tooltip is the kit IFS.Tooltip (anchored, so nothing wraps the button), not a native title: shown after
+// the pointer wait and at once on keyboard focus, above the button. tooltip: false = no tooltip (a caller that shows its own), or a string /
+// node to show instead of the label; hotkey (tooltip hotkey text); tooltipColor "grey" on black surfaces (FB-8: ContextBar, MapBar).
+// The tooltip hides while the button's own menu or popover is open (aria-expanded=true).
+// AC-4: loading = the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, "{label}, loading" announced once.
+// AC-5: disabledReason (rule 9.10), as on Button: with `disabled` it stays focusable (aria-disabled), the tooltip shows the label and the
+// reason, and the reason is its description at all times (a hidden copy, aria-describedby).
+const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className,
+  tooltip, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref) {
+  const own = React.useRef(null);
+  const setRef = React.useCallback(n => { own.current = n; if (typeof ref === 'function') ref(n); else if (ref) ref.current = n; }, [ref]);
+  const rid = 'ifs-dr-' + React.useId().replace(/:/g, '');
+  useLoadingAnnounce(loading, label);
+  const soft = disabled && disabledReason;
+  const tip = soft ? <span className="ifs-tooltip__lines"><span>{label}</span><span>{disabledReason}</span></span>
+    : tooltip === false ? null : tooltip == null || tooltip === true ? label : tooltip;
   return (
-    <button type="button" aria-label={label} title={label} data-state={state}
-      className={IFS.cx('ifs-icon-button', `ifs-icon-button--${type}`, `ifs-icon-button--${size}`, shape === 'circle' && 'ifs-icon-button--circle', className)} {...rest}>
-      <IFS.Icon name={icon} size={16} variant={iconVariant} />
-    </button>
+    <>
+      <button ref={setRef} type="button" aria-label={label} data-state={state} aria-busy={loading ? true : undefined}
+        className={IFS.cx('ifs-icon-button', `ifs-icon-button--${type}`, `ifs-icon-button--${size}`, shape === 'circle' && 'ifs-icon-button--circle', loading && 'ifs-icon-button--loading', className)}
+        disabled={soft ? undefined : disabled} aria-disabled={soft ? true : undefined}
+        onClick={loading || soft ? e => e.preventDefault() : onClick} {...rest} aria-describedby={soft ? rid : rest['aria-describedby']}>
+        <IFS.Icon name={loading ? 'system-loader' : icon} size={16} variant={loading ? undefined : iconVariant} />
+        {soft && <span id={rid} hidden>{disabledReason}</span>}
+      </button>
+      {tip != null && tip !== '' && IFS.Tooltip && <IFS.Tooltip anchor={own} content={tip} hotkey={hotkey} type="bottom" arrow="center" color={tooltipColor}
+        describe={false} when={el => el.getAttribute('aria-expanded') !== 'true'} />}
+    </>
   );
-}
+});
 
 // Figma: the circle Tertiary S icon-button with the Cooper evidence icon (content-card-organism show-icon-button,
 // panel-organism show-evidence-chain, the Cooper button of every core chart header). One button for all of them (2.0.3).

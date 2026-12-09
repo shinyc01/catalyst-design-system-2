@@ -541,8 +541,8 @@ function CommentThread({ number = '#00', comments, defaultComments = [], onComme
         <div className="ifs-thread__buttons">
           {onMenu ? <IFS.IconButton type="ghost" size="s" icon="system-dots-horizont" label="More actions" onClick={onMenu} />
             : <IFS.Menu more label="Thread actions" items={headerItems} />}
-          {!isResolved && <IFS.Tooltip content="Resolve"><IFS.IconButton type="ghost" size="s" icon="system-circle-check" label="Resolve thread"
-            className="ifs-thread__resolve" onClick={() => setResolved(true)} /></IFS.Tooltip>}
+          {!isResolved && <IFS.IconButton type="ghost" size="s" icon="system-circle-check" label="Resolve thread" tooltip="Resolve"
+            className="ifs-thread__resolve" onClick={() => setResolved(true)} />}
           <IFS.IconButton type="ghost" size="s" icon="system-close" label="Close" onClick={onClose} />
         </div>
       </header>

@@ -14,10 +14,11 @@ const useCtl = (value, defaultValue, onChange) => {
   const set = React.useCallback((next, ...a) => { if (!ctl) setInner(next); onChange && onChange(next, ...a); }, [ctl, onChange]);
   return [v, set];
 };
-const Tip = ({ content, hotkey, type, children }) => content ? <IFS.Tooltip content={content} hotkey={hotkey} type={type}>{children}</IFS.Tooltip> : children;
-const Btn = ({ icon, label, onClick, type = 'ghost', size = 'm', shape, tip = true, active, ...rest }) => (
-  <Tip content={tip ? label : null}><IFS.IconButton icon={icon} label={label} type={type} size={size} shape={shape} onClick={onClick}
-    className={active ? 'ifs-icon-button--active' : undefined} aria-pressed={active == null ? undefined : !!active} {...rest} /></Tip>
+// AC-3 (Figma refresh Dec 9): IconButton shows the kit Tooltip itself (anchored, no wrapper), so the chat buttons no longer wrap their own;
+// the old (no wrapper where a wrapper broke the layout, the native title still showing) is gone: every button gets the kit tooltip.
+const Btn = ({ icon, label, onClick, type = 'ghost', size = 'm', shape, active, ...rest }) => (
+  <IFS.IconButton icon={icon} label={label} type={type} size={size} shape={shape} onClick={onClick}
+    className={active ? 'ifs-icon-button--active' : undefined} aria-pressed={active == null ? undefined : !!active} {...rest} />
 );
 const CooperMark = ({ variant = 'Insight', size = 16 }) => <IFS.Icon name="cooper-system-icon" variant={variant} size={size} />;
 
@@ -91,7 +92,7 @@ function Attachment({ name, meta, icon = 'system-file', onRemove, className, ...
     <span className={IFS.cx('ifs-attachment', className)} {...rest}>
       <span className="ifs-attachment__icon"><IFS.Icon name={icon} size={16} /></span>
       <span className="ifs-attachment__text"><span className="ifs-attachment__name" title={name}>{name}</span>{meta && <span className="ifs-attachment__meta">{meta}</span>}</span>
-      {onRemove && <Btn icon="system-close" label={`Remove ${name}`} size="s" tip={false} onClick={onRemove} />}
+      {onRemove && <Btn icon="system-close" label={`Remove ${name}`} size="s" onClick={onRemove} />}
     </span>
   );
 }
@@ -120,7 +121,7 @@ function TextMessageInput({ value, defaultValue = '', onChange, onSend, analyzin
     <span className="ifs-msg-input__end">
       <Btn icon="chat-microphone-voice" label="Switch to voice" onClick={onVoice} />
       {busy ? <Btn icon="player-stop-filled" label="Stop" type="primary" shape="circle" onClick={onStop} />
-        : (text.trim() || attachments.length || state === 'typing' || state === 'multi') ? <Btn icon="arrow-up" label="Send" type="primary" shape="circle" tip={false} disabled={!canSend && !state} onClick={send} /> : null}
+        : (text.trim() || attachments.length || state === 'typing' || state === 'multi') ? <Btn icon="arrow-up" label="Send" type="primary" shape="circle" disabled={!canSend && !state} onClick={send} /> : null}
     </span>
   );
   return (
@@ -307,7 +308,7 @@ function ChatCollapsedBar({ type = 'voice', value, defaultValue = '', onChange, 
       {onExpand && <span className="ifs-chat-bar__expand"><Btn icon="arrow-diagonal-expand" label="Expand to floating window" size="s" onClick={onExpand} /></span>}
       {type === 'text' ? <Btn icon="chat-microphone-voice" label="Switch to voice" onClick={() => onTypeChange && onTypeChange('voice')} />
         : <Btn icon="chat-keyboard-text" label="Switch to text" onClick={() => onTypeChange && onTypeChange('text')} />}
-      {((type === 'text' && text.trim()) || (type === 'voice' && speech)) && <Btn icon="arrow-up" label="Send" type="primary" shape="circle" tip={false} onClick={type === 'text' ? send : () => onSend && onSend(speech)} />}
+      {((type === 'text' && text.trim()) || (type === 'voice' && speech)) && <Btn icon="arrow-up" label="Send" type="primary" shape="circle" onClick={type === 'text' ? send : () => onSend && onSend(speech)} />}
     </span>
   );
   const plus = <Btn icon="system-plus" label="Add attachment" onClick={onAttach} />;
@@ -356,7 +357,7 @@ function ChatPanel({ size, type = 'text', title = 'New chat', newChat, children,
         {speech ? <div className="ifs-chat-panel__speech">{speech}</div>
           : showEmpty ? <div className="ifs-chat-panel__empty">
             <span className="ifs-chat-panel__empty-title">What’s on the agenda today?</span>
-            {size === 'full' && prompts.length > 0 && <div className="ifs-chat-panel__chips">{prompts.map(p => <IFS.PromptButton key={p} size="l" onClick={() => onPrompt && onPrompt(p)}>{p}</IFS.PromptButton>)}</div>}
+            {size === 'full' && prompts.length > 0 && <div role="group" aria-label="Suggested questions" className="ifs-chat-panel__chips">{prompts.map(p => <IFS.PromptButton key={p} size="l" onClick={() => onPrompt && onPrompt(p)}>{p}</IFS.PromptButton>)}</div>}
           </div>
           : <div className="ifs-chat-panel__scroll" ref={scrollRef}>{children}</div>}
         {isDrop && <div className="ifs-chat-panel__drop"><IFS.Icon name="system-upload" size={24} />Drop files to add them to the chat</div>}
@@ -401,8 +402,8 @@ function FolderItem({ icon = 'chat-folder', iconVariant, children, count, active
       <input className="ifs-hrow__input" autoFocus value={draft} aria-label="Folder name" onChange={e => setDraft(e.target.value)}
         onKeyDown={e => { if (e.key === 'Enter' && draft.trim()) onRename && onRename(draft.trim()); if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; onCancelRename && onCancelRename(); } }} />
       <span className="ifs-hrow__actions">
-        <Btn icon="system-check" label="Save" size="s" tip={false} onClick={() => draft.trim() && onRename && onRename(draft.trim())} />
-        <Btn icon="system-close" label="Cancel" size="s" tip={false} onClick={onCancelRename} />
+        <Btn icon="system-check" label="Save" size="s" onClick={() => draft.trim() && onRename && onRename(draft.trim())} />
+        <Btn icon="system-close" label="Cancel" size="s" onClick={onCancelRename} />
       </span>
     </div>
   );
@@ -416,7 +417,7 @@ function FolderItem({ icon = 'chat-folder', iconVariant, children, count, active
         <span className="ifs-hrow__label">{children}</span>
         {count != null && <span className="ifs-hrow__rest"><IFS.Counter>{count}</IFS.Counter></span>}
       </button>
-      {onMore && !selectable && <span className="ifs-hrow__hover"><Btn icon="system-dots-horizont" label="More" size="s" tip={false} onClick={e => onMore(e)} /></span>}
+      {onMore && !selectable && <span className="ifs-hrow__hover"><Btn icon="system-dots-horizont" label="More" size="s" onClick={e => onMore(e)} /></span>}
     </div>
   );
 }
@@ -443,8 +444,8 @@ function ChatHistoryCard({ title, time, pinned, active, onClick, onMore, selecta
       <input className="ifs-hrow__input" autoFocus value={draft} aria-label="Chat title" onChange={e => setDraft(e.target.value)}
         onKeyDown={e => { if (e.key === 'Enter' && draft.trim()) onRename && onRename(draft.trim()); if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; onCancelRename && onCancelRename(); } }} />
       <span className="ifs-hrow__actions">
-        <Btn icon="system-check" label="Save" size="s" tip={false} onClick={() => draft.trim() && onRename && onRename(draft.trim())} />
-        <Btn icon="system-close" label="Cancel" size="s" tip={false} onClick={onCancelRename} />
+        <Btn icon="system-check" label="Save" size="s" onClick={() => draft.trim() && onRename && onRename(draft.trim())} />
+        <Btn icon="system-close" label="Cancel" size="s" onClick={onCancelRename} />
       </span>
     </div>
   );
@@ -457,7 +458,7 @@ function ChatHistoryCard({ title, time, pinned, active, onClick, onMore, selecta
         <span className="ifs-hrow__label">{title}</span>
         {time && <span className={IFS.cx('ifs-hrow__time', onMore && !selectable && 'ifs-hrow__rest')}>{time}</span>}
       </button>
-      {onMore && !selectable && <span className="ifs-hrow__hover"><Btn icon="system-dots-horizont" label="More" size="s" tip={false} onClick={e => onMore(e)} /></span>}
+      {onMore && !selectable && <span className="ifs-hrow__hover"><Btn icon="system-dots-horizont" label="More" size="s" onClick={e => onMore(e)} /></span>}
     </div>
   );
 }
@@ -487,7 +488,7 @@ function ChatReminderCard({ title, badge, due, active, onClick, onMore, state, c
         <span className="ifs-hrow__line"><span className="ifs-hrow__label">{title}</span></span>
         <span className="ifs-hrow__line">{badge && <IFS.Badge color="black" size="m">{badge}</IFS.Badge>}<span className="ifs-hrow__due">Due {due}</span></span>
       </button>
-      {onMore && <span className="ifs-hrow__hover"><Btn icon="system-dots-horizont" label="More" size="s" tip={false} onClick={onMore} /></span>}
+      {onMore && <span className="ifs-hrow__hover"><Btn icon="system-dots-horizont" label="More" size="s" onClick={onMore} /></span>}
     </div>
   );
 }
@@ -582,7 +583,7 @@ function ConfirmDeleteCard({ children, icon, onRemove, className, ...rest }) {
     <div className={IFS.cx('ifs-confirm-card', className)} {...rest}>
       {icon && <IFS.Icon name={icon} size={16} />}
       <span className="ifs-confirm-card__label">{children}</span>
-      {onRemove && <Btn icon="system-close" label={`Remove ${typeof children === 'string' ? children : ''} from selection`} size="s" tip={false} onClick={onRemove} />}
+      {onRemove && <Btn icon="system-close" label={`Remove ${typeof children === 'string' ? children : ''} from selection`} size="s" onClick={onRemove} />}
     </div>
   );
 }
@@ -599,7 +600,7 @@ function HistorySearch({ chats = [], query, defaultQuery = '', onQueryChange, on
       <div className="ifs-history-search__field">
         {/* 5-P1 (owner Dec 9): the kit Search; nothing to filter, so no filter button. Esc clears the text first, then closes. */}
         <IFS.Search autoFocus value={q} placeholder="Search chats" onChange={v => setQ(v)} style={{ flex: '1 1 auto', width: 'auto', minWidth: 0 }} />
-        <Btn icon="system-close" label="Close search" size="s" tip={false} onClick={onClose} />
+        <Btn icon="system-close" label="Close search" size="s" onClick={onClose} />
       </div>
       <div className="ifs-history-search__list">
         {hits.length === 0 && <IFS.EmptyState cause="no-results" heading={q.trim() ? `No results for “${q.trim()}”` : 'No chats yet'} body={q.trim() ? 'Try a different word or check the spelling.' : undefined} />}
@@ -935,7 +936,7 @@ function CooperHistory({ chats, defaultChats = [], onChatsChange, folders, defau
         {selecting === 'chats' && <IFS.Button type="secondary" iconLeft="chat-folder-move" disabled={!selected.length} disabledReason="Select chats to move" onClick={() => { setMoveTo(null); setModal({ kind: 'move', ids: selected }); }}>Move</IFS.Button>}
         <IFS.Button type="secondary" iconLeft="system-trash-delete" disabled={!selected.length} disabledReason={selecting === 'chats' ? 'Select chats to delete' : 'Select folders to delete'} onClick={() => setModal({ kind: selecting === 'chats' ? 'delete' : 'deleteFolders', ids: selected })}>Delete</IFS.Button>
       </div>
-      <div className="ifs-history__bar-count">Selected <IFS.Counter>{selected.length}</IFS.Counter><Btn icon="system-close" label="Cancel selection" size="s" tip={false} onClick={endSelect} /></div>
+      <div className="ifs-history__bar-count">Selected <IFS.Counter>{selected.length}</IFS.Counter><Btn icon="system-close" label="Cancel selection" size="s" onClick={endSelect} /></div>
     </div>
   );
   const folderTitle = { reminders: 'Reminders', recommendations: 'Recommendations', trash: 'Trash' }[open] || (fols.find(f => f.id === open) || {}).name;

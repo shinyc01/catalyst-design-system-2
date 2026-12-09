@@ -23,7 +23,7 @@ export default IFS_GALLERY;
     </React.Fragment>)}
     <Live>
       {['bottom', 'top', 'left', 'right'].map(t => <Tooltip key={t} color="grey" type={t} content={`type=${t}`} hotkey="⌘K"><Button>Hover {t}</Button></Tooltip>)}
-      <Tooltip content="Settings"><IconButton icon="system-settings" label="Settings" type="secondary" /></Tooltip>
+      <IconButton icon="system-settings" label="Settings" type="secondary" />
     </Live>
   </> });
 

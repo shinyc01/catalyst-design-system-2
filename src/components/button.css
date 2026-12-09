@@ -54,6 +54,9 @@
    40% pressed fill, one step less (--color-text-button-secondary-pressed). Disabled (below) wins; an open menu trigger keeps its rest label (below). */
 .ifs-button--secondary:is(:active,[data-state=pressed]){color:var(--color-text-button-secondary-pressed)}
 .ifs-button--tertiary:is(:active,[data-state=pressed]),.ifs-button--ghost:is(:active,[data-state=pressed]){color:var(--color-text-soft)}
+/* AC-7 (Figma refresh Dec 9; extends 1-B4): the Secondary, Tertiary and Ghost icon buttons' icons soften to --color-icon-soft while pressed.
+   Tool toggles (aria-pressed) keep their own colours; an open menu trigger keeps its rest icon (below). */
+:is(.ifs-icon-button--secondary,.ifs-icon-button--tertiary,.ifs-icon-button--ghost):is(:active,[data-state=pressed]):not([aria-pressed],:disabled,[aria-disabled=true]){color:var(--color-icon-soft)}
 
 /* 1-I1 (owner Dec 7, MO): a tool toggle that is on (state="pressed" + aria-pressed=true: map tools; one on at a time) shows a solid fill and
    no line: Dark core 750 with a black icon (9.37:1 or more), Light muted purple 400 with a white icon (5.42:1). Hover keeps it; pressed steps
@@ -63,6 +66,9 @@
 .ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]:hover{--fill:var(--color-background-toggle-on)}
 .ifs-icon-button--ghost[data-state=pressed][aria-pressed=true]:active{--fill:var(--color-background-toggle-on-pressed)}
 .ifs-icon-button--ghost{color:var(--color-icon-soft)}
+/* AC-6 (Figma refresh Dec 9): the ghost icon turns --color-icon on hover; soft at rest and while pressed (AC-7). Tool toggles (aria-pressed)
+   and icon toggles (.ifs-icon-toggle) keep their own colours. */
+.ifs-icon-button--ghost:is(:hover,[data-state=hover]):not(:active,[data-state=pressed],[aria-pressed],.ifs-icon-toggle,:disabled,[aria-disabled=true]){color:var(--color-icon)}
 /* Icon toggles that fill their icon when on (row pin, FollowButton; owner Dec 7): off is always shown (never hover-only) in its own soft colour,
    and never darkens on row hover, on focus or right after it is turned off; on = the filled icon (chat-pin-filled, bookmark-filled) in the
    ghost icon colour. They hover and press like any ghost icon button, on and off (1-B3 D). */
@@ -80,6 +86,8 @@
 :is(.ifs-button--secondary,.ifs-icon-button--secondary):is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]{--fill:var(--color-background-button-secondary-open)}
 :is(.ifs-button--primary,.ifs-icon-button--primary):is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]{--fill:var(--color-background-button-primary-open)}
 :is(.ifs-button--secondary,.ifs-button--tertiary,.ifs-button--ghost):is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]:not(:disabled,[aria-disabled=true]){color:var(--color-text)}
+:is(.ifs-icon-button--secondary,.ifs-icon-button--tertiary):is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]:not(:disabled,[aria-disabled=true]){color:var(--color-icon)}
+.ifs-icon-button--ghost:is([aria-haspopup=menu],[aria-haspopup=dialog])[aria-expanded=true]:not(:disabled,[aria-disabled=true]){color:var(--color-icon-soft)}
 /* The caret flips (1-S1 Flip, owner Dec 7): a menu trigger's caret turns to point up while the menu is open and back when it closes,
    200 ms standard ease; none with reduced motion. The SplitButton caret half, and a Button whose iconRight is a down caret (button.jsx marks it). */
 .ifs-button__caret,.ifs-split-button>.ifs-menu>.ifs-icon-button svg{transition:transform var(--motion-duration-200) var(--motion-ease-standard)}
@@ -140,8 +148,9 @@
 .ifs-button--cooper:is(:disabled,[aria-disabled=true],[aria-disabled=true]:hover,[aria-disabled=true]:active){background:var(--color-cooper-button-fill-disabled)}
 .ifs-icon-button:is(:disabled,[aria-disabled=true]){color:var(--color-icon-disabled)}
 
-/* Loading (S2): keeps its size, fill and label; the loader sits in the icon slot; not clickable, so no hover or press */
-.ifs-button--loading{pointer-events:none}
+/* Loading (S2): keeps its size, fill and label; the loader sits in the icon slot; not clickable, so no hover or press.
+   IconButton loading (AC-4): the loader in place of the icon, the same rule. */
+.ifs-button--loading,.ifs-icon-button--loading{pointer-events:none}
 
 /* Focus */
 .ifs-button:focus-visible,.ifs-button[data-state=focus],.ifs-icon-button:focus-visible,.ifs-icon-button[data-state=focus]{

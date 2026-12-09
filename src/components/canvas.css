@@ -32,6 +32,8 @@
 .ifs-node-actions__item:active .ifs-node-actions__icon{background:var(--color-state-pressed)}
 .ifs-node-actions__item:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-node-actions__line{display:block;height:var(--border-width-default);background:var(--color-border-soft)}
+/* AC-15 (Figma refresh Dec 9): NodeCard hoverActions: the menu beside the node, on its end side, level with its top */
+.ifs-node-card__menu{position:absolute;top:0;inset-inline-start:calc(100% + var(--space-100));z-index:3;cursor:default}
 
 /* ---------- add-node-button (2879:7311) ---------- */
 .ifs-add-node{display:flex;align-items:center;justify-content:center;gap:var(--space-100);width:12.5rem;height:var(--size-40);box-sizing:border-box;margin:0;border:0;
@@ -41,7 +43,7 @@
 .ifs-add-node:hover,.ifs-add-node[data-state=hover]{background:var(--color-state-hover) /* rule 7.1 */;outline-color:var(--color-border-strong);
   backdrop-filter:blur(var(--blur-glass-soft))}
 .ifs-add-node:active{background:var(--color-state-pressed)}
-.ifs-add-node:disabled{cursor:not-allowed;color:var(--color-icon-disabled);background:var(--color-background-neutral-soft-inverse);outline-color:var(--color-border)}
+.ifs-add-node:is(:disabled,[aria-disabled=true]){cursor:not-allowed;color:var(--color-icon-disabled);background:var(--color-background-neutral-soft-inverse);outline-color:var(--color-border)}
 .ifs-add-node:focus-visible{outline-style:solid;outline-color:transparent;box-shadow:var(--focus-ring)}
 /* Typing (Figma Pressed/Typing): the focus ring stays on while typing. */
 .ifs-add-node--typing{cursor:text;justify-content:flex-start;background:var(--color-background-neutral-soft-inverse);outline:0;

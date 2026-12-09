@@ -86,8 +86,8 @@ function CommentDrawerCard({ type = 'read', number, place, name, time, children,
           </span>
           <span className="ifs-cdcard__buttons">
             {menu && menu.length > 0 && <IFS.Menu more label="More actions" items={menu} open={menuOpen} onOpenChange={setMenuOpen} />}
-            {type !== 'resolved' && onResolve && <IFS.Tooltip content="Resolve"><IFS.IconButton type="ghost" size="s" icon="system-circle-check" label="Resolve"
-              onClick={e => { e.stopPropagation(); onResolve(e); }} /></IFS.Tooltip>}
+            {type !== 'resolved' && onResolve && <IFS.IconButton type="ghost" size="s" icon="system-circle-check" label="Resolve"
+              onClick={e => { e.stopPropagation(); onResolve(e); }} />}
           </span>
         </div>
         <div className="ifs-cdcard__comment">

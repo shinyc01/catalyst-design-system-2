@@ -91,6 +91,8 @@ function useSurfaceId(p) { return React.useMemo(() => `${p}-${++surfUid}`, []); 
 // beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
 // side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
 // host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
+// FB-6 (Figma refresh Dec 9): while shown, the anchored bubble adds its id to the anchor's aria-describedby (removed when it hides), except
+// when its text is the anchor's accessible name already; describe={false} turns this off (IconButton: the tooltip is its label).
 function Tooltip(props) {
   if (props.anchor !== undefined) return <TooltipAt {...props} />;
   return <TooltipWrap {...props} />;
@@ -99,7 +101,7 @@ function Tooltip(props) {
 function isTruncated(el) { return !!el && (el.scrollWidth > el.clientWidth + 1); }
 // listen={false}: only `active` shows it (a host that tracks hover itself); escape={false}: Esc is left to the host (a list that closes on Esc).
 function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arrow = 'left', when, active, listen = true, escape = true, className, beside, onBubbleHover,
-  delay = IFS.motionMs('--motion-duration-300', 300) }) {
+  describe = true, delay = IFS.motionMs('--motion-duration-300', 300) }) {
   const getEl = () => (typeof anchor === 'function' ? anchor() : anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor);
   const [hover, setHover] = React.useState(false);
   const [dismissed, setDismissed] = React.useState(false);
@@ -133,6 +135,19 @@ function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arr
   React.useEffect(() => { if (active) setDismissed(false); }, [active]);
   const el = getEl();
   const shown = (hover || !!active) && !dismissed && !!el && content != null && content !== '' && (!when || when(el));
+  // FB-6: describe the anchor while the bubble shows
+  React.useEffect(() => {
+    if (!shown || !describe || !el || !el.setAttribute) return undefined;
+    const name = (el.getAttribute('aria-label') || el.textContent || '').trim();
+    if (typeof content === 'string' && content.trim() === name) return undefined;
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    if (ids.includes(id)) return undefined;
+    el.setAttribute('aria-describedby', [...ids, id].join(' '));
+    return () => {
+      const now = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(x => x && x !== id);
+      if (now.length) el.setAttribute('aria-describedby', now.join(' ')); else el.removeAttribute('aria-describedby');
+    };
+  }, [shown, el, describe, content]);
   React.useEffect(() => {
     if (!shown || !escape) return undefined;
     // Esc dismisses it; when the focused control has an open list or popup, that Esc is also the control's (it closes the list too)
@@ -652,8 +667,9 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', si
 
 // One tab stop across a toolbar's buttons (SF-2): the same keys as ToolGroup (canvas.jsx), for a toolbar whose buttons come from a node
 // (actions), so it works on the DOM: the last focused button (else the first) keeps tabIndex 0, the rest -1; ← / → (RTL mirrored), Home / End.
+// orientation "vertical" (AC-13, MapToolbar): ↑ / ↓ instead. Shared as IFS.useToolbarKeys (MapToolbar, NodeHoverActions).
 const TOOLBAR_ITEMS = 'button:not([disabled]),a[href],input:not([disabled]),[role=button]:not([aria-disabled=true])';
-function useToolbarKeys(ref, active) {
+function useToolbarKeys(ref, active, { orientation = 'horizontal' } = {}) {
   const last = React.useRef(null);
   const items = () => (ref.current ? [...ref.current.querySelectorAll(TOOLBAR_ITEMS)] : []);
   React.useLayoutEffect(() => {
@@ -665,7 +681,7 @@ function useToolbarKeys(ref, active) {
   const onKeyDown = e => {
     const list = items(); const at = list.indexOf(document.activeElement); if (at < 0) return;
     const rtl = e.currentTarget.matches(':dir(rtl)');
-    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+    const step = (orientation === 'vertical' ? { ArrowDown: 1, ArrowUp: -1 } : { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 })[e.key];
     const next = step ? list[(at + step + list.length) % list.length] : e.key === 'Home' ? list[0] : e.key === 'End' ? list[list.length - 1] : null;
     if (!next) return;
     e.preventDefault();
@@ -717,5 +733,5 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
   );
 }
 
-Object.assign(IFS, { Tooltip, isTruncated, InlineNotification, Alert, Snackbar, toast: surfToast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
+Object.assign(IFS, { useToolbarKeys, Tooltip, isTruncated, InlineNotification, Alert, Snackbar, toast: surfToast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
 export { Tooltip, InlineNotification, Alert, Snackbar, surfToast as toast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };

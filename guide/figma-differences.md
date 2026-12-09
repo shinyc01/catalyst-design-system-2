@@ -143,6 +143,14 @@ The kit followed the Figma interaction specs (reports in `prototypes/phase1-prep
 | Modal and FloatingBar alternative action (5-A part, SF-U3, owner Dec 9) | Tertiary | Secondary, then one Primary (rule 14.2) | swap the button type |
 | Filter edge shadow (SO-20) | a shadow at a cut-off edge | `--color-shadow-elevation-1`, 2 down, 8 blur | bind to an effect style |
 
+## Figma refresh built in 2.0.12 (Dec 10)
+
+The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec9/`). Rows where the kit keeps its own value, or where Figma's text is a slip.
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Node action rows (AC-U3; `NodeHoverActions`) | the Accessibility line says "Each action is 32 high" | 24 high, as every Figma variant draws them; 24 meets WCAG 2.5.8 | fix the Accessibility line to 24 (the 32 is a slip) |
+
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 
 Where Figma has a raw, unbound number or colour and the kit uses the nearest token (these were `/* raw in Figma */` markers in the code until Nov 30). In the Figma pass, bind each to the kit's token, or leave it and keep the row.

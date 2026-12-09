@@ -293,8 +293,8 @@ function DocumentRow({ doc, editable = true, onOpen, onDownload, onRemove, onRet
     return (
       <IFS.FileCard name={doc.name} date={fmtDate(doc.date)} error className={cx('ifs-doc-row', className)} {...rest}
         actions={<>
-          {editable && <IFS.Tooltip content="Remove"><IFS.IconButton type="ghost" size="s" icon="system-trash-delete" label="Remove" onClick={call(onRemove)} /></IFS.Tooltip>}
-          <IFS.Tooltip content="Try again"><IFS.IconButton type="ghost" size="s" icon="arrow-refresh" label="Try again" onClick={call(onRetry)} /></IFS.Tooltip>
+          {editable && <IFS.IconButton type="ghost" size="s" icon="system-trash-delete" label="Remove" onClick={call(onRemove)} />}
+          <IFS.IconButton type="ghost" size="s" icon="arrow-refresh" label="Try again" onClick={call(onRetry)} />
         </>} />
     );
   }
@@ -306,7 +306,7 @@ function DocumentRow({ doc, editable = true, onOpen, onDownload, onRemove, onRet
         ? <IFS.Menu open={menuOpen} onOpenChange={setMenuOpen} label="More actions"
             items={[{ label: 'Download', icon: 'system-download', onClick: call(onDownload) }, { label: 'Remove', icon: 'system-trash-delete', destructive: true, onClick: call(onRemove) }]}
             trigger={<IFS.IconButton type="ghost" size="s" icon="system-dots-horizont" label="More actions" data-state={state === 'menu' ? 'pressed' : undefined} />} />
-        : <IFS.Tooltip content="Download"><IFS.IconButton type="ghost" size="s" icon="system-download" label="Download" onClick={call(onDownload)} /></IFS.Tooltip>} />
+        : <IFS.IconButton type="ghost" size="s" icon="system-download" label="Download" onClick={call(onDownload)} />} />
   );
 }
 
@@ -384,7 +384,7 @@ function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooperâ€
             aria-expanded={c.open} aria-haspopup="dialog" onClick={() => c.setOpen(!c.open)}>{docLabel(c.count)}</IFS.Button>
         )}
         {c.editable && <>
-          <IFS.Tooltip content="Upload documents"><IFS.IconButton type="tertiary" size="m" icon="system-upload" label="Upload documents" onClick={() => input.current && input.current.click()} /></IFS.Tooltip>
+          <IFS.IconButton type="tertiary" size="m" icon="system-upload" label="Upload documents" onClick={() => input.current && input.current.click()} />
           <input ref={input} className="ifs-docs-context__file" type="file" multiple tabIndex={-1} aria-hidden="true"
             accept={c.formats.map(f => `.${f}`).join(',')} onChange={e => { c.addFiles(e.target.files); e.target.value = ''; }} />
         </>}

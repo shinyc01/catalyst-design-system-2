@@ -146,9 +146,11 @@ function LoadingRegion({ loading, skeleton, delay = 300, minDuration = 300, labe
 // indicator (Show indicator), label (tooltip + accessible name, Figma tooltip "{label}" with a hotkey), hotkey (default IFS.cooperHotkey: Ctrl+. or
 // ⌘. by platform, Nov 25; Figma's "/" moved to search, rule 9.18), state hover|pressed|focus (gallery),
 // disabled, onClick. The FAB hides while Cooper chat is open (one entry point).
-function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey = IFS.cooperHotkey, tooltip = true, state, className, ...rest }) {
+// AC-10 (Figma refresh Dec 9): with `indicator` the accessible name adds ", new insight" (the dot alone is not read); the tooltip stays plain.
+// tooltipColor: "grey" on a black surface (FB-8; the bar's orb passes it).
+function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest }) {
   const btn = (
-    <button type="button" aria-label={label} data-state={state} aria-keyshortcuts={hotkey === IFS.cooperHotkey ? (hotkey.startsWith('⌘') ? 'Meta+Period' : 'Control+Period') : undefined}
+    <button type="button" aria-label={indicator ? `${label}, new insight` : label} data-state={state} aria-keyshortcuts={hotkey === IFS.cooperHotkey ? (hotkey.startsWith('⌘') ? 'Meta+Period' : 'Control+Period') : undefined}
       className={IFS.cx('ifs-fta', stroke && 'ifs-fta--stroke', className)} {...rest}>
       <span className="ifs-fta__orb">
         <IFS.Icon name="cooper-visual-icon" variant="sphere" size={32} className="ifs-fta__sphere" />
@@ -157,7 +159,7 @@ function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey =
       </span>
     </button>
   );
-  return tooltip && !rest.disabled ? <IFS.Tooltip content={label} hotkey={hotkey} type="bottom" arrow="right">{btn}</IFS.Tooltip> : btn;
+  return tooltip && !rest.disabled ? <IFS.Tooltip content={label} hotkey={hotkey} type="bottom" arrow="right" color={tooltipColor}>{btn}</IFS.Tooltip> : btn;
 }
 
 // Figma: prompt-button (67:2937) — quick Cooper prompt next to the FAB.
@@ -216,11 +218,11 @@ function BarAgent({ prompts = [], onPrompt, showPrompts = true, onCooper, cooper
   return (
     <div className="ifs-context-bar__agent">
       {showPrompts && prompts.length > 0 && (
-        <div className="ifs-context-bar__prompts ifs-context-bar__scroller">
+        <div role="group" aria-label="Suggested questions" className="ifs-context-bar__prompts ifs-context-bar__scroller">
           {prompts.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
         </div>
       )}
-      <FtaButton stroke={false} indicator={cooperIndicator} onClick={onCooper} />
+      <FtaButton stroke={false} indicator={cooperIndicator} tooltipColor="grey" onClick={onCooper} />
     </div>
   );
 }
@@ -267,7 +269,7 @@ function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = 
         </div>
         <div className="ifs-context-bar__buttons">
           {documents && <IFS.Button type="tertiary" iconLeft={documents.icon === undefined ? 'system-file' : documents.icon} onClick={documents.onClick}>{documents.label}</IFS.Button>}
-          {onUpload && <IFS.Tooltip content="Upload documents"><IFS.IconButton type="tertiary" size="m" icon="system-upload" label="Upload documents" onClick={onUpload} /></IFS.Tooltip>}
+          {onUpload && <IFS.IconButton type="tertiary" size="m" icon="system-upload" label="Upload documents" tooltipColor="grey" onClick={onUpload} />}
         </div>
       </div>
     );
@@ -304,7 +306,7 @@ function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defa
       </div>
       <span className="ifs-context-bar__divider" aria-hidden="true" />
       <div className="ifs-context-bar__tools">
-        {tools.map(t => <IFS.Tooltip key={t.icon} content={t.label}><IFS.IconButton size="s" icon={t.icon} label={t.label} onClick={t.onClick} /></IFS.Tooltip>)}
+        {tools.map(t => <IFS.IconButton key={t.icon} size="s" icon={t.icon} label={t.label} tooltipColor="grey" onClick={t.onClick} />)}
       </div>
     </div>
   );
@@ -325,7 +327,7 @@ function BottomSheet({ type = 'base', ...props }) {
 function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className }) {
   return (
     <div role="region" aria-label="Cooper" className={IFS.cx('ifs-cooper-corner', className)}>
-      {showPrompts && prompts.length > 0 && <div className="ifs-cooper-corner__prompts">
+      {showPrompts && prompts.length > 0 && <div role="group" aria-label="Suggested questions" className="ifs-cooper-corner__prompts">
         {prompts.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
       </div>}
       <FtaButton indicator={cooperIndicator} onClick={onCooper} />

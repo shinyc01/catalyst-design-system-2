@@ -470,7 +470,7 @@ function TableToolbar({ filter, search, onConfigure, configureLabel = 'Table con
       <div className="ifs-table-toolbar__stack">
         {filter && search}{actions}
         {onConfigure && <><span className="ifs-table-toolbar__divider" role="separator" aria-orientation="vertical" />
-          <IFS.Tooltip content={configureLabel}><IFS.IconButton icon="system-filter-settings" type="tertiary" size="s" label={configureLabel} onClick={onConfigure} /></IFS.Tooltip></>}
+          <IFS.IconButton icon="system-filter-settings" type="tertiary" size="s" label={configureLabel} onClick={onConfigure} /></>}
       </div>
     </div>
   );
@@ -754,11 +754,10 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
         {ranked && <span className="ifs-data-table__lead">
           {canDrag && <span className="ifs-data-table__handle ifs-data-table__hover" role="button" tabIndex={-1} aria-label={`Drag ${label}`} onPointerDown={e => startRowDrag(e, r)} onClick={e => e.stopPropagation()}>
             <IFS.Icon name="system-drag-and-drop" size={16} /></span>}
-          <IFS.Tooltip content={r.pinned ? 'Unpin' : 'Pin to top'} type="bottom">
-            {/* Row pin (owner Dec 7): an icon toggle like FollowButton: always shown (never hover-only); pinned = chat-pin-filled */}
-            <IFS.IconButton icon={r.pinned ? 'chat-pin-filled' : 'chat-pin'} type="ghost" size="s" label={r.pinned ? 'Unpin' : 'Pin'} aria-pressed={!!r.pinned}
-              className={ptCx('ifs-data-table__pin', 'ifs-icon-toggle', r.pinned && 'is-pinned')} onClick={e => { e.stopPropagation(); togglePin(r); }} />
-          </IFS.Tooltip>
+          {/* Row pin (owner Dec 7): an icon toggle like FollowButton: always shown (never hover-only); pinned = chat-pin-filled */}
+          <IFS.IconButton icon={r.pinned ? 'chat-pin-filled' : 'chat-pin'} type="ghost" size="s" label={r.pinned ? 'Unpin' : 'Pin'} aria-pressed={!!r.pinned}
+            tooltip={r.pinned ? 'Unpin' : 'Pin to top'}
+            className={ptCx('ifs-data-table__pin', 'ifs-icon-toggle', r.pinned && 'is-pinned')} onClick={e => { e.stopPropagation(); togglePin(r); }} />
         </span>}
         {r.icon && <IFS.Icon name={r.icon} size={16} className="ifs-data-table__icon" />}
         {isEdit ? (
@@ -792,8 +791,8 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const hasActions = !!(onPreview || rowActions || follow);
   if (hasActions) tableCols.push({ key: '__actions', title: '', width: follow && !onPreview && !rowActions ? 48 : 76, align: 'end', type: 'custom', render: r => (
     <span className="ifs-data-table__actions" onClick={e => e.stopPropagation()}>
-      {onPreview && <IFS.Tooltip content="Open preview"><IFS.IconButton icon={'eye-opened'} type="ghost" size="s" label="Open preview"
-        className={previewId === r[rowKey] ? undefined : 'ifs-data-table__hover'} data-state={previewId === r[rowKey] ? 'hover' : undefined} onClick={() => onPreview(r)} /></IFS.Tooltip>}
+      {onPreview && <IFS.IconButton icon={'eye-opened'} type="ghost" size="s" label="Open preview"
+        className={previewId === r[rowKey] ? undefined : 'ifs-data-table__hover'} data-state={previewId === r[rowKey] ? 'hover' : undefined} onClick={() => onPreview(r)} />}
       {rowActions && <span className="ifs-data-table__hover"><IFS.Menu more label="Row actions" items={rowActions(r, { rename: () => setEditing({ id: r[rowKey], value: String(ptText(r[(cols.find(x => x.name) || {}).key])), error: null }) })} /></span>}
       {follow && <FollowButton defaultFollowing={!!r.following} />}
     </span>) });

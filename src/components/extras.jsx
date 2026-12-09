@@ -138,29 +138,44 @@ function extrasMatchShortcut(e, s) {
 // onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery; an action's own `state`
 // hover|pressed|focus forces that look on its direction button — gallery),
 // autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.
+// AC-8 (Figma refresh Dec 9): a single-key shortcut (no Mod / Ctrl / Alt) runs only when IFS.shortcutAllowed(e) (not in a text field, shortcuts
+// on; rule 9.18). AC-9: focus goes back to where it was before the menu opened, on Esc and after an action, when focus was in the menu.
 function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest }) {
   if (actions.length > 4 && typeof console !== 'undefined') console.warn('[IFS] CircularMenu supports 2–4 actions; use a menu for more.');
   const list = actions.slice(0, 4);
   const [hot, setHot] = React.useState(null);
   const refs = React.useRef({});
-  const fire = a => { if (a.disabled) return; a.onSelect && a.onSelect(a); onSelect && onSelect(a); };
+  const rootRef = React.useRef(null);
+  const before = React.useRef(typeof document !== 'undefined' ? document.activeElement : null);
+  const giveBack = () => { const b = before.current; if (b && b.focus && document.contains(b) && !(rootRef.current && rootRef.current.contains(b))) b.focus({ preventScroll: true }); };
+  const fire = a => {
+    if (a.disabled) return;
+    const inMenu = !!rootRef.current && rootRef.current.contains(document.activeElement);
+    a.onSelect && a.onSelect(a); onSelect && onSelect(a);
+    if (inMenu) giveBack();
+  };
   React.useEffect(() => {
     if (autoFocus) { const first = list.find(a => !a.disabled); first && refs.current[first.direction] && refs.current[first.direction].focus(); }
   }, []);
   React.useEffect(() => {
     if (!list.some(a => a.shortcut)) return;
-    const onKey = e => { const a = list.find(x => extrasMatchShortcut(e, x.shortcut)); if (a && !a.disabled) { e.preventDefault(); fire(a); } };
+    const onKey = e => {
+      const a = list.find(x => extrasMatchShortcut(e, x.shortcut));
+      if (!a || a.disabled) return;
+      if (!/(^|\+)(mod|ctrl|control|cmd|meta|alt)\+/i.test(a.shortcut) && !IFS.shortcutAllowed(e)) return; // AC-8: single keys only outside text fields
+      e.preventDefault(); fire(a);
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   });
   const onKeyDown = e => {
-    if (e.key === 'Escape' && onClose) { e.preventDefault(); onClose(); return; }
+    if (e.key === 'Escape' && onClose) { e.preventDefault(); onClose(); giveBack(); return; }
     const dir = EXTRAS_KEY_DIR[e.key];
     if (dir && refs.current[dir] && !e.metaKey && !e.ctrlKey) { e.preventDefault(); refs.current[dir].focus(); }
   };
   const lit = hover || hot;
   return (
-    <div role="menu" aria-orientation="horizontal" className={IFS.cx('ifs-circular-menu', className)} style={style} onKeyDown={onKeyDown} {...rest}>
+    <div ref={rootRef} role="menu" aria-orientation="horizontal" className={IFS.cx('ifs-circular-menu', className)} style={style} onKeyDown={onKeyDown} {...rest}>
       <div className="ifs-circular-menu__hub" aria-hidden="true" style={{ '--dir': `${EXTRAS_DIR_DEG[lit] || 0}deg` }}>
         <span className={IFS.cx('ifs-circular-menu__glow', lit && 'is-on')} />
         <span className={IFS.cx('ifs-circular-menu__rim', lit && 'is-on')} />

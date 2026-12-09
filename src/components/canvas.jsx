@@ -51,33 +51,45 @@ function ValueMapButton({ type = 'shape', selected, defaultSelected, onSelect, o
 // MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 // (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 // MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-// MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
-function MapToolButton({ icon, label, active, className, ...rest }) {
+// MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+// expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+// MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+// every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+// MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+// limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+// "Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
+function MapToolButton({ icon, label, active, haspopup, expanded, className, ...rest }) {
   return <IFS.IconButton size="m" icon={icon} label={label} state={active ? 'pressed' : undefined} aria-pressed={active == null ? undefined : !!active}
+    aria-haspopup={haspopup} aria-expanded={haspopup ? !!expanded : undefined}
     className={IFS.cx('ifs-map-tool', className)} {...rest} />;
 }
 function MapToolDivider() { return <span className="ifs-map-cluster__divider" role="separator" />; }
 function MapToolCluster({ children, label, className, ...rest }) {
   return <div role="group" aria-label={label} className={IFS.cx('ifs-map-cluster', className)} {...rest}>{children}</div>;
 }
-function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction, className, ...rest }) {
+const MAP_ZOOM_REASON = { in: 'Zoomed in all the way', out: 'Zoomed out all the way' };
+function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction, zoomInDisabled, zoomOutDisabled, openPanel = null, className, onKeyDown, onFocus, ...rest }) {
   const [t, setT] = useCanvasValue(tool, defaultTool, onToolChange);
+  const ref = React.useRef(null);
+  const keys = IFS.useToolbarKeys(ref, true, { orientation: 'vertical' });
   const act = id => () => onAction && onAction(id);
   const pick = id => () => setT(t === id ? null : id);
+  const zoomOff = (v, dir) => (v ? { disabled: true, disabledReason: typeof v === 'string' ? v : MAP_ZOOM_REASON[dir] } : {});
   return (
-    <div role="toolbar" aria-orientation="vertical" aria-label="Map tools" className={IFS.cx('ifs-map-toolbar', className)} {...rest}>
+    <div ref={ref} role="toolbar" aria-orientation="vertical" aria-label="Map tools" className={IFS.cx('ifs-map-toolbar', className)}
+      onKeyDown={e => { keys.onKeyDown(e); onKeyDown && onKeyDown(e); }} onFocus={e => { keys.onFocus(e); onFocus && onFocus(e); }} {...rest}>
       {children || <>
         <MapToolCluster label="Zoom">
-          <MapToolButton icon="system-plus" label="Zoom in" onClick={act('zoom-in')} />
+          <MapToolButton icon="system-plus" label="Zoom in" onClick={act('zoom-in')} {...zoomOff(zoomInDisabled, 'in')} />
           <MapToolDivider />
-          <MapToolButton icon="system-minus" label="Zoom out" onClick={act('zoom-out')} />
+          <MapToolButton icon="system-minus" label="Zoom out" onClick={act('zoom-out')} {...zoomOff(zoomOutDisabled, 'out')} />
         </MapToolCluster>
         <MapToolCluster label="Selection and layers">
           <MapToolButton icon="map-tool-bar-lasso" label="Lasso select" active={t === 'lasso'} onClick={pick('lasso')} />
           <MapToolButton icon="map-tool-bar-select-area" label="Select area" active={t === 'area'} onClick={pick('area')} />
           <MapToolDivider />
-          <MapToolButton icon="map-layers" label="Layers" onClick={act('layers')} />
-          <MapToolButton icon="map-settings-tool" label="Map settings" onClick={act('settings')} />
+          <MapToolButton icon="map-layers" label="Layers" haspopup="dialog" expanded={openPanel === 'layers'} onClick={act('layers')} />
+          <MapToolButton icon="map-settings-tool" label="Map settings" haspopup="dialog" expanded={openPanel === 'settings'} onClick={act('settings')} />
         </MapToolCluster>
       </>}
     </div>
@@ -132,17 +144,23 @@ function ToolGroup({ items = [], mode = 'actions', value, defaultValue = null, o
 // Contextual menu shown on hover over a framework node; the action depends on the node
 // (collapsed → Expand, expanded → Collapse). Acts on that node only — not for global toolbar actions.
 // Props: type expand|collapse|isolate-path|submodel (Figma Type; Submodel = Isolate path + Open formula),
-// actions = [{ id, icon, label }] to override the preset, onAction(id).
+// actions = [{ id, icon, label }] to override the preset, onAction(id), label (the menu's accessible name, default "Node actions").
+// Keyboard (AC-16, Figma refresh Dec 9; rule 9.7 menu pattern): one tab stop; ↑ / ↓ move between the actions, Home / End jump to the
+// first / last, Enter or Space runs one. Shown from NodeCard `hoverActions` (AC-15); onEscape is called on Esc.
 const NODE_ACTIONS = {
   expand: [{ id: 'expand', icon: 'ecosystem', label: 'Expand' }],
   collapse: [{ id: 'collapse', icon: 'node', label: 'Collapse' }],
   'isolate-path': [{ id: 'isolate-path', icon: 'isolate-path', label: 'Isolate path' }],
   submodel: [{ id: 'isolate-path', icon: 'isolate-path', label: 'Isolate path' }, { id: 'open-formula', icon: 'formula', label: 'Open formula' }],
 };
-function NodeHoverActions({ type = 'expand', actions, onAction, className, ...rest }) {
+function NodeHoverActions({ type = 'expand', actions, onAction, onEscape, label = 'Node actions', className, onKeyDown, onFocus, ...rest }) {
   const list = actions || NODE_ACTIONS[type] || [];
+  const ref = React.useRef(null);
+  const keys = IFS.useToolbarKeys(ref, true, { orientation: 'vertical' });
   return (
-    <div role="menu" className={IFS.cx('ifs-node-actions', className)} {...rest}>
+    <div ref={ref} role="menu" aria-label={label} className={IFS.cx('ifs-node-actions', className)}
+      onKeyDown={e => { if (e.key === 'Escape' && onEscape) { e.preventDefault(); e.stopPropagation(); onEscape(e); return; } keys.onKeyDown(e); onKeyDown && onKeyDown(e); }}
+      onFocus={e => { keys.onFocus(e); onFocus && onFocus(e); }} {...rest}>
       {list.map((a, i) => <React.Fragment key={a.id || i}>
         {i > 0 && <span className="ifs-node-actions__line" role="separator" />}
         <button type="button" role="menuitem" className="ifs-node-actions__item" onClick={e => { if (a.onClick) a.onClick(e); if (onAction) onAction(a.id, e); }}>
@@ -158,17 +176,23 @@ function NodeHoverActions({ type = 'expand', actions, onAction, className, ...re
 // Figma: add-node-button (2879:7311)
 // Creates a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.
 // Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.
-// Props: onAdd(name), onCancel, placeholder (none by default; an example name only, rule 8.46), disabled, editing / defaultEditing / onEditingChange,
-// state hover|pressed|typing (forced, gallery), label (accessible name, default "Add node").
-function AddNodeButton({ onAdd, onCancel, placeholder, disabled, editing, defaultEditing = false, onEditingChange,
+// Props: onAdd(name), onCancel, placeholder (none by default; an example name only, rule 8.46), disabled, disabledReason (AC-18, rule 9.10:
+// with `disabled` it stays focusable, aria-disabled, the tooltip says why and the reason is its description), editing / defaultEditing /
+// onEditingChange, state hover|pressed|typing (forced, gallery), label (accessible name, default "Add node").
+// AC-17 (Figma refresh Dec 9): after confirm or cancel, focus goes back to the Add node button when it was in the field.
+function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason, editing, defaultEditing = false, onEditingChange,
   state, label = 'Add node', defaultValue = '', className, ...rest }) {
   const forcedTyping = state === 'pressed' || state === 'typing';
   const [open, setOpen] = useCanvasValue(editing, defaultEditing || forcedTyping, onEditingChange);
   const [text, setText] = React.useState(state === 'typing' && !defaultValue ? 'node name' : defaultValue);
-  const input = React.useRef(null);
+  const input = React.useRef(null), btn = React.useRef(null), back = React.useRef(false);
+  const rid = 'ifs-dr-' + React.useId().replace(/:/g, '');
   React.useEffect(() => { if (open && !state && input.current) input.current.focus(); }, [open, state]);
-  const close = () => { setOpen(false); setText(''); if (onCancel) onCancel(); };
-  const confirm = () => { const v = text.trim(); if (!v) return; if (onAdd) onAdd(v); setOpen(false); setText(''); };
+  React.useEffect(() => { if (!open && back.current) { back.current = false; btn.current && btn.current.focus(); } }, [open]);
+  const wasIn = () => { const box = input.current && input.current.parentElement; back.current = !!box && box.contains(document.activeElement); };
+  const close = () => { wasIn(); setOpen(false); setText(''); if (onCancel) onCancel(); };
+  const confirm = () => { const v = text.trim(); if (!v) return; wasIn(); if (onAdd) onAdd(v); setOpen(false); setText(''); };
+  const soft = disabled && disabledReason;
   if (open && !disabled) return (
     <div className={IFS.cx('ifs-add-node', 'ifs-add-node--typing', className)} {...rest}>
       <input ref={input} className="ifs-add-node__input" value={text} placeholder={placeholder} aria-label={label}
@@ -181,10 +205,15 @@ function AddNodeButton({ onAdd, onCancel, placeholder, disabled, editing, defaul
     </div>
   );
   return (
-    <button type="button" aria-label={label} disabled={disabled} data-state={state}
-      className={IFS.cx('ifs-add-node', className)} onClick={() => setOpen(true)} {...rest}>
-      <IFS.Icon name="system-plus" size={16} />
-    </button>
+    <>
+      <button ref={btn} type="button" aria-label={label} disabled={soft ? undefined : disabled} aria-disabled={soft ? true : undefined} data-state={state}
+        className={IFS.cx('ifs-add-node', className)} onClick={soft ? e => e.preventDefault() : () => setOpen(true)} {...rest}
+        aria-describedby={soft ? rid : rest['aria-describedby']}>
+        <IFS.Icon name="system-plus" size={16} />
+        {soft && <span id={rid} hidden>{disabledReason}</span>}
+      </button>
+      {soft && IFS.Tooltip && <IFS.Tooltip anchor={btn} content={disabledReason} type="bottom" arrow="center" describe={false} />}
+    </>
   );
 }
 
@@ -200,13 +229,20 @@ function AddNodeButton({ onAdd, onCancel, placeholder, disabled, editing, defaul
 //   checkbox + checked/defaultChecked/onCheckedChange (Figma Checkbox), editing + onRename(title)/onCancelEdit (Figma Edit),
 //   cooper (Cooper ring), outOfFocus (dimmed), disabled, loading (= Skeleton).
 //   state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery).
+//   hoverActions (AC-15, Figma refresh Dec 9): the node's action menu (NodeHoverActions) beside the card: a type ("expand", "collapse",
+//   "isolate-path", "submodel") or NodeHoverActions props ({ type, actions, onAction }). It shows while the pointer is on the node or the
+//   menu and while focus is inside the card, stays through a short grace (--motion-duration-100, rule 14.11) so the pointer can cross the
+//   gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.
 const NODE_SOLID = ['strategic-objective', 'value-model', 'enterprise-goal', 'value-framework', 'measure'];
 function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user,
   selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange,
   editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd,
-  onOpen, onDelete, onClick, className, style, ...rest }) {
+  onOpen, onDelete, onClick, hoverActions, className, style, ...rest }) {
   const [sel, setSel] = useCanvasValue(selected, defaultSelected, onSelectedChange);
   const [dragging, setDragging] = React.useState(false);
+  const [menuHover, setMenuHover] = React.useState(false), [menuFocus, setMenuFocus] = React.useState(false), [menuOff, setMenuOff] = React.useState(false);
+  const menuTimer = React.useRef(), mainRef = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(menuTimer.current), []);
   const [draft, setDraft] = React.useState(title);
   React.useEffect(() => { setDraft(title); }, [title, editing]);
   if (type === 'skeleton' || loading || state === 'loading') return <div role="img" aria-busy="true" aria-label="Loading node" className={IFS.cx('ifs-node-card', 'ifs-node-card--skeleton', 'ifs-sk', className)} style={style} />;
@@ -223,6 +259,14 @@ function NodeCard({ type = 'strategic-objective', state, title = '{card-title}',
   const ring = isCooper ? 'cooper' : isSel ? 'select' : st === 'focus' ? 'focus' : null;
   const forcedHover = st === 'hover' || st === 'drag' || st === 'cooper-drag';
   const actions = stackIcons && !isEdit && !isDis;
+  const menuOpen = !!hoverActions && !isEdit && !isDis && !menuOff && (menuHover || menuFocus);
+  const menuProps = typeof hoverActions === 'string' ? { type: hoverActions } : hoverActions || {};
+  const hoverOn = hoverActions ? {
+    onMouseEnter: e => { clearTimeout(menuTimer.current); setMenuOff(false); setMenuHover(true); rest.onMouseEnter && rest.onMouseEnter(e); },
+    onMouseLeave: e => { clearTimeout(menuTimer.current); menuTimer.current = setTimeout(() => setMenuHover(false), IFS.motionMs('--motion-duration-100', 100)); rest.onMouseLeave && rest.onMouseLeave(e); },
+    onFocus: e => { if (!e.currentTarget.contains(e.relatedTarget)) setMenuOff(false); setMenuFocus(true); rest.onFocus && rest.onFocus(e); },
+    onBlur: e => { if (!e.currentTarget.contains(e.relatedTarget)) setMenuFocus(false); rest.onBlur && rest.onBlur(e); },
+  } : {};
 
   const body = type === 'user' ? (
     <div className="ifs-node-card__text">
@@ -258,8 +302,8 @@ function NodeCard({ type = 'strategic-objective', state, title = '{card-title}',
       className={IFS.cx('ifs-node-card', `ifs-node-card--${type}`, solid && 'ifs-node-card--solid',
         ring && `ifs-node-card--ring-${ring}`, isDrag && 'ifs-node-card--drag', isDis && 'ifs-node-card--disabled',
         isOut && 'ifs-node-card--out', isCheck && 'ifs-node-card--checkbox', isEdit && 'ifs-node-card--edit', className)}
-      style={style} {...rest}>
-      {!isEdit && <button type="button" className="ifs-node-card__main" aria-pressed={!!isSel} disabled={isDis || undefined}
+      style={style} {...rest} {...hoverOn}>
+      {!isEdit && <button ref={mainRef} type="button" className="ifs-node-card__main" aria-pressed={!!isSel} disabled={isDis || undefined}
         aria-label={type === 'user' ? (user && user.name) || title : title}
         onClick={e => { if (isDis || isEdit) return; if (onClick) onClick(e); setSel(!sel, e); }} />}
       {isCheck && <span onClick={e => e.stopPropagation()} className="ifs-node-card__check">
@@ -276,6 +320,8 @@ function NodeCard({ type = 'strategic-objective', state, title = '{card-title}',
         {type === 'document' && <IFS.IconButton icon="system-trash-delete" type="ghost" size="s" label="Delete" onClick={e => { e.stopPropagation(); if (onDelete) onDelete(e); }} />}
       </span>}
       {actions && <span className="ifs-node-card__side ifs-node-card__hover ifs-node-card__grip" aria-hidden="true"><IFS.Icon name="system-drag-and-drop" size={16} /></span>}
+      {menuOpen && <NodeHoverActions {...menuProps} className={IFS.cx('ifs-node-card__menu', menuProps.className)}
+        onEscape={() => { setMenuOff(true); mainRef.current && mainRef.current.focus(); }} />}
     </div>
   );
 }
