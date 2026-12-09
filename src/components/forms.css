@@ -100,12 +100,11 @@
 
 /* ---------- Search ---------- */
 .ifs-search{
-  --border:var(--color-border-input);--ring:0 0 0 0 transparent;
-  display:flex;align-items:center;box-sizing:border-box;width:15.5rem;height:var(--size-control-m) /* 36 / 32 / 28 */;
+  --ring:0 0 0 0 transparent;
+  display:flex;align-items:center;box-sizing:border-box;width:22.5rem /* SR-6 (Dec 9): 360 in a toolbar; 248 in the map bar; full width inside a container */;height:var(--size-control-m) /* 36 / 32 / 28 */;
   gap:var(--space-100);padding:var(--space-200);border-radius:var(--radius-control);
-  box-shadow:var(--ring),inset 0 0 0 var(--border-width-default) var(--border) /* INSIDE stroke */;
   color:var(--color-icon-soft);cursor:text;transition:none;
-}
+} /* the boundary (SR-8: a full inside edge in the --line colours, no fill) is in the field line block below */
 .ifs-search--has-action{padding-inline-end:var(--space-100)}
 .ifs-search__input{
   flex:1;min-width:0;margin:0;padding:0;border:0;outline:none;background:none;
@@ -115,10 +114,10 @@
 .ifs-search__input::placeholder{color:var(--color-text-placeholder);opacity:1}
 .ifs-search__input::-webkit-search-cancel-button{display:none}
 .ifs-search .ifs-search__clear{color:var(--color-icon-softer)}
-.ifs-search:hover,.ifs-search[data-state=hover],.ifs-search--filled{--border:var(--color-border-input-hover)}
+.ifs-search[data-state=hover]{--line:var(--color-border-input-strong-hover)} /* gallery hover (SR-8) */
 .ifs-search:hover .ifs-search__input::placeholder,.ifs-search[data-state=hover] .ifs-search__input::placeholder{color:var(--color-text-soft)}
-.ifs-search:focus-within,.ifs-search[data-state=focus]{--border:var(--color-border-input);--ring:var(--focus-ring)}
-.ifs-search--disabled,.ifs-search--disabled:hover{--border:var(--color-border-input-disabled);color:var(--color-icon-disabled);cursor:not-allowed}
+.ifs-search:focus-within,.ifs-search[data-state=focus]{--ring:var(--focus-ring)}
+.ifs-search--disabled,.ifs-search--disabled:hover{color:var(--color-icon-disabled);cursor:not-allowed}
 .ifs-search--disabled .ifs-search__input,.ifs-search--disabled .ifs-search__input::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
 /* 2-E (owner Dec 8): the scope filter at the start of the field is the kit's removable Chip (selected), after the search icon */
 .ifs-search__scope{margin-inline-end:var(--space-50)}
@@ -233,8 +232,9 @@
 
 /* G2 fields, C3 (Nov 25; solid core 450 since Dec 3, was white 30): fields keep their rounded corners and fill; a straight 1 px line runs the full bottom edge as a
    background layer, clipped by the corners (no curl); hover core 550; active core 600 (Dec 3, solid, rule 1.4); no outline at rest (focus = the ring); in the error state the line is
-   removed and the danger outline alone marks the field. Field, Select (M–XL; the quiet variant has no line), Combobox, MultiSelect, DatePicker, Search, RangeField,
-   RoleSelect, SmartSearch. The Cooper message input keeps its --color-border-strong outline. Check Safari and Firefox before release. */
+   removed and the danger outline alone marks the field. Field, Select (M–XL; the quiet variant has no line), Combobox, MultiSelect, DatePicker, RangeField,
+   RoleSelect. Search and SmartSearch (SR-8, owner Dec 9) read the same --line colours but draw them as a full 1 px inside edge with no fill and
+   no bottom line (after this block). The Cooper message input keeps its --color-border-strong outline. Check Safari and Firefox before release. */
 :is(.ifs-field__control,.ifs-select__field,.ifs-search,.ifs-range-field,.ifs-select--xl .ifs-select__trigger,.ifs-role-select__trigger,.ifs-smart-search__field){
   --line:var(--color-border-input-strong);
   box-shadow:var(--ring,0 0 0 0 transparent);background-image:linear-gradient(var(--line),var(--line));background-repeat:no-repeat;
@@ -248,7 +248,8 @@
 .ifs-select__trigger:is(:focus-within,.is-open,[data-state=open],[data-state=focus]) .ifs-select__field,
 .ifs-select--xl .ifs-select__trigger:is(:focus-within,.is-open,[data-state=open],[data-state=focus]),
 .ifs-role-select__trigger:is(:focus-within,.is-open){--line:var(--color-border-input-focus)}
-:is(.ifs-search,.ifs-smart-search__field){background-color:var(--color-background-input)} /* a field fill under the line, as Field and Select */
+:is(.ifs-search,.ifs-smart-search .ifs-smart-search__field){background-color:transparent;background-image:none;
+  box-shadow:var(--ring,0 0 0 0 transparent),inset 0 0 0 var(--border-width-default) var(--line)} /* SR-8 (owner Dec 9): Search and SmartSearch draw a full 1 px inside edge in the --line colours (rest strong, hover strong-hover, active focus, disabled input-disabled), no fill, no bottom line; the ring sits on top (rule 7.3) */
 .ifs-select--xl .ifs-select__trigger .ifs-select__field{background-image:none} /* XL: the line is on the outer trigger */
 /* disabled: the line stays, at 5% (decided Nov 25) */
 :is(.ifs-field--disabled .ifs-field__control,.ifs-select__trigger.is-disabled .ifs-select__field,.ifs-select--xl .ifs-select__trigger.is-disabled,.ifs-search--disabled,.ifs-smart-search--disabled .ifs-smart-search__field){--line:var(--color-border-input-disabled)}

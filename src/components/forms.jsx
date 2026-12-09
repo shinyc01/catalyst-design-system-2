@@ -369,14 +369,16 @@ function NumberField({ value, defaultValue = null, onChange, format = 'number', 
 
 // Figma: search-regular-organism (153:63462)
 // Props: placeholder (default "Search"; screens name what it searches, "Search investments", rule 8.46), value / defaultValue / onChange(value, event), onSearch(value) on Enter,
-// filter (Figma Filter boolean → filter icon button; onFilter called on click), disabled, state hover|focus (gallery only).
-// scope + onScopeRemove (2-E, owner Dec 8): a type / scope filter at the start of the field (global search: only "Assets"), drawn as the
-// kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
+// filter (Figma Filter boolean → the kit FilterButton, Tertiary S with a 16 icon, SR-1 / SR-9 Dec 9; onFilter called on click), filtersApplied
+// (SR-1 / SR-4: the dot while any filter is on; applied filters live behind the button, never as chips), disabled, state hover|focus (gallery only).
+// Width (SR-6, Dec 9): 360 by default (a page or table toolbar), 248 in the map bar, full width inside a panel, drawer, popover or column filter.
+// scope + onScopeRemove (2-E, owner Dec 8; SR-4 Dec 9: Global Search only): the Global Search type pill at the start of the field (only "Assets"),
+// drawn as the kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
 // A clear (×) button appears once there is text; Escape also clears.
 // resultCount (2.0.11, IF-9; Figma "the number of results is announced", 4.1.3, rule 9.19): the screen passes the number of results for the
 // current text, and the field announces it politely once typing pauses ("12 results"; 0 = No results for “text”); resultLabel(count, text)
 // words it ("12 investments found").
-function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, className, style, ...rest }) {
+function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, className, style, ...rest }) {
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
   React.useEffect(() => {
     if (resultCount == null || val == null || val === '') return undefined;
@@ -394,7 +396,7 @@ function Search({ placeholder = 'Search', value, defaultValue = '', onChange, on
     <div data-state={state} style={style}
       className={IFS.cx('ifs-search', filled && 'ifs-search--filled', (filled || filter) && 'ifs-search--has-action', scoped && 'ifs-search--scoped', disabled && 'ifs-search--disabled', className)}
       onMouseDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); ref.current && ref.current.focus(); } }}>
-      <IFS.Icon name="system-search" size={12} />
+      <IFS.Icon name="system-search" size={16} /* SR-7 (Dec 9): 16, as the kit's other control icons */ />
       {scoped && <IFS.Chip kind="input" className="ifs-search__scope" disabled={disabled} onRemove={removeScope}
         aria-label={typeof scope === 'string' ? `${scope} filter, press Delete to remove` : undefined}>{scope}</IFS.Chip>}
       <input ref={ref} type="search" role="searchbox" className="ifs-search__input" placeholder={placeholder} value={val} disabled={disabled}
@@ -408,7 +410,7 @@ function Search({ placeholder = 'Search', value, defaultValue = '', onChange, on
         {...rest} />
       {filled && !disabled && <IFS.IconButton icon="system-close" label="Clear search" type="ghost" size="s" className="ifs-search__clear"
         onClick={e => { setVal('', e); ref.current && ref.current.focus(); }} />}
-      {filter && <IFS.IconButton icon="system-filter" label="Filter" type="ghost" size="s" disabled={disabled} onClick={onFilter} />}
+      {filter && <IFS.FilterButton hasNew={!!filtersApplied} disabled={disabled} onClick={onFilter} />}
     </div>
   );
 }

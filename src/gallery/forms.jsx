@@ -102,8 +102,9 @@ export default IFS_GALLERY;
     <Row label="filled"><Search defaultValue="Strategy" /></Row>
     <Row label="overflow"><Search defaultValue="pricing model impacts different companies" /></Row>
     <Row label="disabled"><Search disabled /></Row>
-    <Row label="filter"><Search filter /></Row>
-    <Row label="scope filter (2-E, Dec 8)"><Search scope="Assets" placeholder="Search assets" onScopeRemove={() => {}} style={{ width: 320 }} /></Row>
+    <Row label="filter (the kit FilterButton, SR-1)"><Search filter /></Row>
+    <Row label="filters applied (the dot, SR-4)"><Search filter filtersApplied /></Row>
+    <Row label="scope: the Global Search type pill (2-E, Dec 8; Global Search only, SR-4)"><Search scope="Assets" placeholder="Search assets" onScopeRemove={() => {}} style={{ width: 320 }} /></Row>
   </> });
 
   const cbStates = [undefined, 'hover', 'pressed', 'focus'];

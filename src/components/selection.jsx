@@ -598,7 +598,7 @@ function SegmentedControl({ options = [], value, defaultValue, onChange, size = 
 // system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
 // kind (C-3, owner Dec 8: chips that behave differently are told apart):
 //   selection (default): a filter value that toggles on and off (aria-pressed);
-//   input: a value someone chose (the Search scope chip, an applied filter): the selected fill plus the ✕ (Figma removable chip); it never
+//   input: a value someone chose (the Global Search type pill, Search scope; applied filters never show as chips, SR-4): the selected fill plus the ✕ (Figma removable chip); it never
 //     toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);
 //   suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once"): no on state, no aria-pressed, no ✕; it only calls onClick.
 // A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.
@@ -633,11 +633,12 @@ function Chip({ children, kind: kindProp = 'selection', selected, defaultSelecte
 }
 
 // ---------- ChipRow ----------
-// A row of filter chips that stays on one line (3-B, owner Dec 8): the chips that fit show; the rest go behind a "+N" chip that opens a compact
-// Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them, each still removable (not a tooltip: a tooltip cannot hold buttons,
+// A row of quick-filter chips that stays on one line (3-B, owner Dec 8): the chips that fit show; the rest go behind a "+N" chip that opens a compact
+// Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them, each still usable (not a tooltip: a tooltip cannot hold buttons,
 // WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is never clipped. Tables filter with their column filters by default; a chip
-// filter row is only for a special table (or a map) that needs filters beyond its columns (rule 14.5).
-// Props: children (Chip elements, usually removable, each with a key), label (accessible name of the group, default "Filters"),
+// filter row is only for a special table (or a map) that needs filters beyond its columns (rule 14.5). Never a row of applied filters: those live
+// behind the filter button, which shows the dot (SR-4, owner Dec 9).
+// Props: children (Chip elements, each with a key), label (accessible name of the group, default "Filters"),
 // moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
 function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest }) {
   const chips = React.Children.toArray(children).filter(Boolean);

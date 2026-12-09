@@ -130,13 +130,12 @@ export default IFS_GALLERY;
   </> });
 
   const FILTERS = ['North region', 'FY27', 'Over $1M', 'Shaping', 'Under review', 'Grid reliability', 'Owner: Jordan Park', 'Has risk'];
-  IFS_GALLERY.push({ name: 'ChipRow', figma: 'none (kit-only: filter chips on one line, the rest behind "+N", 3-B, owner Dec 8)', render: () => {
-    const [chips, setChips] = React.useState(FILTERS);
+  IFS_GALLERY.push({ name: 'ChipRow', figma: 'none (kit-only: quick-filter chips on one line, the rest behind "+N", 3-B, owner Dec 8; never applied filters, SR-4 Dec 9)', render: () => {
+    const [on, setOn] = React.useState([]);
     return <>
-      <Row label="one line · +N opens the compact popover (each chip still removable) · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
+      <Row label="one line · +N opens the compact popover · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
         <div style={{ width: 480, display: 'flex', alignItems: 'center', gap: 'var(--space-200)' }}>
-          <ChipRow label="Map filters" style={{ flex: 1 }}>{chips.map(n => <Chip key={n} kind="input" onRemove={() => setChips(chips.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
-          <IFS.Button type="ghost" size="s" onClick={() => setChips(FILTERS)}>Reset</IFS.Button>
+          <ChipRow label="Map filters" style={{ flex: 1 }}>{FILTERS.map(n => <Chip key={n} selected={on.includes(n)} onChange={() => setOn(on.includes(n) ? on.filter(x => x !== n) : [...on, n])}>{n}</Chip>)}</ChipRow>
         </div>
       </Row>
     </>;

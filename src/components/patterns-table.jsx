@@ -28,13 +28,6 @@ function usePtDismiss(ref, open, close, ignore) {
   }, [open, close]);
 }
 
-// Keyboard-vs-pointer modality: the smart search shows the focus ring only for keyboard focus (Figma State=Focus),
-// and the typing border for a click (Figma State=Pressed).
-let ptKeyboard = false;
-if (typeof document !== 'undefined') {
-  document.addEventListener('keydown', e => { if (e.key === 'Tab') ptKeyboard = true; }, true);
-  document.addEventListener('pointerdown', () => { ptKeyboard = false; }, true);
-}
 
 
 // ───────────────────────────── search-card ─────────────────────────────
@@ -83,9 +76,11 @@ function SearchModal({ title = 'Suggested questions', items = [], activeIndex = 
 // Figma: smart-search-organism (2145:3758) — the Cooper search bar (Figma placeholder "Ask anything…"; the kit default is "Search", rule 8.46) (shown in older screens as "ai smart search").
 // Props: type text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens),
 // placeholder, value / defaultValue / onChange(value), onSubmit(value) on Enter or suggestion pick, onClear,
-// suggestions (strings or {label,type,query}; shown in a search-modal while focused), suggestionsTitle, listening (voice: "…" state),
+// suggestions (strings or {label,type,query}; SR-3, Dec 9: the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code,
+// rule 14.26), suggestionsTitle, listening (voice: "…" state),
 // recording (IF-11: the mic is on and words are arriving: keeps the listening look and a trailing "…" after the text; clear stays available; Figma 2145:4545),
-// disabled, width (default 360, Figma), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
+// disabled, width (default 360, Figma; SR-6, Dec 9: 360 in a page or table toolbar, 248 in the map bar, "100%" inside a panel, drawer or popover), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
+// The focus ring shows on any focus, a click included (SR-5, Dec 9, rule 7.3). The voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9).
 // state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageTop and ExploreHeader pass "/", rule 9.18).
 // The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
 function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear,
@@ -93,7 +88,6 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
   const [val, setVal] = usePtValue(value, defaultValue, onChange);
   const [mode, setMode] = usePtValue(type, defaultType, onTypeChange);
   const [open, setOpen] = React.useState(false);
-  const [kbd, setKbd] = React.useState(false);
   const [active, setActive] = React.useState(-1);
   const ref = React.useRef(null); const input = React.useRef(null);
   const listId = React.useId ? React.useId() : 'ifs-smart-search-list';
@@ -113,7 +107,8 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
   usePtDismiss(ref, open, React.useCallback(() => setOpen(false), []));
   const submit = v => { setOpen(false); setActive(-1); onSubmit && onSubmit(v); };
   const onKeyDown = e => {
-    if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); setOpen(true); setActive(a => (a + 1) % items.length); }
+    if (e.key === 'ArrowDown' && e.altKey && items.length) { e.preventDefault(); setOpen(true); } // Alt+↓ opens the list without moving (rule 14.26)
+    else if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); setOpen(true); setActive(a => (a + 1) % items.length); }
     else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); setActive(a => (a <= 0 ? items.length - 1 : a - 1)); }
     else if (e.key === 'Enter') {
       e.preventDefault();
@@ -124,21 +119,21 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
   const clear = () => { setVal(''); onClear && onClear(); input.current && input.current.focus(); };
   return (
     <div ref={ref} className={ptCx('ifs-smart-search', `ifs-smart-search--${mode}`, size === 's' && 'ifs-smart-search--s', filled && 'ifs-smart-search--filled',
-      micOn && 'ifs-smart-search--listening', isRecording && 'ifs-smart-search--recording', disabled && 'ifs-smart-search--disabled', kbd && 'ifs-smart-search--kbd', className)}
+      micOn && 'ifs-smart-search--listening', isRecording && 'ifs-smart-search--recording', disabled && 'ifs-smart-search--disabled', className)}
       data-state={state} style={{ width: IFS.remOf(width), ...style }}>
-      <div className="ifs-smart-search__field" onMouseDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); input.current && input.current.focus(); } }}>
+      <div className="ifs-smart-search__field" onMouseDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); input.current && input.current.focus(); setOpen(true); } }}>
         <span className="ifs-smart-search__lead">
           <IFS.Icon name="cooper-system-icon" variant="Smart search" size={16} />
           <input ref={input} type="text" className="ifs-smart-search__input" disabled={disabled} value={val}
             placeholder={isListening ? '…' : placeholder} aria-label={ariaLabel || placeholder} aria-keyshortcuts={keyshortcut}
             role="combobox" aria-expanded={showList} aria-controls={showList ? listId : undefined} aria-autocomplete="list"
-            onFocus={() => { setKbd(ptKeyboard); setOpen(true); }} onBlur={() => setKbd(false)}
+            onMouseDown={() => setOpen(true)} /* SR-3: a click opens the list; focus alone (Tab, code) does not */
             onChange={e => { setVal(e.target.value); setOpen(true); setActive(-1); }} onKeyDown={onKeyDown} {...rest} />
           {isRecording && <span className="ifs-smart-search__more" aria-hidden="true">…</span>}
         </span>
         {filled && !disabled
           ? <IFS.IconButton icon="system-close" label="Clear" type="ghost" size="s" className="ifs-smart-search__clear" onClick={clear} />
-          : <IFS.IconButton icon={mode === 'voice' ? 'chat-keyboard-text' : 'chat-microphone-voice'} shape="circle" type="ghost" size="m" disabled={disabled}
+          : <IFS.IconButton icon={mode === 'voice' ? 'chat-keyboard-text' : 'chat-microphone-voice'} shape="circle" type="tertiary" size="s" disabled={disabled}
               label={mode === 'voice' ? 'Type instead' : 'Ask by voice'} onClick={() => { setHeard(mode !== 'voice'); setMode(mode === 'voice' ? 'text' : 'voice'); input.current && input.current.focus(); }} />}
       </div>
       {showList && <SearchModal id={listId} title={suggestionsTitle} items={items} activeIndex={active}

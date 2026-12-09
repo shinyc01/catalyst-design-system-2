@@ -3,12 +3,12 @@
 /* ================= smart-search-organism (2145:3758) ================= */
 .ifs-smart-search{position:relative;flex:none;max-width:100%}
 .ifs-smart-search__field{
-  --border:var(--color-border-input);--ring:0 0 0 0 transparent;
+  --ring:0 0 0 0 transparent;
   display:flex;align-items:center;justify-content:space-between;gap:var(--space-700);box-sizing:border-box;width:100%;height:var(--size-control-m) /* same as Search: 36 / 32 / 28 (Nov 19, was 40) */;
   padding-block:0;padding-inline:var(--space-300) var(--space-100);
-  border-radius:var(--radius-pill);box-shadow:var(--ring),inset 0 0 0 var(--border-width-default) var(--border) /* INSIDE stroke */;
+  border-radius:var(--radius-pill);
   color:var(--color-icon);cursor:text;transition:none;
-}
+} /* the boundary (SR-8, Dec 9: a full 1 px inside edge in the --line colours, no fill) is in forms.css, with Search */
 .ifs-smart-search__lead{display:flex;align-items:center;gap:var(--space-150);flex:1;min-width:0}
 .ifs-smart-search__lead>.ifs-icon{flex:none}
 .ifs-smart-search__input{
@@ -18,23 +18,18 @@
 }
 .ifs-smart-search__input::placeholder{color:var(--color-text-placeholder);opacity:1}
 .ifs-smart-search__clear{flex:none;margin-inline-end:var(--space-100)}
-.ifs-smart-search__field:hover,.ifs-smart-search[data-state=hover] .ifs-smart-search__field{--border:var(--color-border-input-hover)}
-/* Pressed / Typing / Overflow / Listening / Recording: typing border */
-.ifs-smart-search__field:focus-within,.ifs-smart-search[data-state=pressed] .ifs-smart-search__field,
-.ifs-smart-search--listening .ifs-smart-search__field{--border:var(--color-border-strong)}
+/* SR-8 line colours for the gallery states and voice: hover = the hover line; pressed and listening = the active line, as a focused field */
+.ifs-smart-search[data-state=hover] .ifs-smart-search__field{--line:var(--color-border-input-strong-hover)}
+.ifs-smart-search:is([data-state=pressed],.ifs-smart-search--listening) .ifs-smart-search__field{--line:var(--color-border-input-focus)}
 /* IF-11 recording: the input hugs the words so the "…" follows them (browsers without field-sizing show it at the end) */
 .ifs-smart-search--recording .ifs-smart-search__input{flex:0 1 auto;field-sizing:content;min-width:var(--size-8)}
 .ifs-smart-search__more{flex:none;color:var(--color-text-soft);font:var(--font-body-m-regular)}
-/* Focus (keyboard): default border + focus ring */
-.ifs-smart-search--kbd .ifs-smart-search__field,.ifs-smart-search[data-state=focus] .ifs-smart-search__field{
-  --border:var(--color-border-input);--ring:var(--focus-ring)}
-.ifs-smart-search--filled:not(:focus-within) .ifs-smart-search__field{--border:var(--color-border-input)}
-.ifs-smart-search--disabled .ifs-smart-search__field{--border:var(--color-border-input-disabled);color:var(--color-icon-disabled);cursor:not-allowed}
+/* Focus (SR-5, owner Dec 9): the focus ring on any focus, a click included, as Search and every field you can type in (rule 7.3) */
+.ifs-smart-search__field:focus-within,.ifs-smart-search[data-state=focus] .ifs-smart-search__field{--ring:var(--focus-ring)}
+.ifs-smart-search--disabled .ifs-smart-search__field{color:var(--color-icon-disabled);cursor:not-allowed}
 .ifs-smart-search--disabled .ifs-smart-search__input,.ifs-smart-search--disabled .ifs-smart-search__input::placeholder{color:var(--color-text-disabled);cursor:not-allowed}
-/* size s: 28 tall, padding 8/0/8/8, the mic icon-button fills 28 (explore-header instance) */
-.ifs-smart-search__field>.ifs-icon-button--m{width:var(--size-control-s);height:var(--size-control-s)} /* the mic / keyboard button fits inside the field */
+/* size s: 28 tall, padding 8/0/8/8 (explore-header instance). SR-9 (Dec 9): the voice / keyboard button is the kit Tertiary S, round, 16 icon */
 .ifs-smart-search--s .ifs-smart-search__field{height:var(--size-control-s) /* small control: 28 / 24 / 24 (Nov 19, was a fixed 28) */;padding-block:var(--space-200);padding-inline:var(--space-200) 0}
-.ifs-smart-search--s .ifs-smart-search__field>.ifs-icon-button--m{width:var(--size-control-s);height:var(--size-control-s)}
 .ifs-smart-search .ifs-search-modal{position:absolute;inset-inline-start:0;inset-inline-end:0;top:calc(100% + var(--space-100));z-index:var(--z-index-popover)}
 
 /* ================= search-modal (d983e4df…) ================= */

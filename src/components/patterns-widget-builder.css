@@ -127,5 +127,5 @@
 
 .wb-drawer{width:var(--layout-region-panel);max-width:100%} /* standard panel width (Nov 19, was 400) */
 .wb-drawer__desc{margin:0 0 var(--space-stack);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
-.wb-drawer__search{margin-bottom:var(--space-stack)}
+.wb-drawer__search{width:100%;margin-bottom:var(--space-stack)} /* SR-6: full width inside a container */
 .wb-drawer__list{display:flex;flex-direction:column;gap:var(--space-200)}
