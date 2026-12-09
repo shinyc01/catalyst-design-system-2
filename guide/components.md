@@ -313,6 +313,7 @@ Use: One tab; use `show-counter` for table filter tabs.
 
 ### tab-organism · `Tabs`
 Use: Switching between peer views of one page; also the library table filter with counts (rule 14.6).
+Overflow (4-B / 4-B2, owner Dec 9): tabs never scroll. The tabs that don't fit go into "More" on every device: it sits right after the last visible tab, looks like a tab ("More" + 16 chevron) and shows no count; it opens the kit `Menu` with each hidden tab and its count. The selected tab always stays in the row (picking a hidden one swaps it into the last visible place). `moreLabel` renames it.
 Don't: Stage or section navigation, or step progress.
 
 ### canvas-container-atom · `CanvasColumn`

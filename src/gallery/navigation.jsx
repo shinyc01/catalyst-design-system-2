@@ -90,6 +90,11 @@ export default IFS_GALLERY;
       <Row label="organism l">
         <Tabs size="l" aria-label="Views" items={[{ value: 'o', label: 'Overview' }, { value: 'd', label: 'Details' }, { value: 'h', label: 'History' }]} />
       </Row>
+      <Row label='overflow: "More" after the last visible tab (4-B / 4-B2) · 360 wide'>
+        <div style={{ width: 360 }}><Tabs aria-label="Libraries" defaultValue="risk" items={[
+          { value: 'all', label: 'All', count: 48 }, { value: 'inv', label: 'Investments', count: 21 }, { value: 'assets', label: 'Assets', count: 12 },
+          { value: 'plans', label: 'Plans', count: 6 }, { value: 'risk', label: 'Risks', count: 5 }, { value: 'docs', label: 'Documents', count: 4 }]} /></div>
+      </Row>
     </>;
   } });
 

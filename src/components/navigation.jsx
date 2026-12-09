@@ -127,12 +127,50 @@ function Tab({ size = 'm', selected, disabled, count, state, children, className
 // Figma: tab-organism (3412:32038) — peer views of one page; also the table filter (tabs with counts).
 // Props: items [{ value, label, count, disabled }], value / defaultValue / onChange(value), size m|l, aria-label.
 // Arrow keys / Home / End move between tabs (automatic activation).
-function Tabs({ items = [], value, defaultValue, onChange, size = 'm', className, ...rest }) {
+// Overflow (4-B / 4-B2, owner Dec 9): tabs that don't fit go into "More" on every device (no scroll). "More" sits right after the last visible
+// tab and looks like a tab ("More" + 16 chevron, no count); it opens the kit Menu with each hidden tab and its count, in order. The selected tab
+// always stays in the row: picking a hidden one swaps it in (it takes the last visible place). moreLabel (default "More").
+function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', className, style, ...rest }) {
   const first = (items.find(i => !i.disabled) || {}).value;
   const [current, setCurrent] = useNavControlled(value, defaultValue !== undefined ? defaultValue : first, onChange);
-  const ref = React.useRef(null);
+  const ref = React.useRef(null), wrap = React.useRef(null), measure = React.useRef(null);
+  const [fit, setFit] = React.useState(null); // number of tabs that fit, null = all
+  const sig = items.map(i => `${i.value}:${i.label}:${i.count}`).join('|');
+  React.useLayoutEffect(() => {
+    const w = wrap.current, m = measure.current;
+    if (!w || !m) return undefined;
+    const calc = () => {
+      const tabs = [...m.querySelectorAll('[data-measure-tab]')].map(el => el.getBoundingClientRect().width);
+      const moreW = (m.querySelector('[data-measure-more]') || { getBoundingClientRect: () => ({ width: 0 }) }).getBoundingClientRect().width;
+      const avail = w.getBoundingClientRect().width;
+      const all = tabs.reduce((a, b) => a + b, 0);
+      if (all <= avail + 0.5) { setFit(null); return; }
+      const sel = items.findIndex(i => i.value === current);
+      let n = 0, used = moreW;
+      for (let i = 0; i < tabs.length; i++) { if (used + tabs[i] > avail + 0.5) break; used += tabs[i]; n++; }
+      if (sel >= n && n > 0) { // the selected tab takes the last visible place: shrink until it fits
+        let u = moreW + tabs[sel]; let k = 0;
+        for (let i = 0; i < n - 1 && i < tabs.length; i++) { if (u + tabs[i] > avail + 0.5) break; u += tabs[i]; k++; }
+        n = k + 1;
+      }
+      setFit(Math.max(1, n));
+    };
+    calc();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(calc) : null;
+    ro && ro.observe(w);
+    return () => { ro && ro.disconnect(); };
+  }, [sig, current, size, moreLabel]);
+  // which tabs show: the first `fit`, with the selected one swapped into the last place when it would be hidden
+  let shown = items, hidden = [];
+  if (fit != null && fit < items.length) {
+    const sel = items.findIndex(i => i.value === current);
+    const head = items.slice(0, fit);
+    if (sel >= fit) head[fit - 1] = items[sel];
+    const inRow = new Set(head.map(i => i.value));
+    shown = head; hidden = items.filter(i => !inRow.has(i.value));
+  }
   const onKeyDown = e => {
-    const enabled = items.filter(i => !i.disabled);
+    const enabled = items.filter(i => !i.disabled && shown.includes(i));
     const idx = enabled.findIndex(i => i.value === current);
     let next = null;
     const rtl = getComputedStyle(e.currentTarget).direction === 'rtl'; // the tabs run the other way in right-to-left, so Left and Right swap
@@ -146,12 +184,28 @@ function Tabs({ items = [], value, defaultValue, onChange, size = 'm', className
     const el = ref.current && ref.current.querySelector(`[data-value="${CSS.escape(String(next.value))}"]`);
     el && el.focus();
   };
+  const moreTab = props => (
+    <button type="button" className={IFS.cx('ifs-tab', `ifs-tab--${size}`, 'ifs-tabs__more')} {...props}>
+      <span>{moreLabel}</span><IFS.Icon name="arrow-chevron-down" size={16} />
+    </button>
+  );
   return (
-    <div role="tablist" ref={ref} onKeyDown={onKeyDown} className={IFS.cx('ifs-tabs', className)} {...rest}>
-      {items.map(it => (
-        <Tab key={it.value} data-value={it.value} size={size} selected={it.value === current} disabled={it.disabled} count={it.count}
-          onClick={() => setCurrent(it.value)}>{it.label}</Tab>
-      ))}
+    <div ref={wrap} className={IFS.cx('ifs-tabs', className)} style={style}>
+      <div role="tablist" ref={ref} onKeyDown={onKeyDown} className="ifs-tabs__list" {...rest}>
+        {shown.map(it => (
+          <Tab key={it.value} data-value={it.value} size={size} selected={it.value === current} disabled={it.disabled} count={it.count}
+            onClick={() => setCurrent(it.value)}>{it.label}</Tab>
+        ))}
+      </div>
+      {hidden.length > 0 && (
+        <IFS.Menu align="start" label={`${hidden.length} more tabs`} trigger={moreTab({ 'aria-label': `${moreLabel}: ${hidden.length} more tabs` })}
+          items={hidden.map(it => ({ label: it.label, shortcut: it.count != null ? String(it.count) : undefined, disabled: it.disabled,
+            onClick: () => setCurrent(it.value) }))} />
+      )}
+      <div ref={measure} className="ifs-tabs__measure" aria-hidden="true" inert="">
+        {items.map(it => <Tab key={it.value} data-measure-tab="" size={size} selected={it.value === current} count={it.count} tabIndex={-1}>{it.label}</Tab>)}
+        {moreTab({ 'data-measure-more': '', tabIndex: -1 })}
+      </div>
     </div>
   );
 }

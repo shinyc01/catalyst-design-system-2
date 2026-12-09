@@ -82,7 +82,13 @@
   height:var(--border-width-default);background:var(--color-border-soft)}
 
 /* ---------- Tabs: tab-organism + tab ---------- */
-.ifs-tabs{display:flex;align-items:stretch;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft);overflow-x:auto;scrollbar-width:none}
+.ifs-tabs{position:relative;display:flex;align-items:stretch;min-width:0;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
+/* 4-B / 4-B2 (owner Dec 9): no scroll; the tabs that don't fit go into "More", right after the last visible tab (a tab-styled Menu trigger) */
+.ifs-tabs__list{display:flex;align-items:stretch;min-width:0}
+.ifs-tabs > .ifs-menu{display:flex;align-items:stretch}
+.ifs-tabs__more{gap:var(--space-50)}
+.ifs-tabs__more .ifs-icon{color:var(--color-icon-soft)}
+.ifs-tabs__measure{position:absolute;inset-block-start:0;inset-inline-start:0;display:flex;visibility:hidden;pointer-events:none;white-space:nowrap}
 .ifs-tab{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-150);flex:none;
   margin:0;border:0;background:transparent;cursor:pointer;white-space:nowrap;color:var(--color-text-soft);
   --line:transparent;box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--line);transition:color var(--motion-duration-50) var(--motion-ease-standard)}
@@ -91,7 +97,7 @@
 .ifs-tab:hover,.ifs-tab[data-state=hover]{color:var(--color-text)}
 .ifs-tab:not(:disabled,[aria-disabled=true]):active,.ifs-tab[data-state=pressed]{background:var(--color-state-pressed);border-radius:var(--radius-control);color:var(--color-text)} /* rule 7.1: no rest fill; pressed 5 */
 .ifs-tab[aria-selected=true]{color:var(--color-text);--line:var(--color-border-selected)}
-/* Focus (S1): the focus ring, inset because the tab row scrolls and clips outside rings; label primary */
+/* Focus (S1): the focus ring, inset (the tab row sits flush in headers and cards, so an outside ring would clip); label primary */
 .ifs-tab:focus-visible,.ifs-tab[data-state=focus]{outline:none;color:var(--color-text);box-shadow:var(--focus-ring-inset)}
 .ifs-tab:disabled,.ifs-tab[aria-disabled=true]{color:var(--color-text-disabled);cursor:not-allowed;--line:transparent}
 /* counter-atom Size=S (18) */
