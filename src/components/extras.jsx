@@ -456,13 +456,14 @@ const EXTRAS_ICON_NAMES = { 'chat-folder': 'Folder', 'system-book': 'Book', 'sys
 const extrasIconName = n => EXTRAS_ICON_NAMES[n] || (s => s.charAt(0).toUpperCase() + s.slice(1))(n.replace(/^(system|map|chat|arrow)-/, '').replace(/-/g, ' '));
 
 // Figma: icon-picker-organism (5434:16926) = grid of icon-picker-atom (210:77686), single-select. Place it inside IFS.Popover.
-// Props: icons (icon names, or { name, label, disabled }; default the Figma curated set), value / defaultValue / onChange(name), columns (default 4),
+// Props: icons (icon names, or { name, label, disabled }; default the Figma curated set), value / defaultValue / onChange(name), columns (default: as many as fit the width; owner Dec 8: the grid
+// auto-fills 44 cells with the 8 gap and stretches to its container, at least 4 wide; a number fixes the count as before),
 // label (aria-label of the group, default "Choose icon"), bare (no 12px padding), itemState { [name]: hover|focus } (gallery),
 // disabled (2.0.11, SO-13; Figma State=Disabled: the whole picker; one icon: { name, disabled: true }).
 // SO-14 (Figma Usage: "there is always one selected"): with no value the first icon is picked (uncontrolled: the default; controlled with
 // value null: onChange(first) once, so the screen keeps it). Each icon is named in sentence case ("Folder", SO-15).
 // Keyboard: one tab stop; arrows move, Home/End, Enter/Space select.
-function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValue, onChange, columns = 4, label = 'Choose icon', bare, itemState, disabled,
+function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValue, onChange, columns, label = 'Choose icon', bare, itemState, disabled,
   className, style, ...rest }) {
   const items = iconsProp.map(x => (typeof x === 'string' ? { name: x } : x));
   const icons = items.map(x => x.name);
@@ -478,14 +479,15 @@ function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValu
   const off = i => disabled || (items[i] && items[i].disabled);
   const go = i => { i = Math.max(0, Math.min(icons.length - 1, i)); setFocusIdx(i); const b = grid.current.children[i]; b && b.focus(); };
   const onKey = (e, i) => {
-    const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns }[e.key];
+    const cols = columns || (grid.current ? getComputedStyle(grid.current).gridTemplateColumns.split(' ').filter(Boolean).length : 4); // the columns on screen
+    const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
     if (d) { e.preventDefault(); go(i + d); }
     else if (e.key === 'Home') { e.preventDefault(); go(0); }
     else if (e.key === 'End') { e.preventDefault(); go(icons.length - 1); }
   };
   return (
     <div className={IFS.cx('ifs-icon-picker', bare && 'ifs-icon-picker--bare', disabled && 'ifs-icon-picker--disabled', className)} style={style} {...rest}>
-      <div ref={grid} role="radiogroup" aria-label={label} aria-disabled={disabled || undefined} className="ifs-icon-picker__grid" style={{ '--cols': Math.min(columns, icons.length) }}>
+      <div ref={grid} role="radiogroup" aria-label={label} aria-disabled={disabled || undefined} className={IFS.cx('ifs-icon-picker__grid', columns && 'ifs-icon-picker__grid--fixed')} style={columns ? { '--cols': Math.min(columns, icons.length) } : undefined}>
         {items.map((it, i) => {
           const name = it.label || extrasIconName(it.name);
           return (

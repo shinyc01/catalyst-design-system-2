@@ -980,7 +980,7 @@ function CooperHistory({ chats, defaultChats = [], onChatsChange, folders, defau
       </>, 'Move', () => { if (moveTo) { upd(modalIds, { folder: moveTo }); setModal(null); endSelect(); } })}
       {modal && modal.kind === 'createFolder' && confirm('Create folder', <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack)' }}>
         <IFS.TextField label="Folder name" placeholder="Strategy" value={newFolder.name} onChange={v => setNewFolder({ ...newFolder, name: v })} autoFocus />
-        <IFS.IconPicker value={newFolder.icon} onChange={v => setNewFolder({ ...newFolder, icon: v })} columns={7} label="Folder icon" bare />
+        <IFS.IconPicker value={newFolder.icon} onChange={v => setNewFolder({ ...newFolder, icon: v })} label="Folder icon" bare />
       </div>, 'Create', () => { if (!newFolder.name.trim()) return; setFols([...fols, { id: 'f' + Date.now(), name: newFolder.name.trim(), icon: newFolder.icon }]); setModal(null); })}
     </>
   );
