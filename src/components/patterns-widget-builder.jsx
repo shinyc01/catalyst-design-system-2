@@ -142,7 +142,9 @@ function WidgetViewChangePosition({ title, className, ...rest }) {
 // Widget ⋮ menu items → Menu items. A size submenu row draws its column span as bars before the label.
 const wbMenuItems = items => items.map(it => ({ label: it.label, icon: it.icon, disabled: it.disabled, danger: it.danger,
   onClick: it.onClick ? () => it.onClick() : undefined,
-  items: it.items && it.items.map(sz => ({ label: sz.label, disabled: sz.disabled, selected: !!sz.selected, onClick: sz.onClick ? () => sz.onClick() : undefined,
+  items: it.items && it.items.map(sz => sz.span == null
+    ? { label: sz.label, icon: sz.icon, disabled: sz.disabled, onClick: sz.onClick ? () => sz.onClick() : undefined } // SF-8: the Move rows
+    : ({ label: sz.label, disabled: sz.disabled, selected: !!sz.selected, onClick: sz.onClick ? () => sz.onClick() : undefined,
     prefix: <span className={cx('wb-size-option__bars', sz.selected && 'is-selected')} aria-hidden="true">{[0, 1, 2].map(i => <i key={i} className={cx(i < sz.span && 'is-on')} />)}</span> })) }));
 
 // Pattern: WidgetFrame — the frame every widget on a dashboard / report is drawn in. It is the kit's chart frame
@@ -315,7 +317,7 @@ const WIDTH_CSS = {
 // Pattern: WidgetBoard — widgets on a 3-column grid in rows of 1–3, with the Widget Builder rules:
 // Auto / Fill widths (1/3 · 1/2 · 2/3 · 3/3), same height in a row, resize by edge handles (snap, limits, reflow),
 // drag & drop by ⋮⋮ (indicator line → drop zone after 300 ms, blocked rows with tooltips, Esc cancels), ⋮ menu
-// (Resize S/M/L, Remove), toast with Undo. A dashboard is one untitled section; a report has many titled sections.
+// (Move, Resize S/M/L, Share, Remove), toast with Undo. A dashboard is one untitled section; a report has many titled sections.
 // Props:
 //   value / defaultValue / onChange(layout) — layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] }
 //   widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } }
@@ -572,7 +574,21 @@ function WidgetBoard({ value, defaultValue, onChange, widgets, editable = true, 
       const next = w6 === cur ? null : sizeTo(w6);
       return { label, span, selected: w6 === cur, disabled: w6 !== cur && !next, onClick: () => { if (next) commit(next); } };
     });
+    // SF-8 (Figma refresh Dec 9; WCAG 2.1.1 / 2.5.7, the move model of rule 10.2): "Move" moves the widget one step without dragging:
+    // left / right inside its row, up / down into a row of its own (an only widget passes the row above / below). The new place is announced.
+    const alone = row.items.length === 1, rows = f.s.rows;
+    const place = (next, msg) => { commit(next); if (IFS.announce) IFS.announce(msg); };
+    const where = (l) => { const g = E.find(l, id); return g ? `row ${g.ri + 1}, position ${g.i + 1}` : ''; };
+    const step = (t) => { const next = E.move(layout, id, t); return next ? () => place(next, `“${w.title}” moved to ${where(next)}`) : null; };
+    const moves = [
+      { label: 'Move left', icon: 'arrow-left', run: li > 0 ? step({ type: 'row', sec, rowId: row.id, at: li - 1 }) : null },
+      { label: 'Move right', icon: 'arrow-right', run: li < row.items.length - 1 ? step({ type: 'row', sec, rowId: row.id, at: li + 1 }) : null },
+      { label: 'Move up', icon: 'arrow-up', run: alone ? (ri > 0 ? step({ type: 'new', sec, before: rows[ri - 1].id }) : null) : step({ type: 'new', sec, before: row.id }) },
+      { label: 'Move down', icon: 'arrow-down', run: alone ? (ri < rows.length - 1 ? step({ type: 'new', sec, before: rows[ri + 2] ? rows[ri + 2].id : null }) : null)
+        : step({ type: 'new', sec, before: rows[ri + 1] ? rows[ri + 1].id : null }) },
+    ].map(m => ({ label: m.label, icon: m.icon, disabled: !m.run, onClick: () => m.run && m.run() }));
     return [
+      { label: 'Move', icon: 'system-drag-and-drop', items: moves },
       { label: 'Resize', icon: 'arrow-horizontal-expand', items: sizes },
       { label: 'Share', icon: 'chat-share', onClick: () => IFS.toast({ title: `Link to “${w.title}” copied` }) },
       { label: 'Remove', icon: 'system-trash-delete', onClick: () => {

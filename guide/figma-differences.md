@@ -150,6 +150,10 @@ The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec
 | Where | Figma | Kit | Figma pass |
 |---|---|---|---|
 | Node action rows (AC-U3; `NodeHoverActions`) | the Accessibility line says "Each action is 32 high" | 24 high, as every Figma variant draws them; 24 meets WCAG 2.5.8 | fix the Accessibility line to 24 (the 32 is a slip) |
+| Overlay (SF-7 and SF-9, owner Dec 9; `Overlay`) | two: Base black 30, no blur, and Strong black 60 with blur 40 (338:21418, 210:77071) | one: `--color-overlay-screen` (Dark black 60, Light black 40), no blur; `type` still takes `strong` / `base` and both draw the same | merge the two variants into one, no blur |
+| Modal sizes (5-B and SF-9, owner Dec 9; `Modal`) | 440 and 600 (15563:14163) | `size` s 400, m 600, l 880 | add the three sizes |
+| Modal footer (5-A and SF-9, owner Dec 9; `Modal`) | the drawing stretches two 194 buttons across the footer (4169:208948); its Usage text says end-aligned | Secondary + Primary L, end-aligned, hugging their labels, as the Usage text | redraw the footer hugging at the end |
+| Notification card Read / Unread (CD-U2; `NotificationCard`) | the Usage line says unread has "higher contrast"; the variants draw the same text colours | the same text colours in both; the unread dot and a hidden "Unread" carry the difference (not colour alone, WCAG 1.4.1) | reword the Usage line: the dot marks unread |
 
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 

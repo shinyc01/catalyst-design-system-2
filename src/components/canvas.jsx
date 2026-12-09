@@ -384,11 +384,14 @@ const CANVAS_PROBE_SKIP = "[aria-modal=true], .ifs-modal-layer, .ifs-overlay, .i
 // Props: image (url; Figma State=Image — a map), view {x, y, zoom} / defaultView / onViewChange (drag to pan,
 // ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom, children = world content (absolute-positioned
 // in world px), overlay = fixed UI on top (toolbars, mini-map), apiRef receives { setView, fit(bounds) }.
+// summary (SF-6, Figma refresh Dec 9): a text summary of what the canvas shows (text or node, e.g. "12 nodes in 3 columns, 2 with errors"),
+// visually hidden and the canvas's description (aria-describedby; WCAG 1.1.1).
 // baseMap dark|light|imagery (G3, Nov 25): what the map image is, so map glass picks its fill (data-base-map; foundations/layout.css):
 // matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85). With an image and no
 // baseMap the map is "undeclared" and takes the safe black 85 (user decision, Nov 25). Without an image (a node canvas) no attribute. Put the same attribute on the map container that holds the slots.
 function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2,
-  children, overlay, apiRef, className, style, ...rest }) {
+  children, overlay, apiRef, summary, className, style, ...rest }) {
+  const summaryId = 'ifs-canvas-summary-' + React.useId().replace(/:/g, '');
   const [v, setV] = useCanvasValue(view, defaultView, onViewChange);
   const vRef = React.useRef(v); vRef.current = v;
   const el = React.useRef(null);
@@ -501,7 +504,9 @@ function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zo
       data-base-map={baseMap || (image ? 'undeclared' : undefined)}
       className={IFS.cx('ifs-canvas', image && 'ifs-canvas--image', panning && 'ifs-canvas--panning', className)}
       style={{ ...(image ? { backgroundImage: `url(${image})` } : { '--dot-size': `${tile}px`, '--dot-x': `${v.x}px`, '--dot-y': `${v.y}px` }), ...style }}
-      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={end} onPointerCancel={end} onKeyDown={onKeyDown} {...rest}>
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={end} onPointerCancel={end} onKeyDown={onKeyDown} {...rest}
+      aria-describedby={summary != null ? [rest['aria-describedby'], summaryId].filter(Boolean).join(' ') : rest['aria-describedby']}>
+      {summary != null && <div id={summaryId} className="ifs-sr-only">{summary}</div>}
       <div className="ifs-canvas__world" style={{ transform: `translate(${v.x}px, ${v.y}px) scale(${v.zoom})` }}
         onFocus={panToFocus}>{children}</div>
       {overlay && <div className="ifs-canvas__overlay">{overlay}</div>}
