@@ -1,10 +1,7 @@
 // Screen: Map · Cooper answered (spec cooper.md, Figma 13352:12770 / 16011 / 16511)
 // Built only from IFS kit components; own markup = layout wrappers.
 
-const cooperStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const cooperStages = DEMO_STAGES; // shared, with links (shell.html)
 const cooperValueNav = [
   { id: 'active', label: 'Active framework' },
   { type: 'section', label: 'Library', items: [{ id: 'strategy', label: 'Strategy frameworks' }, { id: 'value', label: 'Value frameworks' }, { id: 'models', label: 'Value models' }] },

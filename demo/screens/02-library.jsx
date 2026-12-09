@@ -1,13 +1,13 @@
 // Library (Value · Strategy Frameworks) — After. Spec: specs/library.md, renders img/library-after-*.png
-const libraryStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const libraryStages = DEMO_STAGES; // shared, with links (shell.html)
 
+// SideNav on Tree (A8, Dec 9): rows are links; "Value models" is a group with no page of its own (the whole row opens it, the caret shows
+// open); the Library section has an all-caps title with its own action.
 const libraryNav = [
-  { id: 'active', label: 'Active framework' },
-  { type: 'section', label: 'Library', items: [
-    { id: 'sf', label: 'Strategy frameworks' }, { id: 'vf', label: 'Value frameworks' }, { id: 'vm', label: 'Value models' },
+  { id: 'active', label: 'Active framework', href: '#dashboard' },
+  { type: 'section', label: 'Library', action: { icon: 'system-plus', label: 'Create strategy framework', onClick: () => window.__toast && window.__toast('Create strategy framework') }, items: [
+    { id: 'sf', label: 'Strategy frameworks', href: '#library' }, { id: 'vf', label: 'Value frameworks' },
+    { id: 'vm', label: 'Value models', children: [{ id: 'vm-rel', label: 'Reliability' }, { id: 'vm-safety', label: 'Safety' }, { id: 'vm-env', label: 'Environmental' }] },
   ] },
   { id: 'hp', label: 'Human Performance' },
 ];
@@ -65,8 +65,8 @@ function ScreenLibrary({ bp, height }) {
         navBar={<NavBar stages={libraryStages} defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
           onChange={navStage}
           onSearch={() => toast('Search')} onSettings={() => toast('Settings')} onNotifications={() => toast('Notifications')} />}
-        sideNav={<SideNav title="Value" items={libraryNav} value={section}
-          onSelect={goValueNav} />}
+        sideNav={<SideNav title="Value" items={libraryNav} value={section} defaultExpanded={['vm']}
+          onSelect={id => (id === 'sf' ? setSection(id) : goValueNav(id))} />}
         cooper={{ prompts: ['Walk me through this framework', 'What hasn’t been updated in a while?'],
           onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
         <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--layout-page-gap)', paddingBottom: 'var(--layout-page-gap)' }}>

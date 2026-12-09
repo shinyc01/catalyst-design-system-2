@@ -1,8 +1,5 @@
 // Filtering (Build · Idea Pad) — After. Spec: specs/filtering.md, renders img/filtering-after-*.png
-const filteringStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const filteringStages = DEMO_STAGES; // shared, with links (shell.html)
 
 // 11 ideas (segment counts 11 / 8 / 3); the first 9 are the rows the Figma frame shows.
 const filteringRows = [

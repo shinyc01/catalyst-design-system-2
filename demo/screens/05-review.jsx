@@ -1,8 +1,5 @@
 // Screen 05 — Review (Approve step). Builder: data. Spec: guide/components.md
-const reviewStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const reviewStages = DEMO_STAGES; // shared, with links (shell.html)
 
 const reviewStats = [
   { title: 'Portfolio value', trend: '4.8%', compare: { from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' } },

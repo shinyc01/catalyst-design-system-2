@@ -28,6 +28,11 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 <div id="root"></div>
 <script type="text/babel" data-presets="react">
 const SCREENS = [];   // each screen file pushes { id, name, Comp }
+// The six stages; a stage with a screen is a real link (4-A, Dec 9). Results has no screen in this prototype.
+const DEMO_STAGES = [
+  { value: 'command', label: 'Home', href: '#home' }, { value: 'value', label: 'Value', href: '#dashboard' }, { value: 'explore', label: 'Explore', href: '#explore' },
+  { value: 'build', label: 'Build', href: '#filtering' }, { value: 'plan', label: 'Plan', href: '#investment' }, { value: 'results', label: 'Results' },
+];
 const BP = { 1440: 900, 1920: 1080, 2560: 1440 };
 
 // Snackbar for actions that only show feedback in this prototype
@@ -36,11 +41,11 @@ function useToast() { return React.useContext(ToastCtx); }
 
 /* SCREENS */
 
-// In-app navigation between the six screens (hash = screen id, e.g. #library)
+// In-app navigation between the screens (hash = screen id, e.g. #library)
 function goScreen(id) { location.hash = id; }
+const STAGE_SCREEN = { command: 'home', value: 'dashboard', explore: 'explore', build: 'filtering', plan: 'investment' };
 function navStage(v) {
-  if (v === 'build') goScreen('filtering');
-  else if (v === 'value') goScreen('dashboard');
+  if (STAGE_SCREEN[v]) goScreen(STAGE_SCREEN[v]);
   else window.__toast && window.__toast('This stage isn’t part of this prototype');
 }
 function goValueNav(id) {
@@ -65,7 +70,7 @@ function DisplaySettings({ open, onClose }) {
   React.useEffect(() => { if (open) { const cur = IFS.getDensity(); setStart(cur); setD(cur); } }, [open]);
   const pick = v => { setD(v); IFS.setDensity(v); };
   const cancel = () => { IFS.setDensity(start); onClose(); };
-  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" width={440}
+  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
     secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: onClose }}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack)' }}>
       <div>

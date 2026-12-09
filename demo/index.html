@@ -35,6 +35,11 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 <div id="root"></div>
 <script type="text/babel" data-presets="react">
 const SCREENS = [];   // each screen file pushes { id, name, Comp }
+// The six stages; a stage with a screen is a real link (4-A, Dec 9). Results has no screen in this prototype.
+const DEMO_STAGES = [
+  { value: 'command', label: 'Home', href: '#home' }, { value: 'value', label: 'Value', href: '#dashboard' }, { value: 'explore', label: 'Explore', href: '#explore' },
+  { value: 'build', label: 'Build', href: '#filtering' }, { value: 'plan', label: 'Plan', href: '#investment' }, { value: 'results', label: 'Results' },
+];
 const BP = { 1440: 900, 1920: 1080, 2560: 1440 };
 
 // Snackbar for actions that only show feedback in this prototype
@@ -43,10 +48,7 @@ function useToast() { return React.useContext(ToastCtx); }
 
 // ---- 01-filtering.jsx
 // Filtering (Build · Idea Pad) — After. Spec: specs/filtering.md, renders img/filtering-after-*.png
-const filteringStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const filteringStages = DEMO_STAGES; // shared, with links (shell.html)
 
 // 11 ideas (segment counts 11 / 8 / 3); the first 9 are the rows the Figma frame shows.
 const filteringRows = [
@@ -186,15 +188,15 @@ SCREENS.push({ id: 'filtering', name: 'Filtering (Build · Idea Pad)', Comp: Scr
 
 // ---- 02-library.jsx
 // Library (Value · Strategy Frameworks) — After. Spec: specs/library.md, renders img/library-after-*.png
-const libraryStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const libraryStages = DEMO_STAGES; // shared, with links (shell.html)
 
+// SideNav on Tree (A8, Dec 9): rows are links; "Value models" is a group with no page of its own (the whole row opens it, the caret shows
+// open); the Library section has an all-caps title with its own action.
 const libraryNav = [
-  { id: 'active', label: 'Active framework' },
-  { type: 'section', label: 'Library', items: [
-    { id: 'sf', label: 'Strategy frameworks' }, { id: 'vf', label: 'Value frameworks' }, { id: 'vm', label: 'Value models' },
+  { id: 'active', label: 'Active framework', href: '#dashboard' },
+  { type: 'section', label: 'Library', action: { icon: 'system-plus', label: 'Create strategy framework', onClick: () => window.__toast && window.__toast('Create strategy framework') }, items: [
+    { id: 'sf', label: 'Strategy frameworks', href: '#library' }, { id: 'vf', label: 'Value frameworks' },
+    { id: 'vm', label: 'Value models', children: [{ id: 'vm-rel', label: 'Reliability' }, { id: 'vm-safety', label: 'Safety' }, { id: 'vm-env', label: 'Environmental' }] },
   ] },
   { id: 'hp', label: 'Human Performance' },
 ];
@@ -252,8 +254,8 @@ function ScreenLibrary({ bp, height }) {
         navBar={<NavBar onSettings={openSettings} stages={libraryStages} defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
           onChange={navStage}
           onSearch={() => toast('Search')} onNotifications={() => toast('Notifications')} />}
-        sideNav={<SideNav title="Value" items={libraryNav} value={section}
-          onSelect={goValueNav} />}
+        sideNav={<SideNav title="Value" items={libraryNav} value={section} defaultExpanded={['vm']}
+          onSelect={id => (id === 'sf' ? setSection(id) : goValueNav(id))} />}
         cooper={{ prompts: ['Walk me through this framework', 'What hasn’t been updated in a while?'],
           onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
         <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--layout-page-gap)', paddingBottom: 'var(--layout-page-gap)' }}>
@@ -275,10 +277,7 @@ SCREENS.push({ id: 'library', name: 'Library (Value · Strategy Frameworks)', Co
 // Screen: Map · Cooper answered (spec cooper.md, Figma 13352:12770 / 16011 / 16511)
 // Built only from IFS kit components; own markup = layout wrappers.
 
-const cooperStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const cooperStages = DEMO_STAGES; // shared, with links (shell.html)
 const cooperValueNav = [
   { id: 'active', label: 'Active framework' },
   { type: 'section', label: 'Library', items: [{ id: 'strategy', label: 'Strategy frameworks' }, { id: 'value', label: 'Value frameworks' }, { id: 'models', label: 'Value models' }] },
@@ -393,10 +392,7 @@ SCREENS.push({ id: 'cooper', name: 'Map · Cooper answered', Comp: ScreenCooper 
 // Built only from IFS kit components; own markup = layout wrappers. The Strategic Objectives tree is a faithful but
 // simplified copy of the Figma map (same cards, order and positions; connectors are kit CanvasConnector curves).
 
-const mapovStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const mapovStages = DEMO_STAGES; // shared, with links (shell.html)
 const mapovValueNav = [
   { id: 'active', label: 'Active framework' },
   { type: 'section', label: 'Library', items: [{ id: 'strategy', label: 'Strategy frameworks' }, { id: 'value', label: 'Value frameworks' }, { id: 'models', label: 'Value models' }] },
@@ -543,10 +539,7 @@ SCREENS.push({ id: 'mapoverview', name: 'Map · Error detail (trace report)', Co
 
 // ---- 05-review.jsx
 // Screen 05 — Review (Approve step). Builder: data. Spec: guide/components.md
-const reviewStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const reviewStages = DEMO_STAGES; // shared, with links (shell.html)
 
 const reviewStats = [
   { title: 'Portfolio value', trend: '4.8%', compare: { from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' } },
@@ -686,10 +679,7 @@ SCREENS.push({ id: 'review', name: 'Review (Approve step)', Comp: ScreenReview }
 
 // ---- 06-dashboard.jsx
 // Screen 06 — Dashboard (Value · Active Framework). Builder: data. Spec: specs/dashboard.md
-const dashboardStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const dashboardStages = DEMO_STAGES; // shared, with links (shell.html)
 const dashboardNav = [
   { id: 'active', label: 'Active framework' },
   { type: 'section', label: 'Library', items: [{ id: 'strategy', label: 'Strategy frameworks' }, { id: 'valuefw', label: 'Value frameworks' }, { id: 'models', label: 'Value models' }] },
@@ -840,12 +830,399 @@ function ScreenDashboard({ bp, height }) {
 
 SCREENS.push({ id: 'dashboard', name: 'Dashboard (Value · Active Framework)', Comp: ScreenDashboard });
 
+// ---- 07-home.jsx
+// Screen 07 — Home (Command). A page with no entity: PageHeader, no bar (the orb and prompts float), HomeRowCard queue with
+// hover tools and reorder, clickable ContentCards with buttons (stretched title link), a long activity list in a ScrollArea,
+// and a long Menu for typeahead. Data: the Whistler decision queue (same names as the kit gallery and the Idea Pad).
+const homeQueue = [
+  { id: 'q1', title: 'Northgate cluster · 7 aging feeders replacement', badge: 'Explore', description: '7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising, flagged before failure, with an investment idea already drafted.', cpv: '$18.1M', vc: '1,345 V/$K', go: 'explore' },
+  { id: 'q2', title: 'EastZone C · Transformer overload risk', badge: 'Explore', description: '3 zones over safe capacity ahead of peak', cpv: '$12.4M', vc: '1,986 V/$K', go: 'explore' },
+  { id: 'q3', title: 'Ridgeline Substation · Protection relay fault', badge: 'Build', description: 'Relay protection upgrade serving West Corridor', cpv: '$8.6M', vc: '2,092 V/$K', go: 'filtering' },
+  { id: 'q4', title: 'Anubis switchyard transformer · Alternative ready', badge: 'Plan', description: 'Replace transformer is selected; spend starts in 2028', cpv: '$20.4M', vc: '3,760 V/$K', go: 'investment' },
+  { id: 'q5', title: 'Apollo SS · Tx bank 1 end-of-life replacement', badge: 'Explore', description: 'Lead transformer past expected life with a rising DGA trend', cpv: '$22.6M', vc: '4,876 V/$K', go: 'explore' },
+  { id: 'q6', title: 'Harbor feeders · Underground cable refurbishment', badge: 'Explore', description: '4 salt-exposed cable sections flagged ahead of storm season', cpv: '$9.8M', vc: '1,583 V/$K', go: 'explore' },
+];
+const homeMetrics = d => [{ value: d.cpv, label: 'CPV' }, { value: d.vc, label: 'V/C' }];
 
-// In-app navigation between the six screens (hash = screen id, e.g. #library)
+// Recent items: real Whistler investments (CLTDEMO). The third title is long on purpose: it is cut with "…" and the full name shows in a tooltip.
+const homeRecent = [
+  { id: 'r1', title: 'Anubis Switchyard Transformer Update', description: 'NG150017 · Long term planning', meta: '$20.4M', href: '#investment' },
+  { id: 'r2', title: 'Q1 2026 Strategy Framework', description: 'Active framework · Value', meta: 'Active', href: '#dashboard' },
+  { id: 'r3', title: 'CCS: Carbon Capture and Storage - High Cost of Carbon Credits', description: '17A000399 · Initial', meta: '$2.03B', href: '#investment' },
+  { id: 'r4', title: 'Alpine Meadows pad-mount transformers', description: 'Study area · Explore', meta: '12 assets', href: '#explore' },
+];
+
+// A long list (32 items) for the ScrollArea: who did what on which Whistler record.
+const homePeople = [['Helmut Epp', 'HE', 'blue'], ['Behzad Aalipur', 'BA', 'green'], ['Michael Brown', 'MB', 'orange'], ['Ken Ishiguro', 'KI', 'purple']];
+const homeWhat = [
+  ['Updated the spend forecast', 'Anubis Switchyard Transformer Update', 'Plan'],
+  ['Asked for the asset condition', 'Alpine Meadows WD-LV-PM-0007', 'Explore'],
+  ['Submitted for approval', 'Whistler Poles Program', 'Plan'],
+  ['Commented on an idea', 'Cedar Park Feeder Hardening Program', 'Build'],
+  ['Published a framework', 'Q1 2026 Strategy Framework', 'Value'],
+  ['Changed the selected alternative', 'Athena Generator Upgrades', 'Plan'],
+  ['Added 3 documents', 'Upgrade to Achilles Station Facilities', 'Plan'],
+  ['Flagged a risk', 'Franklin Grid Pipe Twinning', 'Explore'],
+];
+const homeActivity = Array.from({ length: 32 }, (_, i) => {
+  const [name, initials, type] = homePeople[i % 4]; const [what, item, area] = homeWhat[i % 8];
+  return { id: 'a' + i, name, initials, type, what, item, area, time: i < 3 ? `${(i + 1) * 12} min ago` : i < 12 ? `${i - 1} h ago` : `${Math.floor(i / 6)} d ago`, read: i > 4 };
+});
+const homeAreas = ['Plan', 'Explore', 'Build', 'Value'];
+
+// Every Whistler portfolio the user can jump to: long enough to try typeahead (type a letter in the open menu).
+const homePortfolios = ['Whistler Americas', 'Whistler Asia Pacific & Japan', 'Whistler Europe, Middle East & Africa', 'Capital Allocation',
+  'Demo Portfolio', 'Drinking Water', 'Electrical Distribution', 'Electrical Generation', 'Electrical Transmission', 'Gas Distribution',
+  'Gas Transmission', 'Highways & Roads', 'Nuclear', 'Public Transit', 'Railway', 'Renewables', 'Standard Model Investments', 'Thermal', 'Wastewater'];
+
+function ScreenHome({ bp, height }) {
+  const { AppShell, NavBar, PageHeader, Button, Menu, HomeRowCard, ContentCard, ScrollArea, NotificationCard, Search, FilterPanel, Stack, Inline } = IFS;
+  const toast = useToast();
+  const [queue, setQueue] = React.useState(homeQueue.slice(1));
+  const [portfolio, setPortfolio] = React.useState('Whistler Americas');
+  const [q, setQ] = React.useState('');
+  const [areas, setAreas] = React.useState([]);
+  const [filterOpen, setFilterOpen] = React.useState(false);
+  const move = (from, to) => setQueue(r => { const n = [...r]; const [m] = n.splice(from, 1); n.splice(to, 0, m); return n; });
+  const top = homeQueue[0];
+  const list = homeActivity.filter(a => (!areas.length || areas.includes(a.area)) && (!q || `${a.what} ${a.item} ${a.name}`.toLowerCase().includes(q.toLowerCase())));
+
+  return (
+    <div style={{ width: '100%', height: '100%' }}>
+      <AppShell height={height} title="Home" /* a module's landing page: no module in the tab title (rule 9.27) */
+        navBar={<NavBar onSettings={openSettings} stages={DEMO_STAGES} defaultValue="command" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
+          onChange={navStage} onSearch={() => toast('Search')} onNotifications={() => toast('Notifications')} />}
+        cooper={{ prompts: ['Brief me', 'What needs my input first?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
+        <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--layout-page-gap)' }}>
+          <PageHeader eyebrow title="Your priorities" description="Ranked by Cooper from today’s signals across your portfolios"
+            actions={<Menu label="Go to portfolio" align="end" onSelect={it => { setPortfolio(it.label); toast(`Showing ${it.label}`); }}
+              items={homePortfolios.map(p => ({ label: p, selected: p === portfolio }))}
+              trigger={<Button type="secondary" size="m" iconRight="arrow-caret-down-filled">{portfolio}</Button>} />} />
+          <div className="pg-row" style={{ flexWrap: 'wrap', alignItems: 'flex-start' }}>
+            <Stack gap="200" className="pg-fill" style={{ flex: '2 1 36rem' }}>
+              <HomeRowCard type="primary" rank={1} title={top.title} badge={top.badge} description={top.description} metrics={homeMetrics(top)}
+                onOpen={() => goScreen(top.go)} openLabel={`Open ${top.title}`} />
+              {queue.map((d, i) => (
+                <HomeRowCard key={d.id} rank={i + 2} index={i} count={queue.length} title={d.title} badge={d.badge} description={d.description}
+                  metrics={homeMetrics(d)} onOpen={() => goScreen(d.go)} openLabel={`Open ${d.title}`} onMove={move}
+                  menu={[{ label: 'Snooze for a day', icon: 'calendar-time', onClick: () => toast(`Snoozed ${d.title}`) },
+                    { label: 'Dismiss', icon: 'system-close', onClick: () => { setQueue(r => r.filter(x => x.id !== d.id)); toast(`Dismissed ${d.title}`); } }]} />
+              ))}
+            </Stack>
+            <Stack gap="page-gap" style={{ flex: '1 1 22rem', minWidth: 0 }}>
+              <Stack gap="200">
+                <h2 className="t-heading-h4-semibold" style={{ margin: 0 }}>Recent</h2>
+                {homeRecent.map(r => (
+                  <ContentCard key={r.id} title={r.title} description={r.description} meta={r.meta} href={r.href}
+                    iconButton={{ icon: 'users-group', label: `Share ${r.title}`, onClick: () => toast(`Share ${r.title}`) }} />
+                ))}
+              </Stack>
+              <Stack gap="200">
+                <Inline gap="200" align="center" style={{ justifyContent: 'space-between' }}>
+                  <h2 id="home-activity-title" className="t-heading-h4-semibold" style={{ margin: 0 }}>Activity</h2>
+                </Inline>
+                <Search placeholder="Search activity" value={q} onChange={setQ} filter filtersApplied={areas.length > 0}
+                  onFilter={() => setFilterOpen(o => !o)} resultCount={q ? list.length : undefined} style={{ width: '100%' }} />
+                {filterOpen && <FilterPanel inline kind="simple" title="Area" options={homeAreas.map(a => ({ value: a, label: a }))} value={areas}
+                  onChange={setAreas} onClearAll={() => setAreas([])} width="100%" />}
+                <ScrollArea maxHeight={420} aria-labelledby="home-activity-title">
+                  <Stack gap="100">
+                    {list.map(a => (
+                      <NotificationCard key={a.id} type="specific" read={a.read} title={a.what} meta={`${a.item} · ${a.area}`} time={a.time}
+                        avatar={{ initials: a.initials, type: a.type, name: a.name }} onClick={() => toast(`Opening ${a.item}`)} />
+                    ))}
+                  </Stack>
+                </ScrollArea>
+              </Stack>
+            </Stack>
+          </div>
+        </div>
+      </AppShell>
+    </div>
+  );
+}
+
+SCREENS.push({ id: 'home', name: 'Home (Command)', Comp: ScreenHome });
+
+// ---- 08-explore.jsx
+// Screen 08 — Explore (map). EntityHeader variant="map" (search + filter dot), MapBar at the bottom, a Panel over the map (glass)
+// holding the asset hierarchy as a Tree with folder icons (short rows, ARIA tree), FloatingBar for the picked asset (Secondary + Primary,
+// arrow keys), a Drawer for its details (folded / small / large), a Popover with a Search inside, and a searchable MultiSelect in the drawer.
+// Data: the 12 Alpine Meadows pad-mount transformers (CLTDEMO assets 76500–76511, Pad-Mount Transformer Replacement Program V2).
+// The risk level per transformer is invented for the demo (the source has no score for these assets).
+const explorePins = [
+  ['0002', 'danger', 120, 140], ['0003', 'warning', 260, 90], ['0004', 'neutral', 400, 150], ['0005', 'danger', 540, 110],
+  ['0006', 'neutral', 680, 180], ['0007', 'warning', 820, 130], ['0008', 'neutral', 300, 320], ['0009', 'danger', 460, 360],
+  ['0010', 'neutral', 620, 330], ['0011', 'warning', 780, 380], ['0018', 'neutral', 940, 300], ['0019', 'danger', 1080, 240],
+].map(([n, risk, x, y]) => ({ id: `pm-${n}`, name: `Alpine Meadows WD-LV-PM-${n}`, risk, x, y, inService: n === '0018' || n === '0019' ? 'Apr 8, 1945' : 'Jun 7, 1944' }));
+const exploreRiskLabel = { danger: 'High risk', warning: 'Medium risk', neutral: 'Low risk' };
+const exploreRiskIndicator = { danger: 'red', warning: 'orange', neutral: 'gray' };
+
+// Asset hierarchy (from the asset records' hierarchy paths), folders at every level, the transformers as leaves.
+const exploreTree = [
+  { id: 'wg', label: 'Whistler Group', children: [
+    { id: 'el', label: 'Electrical', children: [
+      { id: 'ed', label: 'Electrical distribution', children: [
+        { id: 'pmt', label: 'Pad-mount transformer replacement program', children: [
+          { id: 'am', label: 'Alpine Meadows', children: explorePins.map(p => ({ id: p.id, label: p.name.replace('Alpine Meadows ', ''), folder: false })) },
+        ] },
+        { id: 'poles', label: 'Whistler poles program', children: [{ id: 'p-1', label: 'Pole 235', folder: false }, { id: 'p-2', label: 'Pole 236', folder: false }] },
+      ] },
+      { id: 'eg', label: 'Electrical generation', children: [
+        { id: 'anubis', label: 'Anubis Unit 2', children: [{ id: 'anubis-tx', label: 'Anubis Switchyard Transformer #1', folder: false }] },
+        { id: 'bacchus', label: 'Bacchus Station - Unit 01', children: [{ id: 'bacchus-g', label: 'Combustion turbine generator 011', folder: false }] },
+      ] },
+      { id: 'et', label: 'Electrical transmission', children: [{ id: 'row', label: 'Right of ways (corridors)', children: [{ id: 'pine', label: 'Corridor 919362849 Pine Ridge', folder: false }] }] },
+    ] },
+    { id: 'gas', label: 'Gas', children: [{ id: 'eldo', label: 'Eldoradoville Station', children: [{ id: 'eldo-1', label: 'Regulator component 1', folder: false }, { id: 'eldo-2', label: 'Regulator component 2', folder: false }] }] },
+    { id: 'water', label: 'Water', children: [{ id: 'ww', label: 'Water & wastewater', children: [{ id: 'wm-100', label: 'Water main segment 0100', folder: false }] }] },
+  ] },
+];
+const exploreLayers = ['Assets', 'Feeders', 'Substations', 'Poles', 'Vegetation corridors', 'Flood zones', 'Wildfire risk', 'Customer density', 'Outages (last 30 days)', 'Work orders'];
+const exploreInvestments = ['Pad-Mount Transformer Replacement Program V2', 'Network Reliability Enhancement', 'Upgrade to Achilles Station Facilities', 'Whistler Poles Program',
+  'Anubis Switchyard Transformer Update', 'Athena Generator Upgrades', 'Bacchus Generator Upgrades', 'Franklin Grid Pipe Twinning', 'Middlebury Line - Increase Train Length']
+  .map(v => ({ value: v, label: v }));
+
+function ScreenExplore({ bp, height }) {
+  const { AppShell, NavBar, SideNav, EntityHeader, MapBar, CanvasBackground, CanvasConnector, MapPin, Panel, Tree, FloatingBar, Drawer, Indicator,
+    Popover, IconButton, Checkbox, Stack, FilterPanel, MultiSelect } = IFS;
+  const toast = useToast();
+  const [view, setView] = React.useState({ x: 40, y: 60, zoom: 1 });
+  const [picked, setPicked] = React.useState(null);
+  const [risk, setRisk] = React.useState([]);
+  const [filterOpen, setFilterOpen] = React.useState(false);
+  const [drawer, setDrawer] = React.useState(false);
+  const [layerQ, setLayerQ] = React.useState('');
+  const [layers, setLayers] = React.useState(['Assets', 'Feeders']);
+  const [linked, setLinked] = React.useState(['Pad-Mount Transformer Replacement Program V2']);
+  const [mapValues, setMapValues] = React.useState({ region: 'North', domain: 'Power', scale: '1:25k' });
+  const [open, setOpen] = React.useState(['wg', 'el', 'ed', 'pmt', 'am']);
+  const pin = explorePins.find(p => p.id === picked);
+  const shown = explorePins.filter(p => !risk.length || risk.includes(p.risk));
+  const pick = id => { setPicked(id); };
+
+  const layersPopover = (
+    <Popover align="end" title="Layers" count={layers.length} search="Search layers" searchValue={layerQ} onSearchChange={setLayerQ}
+      trigger={<IconButton icon="map-layers" label="Layers" size="s" />}>
+      <Stack gap="100">
+        {exploreLayers.filter(l => !layerQ || l.toLowerCase().includes(layerQ.toLowerCase())).map(l => (
+          <Checkbox key={l} checked={layers.includes(l)} onChange={on => setLayers(s => (on ? [...s, l] : s.filter(x => x !== l)))}>{l}</Checkbox>
+        ))}
+      </Stack>
+    </Popover>
+  );
+
+  return (
+    <div style={{ width: '100%', height: '100%' }}>
+      <AppShell height={height} title="Alpine Meadows" module="Explore" /* tab title, rule 9.27 */
+        navBar={<NavBar onSettings={openSettings} stages={DEMO_STAGES} defaultValue="explore" onChange={navStage} hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
+          onSearch={() => toast('Search')} onNotifications={() => toast('Notifications')} />}
+        sideNav={<SideNav title="Explore" defaultCollapsed defaultValue="map" items={[{ id: 'map', label: 'Map' }, { id: 'studies', label: 'Study areas' }]}
+          onSelect={id => id !== 'map' && toast('Study areas aren’t part of this prototype')} />}
+        header={<EntityHeader variant="map" filtersApplied={risk.length > 0} onFilter={() => setFilterOpen(o => !o)}
+          search={{ placeholder: 'Search assets', suggestions: ['Which transformers are past 80 years?', 'Show high-risk assets near Ridgeview'],
+            onSubmit: v => toast(`Searching the map: ${v}`) }}
+          collaborators="3/5" onCollaborators={() => toast('Collaborators')} onComments={() => toast('Comments')} />}
+        panelMode="over"
+        panel={drawer && pin ? null /* the details drawer takes the panel's place while it is open */ : <Panel title="Asset hierarchy" showEvidence={false} actions={layersPopover}>
+          <Tree role="tree" aria-label="Asset hierarchy" icons size="s" items={exploreTree} value={picked || undefined}
+            expanded={open} onExpandedChange={setOpen}
+            onSelect={id => { if (explorePins.some(p => p.id === id)) pick(id); }} />
+        </Panel>}
+        bottom={<MapBar values={mapValues} onFieldChange={(k, v) => setMapValues(m => ({ ...m, [k]: v }))} lastSync="Synced 4 min ago" prompts={['What’s driving the risk here?', 'Compare with last year']}
+          onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')}
+          fields={[{ key: 'region', label: 'Region', options: ['North', 'South', 'East', 'West'] }, { key: 'domain', label: 'Domain', options: ['Power', 'Gas', 'Water'] },
+            { key: 'scale', label: 'Scale', options: ['1:5k', '1:25k', '1:100k'], zoom: true }]}
+          tools={[{ icon: 'map-compass', label: 'Reset bearing', onClick: () => setView({ x: 40, y: 60, zoom: 1 }) }, { icon: 'map-location', label: 'My location', onClick: () => toast('My location') }]} />}>
+        <div style={{ position: 'relative', height: '100%' }}>
+          <CanvasBackground view={view} onViewChange={setView} aria-label="Alpine Meadows map" style={{ position: 'absolute', inset: 0 }}>
+            {/* two feeders: the first six transformers and the last six, each joined in order */}
+            {shown.slice(1).map((p, i) => explorePins.indexOf(p) % 6 !== 0 && explorePins.indexOf(shown[i]) === explorePins.indexOf(p) - 1 &&
+              <CanvasConnector key={'l' + p.id} from={{ x: shown[i].x, y: shown[i].y }} to={{ x: p.x, y: p.y }} />)}
+            {shown.map(p => (
+              <div key={p.id} style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translate(-50%, -100%)' }}>
+                <MapPin status={p.risk} icon="asset type-transformer" label={`${p.name}, ${exploreRiskLabel[p.risk]}`}
+                  selected={picked === p.id} dimmed={picked != null && picked !== p.id} onSelectedChange={on => pick(on ? p.id : null)} />
+              </div>
+            ))}
+          </CanvasBackground>
+          {filterOpen && <div style={{ position: 'absolute', top: 'var(--space-200)', insetInlineStart: 'var(--layout-page-margin)', zIndex: 'var(--z-index-popover)' }}>
+            <FilterPanel inline kind="simple" title="Risk" options={['danger', 'warning', 'neutral'].map(v => ({ value: v, label: exploreRiskLabel[v] }))}
+              value={risk} onChange={setRisk} onClearAll={() => setRisk([])} resultCount={shown.length} />
+          </div>}
+          <FloatingBar open={!!pin && !drawer} category="Asset" categoryIcon="asset type-transformer" item={pin ? pin.name.replace('Alpine Meadows ', '') : ''}
+            badge={pin && <Indicator size="xs" type={exploreRiskIndicator[pin.risk]}>{exploreRiskLabel[pin.risk]}</Indicator>}
+            secondaryAction={{ label: 'View details', onClick: () => setDrawer(true) }}
+            primaryAction={{ label: 'Create idea', onClick: () => goScreen('filtering') }}
+            onClose={() => setPicked(null)} />
+          <Drawer open={drawer && !!pin} onOpenChange={setDrawer} title={pin ? pin.name : 'Asset'} defaultSize="small">
+            {pin && <Stack gap="stack">
+              <IFS.ReadinessFacts rows={[['Asset type', 'Pad-mount transformer'], ['In service', pin.inService], ['Age', '81 years'], ['Risk', exploreRiskLabel[pin.risk]]]} />
+              <MultiSelect searchable label="Linked investments" options={exploreInvestments} value={linked} onChange={setLinked} />
+            </Stack>}
+          </Drawer>
+        </div>
+      </AppShell>
+    </div>
+  );
+}
+
+SCREENS.push({ id: 'explore', name: 'Explore (map)', Comp: ScreenExplore });
+
+// ---- 09-investment.jsx
+// Screen 09 — Plan · one investment (an entity page). Breadcrumb (7 levels: the middle folds into "…"), EntityHeader with StageProgress
+// (128 per stage; the long stage names are cut with a tooltip), Tabs that overflow into "More", SideNav built on Tree (a group with a page,
+// a group without one, a section with a title action), ContextBar, and a modal of each size by task: s Delete / Submit, m Edit details, l Compare.
+// Data: Anubis Switchyard Transformer Update (CLTDEMO 2900, NG150017) with its two alternatives and their CAPEX by year.
+const invTrail = ['Whistler Group', 'z_Special Projects', 'Standard Model Investments', 'Electrical', 'Electrical Generation', 'Nuclear'];
+const invAlternatives = [
+  { id: 'alt-replace', name: 'Replace Transformer', selected: true, spend: '$20.4M', value: '76,679', start: 'Jul 1, 2028', end: 'Dec 31, 2031',
+    capex: { 2028: '$1.67M', 2029: '$3.60M', 2030: '$4.81M', 2031: '$10.06M', 2032: '—', 2033: '—' } },
+  { id: 'alt-refurb', name: 'Refurbish Transformer', selected: false, spend: '$13.1M', value: '32,115', start: 'Jul 1, 2028', end: 'Feb 8, 2033',
+    capex: { 2028: '$1.09M', 2029: '$2.22M', 2030: '$2.98M', 2031: '$6.52M', 2032: '—', 2033: '$0.10M' } },
+];
+const invYears = [2028, 2029, 2030, 2031, 2033]; // 2032 has no spend in either alternative
+const invStages = ['Initial', 'Long term planning', 'Short term planning', 'Execution', 'Closed'];
+const invOwners = ['Helmut Epp', 'Behzad Aalipur', 'Michael Brown', 'Ken Ishiguro'];
+const invTabs = [
+  { value: 'overview', label: 'Overview' }, { value: 'alternatives', label: 'Alternatives', count: 2 }, { value: 'spend', label: 'Spend forecast' },
+  { value: 'value', label: 'Value' }, { value: 'risk', label: 'Risk', count: 4 }, { value: 'milestones', label: 'Milestones', count: 5 },
+  { value: 'assets', label: 'Assets', count: 1 }, { value: 'documents', label: 'Documents', count: 3 }, { value: 'approvals', label: 'Approvals' },
+  { value: 'scenarios', label: 'Scenarios', count: 3 }, { value: 'related', label: 'Related investments', count: 2 }, { value: 'constraints', label: 'Constraints' },
+  { value: 'custom', label: 'Custom fields' }, { value: 'notes', label: 'Notes' }, { value: 'activity', label: 'Activity' },
+];
+const invNav = [
+  { id: 'investments', label: 'Investments', href: '#investment', children: [
+    { id: 'anubis', label: 'Anubis Switchyard Transformer Update', href: '#investment' },
+    { id: 'athena', label: 'Athena Generator Upgrades' },
+    { id: 'bacchus', label: 'Bacchus Generator Upgrades' },
+  ] },
+  { id: 'scenarios', label: 'Scenarios', children: [{ id: 's1684', label: '01_Requested' }, { id: 's6864', label: '02_Optimized' }, { id: 's7244', label: '05_Re-Optimized' }] },
+  { type: 'section', label: 'Reports', action: { icon: 'system-plus', label: 'Create report' }, items: [
+    { id: 'r-spend', label: 'Spend by year' }, { id: 'r-value', label: 'Value by measure' }, { id: 'r-risk', label: 'Risk register' },
+  ] },
+];
+
+function ScreenInvestment({ bp, height }) {
+  const { AppShell, NavBar, SideNav, Breadcrumb, EntityHeader, StageProgress, Indicator, CollaboratorsButton, CommentButton, Button, Tabs,
+    StatCard, ContentCard, ContextBar, DocumentsContext, useDocuments, Modal, Table, TextField, TextArea, Select, EmptyState, Stack } = IFS;
+  const toast = useToast();
+  const [tab, setTab] = React.useState('overview');
+  const [alts, setAlts] = React.useState(invAlternatives);
+  const [modal, setModal] = React.useState(null); // { kind: 'delete' | 'submit' | 'edit' | 'compare', alt }
+  const [name, setName] = React.useState('Anubis Switchyard Transformer Update');
+  const [owner, setOwner] = React.useState('Helmut Epp');
+  const close = () => setModal(null);
+  const docs = useDocuments({ defaultDocuments: [
+    { id: 'd1', name: 'Switchyard inspection report 2025.pdf', date: 'Oct 14, 2025' },
+    { id: 'd2', name: 'Transformer replacement estimate.xlsx', date: 'Sep 30, 2025' },
+    { id: 'd3', name: 'Outage plan Unit 1.docx', date: 'Aug 22, 2025' }] });
+  // Plan › Whistler Group › … › Nuclear › the investment: 8 levels, so the middle folds into "…" (each hidden level is a link)
+  const crumbs = [{ label: 'Plan', href: '#investment-plan' }, ...invTrail.map((l, i) => ({ label: l, href: `#investment-p${i}` })), { label: name }];
+
+  const header = (
+    <EntityHeader title={name} id="NG150017" onTitleMenu={() => toast('Investment activity')}
+      status={<Indicator size="xs" type="gray">Draft</Indicator>}
+      center={<StageProgress current={1} steps={invStages.map(label => ({ label }))} />}
+      actions={<>
+        <CollaboratorsButton accepted={2} invited={3} onClick={() => toast('Collaborators')} />
+        <CommentButton onClick={() => toast('Comments')} />
+        <Button type="secondary" size="s" onClick={() => setModal({ kind: 'edit' })}>Edit details</Button>
+      </>}
+      primaryAction={<Button type="primary" size="s" onClick={() => setModal({ kind: 'submit' })}>Submit</Button>} />
+  );
+
+  const overview = <>
+    <StatCard cards={[
+      { title: 'Total spend', value: '$20.4M', description: 'Replace transformer, 2028–2031', descriptionPosition: 'inline' },
+      { title: 'Value', value: '76,679', description: 'value framework score', descriptionPosition: 'inline' },
+      { title: 'Spend starts', value: 'Jul 2028' },
+      { title: 'In service', value: 'Dec 2031' },
+    ]} />
+    <p className="t-body-m-regular" style={{ margin: 0, color: 'var(--color-text-soft)', maxWidth: '72ch' }}>
+      Recent inspections raised several issues with the switchyard transformer in Anubis Nuclear Station Unit 1. It is not yet near end of life,
+      but the reliability, safety and environmental risks need investment now. Both replacement and refurbishment were considered.</p>
+    <Stack gap="200">
+      <IFS.Inline gap="200" align="center" style={{ justifyContent: 'space-between' }}>
+        <h2 className="t-heading-h4-semibold" style={{ margin: 0 }}>Alternatives</h2>
+        <Button type="tertiary" size="s" iconLeft="compare" onClick={() => setModal({ kind: 'compare' })}>Compare</Button>
+      </IFS.Inline>
+      <div className="ifs-grid">
+        {alts.map(a => (
+          <ContentCard key={a.id} className="ifs-span-6" title={a.name} description={`${a.start} – ${a.end}`} meta={a.spend}
+            selected={a.selected} onClick={() => setTab('alternatives')}
+            tertiaryAction={a.selected ? undefined : { children: 'Delete', iconLeft: 'system-trash-delete', onClick: () => setModal({ kind: 'delete', alt: a }) }}
+            primaryAction={a.selected ? undefined : { children: 'Select', onClick: () => { setAlts(l => l.map(x => ({ ...x, selected: x.id === a.id }))); toast(`${a.name} selected`); } }} />
+        ))}
+      </div>
+    </Stack>
+  </>;
+
+  const compareColumns = [
+    { key: 'name', title: 'Alternative', width: '1fr' },
+    ...invYears.map(y => ({ key: 'y' + y, title: String(y), width: 96, type: 'number' })),
+    { key: 'spend', title: 'Total', width: 96, type: 'number' },
+    { key: 'value', title: 'Value', width: 96, type: 'number' },
+  ];
+  const compareRows = alts.map(a => ({ id: a.id, name: a.name, spend: a.spend, value: a.value,
+    ...Object.fromEntries(invYears.map(y => ['y' + y, a.capex[y]])) }));
+
+  return (
+    <div style={{ width: '100%', height: '100%' }}>
+      <AppShell height={height} title={name} module="Plan" /* tab title, rule 9.27 */
+        navBar={<NavBar onSettings={openSettings} stages={DEMO_STAGES} defaultValue="plan" onChange={navStage} hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
+          onSearch={() => toast('Search')} onNotifications={() => toast('Notifications')} />}
+        sideNav={<SideNav title="Plan" items={invNav} defaultValue="anubis" defaultCollapsed /* collapsed so the header has room for StageProgress */
+          onSelect={id => id !== 'anubis' && id !== 'investments' && toast('This page isn’t part of this prototype')} />}
+        header={header}
+        bottom={<ContextBar left={<DocumentsContext controller={docs} />}
+          prompts={['Why replace, not refurbish?', 'What happens if we defer a year?']} onPrompt={l => toast(`Asked Cooper: ${l}`)} onCooper={() => toast('Opening Cooper')} />}>
+        <Stack gap="page-gap" style={{ boxSizing: 'border-box', width: '100%', maxWidth: 'calc(var(--layout-max-content-width) + 2 * var(--layout-page-margin))', margin: '0 auto', padding: 'var(--layout-page-gap) var(--layout-page-margin)' }}>
+          <div><Breadcrumb items={crumbs} /></div>
+          <Tabs aria-label="Investment views" items={invTabs} value={tab} onChange={setTab} />
+          {tab === 'overview' ? overview
+            : <EmptyState cause="empty-container" heading={invTabs.find(t => t.value === tab).label} body="This view isn’t part of this prototype." />}
+        </Stack>
+      </AppShell>
+
+      {/* s: a confirmation (one decision) */}
+      <Modal open={!!modal && modal.kind === 'delete'} onOpenChange={o => !o && close()} size="s" title="Delete alternative?"
+        secondaryAction={{ label: 'Cancel', onClick: close }}
+        primaryAction={{ label: 'Delete', onClick: () => { setAlts(l => l.filter(a => a.id !== modal.alt.id)); toast(`${modal.alt.name} deleted`); close(); } }}>
+        <p className="t-body-m-regular" style={{ margin: 0 }}>{modal && modal.alt ? modal.alt.name : ''} and its spend forecast will be deleted. You can’t undo this.</p>
+      </Modal>
+      <Modal open={!!modal && modal.kind === 'submit'} onOpenChange={o => !o && close()} size="s" title="Submit for approval?"
+        secondaryAction={{ label: 'Cancel', onClick: close }} primaryAction={{ label: 'Submit', onClick: () => { toast('Submitted to Michael Brown for approval'); close(); } }}>
+        <p className="t-body-m-regular" style={{ margin: 0 }}>Michael Brown approves investments under $25M. You can still edit it until it’s approved.</p>
+      </Modal>
+      {/* m: a form with several fields */}
+      <Modal open={!!modal && modal.kind === 'edit'} onOpenChange={o => !o && close()} size="m" title="Edit details"
+        secondaryAction={{ label: 'Cancel', onClick: close }} primaryAction={{ label: 'Save', onClick: () => { toast('Details saved'); close(); } }}>
+        <Stack gap="stack">
+          <TextField label="Name" required value={name} onChange={v => setName(v)} />
+          <TextArea size="m" label="Description" defaultValue="Recent inspections raised several issues with the switchyard transformer in Anubis Nuclear Station Unit 1." />
+          <Select label="Owner" options={invOwners} value={owner} onChange={setOwner} />
+          <Select label="Portfolio" options={['Nuclear', 'Renewables', 'Thermal']} defaultValue="Nuclear" />
+        </Stack>
+      </Modal>
+      {/* l: wide content, a table */}
+      <Modal open={!!modal && modal.kind === 'compare'} onOpenChange={o => !o && close()} size="l" title="Compare alternatives"
+        secondaryAction={{ label: 'Close', onClick: close }}
+        primaryAction={{ label: 'Export', onClick: () => { toast('Exported the comparison'); close(); } }}>
+        <Table columns={compareColumns} rows={compareRows} rowHeight={48} />
+      </Modal>
+    </div>
+  );
+}
+
+SCREENS.push({ id: 'investment', name: 'Plan · Investment', Comp: ScreenInvestment });
+
+
+// In-app navigation between the screens (hash = screen id, e.g. #library)
 function goScreen(id) { location.hash = id; }
+const STAGE_SCREEN = { command: 'home', value: 'dashboard', explore: 'explore', build: 'filtering', plan: 'investment' };
 function navStage(v) {
-  if (v === 'build') goScreen('filtering');
-  else if (v === 'value') goScreen('dashboard');
+  if (STAGE_SCREEN[v]) goScreen(STAGE_SCREEN[v]);
   else window.__toast && window.__toast('This stage isn’t part of this prototype');
 }
 function goValueNav(id) {
@@ -870,7 +1247,7 @@ function DisplaySettings({ open, onClose }) {
   React.useEffect(() => { if (open) { const cur = IFS.getDensity(); setStart(cur); setD(cur); } }, [open]);
   const pick = v => { setD(v); IFS.setDensity(v); };
   const cancel = () => { IFS.setDensity(start); onClose(); };
-  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" width={440}
+  return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
     secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: onClose }}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack)' }}>
       <div>

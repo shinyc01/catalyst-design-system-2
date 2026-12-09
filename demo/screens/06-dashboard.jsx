@@ -1,8 +1,5 @@
 // Screen 06 — Dashboard (Value · Active Framework). Builder: data. Spec: specs/dashboard.md
-const dashboardStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const dashboardStages = DEMO_STAGES; // shared, with links (shell.html)
 const dashboardNav = [
   { id: 'active', label: 'Active framework' },
   { type: 'section', label: 'Library', items: [{ id: 'strategy', label: 'Strategy frameworks' }, { id: 'valuefw', label: 'Value frameworks' }, { id: 'models', label: 'Value models' }] },

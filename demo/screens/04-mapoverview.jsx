@@ -2,10 +2,7 @@
 // Built only from IFS kit components; own markup = layout wrappers. The Strategic Objectives tree is a faithful but
 // simplified copy of the Figma map (same cards, order and positions; connectors are kit CanvasConnector curves).
 
-const mapovStages = [
-  { value: 'command', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
-  { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' },
-];
+const mapovStages = DEMO_STAGES; // shared, with links (shell.html)
 const mapovValueNav = [
   { id: 'active', label: 'Active framework' },
   { type: 'section', label: 'Library', items: [{ id: 'strategy', label: 'Strategy frameworks' }, { id: 'value', label: 'Value frameworks' }, { id: 'models', label: 'Value models' }] },
