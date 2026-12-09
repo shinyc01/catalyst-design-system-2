@@ -9,7 +9,7 @@ export default {
   component: IFS["ChipRow"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** none (kit-only: filter chips on one line, the rest behind \"+N\", 3-B, owner Dec 8)" } },
+    docs: { description: { component: "**Figma:** none (kit-only: chips on one line by use, B5 owner Dec 9: quick filters scroll with a fade, removable set values fold into \"+N\"; never applied filters, SR-4)" } },
     
     
   },

@@ -9,7 +9,7 @@ export default {
   component: IFS["NavBar"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** global-header (69:3736), nav-bar-page-atom (69:4012)\n\n\nUse: An older 48 nav bar in some pattern screens. Use `NavBar` instead.\n\n\nUse: One stage tab in the nav bar; building block." } },
+    docs: { description: { component: "**Figma:** global-header (69:3736), nav-bar-page-atom (69:4012)\n\n\nUse: An older 48 nav bar in some pattern screens. Use `NavBar` instead.\n\n\nUse: One stage tab in the nav bar; building block. States (A6, owner Dec 9; the ghost buttons, as the SideNav rows): the other stages rest in `--color-text-soft` and turn `--color-text` on hover (pressed stays soft); hover `--color-state-control-hover`, pressed `--color-state-control-pressed`; the current stage (`aria-current=\"page\"`) `--color-state-control-pressed` + `--color-text` (rule 7.1). With `href` it renders a link (rule 7.1, 4-A)." } },
     design: [{"name":"global-header","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=69-3736"},{"name":"nav-bar-page-atom","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=69-4012"}],
     
   },

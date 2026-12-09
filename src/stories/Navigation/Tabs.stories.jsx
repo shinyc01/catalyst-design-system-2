@@ -9,7 +9,7 @@ export default {
   component: IFS["Tabs"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** tab (1440:5039), tab-organism (3412:32038)\n\n\nUse: One tab; use `show-counter` for table filter tabs.\n\n\nUse: Switching between peer views of one page; also the library table filter with counts (rule 14.6).\n\nDon't: Stage or section navigation, or step progress." } },
+    docs: { description: { component: "**Figma:** tab (1440:5039), tab-organism (3412:32038)\n\n\nUse: One tab; use `show-counter` for table filter tabs.\n\n\nUse: Switching between peer views of one page; also the library table filter with counts (rule 14.6).\n\nOverflow (4-B / 4-B2, owner Dec 9): tabs never scroll. The tabs that don't fit go into \"More\" on every device: it sits right after the last visible tab, looks like a tab (\"More\" + 16 chevron) and shows no count; it opens the kit `Menu` with each hidden tab and its count. The selected tab always stays in the row (picking a hidden one swaps it into the last visible place). `moreLabel` renames it.\n\nDon't: Stage or section navigation, or step progress." } },
     design: [{"name":"tab","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1440-5039"},{"name":"tab-organism","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=3412-32038"}],
     
   },

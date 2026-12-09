@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.11, generated 2026-12-09. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.12, generated 2026-12-09. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -939,7 +939,9 @@ compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-val
 without `from` only the `to` column shows). The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
 Dashboards (Nov 25): one variant, size="m" descriptionPosition="inline" — its height comes from its content (--space-inset all round,
 title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.
-`function StatCard({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', badge, compare, loading, children, className, ...rest })`
+Row of stat cards (B7, owner Dec 9; Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with `cards` = [StatCard props] draws the row:
+rows 1 (every card on one line, equal width) | 2 (two per line), on the grid; children = extra cards/nodes. StatCardsRow stays a deprecated alias.
+`function StatCard({ cards, rows, ...props })`
 
 ### ContentCard
 **Tier:** Component
@@ -1243,14 +1245,18 @@ the IFS.format currency), min, max, step (default 1), suffix, decimals (fixed de
 **In handovers:** placed 37× (Value, Build) · usual: type general 100%
 Figma: search-regular-organism (153:63462)
 Props: placeholder (default "Search"; screens name what it searches, "Search investments", rule 8.46), value / defaultValue / onChange(value, event), onSearch(value) on Enter,
-filter (Figma Filter boolean → filter icon button; onFilter called on click), disabled, state hover|focus (gallery only).
-scope + onScopeRemove (2-E, owner Dec 8): a type / scope filter at the start of the field (global search: only "Assets"), drawn as the
-kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
+filter (Figma Filter boolean → the kit FilterButton, Tertiary S with a 16 icon, SR-1 / SR-9 Dec 9; onFilter called on click), filtersApplied
+(SR-1 / SR-4: the dot while any filter is on; applied filters live behind the button, never as chips), disabled, state hover|focus (gallery only).
+Width (SR-6, Dec 9): 360 by default (a page or table toolbar), 248 in the map bar, full width inside a panel, drawer, popover or column filter.
+scope + onScopeRemove (2-E, owner Dec 8; SR-4 Dec 9: Global Search only): the Global Search type pill at the start of the field (only "Assets"),
+drawn as the kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
 A clear (×) button appears once there is text; Escape also clears.
 resultCount (2.0.11, IF-9; Figma "the number of results is announced", 4.1.3, rule 9.19): the screen passes the number of results for the
 current text, and the field announces it politely once typing pauses ("12 results"; 0 = No results for “text”); resultLabel(count, text)
 words it ("12 investments found").
-`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, className, style, ...rest })`
+inputRef (5-P1, Dec 9): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call
+e.preventDefault() to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.
+`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest })`
 
 ### Checkbox
 **Tier:** Component
@@ -1328,27 +1334,36 @@ Examples (read before using any component below — shows the data shapes props 
 ### NavItem
 **Tier:** Component
 **In handovers:** only inside other components (3,234×); don't place on its own
-Figma: navigation-panel-atom (1544:2681) — one sidebar row.
+Figma: navigation-panel-atom (1544:2681) — one sidebar row (the atom; SideNav now draws its rows with Tree, A8 Dec 9).
 Props: type parent|child|submenu, active (Figma State=Active / Selected), disabled, cooper (Figma "Cooper recommended"),
-action = { icon, label, onClick } (Figma show-button; Child shows it on hover), expanded (submenu only), state (forced gallery state).
-`function NavItem({ type = 'parent', active, disabled, cooper, action, expanded, state, children, className, onClick, ...rest })`
+action = { icon, label, onClick } (Figma show-button; Child shows it on hover), expanded (submenu only), href (4-A, Dec 9: a link), state (forced gallery state).
+A8 (Dec 9): the child corner arrow is gone; states as every nav row (rule 7.1).
+`function NavItem({ type = 'parent', active, disabled, cooper, action, expanded, href, state, children, className, onClick, ...rest })`
 
 ### NavSubtitle
 **Tier:** Component
 Figma: navigation-panel-atom Type=Subtitle — section heading with optional "+" icon-button.
 `function NavSubtitle({ children, action, className })`
 
+### Tree
+**Tier:** Component
+Figma: navigation-panel-atom Type=Subtitle — section heading with optional "+" icon-button.
+`function Tree({ items = [], value, defaultValue, onSelect, expanded, defaultExpanded = [], onExpandedChange, icons = false, size = 's', role, className, ...rest })`
+
 ### SideNav
 **Tier:** Component
 **In handovers:** placed 2,718× (Value, Build, Explore, Plan, Command) · usual: View collapsed 75% · Page build 95%
 Figma: navigation-panel-organism (1545:2808) — the Level-2 sidebar (sidebar-pattern 4482:99996 is this filled in).
-Props: title (Figma "Bar name"), items: array of
-  { id, label, disabled, cooper, action }                         → Parent row
-  { type:'section', label, action, items:[{ id, label, ... }] }   → Subtitle + Child rows
-  { type:'submenu', id, label, defaultOpen, items:[...] }          → Submenu toggle + Child rows
-value / defaultValue / onSelect(id, item) for the active row; collapsed / defaultCollapsed / onCollapsedChange (View=Collapsed).
-children = Figma Content slot: custom content (e.g. a tree) shown under the title instead of / after the `items` rows.
-`function SideNav({ title, items = [], value, defaultValue, onSelect, collapsed, defaultCollapsed = false, onCollapsedChange, children, className, ...rest })`
+A8 (owner Dec 9): SideNav is the shell (title, collapse, sections with NavSubtitle, the Content slot); its rows are a Tree with no icons
+(icons for the Plan folder tree: `icons`). Props: title (Figma "Bar name"), items: array of
+  { id, label, href, disabled, cooper, action, children: [...] }   → a row; with children a group (caret; with href its label opens the page)
+  { type:'section', label, action, items:[...] }                   → NavSubtitle + its rows
+  { type:'submenu', id, label, defaultOpen, items:[...] }          → deprecated until 3.0 (warns once): a group = a row with children
+value / defaultValue / onSelect(id, item) for the current row; expanded / defaultExpanded / onExpandedChange (open group ids);
+icons, size (the Tree size: m by default, the SideNav row height --size-nav-row; s for the denser Plan folder tree); collapsed / defaultCollapsed / onCollapsedChange (View=Collapsed); hasNew (NV-U2: a dot on the collapsed
+rail's expand button, the kit ArrowButton, for the rare case that a page inside changed; no default use).
+children = Figma Content slot: custom content shown under the rows.
+`function SideNav({ title, items = [], value, defaultValue, onSelect, expanded, defaultExpanded, onExpandedChange, icons = false, size = 'm', collapsed, defaultCollapsed = false, onCollapsedChange, hasNew, children, className, ...rest })`
 
 ### Tab
 **Tier:** Component
@@ -1362,20 +1377,28 @@ Figma: tab (1440:5039). Props: size m|l, selected, disabled, count (Figma show-c
 Figma: tab-organism (3412:32038) — peer views of one page; also the table filter (tabs with counts).
 Props: items [{ value, label, count, disabled }], value / defaultValue / onChange(value), size m|l, aria-label.
 Arrow keys / Home / End move between tabs (automatic activation).
-`function Tabs({ items = [], value, defaultValue, onChange, size = 'm', className, ...rest })`
+Overflow (4-B / 4-B2, owner Dec 9): tabs that don't fit go into "More" on every device (no scroll). "More" sits right after the last visible
+tab and looks like a tab ("More" + 16 chevron, no count); it opens the kit Menu with each hidden tab and its count, in order. The selected tab
+always stays in the row: picking a hidden one swaps it in (it takes the last visible place). moreLabel (default "More").
+`function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', className, style, ...rest })`
 
 ### Crumb
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: breadcrumb-atom (3492:9413). Props: type previous|current|next, icon (Figma show-icon-left, previous only), disabled, state.
-`function Crumb({ type = 'previous', icon, disabled, state, children, className, ...rest })`
+Figma: breadcrumb-atom (3492:9413). Props: type previous|current (next: deprecated until 3.0, warns once; the trail ends at the
+current page, NV-U6), icon (Figma show-icon-left, previous only), href (4-A, Dec 9: a link; a button only for an in-page action), disabled, state.
+Height --size-control-s (4-T1), Label/M medium (NV-8). The current crumb is plain text with aria-current="page", not focusable (NV-U5).
+`function Crumb({ type = 'previous', icon, href, disabled, state, children, className, ...rest })`
 
 ### Breadcrumb
 **Tier:** Component
 **In handovers:** placed 618× (Build, Plan, Command) · usual: State=Default (100%)
 Figma: breadcrumb-organism (67:4698).
-Props: items [{ label, onClick, disabled }], current (index of the current crumb, default last), onSelect(index, item),
-back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left). Crumbs after `current` render as Type=Next.
+Props: items [{ label, href, onClick, disabled }], current (index of the current crumb, default last), onSelect(index, item),
+back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left).
+NV-U6 (Dec 9): the trail ends at the current page; items after `current` are not shown (they used to render as Type=Next).
+4-C (Dec 9): from 5 levels the middle folds: first, "…" (ghost S IconButton "Show hidden levels", opening the kit Menu with each hidden
+level as a link, in order), parent, current.
 `function Breadcrumb({ items = [], current, onSelect, back = true, className, ...rest })`
 
 ### StageProgress
@@ -1417,18 +1440,26 @@ item (2.0.7: the noun paged through, default "issue": "Previous issue" / "Next i
 Figma: canvas-container-atom (1440:5305) — one column heading of the canvas header. Optional action = { icon, label, onClick }.
 `function CanvasColumn({ children, action, className, ...rest })`
 
-### CanvasHeader
+### CanvasColumns
 **Tier:** Component
 **In handovers:** placed 184× (Value, Plan) · usual: State=Default (100%)
-Figma: canvas-header (1440:5321) — column strip under the page header on map views, plus the zoom ruler.
+Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.
+CanvasColumns (B1, owner Dec 9; was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).
 Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true).
-`function CanvasHeader({ columns, children, ruler = true, className, ...rest })`
+`function CanvasColumns({ columns, children, ruler = true, className, ...rest })`
+
+### CanvasHeader
+**Tier:** Component
+Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.
+CanvasColumns (B1, owner Dec 9; was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).
+Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true).
+`function CanvasHeader(props)`
 
 ### NavBarItem
 **Tier:** Component
 **In handovers:** only inside other components (14,135×); don't place on its own
-Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: active, disabled, state.
-`function NavBarItem({ active, disabled, state, children, className, ...rest })`
+Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: active, disabled, href (4-A, Dec 9: a link), state.
+`function NavBarItem({ active, disabled, href, state, children, className, ...rest })`
 
 ### NavBar
 **Tier:** Component
@@ -1436,41 +1467,32 @@ Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: acti
 Stage values: command | value | explore | build | plan | results ('home' is accepted as an alias of 'command').
 Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Collapsed (12:2340) and Collapsed opened (12:2352).
 One bar (2.0.3: replaces NavBarCollapsed and ResponsiveNavBar). It collapses by its own width: below collapseBelow (px,
-default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton secondary S) that
+default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, A6 Dec 9; was secondary) that
 opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
-Props: stages [{ value, label, disabled }], value / defaultValue / onChange, collapsed (force true/false; omit = by width),
+Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
 logo (node; defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications,
 user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
 `function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, onSearch, onSettings, onNotifications, hasNotifications, user, avatar, actions, className, ...rest })`
 
-### PageHeader
+### EntityHeader
 **Tier:** Component
 **In handovers:** placed 1,023× (Build, Value, Plan, Command) · usual: status progress bar 67%
-Figma: page-header (1588:1971) — Level-3 header at the top of the content area (the instance the Map overview screen uses;
-page-header-pattern / header-pattern are near-duplicates). Props: title, id (Figma ID), onBack (Figma "Show button back"),
-onTitleMenu (the title menu ▾ after the title and ID: opens the entity's ActivityPanel; required on an entity header, rule 12.1), status (node, e.g. an indicator), views (node, a `SegmentedControl size="s"` of icons; a divider precedes it),
-center (node, centred between left and right: e.g. StageProgress), actions (node, right side: e.g. Cooper chip, Share, primary button).
-The blur sits on a ::before layer, so fixed popovers/modals opened from header actions aren't trapped by it.
-Narrow widths (Nov 19, measured on the header itself):
-  1100+   one row as drawn: title · id · status · views | StageProgress | actions · primary.
-  1100+   StageProgress stays in the bar (centred when there is room, else between the title side and the buttons).
-  < 1100  (or when it can't fit at all) StageProgress leaves the bar and opens in a
-          popover from the status (hover shows, click pins; a "Progress" button when there is no status). Decided Nov 19:
-          no separate row for it.
-  < 720   (or whenever one row doesn't fit even without StageProgress) two rows. Row 1: back, title (truncates, never hidden).
-          Row 2, starting under the title (not under back): id + status together, views, the other actions, primary last.
-Props: title, id, onBack, backLabel (the back button's name and tooltip, default "Back"; name the destination: "Back to Value frameworks",
-rule 14.1 / WCAG 2.4.4), onTitleMenu, status, views, center (e.g. StageProgress), actions (secondary actions), primaryAction (the
-main button: always visible, last), progressLabel.
-`function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status, views: viewsIn, center, actions, primaryAction, progressLabel = 'Progress', className, ...rest })`
+EntityHeader variant="map" — Figma: explore-header (key ae9026ad…; Patterns copy 12:175111): the bar under the nav bar on the Explore map; its
+height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
+control height --size-control-s, "Search") + icon-button-filter (round, same height). End ("container-left"): collaborators button (Button
+Tertiary S, users-group, "3/5") + icon-button-comment.
+Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
+default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
+`function EntityHeader({ variant, ...props })`
 
-### PageTop
+### PageHeader
 **Tier:** Component
 **In handovers:** placed 405× (Value, Command, Plan) · usual: Type default 100%
 Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant
 Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.
-The page intro on a library / list page (a single object's page uses PageHeader instead). Column, gap 20:
+PageHeader (B1, owner Dec 9; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name
+PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
   then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
@@ -1478,16 +1500,32 @@ Props: title, description (one line; omit for a title-only page-top), eyebrow (F
 with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
 tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
 With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
-`function PageTop({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })`
+`function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })`
+
+### PageTop
+**Tier:** Component
+Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant
+Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.
+PageHeader (B1, owner Dec 9; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name
+PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
+  title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
+  then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
+  tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
+Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
+with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
+tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
+With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
+`function PageTop(props)`
 
 ### AppShell
 **Tier:** Component
 AppShell — NOT a Figma component. Reproduces the shell of pattern screen "Map - Overview - Default" (4484:116532):
-48px NavBar across the top, 240px SideNav below it on the left, then the content column with the PageHeader
-(+ optional CanvasHeader) on top, a scrolling content area and an optional side panel on the right.
+48px NavBar across the top, 240px SideNav below it on the left, then the content column with the EntityHeader
+(+ optional CanvasColumns) on top, a scrolling content area and an optional side panel on the right.
 Bar, sidebar, header and panel stay put; only content scrolls.
 Props: navBar, sideNav, header (nodes), panel (node, e.g. <Panel>; right of the content, below the header), bottom (node,
-e.g. a bottom sheet), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
+the ContextBar of a page inside one entity, or the MapBar), cooper (4-E2, owner Dec 9: on a page with no entity, no bar; { prompts, onPrompt,
+showPrompts, onCooper, cooperIndicator } floats the orb and prompts at the bottom end and pads the content; ignored when `bottom` is set), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
 title + module + product (rule 9.27, WCAG 2.4.2): set the browser tab title "{title} – {module} – {product}" while the shell is shown; product defaults to "IFS Copperleaf", a second product passes its own name
 (title = the page's own name; module omitted on a module's landing page); the old title comes back on unmount.
 Panel mode (decided Nov 19, guide/rules.md 3.18): set by the panel's JOB, not the screen.
@@ -1502,7 +1540,7 @@ The shell measures its own width and sets data-size xs|sm|md|lg|xl. A side nav w
 panel with a controlled `expanded`, is left alone.
 Content (rule 3.15): wrap each page's content in `.ifs-page` (page margin on all four sides, 1600 cap, centred); map and canvas
 pages (rule 3.21) fill the content area instead.
-`function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bottom, children, height, skipLabel = 'Skip to content', title, module, product = SHELL_PRODUCT, className, style, ...rest })`
+`function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bottom, cooper, children, height, skipLabel = 'Skip to content', title, module, product = SHELL_PRODUCT, className, style, ...rest })`
 
 ## patterns-activity
 
@@ -1753,7 +1791,7 @@ Props: controller (useCollaboration), open / onOpenChange, trigger (default Coll
 ### CollaboratorsMenu
 **Tier:** Pattern helper
 ───────────────────────────── CollaboratorsMenu ─────────────────────────────
-Pattern component: the drop-in for PageHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
+Pattern component: the drop-in for EntityHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
 modals + the push toast, all wired to one useCollaboration controller.
 Props: controller, defaultOpen, open / onOpenChange.
 `function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenChange })`
@@ -1889,7 +1927,7 @@ onDragStart (pointerdown on the title area — compact window is draggable).
 
 ### CooperLimitsNote
 **Tier:** Pattern helper
-Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the bottom sheet.
+Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the context bar.
 Props: type voice|text|fab (Figma Type: Voice opens by default; FAB button = Cooper avatar only),
 value / defaultValue / onChange (text), onSend(text), onTypeChange(type) (mic ↔ keyboard), onAttach, onExpand (hover control:
 "Expand to floating window"), speech (voice transcript; replaces the placeholder while the user talks), onFab (type=fab),
@@ -1976,7 +2014,7 @@ onRetry (error/offline/stopped-before-answer: "Try again"), onRegenerate (stoppe
 ### ChatCollapsedBar
 **Tier:** Component
 **In handovers:** placed 119× (Build, Value, Explore) · usual: Type voice-input 86%
-Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the bottom sheet.
+Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the context bar.
 Props: type voice|text|fab (Figma Type: Voice opens by default; FAB button = Cooper avatar only),
 value / defaultValue / onChange (text), onSend(text), onTypeChange(type) (mic ↔ keyboard), onAttach, onExpand (hover control:
 "Expand to floating window"), speech (voice transcript; replaces the placeholder while the user talks), onFab (type=fab),
@@ -2107,7 +2145,7 @@ default the title, written as verb + object, "Add reliability model"; never "Do 
 ### CooperChat
 **Tier:** Pattern helper
 CooperChat — the whole Cooper chat behaviour (pattern component; Patterns "Chat" section 67:121910).
-Sizes: closed (avatar + prompt chips in the bottom sheet) → bar (chat-collapsed-bar, voice by default) → compact (floating window)
+Sizes: closed (avatar + prompt chips in the context bar) → bar (chat-collapsed-bar, voice by default) → compact (floating window)
 → full (floating panel, one page margin in). Sending a message adds a UserMessage, then a CooperMessage that runs Analysing (Step n of total) →
 Streaming → Answered; Stop interrupts (keeps the user message; partial answer stays + Regenerate; before any text: Try again).
 Props: size / defaultSize / onSizeChange ('closed'|'bar'|'compact'|'full'), mode / defaultMode ('voice'|'text'),
@@ -2115,7 +2153,7 @@ messages / defaultMessages / onMessagesChange ([{ id, role:'user'|'cooper', text
 (default canned answers), prompts (empty-state chips in the full panel), renderPanel (wrap the full panel, e.g. with HistoryPanel),
 onHistory, historyOpen, speed (ms per streamed word, default 40; 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom),
 fullInset (space around the full panel; default the page margin, the same inset as Explore's map tools, rule 13.3; Nov 20), title / defaultTitle / onTitleChange, onNewChat,
-apiRef receives { send(question), setSize(size) } — e.g. bottom-sheet prompt chips send straight into the chat.
+apiRef receives { send(question), setSize(size) } — e.g. context-bar prompt chips send straight into the chat.
 `function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultMode = 'voice', onModeChange, messages, defaultMessages = [], onMessagesChange, answer, prompts = ['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?'], onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--layout-float-inset)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className })`
 
 ### 
@@ -2226,9 +2264,9 @@ searchThreshold, defaultQuery, width (300), className, style.
 
 ### DocumentsContext
 **Tier:** Pattern helper
-Pattern: DocumentsContext — the left side of the value bottom sheet: "Cooper’s context", the progress bar (required context,
+Pattern: DocumentsContext — the left side of the ContextBar: "Cooper’s context", the progress bar (required context,
 until 100 %), the documents button ("1 Document" / "N Documents"; hidden at 0; spinner while uploading), the Upload icon-button
-(editable only) and the popover 4px above the bar (portalled, fixed). Pass it as BottomSheet `left`.
+(editable only) and the popover 4px above the bar (portalled, fixed). Pass it as ContextBar `left`.
 Props: controller (useDocuments()), popoverOffset (px from the bar's left edge, default 12), title (default "Cooper’s context").
 `function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper’s context", className })`
 
@@ -2316,13 +2354,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### ExploreHeader
 **Tier:** Component
 **In handovers:** placed 274× (Explore, Command) · usual: Cooper badge no 63%
-Figma: explore-header (key ae9026ad…; Patterns copy 12:175111) — the bar under the nav bar on the Explore map; its height follows the tallest part + 4 top and bottom, so 36 / 32 / 32.
-Left (Figma "Content right slot"): smart-search-organism (248 wide, small control height --size-control-s, "Search") + icon-button-filter (round, same height).
-Right ("container-left"): collaborators button (Button Tertiary S, users-group, "3/5") + icon-button-comment.
-Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot),
-collaborators (label, default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra left content),
-actions (node: replaces the right side).
-`function ExploreHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5', onCollaborators, onComments, hasNewComments, children, actions, className, ...rest })`
+`function ExploreHeader(props)`
 
 ### HomeRowCard
 **Tier:** Component
@@ -2338,15 +2370,7 @@ openLabel (arrow name, default "Open"), loading, state hover|focus (forced, gall
 
 ### SideNavTree
 **Tier:** Pattern helper
-Pattern: SideNavTree — navigation-panel-organism (sidebar-organism View=Expanded/Collapsed) whose Content slot holds a
-folder tree, as the Plan stage draws it (Patterns 244:120655). Same shell as IFS.SideNav (title H4 in sentence case + collapse).
-Tree row: 32px, padding 8/8/8/4, caret (folders) + chat-folder 16 + Body/M/medium label; children indent 18px with a
-hairline guide. The open path (folders above the current row) gets a --color-border-soft outline; the current row also the
---color-state-selected fill and the 1 px --color-border-strong start-edge line (Q1; hover --color-state-hover, pressed --color-state-pressed; rule 7.1). Sections (e.g. "Ad hoc plans") = NavSubtitle + flat rows.
-Props: title, tree [{ id, label, folder (default: has children), children: [...] }], sections [{ label, action, items: [{ id, label }] }],
-value / defaultValue / onSelect(id, item), expanded / defaultExpanded (ids) / onExpandedChange,
-collapsed / defaultCollapsed / onCollapsedChange.
-`function SideNavTree({ title, tree = [], sections = [], value, defaultValue, onSelect, expanded, defaultExpanded = [], onExpandedChange, collapsed, defaultCollapsed = false, onCollapsedChange, className, ...rest })`
+`function SideNavTree({ tree = [], sections = [], ...rest })`
 
 ## patterns-table
 
@@ -2359,10 +2383,12 @@ Examples (read before using any component below — shows the data shapes props 
 Figma: smart-search-organism (2145:3758) — the Cooper search bar (Figma placeholder "Ask anything…"; the kit default is "Search", rule 8.46) (shown in older screens as "ai smart search").
 Props: type text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens),
 placeholder, value / defaultValue / onChange(value), onSubmit(value) on Enter or suggestion pick, onClear,
-suggestions (strings or {label,type,query}; shown in a search-modal while focused), suggestionsTitle, listening (voice: "…" state),
+suggestions (strings or {label,type,query}; SR-3, Dec 9: the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code,
+rule 14.26), suggestionsTitle, listening (voice: "…" state),
 recording (IF-11: the mic is on and words are arriving: keeps the listening look and a trailing "…" after the text; clear stays available; Figma 2145:4545),
-disabled, width (default 360, Figma), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
-state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageTop and ExploreHeader pass "/", rule 9.18).
+disabled, width (default 360, Figma; SR-6, Dec 9: 360 in a page or table toolbar, 248 in the map bar, "100%" inside a panel, drawer or popover), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
+The focus ring shows on any focus, a click included (SR-5, Dec 9, rule 7.3). The voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9).
+state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageHeader and EntityHeader variant="map" pass "/", rule 9.18).
 The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
 `function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })`
 
@@ -2489,7 +2515,7 @@ Props:
   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
   loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),
-  pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageTop above the card with the table's tab filter and search in it).
+  pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
 `function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, className, style })`
 
 ## patterns-trace
@@ -2584,11 +2610,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### StatCardsRow
 **Tier:** Component
 **In handovers:** placed 93× (Build, Command) · usual: Type 1 row 100%
------------------------------------------------------------------------------------------- 
-Figma: stat-cards-row (key 88ffaeba129d4876c6ded6e6f3bbe9e983a8b46c; Patterns copy 12:104002), stat (12:121119)
-A row of stat-card-organism (StatCard). Props: rows 1 | 2 (Figma Type "1 row" = all cards in one line, equal width;
-"2 rows" = two per line), cards = [StatCard props] (Figma draws 4), children = extra cards/nodes.
-`function StatCardsRow({ rows = 1, cards = [], children, className, ...rest })`
+`function StatCardsRow(props)`
 
 ### PreviewWidgetCard
 **Tier:** Component
@@ -2705,9 +2727,10 @@ open / defaultOpen / onOpenChange, onSelect(item), align end|start, position dow
 size s (200, action menus) | l (320 = popover width, items with descriptions), label (accessible name).
 more (true or a label): the standard "more actions" trigger, a ghost S IconButton with ⋯ (system-dots-horizont).
 Item extras: destructive (red, moved last after a divider), copy (a "Copy link" item: shows "Copied" ✓ for 2 s and stays open),
-submenu (same as items). width (px) only for a one-off fixed width; prefer size.
+submenu (same as items), href (4-A, Dec 9: the item is a link, for a menu of pages). width (px) only for a one-off fixed width; prefer size.
 The one menu of the kit (2.0.3: replaces ActionMenu, CommentMenu, CooperMenu and the comment/thread ⋯ menus).
-Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger.
+Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger, a letter moves to the next item
+starting with it (typeahead, 3-G).
 `function Menu({ items = [], trigger, more, anchor, inline = false, open, defaultOpen = false, onOpenChange, onSelect, align = 'end', position = 'down', size = 's', width, label = 'Menu', className, style })`
 
 ### Select
@@ -2778,7 +2801,7 @@ indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma s
 system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
 kind (C-3, owner Dec 8: chips that behave differently are told apart):
   selection (default): a filter value that toggles on and off (aria-pressed);
-  input: a value someone chose (the Search scope chip, an applied filter): the selected fill plus the ✕ (Figma removable chip); it never
+  input: a value someone chose (the Global Search type pill, Search scope; applied filters never show as chips, SR-4): the selected fill plus the ✕ (Figma removable chip); it never
     toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);
   suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once"): no on state, no aria-pressed, no ✕; it only calls onClick.
 A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.
@@ -2787,13 +2810,18 @@ A selection chip with onRemove is deprecated (until 3.0): it warns once and beha
 ### ChipRow
 **Tier:** Component
 ---------- ChipRow ----------
-A row of filter chips that stays on one line (3-B, owner Dec 8): the chips that fit show; the rest go behind a "+N" chip that opens a compact
-Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them, each still removable (not a tooltip: a tooltip cannot hold buttons,
-WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is never clipped. Tables filter with their column filters by default; a chip
-filter row is only for a special table (or a map) that needs filters beyond its columns (rule 14.5).
-Props: children (Chip elements, usually removable, each with a key), label (accessible name of the group, default "Filters"),
+A row of chips that stays on one line. By use (B5, owner Dec 9; rule 14.5):
+- quick filters people click (the default; Command, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch,
+  Tab to a chip) with a fade on the side that has more; never "+N", so every preset stays one click away and in place.
+- fold: chips that show values already set and can only be removed (input chips with ✕, like the MultiSelect values in a field): the chips that
+  fit show; the rest go behind a "+N" chip that opens a compact Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them,
+  each still removable (not a tooltip: a tooltip cannot hold buttons, WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is
+  never clipped.
+Tables filter with their column filters by default; a chip filter row is only for a special table (or a map) that needs filters beyond its
+columns (rule 14.5). Never a row of applied filters: those live behind the filter button, which shows the dot (SR-4, owner Dec 9).
+Props: children (Chip elements, each with a key), label (accessible name of the group, default "Filters"), fold (the "+N" mode, above),
 moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
-`function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest })`
+`function ChipRow({ children, label = 'Filters', fold = false, moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest })`
 
 ### Calendar
 **Tier:** Component
@@ -2922,22 +2950,41 @@ disabled, state hover|focus (gallery), onClick.
 zoom-slider-atom (3275:483), used in the Explore bottom sheet. value 0–100 (Figma "%"), keyboard ←/→.
 `function ZoomSlider({ value, defaultValue = 20, onChange, label = 'Zoom', className })`
 
-### BottomSheet
+### ContextBar
 **Tier:** Component
 **In handovers:** placed 2,128× (Value, Build, Plan, Command, Explore) · usual: In progress true 97%
-Figma: base-bottom-sheet-organism (4406:25590), value-bottom-sheet-organism (789:37502), explore-bottom-sheet (72:4676)
-The Cooper entry point at the bottom of the content area, 40px tall, full width. Place it in AppShell's `bottom` slot.
-Props (all types): type base|documents|explore (base = broad pages; documents = every page inside one entity, rule 14.18;
-'value' is the old name for documents and still works; explore = Explore tab),
-prompts (labels → PromptButton M; Figma shows two), onPrompt(label), showPrompts (default true), showCooper (show-cooper, default true),
-onCooper (FAB click), cooperIndicator (FAB Show indicator; Figma sheets turn it off).
-type="documents" (or "value"): inProgress (Figma In progress: shows the coverage bar), coverage 0–100, cooperContext (cooper-context, default true),
-  documents = { label, icon, onClick } (show-documents-button, tertiary M), onUpload (show-upload-button; omit on an Active framework = read-only).
-type="explore": fields [{ key, label, options, value, zoom }], values/onFieldChange(key, value), zoom/onZoomChange, lastSync,
-  tools [{ icon, label, onClick }] (ghost S icon buttons). `left` replaces the whole left side for any type.
-Narrow widths (e.g. 600px): the left side shrinks first (coverage bar, then the map fields scroll sideways), then the
-prompts scroll sideways; the FAB, buttons and map tools never get cut.
-`function BottomSheet({ type = 'base', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, left, className, ...rest })`
+Figma: value-bottom-sheet-organism (789:37502); renamed ContextBar (owner Dec 9, 4-E; was BottomSheet).
+One entity's context documents at the bottom of the content area (Cooper's context, N Documents, upload), 40 tall, full width,
+in AppShell's `bottom` slot, on every page inside one entity (rule 14.18). The orb and prompts sit in it only so the two don't clash.
+Pages with no entity (PageHeader pages: Command, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell `cooper`, 4-E2).
+Props: prompts (labels → PromptButton M), onPrompt(label), showPrompts (default true), showCooper (default true), onCooper (FAB click),
+cooperIndicator (FAB Show indicator; Figma bars turn it off), inProgress (shows the coverage bar), coverage 0–100, cooperContext (default true),
+documents = { label, icon, onClick } (tertiary M), onUpload (omit on an Active framework = read-only), left (replaces the whole left side,
+e.g. DocumentsContext). type: "documents" (default; "value" is the old name and still works); "base" is deprecated until 3.0 (warns once:
+pages with no entity float the orb instead); "explore" is deprecated until 3.0 (warns once: use MapBar).
+Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then the prompts hide; the FAB and buttons never get cut.
+`function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, left, className, ...rest })`
+
+### MapBar
+**Tier:** Component
+Figma: explore-bottom-sheet (72:4676); its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
+The Explore / Study map bar: map fields, zoom, last sync, map tools, and the orb. It reuses the bar shell.
+Props: fields [{ key, label, options, value, zoom }], values / onFieldChange(key, value), zoom / defaultZoom / onZoomChange, lastSync,
+tools [{ icon, label, onClick }] (ghost S icon buttons), left (replaces the whole left side), prompts / onPrompt / showPrompts / showCooper /
+onCooper / cooperIndicator as ContextBar. Narrow: the map fields scroll sideways, then the prompts hide; the FAB and map tools never get cut.
+`function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, left, className, ...rest })`
+
+### BottomSheet
+**Tier:** Component
+BottomSheet: the old name of ContextBar (owner Dec 9, 4-E), deprecated until 3.0 (warns once). type explore → MapBar, base → the
+deprecated base bar, documents / value → ContextBar.
+`function BottomSheet({ type = 'base', ...props })`
+
+### CooperFloat
+**Tier:** Component
+4-E2 (owner Dec 9): on a page with no entity the orb and prompts float at the bottom end (PromptButton M + FtaButton), no bar.
+AppShell renders it from its `cooper` prop and gives the content bottom padding so nothing hides under it.
+`function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className })`
 
 ## surfaces
 
@@ -3014,7 +3061,7 @@ Props: type strong (--color-overlay-screen-strong + --blur-40) | base (no blur),
 **In handovers:** placed 93× (Build, Explore, Plan) · usual: Color modal 100%
 Figma: modal-organism (4169:208596)
 Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),
-secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Tertiary L + Primary L, split footer),
+secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
 footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,
 overlay strong|base|none, width, inline (renders the card in place without overlay — gallery).
 `function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryAction, primaryAction, footer, dismissible = true, overlay = 'strong', width, inline, className, style })`
@@ -3028,7 +3075,10 @@ Props: open / defaultOpen / onOpenChange, title (Header slot), expanded / defaul
 showClose (show-button-close), tabs (node, show-tabs), subtitle + segmented (node, show-subtitle /
 show-segmented-control), children (Content slot), side right|left, overlay none|strong|base,
 height, inline (renders in place — gallery). Esc closes.
-`function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style })`
+Three states (SF-U1, owner Dec 9; the same logic as the Cooper chat, orb → small → large): folded (expanded=false: header only), small
+(today's width, --layout-region-panel 380) and large (the large panel width, --layout-region-panel-l 600). size / defaultSize small|large /
+onSizeChange; resizable (default true) shows the second header button that switches small ↔ large.
+`function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, size, defaultSize = 'small', onSizeChange, resizable = true, tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style })`
 
 ### Panel
 **Tier:** Component
@@ -3049,11 +3099,11 @@ Figma: popover-organism (4394:56471)
 Props: trigger (element; click toggles), open / defaultOpen / onOpenChange, align start|end,
 title (Title slot; absent = show-title off), count (counter-atom), showClose,
 search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),
-the field shows ✕ to clear once it has text, onFilter (show-filter: Secondary M icon-button),
+the field is the kit Search (5-P1, Dec 9: ✕ once it has text, Esc clears), onFilter (show-filter: the in-field FilterButton; filtersApplied = its dot),
 children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.
 size m (default) | s: the compact popover for small pick lists (3-B compact popover, owner Dec 8): 280 wide, a compact header (title Label/M in
 text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's "+N" uses it.
-`function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, children, width, inline, className, style })`
+`function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, className, style })`
 
 ### FloatingBar
 **Tier:** Component
@@ -3061,7 +3111,7 @@ text soft, a 16 counter, no divider) and tighter content; the title stays option
 Figma: floating-bar-organism (7405:22521)
 Props: category (type label, e.g. "Folder"), categoryIcon (default "chat-folder"), item (name or "3 items selected"),
 badge (node next to the item, e.g. an indicator), secondaryAction / primaryAction = { label, onClick }
-(Tertiary M + Primary M) or actions (node), onClose (✕ and Escape — clears the selection),
+(Secondary M + Primary M, SF-U3) or actions (node), onClose (✕ and Escape — clears the selection),
 open (default true), inline (in place instead of fixed top-centre — gallery).
 `function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, secondaryAction, primaryAction, actions, onClose, open = true, inline, className, style })`
 

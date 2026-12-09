@@ -543,7 +543,7 @@
         "Generate (unless Cooper writes it)"
       ],
       "rule": "8.12",
-      "notes": "Every create button says Create, the PageTop one included (\"Create ▾\" opens the choice of things to create; audit run 2 B-24, decided Nov 26). \"New\" stays only as an adjective (\"New scenario\" as a title). A chat is not a record, so it is not a Create button: \"New chat\" is fine, \"Start a new chat\" where there is room (decided Nov 26). One test for Create or Add: Add when the new thing lives inside the object on screen (a model in a framework), Create when it is a standalone record (decided Nov 26)."
+      "notes": "Every create button says Create, the PageHeader one included (\"Create ▾\" opens the choice of things to create; audit run 2 B-24, decided Nov 26). \"New\" stays only as an adjective (\"New scenario\" as a title). A chat is not a record, so it is not a Create button: \"New chat\" is fine, \"Start a new chat\" where there is room (decided Nov 26). One test for Create or Add: Add when the new thing lives inside the object on screen (a model in a framework), Create when it is a standalone record (decided Nov 26)."
     },
     {
       "use": "Add",
