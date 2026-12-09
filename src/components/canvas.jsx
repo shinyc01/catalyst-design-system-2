@@ -570,9 +570,13 @@ function DropZone({ text = false, children, onDrop, active, className, ...rest }
 // Props: type default|measure, label, from, to (values, e.g. "$1.24B" → "$1.27B"; leave `to` out for a single value),
 // change (e.g. "4.5%"; Figma compare-data, shown on hover), changeDirection down|up, disabled, state hover (gallery),
 // accent = colour of the left accent bar used by the organism (css colour / var).
-function SankeyNode({ type = 'default', label, from, to, change, changeDirection = 'down', disabled, state, accent, className, style, ...rest }) {
+// DV-11 (Figma refresh Dec 9): with onClick the node is a button (role="button", Enter / Space run it); without it no role.
+function SankeyNode({ type = 'default', label, from, to, change, changeDirection = 'down', disabled, state, accent, onClick, onKeyDown, className, style, ...rest }) {
+  const act = onClick && !disabled;
   return (
-    <div data-state={state} aria-disabled={disabled || undefined} tabIndex={disabled ? undefined : 0}
+    <div data-state={state} aria-disabled={disabled || undefined} tabIndex={disabled ? undefined : 0} role={onClick ? 'button' : undefined}
+      onClick={act ? onClick : undefined}
+      onKeyDown={e => { if (act && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick(e); } onKeyDown && onKeyDown(e); }}
       className={IFS.cx('ifs-sankey-node', `ifs-sankey-node--${type}`, disabled && 'ifs-sankey-node--disabled', className)}
       style={{ ...(accent ? { '--sankey-accent': accent } : null), ...style }} {...rest}>
       <span className="ifs-sankey-node__stub"><i /><i /></span>
@@ -612,9 +616,15 @@ function SankeyHeader({ abbr, fromLabel, toLabel, from, to, className, ...rest }
 //             type=source draws the tall coloured source block (first column, e.g. "6 Goals").
 //   links   = [{ source, target, value }]  — band colour follows the source block it descends from.
 //   height (chart body px, default 575), onNodeClick(node), showFit + onFit (value-map-button Input in the corner).
+// Figma refresh Dec 9:
+//   NV-14 compact (Figma Expanded=False: the 24-high strip) and the zoom ruler under the strip (ruler, default true), as CanvasColumns.
+//   DV-10 focus highlights a node's path as hover does; a source block is a tab stop. DV-11 nodes are buttons with onNodeClick.
+//   DV-13 with more than one source block, a period legend under the strip: each source's colour and its `period` (default its label).
+//   DV-14 the body scrolls when the laid-out content is taller than `height`; the strip and Fit stay put. DV-15 node.disabled is passed on
+//   (no click).
 const SANKEY_INK = { violet: 'var(--color-text-on-solid-dark)' /* rule 10.8: black from step 3; white on violet 4 is 3.39:1 */, green: 'var(--color-text-on-solid)' };
 const SANKEY_COLOR = { violet: 'var(--color-data-viz-sequential-violet-4)' /* nearest role to the old violet-data-3 (2.0.7 palette) */, green: 'var(--color-data-viz-categorical-7)' /* a series colour, not the status green (rules 10.1, 10.7): categorical slot 7, teal dark; the prop value keeps its name */ };
-function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, className, ...rest }) {
+function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, compact, ruler = true, className, ...rest }) {
   const ref = React.useRef(null);
   const [w, setW] = React.useState(1200);
   const [hover, setHover] = React.useState(null);
@@ -630,32 +640,44 @@ function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClic
     const walk = (id, dir) => links.forEach(l => { const [a, b] = dir ? [l.source, l.target] : [l.target, l.source]; if (a === id && !s.has(b)) { s.add(b); walk(b, dir); } });
     walk(hover, true); walk(hover, false); return s;
   }, [hover, links]);
+  const sources = nodes.filter(x => x.type === 'source');
+  const contentH = Math.max(height, ...layout.placed.map(p => p.y + p.h + 16 /* the layout's edge pad */));
+  const hl = id => ({ onMouseEnter: () => setHover(id), onMouseLeave: () => setHover(null), onFocus: () => setHover(id), onBlur: () => setHover(null) });
   return (
-    <div className={IFS.cx('ifs-sankey', className)} {...rest}>
-      <div className="ifs-sankey__columns" style={{ gridTemplateColumns: layout.colTemplate }}>
-        {columns.map(c => <span key={c.id} className="ifs-sankey__column">{c.label}</span>)}
+    <div className={IFS.cx('ifs-sankey', compact && 'ifs-sankey--compact', className)} {...rest}>
+      <div className="ifs-sankey__strip">
+        <div className="ifs-sankey__columns" style={{ gridTemplateColumns: layout.colTemplate }}>
+          {columns.map(c => <span key={c.id} className="ifs-sankey__column">{c.label}</span>)}
+        </div>
+        {ruler && <div className="ifs-canvas-header__ruler" aria-hidden="true" />}
       </div>
+      {sources.length > 1 && IFS.Legend && <IFS.Legend className="ifs-sankey__legend" align="start"
+        items={sources.map(x => ({ key: x.id, label: x.period || x.label, color: SANKEY_COLOR[x.color] || SANKEY_COLOR.violet }))} />}
+      <div className="ifs-sankey__frame">
       <div ref={ref} className="ifs-sankey__body" style={{ height }}>
-        <svg className="ifs-sankey__bands" width={w} height={height} aria-hidden="true">
+        <div className="ifs-sankey__plot" style={{ height: contentH }}>
+        <svg className="ifs-sankey__bands" width={w} height={contentH} aria-hidden="true">
           {layout.bands.map((b, i) => <path key={i} d={b.d} fill={b.color}
             className={IFS.cx('ifs-sankey__band', related && (related.has(b.source) && related.has(b.target) ? 'ifs-sankey__band--on' : 'ifs-sankey__band--off'))} />)}
         </svg>
         {columns.map(c => c.header && layout.headers[c.id] &&
           <SankeyHeader key={c.id} {...c.header} className="ifs-sankey__summary" style={{ /* ltr: sankey geometry */ left: layout.headers[c.id].x, top: layout.headers[c.id].y }} />)}
         {layout.placed.map(p => p.node.type === 'source' ? (
-          <div key={p.node.id} className="ifs-sankey__source" style={{ /* ltr: sankey geometry */ left: p.x, top: p.y, height: p.h, '--sankey-accent': SANKEY_COLOR[p.node.color] || SANKEY_COLOR.violet, '--sankey-ink': SANKEY_INK[p.node.color] || SANKEY_INK.violet }}
-            onMouseEnter={() => setHover(p.node.id)} onMouseLeave={() => setHover(null)}>
+          <div key={p.node.id} className="ifs-sankey__source" tabIndex={0} style={{ /* ltr: sankey geometry */ left: p.x, top: p.y, height: p.h, '--sankey-accent': SANKEY_COLOR[p.node.color] || SANKEY_COLOR.violet, '--sankey-ink': SANKEY_INK[p.node.color] || SANKEY_INK.violet }}
+            {...hl(p.node.id)}>
             <span className="ifs-sankey__source-bar"><b>{p.node.count}</b>{p.node.countLabel || 'Goals'}</span>
             <span className="ifs-sankey__source-band" />
             <span className="ifs-sankey__source-label">{p.node.label}</span>
           </div>
         ) : (
           <SankeyNode key={p.node.id} type={p.node.type} label={p.node.label} from={p.node.from} to={p.node.to} change={p.node.change}
-            accent={p.accent} className={IFS.cx('ifs-sankey__node', related && !related.has(p.node.id) && 'ifs-sankey__node--off')}
-            style={{ /* ltr: sankey geometry */ left: p.x, top: p.y }} onMouseEnter={() => setHover(p.node.id)} onMouseLeave={() => setHover(null)}
-            onClick={() => onNodeClick && onNodeClick(p.node)} />
+            accent={p.accent} disabled={p.node.disabled} className={IFS.cx('ifs-sankey__node', related && !related.has(p.node.id) && 'ifs-sankey__node--off')}
+            style={{ /* ltr: sankey geometry */ left: p.x, top: p.y }} {...hl(p.node.id)}
+            onClick={onNodeClick ? () => onNodeClick(p.node) : undefined} />
         ))}
-        {showFit && <ValueMapButton type="input" className="ifs-sankey__fit" onFit={onFit} />}
+        </div>
+      </div>
+      {showFit && <ValueMapButton type="input" className="ifs-sankey__fit" onFit={onFit} />}
       </div>
     </div>
   );
@@ -723,13 +745,22 @@ function sankeyLayout(columns, nodes, links, W, H) {
 // and draw the current role their data-4 step became (deprecated, until 3.0), start / end (fractional slot indexes on the axis),
 // tasks = [{ title, label ("Q1 2027"), start, end }], expanded / defaultExpanded / onExpandedChange,
 // onAdd, onMore (hover actions), slots (number of axis slots, set by the chart), state hover (gallery).
+// Figma refresh Dec 9: DV-17 a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus (the other bars
+// darken, rule 10.6); DV-19 each phase and task row says its dates in hidden text ("Q1 2027 to Q2 2027"). The labels come from the chart's
+// axis (slotLabels, set by TimelineChart) or startLabel / endLabel on the phase or task. DV-18 rows take the hover fill.
 // old group names → the same step-3 targets charts use (audit run 2 T2-14), so one old name draws one colour everywhere
 const PHASE_LEGACY = { 'muted-purple': 'sequential-violet-4', 'steel-blue': 'sequential-indigo-3', 'deep-green': 'sequential-green-5', alert: 'sequential-red-6', cyan: 'sequential-teal-7',
   // the 2.0.7 family names win (audit T-6): the family's dark colour = its ramp step 2, as in charts (ramp steps, never slot numbers)
   violet: 'sequential-violet-2', indigo: 'sequential-indigo-2', azure: 'sequential-azure-2', teal: 'sequential-teal-2', terracotta: 'sequential-terracotta-2', rose: 'sequential-rose-2' };
 function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, tasks = [], expanded, defaultExpanded = false,
-  onExpandedChange, onAdd, onMore, slots = 20, groups = 5, state, className, ...rest }) {
+  onExpandedChange, onAdd, onMore, slots = 20, groups = 5, slotLabels, startLabel, endLabel, state, className, ...rest }) {
   const [open, setOpen] = useCanvasValue(expanded, defaultExpanded, onExpandedChange);
+  const lab = (x, isEnd) => { if (!slotLabels || !slotLabels.length) return null; const i = isEnd ? Math.ceil(x) - 1 : Math.floor(x); return slotLabels[Math.max(0, Math.min(slotLabels.length - 1, i))]; };
+  const range = (o, a, b) => { const f = o.startLabel || lab(a, false), t = o.endLabel || lab(b, true); return f && t ? (f === t ? [f, f] : [f, t]) : null; };
+  const said = r => r ? (r[0] === r[1] ? r[0] : `${r[0]} to ${r[1]}`) : null;
+  const shown = r => r ? (r[0] === r[1] ? r[0] : `${r[0]} – ${r[1]}`) : null;
+  const name = v => (typeof v === 'string' ? v : '');
+  const pr = range({ startLabel, endLabel }, start, end);
   const bar = /^\d+$/.test(String(color)) ? `var(--color-data-viz-categorical-${((Number(color) - 1) % 12 + 12) % 12 + 1})`
     : `var(--color-data-viz-${PHASE_LEGACY[color] || 'categorical-1'})`;
   const pct = x => `${(x / slots) * 100}%`;
@@ -751,7 +782,8 @@ function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, 
             <IFS.IconButton size="s" icon="system-dots-horizont" label="More actions" onClick={onMore} />
           </span>
         </div>
-        <div className="ifs-timeline-phase__track">{grid}<span className="ifs-timeline-phase__bar" style={{ /* ltr: timeline axis does not mirror */ left: pct(start), width: pct(end - start) }} /></div>
+        {pr && <span className="ifs-sr-only">{said(pr)}</span>}
+        <div className="ifs-timeline-phase__track">{grid}<TimelineBar className="ifs-timeline-phase__bar" left={pct(start)} width={pct(end - start)} name={name(title)} range={pr} shown={shown(pr)} said={said(pr)} /></div>
       </div>
       {open && tasks.map((t, i) => (
         <div key={i} className="ifs-timeline-phase__task">
@@ -761,8 +793,10 @@ function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, 
               {t.title}</span>
             <span className="ifs-timeline-phase__when">{t.label}</span>
           </div>
+          {range(t, t.start, t.end) && <span className="ifs-sr-only">{said(range(t, t.start, t.end))}</span>}
           <div className="ifs-timeline-phase__track ifs-timeline-phase__track--task">
-            <span className="ifs-timeline-phase__bar ifs-timeline-phase__bar--task" style={{ /* ltr: timeline axis does not mirror */ left: pct(t.start), width: pct(t.end - t.start) }} />
+            <TimelineBar className="ifs-timeline-phase__bar ifs-timeline-phase__bar--task" left={pct(t.start)} width={pct(t.end - t.start)} name={name(t.title)}
+              range={range(t, t.start, t.end)} shown={shown(range(t, t.start, t.end))} said={said(range(t, t.start, t.end))} />
           </div>
         </div>
       ))}
@@ -770,25 +804,50 @@ function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, 
   );
 }
 
+// DV-17: one bar; with dates it is focusable (a named image) and shows the kit Tooltip "{name}" + "start – end".
+function TimelineBar({ className, left, width, name, range, shown, said }) {
+  const ref = React.useRef(null);
+  const [focused, setFocused] = React.useState(false);
+  const style = { /* ltr: timeline axis does not mirror */ left, width };
+  if (!range) return <span className={className} style={style} />;
+  return <>
+    <span ref={ref} className={className} style={style} tabIndex={0} role="img" aria-label={name ? `${name}, ${said}` : said}
+      onFocus={e => setFocused(e.target.matches(':focus-visible'))} onBlur={() => setFocused(false)} />
+    {IFS.Tooltip && <IFS.Tooltip anchor={ref} type="bottom" arrow="center" active={focused} describe={false}
+      content={name ? <ul className="ifs-tooltip__lines"><li>{name}</li><li>{shown}</li></ul> : shown} />}
+  </>;
+}
+
 // Figma: timeline-chart-organism (3967:38286) — "use this". Gantt: phases on a time axis (e.g. investment phases
 // across a 5-year plan); shows sequential vs parallel work.
 // Props: groups = [{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis), phases = TimelinePhase props[] (+ id),
 // title ("Phase"), onAddPhase (shows the header + on hover, Figma State=Hover), slot positions are global indexes
 // across all groups (Q1 2027 = 0, Q2 2027 = 1, … ).
-function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, state, className, ...rest }) {
+// DV-16 (Figma refresh Dec 9): the phase header can carry the table header parts, all off by default: sort ('asc' | 'desc' | null) +
+// onSort(next), filter ({ applied, onClick }: the column filter button; open IFS.ColumnFilter from onClick), hint (text: FieldHint).
+function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, sort, onSort, filter, hint, state, className, ...rest }) {
   const slots = groups.reduce((a, g) => a + g.slots.length, 0) || 1;
+  const slotLabels = groups.flatMap(g => g.slots.map(x => `${x} ${g.label}`));
+  const head = onSort
+    ? <button type="button" className="ifs-table__th-btn" aria-label={`${title}${sort ? (sort === 'asc' ? ', sorted ascending' : ', sorted descending') : ''}`}
+        onClick={() => onSort(!sort ? 'asc' : sort === 'asc' ? 'desc' : null)}>
+        <span>{title}</span><span className={IFS.cx('ifs-table-sort', sort && `ifs-table-sort--${sort}`)} aria-hidden="true">{!sort && <IFS.Icon name="arrow-selector" size={16} />}</span></button>
+    : <span>{title}</span>;
   return (
     // A11Y M3 (final audit): a named group, not role="table": the rows hold buttons and have no cells, so table roles were invalid
     <div data-state={state} className={IFS.cx('ifs-timeline-chart', className)} role="group" aria-label={rest['aria-label'] || 'Timeline'} {...rest}>
       <div className="ifs-timeline-chart__head">
-        <div className="ifs-timeline-chart__phase-head"><span>{title}</span>
+        <div className="ifs-timeline-chart__phase-head"><span className="ifs-timeline-chart__phase-title">{head}
+          {hint && IFS.FieldHint && <IFS.FieldHint hint={hint} />}
+          {filter && <IFS.IconButton icon="system-filter" type="ghost" size="s" label={`Filter ${typeof title === 'string' ? title : ''}`.trim()} onClick={filter.onClick}
+            className={IFS.cx('ifs-table-filter', filter.applied && 'ifs-table-filter--applied')} />}</span>
           {onAddPhase && <IFS.IconButton size="s" icon="system-plus" label="Add phase" className="ifs-timeline-chart__add" onClick={onAddPhase} />}</div>
         <div className="ifs-timeline-chart__axis">
           <div className="ifs-timeline-chart__years">{groups.map(g => <span key={g.label} style={{ flex: g.slots.length }}>{g.label}</span>)}</div>
           <div className="ifs-timeline-chart__slots">{groups.map(g => g.slots.map(s => <span key={g.label + s}>{s}</span>))}</div>
         </div>
       </div>
-      {phases.map((p, i) => <TimelinePhase key={p.id || i} slots={slots} groups={groups.length} {...p} />)}
+      {phases.map((p, i) => <TimelinePhase key={p.id || i} slots={slots} groups={groups.length} slotLabels={slotLabels} {...p} />)}
     </div>
   );
 }

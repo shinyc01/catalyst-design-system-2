@@ -964,11 +964,17 @@ function TodayLine({ L, x, label = 'Today' }) {
   </g>;
 }
 const planOf = d => (d && typeof d.plan === 'number' && Number.isFinite(d.plan) ? d.plan : null); // plan: true (deprecated) = no plan line
+// DV-22 (Figma refresh Dec 9; Figma peer-range-atom 15859:22442; rule 10.13): range = { low, high } on a datum of ColumnChart / BarChart
+// draws the peer range as a --color-data-viz-band band behind the reference tick; "Peer range" (rangeLabel) in the legend, the tooltip
+// ("low – high") and the table (low and high columns). Off unless a datum has one.
+const rangeOf = d => (d && d.range && Number.isFinite(+d.range.low) && Number.isFinite(+d.range.high) ? [Math.min(+d.range.low, +d.range.high), Math.max(+d.range.low, +d.range.high)] : null);
+const rangeCols = (on, label) => (on ? [{ key: 'rl', title: `${label} low` }, { key: 'rh', title: `${label} high` }] : []);
+const rangeRow = (d, format) => { const r = rangeOf(d); return { rl: r ? format(r[0]) : IFS.format.empty(), rh: r ? format(r[1]) : IFS.format.empty() }; };
 
 /* ------------------------------------------------------------------ column / bar family */
 
 // Figma: chart-column (9862:12468) — one measure across few or time-ordered categories; zero-based, one colour (slot 1).
-// Props: data = [{ label, value, reference?, plan?, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick),
+// Props: data = [{ label, value, reference?, plan?, range?: { low, high } (DV-22), delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick), rangeLabel (default "Peer range"),
 // references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines), forecastFrom (rule 10.13, as LineChart) = the last
 // actual point (a data index or label): a "Today" line after that column and a faint "Actual" zone behind the past columns (only when there
 // are columns on both sides); the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix rename
@@ -980,8 +986,9 @@ const planOf = d => (d && typeof d.plan === 'number' && Number.isFinite(d.plan) 
 // color (categorical slot or data-viz token; default 1), format(v) for values/axis, tooltip(datum, i) → DataVizTooltip props, valueTicks.
 // Shell props (every chart): see ChartShell; among them legendPosition below | beside (2.0.7: where the legend sits; unset = the type's default, rule 10.5).
 function ColumnChart(props) {
-  const { data = [], valueLabel = 'Value', referenceLabel = 'Peer median', planLabel = 'Plan', color = 1, format = defaultFormat, tooltip, contiguous, valueTicks, forecastFrom,
+  const { data = [], valueLabel = 'Value', referenceLabel = 'Peer median', planLabel = 'Plan', rangeLabel = 'Peer range', color = 1, format = defaultFormat, tooltip, contiguous, valueTicks, forecastFrom,
     actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)' } = props;
+  const hasRange = data.some(d => rangeOf(d));
   const refs = refList(props.references);
   const p = usePlot(props);
   const hasRef = data.some(d => d.reference != null);
@@ -990,23 +997,24 @@ function ColumnChart(props) {
   const split = fi != null && fi < data.length - 1; // the Today line and the zone need past and future columns
   const isAct = i => fi != null && i <= fi;
   const suffix = i => (isAct(i) ? ` ${actualSuffix}` : '');
-  const ticks = scaleTicks(Math.min(0, ...finite([...data.flatMap(d => [d.value, planOf(d)]), ...refs.map(r => Number(r.value))])), Math.max(0, ...finite([...data.flatMap(d => [d.value, d.reference, planOf(d)]), ...refs.map(r => Number(r.value))])), valueTicks);
+  const ticks = scaleTicks(Math.min(0, ...finite([...data.flatMap(d => [d.value, planOf(d)]), ...refs.map(r => Number(r.value))])), Math.max(0, ...finite([...data.flatMap(d => [d.value, d.reference, planOf(d), rangeOf(d) && rangeOf(d)[1]]), ...refs.map(r => Number(r.value))])), valueTicks);
   const lineH = p.px * 1.34;
   const padT = split ? Math.round(lineH) : 0; // room for "Today" and "Actual" above the plot
   const L = catLayout(p, data.length, ticks, format, 0, padT);
   const bw = contiguous ? Math.max(1, L.band - GAP_MARK) : Math.max(4, Math.min(L.band * 0.55, 64));
   const fill = dvColor(color, 0);
-  const legend = { items: [{ label: valueLabel, color }, hasPlan && { label: planLabel, color: PLAN_INK, shape: 'line' } /* a flat line like the plan mark and its tooltip row */, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, ...refLegend(refs)] };
+  const legend = { items: [{ label: valueLabel, color }, hasPlan && { label: planLabel, color: PLAN_INK, shape: 'line' } /* a flat line like the plan mark and its tooltip row */, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, hasRange && { label: rangeLabel, color: 'band' }, ...refLegend(refs)] };
   const table = { columns: [{ key: 'label', title: contiguous ? 'Bin' : 'Category' }, { key: 'v', title: valueLabel }, hasPlan && { key: 'pl', title: planLabel }, hasRef && { key: 'r', title: referenceLabel },
-    ...refs.map((r, i) => ({ key: `r${i}`, title: r.label || 'Reference' }))].filter(Boolean),
-    rows: data.map((d, i) => Object.assign({ id: i, label: `${d.label}${suffix(i)}`, v: format(d.value), pl: planOf(d) != null ? format(planOf(d)) : IFS.format.empty(), r: d.reference != null ? format(d.reference) : IFS.format.empty() }, ...refRows(refs, format))) };
+    ...rangeCols(hasRange, rangeLabel), ...refs.map((r, i) => ({ key: `r${i}`, title: r.label || 'Reference' }))].filter(Boolean),
+    rows: data.map((d, i) => Object.assign({ id: i, label: `${d.label}${suffix(i)}`, v: format(d.value), pl: planOf(d) != null ? format(planOf(d)) : IFS.format.empty(), r: d.reference != null ? format(d.reference) : IFS.format.empty() }, rangeRow(d, format), ...refRows(refs, format))) };
   const shown = catShown(data.map(d => d.label), L.band, p.measure);
   const a = p.active != null ? data[p.active] : null;
   const tf = tipFormat(props, format);
   const tip = a && { anchor: { x0: L.cx(p.active) - bw / 2 - (planOf(a) != null ? PLAN_OVER : 0), x1: L.cx(p.active) + bw / 2 + (planOf(a) != null ? PLAN_OVER : 0), y: L.y(Math.max(a.value, 0, a.reference ?? 0, planOf(a) ?? 0)) },
     content: tipFrom(a, { title: a.label, ...(isAct(p.active) && { value: actualLabel }), items: [{ label: valueLabel, value: tf(a.value), color, shape: 'square' },
       ...(planOf(a) != null ? [{ label: planLabel, value: tf(planOf(a)), color: PLAN_INK, shape: 'line' }] : []),
-      ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : [])] }, tooltip, p.active) };
+      ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : []),
+      ...(rangeOf(a) ? [{ label: rangeLabel, value: `${tf(rangeOf(a)[0])} – ${tf(rangeOf(a)[1])}`, color: 'band', shape: 'square' }] : [])] }, tooltip, p.active) };
   const pick = x => (x < L.x0 || !data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((x - L.x0) / L.band))));
   const todayX = split ? L.x0 + L.band * (fi + 1) : null; // between the last actual column and the first future one
   return (
@@ -1020,6 +1028,7 @@ function ColumnChart(props) {
           return (
             <g key={i}>
               <path d={barPath(L.cx(i) - bw / 2, Math.min(y0, y1), bw, Math.abs(y0 - y1), contiguous ? 'none' : d.value >= 0 ? 'top' : 'bottom')} fill={fill} className={markCls(p, on)} />
+              {rangeOf(d) && <rect x={L.cx(i) - bw / 2 - 6} y={L.y(rangeOf(d)[1])} width={bw + 12} height={Math.max(1, L.y(rangeOf(d)[0]) - L.y(rangeOf(d)[1]))} fill={DV_SPECIAL.band} className={IFS.cx('ifs-chart__range', markCls(p, on))} />}
               {d.reference != null && <rect x={L.cx(i) - bw / 2 - 6} y={L.y(d.reference) - 1} width={bw + 12} height={2} fill={WHITE} className={markCls(p, on)} />}
               {pv != null && <PlanLine x1={L.cx(i) - bw / 2 - PLAN_OVER} x2={L.cx(i) + bw / 2 + PLAN_OVER} y={L.y(pv)} className={markCls(p, on)} />}
               {shown(i) && <text x={L.cx(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{d.label}</text>}
@@ -1055,12 +1064,13 @@ function HistogramChart({ values, bins = 10, binWidth, binFormat, data, valueLab
 // color on a datum (a data-viz colour, as `color`) colours that bar only (2.0.8, Q7: the impact-distribution bars keep loss / no change / gain).
 // references = [{ value, label }] (rule 10.13): vertical dashed lines, labelled at their top end.
 function BarChart(props) {
-  const { valueLabel = 'Value', referenceLabel = 'Peer median', color = 1, format = defaultFormat, tooltip, sort = false, labelWidth = 96 } = props;
+  const { valueLabel = 'Value', referenceLabel = 'Peer median', rangeLabel = 'Peer range', color = 1, format = defaultFormat, tooltip, sort = false, labelWidth = 96 } = props;
   const refs = refList(props.references);
   const data = sort ? [...(props.data || [])].sort((a, b) => b.value - a.value) : (props.data || []);
   const p = usePlot(props);
   const hasRef = data.some(d => d.reference != null);
-  const max = Math.max(0, ...finite([...data.flatMap(d => [d.value, d.reference]), ...refs.map(r => Number(r.value))]));
+  const hasRange = data.some(d => rangeOf(d));
+  const max = Math.max(0, ...finite([...data.flatMap(d => [d.value, d.reference, rangeOf(d) && rangeOf(d)[1]]), ...refs.map(r => Number(r.value))]));
   const valW = Math.max(0, ...data.map(d => p.measure(format(d.value)))) + 12;
   const lw = labelWidth === 'auto' ? Math.ceil(Math.max(0, ...data.map(d => p.measure(d.label)))) : labelWidth;
   const x0 = lw + 8, x1 = p.W - valW, yT = refs.some(r => r.label) ? Math.round(p.px * 1.34 + 8) : 4, yB = p.H - 4;
@@ -1068,14 +1078,15 @@ function BarChart(props) {
   const X = v => x0 + (max ? (Math.max(0, v) / max) * (x1 - x0) : 0);
   const cy = i => yT + row * (i + 0.5);
   const fill = dvColor(color, 0);
-  const legend = { items: [{ label: valueLabel, color }, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, ...refLegend(refs)] };
+  const legend = { items: [{ label: valueLabel, color }, hasRef && { label: referenceLabel, color: WHITE, shape: 'line' }, hasRange && { label: rangeLabel, color: 'band' }, ...refLegend(refs)] };
   const table = { columns: [{ key: 'label', title: 'Category' }, { key: 'v', title: valueLabel }, hasRef && { key: 'r', title: referenceLabel },
-    ...refs.map((r, i) => ({ key: `r${i}`, title: r.label || 'Reference' }))].filter(Boolean),
-    rows: data.map((d, i) => Object.assign({ id: i, label: d.label, v: format(d.value), r: d.reference != null ? format(d.reference) : IFS.format.empty() }, ...refRows(refs, format))) };
+    ...rangeCols(hasRange, rangeLabel), ...refs.map((r, i) => ({ key: `r${i}`, title: r.label || 'Reference' }))].filter(Boolean),
+    rows: data.map((d, i) => Object.assign({ id: i, label: d.label, v: format(d.value), r: d.reference != null ? format(d.reference) : IFS.format.empty() }, rangeRow(d, format), ...refRows(refs, format))) };
   const a = p.active != null ? data[p.active] : null;
   const tf = tipFormat(props, format);
   const tip = a && { anchor: { x0, x1: X(Math.max(a.value, a.reference ?? 0)) + valW - 12, y: cy(p.active) - bh / 2 },
-    content: tipFrom(a, { title: a.label, items: [{ label: valueLabel, value: tf(a.value), color: a.color != null ? a.color : color, shape: 'square' }, ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : [])] }, tooltip, p.active) };
+    content: tipFrom(a, { title: a.label, items: [{ label: valueLabel, value: tf(a.value), color: a.color != null ? a.color : color, shape: 'square' }, ...(a.reference != null ? [{ label: referenceLabel, value: tf(a.reference), color: WHITE, shape: 'line' }] : []),
+      ...(rangeOf(a) ? [{ label: rangeLabel, value: `${tf(rangeOf(a)[0])} – ${tf(rangeOf(a)[1])}`, color: 'band', shape: 'square' }] : [])] }, tooltip, p.active) };
   const pick = (x, y) => (!data.length ? null : Math.max(0, Math.min(data.length - 1, Math.floor((y - yT) / row))));
   const every = row < p.px * 1.3 ? Math.ceil((p.px * 1.3) / Math.max(1, row)) : 1;
   return (
@@ -1089,6 +1100,7 @@ function BarChart(props) {
               {show && <text x={0} y={cy(i)} dy="0.35em" className="ifs-chart__axis">{d.label}</text>}
               <path d={barPath(x0, cy(i) - bh / 2, Math.max(0, X(d.value) - x0), bh, 'right')} fill={d.color != null ? dvColor(d.color, i) : fill} className={markCls(p, on)} />
               {show && <text x={X(d.value) + 8} y={cy(i)} dy="0.35em" className="ifs-chart__value">{format(d.value)}</text>}
+              {rangeOf(d) && <rect x={X(rangeOf(d)[0])} y={cy(i) - bh / 2 - 4} width={Math.max(1, X(rangeOf(d)[1]) - X(rangeOf(d)[0]))} height={bh + 8} fill={DV_SPECIAL.band} className={IFS.cx('ifs-chart__range', markCls(p, on))} />}
               {d.reference != null && <rect x={X(d.reference) - 1} y={cy(i) - bh / 2 - 4} width={2} height={bh + 8} fill={WHITE} className={markCls(p, on)} />}
             </g>
           );

@@ -248,11 +248,15 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-sankey-header .ifs-icon{color:var(--color-icon-softer)}
 
 .ifs-sankey{display:flex;flex-direction:column;gap:var(--space-100)}
+.ifs-sankey--compact .ifs-sankey__columns{height:var(--size-24)} /* NV-14: Figma Expanded=False */
 .ifs-sankey__columns{display:grid;padding:0 var(--space-400);height:1.9375rem;background:var(--color-background-neutral-soft);box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
-.ifs-sankey__column{display:flex;align-items:center;justify-content:center;color:var(--color-text-softer);box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft); /* ltr: sankey column edge (chart geometry) */
+.ifs-sankey__column{display:flex;align-items:center;justify-content:center;color:var(--color-text-soft) /* NV-15 (Dec 10): 6.86–9.30 Dark, 6.50–7.21 Light on page, card, card in card (text-softer was 3.87 in a card in a card) */;box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft); /* ltr: sankey column edge (chart geometry) */
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */;white-space:nowrap;overflow:hidden}
 .ifs-sankey__column:last-child{box-shadow:none}
-.ifs-sankey__body{position:relative;overflow:hidden}
+.ifs-sankey__frame{position:relative}
+.ifs-sankey__body{position:relative;overflow-x:hidden;overflow-y:auto} /* DV-14: scrolls when the content is taller than height */
+.ifs-sankey__plot{position:relative}
+.ifs-sankey__source:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ifs-sankey__bands{position:absolute;left:0;top:0} /* ltr: sankey geometry */
 .ifs-sankey__band{opacity:.25;transition:opacity var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-sankey__band--on{opacity:.5}
@@ -307,6 +311,12 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-timeline-chart__grid i:last-child{box-shadow:none}
 .ifs-timeline-phase__bar{position:absolute;top:50%;height:var(--size-16);margin-top:calc(-1 * var(--space-200));border-radius:var(--radius-control);background:var(--bar)}
 .ifs-timeline-phase__bar--task{height:var(--size-4);margin-top:calc(-1 * var(--space-50))}
+.ifs-timeline-phase__bar:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* DV-17: hovering or focusing a bar darkens the others (rule 10.6, D5: never transparent) */
+.ifs-timeline-chart:has(.ifs-timeline-phase__bar:is(:hover,:focus-visible)) .ifs-timeline-phase__bar:not(:hover,:focus-visible){filter:var(--color-data-viz-dim-filter)}
+/* DV-18: the row under the pointer takes the hover fill across the name cell and the track */
+.ifs-timeline-phase__row:hover,.ifs-timeline-phase__task:hover{background:var(--color-surface-raised-hover)}
+.ifs-timeline-chart__phase-title{display:inline-flex;align-items:center;gap:var(--space-100);min-width:0}
 .ifs-timeline-phase__task-name{display:inline-flex;align-items:center;gap:var(--space-100);min-width:0;color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-timeline-phase__arrow{color:var(--color-icon-soft)}
 .ifs-timeline-phase__dot{display:none;width:var(--size-12);height:var(--size-12);flex:none;background:radial-gradient(circle,var(--bar) 2px,transparent 2.5px)}

@@ -566,7 +566,8 @@ Figma: sankey-atom (1853:12325) — one Sankey node: connector stub + card.
 Props: type default|measure, label, from, to (values, e.g. "$1.24B" → "$1.27B"; leave `to` out for a single value),
 change (e.g. "4.5%"; Figma compare-data, shown on hover), changeDirection down|up, disabled, state hover (gallery),
 accent = colour of the left accent bar used by the organism (css colour / var).
-`function SankeyNode({ type = 'default', label, from, to, change, changeDirection = 'down', disabled, state, accent, className, style, ...rest })`
+DV-11 (Figma refresh Dec 9): with onClick the node is a button (role="button", Enter / Space run it); without it no role.
+`function SankeyNode({ type = 'default', label, from, to, change, changeDirection = 'down', disabled, state, accent, onClick, onKeyDown, className, style, ...rest })`
 
 ### SankeyHeader
 **Tier:** Component
@@ -587,7 +588,13 @@ Props:
             type=source draws the tall coloured source block (first column, e.g. "6 Goals").
   links   = [{ source, target, value }]  — band colour follows the source block it descends from.
   height (chart body px, default 575), onNodeClick(node), showFit + onFit (value-map-button Input in the corner).
-`function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, className, ...rest })`
+Figma refresh Dec 9:
+  NV-14 compact (Figma Expanded=False: the 24-high strip) and the zoom ruler under the strip (ruler, default true), as CanvasColumns.
+  DV-10 focus highlights a node's path as hover does; a source block is a tab stop. DV-11 nodes are buttons with onNodeClick.
+  DV-13 with more than one source block, a period legend under the strip: each source's colour and its `period` (default its label).
+  DV-14 the body scrolls when the laid-out content is taller than `height`; the strip and Fit stay put. DV-15 node.disabled is passed on
+  (no click).
+`function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, compact, ruler = true, className, ...rest })`
 
 ### TimelinePhase
 **Tier:** Component
@@ -599,8 +606,11 @@ color = a categorical slot 1–12 (rule 10.7; default 1); the pre-2.0.6 family n
 and draw the current role their data-4 step became (deprecated, until 3.0), start / end (fractional slot indexes on the axis),
 tasks = [{ title, label ("Q1 2027"), start, end }], expanded / defaultExpanded / onExpandedChange,
 onAdd, onMore (hover actions), slots (number of axis slots, set by the chart), state hover (gallery).
+Figma refresh Dec 9: DV-17 a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus (the other bars
+darken, rule 10.6); DV-19 each phase and task row says its dates in hidden text ("Q1 2027 to Q2 2027"). The labels come from the chart's
+axis (slotLabels, set by TimelineChart) or startLabel / endLabel on the phase or task. DV-18 rows take the hover fill.
 old group names → the same step-3 targets charts use (audit run 2 T2-14), so one old name draws one colour everywhere
-`function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, tasks = [], expanded, defaultExpanded = false, onExpandedChange, onAdd, onMore, slots = 20, groups = 5, state, className, ...rest })`
+`function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, tasks = [], expanded, defaultExpanded = false, onExpandedChange, onAdd, onMore, slots = 20, groups = 5, slotLabels, startLabel, endLabel, state, className, ...rest })`
 
 ### TimelineChart
 **Tier:** Component
@@ -610,7 +620,9 @@ across a 5-year plan); shows sequential vs parallel work.
 Props: groups = [{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis), phases = TimelinePhase props[] (+ id),
 title ("Phase"), onAddPhase (shows the header + on hover, Figma State=Hover), slot positions are global indexes
 across all groups (Q1 2027 = 0, Q2 2027 = 1, … ).
-`function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, state, className, ...rest })`
+DV-16 (Figma refresh Dec 9): the phase header can carry the table header parts, all off by default: sort ('asc' | 'desc' | null) +
+onSort(next), filter ({ applied, onClick }: the column filter button; open IFS.ColumnFilter from onClick), hint (text: FieldHint).
+`function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, sort, onSort, filter, hint, state, className, ...rest })`
 
 ### placeMapSlots
 **Tier:** Utility (function; the kit runs it for you)
@@ -743,7 +755,7 @@ variant chart (content-sized, 12–20rem, D5) | modal (256). children are append
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-column (9862:12468) — one measure across few or time-ordered categories; zero-based, one colour (slot 1).
-Props: data = [{ label, value, reference?, plan?, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick),
+Props: data = [{ label, value, reference?, plan?, range?: { low, high } (DV-22), delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick), rangeLabel (default "Peer range"),
 references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines), forecastFrom (rule 10.13, as LineChart) = the last
 actual point (a data index or label): a "Today" line after that column and a faint "Actual" zone behind the past columns (only when there
 are columns on both sides); the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix rename

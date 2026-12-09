@@ -637,6 +637,7 @@ Use: Sankey canvas body; building block of `sankey-organism`.
 
 ### sankey-organism · `Sankey`
 Use: Flow: how a total splits through stages (budget allocation, value decomposition, goal → objective → model lineage); band width = value.
+Figma refresh (Dec 10): `compact` (the 24-high strip, Figma Expanded=False) and the zoom ruler under the strip (`ruler`; NV-14); column names in `--color-text-soft` (NV-15: at least 4.5:1 on page, card and card in card, Dark and Light); focus highlights a path as hover does and a source block is a tab stop (DV-10); with `onNodeClick` nodes are buttons, Enter / Space (DV-11); with more than one source block a period legend under the strip (each source's colour and `period`; DV-13); the body scrolls when the content is taller than `height`, strip and Fit stay put (DV-14); `node.disabled` is passed on (DV-15).
 
 ### timiline-phase-molecule · `TimelinePhase`
 Use: One phase row of the Gantt; building block.
@@ -644,11 +645,13 @@ Use: One phase row of the Gantt; building block.
 ### timeline-chart-organism · `TimelineChart`
 Use: Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.
 Notes: A phase row expands and collapses with a caret `IconButton` S; the phase name is plain text, not a button (rule 6.2).
+Figma refresh (Dec 10): the phase header can take `sort` + `onSort`, `filter` ({ applied, onClick }) and `hint`, all off by default (DV-16); a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus, the other bars darken (DV-17); rows take the hover fill (DV-18); each phase and task row says its dates in hidden text, "Q1 2027 to Q2 2027", from the axis or `startLabel` / `endLabel` (DV-19).
 
 Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (rule 10.10; `state`, `onRetry`, `onClearFilters`), and the props `title`, `subtitle`, `description` (screen-reader only), `size` (default | large), `valueTicks` (2–8 value-axis intervals, default 4), `view` / `onViewChange`, `onCooper`, `onEditWithCooper`, `actions`, `menuItems`, `movable` / `onMove` / `onMoveEnd` / `onDragEnd`, `bare`, `height` (escape hatch), `legendPosition` (2.0.7: `below` | `beside`; unset = the type's default, rule 10.5). Column, bar, grouped, stacked, line and area charts take `references = [{ value, label }]`: dashed `--color-border-strong` lines labelled at the end, in the legend and the table (rule 10.13). Give the same entity the same `color` on every chart of a screen (rule 10.12). Series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other", rule 10.7). Types with no kit component: box plot, radar, treemap.
 
 ### chart-column · `ColumnChart`
 Use: One measure across few or time-ordered categories ("which is biggest"); zero-based, one colour (slot 1). Legend only with a reference or plan (one series = no legend); the radius sits on the end away from the baseline. Bars are always solid: forecast is the default and unmarked (rule 10.13, decided Nov 27). `forecastFrom` (the last actual point, index or label, as `LineChart`) draws a "Today" line after that column and a faint "Actual" zone behind the past columns; the tooltip says "Actual" and the table marks those rows "(actual)" (the words are props, whole strings for translation: `actualLabel`, `todayLabel`, `actualSuffix`). `plan: <number>` on a datum draws the plan as a short line across that bar in the strong neutral (`--color-text`), named "Plan" in the legend (a flat line key), tooltip and table; the value axis includes it. Deprecated: `forecast: true` and `plan: true` (both draw a normal solid bar; without `forecastFrom`, Today stands before the first `forecast` datum) and `forecastLabel`.
+Peer range (DV-22, Dec 10; also on `BarChart`): `range = { low, high }` on a datum draws a `--color-data-viz-band` band behind the peer-median tick, named "Peer range" in the legend, tooltip and table (rule 10.13).
 
 ### chart-bar · `BarChart`
 Use: Horizontal bars for many categories, long labels or rankings (sort biggest → smallest). Also the answer when column labels would need rotating (rule 10.4).
