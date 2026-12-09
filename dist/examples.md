@@ -957,12 +957,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <StatCard style={{ width: 286 }} descriptionPosition="inline" title="Title" value="Value" description="Description" trend="3%" />
       <StatCard style={{ width: 286 }} descriptionPosition="inline" size="s" title="Title" value="Value" description="Description" trend="3%" />
     </Row>
-    <Row label="compare (from → to)">
+    <Row label='compare (from → to; the arrow is read "to", CD-5)'>
       <StatCard style={{ width: 286 }} title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' }} />
       <StatCard style={{ width: 286 }} size="s" title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B' }} />
       <StatCard style={{ width: 286 }} title="Risk score" compare={{ to: '6.4', toLabel: 'Current' }} description="No baseline selected" />
     </Row>
-    <Row label="badge / down">
+    <Row label='badge / down (the trend is read "Down 12%", CD-5)'>
       <StatCard style={{ width: 286 }} title="Budget" value="$4.2M" description="of $5M" trend="12%" trendDirection="down" badge={{ children: 'Over' }} />
     </Row>
   </> });
@@ -996,6 +996,16 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <ContentCard style={{ width: 332 }} onClick={() => {}} title="Grid reliability review" description="Opens the review"
         iconButton={{ icon: 'system-dots-horizont', label: 'More actions' }} />
     </Row>
+    <Row label="long title: one line with … and the full title in the Tooltip (CD-3, rule 2.12; hover or Tab to it)" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 240 }} title="Northgate substation transformer replacement and feeder upgrade" description="Not clickable: the cut title takes focus" />
+      <ContentCard style={{ width: 240 }} onClick={() => {}} title="Grid reliability review for the northern service territory" description="Clickable"
+        primaryAction={{ children: 'Open' }} />
+    </Row>
+    <Row label="control named by the title (CD-1)" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 240 }} size="s" title="Include in scenario" description="Checkbox" control={<IFS.Checkbox />} />
+      <ContentCard style={{ width: 240 }} size="s" title="Show on map" description="Switch" control={<IFS.Switch size="s" />} />
+    </Row>
+    <CardMoveDemo />
     <CardDemo />
   </> });
 ```
@@ -1060,6 +1070,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="ScrollArea"><ScrollArea height={160} label="Example list" style={{ width: 240 }}>
       {Array.from({ length: 20 }, (_, i) => <div key={i} className="t-body-m-regular" style={{ padding: 'var(--space-150) var(--space-200)' }}>Row {i + 1}</div>)}
     </ScrollArea></Row>
+    <Row label="named by a heading (aria-labelledby): nothing focusable inside, so the area is the tab stop (DD-20)"><div>
+      <div id="g-scroll-notes" className="t-label-m-medium">Field notes</div>
+      <ScrollArea height={120} aria-labelledby="g-scroll-notes" style={{ width: 240 }}>
+        {Array.from({ length: 12 }, (_, i) => <p key={i} className="t-body-m-regular" style={{ margin: 0, padding: 'var(--space-100) var(--space-200)' }}>Note {i + 1}</p>)}
+      </ScrollArea>
+    </div></Row>
   </> });
 ```
 
@@ -1071,6 +1087,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="ScrollArea"><ScrollArea height={160} label="Example list" style={{ width: 240 }}>
       {Array.from({ length: 20 }, (_, i) => <div key={i} className="t-body-m-regular" style={{ padding: 'var(--space-150) var(--space-200)' }}>Row {i + 1}</div>)}
     </ScrollArea></Row>
+    <Row label="named by a heading (aria-labelledby): nothing focusable inside, so the area is the tab stop (DD-20)"><div>
+      <div id="g-scroll-notes" className="t-label-m-medium">Field notes</div>
+      <ScrollArea height={120} aria-labelledby="g-scroll-notes" style={{ width: 240 }}>
+        {Array.from({ length: 12 }, (_, i) => <p key={i} className="t-body-m-regular" style={{ margin: 0, padding: 'var(--space-100) var(--space-200)' }}>Note {i + 1}</p>)}
+      </ScrollArea>
+    </div></Row>
   </> });
 ```
 
@@ -2599,6 +2621,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Row label="Live alert"><div style={box}><HomeRowCard rank={3} {...card(e)} liveAlert={{ type: 'storm', state: 'confirmed', label: 'Storm warning' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
         <Row label="Collaboration"><div style={box}><HomeRowCard rank={4} {...card(e)} collaboration={{ initials: 'AS', type: 'blue', size: 's' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
         <Row label="No metrics"><div style={box}><HomeRowCard rank={5} {...card(e)} onOpen={() => {}} /></div></Row>
+        <Row label="reorder (HR-1, HR-2): hover or Tab for the handle and ⋯; drag the handle, or Space, ↑ / ↓, Space (Esc puts it back)" top><HomeRowQueue width={box.width} /></Row>
       </IFS.Stack>
     );
   } });
@@ -3388,6 +3411,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'Drawer', figma: 'drawer-organism (4394:21241)', render: () => <SurfDemoDrawer /> });
   function SurfDemoDrawer() {
     const [open, setOpen] = React.useState(false);
+    const [blocking, setBlocking] = React.useState(false);
     return <>
       <Row label="small · folded (header only)" top>
         <Drawer inline height={709} title="{title}" tabs={<Tabs />} subtitle="{Subtitle}" segmented={<Seg />} />
@@ -3400,6 +3424,13 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Button type="primary" onClick={() => setOpen(true)}>Open drawer</Button>
         <Drawer open={open} onOpenChange={setOpen} title="Node details" subtitle="Pump station 4"><Filler>Esc or ✕ closes. The arrows button switches small ↔ large; the diagonal button folds it to the header.</Filler></Drawer>
       </Live>
+      <Row label="blocking: dismissible={false} (SF-5, rule 14.14)">
+        <Button onClick={() => setBlocking(true)}>Open blocking drawer</Button>
+        <Drawer open={blocking} onOpenChange={setBlocking} dismissible={false} overlay="strong" title="Finish the import">
+          <Filler h={80}>No ✕ and no collapse; Esc and the overlay click do nothing. The task closes it.</Filler>
+          <Button type="primary" onClick={() => setBlocking(false)}>Finish import</Button>
+        </Drawer>
+      </Row>
     </>;
   }
 ```
@@ -3420,6 +3451,11 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Panel title="Details" showEvidence={false} onClose={() => {}} actions={<Button type="tertiary" size="s" iconLeft="system-plus">Add</Button>} />
       </IFS.Inline>
     </Row>
+    <Row label="title as a node: the region is named by it (SF-3, aria-labelledby)" top>
+      <IFS.Inline gap="600" style={{ height: 240 }}>
+        <Panel title={<>Open questions <IFS.Counter size="s">3</IFS.Counter></>} showEvidence={false} />
+      </IFS.Inline>
+    </Row>
     <Row label="live"><span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>The panels above collapse with |→ and expand from the 48px rail’s ←|.</span></Row>
   </> });
 ```
@@ -3433,13 +3469,16 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Popover inline size="s" title="More filters" count={4}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review', 'Grid reliability', 'Has risk'].map(n => <IFS.Chip key={n}>{n}</IFS.Chip>)}</div>
       </Popover>
-      <Popover inline size="s" showClose={false}>
+      <Popover inline size="s" showClose={false} aria-label="Applied filters">
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-150)' }}>{['Shaping', 'Under review'].map(n => <IFS.Chip key={n}>{n}</IFS.Chip>)}</div>
       </Popover>
     </Row>
     <Live>
       <Popover trigger={<Button iconRight="arrow-chevron-down">16 Documents</Button>} title="Documents" count={16} search onFilter={() => {}}>
         <Filler h={80}>Esc, outside click or ✕ closes.</Filler>
+      </Popover>
+      <Popover trigger={<Button iconRight="arrow-chevron-down">Sort</Button>} showClose={false} size="s">
+        <Filler h={40}>No title: the dialog is named by its trigger, "Sort" (SF-4).</Filler>
       </Popover>
     </Live>
   </> });
@@ -3450,12 +3489,15 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'FloatingBar', figma: 'floating-bar-organism (7405:22521)', render: () => <SurfDemoFloatingBar /> });
   function SurfDemoFloatingBar() {
     const [open, setOpen] = React.useState(false);
+    const [n, setN] = React.useState(675);
     const badge = <span className="t-label-m-medium" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-100)', height: 16, padding: '0 var(--space-150)', borderRadius: 'var(--radius-pill)', background: 'var(--color-background-danger-soft)', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft)', color: 'var(--color-text-danger)' }}>● 3</span>;
     return <>
       <Row label="default"><FloatingBar inline category="Folder" item="Item" badge={badge} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => {}} /></Row>
       <Live>
-        <Button type="primary" onClick={() => setOpen(true)}>Select 675 assets</Button>
-        <FloatingBar open={open} category="Selected" item="675 assets" secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => setOpen(false)} />
+        <Button type="primary" onClick={() => { setN(675); setOpen(true); }}>Select 675 assets</Button>
+        <Button disabled={!open} onClick={() => setN(v => v + 1)}>Add one more</Button>
+        <span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>Announced once when it appears and when the item changes (SF-1). Tab reaches it once; ← / → and Home / End move across its buttons (SF-2).</span>
+        <FloatingBar open={open} category="Selected" item={`${n} assets`} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => setOpen(false)} />
       </Live>
     </>;
   }

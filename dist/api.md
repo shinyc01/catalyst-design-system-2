@@ -936,7 +936,8 @@ Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on 
 Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
 badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
 compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
-without `from` only the `to` column shows). The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
+without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
+arrow as "to". The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
 Dashboards (Nov 25): one variant, size="m" descriptionPosition="inline" — its height comes from its content (--space-inset all round,
 title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.
 Row of stat cards (B7, owner Dec 9; Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with `cards` = [StatCard props] draws the row:
@@ -958,7 +959,14 @@ selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|foc
 href → the card opens that page. 5-C (owner Dec 9): with onClick / href and buttons, slots or a control (or any href), the card uses the
 stretched-target pattern (as NodeCard, FileCard, NotificationCard): one real button / link on the title stretched over the card, the other
 buttons beside it as their own tab stops; no button inside a button. No visual change.
-`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, className, ...rest })`
+Title (CD-3, rule 2.12): a string title stays on one line with "…"; when it is cut, the kit Tooltip shows the full title on hover and on
+keyboard focus (the card's open button, the card, or the cut title itself, which then becomes focusable). A node title keeps its own layout.
+Control (CD-1): a checkbox, radio or switch passed as `control` with no label of its own is named by the card title (aria-labelledby).
+Move (CD-4): draggable makes the card a real drag source (HTML5 drag; onDragStart / onDragEnd), with the drag look while it is dragged, and
+a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
+(onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
+rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
+`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest })`
 
 ### Table
 **Tier:** Component
@@ -1029,9 +1037,11 @@ Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a Status
 **In handovers:** placed 1,265× (Build, Value, Explore, Plan, Command) · usual: top default 100% · Location top 100%
 Figma: scroll-bar-atom (83:57650)
 A scroll container with the Figma bar (8px track, 4px bar) in place of the native scrollbar.
-Props: height / maxHeight (the scroll box), children, label (aria-label; makes the viewport keyboard-focusable),
-plus any <div> attribute on the outer element.
-`function ScrollArea({ height, maxHeight, children, label, className, style, ...rest })`
+Props: height / maxHeight (the scroll box), children, label (aria-label; makes the viewport keyboard-focusable and a named region),
+aria-labelledby (the id of a visible heading that names it; set on the viewport), plus any <div> attribute on the outer element.
+Keyboard (DD-20, WCAG 2.1.1): while the content overflows and nothing inside can take focus, the viewport becomes a tab stop, so the arrow
+keys scroll it; it is a named region when label or aria-labelledby is given, and with neither it warns once in the console.
+`function ScrollArea({ height, maxHeight, children, label, 'aria-labelledby': labelledBy, className, style, ...rest })`
 
 ### ScrollBar
 **Tier:** Component
@@ -2369,7 +2379,15 @@ Props: type primary|secondary, rank (counter-atom S), title, badge (label → ba
 metrics [{ value, label }] (show-metric; Figma shows two: CPV and V/C), liveAlert = MapPinDefect props (show-live-alert),
 collaboration = Avatar props (show-collaboration), media (node: primary right side, e.g. a map), onOpen (card + arrow button),
 openLabel (arrow name, default "Open"), loading, state hover|focus (forced, gallery).
-`function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, className, ...rest })`
+Hover tools (HR-1, Figma Hover variant): on hover and keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with
+onMove) and a ⋯ menu (ghost IconButton S, the kit Menu) before the open button (with menu = Menu items, or onMove). Both sit beside the
+stretched open button, never inside it.
+Reorder (HR-2, WCAG 2.1.1 / 2.5.7; the move model of rule 10.2): onMove(from, to) with 0-based positions; the queue owns the order and
+re-renders the list (key the rows by id). Drag the handle (a drop line marks the gap); or focus the handle: Space picks the row up, ↑ / ↓
+move it one place (onMove at every step), Space drops it, Esc puts it back (onMove to where it started); or Move up / Move down in ⋯.
+Every step is announced (IFS.announce, rule 9.19). index / count give the position and the list length; without them the card counts its
+sibling HomeRowCards in the page.
+`function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, onMove, menu, index, count, className, ...rest })`
 
 ### SideNavTree
 **Tier:** Pattern helper
@@ -3080,10 +3098,12 @@ Props: open / defaultOpen / onOpenChange, title (Header slot), expanded / defaul
 showClose (show-button-close), tabs (node, show-tabs), subtitle + segmented (node, show-subtitle /
 show-segmented-control), children (Content slot), side right|left, overlay none|strong|base,
 height, inline (renders in place — gallery). Esc closes.
+dismissible (default true; SF-5, rule 14.14 "blocking"): false hides ✕ and collapse, and Esc and the overlay click do nothing, until the
+screen closes it (open=false) when the task is done.
 Three states (SF-U1, owner Dec 9; the same logic as the Cooper chat, orb → small → large): folded (expanded=false: header only), small
 (today's width, --layout-region-panel 380) and large (the large panel width, --layout-region-panel-l 600). size / defaultSize small|large /
 onSizeChange; resizable (default true) shows the second header button that switches small ↔ large.
-`function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, size, defaultSize = 'small', onSizeChange, resizable = true, tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style })`
+`function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, dismissible = true, size, defaultSize = 'small', onSizeChange, resizable = true, tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style })`
 
 ### Panel
 **Tier:** Component
@@ -3095,6 +3115,7 @@ red = errors / open questions, orange = warnings only), showEvidence (show-evide
 onEvidence, onClose (shows ✕ instead of the collapse toggle; the panel then never collapses), collapsible (default true: every panel can fold;
 false only when a screen is specifically asked to stay open: no toggle, always open; rule 3.18, Nov 20), full (fills the content area),
 children (Content slot). Lives in the page layout: no scrim, no focus trap.
+Name (SF-3): the open panel's region is named by its title (aria-labelledby on the h2), a string or a node; the rail by aria-label.
 `function Panel({ title, actions, expanded, defaultExpanded = true, onExpandedChange, dot, showEvidence = true, onEvidence, onClose, collapsible = true, full, children, className, style })`
 
 ### Popover
@@ -3106,9 +3127,11 @@ title (Title slot; absent = show-title off), count (counter-atom), showClose,
 search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),
 the field is the kit Search (5-P1, Dec 9: ✕ once it has text, Esc clears), onFilter (show-filter: the in-field FilterButton; filtersApplied = its dot),
 children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.
+Name (SF-4): role="dialog" is named by the title (aria-labelledby, a string or a node); with no title, by the trigger. An inline popover
+with no title takes aria-label / aria-labelledby from the screen.
 size m (default) | s: the compact popover for small pick lists (3-B compact popover, owner Dec 8): 280 wide, a compact header (title Label/M in
 text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's "+N" uses it.
-`function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, className, style })`
+`function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, className, style })`
 
 ### FloatingBar
 **Tier:** Component
@@ -3118,5 +3141,8 @@ Props: category (type label, e.g. "Folder"), categoryIcon (default "chat-folder"
 badge (node next to the item, e.g. an indicator), secondaryAction / primaryAction = { label, onClick }
 (Secondary M + Primary M, SF-U3) or actions (node), onClose (✕ and Escape — clears the selection),
 open (default true), inline (in place instead of fixed top-centre — gallery).
+Keyboard (SF-2, the ARIA toolbar pattern, as ToolGroup): one tab stop; ← / → (mirrored in RTL) and Home / End move across its buttons and ✕.
+Announced (SF-1, rule 9.19): when the bar appears, or its item text changes while it is open, the item text is said once, politely
+(IFS.announce); other re-renders say nothing. An inline bar (gallery) is not announced.
 `function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, secondaryAction, primaryAction, actions, onClose, open = true, inline, className, style })`
 

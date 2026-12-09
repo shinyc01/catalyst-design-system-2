@@ -9,7 +9,7 @@ export default {
   component: IFS["Panel"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** panel-organism (4305:365421)\n\n\nUse: Rule 14.14. Examples: confidence rail, inspector, reading pane. Full height, a divider (not a shadow) on its edge; widths and mode rules 3.17–3.18.\n\nOver mode (A13, owner Dec 9): a Panel over the content (`panelMode=\"over\"`, or the rail expanded over a narrow content area) takes the floating glass in Dark too, as the Drawer: `--color-surface-elevation-1` + `--blur-glass` (level 2, rule 4.2). Collapsed rail (SF-U2): one button, expand with the status dot; no evidence button (figma-differences)." } },
+    docs: { description: { component: "**Figma:** panel-organism (4305:365421)\n\n\nUse: Rule 14.14. Examples: confidence rail, inspector, reading pane. Full height, a divider (not a shadow) on its edge; widths and mode rules 3.17–3.18.\n\nOver mode (A13, owner Dec 9): a Panel over the content (`panelMode=\"over\"`, or the rail expanded over a narrow content area) takes the floating glass in Dark too, as the Drawer: `--color-surface-elevation-1` + `--blur-glass` (level 2, rule 4.2). Collapsed rail (SF-U2): one button, expand with the status dot; no evidence button (figma-differences).\n\nName (SF-3): the open panel's region is named by its title through `aria-labelledby`, whether `title` is a string or a node; the collapsed rail, which shows no title, keeps `aria-label` with the title's text." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=4305-365421"},
     
   },
