@@ -158,6 +158,9 @@
 --color-state-selected:var(--palette-muted-purple-500-alpha-5); /* Figma Light: owner Dec 4: below hover (rule 7.1) (Dec 3 draft: black-alpha-3) */
 --color-state-control-hover:var(--palette-muted-purple-500-alpha-15); /* 1-B3 D (owner Dec 7): Ghost / Tertiary hover (rows and menus stay 10) */
 --color-state-control-pressed:var(--palette-muted-purple-500-alpha-20); /* 1-B3 D: Ghost / Tertiary pressed, darker than hover */
+--color-state-nav-hover:var(--palette-muted-purple-500-alpha-15); /* A15: Light nav rows keep today's look */
+--color-state-nav-pressed:var(--palette-muted-purple-500-alpha-20);
+--color-state-nav-current:var(--palette-muted-purple-500-alpha-20);
 --color-state-control-open:var(--palette-muted-purple-500-alpha-40); /* menu trigger open, Ghost / Tertiary (owner Dec 7: B, the Secondary open fill; 20 was 1.09:1 from hover) */
 --color-background-button-secondary:var(--palette-muted-purple-500-alpha-10); /* 1-B6 B: the Light Secondary fill unchanged (muted purple 10) */
 --color-background-button-secondary-hover:var(--palette-muted-purple-500-alpha-20); /* 1-B6 B: hover unchanged (20) */
@@ -433,5 +436,3 @@
 /* Cooper button at rest (1-B2 D, owner Dec 7): the Light glow keeps its colour and rests further toward the end, 110% across (was 99%), so the
    copper starts later as in Dark; RTL mirrors it (button.css). A position, not a colour, so a component rule rather than a role. */
 [data-theme="light"] .ifs-button--cooper{--cg-rest-x:110%}
-/* A15 (owner Dec 9): in Light the bar and the side nav sit on the same surface, so the nav bar keeps the side nav roles. */
-[data-theme="light"] .ifs-navbar,.ifs-navbar[data-theme="light"]{--navbar-item-current:var(--color-state-control-pressed);--navbar-item-hover:var(--color-state-control-hover)}

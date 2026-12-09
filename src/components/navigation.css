@@ -12,7 +12,7 @@
 
 /* ---------- SideNav: navigation-panel-organism ---------- */
 .ifs-sidenav{box-sizing:border-box;display:flex;flex-direction:column;width:var(--layout-region-sidenav);height:100%;
-  padding:var(--space-300);background:var(--color-surface-primary);
+  padding:var(--space-300);background:var(--color-surface-overlay); /* A15 (owner Dec 9): the same chrome background as the nav bar */
   box-shadow:inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft);overflow-y:auto}
 :where([dir="rtl"]) .ifs-sidenav{box-shadow:inset var(--border-width-default) 0 0 var(--color-border-soft)} /* rtl: one-side border mirrors */
 .ifs-sidenav__menu{display:flex;flex-direction:column;gap:var(--space-100)}
@@ -38,11 +38,11 @@
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);transition:background-color var(--motion-duration-50) var(--motion-ease-standard),color var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-nav-item__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-nav-item .ifs-icon{color:var(--color-icon-soft)}
-/* A8 (owner Dec 9; rule 7.1): every nav row: hover --color-state-control-hover, pressed --color-state-control-pressed, current page
-   --color-state-control-pressed + --color-text, rest --color-text-soft (the ghost-button contrast, 1-B3 D). No start-edge line (4-N1). */
-.ifs-nav-item[aria-current=page],.ifs-nav-item--active{background-color:var(--color-state-control-pressed);color:var(--color-text)}
-.ifs-nav-item:hover,.ifs-nav-item[data-state=hover]{background-color:var(--color-state-control-hover);color:var(--color-text)}
-.ifs-nav-item:active,.ifs-nav-item[data-state=pressed]{background-color:var(--color-state-control-pressed);color:var(--color-text)}
+/* A8 / A15 (owner Dec 9; rule 7.1): every nav row on the app chrome: hover --color-state-nav-hover, pressed --color-state-nav-pressed, current page
+   --color-state-nav-current + --color-text, rest --color-text-soft. A Tree outside the side nav (a panel, a picker) keeps the control roles. No start-edge line (4-N1). */
+.ifs-nav-item[aria-current=page],.ifs-nav-item--active{background-color:var(--color-state-nav-current);color:var(--color-text)}
+.ifs-nav-item:hover,.ifs-nav-item[data-state=hover]{background-color:var(--color-state-nav-hover);color:var(--color-text)}
+.ifs-nav-item:active,.ifs-nav-item[data-state=pressed]{background-color:var(--color-state-nav-pressed);color:var(--color-text)}
 .ifs-nav-item:hover .ifs-icon,.ifs-nav-item[data-state=hover] .ifs-icon,.ifs-nav-item:active .ifs-icon,
 .ifs-nav-item[aria-current=page] .ifs-icon,.ifs-nav-item--active .ifs-icon{color:var(--color-icon)}
 .ifs-nav-item:disabled,.ifs-nav-item[aria-disabled=true]{background:transparent;color:var(--color-text-disabled);cursor:not-allowed}
@@ -89,6 +89,11 @@
 .ifs-tree__row:active{background-color:var(--color-state-control-pressed);color:var(--color-text)}
 .ifs-tree__row.is-current{background-color:var(--color-state-control-pressed);color:var(--color-text)}
 .ifs-tree__row.is-current:hover{background-color:var(--color-state-control-hover)}
+/* A15: inside the side nav, the tree's rows and caret use the nav roles, as the nav bar */
+.ifs-sidenav .ifs-tree__row:hover,.ifs-sidenav .ifs-tree__caret:hover{background-color:var(--color-state-nav-hover)}
+.ifs-sidenav .ifs-tree__row:active,.ifs-sidenav .ifs-tree__caret:active{background-color:var(--color-state-nav-pressed)}
+.ifs-sidenav .ifs-tree__row.is-current{background-color:var(--color-state-nav-current)}
+.ifs-sidenav .ifs-tree__row.is-current:hover{background-color:var(--color-state-nav-hover)}
 .ifs-tree__row:is(:hover,:active,.is-current) .ifs-icon{color:var(--color-icon)}
 .ifs-tree__row:focus-visible,.ifs-tree__node[role=treeitem]:focus-visible > .ifs-tree__line > .ifs-tree__row{outline:none;box-shadow:var(--focus-ring)}
 .ifs-tree__row:disabled,.ifs-tree__row.is-disabled{background:transparent;color:var(--color-text-disabled);cursor:not-allowed}
@@ -255,12 +260,9 @@
 /* A6 (owner Dec 9): the ghost-button states (1-B3 D) and the SideNav text: the other stages rest in --color-text-soft and turn --color-text on
    hover (pressed stays soft); the current page (aria-current=page) is the current fill + --color-text (rule 7.1; fills: A15 below) */
 .ifs-navbar__item:not([aria-current=page]){color:var(--color-text-soft)}
-/* A15 (owner Dec 9): in Dark the bar is black 85 over the page, so the states sit one step up to match the side nav on screen
-   (current / pressed white 15 ≈ the side nav's white 10 on the page; hover white 20 ≈ its white 15). Light restates the side nav roles (theme-light.css). */
-.ifs-navbar{--navbar-item-current:var(--color-state-control-hover);--navbar-item-hover:var(--color-state-control-open)}
-.ifs-navbar__item[aria-current=page]{background-color:var(--navbar-item-current)}
-.ifs-navbar__item:hover,.ifs-navbar__item[data-state=hover]{background-color:var(--navbar-item-hover);color:var(--color-text)}
-.ifs-navbar__item:active,.ifs-navbar__item[data-state=pressed]{background-color:var(--navbar-item-current)}
+.ifs-navbar__item[aria-current=page]{background-color:var(--color-state-nav-current)}
+.ifs-navbar__item:hover,.ifs-navbar__item[data-state=hover]{background-color:var(--color-state-nav-hover);color:var(--color-text)}
+.ifs-navbar__item:active,.ifs-navbar__item[data-state=pressed]{background-color:var(--color-state-nav-pressed)}
 .ifs-navbar__item:not([aria-current=page]):is(:active,[data-state=pressed]){color:var(--color-text-soft)}
 .ifs-navbar__item:disabled,.ifs-navbar__item[aria-disabled=true]{background:var(--color-background-transparent);color:var(--color-text-disabled);cursor:not-allowed}
 .ifs-navbar__actions{display:flex;align-items:center;gap:var(--space-200);flex:none}
