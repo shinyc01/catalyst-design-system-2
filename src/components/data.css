@@ -251,7 +251,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table-card__name{color:var(--color-text);font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking)} /* Heading/H4 */
 .ifs-table-card__bar{display:flex;flex-wrap:wrap /* WCAG 1.4.10: the search drops below the tabs when both don't fit */;align-items:center;justify-content:space-between;gap:var(--space-stack);min-height:var(--size-40)}
 .ifs-table-card__bar > :last-child:not(:first-child){width:22.5rem;flex:none}
-/* Narrow content area (below 600): the search goes full width on its own row, like PageTop */
+/* Narrow content area (below 600): the search goes full width on its own row, like PageHeader */
 @container content (max-width:37.4375rem){
   .ifs-table-card__bar > .ifs-smart-search:last-child:not(:first-child){width:100% !important} /* overrides SmartSearch's own width prop */
 }

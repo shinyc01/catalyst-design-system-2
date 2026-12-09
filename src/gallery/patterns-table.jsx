@@ -19,7 +19,7 @@ export default IFS_GALLERY;
   const STAGES = [{ value: 'command', label: 'Command' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
     { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' }];
   const Screen = ({ children, h = 900 }) => <div style={{ position: 'relative', width: 1440, height: h, overflow: 'hidden', background: 'var(--color-surface-primary)', transform: 'translateZ(0)' }}>{children}</div>;
-  const PageTop = ({ title, description, action, children }) => (
+  const PageHeader = ({ title, description, action, children }) => (
     <IFS.Stack gap="500">
       <IFS.Inline gap="200" align="start" justify="between" style={{ minHeight: description ? 48 : 32 }}>
         <IFS.Stack gap="200">
@@ -220,7 +220,7 @@ export default IFS_GALLERY;
       <Screen>
         <BuildShell
           aside={preview && <RecordPreview id={`INV-2026-09${preview.id.slice(1).padStart(2, '0')}`} onDetails={() => open(preview)} onClose={() => setPreview(null)}>{PREVIEW_BODY(preview)}</RecordPreview>}>
-          <IFS.PageTop title="Build" actions={<IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>}
+          <IFS.PageHeader title="Build" actions={<IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>}
             tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], value: page,
               onChange: v => { setPage(v); setLoading(true); setTimeout(() => setLoading(false), 1200); } }} />
           <DataTable variant="ranked" rows={rows} onRowsChange={setRows} columns={ideaCols(r => IFS.toast({ title: `Opening ${r.collab.label.toLowerCase()} on ${r.name}` }))}
@@ -311,9 +311,9 @@ export default IFS_GALLERY;
           actions={<><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for approval</IFS.Button></>} />}
         bottom={<IFS.ContextBar documents={{ label: '16 documents', icon: 'system-file' }} onUpload={() => {}} prompts={['Explain gaps in confidence', 'Draft value assessment']} />}>
         <IFS.Stack gap="300" style={{ padding: 'var(--space-300) var(--space-1000)' }}>
-          <PageTop title="Investment details" description="Core investment details, context, and current status">
+          <PageHeader title="Investment details" description="Core investment details, context, and current status">
             <IFS.Tabs items={[{ value: 'g', label: 'General' }, { value: 'c', label: 'Cost and schedule' }, { value: 'r', label: 'Relationships' }]} defaultValue="r" />
-          </PageTop>
+          </PageHeader>
           <DataTable title="Dependencies" collapsible headerAction={cooperAdd} fixedHeight rows={DEPS} search={{ placeholder: 'Search investments', noResults: ['Circuit 13C', 'Northgate'] }}
             columns={[
               { key: 'name', title: 'Investment', name: true, width: '1fr', code: r => r.code, filter: false },

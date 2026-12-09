@@ -81,7 +81,7 @@ function SearchModal({ title = 'Suggested questions', items = [], activeIndex = 
 // recording (IF-11: the mic is on and words are arriving: keeps the listening look and a trailing "…" after the text; clear stays available; Figma 2145:4545),
 // disabled, width (default 360, Figma; SR-6, Dec 9: 360 in a page or table toolbar, 248 in the map bar, "100%" inside a panel, drawer or popover), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
 // The focus ring shows on any focus, a click included (SR-5, Dec 9, rule 7.3). The voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9).
-// state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageTop and EntityHeader variant="map" pass "/", rule 9.18).
+// state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageHeader and EntityHeader variant="map" pass "/", rule 9.18).
 // The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
 function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear,
   suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest }) {
@@ -581,7 +581,7 @@ const ptDayMs = 864e5;
 //   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
 //   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
 //   loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),
-//   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageTop above the card with the table's tab filter and search in it).
+//   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
 function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort,
   filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false,
   headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, className, style }) {
@@ -888,7 +888,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   );
   if (pageTop) {
     const configureNode = configurable && <IFS.IconButton icon="system-filter-settings" type="tertiary" size="s" label="Table configuration" onClick={() => setSettingsOpen(true)} />;
-    return <div className="ifs-data-table-page"><IFS.PageTop {...pageTop} tabs={tabsNode || undefined}
+    return <div className="ifs-data-table-page"><IFS.PageHeader {...pageTop} tabs={tabsNode || undefined}
       search={configureNode ? <div className="ifs-table-toolbar__stack">{searchNode}<span className="ifs-table-toolbar__divider" role="separator" aria-orientation="vertical" />{configureNode}</div> : searchNode || undefined} />{card}{settings}</div>;
   }
   if (toolbarOutside) return <div className="ifs-data-table-page">{toolbar && React.cloneElement(toolbar, { onConfigure: configurable ? () => setSettingsOpen(true) : undefined })}{card}{settings}</div>;

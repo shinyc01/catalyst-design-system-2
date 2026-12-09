@@ -258,7 +258,7 @@
    "tableHeader / tableCell (609b40c3… / 81b10bef…) → DataTable",
    "Evidence-strip-bar/all actions (4512b2ec…) → ContextBar",
    "ai smart search → SmartSearch",
-   "page-top → PageTop (Build's is a detached copy: title only, Tabs L)",
+   "page-top → PageHeader (Build's is a detached copy: title only, Tabs L)",
    "explore-header (ae9026ad…, used here) → EntityHeader variant=\"map\" (was ExploreHeader); the published explore-header-pattern (0f49a18b…, 7205:33581) has four toggles",
    "Plan sidebar tree: detached tableCell frames in sidebar-organism → SideNav + Tree (kit-only Tree; no DS tree component)",
    "sidebar-pattern Page=Value → SideNav"
@@ -269,7 +269,7 @@
    "ai-search b419c093 → Icon cooper-system-icon variant Smart search",
    "ai smart search (cfb1a43e, older version) → SmartSearch",
    "table-filter-sort (d0b0b2dd) = table-sort-atom",
-   "page-top → PageTop; DataTable pageTop puts the row tabs and search in it",
+   "page-top → PageHeader; DataTable pageTop puts the row tabs and search in it",
    "Table view Gantt (table-header-timeline, cell-base-atom-timeline, row-timeline, section-header-timeline, today-line-atom-timeline, 190:229607): IFS DS, not built"
   ] },
   "Cooper": { "source": "Patterns › page Cooper 12:263487; sections Recommendation 67:107340, Chat 67:121910, Chat interactions 67:216492, prompt chips 67:307397", "consolidated": [
@@ -345,7 +345,7 @@
    "sunkey-item 3389a548 = sankey-atom → SankeyNode; sunkey-item 7b5c534e (older) → SankeyNode without change; sunkey-header (ce04ed8a) → the Sankey column strip",
    "tableCell / tableHeader, ai smart search, overlay, single-select-list-molecule row menus, panel-organism → Table, SmartSearch, Overlay, Menu, Panel",
    "Figma draws panel-organism + overlay for Activity; the kit panel is over with a transparent outside-click layer (no scrim)",
-   "page-top → PageTop on the library screen"
+   "page-top → PageHeader on the library screen"
   ] }
  },
  "libraryIssues": [
@@ -371,7 +371,7 @@
   "SideNav": [
    "Handovers vs the Nav bar pattern: the Nav bar pattern says Build has no sections and therefore no sidebar, yet the Build handover places `sidebar-organism` on most screens (~1,000 instances). The kit follows the pattern note. Which is right?"
   ],
-  "PageTop": [
+  "PageHeader": [
    "Two masters in Patterns: standalone `page-top` 95:18889 and component set 244:117279 (set key c5e4c474…). The set's variant and the standalone share key 771d8425…; the set only adds the `cooper` eyebrow and the `show search` / `Show button` booleans. Neither turned up in a search of the published IFS Design System library. The kit follows the set.",
    "The Command instance (244:119970) overrides the row gap to 12 (master 20) and its title row has no button. The kit passes `style={{ gap: 12 }}`.",
    "The Build / Idea Pad page-top (244:120196, 95:106508 and the other Idea Pad frames) is a detached frame, not an instance: title only, description hidden, tabs `Size=L (40)` squeezed to 36. The kit uses `Tabs size=\"l\"` at 40, so the content sits 4px lower.",

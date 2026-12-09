@@ -793,12 +793,11 @@ function MapHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5
 function EntityHeader({ variant, ...props }) {
   return variant === 'map' ? <MapHeader {...props} /> : <ThinHeader {...props} />;
 }
-// PageHeader: the thin header's old name (until the meaning change below)
-const PageHeader = EntityHeader;
 
 // Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant
 // Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.
-// The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
+// PageHeader (B1, owner Dec 9; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name
+// PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
 //   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
 //   then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
 //   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
@@ -806,7 +805,7 @@ const PageHeader = EntityHeader;
 // with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
 // tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
 // With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
-function PageTop({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest }) {
+function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest }) {
   const H = `h${headingLevel}`;
   const node = (v, C) => (v == null || v === false ? null : React.isValidElement(v) ? v : <C {...v} />);
   const tabsNode = node(tabs, IFS.Tabs);
@@ -830,6 +829,11 @@ function PageTop({ title, description, eyebrow, actions, tabs, search, headingLe
       )}
     </div>
   );
+}
+let pageTopWarned = false;
+function PageTop(props) {
+  if (!pageTopWarned && typeof console !== 'undefined') { pageTopWarned = true; console.warn('[IFS] PageTop is renamed PageHeader (2.0.12; the old name works until 3.0). Note: PageHeader now means this broad-page header; the thin header inside one entity is EntityHeader.'); }
+  return <PageHeader {...props} />;
 }
 
 // AppShell — NOT a Figma component. Reproduces the shell of pattern screen "Map - Overview - Default" (4484:116532):

@@ -321,7 +321,7 @@
 /* Title menu ▾: a standard ghost IconButton S (Nov 19); the caret sits close to the title, the box overlaps the gap */
 .ifs-page-header__menu{margin-inline-start:calc((var(--size-16) - var(--size-control-s)) / 2)} /* the caret sits as close to the title as before; the 24 box overlaps the gap */
 
-/* ---------- PageTop: page-top ---------- */
+/* ---------- PageHeader: page-top ---------- */
 .ifs-page-top{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-stack);width:100%;min-width:0;container-type:inline-size}
 .ifs-page-top__title{display:flex;align-items:flex-end;gap:var(--space-200);min-width:0}
 .ifs-page-top--single .ifs-page-top__title{align-items:center;min-height:var(--size-32)}

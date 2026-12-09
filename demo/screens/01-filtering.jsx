@@ -38,7 +38,7 @@ const filteringFilterValues = {
 };
 
 function ScreenFiltering({ bp, height }) {
-  const { AppShell, NavBar, PageTop, Button, Tabs, Table, SegmentedControl, SmartSearch, Indicator, Badge, Tooltip, ColumnFilter, EmptyState } = IFS;
+  const { AppShell, NavBar, PageHeader, Button, Tabs, Table, SegmentedControl, SmartSearch, Indicator, Badge, Tooltip, ColumnFilter, EmptyState } = IFS;
   const toast = useToast();
   const [segment, setSegment] = React.useState('all');
   const [query, setQuery] = React.useState('');
@@ -107,7 +107,7 @@ function ScreenFiltering({ bp, height }) {
         cooper={{ prompts: ['Brief me', 'What needs my input first?'],
           onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
         <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--layout-page-gap)', paddingBottom: 'var(--layout-page-gap)' }}>
-          <PageTop title="Build"
+          <PageHeader title="Build"
             actions={<IFS.Menu label="Create" align="end" onSelect={it => toast(`Create ${it.label.toLowerCase()}`)}
               items={[{ label: 'Idea', icon: 'system-bulb' }, { label: 'Program', icon: 'system-briefcase' }]}
               trigger={<Button type="secondary" size="m" iconLeft="system-pencil-plus" iconRight="arrow-caret-down-filled">Create</Button>} />}
