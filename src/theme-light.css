@@ -433,3 +433,5 @@
 /* Cooper button at rest (1-B2 D, owner Dec 7): the Light glow keeps its colour and rests further toward the end, 110% across (was 99%), so the
    copper starts later as in Dark; RTL mirrors it (button.css). A position, not a colour, so a component rule rather than a role. */
 [data-theme="light"] .ifs-button--cooper{--cg-rest-x:110%}
+/* A15 (owner Dec 9): in Light the bar and the side nav sit on the same surface, so the nav bar keeps the side nav roles. */
+[data-theme="light"] .ifs-navbar,.ifs-navbar[data-theme="light"]{--navbar-item-current:var(--color-state-control-pressed);--navbar-item-hover:var(--color-state-control-hover)}
