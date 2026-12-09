@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { StatCardsRow, PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition, WidgetFrame, WidgetBoard, WidgetsDrawer } = IFS;
+  const { StatCard, PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition, WidgetFrame, WidgetBoard, WidgetsDrawer } = IFS;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : null}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const { useState, useRef } = React;
 
@@ -50,9 +50,9 @@ export default IFS_GALLERY;
     { label: 'Compliance Risk', value: 0.4e6 }, { label: 'Financial benefits: opex', value: 0.9e6 }, { label: 'Project Execution Risk', value: 3.1e6 }, { label: 'Total Investment Cost', value: 1.9e6 }];
 
   /* ---------------- components ---------------- */
-  IFS_GALLERY.push({ name: 'StatCardsRow', figma: 'stat-cards-row [patterns] (12:104002)', render: () => <>
-    <Row label="rows 1" top><div style={{ width: 988 }}><StatCardsRow cards={STATS_ROW} /></div></Row>
-    <Row label="rows 2" top><div style={{ width: 796 }}><StatCardsRow rows={2} cards={STATS_ROW} /></div></Row>
+  IFS_GALLERY.push({ name: 'StatCard: row of stat cards', figma: 'stat-cards-row [patterns] (12:104002); was StatCardsRow', render: () => <>
+    <Row label="rows 1" top><div style={{ width: 988 }}><StatCard cards={STATS_ROW} /></div></Row>
+    <Row label="rows 2" top><div style={{ width: 796 }}><StatCard rows={2} cards={STATS_ROW} /></div></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'PreviewWidgetCard', figma: 'preview-widget-card-organism [patterns] (331:492728)', render: () => <>
@@ -110,7 +110,7 @@ export default IFS_GALLERY;
   const execData = [{ label: 'Reliability', value: 35 }, { label: 'Financial', value: 35 }, { label: 'Environment', value: 35 }, { label: 'Social', value: 35 }, { label: 'Governance', value: 38 }];
   const REPORT_WIDGETS = {
     summary: { kind: 'text', title: 'Summary', render: () => <Text>Portfolio value rose 4.8% this edition. Reliability leads the gain; one executing investment needs a governance review.</Text> },
-    metrics: { kind: 'metrics', title: 'Metrics', render: () => <StatCardsRow cards={STATS_ROW.slice(1)} /> },
+    metrics: { kind: 'metrics', title: 'Metrics', render: () => <StatCard cards={STATS_ROW.slice(1)} /> },
     reliability: { kind: 'text', title: 'Reliability', render: () => <Text>Reliability gained 5 points of value share since edition 10, led by Ridgeview Tie ($12.7M) and Feeder 12 hardening ($3.1M).</Text> },
     peer: { kind: 'text', title: 'Peer position', render: () => <Text>Top quartile on reliability value per dollar among 31 opted-in utilities.</Text> },
     risk: { kind: 'text', title: 'Risk note', render: () => <Text>Retained risk is down $0.4M. One West District deferral still needs an owner comment.</Text> },
@@ -242,7 +242,7 @@ export default IFS_GALLERY;
                 </div>
                 <IFS.Button type="secondary" size="m" iconLeft="chart" onClick={() => setDrawer(true)}>Widgets</IFS.Button>
               </IFS.Inline>
-              <StatCardsRow cards={STATS} />
+              <StatCard cards={STATS} />
               <WidgetBoard value={layout} onChange={setLayout} widgets={widgets}
                 moveMessage={w => `"${w.title}" widget moved`} external={ext} onExternalDrop={onExternalDrop} />
             </IFS.Stack>

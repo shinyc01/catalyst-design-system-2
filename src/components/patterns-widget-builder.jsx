@@ -3,23 +3,18 @@ import ReactDOM from 'react-dom';
 import { IFS } from './registry.js';
 
 // Widget Builder pattern (IFS Design System Patterns › Widget Builder, page 331:492638).
-// IFS DS components owned here: StatCardsRow, PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition.
+// IFS DS components owned here: PreviewWidgetCard, WidgetCard, ResizeHandle, DropIndicator, WidgetViewChangePosition.
 // Pattern components: WidgetFrame, WidgetBoard (the grid engine: rows, Auto/Fill widths, resize, drag & drop, undo), WidgetsDrawer.
 
 const { useState, useRef, useEffect, useLayoutEffect, useCallback } = React;
 const cx = (...a) => a.filter(Boolean).join(' ');
 
 /* ------------------------------------------------------------------------------------------ */
-// Figma: stat-cards-row (key 88ffaeba129d4876c6ded6e6f3bbe9e983a8b46c; Patterns copy 12:104002), stat (12:121119)
-// A row of stat-card-organism (StatCard). Props: rows 1 | 2 (Figma Type "1 row" = all cards in one line, equal width;
-// "2 rows" = two per line), cards = [StatCard props] (Figma draws 4), children = extra cards/nodes.
-function StatCardsRow({ rows = 1, cards = [], children, className, ...rest }) {
-  return (
-    <div className={cx('ifs-stat-cards-row', `ifs-stat-cards-row--${rows === 2 ? 2 : 1}`, className)} {...rest}>
-      {cards.map((c, i) => <IFS.StatCard key={c.key ?? i} {...c} />)}
-      {children}
-    </div>
-  );
+// StatCardsRow: deprecated until 3.0 (B7, owner Dec 9; warns once): a row of stat cards is <IFS.StatCard cards={[...]} rows={1|2} /> (data.jsx).
+let statCardsRowWarned = false;
+function StatCardsRow(props) {
+  if (!statCardsRowWarned && typeof console !== 'undefined') { statCardsRowWarned = true; console.warn('[IFS] StatCardsRow is deprecated (2.0.12, until 3.0): use <IFS.StatCard cards={[...]} rows={1|2} />.'); }
+  return <IFS.StatCard cards={props.cards || []} {...props} />;
 }
 
 /* ------------------------------------------------------------------------------------------ */

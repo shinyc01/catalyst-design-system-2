@@ -9,7 +9,7 @@
 .ifs-ap-status--awaiting path[fill="white"]{fill:var(--color-icon-inverse)}
 .ifs-ap-status__empty{display:block;box-sizing:border-box;width:var(--size-16);height:var(--size-16);border-radius:50%;border:var(--border-width-default) dashed var(--color-border)} /* Figma dash 3/5 */
 
-/* stat (12:121119): StatCardsRow + StatCard (data.css). */
+/* stat (12:121119): StatCard row (data.css). */
 
 
 /* ---------- Investment-value-impact (12:121973) ---------- */

@@ -294,7 +294,7 @@ export default IFS_GALLERY;
               <IFS.Stack gap="300" ref={scroller} style={{ overflow: 'auto', padding: 'var(--space-300)' }}>
                 <div><div className="t-heading-h1-medium">Executive summary</div>
                   <div className="t-body-l-regular" style={{ color: 'var(--color-text-soft)', marginTop: 'var(--space-200)' }}>Applying this change increases Reliability influence by 18%, decreases Safety influence by 7%, and changes the value of 876 investments. 3 investments move into the top funding tier under the proposed framework; 2 safety initiatives drop out of it.</div></div>
-                <IFS.StatCardsRow cards={[{ title: 'Portfolio value', value: '$2.24B', description: 'Proposed · $2.14B current', trend: '4.8%' },
+                <IFS.StatCard cards={[{ title: 'Portfolio value', value: '$2.24B', description: 'Proposed · $2.14B current', trend: '4.8%' },
                   { title: 'Investments re-scored', value: '1,621', description: '357 gained · 519 lost · 745 unchanged' },
                   { title: 'Funding tier changes', value: '876', description: '52 gained · 31 lost · 12 significant shift' },
                   { title: 'Governance flags', value: '1', description: 'executing investment affected' }]} />

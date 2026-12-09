@@ -160,7 +160,20 @@ function ReadinessStatus({ type = 'done', children, end: endIn, right, indicator
 // without `from` only the `to` column shows). The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
 // Dashboards (Nov 25): one variant, size="m" descriptionPosition="inline" — its height comes from its content (--space-inset all round,
 // title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.
-function StatCard({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', badge, compare, loading, children, className, ...rest }) {
+// Row of stat cards (B7, owner Dec 9; Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with `cards` = [StatCard props] draws the row:
+// rows 1 (every card on one line, equal width) | 2 (two per line), on the grid; children = extra cards/nodes. StatCardsRow stays a deprecated alias.
+function StatCard({ cards, rows, ...props }) {
+  return cards ? <StatCardRow cards={cards} rows={rows} {...props} /> : <StatCardOne {...props} />;
+}
+function StatCardRow({ rows = 1, cards = [], children, className, ...rest }) {
+  return (
+    <div className={IFS.cx('ifs-stat-cards-row', `ifs-stat-cards-row--${rows === 2 ? 2 : 1}`, className)} {...rest}>
+      {cards.map((c, i) => <StatCardOne key={c.key ?? i} {...c} />)}
+      {children}
+    </div>
+  );
+}
+function StatCardOne({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', badge, compare, loading, children, className, ...rest }) {
   const m = size === 'm';
   return (
     <div className={IFS.cx('ifs-stat-card', `ifs-stat-card--${size}`, !compare && descriptionPosition === 'inline' && 'ifs-stat-card--inline', compare && 'ifs-stat-card--compare', loading && 'ifs-stat-card--loading', className)} aria-busy={loading || undefined} {...rest}>

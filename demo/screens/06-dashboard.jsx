@@ -61,7 +61,7 @@ function DashboardLegend({ proj }) {
 }
 
 function ScreenDashboard({ bp, height }) {
-  const { AppShell, NavBar, SideNav, EntityHeader, Indicator, SegmentedControl, CooperChip, StatCardsRow, StatCard, DataVizCard,
+  const { AppShell, NavBar, SideNav, EntityHeader, Indicator, SegmentedControl, CooperChip, StatCard, DataVizCard,
     BarChartItem, StackedColumnChart, DonutChart, ContextBar } = IFS;
   const toast = useToast();
   const [nav, setNav] = React.useState('active');

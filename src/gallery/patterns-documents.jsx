@@ -200,9 +200,7 @@ export default IFS_GALLERY;
         {(() => {
           const cards = [{ title: 'Benefit-cost ratio', value: '2.5x', description: 'Benefit returned per $1 spent' }, { title: 'Estimated cost', value: '$4.2M', description: 'Expected delivery cost' },
             { title: 'Investment value', value: '$23k', description: 'Total expected value' }, { title: 'Baseline risk', value: '$12.6M', description: 'Risk before intervention' }];
-          // stat-cards-row (IFS.StatCardsRow, built by the widget-builder pattern); falls back to a row of StatCards.
-          return IFS.StatCardsRow ? <IFS.StatCardsRow cards={cards} />
-            : <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-300)' }}>{cards.map(c => <IFS.StatCard key={c.title} {...c} />)}</div>;
+          return <IFS.StatCard cards={cards} />; // stat-cards-row: a row of stat cards
         })()}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-300)' }}>
           {card('Investment details', <InvestmentDetails />)}

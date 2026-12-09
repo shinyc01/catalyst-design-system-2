@@ -49,7 +49,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | A group of tools on a map or canvas (pick one, or actions) | `ToolGroup` | `SegmentedControl` (switching a view) |
 | Actions on a map selection | `FloatingBar` | page header actions |
 | Any content card | `ContentCard` (M main, S nested) | legacy card sets |
-| One key metric | `StatCard` (`StatCardsRow` for a row) | `ContentCard` |
+| One key metric | `StatCard` (`cards` for a row of them) | `ContentCard` |
 | Records | `DataTable` (static: `Table`) | card lists |
 | Nothing to show | `EmptyState` | a blank region, an alert |
 | Loading | skeleton in the owning component; `Spinner` for unknown shape | — |
@@ -372,6 +372,7 @@ Family note: all surfaces are organisms with a free content slot; the slot holds
 Use: Rule 14.13. Examples: confirm a collaborator and role, a critical decision, a short Save/Cancel form.
 Focus (rules 9.17–9.18): opens on its first field, else its title (never ✕); traps Tab and makes the page behind `inert`; returns focus to the trigger (or its nearest container) on close. A drawer with a scrim does the same.
 Motion: rises 2 over 200 and the scrim fades in over 200; both fade out in 100 (rule 5.1).
+Overlay (B8, owner Dec 9; Figma overlay-background 338:21403): the dimming scrim is part of the Modal, set with its `overlay` prop: `strong` (default, `--color-overlay-screen-strong` + `--blur-40`), `base` (no blur) or `none`. It has no page of its own; `IFS.Overlay` stays in the kit for the Modal and the Cooper panel, its only two uses.
 
 ### floating-bar-organism · `FloatingBar`
 Use: Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (secondary buttons, then one primary) + ✕ to clear.
@@ -400,9 +401,6 @@ Use: The infinite, pannable, zoomable ground plane for map-first and node-graph 
 `baseMap` dark | light | imagery (G3): what the map image is, so map glass picks black 40 (matches the theme) or black 85 (doesn't); an `image` with no `baseMap` is undeclared and takes the safe black 85 (rule 4.2).
 Don't: Document-flow pages — those use the 12-column grid.
 
-### overlay-background · `Overlay`
-Use: The dimming scrim behind a blocking modal.
-
 ### move-and-drop-background · `DropZone`
 Use: Dashboard edit mode: widgets become draggable tiles and the background shows the dashed drop zone.
 
@@ -427,8 +425,9 @@ Use: Live multiplayer cursor with name label; one stable colour per user (rule 1
 Use: Every content card (content, selectable, settings, link, media; rule 14.8); vary it with props. A form is a title and fields on a ContentCard, sign-in too (FormCard retired, 2-F, Dec 8): `title`, the fields in `bottom`, the actions after them (Cancel tertiary, the primary last; rule 14.2). A slot's children can shrink (`min-width:0`), so a form column never grows past the card (Dec 8). M in primary areas, dashboards and full-width lists; S nested in drawers, side panels, popovers and dense lists. Short info beside the title ("9d left", a count, a date) goes in `meta`, not the description (rule 14.17).
 
 ### stat-card-organism · `StatCard`
-Use: One key metric: title + value + optional trend or badge; `compare` for from → to. Size M by default (Nov 25) and the only size on dashboards and in the widget builder, there with the description inline; `size="s"` for dense page layouts (rule 2.6). Read-only: no hover, focus, selected or disabled; only a loading skeleton. Type: rules 2.4, 2.6.
+Use: One key metric, or a row of them: title + value + optional trend or badge; `compare` for from → to. Size M by default (Nov 25) and the only size on dashboards and in the widget builder, there with the description inline; `size="s"` for dense page layouts (rule 2.6). Read-only: no hover, focus, selected or disabled; only a loading skeleton. Type: rules 2.4, 2.6.
 Dashboards and the widget builder (Nov 25): one variant only, `size="m" descriptionPosition="inline"` (never mixed with below-description cards or with S). Its height comes from its content (`--space-inset` all round, title → value `--space-inset`) and is the dashboard row unit `--size-data-viz-row` (116 / 100 / 84). The description (inline or below) is `--color-text-soft`; keep inline descriptions short (they never wrap or truncate).
+Row of stat cards (B7, owner Dec 9; Figma stat-cards-row 12:104002): `StatCard cards={[...]}` draws the row, equal width on the grid: `rows={1}` every card on one line, `rows={2}` two per line. StatCard and the row are one component; `StatCardsRow` (the old row) is a deprecated alias until 3.0 (warns once).
 
 ### marker-atom · `TimelineMarker`
 Use: Timeline marker (icon/avatar circle); building block of `activity-organism`.
@@ -502,9 +501,6 @@ Folded into the Interaction foundation (owner Dec 7): see Interaction → Keyboa
 
 ### counter-atom · `Counter`
 Use: Numeric count on tabs, chips, segmented controls.
-
-### scroll-bar-atom · `ScrollArea`, `ScrollBar`
-Use: Custom scrollbar inside scrolling surfaces (popover, drawer).
 
 ### table-sort-atom · `Table`
 Use: Per-column sort control; one active sort at a time, active column shows ↑/↓.
@@ -811,7 +807,7 @@ Use: Map hierarchy level slider.
 ### log-in-form-pattern
 Use: The auth form: SSO first, "or sign in with email", email + password, Forgot password / Remember me, Sign in, footer links.
 
-### home-row-card-organism, stat-cards-row, review-investment-table, review-data-visualisation · `HomeRowCard`, `StatCardsRow`, `TableReview`, `InvestmentValueImpact`
+### home-row-card-organism, review-investment-table, review-data-visualisation · `HomeRowCard`, `TableReview`, `InvestmentValueImpact`
 Use: Ready-made Home and Review screen sections.
 Notes: `InvestmentValueImpact` below 320 px of card width shows its distribution as horizontal bars (`BarChart`), label and value always showing, in the loss / no change / gain colours (Q7, decided Dec 1); at 320 and wider, the seven columns.
 
@@ -825,7 +821,10 @@ Notes: `InvestmentValueImpact` below 320 px of card width shows its distribution
 Use: The product shell: nav bar, side nav, page header, content, optional panel, `bottom` (the ContextBar inside an entity, or the MapBar) or `cooper` (the floating orb on a page with no entity, 4-E2) (rule 3.20). `panelMode` push | over (rule 3.18). Renders the "Skip to content" link as the first tab stop (`skipLabel`, rule 9.16). `title` + `module` set the browser tab title "{title} – {module} – IFS Copperleaf" (rule 9.27).
 
 ### Stack and Inline · `Stack`, `Inline`
-Use: Layout spacing between things in a screen (rule 3.12).
+Use: Layout spacing between things in a screen (rule 3.12). Layout helpers, not components (B10, owner Dec 9): documented in Foundations › Spacing.
+
+### scroll-bar-atom · `ScrollArea`, `ScrollBar`
+Use: Custom scrollbar inside scrolling surfaces (popover, drawer): an 8 track with a 4 bar in place of the native scrollbar. A helper, not a component (B9, owner Dec 9): the scrollbar look is documented in Foundations › Layout; `ScrollBar` draws the bar alone for static mocks.
 
 ### Formatting · `IFS.format`
 Use: Every number, amount, percentage, date, time and fiscal year a screen shows (rules section 8).
@@ -840,7 +839,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 | Table | any list of records: filters with counts, search, sort, ranking, rename, preview, columns | DataTable, ColumnFilter, TableToolbar, SmartSearch |
 | Cooper | the AI assistant: chat sizes, answers, history and folders, recommendations | CooperChat, ChatCompactPanel, ChatFullPanel, CooperMessage, HistoryPanel, CooperRecommendations |
 | Documents | Cooper's document context in the ContextBar: upload, remove, read-only, errors | DocumentsContext, DocumentsPopover, DocumentRow, ContextBar |
-| Widget builder | dashboards and reports made of widgets: add, reorder, resize, undo | WidgetBoard, WidgetFrame, WidgetsDrawer, StatCardsRow, WidgetCard |
+| Widget builder | dashboards and reports made of widgets: add, reorder, resize, undo | WidgetBoard, WidgetFrame, WidgetsDrawer, StatCard, WidgetCard |
 | Collaboration | people on a record: invite, roles, reminders, remove | CollaboratorsMenu, CollaboratorsPanel, InviteCollaboratorModal |
 | Comments | comments on canvas nodes: pins, threads, mentions, resolve, the drawer | CommentPin, CommentDrawerCard, CommentsPanel, CommentCallout |
 | Approval chain | review and approval: approve, request revisions, push, publish | ApprovalChainTable, ApprovalChainPanel, ReadinessEvaluation, SplitButton |
@@ -851,7 +850,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Nav bar
 
 **For:** the Level 1 bar that switches between stages, and what each stage brings: its own sidebar (or none), header, content and context bar (or the floating orb). On every product screen.
-**Parts:** `NavBar` (logo, stage tabs `NavBarItem`, search / settings / notifications, avatar; collapse: rule 12.7) · per stage: Command and the Build library no sidebar; Value `SideNav`; Plan `SideNav icons size="s"` (a folder `Tree` + "Ad hoc plans" with ＋); Explore no sidebar, `EntityHeader variant="map"` under the bar; Build and Plan entity steps also dock the System confidence panel on the right, open at the start (rule 3.18); Explore a 48 right-panel rail. Content: Command = `PageHeader` (Cooper eyebrow, H2 greeting, Tabs with counts, SmartSearch), "Decisions to review" + `SegmentedControl` M, the ranked `HomeRowCard` list, a right column with Cooper's results, milestone `ProgressBar` and `Calendar` (rule 3.14); Value = `PageHeader` + the standard `DataTable` (tabs and search in `PageHeader`, outside the card); Build = `PageHeader` with `Tabs` L (Idea Pad / Investments) + the ranked `DataTable` with the segmented filter; Explore = map with `MapPinDot` clusters, `MapToolbar` (views top start, default view bottom start), `FtaButton`; Plan = title, description and owner, planning-cycle cards, `StatCardsRow`, affected-area map. Bottom: `ContextBar` by rule 14.18 (Explore: `MapBar`); a stage page with no entity: the floating Cooper orb with two screen-specific prompts (`AppShell cooper`).
+**Parts:** `NavBar` (logo, stage tabs `NavBarItem`, search / settings / notifications, avatar; collapse: rule 12.7) · per stage: Command and the Build library no sidebar; Value `SideNav`; Plan `SideNav icons size="s"` (a folder `Tree` + "Ad hoc plans" with ＋); Explore no sidebar, `EntityHeader variant="map"` under the bar; Build and Plan entity steps also dock the System confidence panel on the right, open at the start (rule 3.18); Explore a 48 right-panel rail. Content: Command = `PageHeader` (Cooper eyebrow, H2 greeting, Tabs with counts, SmartSearch), "Decisions to review" + `SegmentedControl` M, the ranked `HomeRowCard` list, a right column with Cooper's results, milestone `ProgressBar` and `Calendar` (rule 3.14); Value = `PageHeader` + the standard `DataTable` (tabs and search in `PageHeader`, outside the card); Build = `PageHeader` with `Tabs` L (Idea Pad / Investments) + the ranked `DataTable` with the segmented filter; Explore = map with `MapPinDot` clusters, `MapToolbar` (views top start, default view bottom start), `FtaButton`; Plan = title, description and owner, planning-cycle cards, `StatCard cards`, affected-area map. Bottom: `ContextBar` by rule 14.18 (Explore: `MapBar`); a stage page with no entity: the floating Cooper orb with two screen-specific prompts (`AppShell cooper`).
 **Rules:**
 1. One bar on every screen (rule 3.20): logo at the start, actions at the end, exactly one stage active.
 2. Stage order is fixed: Command, Value, Explore, Build, Plan, Results.
@@ -925,7 +924,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Widget builder
 
 **For:** a page of widgets people arrange: add from a catalog, reorder by drag, resize on a 3-column grid, remove. A dashboard (widgets on the page, one grid) or a report (blocks inside sections, one grid per section); same widgets and rules. Editing only while the page is in Draft.
-**Parts:** `AppShell` + `NavBar` + `SideNav` + `EntityHeader` + `ContextBar` (optional `Panel`) · page intro with a secondary "Widgets" button · `StatCardsRow` (the metrics block) · `WidgetBoard` (grid engine) of `WidgetFrame`s (the chart card header, rule 10.2: title, hover 6-dot handle, "Edit with Cooper", ⋯ menu) with kit charts inside (`bare`) · drag feedback: ghost (`WidgetFrame state="ghost"`, or `WidgetCard state="drag"` from the drawer), source at 30%, `DropIndicator`, then `DropZone` "+ Drop here to place", `Tooltip` for a blocked drop · resize: `ResizeHandle`, `Tooltip` · `WidgetsDrawer` (`Drawer` + search + `WidgetCard`s with `PreviewWidgetCard`) · `toast` + Undo.
+**Parts:** `AppShell` + `NavBar` + `SideNav` + `EntityHeader` + `ContextBar` (optional `Panel`) · page intro with a secondary "Widgets" button · `StatCard cards` (the metrics block) · `WidgetBoard` (grid engine) of `WidgetFrame`s (the chart card header, rule 10.2: title, hover 6-dot handle, "Edit with Cooper", ⋯ menu) with kit charts inside (`bare`) · drag feedback: ghost (`WidgetFrame state="ghost"`, or `WidgetCard state="drag"` from the drawer), source at 30%, `DropIndicator`, then `DropZone` "+ Drop here to place", `Tooltip` for a blocked drop · resize: `ResizeHandle`, `Tooltip` · `WidgetsDrawer` (`Drawer` + search + `WidgetCard`s with `PreviewWidgetCard`) · `toast` + Undo.
 **Rules:**
 1. A section is a 3-column grid with a page gap (rule 3.14); widths only 1/3, 1/2, 2/3 or 3/3. A row holds 1–3 widgets, never spans sections, never leaves an empty column (the last widget fills the rest), and its widgets share the tallest height (height is never resized by hand).
 2. Auto widths: 1 → 3/3; 2 → 1/2 + 1/2; 3 → 1/3 each; chart + text → 2/3 + 1/3; chart + chart → 1/2 + 1/2, locked. A row of 2 may be 1/2 + 1/2, 1/3 + 2/3 or 2/3 + 1/3. Manual widths last until the count or order changes or the divider is double-clicked (→ Auto). Width is saved with the edition, the same for everyone.
@@ -973,7 +972,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Approval chain
 
 **For:** the Approve stage of a framework or investment (Input → Shape → Review → Approve). Reviewers see the impact and a readiness evaluation and approve or request revisions; the owner follows each reviewer, nudges late ones, and publishes once all approve or sends back for review.
-**Parts:** `EntityHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCardsRow` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `ReadinessStatus`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `ApprovalStatus` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
+**Parts:** `EntityHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCard cards` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `ReadinessStatus`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `ApprovalStatus` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
 **Rules:**
 1. The readiness panel lists only the gates, checks and metrics that exist for this case.
 2. Approve and Request revisions always go through a confirm modal. Approve: "Approve this framework?" → toast "Framework approved" + Undo, the button becomes **Approved** (disabled), the row turns success; the Approval chain button stays. Request revisions (caret menu, G9 R26: was "Request more information") takes a note → status Needs revision, toast "Revisions requested" (description "Sent back to {author}.") + Undo, button **Revisions requested** (disabled) until the author sends it for approval again; the Approval chain button hides; the row turns rejected, the note becomes its comment and the author sees it in the activity log.

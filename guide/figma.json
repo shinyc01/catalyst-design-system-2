@@ -254,7 +254,7 @@
    "global-header (8a567522…, Plan home 244:120469) → NavBar (nav-bar-organism is marked 'use this')",
    "Switcher / switcher container (9087521b… / 609a3312…, unpublished) → SegmentedControl size s",
    "segmented-control-icon (882a35e9…, 244:119673) → IconButton secondary, or SegmentedControl with icon options",
-   "compare-quick-stat-card (35bab075… = stat-capital-flow-card) → StatCard in StatCardsRow",
+   "compare-quick-stat-card (35bab075… = stat-capital-flow-card) → StatCard in a StatCard row (cards)",
    "tableHeader / tableCell (609b40c3… / 81b10bef…) → DataTable",
    "Evidence-strip-bar/all actions (4512b2ec…) → ContextBar",
    "ai smart search → SmartSearch",
@@ -316,7 +316,7 @@
    "chart-header (b323b777) → DataVizHeader; cooper-evidence (23c26b5d) → Panel evidence button",
    "sidebar-organism (9e6ee63e) → Panel; sidebar-value (7d91409b) / sidebar-pattern → SideNav; header-pattern → PageHeader; value-bottom-sheet-organism / Evidence-strip-bar → ContextBar",
    "single-select-list-molecule → SplitButton menu / Menu; snackbar-organism → toast; modal-organism + overlay → Modal; text-area-organism → TextArea; search + chips → the chain filter; empty-state-organism → EmptyState",
-   "stat → StatCardsRow + StatCard (compare)",
+   "stat → StatCard cards (a row; one compare card)",
    "the page's local chain table (157:106020, 157:114827) → ApprovalChainTable; approval-chain-item (40e7aa77) is the separate ApprovalChain timeline",
    "Not built: Schedule publish (309:55377, 313:61635), Edit / Publish now from scheduled, Collaboration frame 157:119094, Strategy Framework list after publishing 309:55262"
   ] },
@@ -336,7 +336,7 @@
    "tableHeader / tableCell (9c9ffe32 / 4f4be618) in Peer benchmark → PeerBenchmark rows",
    "vertical-bar-chart-item → VerticalBarChartItem",
    "sidebar-organism (31:76839) with System confidence + evidence button → Panel (show-evidence-chain)",
-   "to swap later: info-hint-item (d3dc02ed) → LegendSwatch; stat (c74437d8) → StatCardsRow; Investment-value-impact (fabd8e0b) and table-review (8bd2618e) are composed"
+   "to swap later: info-hint-item (d3dc02ed) → LegendSwatch; stat (c74437d8) → StatCard cards; Investment-value-impact (fabd8e0b) and table-review (8bd2618e) are composed"
   ] },
   "Activity & versions": { "source": "Patterns › page Activity, Versions 12:339984, section Activity log 52:83648", "consolidated": [
    "timeline activity component (bc78050b = activity-timeline) → Timeline / TimelineItem",

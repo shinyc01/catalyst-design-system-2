@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { StatCardsRow, StatCard, ApprovalStatus, InvestmentValueImpact, TableReview, SplitButton,
+  const { StatCard, ApprovalStatus, InvestmentValueImpact, TableReview, SplitButton,
     ReadinessFacts, ReadinessEvaluation, ApprovalChainPanel, ApprovalChainTable } = IFS;
   const { useState } = React;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : null}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
@@ -167,7 +167,7 @@ export default IFS_GALLERY;
             Applying this change <span style={{ color: 'var(--color-text)' }}>increases Reliability influence by 18%, decreases Safety influence by 7%</span>, and changes the value of <span style={{ color: 'var(--color-text)' }}>876 investments</span>.<br />
             3 investments move into the top funding tier under the proposed framework; 2 safety initiatives drop out of it.</p>
         </IFS.Stack>
-        <StatCardsRow cards={STATS} />
+        <StatCard cards={STATS} />
         <div><IFS.Tabs value={tab} onChange={setTab} items={[{ value: 'impact', label: 'Portfolio impact' }, { value: 'alignment', label: 'Strategic alignment' }]} /></div>
         {tab === 'impact' && <InvestmentValueImpact />}
         <TableReview rows={INVESTMENTS} defaultCollapsed={['Unchanged']} />

@@ -43,7 +43,7 @@ function ApprovalStatus({ type = 'empty', label, className, ...rest }) {
   );
 }
 
-/* stat (12:121119): the executive-summary row is IFS.StatCardsRow, its cards IFS.StatCard (one compare + three plain).
+/* stat (12:121119): the executive-summary row is IFS.StatCard cards (a row of stat cards) (one compare + three plain).
    QuickStatCard and Stat were removed in 2.0.3. */
 
 
