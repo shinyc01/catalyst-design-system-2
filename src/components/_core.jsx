@@ -17,7 +17,13 @@ const MIRRORED_ICONS = new Set(['arrow-left', 'arrow-right', 'arrow-chevron-left
 // Status colours drawn into the icon artwork (status-*-filled) get a class, so the fill reads a colour role
 // (_core.css) and a theme can remap it (C3); the hex in the artwork stays as the fallback.
 const ICON_FILL_ROLE = { '#EE3C3B': 'danger', '#FFAF2E': 'warning', '#2EBC5D': 'success', '#8366F7': 'accent-purple' }; // raw-ok: the artwork's hex, looked up to find its role
-const roleFills = svg => svg.replace(/fill="(#[0-9A-Fa-f]{6})"/g, (m, h) => (ICON_FILL_ROLE[h.toUpperCase()] ? `${m} class="ifs-icon__fill--${ICON_FILL_ROLE[h.toUpperCase()]}"` : m));
+// The white mark drawn on a status fill (the ! or tick) gets ifs-icon__mark, so it follows the theme: --color-icon-inverse,
+// black in Dark (light fills) and white in Light (dark fills). White on the Dark warning fill was 1.84:1 (owner Dec 9).
+const roleFills = svg => {
+  let hasRole = false;
+  const out = svg.replace(/fill="(#[0-9A-Fa-f]{6})"/g, (m, h) => (ICON_FILL_ROLE[h.toUpperCase()] ? (hasRole = true, `${m} class="ifs-icon__fill--${ICON_FILL_ROLE[h.toUpperCase()]}"`) : m));
+  return hasRole ? out.replace(/fill="white"/g, 'fill="white" class="ifs-icon__mark"') : out;
+};
 
 // Icon artwork exported from Figma reuses fixed ids (clipPath, gradients, masks: e.g. the old cooper-evidence-icon clip0_4131_18650), so a second
 // instance on the page would point at the first one's defs (and draw nothing once that one is hidden or gone). Each rendered instance gets

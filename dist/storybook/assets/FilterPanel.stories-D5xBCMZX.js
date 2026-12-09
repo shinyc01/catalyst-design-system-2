@@ -1,0 +1,4 @@
+import{I as o}from"./patterns-table-GI8Ot-sF.js";import{I as n}from"./theme-light-DNyf_b9U.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=o.find(s=>s.name==="FilterPanel"),u={title:"Pattern helpers/Table/FilterPanel",component:n.FilterPanel,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Filter (Composition 15494:12716 · anatomy 15494:12764 · Usage 15494:12784)"}}}},e={name:"All variants & states",render:()=>i.render()};var r,t,a;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(a=(t=e.parameters)==null?void 0:t.docs)==null?void 0:a.source}}};const A=["AllVariants"];export{e as AllVariants,A as __namedExportsOrder,u as default};
