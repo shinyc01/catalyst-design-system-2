@@ -254,7 +254,7 @@ export default IFS_GALLERY;
               <IFS.Inline as="span" gap="100"><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton /></IFS.Inline>
               <IFS.Inline as="span" gap="200"><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for approval</IFS.Button></IFS.Inline>
             </>} />
-          <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
+          <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 512 }}>
             <IFS.StageProgress steps={[{ label: 'Shape' }, { label: 'Review' }, { label: 'Refine' }, { label: 'Approve' }]} current={2} />
           </div>
         </div>
@@ -290,7 +290,7 @@ export default IFS_GALLERY;
                 status={<IFS.Indicator type={draft ? 'gray' : 'green'} size="xs">{draft ? 'Draft' : 'Active'}</IFS.Indicator>}
                 views={<IFS.SegmentedControl size="s" defaultValue="map" options={[{ value: 'grid', iconLeft: 'node-map' }, { value: 'map', iconLeft: 'map-view-2d' }, { value: 'flow', iconLeft: 'map-views' }]} />}
                 actions={draft ? <IFS.Button type="secondary" size="s" disabled>Shape</IFS.Button> : <IFS.CooperChip />} />
-              {draft && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
+              {draft && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 512 }}>
                 <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={0} /></div>}
             </div>
             <IFS.CanvasHeader columns={cols} />

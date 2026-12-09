@@ -201,7 +201,7 @@ export default IFS_GALLERY;
                     <IFS.CommentButton hasNew={unreadAny} aria-pressed={panel} data-state={panel ? 'pressed' : undefined}
                       onClick={() => { setPanel(!panel); setDraft(null); }} /></IFS.Inline>
                   <IFS.Button type="primary" size="s">Review</IFS.Button></IFS.Inline>} />
-              <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
+              <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 512 }}>
                 <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /></div>
             </div>
             <IFS.CanvasHeader columns={COLS} />

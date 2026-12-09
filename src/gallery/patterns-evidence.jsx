@@ -184,7 +184,7 @@ export default IFS_GALLERY;
               <IFS.Inline as="span" gap="100"><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton /></IFS.Inline>
               <IFS.Inline as="span" gap="200"><IFS.Button type="secondary" size="s">Dismiss</IFS.Button><IFS.Button type="primary" size="s">Send for review</IFS.Button></IFS.Inline>
             </>} />
-          <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
+          <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 512 }}>
             <IFS.StageProgress steps={[{ label: 'Shape' }, { label: 'Review' }, { label: 'Refine' }, { label: 'Approve' }]} current={0} />
           </div>
         </div>
@@ -286,7 +286,7 @@ export default IFS_GALLERY;
                   <IFS.Inline as="span" gap="100"><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton /></IFS.Inline>
                   <IFS.Button type="primary" size="s" disabled>Send for approval</IFS.Button>
                 </>} />
-              <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}>
+              <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 512 }}>
                 <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={2} />
               </div>
             </div>
