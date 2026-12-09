@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.11, generated 2026-12-08. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.11, generated 2026-12-09. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -1092,12 +1092,12 @@ Props: size l|m, label (Title), hint (clue-icon tooltip), description (Hint text
 warning (2-C, Dec 8: a message with the triangle icon; the edge stays, saving is allowed), readOnly (2-A: the quiet box; the country stays as it is), disabled, required (* marker + native required),
 placeholder (default from the country mask, Figma "(000)000-0000"), value / defaultValue / onChange(value, { country, digits, e164 }),
 country / defaultCountry ("US") / onCountryChange(code), countries ([{ code, name, dial, mask, flag }]),
-cooper (the Cooper mark until the first edit) / generating (Cooper writing: aria-busy, no loader, IF-U3), state hover|focus|typing (gallery), id, name, plus <input> attributes.
+cooper (the Cooper mark until the first edit) / cooperWriting (or generating) + cooperDoneLabel (Cooper writing: the number types in with a caret, as TextField; IF-U3), state hover|focus|typing (gallery), id, name, plus <input> attributes.
 2.0.11 (Figma spec check): the country list is searchable (IF-7: a search field at its top filters by name, code and dial code; arrows,
 Enter and Esc work from it); onChange's info also says whether the number is `complete` (its digits fill the country's mask) and gives
 `message`, the built-in error to show on submit ("Enter a 10-digit number"; null when complete or empty; IF-8); the Cooper mark stays until
 the first edit (IF-5, onCooperChange(false)); read-only inside IFS.Form busy.
-`function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange, country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, onCooperChange, generating, state, className, style, id, readOnly: readOnlyProp, ...restIn })`
+`function PhoneField({ size = 'l', label, hint, description, error, warning, disabled, required, placeholder, value, defaultValue = '', onChange, country, defaultCountry = 'US', onCountryChange, countries = EXTRAS_COUNTRIES, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, state, className, style, id, readOnly: readOnlyProp, ...restIn })`
 
 ### SliderTrack
 **Tier:** Component
@@ -1122,13 +1122,14 @@ Use <Slider> without label for the bare molecule. The track fills its parent: in
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: icon-picker-organism (5434:16926) = grid of icon-picker-atom (210:77686), single-select. Place it inside IFS.Popover.
-Props: icons (icon names, or { name, label, disabled }; default the Figma curated set), value / defaultValue / onChange(name), columns (default 4),
+Props: icons (icon names, or { name, label, disabled }; default the Figma curated set), value / defaultValue / onChange(name), columns (default: as many as fit the width; owner Dec 8: the grid
+auto-fills 44 cells with the 8 gap and stretches to its container, at least 4 wide; a number fixes the count as before),
 label (aria-label of the group, default "Choose icon"), bare (no 12px padding), itemState { [name]: hover|focus } (gallery),
 disabled (2.0.11, SO-13; Figma State=Disabled: the whole picker; one icon: { name, disabled: true }).
 SO-14 (Figma Usage: "there is always one selected"): with no value the first icon is picked (uncontrolled: the default; controlled with
 value null: onChange(first) once, so the screen keeps it). Each icon is named in sentence case ("Folder", SO-15).
 Keyboard: one tab stop; arrows move, Home/End, Enter/Space select.
-`function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValue, onChange, columns = 4, label = 'Choose icon', bare, itemState, disabled, className, style, ...rest })`
+`function IconPicker({ icons: iconsProp = EXTRAS_PICKER_ICONS, value, defaultValue, onChange, columns, label = 'Choose icon', bare, itemState, disabled, className, style, ...rest })`
 
 ### Weekday
 **Tier:** Component
@@ -1209,19 +1210,6 @@ politely, as an ICU plural ("3 fields need attention"). container = an element o
 ### TextField
 **Tier:** Component
 **In handovers:** placed 30× (Value, Build, Explore) · usual: size m (32) 93%
-Figma: text-field-organism (210:77559)
-Props: size l|m, label (Figma Title), hint (tooltip text → question-hint icon), placeholder, description (Hint text),
-error (a message string that replaces the description, or true to show the description as the error: edge, icon and message always together, rule 9.3),
-warning (2-C, Dec 8: a message under the field in the warning colour with the triangle icon; the edge stays, saving is allowed; error wins),
-readOnly (2-A, Dec 7: the quiet box, still focusable and copyable), disabled, iconLeft / iconRight (icon names),
-suffix (Figma textRight: a code or unit, rule 8.26), cooper (Figma State=Cooper ring), cooperWriting (IF-U3: Cooper writes in real time, no loader; see useCooperWriting),
-required (rule 14.4: draws the * marker after the label and sets the native `required`, so screen readers say "required"),
-value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only), plus any <input> attribute.
-2.0.11 (Figma spec check): icons are 16 at L and M (IF-3, was 20 at L); iconRight takes up to 2 icon names at L (an array, Figma
-show-right-icon + show-right-icon2; M shows the first, IF-2); clearable (IF-1, Figma right icon "like clear"): a ghost S "Clear" button
-once there is text, and Esc clears; the Cooper mark (cooper) stays until the person edits the value (IF-5, rule 8.61): the first edit drops
-it and calls onCooperChange(false). Inside IFS.Form busy the field is read-only (IF-18).
-useCooperMark: the Cooper mark shown until the first edit (TextField, TextArea, PhoneField).
 `function TextField({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, iconRight, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, clearable = false, value, defaultValue = '', onChange, state, className, style, id, type = 'text', onKeyDown, ...rest })`
 
 ### TextArea
@@ -2417,9 +2405,9 @@ range { value: { from, to }, onChange, step, min, max, unit } (numeric columns: 
 you leave the field, not on every key; owner Dec 8, rule 14.5),
 resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls under the fixed header, SO-20),
 onClearAll, inline (gallery), width (default 240).
-One surface (SO-U5, owner Dec 8): ColumnFilter is FilterPanel's "column" kind (`FilterPanel kind="column"` takes these props); onMoreFilters adds a
-"More filters" button at the end of the list that the screen uses to open its full FilterPanel (moreFiltersLabel to rename it).
-`function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = [], onChange, multiple = true, period, search, range, resultCount, maxHeight = 400, onClearAll, onMoreFilters, moreFiltersLabel = 'More filters', width = 240, inline = true, className, style })`
+One surface (SO-U5, owner Dec 8): ColumnFilter is FilterPanel's "column" kind (`FilterPanel kind="column"` takes these props). It filters its
+own column only (owner Dec 8, round 5: no "More filters" button).
+`function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = [], onChange, multiple = true, period, search, range, resultCount, maxHeight = 400, onClearAll, width = 240, inline = true, className, style })`
 
 ### FilterPanel
 **Tier:** Pattern helper
