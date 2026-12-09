@@ -31,11 +31,106 @@ function ExploreHeader(props) {
 // metrics [{ value, label }] (show-metric; Figma shows two: CPV and V/C), liveAlert = MapPinDefect props (show-live-alert),
 // collaboration = Avatar props (show-collaboration), media (node: primary right side, e.g. a map), onOpen (card + arrow button),
 // openLabel (arrow name, default "Open"), loading, state hover|focus (forced, gallery).
+// Hover tools (HR-1, Figma Hover variant): on hover and keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with
+// onMove) and a ⋯ menu (ghost IconButton S, the kit Menu) before the open button (with menu = Menu items, or onMove). Both sit beside the
+// stretched open button, never inside it.
+// Reorder (HR-2, WCAG 2.1.1 / 2.5.7; the move model of rule 10.2): onMove(from, to) with 0-based positions; the queue owns the order and
+// re-renders the list (key the rows by id). Drag the handle (a drop line marks the gap); or focus the handle: Space picks the row up, ↑ / ↓
+// move it one place (onMove at every step), Space drops it, Esc puts it back (onMove to where it started); or Move up / Move down in ⋯.
+// Every step is announced (IFS.announce, rule 9.19). index / count give the position and the list length; without them the card counts its
+// sibling HomeRowCards in the page.
+const HR_MOVE_THRESHOLD = 4; // px: the pointer travel before a press becomes a drag (as the chart card, item 9)
 function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen,
-  openLabel = 'Open', loading, state, className, ...rest }) {
+  openLabel = 'Open', loading, state, onMove, menu, index, count, className, ...rest }) {
   const primary = type === 'primary';
   const interactive = !!onOpen && !loading;
   const S = IFS.Skeleton;
+  const rootRef = React.useRef(null), handleRef = React.useRef(null);
+  const name = typeof title === 'string' ? title : 'Row';
+  const movable = !!onMove && !loading;
+  const [where, setWhere] = React.useState({ i: index != null ? index : -1, n: count != null ? count : 0 });
+  const [picked, setPicked] = React.useState(null); // keyboard: { start } while the row is picked up
+  const [drag, setDrag] = React.useState(null); // pointer: { from, over, y } while dragging
+  const say = t => IFS.announce && IFS.announce(t);
+  const locate = () => {
+    const el = rootRef.current, host = el && el.parentElement;
+    let list = host ? [...host.children].filter(c => c.classList.contains('ifs-home-row-card')) : [];
+    if (list.length < 2 && host && host.parentElement) list = [...host.parentElement.querySelectorAll(':scope > * > .ifs-home-row-card')]; // rows wrapped in li / div
+    return { i: index != null ? index : list.indexOf(el), n: count != null ? count : list.length, list };
+  };
+  React.useLayoutEffect(() => {
+    if (!movable) return;
+    const w = locate(); if (w.i !== where.i || w.n !== where.n) setWhere({ i: w.i, n: w.n });
+    // keep focus on the handle while the row is picked up and the queue re-renders it in its new place
+    if (picked && handleRef.current && document.activeElement !== handleRef.current) handleRef.current.focus({ preventScroll: true });
+  });
+  const pos = (i, n) => `position ${i + 1} of ${n}`;
+  const step = dir => {
+    const { i, n } = locate(); const to = i + dir;
+    if (i < 0) return;
+    if (to < 0 || to >= n) { say(`${name} is already ${to < 0 ? 'first' : 'last'}.`); return; }
+    onMove(i, to); say(`${name} moved to ${pos(to, n)}.`);
+  };
+  const onHandleKey = e => {
+    if (!movable) return;
+    if (e.key === ' ' || e.key === 'Spacebar') {
+      e.preventDefault();
+      const { i, n } = locate();
+      if (!picked) { setPicked({ start: i }); say(`Picked up ${name}, ${pos(i, n)}. Use the up and down arrow keys to move it, Space to drop, Esc to cancel.`); }
+      else { setPicked(null); say(`${name} dropped at ${pos(i, n)}.`); }
+      return;
+    }
+    if (!picked) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); step(e.key === 'ArrowUp' ? -1 : 1); return; }
+    if (e.key === 'Escape') {
+      e.preventDefault(); e.stopPropagation();
+      const { i, n } = locate(); if (i >= 0 && i !== picked.start) onMove(i, picked.start);
+      setPicked(null); say(`Move cancelled. ${name} is back at ${pos(picked.start, n)}.`);
+    }
+  };
+  const onHandleBlur = () => { // Tab or a click elsewhere drops the row where it is (a re-render that moves it keeps focus, see above)
+    if (!picked) return;
+    requestAnimationFrame(() => { if (handleRef.current && document.activeElement !== handleRef.current) { setPicked(null); const { i, n } = locate(); say(`${name} dropped at ${pos(i, n)}.`); } });
+  };
+  const onHandleDown = e => {
+    if (!movable || e.button !== 0) return;
+    e.preventDefault();
+    const { i: from, list } = locate();
+    const rows = list || [rootRef.current];
+    const x0 = e.clientX, y0 = e.clientY;
+    let on = false, over = from;
+    const gapAt = k => { // the middle of the gap before row k (k = rows.length: after the last row), from the top of this card
+      const me = rootRef.current.getBoundingClientRect();
+      const r = rows.map(n => n.getBoundingClientRect());
+      const half = r.length > 1 ? (r[1].top - r[0].bottom) / 2 : 0;
+      return (k < r.length ? r[k].top - half : r[r.length - 1].bottom + half) - me.top;
+    };
+    const move = ev => {
+      if (!on && Math.hypot(ev.clientX - x0, ev.clientY - y0) < HR_MOVE_THRESHOLD) return;
+      on = true; over = rows.length;
+      for (let k = 0; k < rows.length; k++) { const r = rows[k].getBoundingClientRect(); if (ev.clientY < r.top + r.height / 2) { over = k; break; } }
+      setDrag({ from, over, y: gapAt(over) });
+    };
+    const end = cancel => {
+      document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('keydown', key, true);
+      setDrag(null);
+      if (!on || cancel || from < 0) return;
+      const to = over > from ? over - 1 : over;
+      if (to !== from) { onMove(from, to); say(`${name} moved to ${pos(to, rows.length)}.`); }
+    };
+    const up = () => end(false);
+    const key = ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); end(true); say(`Move cancelled. ${name} is back in place.`); } };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('keydown', key, true);
+  };
+  const showLine = drag && drag.over !== drag.from && drag.over !== drag.from + 1;
+  const items = [
+    ...(movable ? [
+      { label: 'Move up', icon: 'arrow-up', disabled: where.i <= 0, onClick: () => step(-1) },
+      { label: 'Move down', icon: 'arrow-down', disabled: where.i < 0 || where.i >= where.n - 1, onClick: () => step(1) },
+    ] : []),
+    ...(menu && !loading ? (movable && menu.length ? [{ divider: true }] : []).concat(menu) : []),
+  ];
+  const more = items.length > 0 && IFS.Menu ? <IFS.Menu more="More actions" items={items} className="ifs-home-row-card__tool" /> : null;
   const head = loading
     ? <div className="ifs-home-row-card__head"><S width={250} height={16} /></div>
     : (
@@ -59,16 +154,24 @@ function HomeRowCard({ type = 'secondary', rank, title, badge, description, metr
     </div>
   ));
   // audit round 4 L2: no arrow without onOpen; with it, the arrow is pointer-only and hidden from screen readers (the stretched button is the action)
-  const arrow = (onOpen || loading) ? <IFS.IconButton icon="arrow-right" type="secondary" size="s" label={openLabel} disabled={loading}
+  const arrowBtn = (onOpen || loading) ? <IFS.IconButton icon="arrow-right" type="secondary" size="s" label={openLabel} disabled={loading}
     onClick={e => { e.stopPropagation(); onOpen && onOpen(); }} tabIndex={interactive ? -1 : undefined} aria-hidden={interactive ? 'true' : undefined} /> : null;
+  const arrow = more ? <>{more}{arrowBtn}</> : arrowBtn; // HR-1: ⋯ before the open button
 
   return (
-    <div className={cx('ifs-home-row-card', `ifs-home-row-card--${primary ? 'primary' : 'secondary'}`, loading && 'ifs-home-row-card--loading ifs-sk', className)}
+    <div ref={rootRef} className={cx('ifs-home-row-card', `ifs-home-row-card--${primary ? 'primary' : 'secondary'}`, loading && 'ifs-home-row-card--loading ifs-sk',
+      (picked || (drag && drag.y != null)) && 'is-dragging', className)}
       data-state={state} aria-busy={loading || undefined} {...rest}>
       {/* A11Y M4 (Nov 26): the card's open action is one real button stretched over the card; the avatar, live-alert pin and arrow
           are its siblings, so no control sits inside another */}
       {interactive && <button type="button" className="ifs-home-row-card__open" aria-label={`${rank != null ? `${rank}. ` : ''}${title}`} onClick={() => onOpen()} />}
-      <div className="ifs-home-row-card__rank">{rank != null && <IFS.Counter size="s">{loading ? '' : rank}</IFS.Counter>}</div>
+      <div className="ifs-home-row-card__rank"><span className="ifs-home-row-card__rank-lead">
+        {movable && <button ref={handleRef} type="button" className="ifs-home-row-card__handle ifs-home-row-card__tool" aria-label={`Move ${name}. Space to pick up.`}
+          onKeyDown={onHandleKey} onBlur={onHandleBlur} onPointerDown={onHandleDown}>
+          <IFS.Icon name="system-drag-and-drop" size={16} /></button>}
+        {rank != null && <IFS.Counter size="s">{loading ? '' : rank}</IFS.Counter>}
+      </span></div>
+      {showLine && IFS.DropIndicator && <IFS.DropIndicator className="ifs-home-row-card__drop" style={{ top: drag.y }} />}
       {primary ? <>
         <div className="ifs-home-row-card__body">
           {text}

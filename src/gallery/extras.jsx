@@ -47,6 +47,12 @@ export default IFS_GALLERY;
     <Row label="ScrollArea"><ScrollArea height={160} label="Example list" style={{ width: 240 }}>
       {Array.from({ length: 20 }, (_, i) => <div key={i} className="t-body-m-regular" style={{ padding: 'var(--space-150) var(--space-200)' }}>Row {i + 1}</div>)}
     </ScrollArea></Row>
+    <Row label="named by a heading (aria-labelledby): nothing focusable inside, so the area is the tab stop (DD-20)"><div>
+      <div id="g-scroll-notes" className="t-label-m-medium">Field notes</div>
+      <ScrollArea height={120} aria-labelledby="g-scroll-notes" style={{ width: 240 }}>
+        {Array.from({ length: 12 }, (_, i) => <p key={i} className="t-body-m-regular" style={{ margin: 0, padding: 'var(--space-100) var(--space-200)' }}>Note {i + 1}</p>)}
+      </ScrollArea>
+    </div></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'PhoneField', figma: 'mobile-number-field-organism (8947:11306)', render: () => <>

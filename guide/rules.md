@@ -295,7 +295,7 @@ Icon drawing rules (grid, stroke, metaphor, naming), the small-visuals language 
 Images: alt text is rule 9.22; no text inside images is part of rule 11.8.
 
 6.1 **Icons** are drawn at 12, 16 or 24 in every density (no scaling); the size follows the component's size: `Button` S 12, M and L 16; `IconButton` 16 at every size; 16 in dense rows; 12 in badges and chips; 24 only for standalone icons. Every expand/collapse and dropdown caret is 16; trend arrows next to numbers are 12 (`StatCard` trend, table counters; decided Dec 1, the measured size).
-6.2 **Icon-only controls are always `IconButton`** (ghost S by default): select clear ×, table filter, node-card Open / Delete / Save / Cancel, compare clear, answer-field cancel / save, popover search clear, the timeline phase toggle (caret `IconButton` S; the phase name is plain text). Drag grips are 16 in a 24 box and use the ghost-button hover fill. The focus ring applies where the handle is keyboard-focusable (table row and column-settings handles); the node-card grip is pointer-only (the card itself takes keyboard focus).
+6.2 **Icon-only controls are always `IconButton`** (ghost S by default): select clear ×, table filter, node-card Open / Delete / Save / Cancel, compare clear, answer-field cancel / save, popover search clear, the timeline phase toggle (caret `IconButton` S; the phase name is plain text). Drag grips are 16 in a 24 box and use the ghost-button hover fill. The focus ring applies where the handle is keyboard-focusable (table row and column-settings handles, the HomeRowCard handle); the node-card grip is pointer-only (the card itself takes keyboard focus).
 
 ---
 

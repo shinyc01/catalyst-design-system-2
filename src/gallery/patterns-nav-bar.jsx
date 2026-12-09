@@ -67,9 +67,18 @@ export default IFS_GALLERY;
         <Row label="Live alert"><div style={box}><HomeRowCard rank={3} {...card(e)} liveAlert={{ type: 'storm', state: 'confirmed', label: 'Storm warning' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
         <Row label="Collaboration"><div style={box}><HomeRowCard rank={4} {...card(e)} collaboration={{ initials: 'AS', type: 'blue', size: 's' }} metrics={metricsOf(e)} onOpen={() => {}} /></div></Row>
         <Row label="No metrics"><div style={box}><HomeRowCard rank={5} {...card(e)} onOpen={() => {}} /></div></Row>
+        <Row label="reorder (HR-1, HR-2): hover or Tab for the handle and ⋯; drag the handle, or Space, ↑ / ↓, Space (Esc puts it back)" top><HomeRowQueue width={box.width} /></Row>
       </IFS.Stack>
     );
   } });
+  function HomeRowQueue({ width }) {
+    const [rows, setRows] = React.useState(DECISIONS.slice(1, 5));
+    const move = (from, to) => setRows(r => { const n = [...r]; const [m] = n.splice(from, 1); n.splice(to, 0, m); return n; });
+    return <IFS.Stack gap="200" style={{ width }}>
+      {rows.map((r, i) => <HomeRowCard key={r.id} rank={i + 1} {...card(r)} metrics={metricsOf(r)} onOpen={() => toast(`Opening ${r.title}`)}
+        onMove={move} menu={[{ label: 'Dismiss', icon: 'system-close', onClick: () => toast(`Dismissed ${r.title}`) }]} />)}
+    </IFS.Stack>;
+  }
 
   const PLAN_TREE = [
     { id: 'dc', label: 'Whistler Water Capital Improvement Plan', children: [{ id: 'dc-1', label: 'Water mains 2027' }, { id: 'dc-2', label: 'Treatment plant upgrades' }] },

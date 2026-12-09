@@ -57,7 +57,7 @@
 .ifs-home-row-card--secondary .ifs-home-row-card__metric{padding:var(--space-inset);justify-content:center}
 .ifs-home-row-card__value{white-space:nowrap;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */;font-variant-numeric:var(--font-numeric)}
 .ifs-home-row-card__label{white-space:nowrap;color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
-.ifs-home-row-card__action{flex:none;display:flex;justify-content:flex-end;box-sizing:border-box;padding:var(--space-inset)}
+.ifs-home-row-card__action{flex:none;display:flex;justify-content:flex-end;gap:var(--space-100);box-sizing:border-box;padding:var(--space-inset)}
 .ifs-home-row-card--secondary .ifs-home-row-card__action{width:11.375rem;align-items:center}
 .ifs-home-row-card__media{position:relative;flex:0 1 31.5rem;min-width:11.375rem;display:flex;justify-content:flex-end;align-items:flex-end}
 .ifs-home-row-card__media-art{position:absolute;inset:0;overflow:hidden;border-radius:var(--radius-control)}
@@ -96,3 +96,20 @@
   .ifs-home-row-card--secondary .ifs-home-row-card__action{width:auto;margin-inline-start:auto;padding-block-start:0}
 }
 /* SideNavTree (deprecated 2.0.12): the rows are IFS.Tree now, navigation.css */
+
+/* HR-1 (Figma Hover variant): the drag handle beside the rank and the ⋯ menu before the open button, shown on hover and on keyboard focus
+   inside the card. Hidden with opacity, not visibility, so Tab still reaches them and focus shows them (as the table row tools, rule 9.20). */
+.ifs-home-row-card__rank-lead{position:relative;display:inline-flex;align-items:center}
+/* the handle: a ghost icon button look (24 box, hover fill, focus ring, grab cursor), like the table drag handle; just before the counter */
+.ifs-home-row-card__handle{all:unset;position:absolute;z-index:2;inset-inline-end:100%;margin-inline-end:var(--space-50);display:inline-flex;align-items:center;justify-content:center;
+  width:var(--size-target-min);height:var(--size-target-min);border-radius:var(--radius-control);color:var(--color-icon-softer);cursor:grab;touch-action:none}
+.ifs-home-row-card__handle:hover{background:var(--color-state-hover);color:var(--color-icon-soft)}
+.ifs-home-row-card__handle:active{background:var(--color-state-pressed)}
+.ifs-home-row-card__handle:focus-visible{box-shadow:var(--focus-ring)}
+/* after the handle's all:unset, which would reset the opacity */
+.ifs-home-row-card__tool{opacity:0}
+.ifs-home-row-card:is(:hover,:focus-within,[data-state=hover],.is-dragging) .ifs-home-row-card__tool,
+.ifs-home-row-card__tool:has([aria-expanded=true]),.ifs-home-row-card__tool[aria-expanded=true]{opacity:1} /* an open menu stays visible */
+/* HR-2: the row being moved takes the drag look (as ContentCard's drag look); the drop line marks the gap it would land in */
+.ifs-home-row-card.is-dragging{z-index:var(--z-index-max);background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong);cursor:grabbing;user-select:none}
+.ifs-home-row-card__drop{position:absolute;z-index:var(--z-index-max);inset-inline:0;transform:translateY(-50%)}

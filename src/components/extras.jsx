@@ -31,15 +31,23 @@ function Counter({ size = 's', indicator, children, className, ...rest }) {
 
 // Figma: scroll-bar-atom (83:57650)
 // A scroll container with the Figma bar (8px track, 4px bar) in place of the native scrollbar.
-// Props: height / maxHeight (the scroll box), children, label (aria-label; makes the viewport keyboard-focusable),
-// plus any <div> attribute on the outer element.
-function ScrollArea({ height, maxHeight, children, label, className, style, ...rest }) {
+// Props: height / maxHeight (the scroll box), children, label (aria-label; makes the viewport keyboard-focusable and a named region),
+// aria-labelledby (the id of a visible heading that names it; set on the viewport), plus any <div> attribute on the outer element.
+// Keyboard (DD-20, WCAG 2.1.1): while the content overflows and nothing inside can take focus, the viewport becomes a tab stop, so the arrow
+// keys scroll it; it is a named region when label or aria-labelledby is given, and with neither it warns once in the console.
+const SCROLL_FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"]),[contenteditable=true]';
+let scrollNameWarned = false;
+function ScrollArea({ height, maxHeight, children, label, 'aria-labelledby': labelledBy, className, style, ...rest }) {
   const vp = React.useRef(null);
   const [bar, setBar] = React.useState({ show: false, top: 0, size: 0 });
+  const [needStop, setNeedStop] = React.useState(false);
   const update = React.useCallback(() => {
     const el = vp.current; if (!el) return;
     const { scrollHeight: sh, clientHeight: ch, scrollTop: st } = el;
-    if (sh <= ch + 1) { setBar(b => b.show ? { show: false, top: 0, size: 0 } : b); return; }
+    const over = sh > ch + 1;
+    const stop = over && !(el.firstElementChild && el.firstElementChild.querySelector(SCROLL_FOCUSABLE));
+    setNeedStop(n => (n === stop ? n : stop));
+    if (!over) { setBar(b => b.show ? { show: false, top: 0, size: 0 } : b); return; }
     const size = Math.max(24, ch * ch / sh);
     setBar({ show: true, size, top: (st / (sh - ch)) * (ch - size) });
   }, []);
@@ -49,6 +57,13 @@ function ScrollArea({ height, maxHeight, children, label, className, style, ...r
     const ro = new ResizeObserver(update); ro.observe(el); if (el.firstElementChild) ro.observe(el.firstElementChild);
     return () => ro.disconnect();
   }, [update]);
+  React.useEffect(() => { update(); }, [children]); // the content changed (a focusable child may have come or gone)
+  const named = !!(label || labelledBy);
+  React.useEffect(() => {
+    if (needStop && !named && !scrollNameWarned && typeof console !== 'undefined') { scrollNameWarned = true;
+      console.warn('[IFS] ScrollArea: this area scrolls and has nothing focusable inside, so it is a tab stop with no name. Pass label or aria-labelledby (WCAG 2.1.1, 4.1.2).'); }
+  }, [needStop, named]);
+  const focusable = !!label || needStop;
   const drag = e => {
     e.preventDefault();
     const el = vp.current, startY = e.clientY, start = el.scrollTop;
@@ -60,7 +75,7 @@ function ScrollArea({ height, maxHeight, children, label, className, style, ...r
   return (
     <div className={IFS.cx('ifs-scroll-area', className)} style={{ height, maxHeight, ...style }} {...rest}>
       <div ref={vp} className="ifs-scroll-area__viewport" style={{ maxHeight }} onScroll={update}
-        tabIndex={label ? 0 : undefined} role={label ? 'region' : undefined} aria-label={label}>
+        tabIndex={focusable ? 0 : undefined} role={focusable && named ? 'region' : undefined} aria-label={label} aria-labelledby={labelledBy}>
         <div>{children}</div>
       </div>
       <div className="ifs-scroll-area__track" hidden={!bar.show} aria-hidden="true">
