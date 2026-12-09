@@ -143,33 +143,58 @@ function useCooperMark(cooper, onCooperChange) {
 }
 // IF-U3 (owner Dec 8, round 5): while Cooper writes into a field there is no loader; the text types itself in, letter by letter, with a
 // typing caret at its end, the way Claude writes a document. The screen only grows `value` (in chunks, as they stream) with cooperWriting on;
-// the kit buffers what arrives and reveals it at a steady rate, catching up smoothly when it falls behind. Meanwhile the field shows the Cooper
+// the kit buffers what arrives and types it at an even pace matched to how fast it arrives (round 6), with no pauses between chunks. Meanwhile the field shows the Cooper
 // mark, is aria-busy and read-only. When cooperWriting turns off, the rest types out, the caret goes, and cooperDoneLabel is said once after
 // the last letter (default "Cooper finished writing {label}"). prefers-reduced-motion: each chunk shows as it arrives, with no caret.
 // Pass `cooper` as well to keep the mark until the first edit (IF-5). `generating` is the old name and means the same.
 const formsReduced = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// IFS.useTypewriter(text, on, { cps }) → [shown, typing]: reveals a growing text letter by letter (cps letters a second, faster when behind).
-// Off (and caught up) it returns the text as is; a text that no longer starts with what is shown jumps to the text.
+// IFS.useTypewriter(text, on, { cps }) → [shown, typing]: reveals a growing text letter by letter at an even pace (owner Dec 8, round 6).
+// While `on`, it measures how fast the text arrives (letters a second since the first chunk, and the usual gap between chunks) and types at
+// that rate, keeping about one and a half chunk gaps behind, so the buffer never runs dry between uneven chunks and there are no visible pauses; the speed
+// eases, never jumps. When `on` turns off, the rest types out at the same pace (a long remainder, such as a whole text set at once, takes
+// at most about 4 seconds). cps is the starting rate before any arrival is measured. Off and caught up, it returns the text as is; a text
+// that no longer starts with what is shown jumps to the text.
 function useTypewriter(text, on, { cps = 60 } = {}) {
   const target = text == null ? '' : String(text);
   const live = React.useRef({ target, on }); live.current = { target, on };
   const shownRef = React.useRef(target);
   const [shown, setShown] = React.useState(target);
   const [running, setRunning] = React.useState(false);
+  const feed = React.useRef(null); // the arrival measure: first arrival time and length, last arrival, usual gap, rate
+  React.useEffect(() => {
+    const now = performance.now(), f = feed.current;
+    if (!on) return;
+    if (!f || !target.startsWith(f.text)) { feed.current = { text: target, t0: now, len0: target.length, at: now, gap: 400, rate: cps }; return; }
+    if (target.length > f.text.length) {
+      const gap = Math.min(2000, Math.max(50, now - f.at));
+      f.gap = f.gap * 0.6 + gap * 0.4;
+      const span = (now - f.t0) / 1000;
+      if (span > 0.1) f.rate = Math.max(15, (target.length - f.len0) / span);
+      f.at = now; f.text = target;
+    }
+  }, [on, target]);
   React.useEffect(() => {
     if (on && !running && !formsReduced()) { if (!target.startsWith(shownRef.current)) { shownRef.current = ''; setShown(''); } setRunning(true); }
     else if (!running) { shownRef.current = target; setShown(target); }
   }, [on, target]);
   React.useEffect(() => {
     if (!running) return undefined;
+    let pos = shownRef.current.length, speed = feed.current ? feed.current.rate : cps, last = performance.now();
     const id = setInterval(() => {
-      const { target: t, on: o } = live.current, cur = shownRef.current;
-      let next = cur;
-      if (!t.startsWith(cur)) next = t;
-      else if (cur.length < t.length) next = t.slice(0, cur.length + 1 + Math.floor((t.length - cur.length) / 24)); // 1 a tick, more when far behind
-      else if (!o) { setRunning(false); return; }
-      if (next !== cur) { shownRef.current = next; setShown(next); }
-    }, 1000 / cps);
+      const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const { target: t, on: o } = live.current, cur = shownRef.current, f = feed.current;
+      if (!t.startsWith(cur)) { shownRef.current = t; setShown(t); pos = t.length; return; }
+      const backlog = t.length - pos;
+      if (backlog <= 0) { pos = t.length; if (!o) setRunning(false); return; }
+      const rate = f ? f.rate : cps;
+      let want;
+      if (o) { const lag = Math.max(12, 1.5 * rate * (f ? f.gap : 400) / 1000); want = rate * Math.min(1.6, Math.max(0.15, backlog / lag)); } // about 1.5 chunk gaps behind
+      else want = Math.max(speed, backlog / 4); // finish at the same pace (at most about 4 s)
+      speed += (want - speed) * Math.min(1, dt * 3); // ease toward it: even typing, no jumps
+      pos = Math.min(t.length, pos + Math.max(speed, 10) * dt);
+      const n = Math.floor(pos);
+      if (n !== cur.length) { const next = t.slice(0, n); shownRef.current = next; setShown(next); }
+    }, 16);
     return () => clearInterval(id);
   }, [running]);
   return [running ? shown : target, running];
