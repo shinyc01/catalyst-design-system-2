@@ -29,7 +29,7 @@
       .ifs-select__list,.ifs-datepicker__popover > .ifs-calendar,.ifs-floating > .ifs-calendar,.ifs-compare-list,.ifs-search-modal,
       .ifs-node-actions,.ifs-role-select__list,.ifs-role-filter__list){
     outline:var(--border-width-default) solid CanvasText;outline-offset:calc(-1 * var(--border-width-default))}
-  :is([aria-selected="true"],[aria-pressed="true"],[aria-current="page"],.ifs-nav-tree__row.is-current,[aria-checked="true"]:not([role=menuitemradio]),.is-selected,.ifs-content-card--selected,.ifs-table__row--selected,
+  :is([aria-selected="true"],[aria-pressed="true"],[aria-current="page"],.ifs-tree__row.is-current,[aria-checked="true"]:not([role=menuitemradio]),.is-selected,.ifs-content-card--selected,.ifs-table__row--selected,
       .ifs-checkbox--on .ifs-check__box){background-color:Highlight;color:HighlightText;forced-color-adjust:none}
   /* The keyboard-active option (aria-activedescendant: focus stays on the combobox, so :focus-visible never reaches it) gets a Highlight
      outline inside its box; on a selected (Highlight) option the outline is HighlightText (A11Y H2, Dec 1) */

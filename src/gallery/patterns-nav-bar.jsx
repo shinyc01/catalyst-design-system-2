@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { ExploreHeader, HomeRowCard, SideNavTree } = IFS;
+  const { ExploreHeader, HomeRowCard, SideNav, Tree } = IFS;
   const { useState } = React;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : null}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const USER = { initials: 'JP', name: 'J. Parker' };
@@ -85,11 +85,20 @@ export default IFS_GALLERY;
     items: [{ id: 'ah1', label: 'All Transformer Investments' }, { id: 'ah2', label: 'Ridgeview Village — All Infrastructure' }, { id: 'ah3', label: 'Pluto Unit 4 Outage — 2026' }, { id: 'ah4', label: 'My investments' }] }];
   const findNode = (nodes, id) => { for (const n of nodes) { if (n.id === id) return n; const r = n.children && findNode(n.children, id); if (r) return r; } return null; };
 
-  IFS_GALLERY.push({ name: 'SideNavTree', figma: 'sidebar-organism + Plan tree [patterns] (244:120655)', render: () => (
-    <IFS.Inline gap="600" style={{ height: 640 }}>
-      <SideNavTree title="Plan" tree={PLAN_TREE} sections={PLAN_SECTIONS} defaultValue="el" defaultExpanded={['wa', 'el']} />
-      <SideNavTree title="Plan" tree={PLAN_TREE} sections={PLAN_SECTIONS} defaultValue="el-d" defaultExpanded={['wa', 'el']} />
-      <SideNavTree title="Plan" tree={PLAN_TREE} defaultCollapsed />
-    </IFS.Inline>
-  ) });
+  IFS_GALLERY.push({ name: 'Tree', figma: 'none (kit-only, A8 Dec 9): the Plan folder tree (Patterns 244:120655) and the SideNav rows', render: () => {
+    const [sel, setSel] = React.useState('el-d');
+    return <IFS.Stack gap="500">
+      <IFS.Inline gap="600" style={{ height: 640, alignItems: 'flex-start' }}>
+        <SideNav title="Plan" icons size="s" items={[...PLAN_TREE, ...PLAN_SECTIONS.map(x => ({ ...x, type: 'section' }))]} value={sel} onSelect={setSel} defaultExpanded={['wa', 'el']} />
+        <SideNav title="Plan" icons size="m" items={PLAN_TREE} defaultValue="el-d" defaultExpanded={['wa', 'el']} />
+        <SideNav title="Plan" icons items={PLAN_TREE} defaultCollapsed />
+      </IFS.Inline>
+      <IFS.Inline gap="600" style={{ alignItems: 'flex-start' }}>
+        <div style={{ width: 280 }}><span className="g-label t-body-m-regular">role="tree" (a data tree in a panel or picker: one tab stop, arrow keys)</span>
+          <Tree role="tree" aria-label="Portfolios" icons items={PLAN_TREE} defaultValue="dc-1" defaultExpanded={['dc']} /></div>
+        <div style={{ width: 280 }}><span className="g-label t-body-m-regular">size m, icons on the first level only</span>
+          <Tree size="m" icons={[true]} items={PLAN_TREE} defaultExpanded={['wa']} /></div>
+      </IFS.Inline>
+    </IFS.Stack>;
+  } });
 }

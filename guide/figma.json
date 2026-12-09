@@ -260,7 +260,7 @@
    "ai smart search → SmartSearch",
    "page-top → PageTop (Build's is a detached copy: title only, Tabs L)",
    "explore-header (ae9026ad…, used here) → ExploreHeader; the published explore-header-pattern (0f49a18b…, 7205:33581) has four toggles",
-   "Plan sidebar tree: detached tableCell frames in sidebar-organism → SideNavTree (no DS tree component)",
+   "Plan sidebar tree: detached tableCell frames in sidebar-organism → SideNav + Tree (kit-only Tree; no DS tree component)",
    "sidebar-pattern Page=Value → SideNav"
   ] },
   "Table": { "source": "Patterns › page Table 92:16787, section 95:106476", "consolidated": [
@@ -434,9 +434,8 @@
   "ExploreHeader": [
    "Built from `explore-header` (ae9026ad, no variants), but a published `explore-header-pattern` (0f49a18b, 7205:33581) has four toggles. Which is current?"
   ],
-  "SideNavTree": [
-   "Figma builds the Plan tree from detached table cells; there is no tree component in the DS. The kit's tree is composed.",
-   "The Plan folder-tree sidebar. Figma builds it from detached table cells; there is no tree component."
+  "Tree": [
+   "Kit-only (A8, Dec 9): Figma builds the Plan tree from detached table cells; there is no tree component in the DS. The kit's Tree also draws the SideNav rows."
   ],
   "LiveCursors": [
    "**Invented.** The Collaboration section has no live cursors or presence lists, only a green online dot on avatars. The cursor art is the real cursor-atom (55:1645). Should live cursors appear on framework canvases at all?"

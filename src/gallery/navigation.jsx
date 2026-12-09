@@ -57,11 +57,13 @@ export default IFS_GALLERY;
       <div style={{ height: 420 }}><SideNav title="Value" items={valueNav} value={sel} onSelect={setSel} /></div>
       <div style={{ height: 420 }}><SideNav title="Bar name" defaultValue="a" items={[
         { id: 'a', label: 'Value' },
-        { type: 'submenu', id: 'sub', label: 'Submenu', defaultOpen: true, items: [{ id: 'b', label: 'Value', action: { label: 'Edit' } }, { id: 'c', label: 'Value' }] },
+        { id: 'sub', label: 'Group (no page: the row opens it)', children: [{ id: 'b', label: 'Value', action: { label: 'Edit' } }, { id: 'c', label: 'Value' }] },
+        { id: 'pg', label: 'Group with a page', href: '#group', children: [{ id: 'g1', label: 'Value', href: '#g1' }, { id: 'g2', label: 'Value', href: '#g2' }] },
         { type: 'section', label: 'Value', action: { label: 'Add' }, items: [{ id: 'd', label: 'Value' }, { id: 'e', label: 'Value', disabled: true }] },
         { id: 'f', label: 'Value', cooper: true },
-      ]} /></div>
+      ]} defaultExpanded={['sub', 'pg']} /></div>
       <div style={{ height: 420 }}><SideNav title="Value" items={valueNav} defaultCollapsed /></div>
+      <div style={{ height: 420 }}><SideNav title="Value" items={valueNav} defaultCollapsed hasNew /></div>
       <div style={{ height: 420 }}><SideNav title="Plan"><span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>children = Content slot (e.g. a tree)</span></SideNav></div>
       <span className="g-label t-body-m-regular">selected: {sel}</span>
     </div>;

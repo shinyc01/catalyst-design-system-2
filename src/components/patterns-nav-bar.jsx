@@ -2,8 +2,7 @@ import React from 'react';
 import { IFS } from './registry.js';
 // Patterns › Nav bar (Patterns file KmmVU2D0kqWr0dC1xXNzWw, page 243:66369, section "nav bar" 244:119940).
 // 1. IFS DS components the kit lacked: explore-header (ExploreHeader), home-row-card-organism (HomeRowCard).
-// 2. Pattern composites (NavBar collapses by width itself since 2.0.3): SideNavTree (the Plan L2 sidebar: a folder tree in
-//    navigation-panel-organism's Content slot).
+// 2. SideNavTree: deprecated (2.0.12, A8): the Plan L2 sidebar is IFS.SideNav icons size="s" (rows = IFS.Tree).
 
 const cx = (...a) => a.filter(Boolean).join(' ');
 
@@ -108,65 +107,13 @@ function HomeRowCard({ type = 'secondary', rank, title, badge, description, metr
   );
 }
 
-// Pattern: SideNavTree — navigation-panel-organism (sidebar-organism View=Expanded/Collapsed) whose Content slot holds a
-// folder tree, as the Plan stage draws it (Patterns 244:120655). Same shell as IFS.SideNav (title H4 in sentence case + collapse).
-// Tree row: 32px, padding 8/8/8/4, caret (folders) + chat-folder 16 + Body/M/medium label; children indent 18px with a
-// hairline guide. The open path (folders above the current row) gets a --color-border-soft outline; the current row also the
-// --color-state-selected fill and the 1 px --color-border-strong start-edge line (Q1; hover --color-state-hover, pressed --color-state-pressed; rule 7.1). Sections (e.g. "Ad hoc plans") = NavSubtitle + flat rows.
-// Props: title, tree [{ id, label, folder (default: has children), children: [...] }], sections [{ label, action, items: [{ id, label }] }],
-// value / defaultValue / onSelect(id, item), expanded / defaultExpanded (ids) / onExpandedChange,
-// collapsed / defaultCollapsed / onCollapsedChange.
-function SideNavTree({ title, tree = [], sections = [], value, defaultValue, onSelect, expanded, defaultExpanded = [], onExpandedChange,
-  collapsed, defaultCollapsed = false, onCollapsedChange, className, ...rest }) {
-  const [current, setCurrent] = useNbValue(value, defaultValue, onSelect);
-  const [open, setOpen] = useNbValue(expanded, defaultExpanded, onExpandedChange);
-  const [isCollapsed, setCollapsed] = useNbValue(collapsed, defaultCollapsed, onCollapsedChange);
-  const openSet = new Set(open || []);
-  // ids of folders above the current row
-  const path = React.useMemo(() => {
-    const find = (nodes, trail) => {
-      for (const n of nodes) {
-        if (n.id === current) return trail;
-        if (n.children) { const r = find(n.children, [...trail, n.id]); if (r) return r; }
-      }
-      return null;
-    };
-    return new Set(find(tree, []) || []);
-  }, [tree, current]);
-  const toggle = id => { const s = new Set(openSet); s.has(id) ? s.delete(id) : s.add(id); setOpen([...s]); };
-
-  const row = (n, depth) => {
-    const kids = n.children || [];
-    const isFolder = n.folder !== undefined ? n.folder : kids.length > 0;
-    const isOpen = openSet.has(n.id);
-    const sel = n.id === current;
-    return (
-      <li key={n.id} className="ifs-nav-tree__node">
-        <button type="button" className={cx('ifs-nav-tree__row', sel && 'is-current', path.has(n.id) && 'is-path')}
-          aria-current={sel ? 'page' : undefined} aria-expanded={kids.length ? isOpen : undefined}
-          onClick={() => { setCurrent(n.id, n); if (kids.length && !isOpen) toggle(n.id); }}>
-          {isFolder && (kids.length
-            ? <span className="ifs-nav-tree__caret" role="presentation" onClick={e => { e.stopPropagation(); toggle(n.id); }}>
-                <IFS.Icon name={isOpen ? 'arrow-caret-down-filled' : 'arrow-caret-right-filled'} size={16} /></span>
-            : <span className="ifs-nav-tree__caret" />)}
-          {isFolder && <IFS.Icon name="chat-folder" size={16} />}
-          <span className="ifs-nav-tree__label" title={n.label}>{n.label}</span>
-        </button>
-        {kids.length > 0 && isOpen && <ul className="ifs-nav-tree__children">{kids.map(c => row(c, depth + 1))}</ul>}
-      </li>
-    );
-  };
-  return (
-    <IFS.SideNav title={title} collapsed={isCollapsed} onCollapsedChange={setCollapsed} className={cx('ifs-nav-tree', className)} {...rest}>
-      <ul className="ifs-nav-tree__list">{tree.map(n => row(n, 0))}</ul>
-      {sections.map((s, i) => (
-        <div key={s.label || i} className="ifs-nav-tree__section">
-          <IFS.NavSubtitle action={s.action}>{s.label}</IFS.NavSubtitle>
-          <ul className="ifs-nav-tree__list">{(s.items || []).map(n => row(n, 0))}</ul>
-        </div>
-      ))}
-    </IFS.SideNav>
-  );
+// SideNavTree: deprecated until 3.0 (A8, owner Dec 9; warns once): a SideNav holding a Tree with folder icons. Use
+// <IFS.SideNav icons size="s" items={[...tree, { type: 'section', label, action, items }]} />, or IFS.Tree on its own.
+// Props as before: title, tree, sections, value / defaultValue / onSelect, expanded / defaultExpanded / onExpandedChange, collapsed / defaultCollapsed / onCollapsedChange.
+let sideNavTreeWarned = false;
+function SideNavTree({ tree = [], sections = [], ...rest }) {
+  if (!sideNavTreeWarned && typeof console !== 'undefined') { sideNavTreeWarned = true; console.warn('[IFS] SideNavTree is deprecated (2.0.12, until 3.0): use IFS.SideNav with icons size="s" (its rows are an IFS.Tree), or IFS.Tree on its own.'); }
+  return <IFS.SideNav icons size="s" items={[...tree, ...sections.map(sec => ({ ...sec, type: 'section' }))]} {...rest} />;
 }
 
 Object.assign(IFS, { ExploreHeader, HomeRowCard, SideNavTree });
