@@ -174,9 +174,9 @@
    one step stronger than rows and menus, which keep the four above. Open = a menu trigger while its menu shows (owner Dec 7). */
 --color-state-control-hover:var(--palette-white-alpha-15); /* 1-B3 D: Ghost / Tertiary hover (rows and menus stay white 8) */
 --color-state-control-pressed:var(--palette-white-alpha-10); /* 1-B3 D: Ghost / Tertiary pressed, below hover but not rest (white 5 on a fill-less Ghost looked like rest) */
---color-state-nav-hover:var(--palette-white-alpha-20); /* A15 (owner Dec 9): nav rows on the app chrome (nav bar, side nav and its tree) — their own roles, not the control ones */
---color-state-nav-pressed:var(--palette-white-alpha-15); /* A15: nav row pressed */
---color-state-nav-current:var(--palette-white-alpha-15); /* A15: the current page in the nav bar and the side nav */
+--color-state-nav-hover:var(--palette-white-alpha-30); /* A15 (owner Dec 9; one step whiter, Dark 30 / 20 / 20): nav rows on the app chrome (nav bar, side nav and its tree) — their own roles, not the control ones */
+--color-state-nav-pressed:var(--palette-white-alpha-20); /* A15: nav row pressed */
+--color-state-nav-current:var(--palette-white-alpha-20); /* A15: the current page in the nav bar and the side nav */
 --color-state-control-open:var(--palette-white-alpha-20); /* menu trigger open (owner Dec 7; popover and panel triggers too, 2.0.10, 11-F): Ghost / Tertiary (the ⋯ More button, the CollaboratorsButton), one step above their hover; the quiet Select while its list is open too (3-D, owner Dec 8) */
 /* Button fills (owner Dec 7): the Secondary reads apart from the Tertiary (1-B5 F toned down by 1-B7 I); open = a menu trigger while its menu shows */
 --color-background-button-secondary:var(--palette-white-alpha-20); /* 1-B7 I: Secondary rest white 20 (was the neutral soft fill, white 10) */
