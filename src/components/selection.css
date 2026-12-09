@@ -228,9 +228,9 @@
 }
 .ifs-calendar__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);height:calc(var(--size-control-s) + var(--space-100))}
 .ifs-calendar__title{display:contents} /* owner Dec 8 (calendar header research): the title is the kit ghost Button S, no caret (Fluent 2 / SAP / Ant pattern) */
-/* owner Dec 8 (round 5): the title keeps its Heading/H3 size (as before 3545c5f) and its label lines up with the day grid's start edge: the ghost
+/* owner Dec 8 (round 5, round 6): the title is Heading/H4 (one step below the H3 it had before 3545c5f) and its label lines up with the day grid's start edge: the ghost
    button is pulled out by its own inline padding, so the hover fill reaches outward; the arrows likewise put their icon on the grid's end edge */
-.ifs-calendar__title > .ifs-button{margin-inline-start:calc(-1 * (var(--space-150) + var(--space-100))) /* the button padding plus its label padding */;font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking)}
+.ifs-calendar__title > .ifs-button{margin-inline-start:calc(-1 * (var(--space-150) + var(--space-100))) /* the button padding plus its label padding */;font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking)} /* owner Dec 8 round 6: one step down from H3 */
 .ifs-calendar__months{display:flex;flex-direction:column;gap:var(--space-150);min-width:calc(7 * var(--size-32) + 6 * var(--space-150))} /* the day grid's width, so a month cell is a whole grid cell when the calendar sizes to its content (date picker with Apply) */
 .ifs-calendar__month-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-150)}
 .ifs-calendar__month-row .ifs-calendar__date.ifs-calendar__month{width:auto;justify-self:stretch;height:var(--size-40)} /* month and year cells fill their grid cell in every calendar, fill included (the fill rule centres day cells) */
