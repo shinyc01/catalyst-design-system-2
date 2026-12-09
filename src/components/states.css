@@ -148,12 +148,12 @@
 .ifs-context-bar__divider{width:var(--border-width-default);height:var(--size-20);margin:0 var(--space-50);background:var(--color-border);flex:none}
 .ifs-context-bar__tools{display:flex;align-items:center;gap:var(--space-100)}
 /* 4-E2 (owner Dec 9): pages with no entity have no bar; the orb and prompts float at the bottom end of the content area (AppShell cooper) */
-.ifs-cooper-float{position:absolute;z-index:var(--z-index-sticky);inset-inline-end:var(--layout-float-inset);inset-block-end:var(--layout-float-inset);
-  display:flex;align-items:center;gap:var(--space-150);max-width:calc(100% - 2 * var(--layout-float-inset));container-type:inline-size;pointer-events:none}
-.ifs-cooper-float > *{pointer-events:auto}
-.ifs-cooper-float__prompts{display:flex;align-items:center;gap:var(--space-100);min-width:0;overflow:hidden}
-.ifs-cooper-float__prompts > *{flex:none}
-@container content (max-width:719px){.ifs-cooper-float__prompts{display:none}} /* narrow: the prompts hide, the orb stays (as in the bar) */
+.ifs-cooper-corner{position:absolute;z-index:var(--z-index-sticky);inset-inline-end:var(--layout-float-inset);inset-block-end:var(--layout-float-inset);
+  display:flex;align-items:center;gap:var(--space-150);max-width:calc(100% - 2 * var(--layout-float-inset));pointer-events:none}
+.ifs-cooper-corner > *{pointer-events:auto}
+.ifs-cooper-corner__prompts{display:flex;align-items:center;gap:var(--space-100);min-width:0;overflow:hidden}
+.ifs-cooper-corner__prompts > *{flex:none}
+@container content (max-width:719px){.ifs-cooper-corner__prompts{display:none}} /* narrow: the prompts hide, the orb stays (as in the bar) */
 
 /* zoom-slider-atom (3275:483): 20 ticks 4px apart, the current one 16px tall with a marker */
 .ifs-zoom{position:relative;display:inline-flex;align-items:center;gap:var(--size-3);width:var(--size-80);height:var(--size-16);padding:0 var(--space-50);box-sizing:border-box;cursor:pointer} /* map zoom scale geometry on size tokens (final check TK-23) */

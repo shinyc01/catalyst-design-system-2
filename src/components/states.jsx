@@ -324,8 +324,8 @@ function BottomSheet({ type = 'base', ...props }) {
 // AppShell renders it from its `cooper` prop and gives the content bottom padding so nothing hides under it.
 function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className }) {
   return (
-    <div role="region" aria-label="Cooper" className={IFS.cx('ifs-cooper-float', className)}>
-      {showPrompts && prompts.length > 0 && <div className="ifs-cooper-float__prompts">
+    <div role="region" aria-label="Cooper" className={IFS.cx('ifs-cooper-corner', className)}>
+      {showPrompts && prompts.length > 0 && <div className="ifs-cooper-corner__prompts">
         {prompts.map(p => <PromptButton key={p} size="m" onClick={() => onPrompt && onPrompt(p)}>{p}</PromptButton>)}
       </div>}
       <FtaButton indicator={cooperIndicator} onClick={onCooper} />
