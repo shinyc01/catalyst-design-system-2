@@ -213,7 +213,18 @@
 .ifs-chip__indicator--info{background:var(--color-icon-info)}
 .ifs-segmented__indicator{position:relative} /* SO-1: the same dot in a segment, after its label and counter */
 .ifs-chip__remove{display:inline-flex;border-radius:var(--radius-pill);cursor:pointer}
-/* ChipRow (3-B, owner Dec 8): one line; the chips that don't fit go behind "+N", outside the clipped row; the +N popover lists them 6 apart */
+/* ChipRow (B5, owner Dec 9): one line, by use. Quick filters (default): the row scrolls sideways, no scrollbar, a --space-600 fade on the side
+   that has more (data-fade, set by the kit; the mask uses currentColor, which is opaque, so no colour value), never "+N".
+   fold (removable set values, 3-B owner Dec 8): the chips that don't fit go behind "+N", outside the clipped row; the +N popover lists them 6 apart */
+.ifs-chip-row--scroll{overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding-block:var(--space-50);margin-block:calc(-1 * var(--space-50)) /* room for the focus ring inside the scroll box */;
+  --chip-fade-s:var(--space-0);--chip-fade-e:var(--space-0);
+  mask-image:linear-gradient(to right,transparent,currentColor var(--chip-fade-s),currentColor calc(100% - var(--chip-fade-e)),transparent) /* ltr: the fade runs with the scroll; rtl flipped below */}
+.ifs-chip-row--scroll::-webkit-scrollbar{display:none}
+.ifs-chip-row--scroll > *{flex:none}
+.ifs-chip-row--scroll:is([data-fade=start],[data-fade=both]){--chip-fade-s:var(--space-600)}
+.ifs-chip-row--scroll:is([data-fade=end],[data-fade=both]){--chip-fade-e:var(--space-600)}
+.ifs-chip-row--scroll:dir(rtl){mask-image:linear-gradient(to left,transparent,currentColor var(--chip-fade-s),currentColor calc(100% - var(--chip-fade-e)),transparent) /* ltr: rtl mirror of the line above */}
 .ifs-chip-row{position:relative;display:flex;align-items:center;gap:var(--space-200);min-width:0}
 .ifs-chip-row__chips{display:flex;align-items:center;gap:var(--space-200);flex-wrap:nowrap;overflow:hidden;min-width:0}
 .ifs-chip-row__measure{position:absolute;inset-block-start:0;inset-inline-start:0;display:flex;gap:var(--space-200);visibility:hidden;pointer-events:none}

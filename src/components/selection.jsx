@@ -633,19 +633,25 @@ function Chip({ children, kind: kindProp = 'selection', selected, defaultSelecte
 }
 
 // ---------- ChipRow ----------
-// A row of quick-filter chips that stays on one line (3-B, owner Dec 8): the chips that fit show; the rest go behind a "+N" chip that opens a compact
-// Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them, each still usable (not a tooltip: a tooltip cannot hold buttons,
-// WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is never clipped. Tables filter with their column filters by default; a chip
-// filter row is only for a special table (or a map) that needs filters beyond its columns (rule 14.5). Never a row of applied filters: those live
-// behind the filter button, which shows the dot (SR-4, owner Dec 9).
-// Props: children (Chip elements, each with a key), label (accessible name of the group, default "Filters"),
+// A row of chips that stays on one line. By use (B5, owner Dec 9; rule 14.5):
+// - quick filters people click (the default; Command, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch,
+//   Tab to a chip) with a fade on the side that has more; never "+N", so every preset stays one click away and in place.
+// - fold: chips that show values already set and can only be removed (input chips with ✕, like the MultiSelect values in a field): the chips that
+//   fit show; the rest go behind a "+N" chip that opens a compact Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them,
+//   each still removable (not a tooltip: a tooltip cannot hold buttons, WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is
+//   never clipped.
+// Tables filter with their column filters by default; a chip filter row is only for a special table (or a map) that needs filters beyond its
+// columns (rule 14.5). Never a row of applied filters: those live behind the filter button, which shows the dot (SR-4, owner Dec 9).
+// Props: children (Chip elements, each with a key), label (accessible name of the group, default "Filters"), fold (the "+N" mode, above),
 // moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
-function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest }) {
+function ChipRow({ children, label = 'Filters', fold = false, moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest }) {
   const chips = React.Children.toArray(children).filter(Boolean);
-  const boxRef = useRef(null), measRef = useRef(null);
+  const boxRef = useRef(null), measRef = useRef(null), scrollRef = useRef(null);
   const [fit, setFit] = useState(chips.length);
+  const [fade, setFade] = useState(null);
   const key = chips.map(c => c.key).join('\u0000');
   useLayoutEffect(() => {
+    if (!fold) return;
     const box = boxRef.current, meas = measRef.current;
     if (!box || !meas) return;
     const calc = () => {
@@ -660,10 +666,31 @@ function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', more
     const ro = window.ResizeObserver ? new ResizeObserver(calc) : null;
     ro && ro.observe(box);
     return () => ro && ro.disconnect();
-  }, [key]);
+  }, [key, fold]);
+  // scroll mode: which side has more (start / end / both), for the fade
+  useLayoutEffect(() => {
+    if (fold) return;
+    const el = scrollRef.current;
+    if (!el) return;
+    const calc = () => {
+      const max = el.scrollWidth - el.clientWidth, x = Math.abs(el.scrollLeft); // rtl scrollLeft runs negative
+      const s = x > 1, e = x < max - 1;
+      setFade(s && e ? 'both' : s ? 'start' : e ? 'end' : null);
+    };
+    calc();
+    el.addEventListener('scroll', calc, { passive: true });
+    const ro = window.ResizeObserver ? new ResizeObserver(calc) : null;
+    ro && ro.observe(el);
+    return () => { el.removeEventListener('scroll', calc); ro && ro.disconnect(); };
+  }, [key, fold]);
+  if (!fold) return (
+    <div ref={scrollRef} role="group" aria-label={label} data-fade={fade || undefined} className={cx('ifs-chip-row', 'ifs-chip-row--scroll', className)} style={style} {...rest}>
+      {chips}
+    </div>
+  );
   const shown = chips.slice(0, fit), hidden = chips.slice(fit);
   return (
-    <div ref={boxRef} role="group" aria-label={label} className={cx('ifs-chip-row', className)} style={style} {...rest}>
+    <div ref={boxRef} role="group" aria-label={label} className={cx('ifs-chip-row', 'ifs-chip-row--fold', className)} style={style} {...rest}>
       <div className="ifs-chip-row__chips">{shown}</div>
       {hidden.length > 0 && IFS.Popover && (
         <IFS.Popover size="s" title={moreTitle} count={hidden.length}

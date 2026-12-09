@@ -130,12 +130,18 @@ export default IFS_GALLERY;
   </> });
 
   const FILTERS = ['North region', 'FY27', 'Over $1M', 'Shaping', 'Under review', 'Grid reliability', 'Owner: Jordan Park', 'Has risk'];
-  IFS_GALLERY.push({ name: 'ChipRow', figma: 'none (kit-only: quick-filter chips on one line, the rest behind "+N", 3-B, owner Dec 8; never applied filters, SR-4 Dec 9)', render: () => {
+  IFS_GALLERY.push({ name: 'ChipRow', figma: 'none (kit-only: chips on one line by use, B5 owner Dec 9: quick filters scroll with a fade, removable set values fold into "+N"; never applied filters, SR-4)', render: () => {
     const [on, setOn] = React.useState([]);
+    const [vals, setVals] = React.useState(FILTERS);
     return <>
-      <Row label="one line · +N opens the compact popover · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
-        <div style={{ width: 480, display: 'flex', alignItems: 'center', gap: 'var(--space-200)' }}>
-          <ChipRow label="Map filters" style={{ flex: 1 }}>{FILTERS.map(n => <Chip key={n} selected={on.includes(n)} onChange={() => setOn(on.includes(n) ? on.filter(x => x !== n) : [...on, n])}>{n}</Chip>)}</ChipRow>
+      <Row label="quick filters (default) · scrolls sideways, fade on the side with more · 480 wide">
+        <div style={{ width: 480 }}>
+          <ChipRow label="Map filters">{FILTERS.map(n => <Chip key={n} selected={on.includes(n)} onChange={() => setOn(on.includes(n) ? on.filter(x => x !== n) : [...on, n])}>{n}</Chip>)}</ChipRow>
+        </div>
+      </Row>
+      <Row label="fold · removable set values · +N opens the compact popover · 480 wide" style={{ alignItems: 'flex-start', height: 200 }}>
+        <div style={{ width: 480 }}>
+          <ChipRow fold label="Chosen regions" moreTitle="More values" moreLabel={n => `${n} more values`}>{vals.map(n => <Chip key={n} kind="input" onRemove={() => setVals(vals.filter(x => x !== n))}>{n}</Chip>)}</ChipRow>
         </div>
       </Row>
     </>;

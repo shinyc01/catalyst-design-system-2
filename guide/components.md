@@ -29,7 +29,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Date or range | `DatePicker` / `Calendar` | `TextField` |
 | Time of day | `TimePicker` (2.0.11) | `NumberField` with a unit (durations) |
 | Applied filter value or suggestion, clickable | `Chip` | `Badge` (read-only) |
-| A row of quick-filter chips (only where a table or map needs filters beyond its column filters, rule 14.5) | `ChipRow` (one line, the rest behind "+N") | chips that wrap and push the content down; a row of applied-filter chips (they live behind the filter button, SR-4) |
+| A row of quick-filter chips (only where a table or map needs filters beyond its column filters, rule 14.5) | `ChipRow` (one line: quick filters scroll with a fade; removable set values `fold` into "+N", B5) | chips that wrap and push the content down; a row of applied-filter chips (they live behind the filter button, SR-4) |
 | Read-only status or category | `Badge`, `Indicator` | `Chip` |
 | Status that matters (risk, health) | `RiskStatus` | `StatusIndicator` (dot only) |
 | Readiness / completion gate | `ReadinessStatus` | `RiskStatus` |
@@ -243,10 +243,11 @@ Narrow (2.0.7, rule 14.6): with counters it becomes a `Select` ("Label (count)")
 ### chips · `Chip`
 Use: A clickable token for one value. Three kinds (C-3, owner Dec 8), never mixed in one group: **selection** (default) = a filter value that toggles on and off (`aria-pressed`); **input** (`kind="input"`) = a value someone chose, such as the Global Search type pill (`Search scope`; SR-4, owner Dec 9: applied filters never show as chips, they live behind the filter button): the selected fill plus the ✕, it never toggles and has no `aria-pressed`, its only action is remove (the ✕, Delete or Backspace; `onRemove`; the ✕ is named "Remove {label}"); **suggestion** (`kind="suggestion"`) = a next action or prompt that runs once, no ✕, no checked state. `onRemove` on a selection chip is deprecated (until 3.0): it warns once and behaves as input. `MultiSelect` keeps its own tags. Group logic: rule 14.5.
 Don't: Read-only labels (→ badge).
+In a row (B5, owner Dec 9): selection chips (preset quick filters) scroll sideways with a fade, never "+N"; input chips (removable set values) fold into "+N" (`ChipRow fold`; inside a MultiSelect field its tags do the same).
 2.0.11: `kind="suggestion"` (a one-shot pick: no pressed state, no ✕; SO-4); the ✕ is named "Remove {label}" (SO-5).
 
 ### chip row · `ChipRow`
-Use: A row of quick-filter chips that stays on one line (3-B, owner Dec 8; kit-only): the chips that fit show, the rest go behind a "+N" chip that opens the compact popover (`Popover size="s"`, "More filters", the count and ✕) listing them, each still usable (never a tooltip: it cannot hold buttons). Never a row of applied filters (SR-4, owner Dec 9): applied filters live behind the filter button, which shows the dot while any is on. The +N sits outside the clipped row. Children are `Chip`s with keys; `label` names the group.
+Use: A row of chips that stays on one line (kit-only), by use (B5, owner Dec 9; rule 14.5). **Quick filters people click** (the default; Command, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch, or Tab to a chip) with a fade on the side that has more, never "+N". **Removable set values** (`fold`; input chips): the chips that fit show, the rest go behind a "+N" chip that opens the compact popover (`Popover size="s"`, `moreTitle`, the count and ✕) listing them, each still removable (never a tooltip: it cannot hold buttons; 3-B, owner Dec 8). Never a row of applied filters (SR-4, owner Dec 9): applied filters live behind the filter button, which shows the dot while any is on. The +N sits outside the clipped row. Children are `Chip`s with keys; `label` names the group.
 Don't: Filter a table that its column filters already cover: tables filter with their column filters by default; a chip row is only for a special table or a map that needs filters beyond its columns (rule 14.5).
 
 ### cooper-chip-atom · `CooperChip`
