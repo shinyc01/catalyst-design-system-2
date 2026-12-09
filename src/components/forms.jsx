@@ -441,7 +441,7 @@ const FormsCheckCtx = React.createContext(null);
 // indeterminate (Figma Type=Indeterminate), disabled, error (3-A, Dec 8: a single checkbox's own message under the box in Body/M, with the
 // icon, and the danger edge on the box), value (inside a CheckboxGroup), state hover|pressed|focus (gallery only), plus <input> attributes (name…).
 // description (2.0.11, IF-13; Figma show-text-hint): a hint under the label in Body/M, text soft, linked with aria-describedby; an error replaces it.
-// The option label is Label/M/medium in --color-text-label (IF-14, Figma molecule label; was Body/M in text soft). Inside IFS.Form busy it ignores changes.
+// The option label is Body/M/regular in --color-text (IF-14, owner Dec 8: Label M was too strong; rule 14.20). Inside IFS.Form busy it ignores changes.
 function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, disabled, error, description, children, state, className, style, value, onClick, ...rest }) {
   const busy = useFormBusy();
   const descId = React.useId();
@@ -505,7 +505,7 @@ function CheckboxGroup({ options, children, value, defaultValue = [], onChange, 
 // Figma: radio-button-molecule (1387:222956), using radio-button-atom (210:113374)
 // Props: children = label (omit for the bare atom), value, checked, name, disabled, onChange(value, event),
 // state hover|pressed|focus (gallery only). Usually rendered by RadioGroup.
-// description (2.0.11, IF-15; Figma show-text-hint): a hint under the label (Body/M, text soft, aria-describedby). Label/M/medium label (IF-14).
+// description (2.0.11, IF-15; Figma show-text-hint): a hint under the label (Body/M, text soft, aria-describedby). Body/M/regular label in --color-text (IF-14, owner Dec 8; rule 14.20).
 function Radio({ value, checked, defaultChecked, name, onChange, disabled, description, children, state, className, style, onClick, ...rest }) {
   const group = React.useContext(FormsRadioCtx);
   const busy = useFormBusy();

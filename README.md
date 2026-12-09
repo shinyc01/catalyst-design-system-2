@@ -7,13 +7,13 @@ The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts
 | What | Where |
 |---|---|
 | Prototype bundle (exposes `window.IFS` and `window.Catalyst`) | `dist/ifs-ds.js`, `dist/ifs-ds.css` |
-| Over the CDN, pinned (use this in a product) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.7/dist/ifs-ds.js` (and `.css`), once tag `v2.0.7` is on GitHub |
+| Over the CDN, pinned (use this in a product) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.11/dist/ifs-ds.js` (and `.css`) |
 | Over the CDN, latest build (GitHub Pages on `main`; prototypes only, it changes with every merge) | `https://shinyc01.github.io/catalyst-design-system-2/dist/ifs-ds.js` (and `.css`) |
 | Prototype starter | `template.html` |
 | Storybook (every component, density switch in the toolbar) | https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/ |
 | Demo: six Catalyst screens, Display settings behind the gear icon | https://shinyc01.github.io/catalyst-design-system-2/demo/ |
 
-**Start here (2.0.7).** 1. Pin a version: the tag URL above, never the latest build ([guide/release.md](guide/release.md)). 2. Copy `template.html` and change the two kit URLs to the pinned ones. 3. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md), [dist/api.md](dist/api.md) for props and [guide/words.md](guide/words.md) for the words.
+**Start here (2.0.11).** 1. Pin a version: the tag URL above, never the latest build ([guide/release.md](guide/release.md)). 2. Copy `template.html` and change the two kit URLs to the pinned ones. 3. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md), [dist/api.md](dist/api.md) for props and [guide/words.md](guide/words.md) for the words.
 
 Every component is `IFS.<Name>` (for example `IFS.Button`, `IFS.DataTable`); `IFS.format` formats numbers, money and dates; `IFS.Stack` / `IFS.Inline` lay out screens.
 
@@ -59,7 +59,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
 | `guide/figma.json` | Figma keys, node ids and variant axes per component; pattern sources; Figma review items (Storybook warnings) |
 | `guide/tiers.json`, `guide/usage.json` | Data for the generators (component tiers; handover usage counts) |
 | `dist/api.md` | Every component's props (generated) |
-| `docs/` | The foundation docs website (https://shinyc01.github.io/catalyst-design-system-2/docs/): 11 foundation pages and the token explorer, with a synced copy of this kit in `docs/kit/`. Built outside this repo and copied in at each release; don't edit here |
+| `docs/` | The docs website (https://shinyc01.github.io/catalyst-design-system-2/docs/): get started, the 11 foundations and the token explorer, a page per component, patterns and release notes, with a synced copy of this kit in `docs/kit/`. Built outside this repo and copied in at each release; don't edit here |
 | `dist/icons.txt`, `dist/tokens.txt`, `dist/tokens.json` | Icon names; every token with its value, new names then deprecated aliases; the same as DTCG JSON (generated) |
 | `src/tokens.css`, `src/foundations/*.css` | Tokens: colour roles, type, spacing, layout, motion; primitives in `palette.css`, old names in `deprecated.css`; `tokens.css` also holds the `.t-*` text-style and `.fx-*` effect classes |
 | `src/icons.js` | `window.IFS_ICONS`: SVG markup per icon and size, exported from Figma |
