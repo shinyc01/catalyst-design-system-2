@@ -195,7 +195,7 @@
 --color-background-accent-purple-glow:var(--palette-indigo-400-alpha-25);
 /* Scrims and overlays (lighter scrim: the modal card is see-through, so a black 60 scrim makes it #e3e3e3 and softer text 4.46) */
 --color-overlay-element:var(--palette-white-alpha-20); /* avatar hover */
---color-overlay-screen:var(--palette-black-alpha-20); /* Dark black 30 */
+--color-overlay-screen:var(--palette-black-alpha-40); /* SF-7 (owner Dec 9): the one overlay, Light black 40 (Dark black 60) */
 --color-overlay-screen-strong:var(--palette-black-alpha-40); /* Dark black 60 */
 /* Shadows (lighter than Dark: black on a light page reads at a lower alpha) */
 --color-shadow-elevation-1:var(--palette-black-alpha-10); /* Dark 25 */

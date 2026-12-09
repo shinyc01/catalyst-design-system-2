@@ -84,8 +84,7 @@
 .ifs-snackbar-stack > *{animation:ifs-arrive var(--motion-duration-100) var(--motion-ease-enter)} /* M3: arrivals slide 16 from the end side */
 
 /* ---------- Overlay (overlay-background) ---------- */
-.ifs-overlay{position:fixed;inset:0;z-index:var(--z-index-modal-overlay);background:var(--color-overlay-screen-strong)}
-.ifs-overlay--strong{backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft))}
+.ifs-overlay{position:fixed;inset:0;z-index:var(--z-index-modal-overlay);background:var(--color-overlay-screen)} /* SF-7 (owner Dec 9): one overlay, no blur; --strong and --base draw the same (kept until 3.0) */
 .ifs-overlay--inline{position:absolute}
 
 /* ---------- Modal ---------- */

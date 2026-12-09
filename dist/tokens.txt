@@ -174,7 +174,7 @@
 --color-background-accent-dark-amber-strong: var(--palette-warning-700)
 --color-background-comment-pin: var(--palette-info-600)
 --color-overlay-element: var(--palette-white-alpha-20)
---color-overlay-screen: var(--palette-black-alpha-30)
+--color-overlay-screen: var(--palette-black-alpha-60)
 --color-overlay-screen-strong: var(--palette-black-alpha-60)
 --color-shadow-elevation-1: var(--palette-black-alpha-25)
 --color-shadow-elevation-2: var(--palette-black-alpha-25)

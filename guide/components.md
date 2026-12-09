@@ -375,7 +375,7 @@ Footer (5-A, owner Dec 9): Secondary L + Primary L (no Tertiary), at the end of 
 Size (5-B, owner Dec 9; rule 3.17): `size="s"` 400 (the default: a confirmation or one decision, at most 1–2 fields), `"m"` 600 (a form with several fields), `"l"` 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin. `width` is deprecated until 3.0 (warns once).
 Focus (rules 9.17–9.18): opens on its first field, else its title (never ✕); traps Tab and makes the page behind `inert`; returns focus to the trigger (or its nearest container) on close. A drawer with a scrim does the same.
 Motion: rises 2 over 200 and the scrim fades in over 200; both fade out in 100 (rule 5.1).
-Overlay (B8, owner Dec 9; Figma overlay-background 338:21403): the dimming scrim is part of the Modal, set with its `overlay` prop: `strong` (default, `--color-overlay-screen-strong` + `--blur-40`), `base` (no blur) or `none`. It has no page of its own; `IFS.Overlay` stays in the kit for the Modal and the Cooper panel, its only two uses.
+Overlay (B8, owner Dec 9; Figma overlay-background 338:21403): the dimming scrim is part of the Modal, set with its `overlay` prop: on (default) or `none`. There is one overlay everywhere (SF-7, owner Dec 9): `--color-overlay-screen` (Dark black 60, Light black 40), no blur; `strong` and `base` stay accepted until 3.0 and draw the same. It has no page of its own; `IFS.Overlay` stays in the kit for the Modal and the Cooper panel, its only two uses.
 
 ### floating-bar-organism · `FloatingBar`
 Use: Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (the alternative is Secondary M, then one Primary M; SF-U3, owner Dec 9; rule 14.2) + ✕ to clear.

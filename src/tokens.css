@@ -209,7 +209,7 @@
 --color-background-comment-pin:var(--palette-info-600);
 /* Scrims and overlays */
 --color-overlay-element:var(--palette-white-alpha-20);
---color-overlay-screen:var(--palette-black-alpha-30);
+--color-overlay-screen:var(--palette-black-alpha-60); /* SF-7 (owner Dec 9): the one overlay behind every modal / modal drawer, no blur */
 --color-overlay-screen-strong:var(--palette-black-alpha-60);
 /* Shadow colours (Figma shadow/*; the shadows themselves are the --elevation-* tokens) */
 --color-shadow-elevation-1:var(--palette-black-alpha-25);

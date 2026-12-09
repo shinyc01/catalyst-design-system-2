@@ -67,9 +67,9 @@ export default IFS_GALLERY;
       <Row label="size l (880): wide content (a table, a compare view)" top>
         <Modal inline size="l" title="Skipped files" secondaryAction={{ label: 'Close' }} primaryAction={{ label: 'Upload again' }}><div style={{ height: 200 }} /></Modal>
       </Row>
-      <Row label="overlay strong / base" top>
+      <Row label="overlay (one look, no blur)" top>
         <div style={{ position: 'relative', width: 240, height: 160, overflow: 'hidden', background: 'linear-gradient(135deg,#335,#a63)' /* raw-ok: demo backdrop art behind the glass sample */ }}>
-          <Overlay inline type="strong" style={{ inset: '0 50% 0 0' }} /><Overlay inline type="base" style={{ inset: '0 0 0 50%' }} />
+          <Overlay inline style={{ inset: '0 0 0 50%' }} />
         </div>
       </Row>
       <Live>
