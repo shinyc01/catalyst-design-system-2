@@ -212,11 +212,16 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
 /* a card inside a card or table card takes the nested surface (owner Dec 4; Dark = the same veil, stacked) */
 :is(.ifs-content-card,.ifs-table-card,.ifs-dv-card,.ifs-readiness-card) .ifs-content-card{--fill:var(--color-surface-nested)}
-.ifs-content-card[role=button]{cursor:pointer}
-.ifs-content-card[role=button]:hover,.ifs-content-card[data-state=hover]{--fill:var(--color-surface-raised-hover)}
-.ifs-content-card[role=button]:active,.ifs-content-card[data-state=pressed]{--fill:var(--color-surface-raised-pressed);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border)}
+.ifs-content-card:is([role=button],.ifs-content-card--stretched){cursor:pointer}
+.ifs-content-card:is([role=button],.ifs-content-card--stretched):hover,.ifs-content-card[data-state=hover]{--fill:var(--color-surface-raised-hover)}
+.ifs-content-card:is([role=button],.ifs-content-card--stretched):active,.ifs-content-card[data-state=pressed]{--fill:var(--color-surface-raised-pressed);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border)}
 .ifs-content-card--selected,.ifs-content-card[data-state=selected]{--fill:var(--color-surface-raised);--stroke:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
 .ifs-content-card[data-state=drag]{--fill:var(--color-surface-raised-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
+/* 5-C (owner Dec 9): the stretched target, one real button / link on the title over the whole card; the other parts sit above it */
+.ifs-content-card__open{all:unset;cursor:pointer}
+.ifs-content-card__open::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.ifs-content-card--stretched :is(.ifs-content-card__slot,.ifs-content-card__buttons,.ifs-content-card__head > :not(.ifs-content-card__title):not(.ifs-content-card__lead):not(.ifs-content-card__meta):not(.ifs-icon)){position:relative;z-index:1}
+.ifs-content-card--stretched:has(.ifs-content-card__open:focus-visible){--ring:var(--focus-ring)}
 .ifs-content-card:focus-visible,.ifs-content-card[data-state=focus]{outline:none;--ring:var(--focus-ring)} /* S2: focus is the ring only, no fill */
 /* Cooper (content-card-organism State=Cooper, 12:6669 / 12:6715), not focus: a 4px OUTSIDE gradient stroke with a 2px OUTSIDE
    ring-gap stroke drawn over its inner half, so it reads as a 2px page-coloured gap, then a 2px gradient ring.

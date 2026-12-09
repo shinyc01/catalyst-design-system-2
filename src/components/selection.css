@@ -347,7 +347,7 @@
    in a card: 3.31). They set the placeholder role, so every ::placeholder that reads --color-text-placeholder steps up (5.91 / 6.53). */
 :is(.ifs-floating,.ifs-popover,.ifs-menu__list,.ifs-select__list,.ifs-calendar,.ifs-datepicker__popover--apply,.ifs-column-filter,.ifs-role-select__list,.ifs-role-filter__list,.ifs-phone__menu,.ifs-node-actions),
 :is(.ifs-version__card,.ifs-version-card,.ifs-apc__note--editable,.ifs-table__row--clickable,.ifs-collab-row--clickable,.ifs-notification--clickable,.ifs-readiness-section:not(.is-open),
-  .ifs-sidebar-node,.ifs-home-row-card,.ifs-content-card[role=button],.ifs-dv-card:not(.ifs-dv-card--chart):not(.ifs-dv-card--cooper):not(.ifs-dv-card--drag)):hover,
+  .ifs-sidebar-node,.ifs-home-row-card,.ifs-content-card:is([role=button],.ifs-content-card--stretched),.ifs-dv-card:not(.ifs-dv-card--chart):not(.ifs-dv-card--cooper):not(.ifs-dv-card--drag)):hover,
 :is(.ifs-version__card,.ifs-version-card,.ifs-table__row--content,.ifs-collab-row,.ifs-notification,.ifs-sidebar-node,.ifs-home-row-card,.ifs-content-card)[data-state=hover],
 :is(.ifs-version__card,.ifs-apc__note--editable):focus-within,.ifs-dv-card--hover:not(.ifs-dv-card--chart){--color-text-placeholder:var(--color-text-soft)}
 :is(.ifs-floating,.ifs-popover,.ifs-menu__list) .ifs-select__value.is-placeholder{color:var(--color-text-soft)}

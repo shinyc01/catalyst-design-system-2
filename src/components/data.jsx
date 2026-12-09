@@ -232,14 +232,22 @@ function StatCardOne({ size = 'm', title, value, description, descriptionPositio
 // iconButton = { icon, label, onClick } (show-icon-button), top / bottom = slot nodes (with no title/description/avatar/control/icons
 // the title block is skipped, so a slots-only card holds just its slots),
 // tertiaryAction / primaryAction = Button props incl. children (show-buttons, show-tertiary-button, show-primary-button),
-// selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button.
+// selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button,
+// href → the card opens that page. 5-C (owner Dec 9): with onClick / href and buttons, slots or a control (or any href), the card uses the
+// stretched-target pattern (as NodeCard, FileCard, NotificationCard): one real button / link on the title stretched over the card, the other
+// buttons beside it as their own tab stops; no button inside a button. No visual change.
 function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction,
-  selected, cooper, loading, state, onClick, className, ...rest }) {
+  selected, cooper, loading, state, onClick, href, className, ...rest }) {
   const bsize = size === 's' ? 's' : 'm';
   const hasMain = loading || title != null || description != null || avatar || control || iconLeft || iconRight || iconButton;
+  const stretch = !loading && title != null && (href || (onClick && (tertiaryAction || primaryAction || iconButton || control || top || bottom)));
+  const pressed = onClick && !href && selected != null ? !!selected : undefined;
+  const titleNode = !stretch ? title : href
+    ? <a className="ifs-content-card__open" href={href} onClick={onClick}>{title}</a>
+    : <button type="button" className="ifs-content-card__open" aria-pressed={pressed} onClick={onClick}>{title}</button>;
   return (
-    <div {...dataClickable(onClick, { 'aria-pressed': onClick && selected != null ? !!selected : undefined })} data-state={state} aria-busy={loading || undefined}
-      className={IFS.cx('ifs-content-card', `ifs-content-card--${size}`, selected && 'ifs-content-card--selected', cooper && 'ifs-content-card--cooper', loading && 'ifs-content-card--loading ifs-sk', className)} {...rest}>
+    <div {...(stretch ? {} : dataClickable(onClick, { 'aria-pressed': pressed }))} data-state={state} aria-busy={loading || undefined}
+      className={IFS.cx('ifs-content-card', `ifs-content-card--${size}`, stretch && 'ifs-content-card--stretched', selected && 'ifs-content-card--selected', cooper && 'ifs-content-card--cooper', loading && 'ifs-content-card--loading ifs-sk', className)} {...rest}>
       {top && <div className="ifs-content-card__slot">{top}</div>}
       {hasMain && <div className="ifs-content-card__main">
         {avatar && !loading && <Avatar size="l" {...avatar} />}
@@ -250,8 +258,8 @@ function ContentCard({ size = 'm', title, description, meta, avatar, control, ic
           </> : <>
             <div className="ifs-content-card__head">
               {iconLeft
-                ? <span className="ifs-content-card__lead"><IFS.Icon name={iconLeft} size={16} /><span className="ifs-content-card__title">{title}</span></span>
-                : <span className="ifs-content-card__title">{title}</span>}
+                ? <span className="ifs-content-card__lead"><IFS.Icon name={iconLeft} size={16} /><span className="ifs-content-card__title">{titleNode}</span></span>
+                : <span className="ifs-content-card__title">{titleNode}</span>}
               {meta != null && <span className="ifs-content-card__meta">{meta}</span>}
               {control}
               {iconRight && <IFS.Icon name={iconRight} size={16} />}
