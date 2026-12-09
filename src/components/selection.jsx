@@ -149,6 +149,8 @@ function Trigger({ size, label, placeholder, filled, children, iconLeft, isOpen,
 // statusLabel for screen readers), shortcut, iconRight.
 function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition, listSize, listTitle, listRef, empty, loadingRows = 0 }) {
   const [tipIdx, setTipIdx] = useState(-1);
+  const [, setListMounted] = useState(false);
+  useEffect(() => { setListMounted(true); }, []); // render once more after the rows exist, so a keyboard open shows the active option's tooltip at once
   const tipTimer = useRef(), hideTimer = useRef();
   useEffect(() => () => { clearTimeout(tipTimer.current); clearTimeout(hideTimer.current); }, []);
   const tipGrace = () => IFS.motionMs('--motion-duration-100', 100);
@@ -203,7 +205,7 @@ function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition,
 // Tags in the multiple-select trigger (badge-atom Color=White, Size=M (24)): as many as fit (max `max`), then "+N".
 // 2.0.11 (SC-7): "+N" shows the hidden names in IFS.Tooltip, one per line, on hover and while the field has keyboard focus (`active`);
 // the field stays the only tab stop (rule 9.7).
-function Tags({ items, max, active }) {
+function Tags({ items, max, active, listOpen }) { // listOpen: the field's list is open, so the value tooltips stay away from it
   const plusRef = useRef(null);
   const boxRef = useRef(null), measRef = useRef(null);
   const [fit, setFit] = useState(Math.min(max, items.length));
@@ -231,10 +233,10 @@ function Tags({ items, max, active }) {
       {shown.map((o, i) => <span key={String(o.value)} ref={el => (tagRefs.current[i] = el)} className="ifs-select__tag ifs-select__tag--shrink">
         <span className="ifs-select__tag-label">{o.label}</span>
         {IFS.Tooltip && <IFS.Tooltip anchor={() => tagRefs.current[i]} content={o.label}
-          when={el => IFS.isTruncated(el && el.querySelector('.ifs-select__tag-label'))} /* a long tag ends in … and names itself on hover (SC-1 tooltip) */ />}
+          when={el => !listOpen && IFS.isTruncated(el && el.querySelector('.ifs-select__tag-label'))} /* a long tag ends in … and names itself on hover (SC-1 tooltip) */ />}
       </span>)}
       {rest.length > 0 && <span ref={plusRef} className="ifs-select__tag">+{rest.length}</span>}
-      {rest.length > 0 && IFS.Tooltip && <IFS.Tooltip anchor={plusRef} active={active} content={<span className="ifs-tooltip__lines">{rest.map(o => <span key={String(o.value)}>{o.label}</span>)}</span>} />}
+      {rest.length > 0 && IFS.Tooltip && <IFS.Tooltip anchor={plusRef} active={active} when={() => !listOpen} content={<span className="ifs-tooltip__lines">{rest.map(o => <span key={String(o.value)}>{o.label}</span>)}</span>} />}
       <span className="ifs-select__tags-measure" ref={measRef} aria-hidden="true">
         {items.slice(0, max).map(o => <span key={String(o.value)} className="ifs-select__tag">{o.label}</span>)}
         <span className="ifs-select__tag">+{items.length}</span>
@@ -384,10 +386,10 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
   const tipOn = kbd && !dd.isOpen;
   if (filled && multi && quiet) content = <>
     <span ref={countRef} className="ifs-select__value is-count">{selOpts.length} selected</span>
-    {IFS.Tooltip && <IFS.Tooltip anchor={countRef} active={tipOn} content={<span className="ifs-tooltip__lines">{selOpts.map(o => <span key={String(o.value)}>{o.label}</span>)}</span>} />}
+    {IFS.Tooltip && <IFS.Tooltip anchor={countRef} active={tipOn} when={() => !dd.isOpen} content={<span className="ifs-tooltip__lines">{selOpts.map(o => <span key={String(o.value)}>{o.label}</span>)}</span>} />}
   </>;
   else if (filled && multi)
-    content = <Tags items={selOpts} max={maxTags} active={tipOn} />;
+    content = <Tags items={selOpts} max={maxTags} active={tipOn} listOpen={dd.isOpen} />;
   else if (filled) content = selOpts[0].label;
   const searchInput = search ? (
     <span className="ifs-select__search">
@@ -418,7 +420,7 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
         flag={!multi && filled ? selOpts[0].flag : undefined}>
         {content}
       </Trigger>
-      {!multi && filled && IFS.Tooltip && <IFS.Tooltip anchor={trigRef} active={tipOn} content={selOpts[0].label} when={() => IFS.isTruncated(valueEl())} />}
+      {!multi && filled && IFS.Tooltip && <IFS.Tooltip anchor={trigRef} active={tipOn} content={selOpts[0].label} when={() => !dd.isOpen && IFS.isTruncated(valueEl())} /* never over its own open list */ />}
       {dd.isOpen && <Floating anchorRef={rootRef} floatRef={floatRef} position={listPosition} flip /* SC-3: opens above when there is no room below */>
         <OptionList id={listId} opts={opts} isSelected={isSelected} active={dd.active} onPick={pick} multi={multi}
           listPosition={listPosition} listSize={listSize} listTitle={grouped || multi ? null : listTitle /* multi: msList places the titles */} listRef={listRef} loadingRows={optionsLoading}
