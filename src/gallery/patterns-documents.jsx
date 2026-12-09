@@ -248,7 +248,7 @@ export default IFS_GALLERY;
       <div style={shell} aria-label={label}>
         <IFS.NavBar defaultValue="build" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />
         <div style={{ position: 'relative' }}>
-          <IFS.PageHeader title="Southern Feeder Replacement" id="INV-2025-0842" onBack={() => {}} backLabel="Back to Investments" onTitleMenu={() => {}}
+          <IFS.EntityHeader title="Southern Feeder Replacement" id="INV-2025-0842" onBack={() => {}} backLabel="Back to Investments" onTitleMenu={() => {}}
             status={<IFS.Indicator type="purple" size="xs">Refining</IFS.Indicator>}
             actions={<>
               <IFS.Inline as="span" gap="100"><IFS.CollaboratorsButton accepted={3} invited={5} /><IFS.CommentButton /></IFS.Inline>
@@ -286,14 +286,14 @@ export default IFS_GALLERY;
             : <IFS.SideNav title="Value" items={nav} defaultValue="active" />}
           <div style={{ display: 'grid', gridTemplateRows: 'auto auto 1fr 40px', minHeight: 0, minWidth: 0 }}>
             <div style={{ position: 'relative' }}>
-              <IFS.PageHeader title={draft ? 'Q1 2027 Strategy Framework' : 'Q1 2026 Strategy Framework'} onBack={draft ? () => {} : undefined} backLabel="Back to Value frameworks" onTitleMenu={() => {}}
+              <IFS.EntityHeader title={draft ? 'Q1 2027 Strategy Framework' : 'Q1 2026 Strategy Framework'} onBack={draft ? () => {} : undefined} backLabel="Back to Value frameworks" onTitleMenu={() => {}}
                 status={<IFS.Indicator type={draft ? 'gray' : 'green'} size="xs">{draft ? 'Draft' : 'Active'}</IFS.Indicator>}
                 views={<IFS.SegmentedControl size="s" defaultValue="map" options={[{ value: 'grid', iconLeft: 'node-map' }, { value: 'map', iconLeft: 'map-view-2d' }, { value: 'flow', iconLeft: 'map-views' }]} />}
                 actions={draft ? <IFS.Button type="secondary" size="s" disabled>Shape</IFS.Button> : <IFS.CooperChip />} />
               {draft && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 512 }}>
                 <IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={0} /></div>}
             </div>
-            <IFS.CanvasHeader columns={cols} />
+            <IFS.CanvasColumns columns={cols} />
             <IFS.DocumentsDropArea controller={c} style={{ minHeight: 0 }}>
               <IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }} overlay={<div style={{ position: 'absolute', left: 14, bottom: 14 }}><IFS.ValueMapButton type={draft ? 'input' : 'shape'} /></div>}>
                 {!draft && nodes.map(([t, title, n], i) => <div key={t} style={{ position: 'absolute', left: 52 + i * 240, top: 360 }}><IFS.NodeCard type={t} title={title} counter={n} /></div>)}

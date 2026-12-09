@@ -220,7 +220,7 @@
   backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft))}
 .ifs-pager__divider{width:var(--border-width-default);height:var(--size-14);background:var(--color-border);flex:none}
 
-/* ---------- CanvasHeader: canvas-header + canvas-container-atom ---------- */
+/* ---------- CanvasColumns: canvas-header + canvas-container-atom ---------- */
 .ifs-canvas-header{display:flex;flex-direction:column;width:100%}
 .ifs-canvas-header__columns{box-sizing:border-box;display:flex;align-items:center;height:1.875rem;padding:var(--space-50) 0;
   background:var(--color-surface-elevation-1);backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
@@ -269,7 +269,7 @@
   border-radius:var(--radius-pill);background:var(--color-background-accent-black-strong);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border);
   color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);text-transform:uppercase /* initials and abbreviations are capitals */} /* Label/M/medium, capitals for initials */
 
-/* ---------- PageHeader: page-header ---------- */
+/* ---------- EntityHeader: page-header (the thin header; class names keep ifs-page-header until the prefix rename) ---------- */
 .ifs-page-header{position:relative;z-index:0;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--space-100);
   width:100%;padding:var(--space-100) var(--layout-page-margin) /* a bar of controls: its height follows the tallest part + 4 top and bottom (rule 3.4): 46 / 46 / 42 with StageProgress (4-D, owner Nov 30), 36 / 32 / 32 without; sides line up with the page content */}
 /* Fill, divider and --blur-10 live on a pseudo layer: backdrop-filter on the header itself would make it the containing
@@ -291,7 +291,7 @@
 .ifs-page-header__title{margin:0;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* The title never disappears and truncates (Nov 19). It is only as wide as its text, so the ID always sits the same 8 after it (Nov 20);
-   PageHeader sets its floor to 160 or its own width, whichever is smaller, and moves to two rows when even that doesn't fit. Only the title shrinks. */
+   EntityHeader sets its floor to 160 or its own width, whichever is smaller, and moves to two rows when even that doesn't fit. Only the title shrinks. */
 .ifs-page-header__title{min-width:0;flex:0 1 auto}
 .ifs-page-header__text > :not(.ifs-page-header__title){flex:none}
 .ifs-page-header__left{flex:1 1 auto}

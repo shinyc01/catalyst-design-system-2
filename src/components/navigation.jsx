@@ -3,7 +3,7 @@ import { IFS } from './registry.js';
 // Widths in JS follow the user's text size, like zoom: px at the default 16px, scaled by root font size / 16.
 const rootPx = () => (typeof document !== 'undefined' && parseFloat(getComputedStyle(document.documentElement).fontSize)) || 16;
 const cssPx = (v, fallback) => { const n = parseFloat(v); return Number.isNaN(n) ? fallback : /rem\s*$/.test(v) ? n * rootPx() : n; };
-// Navigation family. Organisms (SideNav, Tabs, Breadcrumb, StageProgress, Pager, CanvasHeader, NavBar, PageHeader, PageTop)
+// Navigation family. Organisms (SideNav, Tree, Tabs, Breadcrumb, StageProgress, Pager, CanvasColumns, NavBar, EntityHeader, PageHeader)
 // are what screens use; NavItem, Tab, Crumb, CanvasColumn are the atoms they are built from (a StageProgress stage is internal).
 
 // Controlled-or-uncontrolled value helper (local to this family).
@@ -488,9 +488,10 @@ function CanvasColumn({ children, action, className, ...rest }) {
   );
 }
 
-// Figma: canvas-header (1440:5321) — column strip under the page header on map views, plus the zoom ruler.
+// Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.
+// CanvasColumns (B1, owner Dec 9; was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).
 // Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true).
-function CanvasHeader({ columns, children, ruler = true, className, ...rest }) {
+function CanvasColumns({ columns, children, ruler = true, className, ...rest }) {
   return (
     <div className={IFS.cx('ifs-canvas-header', className)} {...rest}>
       <div className="ifs-canvas-header__columns">{/* plain labels: no row / columnheader roles, there is no table around them (axe aria-required-parent) */}
@@ -499,6 +500,11 @@ function CanvasHeader({ columns, children, ruler = true, className, ...rest }) {
       {ruler && <div className="ifs-canvas-header__ruler" aria-hidden="true" />}
     </div>
   );
+}
+let canvasHeaderWarned = false;
+function CanvasHeader(props) {
+  if (!canvasHeaderWarned && typeof console !== 'undefined') { canvasHeaderWarned = true; console.warn('[IFS] CanvasHeader is renamed CanvasColumns (2.0.12; the old name works until 3.0).'); }
+  return <CanvasColumns {...props} />;
 }
 
 // Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: active, disabled, href (4-A, Dec 9: a link), state.
@@ -578,6 +584,8 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
   );
 }
 
+// EntityHeader (B1, owner Dec 9; the thin header inside one entity, rules 12.1 / 12.3; it was PageHeader until 2.0.12).
+// variant: default (below) | "map" (the bar under the nav bar on the Explore map, was ExploreHeader; MapHeader below).
 // Figma: page-header (1588:1971) — Level-3 header at the top of the content area (the instance the Map overview screen uses;
 // page-header-pattern / header-pattern are near-duplicates). Props: title, id (Figma ID), onBack (Figma "Show button back"),
 // onTitleMenu (the title menu ▾ after the title and ID: opens the entity's ActivityPanel; required on an entity header, rule 12.1), status (node, e.g. an indicator), views (node, a `SegmentedControl size="s"` of icons; a divider precedes it),
@@ -599,7 +607,7 @@ const pageHeaderWarnOnce = (k, msg) => { if (!pageHeaderWarned.has(k)) { pageHea
 // Header sizes in px, read from the layout tokens (rem follows the user's text size)
 const headerLen = (el, name) => { const v = getComputedStyle(el).getPropertyValue(name).trim(); return v.endsWith('rem') ? parseFloat(v) * rootPx() : parseFloat(v) || 0; };
 const headerTitleMin = el => headerLen(el, '--layout-header-title-min');
-// A11Y H3 (Nov 26): the views switch is usually icons only. PageHeader names it ("View") and names every option that has no visible
+// A11Y H3 (Nov 26): the views switch is usually icons only. EntityHeader names it ("View") and names every option that has no visible
 // label or ariaLabel (from its icon, else "<Value> view"), so a screen that forgets the names still gives each button an accessible name.
 const VIEW_NAMES = { overview: 'Overview', 'node-map': 'Node map', 'capital-flow': 'Capital flow', compare: 'Compare', 'layout-gallery': 'Gallery',
   'isolate-path': 'Tree', 'map-view-2d': 'Map', 'map-views': 'Map views', grid: 'Grid' };
@@ -609,7 +617,7 @@ function namedViews(views) {
     : { ...o, ariaLabel: VIEW_NAMES[o.icon || o.iconLeft] || `${String(o.value).charAt(0).toUpperCase()}${String(o.value).slice(1)} view` });
   return React.cloneElement(views, { options, 'aria-label': views.props['aria-label'] || views.props.ariaLabel || 'View' });
 }
-function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status, views: viewsIn, center, actions, primaryAction, progressLabel = 'Progress', className, ...rest }) {
+function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status, views: viewsIn, center, actions, primaryAction, progressLabel = 'Progress', className, ...rest }) {
   const views = namedViews(viewsIn);
   const ref = React.useRef(null);
   const [size, setSize] = React.useState('wide');
@@ -715,7 +723,7 @@ function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
     t.style.minWidth = ''; t.style.minWidth = Math.min(headerTitleMin(t), t.scrollWidth) + 'px';
   });
   // Rule 12.1: an entity header (it has an ID) always has the ⌄ that opens its Activity panel
-  React.useEffect(() => { if (id && !onTitleMenu) pageHeaderWarnOnce(String(title), `IFS PageHeader "${title}" has an ID but no title menu (onTitleMenu). An entity header needs the ⌄ that opens its Activity panel (rule 12.1).`); }, [id, !onTitleMenu, title]);
+  React.useEffect(() => { if (id && !onTitleMenu) pageHeaderWarnOnce(String(title), `IFS EntityHeader "${title}" has an ID but no title menu (onTitleMenu). An entity header needs the ⌄ that opens its Activity panel (rule 12.1).`); }, [id, !onTitleMenu, title]);
   // Two rows: the back button keeps its own column, so row 2 starts where the title starts; the ID and the status move together.
   if (narrow) return (
     <div ref={ref} data-size={size} className={IFS.cx('ifs-page-header', 'ifs-page-header--rows', className)} {...rest}>
@@ -754,9 +762,43 @@ function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
   );
 }
 
+// EntityHeader variant="map" — Figma: explore-header (key ae9026ad…; Patterns copy 12:175111): the bar under the nav bar on the Explore map; its
+// height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
+// control height --size-control-s, "Search") + icon-button-filter (round, same height). End ("container-left"): collaborators button (Button
+// Tertiary S, users-group, "3/5") + icon-button-comment.
+// Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
+// default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
+function MapHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5', onCollaborators, onComments, hasNewComments,
+  children, actions, className, ...rest }) {
+  return (
+    <div className={IFS.cx('ifs-explore-header', 'ifs-entity-header--map', className)} {...rest}>
+      <div className="ifs-explore-header__bar">
+      <div className="ifs-explore-header__search">
+        <IFS.SmartSearch width={248} size="s" placeholder="Search" keyshortcut="/" {...search} />
+        <IFS.FilterButton shape="round" hasNew={filtersApplied} onClick={onFilter} />
+      </div>
+      {children != null && <div className="ifs-explore-header__left">{children}</div>}
+      <div className="ifs-explore-header__right">
+        {actions || <>
+          {collaborators != null && <IFS.Button type="tertiary" size="s" iconLeft="users-group" onClick={onCollaborators}
+            aria-label={`Collaborators ${collaborators}`}>{collaborators}</IFS.Button>}
+          <IFS.CommentButton hasNew={hasNewComments} onClick={onComments} />
+        </>}
+      </div>
+      </div>
+    </div>
+  );
+}
+
+function EntityHeader({ variant, ...props }) {
+  return variant === 'map' ? <MapHeader {...props} /> : <ThinHeader {...props} />;
+}
+// PageHeader: the thin header's old name (until the meaning change below)
+const PageHeader = EntityHeader;
+
 // Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant
 // Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.
-// The page intro on a library / list page (a single object's page uses PageHeader instead). Column, gap 20:
+// The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
 //   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
 //   then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
 //   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
@@ -791,8 +833,8 @@ function PageTop({ title, description, eyebrow, actions, tabs, search, headingLe
 }
 
 // AppShell — NOT a Figma component. Reproduces the shell of pattern screen "Map - Overview - Default" (4484:116532):
-// 48px NavBar across the top, 240px SideNav below it on the left, then the content column with the PageHeader
-// (+ optional CanvasHeader) on top, a scrolling content area and an optional side panel on the right.
+// 48px NavBar across the top, 240px SideNav below it on the left, then the content column with the EntityHeader
+// (+ optional CanvasColumns) on top, a scrolling content area and an optional side panel on the right.
 // Bar, sidebar, header and panel stay put; only content scrolls.
 // Props: navBar, sideNav, header (nodes), panel (node, e.g. <Panel>; right of the content, below the header), bottom (node,
 // the ContextBar of a page inside one entity, or the MapBar), cooper (4-E2, owner Dec 9: on a page with no entity, no bar; { prompts, onPrompt,
@@ -936,6 +978,6 @@ function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bot
 
 Object.assign(IFS, {
   NavItem, NavSubtitle, Tree, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager,
-  CanvasColumn, CanvasHeader, NavBarItem, NavBar, PageHeader, PageTop, AppShell,
+  CanvasColumn, CanvasColumns, CanvasHeader, NavBarItem, NavBar, EntityHeader, PageHeader, PageTop, AppShell,
 });
-export { NavItem, NavSubtitle, Tree, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager, CanvasColumn, CanvasHeader, NavBarItem, NavBar, PageHeader, PageTop, AppShell };
+export { NavItem, NavSubtitle, Tree, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Step, Stepper, Pager, CanvasColumn, CanvasColumns, CanvasHeader, NavBarItem, NavBar, EntityHeader, PageHeader, PageTop, AppShell };

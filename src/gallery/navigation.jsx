@@ -5,8 +5,8 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { NavItem, NavSubtitle, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Pager, CanvasColumn, CanvasHeader,
-    NavBarItem, NavBar, PageHeader, PageTop, AppShell } = IFS;
+  const { NavItem, NavSubtitle, SideNav, Tab, Tabs, Crumb, Breadcrumb, StageProgress, Pager, CanvasColumn, CanvasColumns,
+    NavBarItem, NavBar, EntityHeader, PageTop, AppShell } = IFS;
   const Row = ({ label, children }) => <div className="g-row"><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Box = ({ w = 192, children }) => <div style={{ width: w }}>{children}</div>;
 
@@ -143,9 +143,9 @@ export default IFS_GALLERY;
     </>;
   } });
 
-  IFS_GALLERY.push({ name: 'CanvasHeader', figma: 'canvas-header (1440:5321), canvas-container-atom (1440:5305)', render: () => <>
+  IFS_GALLERY.push({ name: 'CanvasColumns', figma: 'canvas-header (1440:5321), canvas-container-atom (1440:5305)', render: () => <>
     <Row label="column"><Box w={240}><CanvasColumn>Enterprise goals</CanvasColumn></Box></Row>
-    <div style={{ width: 1200 }}><CanvasHeader columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} /></div>
+    <div style={{ width: 1200 }}><CanvasColumns columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} /></div>
   </> });
 
   IFS_GALLERY.push({ name: 'NavBar', figma: 'global-header (69:3736), nav-bar-page-atom (69:4012)', render: () => <>
@@ -156,18 +156,18 @@ export default IFS_GALLERY;
     <div style={{ width: 1200 }}><NavBar defaultValue="value" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /></div>
   </> });
 
-  IFS_GALLERY.push({ name: 'PageHeader', figma: 'page-header (1588:1971)', render: () => <>
+  IFS_GALLERY.push({ name: 'EntityHeader', figma: 'page-header (1588:1971)', render: () => <>
     <div style={{ width: 1200 }}>
-      <PageHeader title="Q1 2026 Strategy Framework" onTitleMenu={() => {}} status={<Status />}
+      <EntityHeader title="Q1 2026 Strategy Framework" onTitleMenu={() => {}} status={<Status />}
         views={<span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>[views slot]</span>}
         actions={<IFS.Button type="ghost" size="s">1 Recommendation</IFS.Button>} />
     </div>
     <div style={{ width: 1200, marginTop: 'var(--space-300)' }}>
-      <PageHeader title="Copy of Q1 2026 Enterprise Strategy" id="1/2" onBack={() => {}} backLabel="Back to Value frameworks" onTitleMenu={() => {}} status={<Status>Draft</Status>}
+      <EntityHeader title="Copy of Q1 2026 Enterprise Strategy" id="1/2" onBack={() => {}} backLabel="Back to Value frameworks" onTitleMenu={() => {}} status={<Status>Draft</Status>}
         actions={<IFS.Button type="primary" size="s">Review</IFS.Button>} />
     </div>
     <div style={{ width: 1200, marginTop: 'var(--space-300)' }}>
-      <PageHeader title="Q1 2026 Strategy Framework" status={<Status>Draft</Status>}
+      <EntityHeader title="Q1 2026 Strategy Framework" status={<Status>Draft</Status>}
         center={<StageProgress current={1} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }]} />}
         actions={<IFS.Button type="primary" size="s">Publish</IFS.Button>} />
     </div>
@@ -178,11 +178,11 @@ export default IFS_GALLERY;
   const CreateBtn = () => <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>;
   const SEARCH = { placeholder: 'Search strategy frameworks', suggestions: ['Which frameworks are waiting on my approval?'] };
   const Frame = ({ label, children }) => <div style={{ width: 1176, marginBottom: 'var(--space-700)' }}><div className="t-label-m-medium" style={{ color: 'var(--color-text-softer)', marginBottom: 'var(--space-300)' }}>{label}</div>{children}</div>;
-  IFS_GALLERY.push({ name: 'PageHeader: narrow widths', figma: 'Nov 19 rule: StageProgress opens from the status once it no longer fits; below 720 two rows: title + id, then status, views, other actions, primary last', render: () => {
+  IFS_GALLERY.push({ name: 'EntityHeader: narrow widths', figma: 'Nov 19 rule: StageProgress opens from the status once it no longer fits; below 720 two rows: title + id, then status, views, other actions, primary last', render: () => {
     const steps = <IFS.StageProgress current={3} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} />;
     const acts = <><IFS.CommentButton size="s" /><IFS.Button type="secondary" size="s">Approval chain</IFS.Button></>;
     return <>{[1300, 1000, 640, 360].map(w => <Row key={w} label={`${w}px`} top><div style={{ width: w }}>
-      <PageHeader title="Copy of Q1 2026 Enterprise Strategy Framework" id="FW-1042" onTitleMenu={() => {}} status={<IFS.Indicator size="xs" type="warning">Pending approval</IFS.Indicator>}
+      <EntityHeader title="Copy of Q1 2026 Enterprise Strategy Framework" id="FW-1042" onTitleMenu={() => {}} status={<IFS.Indicator size="xs" type="warning">Pending approval</IFS.Indicator>}
         views={<IFS.SegmentedControl size="s" defaultValue="o" aria-label="View" options={[{ value: 'o', iconLeft: 'overview', ariaLabel: 'Overview' }, { value: 'n', iconLeft: 'node-map', ariaLabel: 'Node map' }]} />}
         center={steps} actions={acts} primaryAction={<IFS.Button type="primary" size="s">Approve</IFS.Button>} /></div></Row>)}</>;
   } });
@@ -223,9 +223,9 @@ export default IFS_GALLERY;
           navBar={<NavBar value={stage} onChange={setStage} hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} />}
           sideNav={<SideNav title="Value" items={valueNav} value={sel} onSelect={setSel} />}
           header={<>
-            <PageHeader title="Q1 2026 Strategy Framework" onTitleMenu={() => {}} status={<Status />}
+            <EntityHeader title="Q1 2026 Strategy Framework" onTitleMenu={() => {}} status={<Status />}
               actions={<IFS.Button type="ghost" size="s">1 Recommendation</IFS.Button>} />
-            <CanvasHeader columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} />
+            <CanvasColumns columns={['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output']} />
           </>}>
           <div style={{ height: 1600, padding: 'var(--space-600)', background: 'var(--color-surface-canvas)' }} className="t-body-m-regular">
             Content scrolls here — stage: {stage}, section: {sel}
@@ -245,7 +245,7 @@ export default IFS_GALLERY;
           <AppShell height={520}
             navBar={<NavBar defaultValue="value" user={{ initials: 'JP', name: 'J. Parker' }} />}
             sideNav={<SideNav title="Value" items={valueNav} defaultValue="active" />}
-            header={<PageHeader title="Q1 2026 Strategy Framework" />}
+            header={<EntityHeader title="Q1 2026 Strategy Framework" />}
             panel={<IFS.Panel title="Readiness evaluation"><div className="t-body-m-regular">Panel content</div></IFS.Panel>}>
             <div style={{ padding: "var(--layout-page-margin)" }}><div className="ifs-grid">{[1, 2, 3, 4].map(i => <IFS.StatCard key={i} className="ifs-span-3" title={`Metric ${i}`} value="1,621" />)}</div></div>
           </AppShell>
@@ -253,7 +253,7 @@ export default IFS_GALLERY;
         <section aria-label="Over panel" style={{ width: w, border: '1px solid var(--color-border-soft)' }}>
           <AppShell height={420} onPanelClose={() => setRow(null)}
             navBar={<NavBar defaultValue="value" user={{ initials: 'JP', name: 'J. Parker' }} />}
-            header={<PageHeader title="Ideas (row preview: over)" />}
+            header={<EntityHeader title="Ideas (row preview: over)" />}
             panel={row ? <IFS.RecordPreview id={row} onClose={() => setRow(null)}><div className="t-body-m-regular">Details of {row}</div></IFS.RecordPreview> : null}>
             <IFS.Stack gap="100" style={{ padding: 'var(--layout-page-margin)' }}>
               {['ID-1042', 'ID-1043', 'ID-1044', 'ID-1045'].map(id => <IFS.Button key={id} type="secondary" size="m" onClick={() => setRow(id)}>Open {id}</IFS.Button>)}

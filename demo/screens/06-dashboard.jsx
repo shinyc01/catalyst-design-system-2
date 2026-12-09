@@ -61,7 +61,7 @@ function DashboardLegend({ proj }) {
 }
 
 function ScreenDashboard({ bp, height }) {
-  const { AppShell, NavBar, SideNav, PageHeader, Indicator, SegmentedControl, CooperChip, StatCardsRow, StatCard, DataVizCard,
+  const { AppShell, NavBar, SideNav, EntityHeader, Indicator, SegmentedControl, CooperChip, StatCardsRow, StatCard, DataVizCard,
     BarChartItem, StackedColumnChart, DonutChart, ContextBar } = IFS;
   const toast = useToast();
   const [nav, setNav] = React.useState('active');
@@ -70,7 +70,7 @@ function ScreenDashboard({ bp, height }) {
   const [so, setSo] = React.useState('budget');
 
   const header = (
-    <PageHeader title="Q1 2026 Strategy Framework" onTitleMenu={() => toast('Framework menu')}
+    <EntityHeader title="Q1 2026 Strategy Framework" onTitleMenu={() => toast('Framework menu')}
       status={<Indicator size="xs" type="green">Active</Indicator>}
       views={<SegmentedControl size="s" value={view} onChange={v => (v === 'node-map' ? goScreen('cooper') : setView(v))} options={[
         { value: 'overview', iconLeft: 'overview', ariaLabel: 'Overview' },

@@ -259,7 +259,7 @@
    "Evidence-strip-bar/all actions (4512b2ec…) → ContextBar",
    "ai smart search → SmartSearch",
    "page-top → PageTop (Build's is a detached copy: title only, Tabs L)",
-   "explore-header (ae9026ad…, used here) → ExploreHeader; the published explore-header-pattern (0f49a18b…, 7205:33581) has four toggles",
+   "explore-header (ae9026ad…, used here) → EntityHeader variant=\"map\" (was ExploreHeader); the published explore-header-pattern (0f49a18b…, 7205:33581) has four toggles",
    "Plan sidebar tree: detached tableCell frames in sidebar-organism → SideNav + Tree (kit-only Tree; no DS tree component)",
    "sidebar-pattern Page=Value → SideNav"
   ] },
@@ -431,7 +431,7 @@
   "PeerBenchmark": [
    "The \"15+ feeders\" legend swatch is teal (#226d65) but its bars are indigo (#312262). Most bar fills are raw hex with no token."
   ],
-  "ExploreHeader": [
+  "EntityHeader: map variant": [
    "Built from `explore-header` (ae9026ad, no variants), but a published `explore-header-pattern` (0f49a18b, 7205:33581) has four toggles. Which is current?"
   ],
   "Tree": [

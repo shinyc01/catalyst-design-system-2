@@ -36,7 +36,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Stages (L1) / a stage's sections or one entity's own pages (L2, rule 14.19) | `NavBar` / `SideNav` | `Tabs` |
 | Peer views in a page; table filter on a library page | `Tabs` | `SegmentedControl` |
 | Where an item is in its lifecycle | `StageProgress` (non-interactive; was `Stepper`) | `Tabs`, `ProgressBar` |
-| Go up a level | `PageHeader onBack` + `backLabel` "Back to {parent}" (rule 14.1) | `Breadcrumb` |
+| Go up a level | `EntityHeader onBack` + `backLabel` "Back to {parent}" (rule 14.1) | `Breadcrumb` |
 | A whole trail, only where a screen truly needs it | `Breadcrumb` | — |
 | Step through items one at a time | `Pager` | table pagination |
 | Short hint on hover / focus | `Tooltip` | `Popover` (interactive) |
@@ -70,7 +70,7 @@ Don't: Links inside user-authored content or to external resources — those sta
 
 ### link-button · `LinkButton`
 Use (1-L1, owner Dec 7; rule 14.1; not in Figma yet): a move to another page with the Button look on a real link (`<a href>`): open an object, go to a screen, or an action that happens on another page. Types and sizes as `Button` (default Ghost, M). `arrow-right` at the end (flips in RTL) says it happens on another page; the label says where it goes ("Open scenario", "Go to budgets") or names the action ("Edit budget"). `external` (or `target="_blank"`): a page that opens in a new tab shows `chat-external-link` instead, adds visually hidden "(opens in a new tab)" and `rel="noopener noreferrer"`. `disabled` stays a link (`<a aria-disabled>`, no href); `disabledReason` as on Button (rule 9.10).
-Don't: Actions on this screen (`Button`); text links in a sentence (rule 8.14); going up a level (`PageHeader onBack`, rule 14.1).
+Don't: Actions on this screen (`Button`); text links in a sentence (rule 8.14); going up a level (`EntityHeader onBack`, rule 14.1).
 
 ### icon-button · `IconButton`
 Use: An action in a dense context where a label won't fit. Tooltip + aria-label: rule 9.2. Usual: ghost square S, the code default since 2.0.7 (was M; map tool buttons and the context-bar upload pass `size="m"`). Looks: the family note above.
@@ -325,8 +325,8 @@ Don't: Stage or section navigation, or step progress.
 ### canvas-container-atom · `CanvasColumn`
 Use: One column label (240×26, e.g. "Enterprise Goals") inside `canvas-header`. Not the mini-map (not in the DS, rule 14.16).
 
-### canvas-header · `CanvasHeader`
-Use: Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the page header on map views.
+### canvas-header · `CanvasColumns`
+Use: Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the `EntityHeader` on map views. Renamed from `CanvasHeader` (B1, owner Dec 9: it is not a page header); `CanvasHeader` is an alias until 3.0 (warns once).
 
 ### sunkey-canvas-header · `Sankey`
 Use: Column header for the Sankey canvas view.
@@ -686,22 +686,22 @@ Use: IFS Copperleaf logo in the nav bar and log-in screen.
 ### sidebar-pattern · `SideNav`
 Use: The ready-made L2 sidebar (rule 14.19); each stage or entity supplies its own page list.
 
-### header-pattern · `PageHeader`
-Use: Figma's header pattern with toggles for StageProgress (Figma's show-stepper), canvas header, Cooper recommendation and collaborators; build it with `PageHeader`.
+### header-pattern · `EntityHeader`
+Use: Figma's header pattern with toggles for StageProgress (Figma's show-stepper), canvas header, Cooper recommendation and collaborators; build it with `EntityHeader`.
 
-### page-header-pattern · `PageHeader`
-Use: Level 3 page header; build it with `PageHeader`.
+### page-header-pattern · `EntityHeader`
+Use: Level 3 page header; build it with `EntityHeader`.
 
-### page-header · `PageHeader`
-Use: The thin header inside one entity (rules 12.1, 12.3).
+### page-header · `EntityHeader`
+Use: The thin header inside one entity (rules 12.1, 12.3). Was the thin `PageHeader` until 2.0.12 (B1, owner Dec 9). `variant="map"` is the Explore and Study map bar (was `ExploreHeader`, a deprecated alias until 3.0 that warns once): the small Smart Search + round filter button at the start, collaborators and comments at the end (rules 12.1, 12.6).
 Notes: `onBack` + `backLabel` (2.0.7, default "Back"): the back button goes up one level and is named for where it goes, "Back to {parent}"; the name is also its tooltip (rule 14.1). An icon-only `views` switch is named by the header (group "View", each option from its icon or label).
 
 ### page-top · `PageTop`
 Use: The intro of a broad page (rule 12.1). Also the Command home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and "Create ▾", no search).
-Don't: A single object's page (→ `PageHeader`).
+Don't: A single object's page (→ `EntityHeader`).
 
-### explore-header-pattern · `ExploreHeader`
-Use: The Explore and Study map bar (rules 12.1, 12.6).
+### explore-header-pattern · `EntityHeader variant="map"`
+Use: The Explore and Study map bar (rules 12.1, 12.6); see `EntityHeader`.
 
 ### value-bottom-sheet-organism · `ContextBar`
 Use: One entity's context documents at the bottom of the content area: Cooper's context, N Documents, upload (where: rule 14.18); read-only (no upload) once a framework is Active. The orb and prompts sit in it only so the two don't clash. Renamed from `BottomSheet` (4-E, owner Dec 9); `BottomSheet` is a deprecated alias until 3.0 (warns once). `type="documents"` is the default (`"value"` still works); `type="base"` is deprecated until 3.0: a page with no entity has no bar (4-E2), and passes AppShell `cooper={{ prompts, onPrompt, onCooper }}` so the orb and prompts (`PromptButton` M + `FtaButton`) float at the bottom end and the content gets bottom padding (`CooperFloat`).
@@ -836,7 +836,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 
 | Pattern | Use when the screen involves… | Main parts |
 |---|---|---|
-| Nav bar | the app shell: stages, sidebars per stage, collapsed nav | NavBar, SideNav, Tree, ExploreHeader |
+| Nav bar | the app shell: stages, sidebars per stage, collapsed nav | NavBar, SideNav, Tree, EntityHeader variant="map" |
 | Table | any list of records: filters with counts, search, sort, ranking, rename, preview, columns | DataTable, ColumnFilter, TableToolbar, SmartSearch |
 | Cooper | the AI assistant: chat sizes, answers, history and folders, recommendations | CooperChat, ChatCompactPanel, ChatFullPanel, CooperMessage, HistoryPanel, CooperRecommendations |
 | Documents | Cooper's document context in the ContextBar: upload, remove, read-only, errors | DocumentsContext, DocumentsPopover, DocumentRow, ContextBar |
@@ -851,7 +851,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Nav bar
 
 **For:** the Level 1 bar that switches between stages, and what each stage brings: its own sidebar (or none), header, content and context bar (or the floating orb). On every product screen.
-**Parts:** `NavBar` (logo, stage tabs `NavBarItem`, search / settings / notifications, avatar; collapse: rule 12.7) · per stage: Command and the Build library no sidebar; Value `SideNav`; Plan `SideNav icons size="s"` (a folder `Tree` + "Ad hoc plans" with ＋); Explore no sidebar, `ExploreHeader` under the bar; Build and Plan entity steps also dock the System confidence panel on the right, open at the start (rule 3.18); Explore a 48 right-panel rail. Content: Command = `PageTop` (Cooper eyebrow, H2 greeting, Tabs with counts, SmartSearch), "Decisions to review" + `SegmentedControl` M, the ranked `HomeRowCard` list, a right column with Cooper's results, milestone `ProgressBar` and `Calendar` (rule 3.14); Value = `PageTop` + the standard `DataTable` (tabs and search in `PageTop`, outside the card); Build = `PageTop` with `Tabs` L (Idea Pad / Investments) + the ranked `DataTable` with the segmented filter; Explore = map with `MapPinDot` clusters, `MapToolbar` (views top start, default view bottom start), `FtaButton`; Plan = title, description and owner, planning-cycle cards, `StatCardsRow`, affected-area map. Bottom: `ContextBar` by rule 14.18 (Explore: `MapBar`); a stage page with no entity: the floating Cooper orb with two screen-specific prompts (`AppShell cooper`).
+**Parts:** `NavBar` (logo, stage tabs `NavBarItem`, search / settings / notifications, avatar; collapse: rule 12.7) · per stage: Command and the Build library no sidebar; Value `SideNav`; Plan `SideNav icons size="s"` (a folder `Tree` + "Ad hoc plans" with ＋); Explore no sidebar, `EntityHeader variant="map"` under the bar; Build and Plan entity steps also dock the System confidence panel on the right, open at the start (rule 3.18); Explore a 48 right-panel rail. Content: Command = `PageTop` (Cooper eyebrow, H2 greeting, Tabs with counts, SmartSearch), "Decisions to review" + `SegmentedControl` M, the ranked `HomeRowCard` list, a right column with Cooper's results, milestone `ProgressBar` and `Calendar` (rule 3.14); Value = `PageTop` + the standard `DataTable` (tabs and search in `PageTop`, outside the card); Build = `PageTop` with `Tabs` L (Idea Pad / Investments) + the ranked `DataTable` with the segmented filter; Explore = map with `MapPinDot` clusters, `MapToolbar` (views top start, default view bottom start), `FtaButton`; Plan = title, description and owner, planning-cycle cards, `StatCardsRow`, affected-area map. Bottom: `ContextBar` by rule 14.18 (Explore: `MapBar`); a stage page with no entity: the floating Cooper orb with two screen-specific prompts (`AppShell cooper`).
 **Rules:**
 1. One bar on every screen (rule 3.20): logo at the start, actions at the end, exactly one stage active.
 2. Stage order is fixed: Command, Value, Explore, Build, Plan, Results.
@@ -887,7 +887,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Cooper
 
 **For:** the AI assistant on every stage screen: asking about the current screen, Cooper's proactive recommendations, and past conversations. Always over the content area of an AppShell screen (the full chat floats one page margin in, rule 3.18); never docked, a modal or a full page.
-**Parts:** entry = the prompts (`PromptButton`) and orb in the `ContextBar`, or floating at the bottom end on a page with no entity (AppShell `cooper`, 4-E2): prompts (`PromptButton`) + `FtaButton`, shortcut Ctrl+. / ⌘. (by platform, `IFS.cooperHotkey`; "/" is search, rule 9.18) · three sizes: `ChatCollapsedBar` (320 pill above the context bar), `ChatCompactPanel` (320×360 floating; it opens from the orb's spot, above the context bar, rule 3.20), `ChatFullPanel` (floating a level above the page, rule 3.18); each with `ChatHeader`, `TextMessageInput` or `VoiceMessageInput`, `Attachment` · conversation: `UserMessage`, `CooperMessage` (`CooperProgress`, `ChatCard`, `ChatLink`, `Button`) · history: `HistoryPanel` (240, beside the full panel, inside the same floating panel) with `FolderItem`, `SectionHeader`, `ChatHistoryCard`; `FolderContent`; `HistorySearch` + `SearchChatHistoryCard`; `Modal` + `ConfirmDeleteCard`; create folder `Modal` + `TextField` + `IconPicker` · recommendations: `CooperChip` in `PageHeader` → `AgentWindow` (`SpeakingControl`, `RecommendationGroup`, `RecommendationItem`, `RecommendationDetail`, `RecommendationImpact`) · behaviour: `CooperChat`, `CooperHistory`, `CooperRecommendations`.
+**Parts:** entry = the prompts (`PromptButton`) and orb in the `ContextBar`, or floating at the bottom end on a page with no entity (AppShell `cooper`, 4-E2): prompts (`PromptButton`) + `FtaButton`, shortcut Ctrl+. / ⌘. (by platform, `IFS.cooperHotkey`; "/" is search, rule 9.18) · three sizes: `ChatCollapsedBar` (320 pill above the context bar), `ChatCompactPanel` (320×360 floating; it opens from the orb's spot, above the context bar, rule 3.20), `ChatFullPanel` (floating a level above the page, rule 3.18); each with `ChatHeader`, `TextMessageInput` or `VoiceMessageInput`, `Attachment` · conversation: `UserMessage`, `CooperMessage` (`CooperProgress`, `ChatCard`, `ChatLink`, `Button`) · history: `HistoryPanel` (240, beside the full panel, inside the same floating panel) with `FolderItem`, `SectionHeader`, `ChatHistoryCard`; `FolderContent`; `HistorySearch` + `SearchChatHistoryCard`; `Modal` + `ConfirmDeleteCard`; create folder `Modal` + `TextField` + `IconPicker` · recommendations: `CooperChip` in `EntityHeader` → `AgentWindow` (`SpeakingControl`, `RecommendationGroup`, `RecommendationItem`, `RecommendationDetail`, `RecommendationImpact`) · behaviour: `CooperChat`, `CooperHistory`, `CooperRecommendations`.
 **Rules:**
 1. Opens in voice mode ("Listening…", decided Nov 26) by "Hey Cooper", Ctrl+. / ⌘. or the avatar; the keyboard icon switches to text ("Ask Cooper"; "Ask a follow-up" in a conversation, rule 8.46, the chat-input exception), the mic back. In voice mode the transcript shows large while the user speaks. A prompt chip sends at once.
 2. "Hey Cooper": the avatar expands into the inline field, a sound plays, the chips hide; Cooper doesn't reply by voice. After ~1.5s of silence the question sends and the floating window opens; after ~6s with nothing said, it collapses back.
@@ -925,7 +925,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Widget builder
 
 **For:** a page of widgets people arrange: add from a catalog, reorder by drag, resize on a 3-column grid, remove. A dashboard (widgets on the page, one grid) or a report (blocks inside sections, one grid per section); same widgets and rules. Editing only while the page is in Draft.
-**Parts:** `AppShell` + `NavBar` + `SideNav` + `PageHeader` + `ContextBar` (optional `Panel`) · page intro with a secondary "Widgets" button · `StatCardsRow` (the metrics block) · `WidgetBoard` (grid engine) of `WidgetFrame`s (the chart card header, rule 10.2: title, hover 6-dot handle, "Edit with Cooper", ⋯ menu) with kit charts inside (`bare`) · drag feedback: ghost (`WidgetFrame state="ghost"`, or `WidgetCard state="drag"` from the drawer), source at 30%, `DropIndicator`, then `DropZone` "+ Drop here to place", `Tooltip` for a blocked drop · resize: `ResizeHandle`, `Tooltip` · `WidgetsDrawer` (`Drawer` + search + `WidgetCard`s with `PreviewWidgetCard`) · `toast` + Undo.
+**Parts:** `AppShell` + `NavBar` + `SideNav` + `EntityHeader` + `ContextBar` (optional `Panel`) · page intro with a secondary "Widgets" button · `StatCardsRow` (the metrics block) · `WidgetBoard` (grid engine) of `WidgetFrame`s (the chart card header, rule 10.2: title, hover 6-dot handle, "Edit with Cooper", ⋯ menu) with kit charts inside (`bare`) · drag feedback: ghost (`WidgetFrame state="ghost"`, or `WidgetCard state="drag"` from the drawer), source at 30%, `DropIndicator`, then `DropZone` "+ Drop here to place", `Tooltip` for a blocked drop · resize: `ResizeHandle`, `Tooltip` · `WidgetsDrawer` (`Drawer` + search + `WidgetCard`s with `PreviewWidgetCard`) · `toast` + Undo.
 **Rules:**
 1. A section is a 3-column grid with a page gap (rule 3.14); widths only 1/3, 1/2, 2/3 or 3/3. A row holds 1–3 widgets, never spans sections, never leaves an empty column (the last widget fills the rest), and its widgets share the tallest height (height is never resized by hand).
 2. Auto widths: 1 → 3/3; 2 → 1/2 + 1/2; 3 → 1/3 each; chart + text → 2/3 + 1/3; chart + chart → 1/2 + 1/2, locked. A row of 2 may be 1/2 + 1/2, 1/3 + 2/3 or 2/3 + 1/3. Manual widths last until the count or order changes or the divider is double-clicked (→ Auto). Width is saved with the edition, the same for everyone.
@@ -940,7 +940,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Collaboration
 
 **For:** the owner of a record invites people, sets access (Editor or Viewer), edits the Cooper brief they receive, reminds people who haven't accepted, and removes people. Entry is always the collaborators indicator in the page header; not a page or a drawer.
-**Parts:** `CollaboratorsButton` (Tertiary S, `users-group`, "joined/invited") next to `CommentButton` · `CollaboratorsPanel` (`Popover` 320 "Collaborators" + `Search` named "Invite by name or role" (placeholder an example name) + `RoleFilter` (`IconButton` Secondary M + a multi-select list with `Checkbox`) + `CollaboratorSection`s of `CollaboratorRow`s: `Avatar` M (awaiting = dashed; online = green dot), name + job role, then one control: `Badge` Owner, `RoleSelect` (Editor / Viewer / Remove), ghost "+", or on awaiting rows the reminder bell / disabled "Notified") · `InviteCollaboratorModal`, `RemoveCollaboratorModal` · `toast` · `CollaboratorCursor`, `LiveCursors` · `useCollaboration`, `CollaboratorsMenu` (drop into `PageHeader` actions).
+**Parts:** `CollaboratorsButton` (Tertiary S, `users-group`, "joined/invited") next to `CommentButton` · `CollaboratorsPanel` (`Popover` 320 "Collaborators" + `Search` named "Invite by name or role" (placeholder an example name) + `RoleFilter` (`IconButton` Secondary M + a multi-select list with `Checkbox`) + `CollaboratorSection`s of `CollaboratorRow`s: `Avatar` M (awaiting = dashed; online = green dot), name + job role, then one control: `Badge` Owner, `RoleSelect` (Editor / Viewer / Remove), ghost "+", or on awaiting rows the reminder bell / disabled "Notified") · `InviteCollaboratorModal`, `RemoveCollaboratorModal` · `toast` · `CollaboratorCursor`, `LiveCursors` · `useCollaboration`, `CollaboratorsMenu` (drop into `EntityHeader` actions).
 **Rules:**
 1. One owner per record, not transferable; the owner grants Editor or Viewer only.
 2. The panel is never empty (the owner is always listed first, "(you)"). Sections: People with access, Awaiting, Suggested by Cooper; empty sections hide.
@@ -973,7 +973,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Approval chain
 
 **For:** the Approve stage of a framework or investment (Input → Shape → Review → Approve). Reviewers see the impact and a readiness evaluation and approve or request revisions; the owner follows each reviewer, nudges late ones, and publishes once all approve or sends back for review.
-**Parts:** `PageHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCardsRow` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `ReadinessStatus`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `ApprovalStatus` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
+**Parts:** `EntityHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCardsRow` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `ReadinessStatus`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `ApprovalStatus` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
 **Rules:**
 1. The readiness panel lists only the gates, checks and metrics that exist for this case.
 2. Approve and Request revisions always go through a confirm modal. Approve: "Approve this framework?" → toast "Framework approved" + Undo, the button becomes **Approved** (disabled), the row turns success; the Approval chain button stays. Request revisions (caret menu, G9 R26: was "Request more information") takes a note → status Needs revision, toast "Revisions requested" (description "Sent back to {author}.") + Undo, button **Revisions requested** (disabled) until the author sends it for approval again; the Approval chain button hides; the row turns rejected, the note becomes its comment and the author sees it in the activity log.

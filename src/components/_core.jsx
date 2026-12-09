@@ -140,7 +140,7 @@ function shortcutAllowed(e) {
 // "/" focuses the global search (G4 convention, decided Nov 25: GitHub, Gmail, YouTube, Linear, Salesforce): never inside a text field or
 // with a modifier held, and off when the user turns single-key shortcuts off (rule 9.18; USER-SETTINGS row 13). The target, first found:
 // an element marked [data-global-search] (the NavBar's search button carries it; a button is clicked, a field focused), the PageTop or
-// ExploreHeader search, then the first visible search field on the page.
+// EntityHeader variant="map" search, then the first visible search field on the page.
 const GLOBAL_SEARCH = ['[data-global-search]', '.ifs-page-top .ifs-smart-search__input', '.ifs-explore-header .ifs-smart-search__input',
   '.ifs-smart-search__input', '.ifs-search__input'];
 function focusGlobalSearch() {

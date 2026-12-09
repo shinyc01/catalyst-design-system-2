@@ -64,7 +64,7 @@ const reviewSections = [
 ];
 
 function ScreenReview({ bp, height }) {
-  const { AppShell, NavBar, SideNav, PageHeader, Indicator, SegmentedControl, StageProgress, CollaboratorsButton, CommentButton, Button,
+  const { AppShell, NavBar, SideNav, EntityHeader, Indicator, SegmentedControl, StageProgress, CollaboratorsButton, CommentButton, Button,
     SplitButton, StatCardsRow, Tabs, InvestmentValueImpact, TableReview, Panel, ReadinessEvaluation, ContextBar, EmptyState } = IFS;
   const toast = useToast();
   const [tab, setTab] = React.useState('impact');
@@ -72,7 +72,7 @@ function ScreenReview({ bp, height }) {
   const [view, setView] = React.useState('overview');
 
   const header = (
-    <PageHeader title="Copy of Q1 2026 Enterprise Strategy Framework" onTitleMenu={() => toast('Framework menu')}
+    <EntityHeader title="Copy of Q1 2026 Enterprise Strategy Framework" onTitleMenu={() => toast('Framework menu')}
       status={<Indicator size="xs" type="orange">Pending approval</Indicator>}
       views={<SegmentedControl size="s" value={view} onChange={setView} options={[
         { value: 'overview', iconLeft: 'overview', ariaLabel: 'Overview' },

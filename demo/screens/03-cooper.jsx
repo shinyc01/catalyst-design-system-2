@@ -28,7 +28,7 @@ const cooperDocs = [
 ];
 
 function ScreenCooper({ bp, height }) {
-  const { AppShell, NavBar, SideNav, PageHeader, CanvasHeader, CanvasBackground, NodeCard, CanvasConnector, ValueMapButton,
+  const { AppShell, NavBar, SideNav, EntityHeader, CanvasColumns, CanvasBackground, NodeCard, CanvasConnector, ValueMapButton,
     Indicator, SegmentedControl, CooperChip, ContextBar, DocumentsContext, useDocuments,
     ChatFullPanel, ChatCompactPanel, UserMessage, CooperMessage } = IFS;
   const toast = useToast();
@@ -75,14 +75,14 @@ function ScreenCooper({ bp, height }) {
           onSearch={() => toast('Search')} onSettings={() => toast('Settings')} onNotifications={() => toast('Notifications')} />}
         sideNav={<SideNav title="Value" items={cooperValueNav} defaultValue="active" defaultCollapsed onSelect={goValueNav} />}
         header={<>
-          <PageHeader title="Q1 2026 Strategy Framework" onTitleMenu={() => toast('Framework menu')}
+          <EntityHeader title="Q1 2026 Strategy Framework" onTitleMenu={() => toast('Framework menu')}
             status={<Indicator type="green" size="xs">Active</Indicator>}
             views={<SegmentedControl size="s" defaultValue="overview" onChange={v => v === 'overview' && goScreen('dashboard')} options={[
               { value: 'overview', iconLeft: 'overview', ariaLabel: 'Overview' },
               { value: 'node-map', iconLeft: 'node-map', ariaLabel: 'Node map' },
               { value: 'capital-flow', iconLeft: 'capital-flow', ariaLabel: 'Capital flow' }]} />}
             actions={<CooperChip selected={recSel} onClick={() => { setRecSel(s => !s); toast('4 Recommendations'); }}>4 Recommendations</CooperChip>} />
-          <CanvasHeader columns={cooperColumns} />
+          <CanvasColumns columns={cooperColumns} />
         </>}
         bottom={<ContextBar left={<DocumentsContext controller={docs} />} showPrompts={false} prompts={[]}
           onCooper={() => setChat(c => (c === 'closed' ? 'full' : 'closed'))} />}>

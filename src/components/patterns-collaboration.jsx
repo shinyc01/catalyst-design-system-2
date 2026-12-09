@@ -406,7 +406,7 @@ function OutsideClose({ onClose, children }) {
 }
 
 // ───────────────────────────── CollaboratorsMenu ─────────────────────────────
-// Pattern component: the drop-in for PageHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
+// Pattern component: the drop-in for EntityHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
 // modals + the push toast, all wired to one useCollaboration controller.
 // Props: controller, defaultOpen, open / onOpenChange.
 function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenChange }) {

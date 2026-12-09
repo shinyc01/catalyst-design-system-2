@@ -1,7 +1,8 @@
 import React from 'react';
 import { IFS } from './registry.js';
 // Patterns › Nav bar (Patterns file KmmVU2D0kqWr0dC1xXNzWw, page 243:66369, section "nav bar" 244:119940).
-// 1. IFS DS components the kit lacked: explore-header (ExploreHeader), home-row-card-organism (HomeRowCard).
+// 1. IFS DS components the kit lacked: home-row-card-organism (HomeRowCard); explore-header is EntityHeader variant="map" since 2.0.12
+//    (ExploreHeader stays a deprecated alias).
 // 2. SideNavTree: deprecated (2.0.12, A8): the Plan L2 sidebar is IFS.SideNav icons size="s" (rows = IFS.Tree).
 
 const cx = (...a) => a.filter(Boolean).join(' ');
@@ -16,32 +17,11 @@ function useNbValue(value, defaultValue, onChange) {
 }
 
 
-// Figma: explore-header (key ae9026ad…; Patterns copy 12:175111) — the bar under the nav bar on the Explore map; its height follows the tallest part + 4 top and bottom, so 36 / 32 / 32.
-// Left (Figma "Content right slot"): smart-search-organism (248 wide, small control height --size-control-s, "Search") + icon-button-filter (round, same height).
-// Right ("container-left"): collaborators button (Button Tertiary S, users-group, "3/5") + icon-button-comment.
-// Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot),
-// collaborators (label, default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra left content),
-// actions (node: replaces the right side).
-function ExploreHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5', onCollaborators, onComments, hasNewComments,
-  children, actions, className, ...rest }) {
-  return (
-    <div className={cx('ifs-explore-header', className)} {...rest}>
-      <div className="ifs-explore-header__bar">
-      <div className="ifs-explore-header__search">
-        <IFS.SmartSearch width={248} size="s" placeholder="Search" keyshortcut="/" {...search} />
-        <IFS.FilterButton shape="round" hasNew={filtersApplied} onClick={onFilter} />
-      </div>
-      {children != null && <div className="ifs-explore-header__left">{children}</div>}
-      <div className="ifs-explore-header__right">
-        {actions || <>
-          {collaborators != null && <IFS.Button type="tertiary" size="s" iconLeft="users-group" onClick={onCollaborators}
-            aria-label={`Collaborators ${collaborators}`}>{collaborators}</IFS.Button>}
-          <IFS.CommentButton hasNew={hasNewComments} onClick={onComments} />
-        </>}
-      </div>
-      </div>
-    </div>
-  );
+// ExploreHeader: deprecated until 3.0 (B1, owner Dec 9; warns once): it is EntityHeader variant="map" (navigation.jsx), same props.
+let exploreHeaderWarned = false;
+function ExploreHeader(props) {
+  if (!exploreHeaderWarned && typeof console !== 'undefined') { exploreHeaderWarned = true; console.warn('[IFS] ExploreHeader is deprecated (2.0.12, until 3.0): use <IFS.EntityHeader variant="map" /> (same props).'); }
+  return <IFS.EntityHeader variant="map" {...props} />;
 }
 
 // Figma: home-row-card-organism (key c497ce96…; Patterns copy 244:117301). One ranked item on the Command (home) list.

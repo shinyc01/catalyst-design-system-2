@@ -1,8 +1,8 @@
 /* Patterns › Nav bar (Patterns page 243:66369): explore-header,
    home-row-card-organism (the Plan tree sidebar is IFS.SideNav + IFS.Tree since 2.0.12). */
 
-/* ---------- ExploreHeader: explore-header (12:175111) ---------- */
-.ifs-explore-header{box-sizing:border-box;width:100%;padding:var(--space-100) var(--layout-page-margin) /* same format as the thin PageHeader: tallest part + 4 top and bottom, sides on the page margin (Nov 19, was a fixed 40) */;container-type:inline-size;
+/* ---------- EntityHeader variant="map" (was ExploreHeader): explore-header (12:175111) ---------- */
+.ifs-explore-header{box-sizing:border-box;width:100%;padding:var(--space-100) var(--layout-page-margin) /* same format as the EntityHeader: tallest part + 4 top and bottom, sides on the page margin (Nov 19, was a fixed 40) */;container-type:inline-size;
   background:var(--color-surface-overlay);box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft);
   backdrop-filter:blur(var(--blur-10));-webkit-backdrop-filter:blur(var(--blur-10))}
 /* A11Y L8 (Nov 26): the bar's blur makes it a stacking context, so while focus is inside it (the suggestions list open) it rises to the

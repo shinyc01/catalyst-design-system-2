@@ -1203,7 +1203,7 @@
     "Explore"
    ],
    "variants": [
-    "Type=Default, State=0 \u2192 max (100%)"
+    "Type=Default, State=0 → max (100%)"
    ],
    "inside": [
     "lasso",
@@ -1488,7 +1488,7 @@
    "variants": [],
    "inside": []
   },
-  "CanvasHeader": {
+  "CanvasColumns": {
    "usual": [],
    "figma": [
     "canvas-header"
@@ -1550,7 +1550,7 @@
     "Default"
    ]
   },
-  "PageHeader": {
+  "EntityHeader": {
    "usual": [
     "status progress bar 67%"
    ],
@@ -1718,7 +1718,7 @@
     "user cooper 100%"
    ],
    "figma": [
-    "Cursor-\u0441ollaboration"
+    "Cursor-сollaboration"
    ],
    "placed": 59,
    "nested": 4,

@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { ExploreHeader, HomeRowCard, SideNav, Tree } = IFS;
+  const { EntityHeader, HomeRowCard, SideNav, Tree } = IFS;
   const { useState } = React;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : null}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const USER = { initials: 'JP', name: 'J. Parker' };
@@ -26,10 +26,10 @@ export default IFS_GALLERY;
     );
   } });
 
-  IFS_GALLERY.push({ name: 'ExploreHeader', figma: 'explore-header [patterns] (12:175111)', render: () => (
+  IFS_GALLERY.push({ name: 'EntityHeader: map variant', figma: 'explore-header [patterns] (12:175111); was ExploreHeader', render: () => (
     <IFS.Stack gap="400" style={{ width: 1100 }}>
-      <Row label="Default"><div style={{ flex: 1 }}><ExploreHeader search={{ suggestions: ['Where are the oldest feeders?', 'Show substations over capacity'] }} onCollaborators={() => toast('Collaborators')} onComments={() => toast('Comments')} /></div></Row>
-      <Row label="Filters applied, new comments"><div style={{ flex: 1 }}><ExploreHeader filtersApplied hasNewComments collaborators="5/5" /></div></Row>
+      <Row label="Default"><div style={{ flex: 1 }}><EntityHeader variant="map" search={{ suggestions: ['Where are the oldest feeders?', 'Show substations over capacity'] }} onCollaborators={() => toast('Collaborators')} onComments={() => toast('Comments')} /></div></Row>
+      <Row label="Filters applied, new comments"><div style={{ flex: 1 }}><EntityHeader variant="map" filtersApplied hasNewComments collaborators="5/5" /></div></Row>
     </IFS.Stack>
   ) });
 

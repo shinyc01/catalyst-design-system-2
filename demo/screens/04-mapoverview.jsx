@@ -83,7 +83,7 @@ function MapovTree() {
 }
 
 function ScreenMapoverview({ bp, height }) {
-  const { AppShell, NavBar, SideNav, PageHeader, CanvasHeader, CanvasBackground, ValueMapButton, Indicator, SegmentedControl,
+  const { AppShell, NavBar, SideNav, EntityHeader, CanvasColumns, CanvasBackground, ValueMapButton, Indicator, SegmentedControl,
     StageProgress, Button, CollaboratorsButton, CommentButton, ContextBar, DocumentsContext, useDocuments, TraceReport, useIssueReport } = IFS;
   const toast = useToast();
   const wide = bp >= 2560;
@@ -104,7 +104,7 @@ function ScreenMapoverview({ bp, height }) {
           onSearch={() => toast('Search')} onSettings={() => toast('Settings')} onNotifications={() => toast('Notifications')} />}
         sideNav={<SideNav title="Value" items={mapovValueNav} defaultValue="active" defaultCollapsed onSelect={goValueNav} />}
         header={<>
-          <PageHeader title="Copy of Q2 2026 Strategy Framework" onTitleMenu={() => toast('Framework menu')}
+          <EntityHeader title="Copy of Q2 2026 Strategy Framework" onTitleMenu={() => toast('Framework menu')}
             status={<Indicator type="gray" size="xs">Draft</Indicator>}
             views={<SegmentedControl size="s" defaultValue="overview" onChange={v => v !== 'overview' && toast(`${{ 'node-map': 'Node map', 'capital-flow': 'Capital flow' }[v]} view`)} options={[
               { value: 'overview', iconLeft: 'overview', ariaLabel: 'Overview' },
@@ -116,7 +116,7 @@ function ScreenMapoverview({ bp, height }) {
               <CommentButton onClick={() => toast('Comments')} />
             </>}
             primaryAction={<Button type="primary" size="s" onClick={() => goScreen('review')}>Review</Button>} />
-          <CanvasHeader columns={mapovColumns} />
+          <CanvasColumns columns={mapovColumns} />
         </>}
         bottom={<ContextBar left={<DocumentsContext controller={docs} />}
           prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} onPrompt={p => toast(p)} onCooper={() => toast('Cooper')} />}>
