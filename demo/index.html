@@ -1234,6 +1234,11 @@ const bpOf = w => (w >= 2560 ? 2560 : w >= 1920 ? 1920 : 1440);
 // Display settings (user setting): density applies live; Cancel restores the previous choice.
 function initialDensity() { const m = location.hash.match(/~(spacious|compact|comfortable)/); return m ? m[1] : IFS.getDensity(); }
 IFS.setDensity(initialDensity());
+// Theme (user setting): Dark (default) or Light; applies live, kept for next visit; ?theme=light or ~light in the address also works.
+function initialTheme() { const q = (location.search + location.hash).match(/[?&~]theme=(dark|light)|~(dark|light)/); const t = q && (q[1] || q[2]); if (t) return t; try { return localStorage.getItem('catalyst-demo-theme') || 'dark'; } catch (e) { return 'dark'; } }
+function applyTheme(t) { IFS.setTheme(t); try { localStorage.setItem('catalyst-demo-theme', t); } catch (e) {} }
+IFS.setTheme(initialTheme());
+const currentTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 function openSettings() { window.__openSettings && window.__openSettings(); }
 const DENSITY_OPTIONS = [
   { value: 'spacious', label: 'Spacious', help: 'Largest text (16 px) and the most space. Easiest to read.' },
@@ -1245,11 +1250,21 @@ function DisplaySettings({ open, onClose }) {
   const [start, setStart] = React.useState(IFS.getDensity());
   const [d, setD] = React.useState(IFS.getDensity());
   React.useEffect(() => { if (open) { const cur = IFS.getDensity(); setStart(cur); setD(cur); } }, [open]);
+  const [startTheme, setStartTheme] = React.useState(currentTheme());
+  const [t, setT] = React.useState(currentTheme());
+  React.useEffect(() => { if (open) { const cur = currentTheme(); setStartTheme(cur); setT(cur); } }, [open]);
   const pick = v => { setD(v); IFS.setDensity(v); };
-  const cancel = () => { IFS.setDensity(start); onClose(); };
+  const pickTheme = v => { setT(v); IFS.setTheme(v); };
+  const cancel = () => { IFS.setDensity(start); IFS.setTheme(startTheme); onClose(); };
+  const save = () => { applyTheme(t); onClose(); };
   return <Modal open={open} onOpenChange={o => { if (!o) cancel(); }} title="Display settings" size="s"
-    secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: onClose }}>
+    secondaryAction={{ label: 'Cancel', onClick: cancel }} primaryAction={{ label: 'Save', onClick: save }}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-stack)' }}>
+      <div>
+        <div className="t-heading-h4-semibold">Theme</div>
+        <p className="t-body-m-regular density-help">Dark or Light. Only you see this setting.</p>
+      </div>
+      <RadioGroup label="Theme" value={t} onChange={pickTheme} options={[{ value: 'dark', label: 'Dark (default)' }, { value: 'light', label: 'Light' }]} />
       <div>
         <div className="t-heading-h4-semibold">Density</div>
         <p className="t-body-m-regular density-help">Changes text size and spacing across Catalyst. Only you see this setting.</p>
