@@ -32,7 +32,7 @@ const EMPTY_CAUSES = {
   'first-run':          { icon: 'system-plus', tone: 'neutral', action: { icon: 'system-plus' } },
   'empty-container':    { icon: 'node', tone: 'neutral', action: { icon: 'system-pencil-plus' } },
   'all-done':           { icon: 'status-success-filled', tone: 'success' },
-  'error':              { icon: 'status-warning-filled', tone: 'warning', action: { icon: 'arrow-refresh', label: 'Try again' } },
+  'error':              { icon: 'status-warning-triangle-filled', tone: 'warning', action: { icon: 'arrow-refresh', label: 'Try again' } },
   'no-access':          { icon: 'lock', tone: 'neutral', action: { label: 'Request access' } },
   'no-results-similar': { icon: null },
   'no-results':         { icon: null, action: { type: 'secondary', label: 'Clear filters' } },

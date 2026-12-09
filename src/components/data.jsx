@@ -46,7 +46,7 @@ function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, i
 }
 
 // Figma: status-risk-atom (260:18430) — internal; used as the avatar status.
-const RISK_ATOM_ICON = { check: 'status-success-filled', warning: 'status-warning-filled', error: 'status-error-filled' };
+const RISK_ATOM_ICON = { check: 'status-success-filled', warning: 'status-warning-triangle-filled', error: 'status-error-filled' };
 function RiskAtom({ type = 'check', className }) {
   return (
     <span className={IFS.cx('ifs-risk-atom', `ifs-risk-atom--${type}`, className)} aria-hidden="true">
@@ -89,7 +89,7 @@ function Avatar({ initials, name, type = 'black', src, size = 'm', status, state
 // unused, and its purple icon didn't match the blue info text), state hover|focus (forced, gallery) , disabled, loading,
 // children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk), onClick → button.
 const RISK = {
-  success: ['status-success-filled', 'Auto-resolved'], warning: ['status-warning-filled', 'Moderate risk'],
+  success: ['status-success-filled', 'Auto-resolved'], warning: ['status-warning-triangle-filled', 'Moderate risk'],
   error: ['status-error-filled', 'Critical risk'],
 };
 function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, className, ...rest }) {
@@ -131,7 +131,7 @@ function ReadinessStatus({ type = 'done', children, end: endIn, right, indicator
   const end = endIn !== undefined ? endIn : right; // deprecated alias (2.0.7 → 3.0)
   type = { success: 'done', danger: 'error' }[type] || type; // C1 status words
   const t = dataKey(type);
-  const icon = t === 'done' ? 'status-success-filled' : t === 'warning' ? 'status-warning-filled' : t === 'error' ? 'status-error-filled' : null;
+  const icon = t === 'done' ? 'status-success-filled' : t === 'warning' ? 'status-warning-triangle-filled' : t === 'error' ? 'status-error-filled' : null;
   const loading = t === 'loading';
   return (
     <div className={IFS.cx('ifs-readiness', `ifs-readiness--${t}`, className)} {...rest}>
@@ -495,6 +495,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
 }
 
 // Figma: notification-card (9943:5373)
+// The tray card (A17, owner Dec 9): the snackbar notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
 // Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).
 // Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label "Critical").
 // actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once
