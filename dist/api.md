@@ -954,8 +954,11 @@ meta = short read-only info at the end of the title row (a count, a date, time l
 iconButton = { icon, label, onClick } (show-icon-button), top / bottom = slot nodes (with no title/description/avatar/control/icons
 the title block is skipped, so a slots-only card holds just its slots),
 tertiaryAction / primaryAction = Button props incl. children (show-buttons, show-tertiary-button, show-primary-button),
-selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button.
-`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, className, ...rest })`
+selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button,
+href → the card opens that page. 5-C (owner Dec 9): with onClick / href and buttons, slots or a control (or any href), the card uses the
+stretched-target pattern (as NodeCard, FileCard, NotificationCard): one real button / link on the title stretched over the card, the other
+buttons beside it as their own tab stops; no button inside a button. No visual change.
+`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, className, ...rest })`
 
 ### Table
 **Tier:** Component

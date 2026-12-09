@@ -990,6 +990,12 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <ContentCard style={{ width: 332 }} top={<span className="t-body-m-regular" style={{ color: 'var(--color-text-soft)' }}>Top slot only</span>}
         bottom={<IFS.ProgressBar value={60} label="Progress" />} />
     </Row>
+    <Row label="clickable with buttons (5-C): the title is one real link stretched over the card; the buttons are their own tab stops" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 332 }} href="#investment" title="Northgate substation upgrade" description="Open the investment"
+        tertiaryAction={{ children: 'Compare' }} primaryAction={{ children: 'Approve' }} />
+      <ContentCard style={{ width: 332 }} onClick={() => {}} title="Grid reliability review" description="Opens the review"
+        iconButton={{ icon: 'system-dots-horizont', label: 'More actions' }} />
+    </Row>
     <CardDemo />
   </> });
 ```
