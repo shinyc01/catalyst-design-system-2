@@ -1,5 +1,3 @@
-Frame
-Gantt
 arrow-back-up
 arrow-bar-left
 arrow-bar-right
@@ -26,22 +24,23 @@ arrow-sort
 arrow-trend-down
 arrow-trend-up
 arrow-up
+arrow-up-left
 arrow-window-maximize
 arrow-window-minimize
-asset type-breaker
-asset type-cable
-asset type-inverter
-asset type-pole
-asset type-reactor
-asset type-solar farm
-asset type-substation
-asset type-switcher
-asset type-tower
-asset type-transformer
-asset type-wind turbine
 asset-group
 asset-segment
 asset-structure
+asset-type-breaker
+asset-type-cable
+asset-type-inverter
+asset-type-pole
+asset-type-reactor
+asset-type-solar-farm
+asset-type-substation
+asset-type-switcher
+asset-type-tower
+asset-type-transformer
+asset-type-wind-turbine
 bookmark
 bookmark-filled
 calendar-settings
@@ -111,10 +110,10 @@ exit-arrow-back
 eye-closed
 eye-opened
 flag
-flag-2
+flag-filled
 formula
+gantt
 git-branch
-icon-arrow-down-left
 isolate-path
 layout
 layout-gallery
@@ -122,7 +121,7 @@ layout-list
 layout-sidebar-right
 list
 lock
-log out
+log-out
 map
 map-base-background
 map-compass
@@ -132,13 +131,13 @@ map-location
 map-opacity
 map-pin
 map-risk-cyclone
-map-risk-earhquake
+map-risk-earthquake
 map-risk-flood
 map-risk-heat
 map-risk-storm
 map-risk-wildfire
 map-settings-tool
-map-tool-bar-buzier-curve
+map-tool-bar-bezier-curve
 map-tool-bar-cursor
 map-tool-bar-hand-cursor
 map-tool-bar-lasso
@@ -158,6 +157,7 @@ overview
 phone
 player-pause-fiiled
 player-pause-filled
+player-play-filled
 player-stop-filled
 replace-user
 save
@@ -165,16 +165,18 @@ schedule-rectangular
 select-active-filled
 select-empty-filled
 shape
-status-archieved-filled
+status-archived-filled
+status-close-filled
 status-error-filled
 status-evaluated-filled
 status-info-filled
+status-neutral-filled
 status-success-filled
 status-warning-filled
 status-warning-triangle-filled
-sustem-bolt-off
 system-access-point
 system-bolt
+system-bolt-off
 system-book
 system-brain
 system-briefcase
@@ -208,7 +210,6 @@ system-library
 system-link
 system-loader
 system-mail-message
-system-mail-user
 system-minus
 system-notification
 system-paste

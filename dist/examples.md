@@ -2451,7 +2451,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'MapPinPole', figma: 'map-pin-pole "Pole" (b548a660) [patterns] (12:107120)', render: () => <IFS.Stack gap="100" style={mapBg}>
     {['default', 'selected'].map(s => (
       <Row key={s} label={`state=${s}`} style={{ gap: 'var(--space-800)', alignItems: 'flex-end' }}>
-        <MapPinPole state={s} symbol="pin" pinIcon="asset type-substation" />
+        <MapPinPole state={s} symbol="pin" pinIcon="asset-type-substation" />
         <MapPinPole state={s} symbol="defect" defect={{ type: 'cyclone', state: 'confirmed' }} />
         <MapPinPole state={s} symbol="dot" />
         <MapPinPole state={s} symbol="hierarchy-pin" hierarchy="group" />
@@ -2544,8 +2544,8 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         {[[155, 159, 169], [275, 187, 180], [336, 143, -63]].map(([x, y, r], i) => at(x, y, <MapPinFlow type="error" rotate={r} />, `f${i}`))}
         {[[129, 145, 6], [354, 175, 1], [299, 179, 2], [246, 178, 3], [180, 161, 5]].map(([x, y, n]) => at(x, y, <MapPinPole pin={false} number={n} />, `p${n}`))}
         {at(224, 174, <MapPinPole pin={false} number={4} defaultSelected />, 'p4')}
-        {at(306, 85, <MapPinPole number="Demeter SS" pinIcon="asset type-substation" />, 'dem')}
-        {at(74, 110, <MapPinPole number="Recloser R-1" pinIcon="asset type-switcher" />, 'rec')}
+        {at(306, 85, <MapPinPole number="Demeter SS" pinIcon="asset-type-substation" />, 'dem')}
+        {at(74, 110, <MapPinPole number="Recloser R-1" pinIcon="asset-type-switcher" />, 'rec')}
         {at(62, 8, <MapPinPole symbol="defect" number="Ridgeview Village" defect={{ type: 'cyclone', state: 'confirmed' }} />, 'rv')}
         <div style={{ position: 'absolute', left: 326, top: 184, transform: `scale(${S})`, transformOrigin: '0 0' }}><IFS.Badge color="red" size="s">88%</IFS.Badge></div>
         <div style={{ position: 'absolute', right: 8, top: 8 }}><IFS.IconButton type="tertiary" size="s" icon="map" label="Open map" /></div>

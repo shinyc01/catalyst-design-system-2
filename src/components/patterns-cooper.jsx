@@ -633,7 +633,7 @@ function AgentWindow({ view, defaultView = 'expanded', onViewChange, speaking, d
         <span className="ifs-agent__mid"><SpeakingControl speaking={speaking} defaultSpeaking={defaultSpeaking} onSpeakingChange={onSpeakingChange} /></span>
         <span className="ifs-agent__tools">
           {onAsk && <IFS.Button type="secondary" onClick={onAsk}>Ask</IFS.Button>}
-          <Btn icon={collapsed ? 'arrow-diagonal-expand' : 'arrow-diagonal-minimize-collapse'} label={collapsed ? 'Expand' : 'Collapse'} size="s" onClick={() => setV(collapsed ? 'expanded' : 'collapsed')} />
+          <Btn icon={collapsed ? 'arrow-diagonal-expand' : 'arrow-diagonal-collapse' /* IC-4: Figma's icon (was the kit-only arrow-diagonal-minimize-collapse) */} label={collapsed ? 'Expand' : 'Collapse'} size="s" onClick={() => setV(collapsed ? 'expanded' : 'collapsed')} />
           {onClose && <Btn icon="system-close" label="Close" size="s" onClick={onClose} />}
         </span>
       </div>

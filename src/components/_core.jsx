@@ -12,7 +12,7 @@ const cx = (...a) => a.filter(Boolean).join(' ');
 // Never listed: check marks, media, clocks, trend up/down, logos, up/down carets.
 const MIRRORED_ICONS = new Set(['arrow-left', 'arrow-right', 'arrow-chevron-left', 'arrow-chevron-right',
   'arrow-caret-left-filled', 'arrow-caret-right-filled', 'arrow-bar-left', 'arrow-bar-right', 'arrow-back-up',
-  'corner-down-left-arrow', 'corner-down-right-arrow', 'icon-arrow-down-left', 'exit-arrow-back', 'log out', 'layout-sidebar-right']);
+  'corner-down-left-arrow', 'corner-down-right-arrow', 'arrow-up-left', 'exit-arrow-back', 'log-out', 'layout-sidebar-right']);
 
 // Status colours drawn into the icon artwork (status-*-filled) get a class, so the fill reads a colour role
 // (_core.css) and a theme can remap it (C3); the hex in the artwork stays as the fallback.
@@ -52,8 +52,20 @@ function Loader({ size, className, style, title }) {
   );
 }
 
-function Icon({ name, size = 16, variant, className, style, title }) {
+// IC-U1 (Figma refresh Dec 9, built Dec 10): icon names follow Figma's fixed names; the old kit names keep working until 3.0 (each warns
+// once). player-play-filled is Figma's name for the triangle the kit called player-pause-filled; player-pause-filled keeps that art until
+// 3.0 (in Figma it is the two bars, today's player-pause-fiiled), so its meaning doesn't change in a 2.x release.
+const ICON_ALIASES = { 'sustem-bolt-off': 'system-bolt-off', 'map-risk-earhquake': 'map-risk-earthquake', 'map-tool-bar-buzier-curve': 'map-tool-bar-bezier-curve',
+  'status-archieved-filled': 'status-archived-filled', 'log out': 'log-out', Gantt: 'gantt', 'icon-arrow-down-left': 'arrow-up-left', Frame: 'status-close-filled',
+  'flag-2': 'flag-filled', 'asset type-breaker': 'asset-type-breaker', 'asset type-cable': 'asset-type-cable', 'asset type-inverter': 'asset-type-inverter',
+  'asset type-pole': 'asset-type-pole', 'asset type-reactor': 'asset-type-reactor', 'asset type-solar farm': 'asset-type-solar-farm',
+  'asset type-substation': 'asset-type-substation', 'asset type-switcher': 'asset-type-switcher', 'asset type-tower': 'asset-type-tower',
+  'asset type-transformer': 'asset-type-transformer', 'asset type-wind turbine': 'asset-type-wind-turbine' };
+const iconAliasWarned = {};
+function Icon({ name: asked, size = 16, variant, className, style, title }) {
   const uid = React.useMemo(() => `i${++iconUid}`, []);
+  const name = ICON_ALIASES[asked] && !(window.IFS_ICONS || {})[asked] ? ICON_ALIASES[asked] : asked;
+  if (name !== asked && !iconAliasWarned[asked] && typeof console !== 'undefined') { iconAliasWarned[asked] = true; console.warn(`[IFS] Icon "${asked}" is renamed "${name}" (Figma name, 2.0.12); the old name works until 3.0.`); }
   if (name === 'system-loader') return <Loader size={size} className={className} style={style} title={title} />;
   const set = (window.IFS_ICONS || {})[name];
   if (!set) {

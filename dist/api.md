@@ -89,10 +89,10 @@ Examples (read before using any component below — shows the data shapes props 
 ### Icon
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Icon artwork exported from Figma reuses fixed ids (clipPath, gradients, masks: e.g. the old cooper-evidence-icon clip0_4131_18650), so a second
-instance on the page would point at the first one's defs (and draw nothing once that one is hidden or gone). Each rendered instance gets
-its own suffix on every id and on the references to it (url(#…), href="#…").
-`function Icon({ name, size = 16, variant, className, style, title })`
+IC-U1 (Figma refresh Dec 9, built Dec 10): icon names follow Figma's fixed names; the old kit names keep working until 3.0 (each warns
+once). player-play-filled is Figma's name for the triangle the kit called player-pause-filled; player-pause-filled keeps that art until
+3.0 (in Figma it is the two bars, today's player-pause-fiiled), so its meaning doesn't change in a 2.x release.
+`function Icon({ name: asked, size = 16, variant, className, style, title })`
 
 ### remOf
 **Tier:** Component
@@ -2266,7 +2266,7 @@ pin (Figma bool "Pin": false hides the symbol — numbered poles along a route),
 pinIcon (symbol=pin: the white asset icon; Figma Pin types Dum/Village/Station/… are drawn art, pass the nearest asset icon),
 pinStatus neutral|error|warning|evaluated, hierarchy group|segment|structure (symbol=hierarchy-pin: asset-<type> icon),
 defect = MapPinDefect props (symbol=defect), state default|selected (forced, gallery), label (accessible name).
-`function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = true, selected, defaultSelected = false, onSelectedChange, pinIcon = 'asset type-substation', pinStatus = 'neutral', hierarchy = 'group', defect, state, label, className, onClick, ...rest })`
+`function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = true, selected, defaultSelected = false, onSelectedChange, pinIcon = 'asset-type-substation', pinStatus = 'neutral', hierarchy = 'group', defect, state, label, className, onClick, ...rest })`
 
 ### BarChartItem
 **Tier:** Component

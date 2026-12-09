@@ -72,7 +72,7 @@ function MapPinFlow({ type = 'default', rotate = 0, label = 'Flow direction', cl
 // pinStatus neutral|error|warning|evaluated, hierarchy group|segment|structure (symbol=hierarchy-pin: asset-<type> icon),
 // defect = MapPinDefect props (symbol=defect), state default|selected (forced, gallery), label (accessible name).
 function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = true, selected, defaultSelected = false, onSelectedChange,
-  pinIcon = 'asset type-substation', pinStatus = 'neutral', hierarchy = 'group', defect, state, label, className, onClick, ...rest }) {
+  pinIcon = 'asset-type-substation', pinStatus = 'neutral', hierarchy = 'group', defect, state, label, className, onClick, ...rest }) {
   const [sel, setSel] = useCtl(selected, defaultSelected, onSelectedChange);
   const isSel = state ? state === 'selected' : sel;
   let sym = null;

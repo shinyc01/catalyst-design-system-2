@@ -120,8 +120,8 @@ export default IFS_GALLERY;
         {[[196, 205, 169], [344, 241, 180], [424, 185, -63]].map(([x, y, r], i) => at(x, y, <MapPinFlow type="error" rotate={r} />, `f${i}`))}
         {[[162, 186, 6], [444, 224, 1], [376, 230, 2], [308, 228, 3], [226, 206, 5]].map(([x, y, n]) => at(x, y, <MapPinPole pin={false} number={n} />, `p${n}`))}
         {at(282, 222, <MapPinPole pin={false} number={4} />, 'p4')}
-        {at(386, 108, <MapPinPole number="Demeter SS" pinIcon="asset type-substation" />, 'dem')}
-        {at(92, 140, <MapPinPole number="Recloser R-1" pinIcon="asset type-switcher" />, 'rec')}
+        {at(386, 108, <MapPinPole number="Demeter SS" pinIcon="asset-type-substation" />, 'dem')}
+        {at(92, 140, <MapPinPole number="Recloser R-1" pinIcon="asset-type-switcher" />, 'rec')}
         {at(70, 10, <MapPinPole symbol="defect" number="Ridgeview Village" defect={{ type: 'cyclone', state: 'confirmed' }} />, 'rv')}
         <div style={{ position: 'absolute', insetInlineEnd: 8, top: 8 }}><IFS.IconButton type="tertiary" size="s" icon="map" label="Open map" /></div>
       </div>

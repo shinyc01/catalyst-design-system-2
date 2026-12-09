@@ -94,7 +94,7 @@ function ScreenExplore({ bp, height }) {
               <CanvasConnector key={'l' + p.id} from={{ x: shown[i].x, y: shown[i].y }} to={{ x: p.x, y: p.y }} />)}
             {shown.map(p => (
               <div key={p.id} style={{ position: 'absolute', left: p.x, top: p.y, transform: 'translate(-50%, -100%)' }}>
-                <MapPin status={p.risk} icon="asset type-transformer" label={`${p.name}, ${exploreRiskLabel[p.risk]}`}
+                <MapPin status={p.risk} icon="asset-type-transformer" label={`${p.name}, ${exploreRiskLabel[p.risk]}`}
                   selected={picked === p.id} dimmed={picked != null && picked !== p.id} onSelectedChange={on => pick(on ? p.id : null)} />
               </div>
             ))}
@@ -103,7 +103,7 @@ function ScreenExplore({ bp, height }) {
             <FilterPanel inline kind="simple" title="Risk" options={['danger', 'warning', 'neutral'].map(v => ({ value: v, label: exploreRiskLabel[v] }))}
               value={risk} onChange={setRisk} onClearAll={() => setRisk([])} resultCount={shown.length} />
           </div>}
-          <FloatingBar open={!!pin && !drawer} category="Asset" categoryIcon="asset type-transformer" item={pin ? pin.name.replace('Alpine Meadows ', '') : ''}
+          <FloatingBar open={!!pin && !drawer} category="Asset" categoryIcon="asset-type-transformer" item={pin ? pin.name.replace('Alpine Meadows ', '') : ''}
             badge={pin && <Indicator size="xs" type={exploreRiskIndicator[pin.risk]}>{exploreRiskLabel[pin.risk]}</Indicator>}
             secondaryAction={{ label: 'View details', onClick: () => setDrawer(true) }}
             primaryAction={{ label: 'Create idea', onClick: () => goScreen('filtering') }}

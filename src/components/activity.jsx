@@ -91,7 +91,7 @@ function Timeline({ items, connector = 'solid', children, className, ...rest }) 
 // Legacy reference: approval-chain-timeline (1440:6174). Built on the timeline base: each step is a TimelineItem
 // (marker M holds the status-readiness-atom icon 1440:6243) whose Content slot holds the approver card.
 
-const APPROVAL_ICON = { success: 'status-success-filled', rejected: 'Frame', awaiting: 'clock-filled' };
+const APPROVAL_ICON = { success: 'status-success-filled', rejected: 'status-close-filled', awaiting: 'clock-filled' };
 function ApprovalStatusIcon({ state }) {
   if (state === 'empty') return <span className="ifs-approval__empty" aria-label="Not started" role="img" />;
   const s = state === 'disabled' || state === 'setting' ? 'success' : state;

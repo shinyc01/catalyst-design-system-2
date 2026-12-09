@@ -31,7 +31,7 @@
 /* ================= ApprovalChain (approval-chain-timeline 1440:6174 on the base) ================= */
 /* status-readiness-atom (1440:6243): 32 circle, 20px status icon */
 .ifs-approval__status{display:flex;align-items:center;justify-content:center;width:var(--size-20);height:var(--size-20)}
-/* clock-filled / "Frame" export with black+white fills; the atom recolours them: */
+/* clock-filled / status-close-filled (was "Frame") export with black+white fills; the atom recolours them: */
 .ifs-approval__status--awaiting path[fill="black"]{fill:var(--color-icon-warning)}
 .ifs-approval__status--awaiting path[fill="white"]{fill:var(--color-icon-inverse)}
 .ifs-approval__status--rejected path[fill="black"]{fill:var(--color-icon-danger)}
