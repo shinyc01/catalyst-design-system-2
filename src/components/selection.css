@@ -222,16 +222,19 @@
 
 /* ---------- Calendar (date-picker-molecule 3406:9510, date-atom 1440:5201) ---------- */
 .ifs-calendar{
-  display:inline-flex;flex-direction:column;gap:var(--space-200);box-sizing:border-box;width:17.75rem;padding:var(--space-inset);
+  display:inline-flex;flex-direction:column;gap:var(--space-200);box-sizing:border-box;width:calc(7 * var(--size-32) + 6 * var(--space-150) + 2 * var(--space-inset)) /* the day grid plus the inset at every density (was 17.75rem, the compact size: at comfortable the grid ran 8 into the end padding) */;padding:var(--space-inset);
   border-radius:var(--radius-control);background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass */;box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft);
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass));
 }
 .ifs-calendar__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);height:calc(var(--size-control-s) + var(--space-100))}
 .ifs-calendar__title{display:contents} /* owner Dec 8 (calendar header research): the title is the kit ghost Button S, no caret (Fluent 2 / SAP / Ant pattern) */
+/* owner Dec 8 (round 5): the title keeps its Heading/H3 size (as before 3545c5f) and its label lines up with the day grid's start edge: the ghost
+   button is pulled out by its own inline padding, so the hover fill reaches outward; the arrows likewise put their icon on the grid's end edge */
+.ifs-calendar__title > .ifs-button{margin-inline-start:calc(-1 * (var(--space-150) + var(--space-100))) /* the button padding plus its label padding */;font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking)}
 .ifs-calendar__months{display:flex;flex-direction:column;gap:var(--space-150);min-width:calc(7 * var(--size-32) + 6 * var(--space-150))} /* the day grid's width, so a month cell is a whole grid cell when the calendar sizes to its content (date picker with Apply) */
 .ifs-calendar__month-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-150)}
 .ifs-calendar__month-row .ifs-calendar__date.ifs-calendar__month{width:auto;justify-self:stretch;height:var(--size-40)} /* month and year cells fill their grid cell in every calendar, fill included (the fill rule centres day cells) */
-.ifs-calendar__nav{display:flex;gap:var(--space-100)}
+.ifs-calendar__nav{display:flex;gap:var(--space-100);margin-inline-end:calc((var(--size-16) - var(--size-control-s)) / 2)}
 .ifs-calendar__body{display:flex;flex-direction:column;gap:var(--space-150)}
 .ifs-calendar__row{display:flex;gap:var(--space-150)}
 .ifs-calendar__weekday{} /* the weekday-atom (IFS.Weekday, extras.css); names and order from the user's locale (IFS.format.weekdays) */
@@ -270,7 +273,7 @@
 .ifs-floating>.ifs-select__list,.ifs-floating>.ifs-datepicker__popover{position:static}
 
 /* DatePicker showApply (date-picker-molecule show-apply-button): the popover becomes the surface; Apply = Secondary M, full width */
-.ifs-datepicker__popover--apply{display:flex;flex-direction:column;gap:var(--space-200);box-sizing:border-box;width:17.75rem;padding:var(--space-inset);
+.ifs-datepicker__popover--apply{display:flex;flex-direction:column;gap:var(--space-200);box-sizing:border-box;width:calc(7 * var(--size-32) + 6 * var(--space-150) + 2 * var(--space-inset)) /* the day grid plus the inset at every density (was 17.75rem, the compact size: at comfortable the grid ran 8 into the end padding) */;padding:var(--space-inset);
   border-radius:var(--radius-floating);background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass */;box-shadow:var(--elevation-floating) /* C1 level 2 */;
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 .ifs-datepicker__popover--apply .ifs-calendar{width:auto;padding:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
