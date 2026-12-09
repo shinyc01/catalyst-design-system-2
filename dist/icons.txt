@@ -168,6 +168,7 @@ shape
 status-archieved-filled
 status-error-filled
 status-evaluated-filled
+status-info-filled
 status-success-filled
 status-warning-filled
 status-warning-triangle-filled

@@ -997,6 +997,7 @@ The filter button's name (audit round 4 H3): plain text only, never "[object Obj
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: notification-card (9943:5373)
+The tray card (A17, owner Dec 9): the snackbar notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
 Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).
 Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label "Critical").
 actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once
@@ -2294,7 +2295,8 @@ Props: controller, children, className, style.
 ### DocumentsFeedback
 **Tier:** Pattern helper
 Pattern: DocumentsFeedback — top-right stack under the page header (place it inside the screen, which must be position:relative).
-Errors = alert-organism Type=Error with the error icon; they don't auto-dismiss and close on ✕ or on the user's next action.
+Errors = an error Snackbar (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
+don't auto-dismiss and close on ✕ or on the user's next action.
 "Several files, some rejected" adds "See details" (a modal listing each rejected file and why).
 Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one snackbar timing (rule 14.12: at least
 10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action snackbar; ✕ dismisses.
@@ -3033,24 +3035,34 @@ side, level with the anchor, so it covers no other rows; with no room there it f
 host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
 `function Tooltip(props)`
 
+### InlineNotification
+**Tier:** Component
+Figma: alert-organism (1440:5440); renamed InlineNotification (A17, owner Dec 9: "Alert" wasn't clear). IFS.Alert is a deprecated alias until 3.0.
+A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
+Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
+showIcon (Figma show-icon, default off), action = button label (Primary S; absent = show-button off), onAction, onClose (shows the close
+icon-button; Figma show-close-icon), closable=false to hide it. Its look (E / F / D) is still open; the classes stay .ifs-alert* until then.
+`function InlineNotification({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest })`
+
 ### Alert
 **Tier:** Component
 **In handovers:** placed 6× (Explore, Value) · usual: Type success 83%
-Figma: alert-organism (1440:5440)
-Props: type error|warning (success = Figma variant only: screens never use a success Alert, rule 14.12), title, children = Body text, showIcon (Figma show-icon, default off),
-action = button label (Primary S; absent = show-button off), onAction, onClose (shows the close
-icon-button; Figma show-close-icon), closable=false to hide it.
-`function Alert({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest })`
+Alert: the old name of InlineNotification (owner Dec 9, A17), deprecated until 3.0 (warns once): use InlineNotification.
+`function Alert(props)`
 
 ### Snackbar
 **Tier:** Component
 **In handovers:** placed 59× (Build, Value, Command, Explore) · usual: Property 1=primary (69%)
 Figma: snackbar-organism (3795:29459)
-Props: title, children = description (Content slot), secondaryAction / primaryAction = { label, onClick }
-(Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'), onClose (close icon-button; showClose=false hides it).
+The snackbar notification (A17, owner Dec 9): the result of your own action (title only, e.g. "Optimization completed", an optional action
+such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
+Props: title (Label/M/medium; the title only: no details, place or time), avatar = Avatar props (someone else's event; size m, 32),
+status warning|error (the status icon before the title; default none, no bar or glow: option A, muted),
+secondaryAction / primaryAction = { label, onClick } (Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'),
+onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = a description line: still supported, but the snackbar shows the title only.
 Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the
 message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
-`function Snackbar({ title, children, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })`
+`function Snackbar({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })`
 
 ### toast
 **Tier:** Component
