@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MenuButton – Components – Catalyst Design System</title>
+<meta name="description" content="A button that opens a menu of actions or choices. It has one more state than a button: open, while its menu stays open.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="menu-button" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
+    <h1>MenuButton</h1>
+    <p class="d-lead">A button that opens a menu of actions or choices. It has one more state than a button: open, while its menu stays open.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--warning">Preview: the open state is decided (Dec 7); not its own kit name</span><span>Made with <code>IFS.Menu</code> and its <code>trigger</code></span></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="button">
+    <h2 id="button">With a label</h2>
+    <p class="d-soft">Any <a href="button.html">Button</a> passed as the Menu’s <code>trigger</code>, with a caret at its end (<code>iconRight="arrow-caret-down-filled"</code>), as in “Create ▾”. The open state is one step above hover, the same look as the open half of a <a href="split-button.html">SplitButton</a>. Rest, hover, focus and pressed stay the button’s own.</p>
+    <div class="d-stage" id="opens-menu-button" role="region" aria-label="MenuButton with a label, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+  </section>
+
+  <section class="d-section" aria-labelledby="icon">
+    <h2 id="icon">Icon only</h2>
+    <p class="d-soft"><code>Menu more</code> draws the standard one, a Ghost S <a href="icon-button.html">IconButton</a> with ⋯ (“More actions”); any IconButton can be the Menu’s <code>trigger</code>.</p>
+    <div class="d-stage" id="opens-menu-iconbutton" role="region" aria-label="MenuButton, icon only, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+  </section>
+
+  <section class="d-section" aria-labelledby="open-look">
+    <h2 id="open-look">The open look</h2>
+    <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Type</th><th scope="col">Open fill, Dark</th><th scope="col">Open fill, Light</th></tr></thead><tbody>
+      <tr><td>Ghost, Tertiary</td><td>White 20</td><td>Muted purple 500 at 40</td></tr>
+      <tr><td>Secondary</td><td>White 40</td><td>Muted purple 500 at 40</td></tr>
+      <tr><td>Primary</td><td>Its pressed fill</td><td>Muted purple 400</td></tr>
+    </tbody></table></div>
+    <ul class="d-list d-soft">
+      <li>While open, the label and icon keep their rest colour (the soft pressed label would fail text contrast on the open fill).</li>
+      <li>A caret at its end turns to point up while open (200 ms, none with reduced motion), on a Button as on the SplitButton.</li>
+    </ul>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <ul class="d-list d-soft">
+      <li>Use it when one button leads to several related actions or choices (“Create ▾”: investment, scenario, portfolio).</li>
+      <li>One main action plus a few related ones: use <a href="split-button.html">SplitButton</a>, so the main action is one click.</li>
+      <li>Moving to another page: use <a href="link-button.html">LinkButton</a>.</li>
+    </ul>
+  </section>
+
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <ul class="d-list d-soft">
+      <li>The Menu marks its trigger <code>aria-haspopup="menu"</code> and <code>aria-expanded</code>, so screen readers hear that it opens a menu and whether it is open.</li>
+      <li>An icon-only one always has a name (<code>label</code>), such as “More actions”.</li>
+    </ul>
+  </section>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/menu-open.js?v=202612090059"></script>
+</body>
+</html>

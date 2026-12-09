@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button – Components – Catalyst Design System</title>
+<meta name="description" content="Button: Starts an action on this screen: save, send, open a dialog. One button type per job, one Primary per container.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="button" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
+    <h1>Button</h1>
+    <p class="d-lead">Starts an action on this screen: save, send, open a dialog. One button type per job, one Primary per container.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Button</code></span><span>Figma: button</span><a href="#rules">5 rules</a></div>
+    <div id="review-slot" data-component="Button"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="button.jsx" data-index="0" data-preview="1" role="region" aria-label="Button preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Button</h3></div>
+      <div class="d-stage" data-gallery="button.jsx" data-index="0" data-name="Button" role="region" aria-label="Button examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Any action on the page: save, create, send, approve (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</li><li>A move to another screen or object is a link, not an action. Use <code>LinkButton</code>: the Button look on a real link, with an arrow at the end and a label that says what happens (“Open investment”, “Go to scenarios”, <a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>). <code>Button href</code> is deprecated; it keeps working until 3.0.</li><li>Primary for the single main action of a page, panel, drawer, modal or card; Secondary for alternatives (most buttons); Tertiary in dense areas; Ghost for the quietest actions; Accent hands the task to Cooper (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</li></ul>
+    <h3>When not to use</h3><ul class="d-list d-soft"><li>An action where a label won’t fit: use <code>IconButton</code> with a tooltip.</li><li>Links inside text people wrote, or to outside resources: those stay links.</li><li>Several actions on one point of a canvas node: use <code>CircularMenu</code>.</li></ul>
+    <div class="d-pairs" data-dd="Button"></div>
+    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Sizes: L in the footers of modals, form cards and panels; M (default) in content areas and PageTop; S in the thin PageHeader, toolbars and dense rows (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>). Heights follow the density (Spacious / Comfortable / Compact): L 44 / 40 / 32, M 36 / 32 / 28, S 28 / 24 / 24.</li><li>States: the Light Tertiary has an edge, as in Dark; the Secondary has an outline in both themes (Dark: a stronger fill and a whiter outline, so it reads apart from the Tertiary); Ghost and Tertiary hover and press are easier to see; Secondary, Tertiary and Ghost labels soften while pressed; the Cooper button rests with a lower, softer glow.</li><li><code>loading</code> while its action runs: the loader replaces the start icon, the label stays and the button can’t be pressed again.</li><li>Buttons never truncate their label: the layout changes instead (<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>).</li></ul>
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    <ul class="d-list d-soft"><li>Start with a verb, in sentence case: “Create scenario”, “Send for approval” (<a href="../kit/guide/rules.html#r-8-10">rule 8.10</a>).</li><li>Use the short verb when the screen or dialog already names the object: “Save”, “Delete” (<a href="../kit/guide/rules.html#r-8-10">rule 8.10</a>).</li><li>Say Create, not New (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a> and the word list).</li></ul>
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="opens-menu">
+    <h2 id="opens-menu">Opens a menu</h2>
+    <p class="d-soft">A button that opens a <a href="menu.html">Menu</a> is a <a href="menu-button.html">MenuButton</a>: it has one more state, open, while its menu stays open. Its page shows the open look for each type.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-6-1">Rule 6.1</a> Icons</li><li><a href="../kit/guide/rules.html#r-7-2">Rule 7.2</a> Loading and empty</li><li><a href="../kit/guide/rules.html#r-14-1">Rule 14.1</a> Actions are buttons; moves are LinkButtons</li><li><a href="../kit/guide/rules.html#r-14-15">Rule 14.15</a> Product defaults</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="link-button.html"><b>LinkButton</b><span>Moves to another screen or page. A button-shaped link with an arrow at the end and a label that says what happens.</span></a><a class="d-card" href="icon-button.html"><b>IconButton</b><span>An action shown as an icon alone, for dense places where a label won’t fit. Always has a tooltip and a name.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Button</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Button', figma: 'button (65:3211)', render: () =&gt; &lt;&gt;
+  {['primary', 'secondary', 'tertiary', 'ghost', 'cooper'].map(t =&gt; (
+    &lt;Row key={t} label={t}&gt;
+      {states.map(s =&gt; &lt;Button key={s || 'default'} type={t} state={s} iconLeft=&quot;system-star-favourite&quot; iconRight=&quot;system-heart&quot;&gt;{s || 'Default'}&lt;/Button&gt;)}
+      &lt;Button type={t} disabled iconLeft=&quot;system-star-favourite&quot;&gt;Disabled&lt;/Button&gt;
+      &lt;Button type={t} loading iconLeft=&quot;system-star-favourite&quot;&gt;Loading&lt;/Button&gt;
+    &lt;/Row&gt;
+  ))}
+  &lt;Row label=&quot;sizes l / m / s&quot;&gt;{['l', 'm', 's'].map(z =&gt; &lt;Button key={z} type=&quot;primary&quot; size={z} iconLeft=&quot;system-star-favourite&quot; iconRight=&quot;system-heart&quot;&gt;Label&lt;/Button&gt;)}&lt;/Row&gt;
+  &lt;Row label=&quot;loading l / m / s&quot;&gt;{['l', 'm', 's'].map(z =&gt; &lt;Button key={z} type=&quot;secondary&quot; size={z} loading&gt;Saving&lt;/Button&gt;)}&lt;/Row&gt;
+  {/* Opens a menu (owner Dec 7): IFS.Menu marks its trigger aria-haspopup=&quot;menu&quot; + aria-expanded; open = one step above hover, rest label; a caret turns up */}
+  &lt;Row label=&quot;opens a menu: rest / open&quot;&gt;
+    {['primary', 'secondary', 'tertiary', 'ghost'].map(t =&gt; &lt;React.Fragment key={t}&gt;
+      &lt;Button type={t} size=&quot;s&quot; iconRight=&quot;arrow-caret-down-filled&quot; aria-haspopup=&quot;menu&quot; aria-expanded={false}&gt;Create&lt;/Button&gt;
+      &lt;Button type={t} size=&quot;s&quot; iconRight=&quot;arrow-caret-down-filled&quot; aria-haspopup=&quot;menu&quot; aria-expanded state=&quot;pressed&quot;&gt;Create&lt;/Button&gt;
+    &lt;/React.Fragment&gt;)}
+    &lt;IFS.Menu label=&quot;Create&quot; trigger={&lt;Button type=&quot;secondary&quot; size=&quot;s&quot; iconRight=&quot;arrow-caret-down-filled&quot;&gt;Create&lt;/Button&gt;}
+      items={[{ label: 'Investment' }, { label: 'Scenario' }, { label: 'Value framework' }]} /&gt;
+  &lt;/Row&gt;
+  &lt;/&gt; });
+
+// LinkButton (1-L1, owner Dec 7): a move to another page; the Button look on a real link, arrow-right at the end (external: chat-external-link + hidden text)</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><span class="d-softer">—</span></td><td>primary|secondary|tertiary|ghost|cooper (Figma &quot;Accent (Cooper)&quot;)</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>l|m|s</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>/ iconRight = icon names (Figma show-icon-* + Icon swap)</td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>icon names (Figma show-icon-* + Icon swap)</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>: the loader (system-loader, eight lines since) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays. disabledReason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>): with <code>disabled</code>, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks it (&quot;Only portfolio owners can publish&quot;).</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Button label.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>): with <code>disabled</code>, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks it (&quot;Only portfolio owners can publish&quot;).</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>: deprecated since 2.0.9 (1-L1): use LinkButton.</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Button</code></summary><div class="d-kitnotes"><p>Figma: button (65:3211)</p><p>Props: type primary|secondary|tertiary|ghost|cooper (Figma &quot;Accent (Cooper)&quot;), size l|m|s,</p><p>iconLeft / iconRight = icon names (Figma show-icon-* + Icon swap), children = Button label.</p><p>Leave out children for Figma show-label=false.</p><p>loading: the loader (system-loader, eight lines since) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.</p><p>disabledReason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>): with <code>disabled</code>, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks</p><p>it (&quot;Only portfolio owners can publish&quot;). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).</p><p>The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it</p><p>without the tooltip. A permanent reason (a permission) also shows as visible text near the control (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</p><p>Button is for actions on this screen (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>, 1-L1). A move to another page is a LinkButton (below).</p><p>href: deprecated since 2.0.9 (1-L1): use LinkButton. It keeps working until 3.0 (renders the same &lt;a href&gt; with the Ghost</p><p>look by default, no arrow added) and warns once in the console.</p><p>A down caret as iconRight (arrow-caret-down-filled, arrow-chevron-down) on a menu trigger turns up while the menu is open (1-S1 Flip, button.css).</p><pre class="d-code"><code>function Button({ type, size = 'm', iconLeft, iconRight, loading, children, state, className, onClick, disabled, disabledReason, href, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Button"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <ul class="d-list d-soft"><li>Disable only for a reason the person can’t fix on this screen, and give it with <code>disabledReason</code>: the button stays focusable, a tooltip says why, and screen readers hear the reason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</li><li>A move is a real link (<code>LinkButton</code>), so screen readers say “link” and it works with Ctrl or ⌘ click.</li><li>The focus ring and every state come from the kit; don’t restyle them.</li></ul>
+    
+    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-10">Rule 9.10</a> Disable an action only when the person can't fix the reason from this screen: a permission (&quot;Only portfolio owners can publish&quot;), something in progress (&quot;Waiting for 2 files to finish uploading&quot;), or a send button for a single empty text box (chat, comment)</li></ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

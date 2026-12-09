@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables – Patterns – Catalyst Design System</title>
+<meta name="description" content="Any list of records: filters with counts, search, sort, ranking, preview and columns.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="tables" data-section="patterns">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+<header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a></div><h1>Tables</h1><p class="d-lead">Any list of records: filters with counts, search, sort, ranking, preview and columns.</p>
+    <div class="d-meta"><span class="d-status d-status--success">Stable</span></div></header>
+    <section class="d-section" aria-labelledby="when"><h2 id="when">When it comes up</h2><p class="d-soft">Any list of records (libraries such as Idea Pad, Strategy Framework, Value Framework, Value Models, relationship tables on detail pages). Use <a href="../components/data-table.html"><code>DataTable</code></a>; bare <a href="../components/table.html"><code>Table</code></a> only for a static table.</p></section>
+    <section class="d-section" aria-labelledby="live"><h2 id="live">The pattern, live</h2>
+      <div class="d-example" id="ex-lib">
+      <div class="d-example__head"><h3>Library table (standard)</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-table.jsx" data-index="12" role="region" aria-label="Library table (standard), live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pattern: Library table (standard)', figma: 'Library - Value Framework [patterns] (95:126706)', render: () =&gt; {
+  const [rows, setRows] = React.useState(FRAMEWORKS);
+  return (
+    &lt;Screen&gt;
+      &lt;IFS.AppShell height={900}
+        navBar={&lt;IFS.NavBar stages={STAGES} defaultValue=&quot;value&quot; hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /&gt;}
+        sideNav={&lt;IFS.SideNav title=&quot;Value&quot; defaultValue=&quot;vf&quot; items={[{ id: 'active', label: 'Active framework' },
+          { type: 'section', label: 'Library', items: [{ id: 'sf', label: 'Strategy framework' }, { id: 'vf', label: 'Value framework' }, { id: 'vm', label: 'Value models' }] },
+          { id: 'hp', label: 'Human Performance' }]} /&gt;}
+        bottom={&lt;IFS.BottomSheet prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} /&gt;}
+&gt;
+        &lt;IFS.Stack gap=&quot;500&quot; style={{ padding: 'var(--space-300)' }}&gt;
+          &lt;DataTable variant=&quot;standard&quot; rows={rows} onRowsChange={setRows} defaultSort={{ key: 'modified', dir: 'desc' }}
+            pageTop={{ title: 'Value framework', description: 'Published, archived and draft value frameworks', actions: &lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt; }}
+            filterTabs={{ variant: 'tabs', items: [{ value: 'all', label: 'All' }, ...['Active', 'Pending approval', 'Archived', 'Draft'].map(s =&gt; ({ value: s, label: s === 'Pending approval' ? 'Pending approval' : s, match: r =&gt; r.status.label === s }))] }}
+            search={{ placeholder: 'Search value frameworks', suggestions: ['Which frameworks are waiting on my approval?', 'What changed between v13 and v14?'], noResults: ['Value Framework v14', 'Reliability 2025'] }}
+            onOpen={r =&gt; IFS.toast({ title: `Opening ${r.name}` })} onRename={() =&gt; {}} rowActions={fwActions}
+            columns={[
+              { key: 'name', title: 'Value framework', name: true, width: '1fr', filter: false },
+              { key: 'status', title: 'Status', width: 200, type: 'custom', filterValue: r =&gt; r.status.label,
+                render: r =&gt; &lt;&gt;&lt;IFS.Indicator type={r.status.type}&gt;{r.status.label}&lt;/IFS.Indicator&gt;{(r.status.count || r.stage) &amp;&amp; &lt;IFS.Badge color=&quot;white&quot; size=&quot;m&quot;&gt;{r.status.count || r.stage}&lt;/IFS.Badge&gt;}&lt;/&gt; },
+              { key: 'modified', title: 'Last modified', width: 150, kind: 'date', type: 'custom', render: r =&gt; fmt(r.modified) },
+              { key: 'models', title: 'Models', width: 120, kind: 'number', filter: false },
+              { key: 'measures', title: 'Value measures', width: 140, kind: 'number', filter: false, render: r =&gt; (r.measures == null ? '—' : r.measures), type: 'custom' },
+              { key: 'by', title: 'Created by', width: 160, type: 'user', filterValue: r =&gt; r.by.name },
+            ]} /&gt;
+        &lt;/IFS.Stack&gt;
+      &lt;/IFS.AppShell&gt;
+    &lt;/Screen&gt;
+  );
+} });
+</code></pre></div></details>
+    </div>
+      <div class="d-example" id="ex-rank">
+      <div class="d-example__head"><h3>Ranked table</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-table.jsx" data-index="11" role="region" aria-label="Ranked table, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pattern: Idea Pad table (ranked)', figma: 'Filtering — Default [patterns] (95:106479)', render: () =&gt; {
+  const [rows, setRows] = React.useState(IDEAS);
+  const [preview, setPreview] = React.useState(null);
+  const [page, setPage] = React.useState('ideas');
+  const [loading, setLoading] = React.useState(false);
+  const open = r =&gt; IFS.toast({ title: `Opening ${r.name}` });
+  return (
+    &lt;Screen&gt;
+      &lt;BuildShell
+        aside={preview &amp;&amp; &lt;RecordPreview id={`INV-2026-09${preview.id.slice(1).padStart(2, '0')}`} onDetails={() =&gt; open(preview)} onClose={() =&gt; setPreview(null)}&gt;{PREVIEW_BODY(preview)}&lt;/RecordPreview&gt;}&gt;
+        &lt;IFS.PageTop title=&quot;Build&quot; actions={&lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;}
+          tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], value: page,
+            onChange: v =&gt; { setPage(v); setLoading(true); setTimeout(() =&gt; setLoading(false), 1200); } }} /&gt;
+        &lt;DataTable variant=&quot;ranked&quot; rows={rows} onRowsChange={setRows} columns={ideaCols(r =&gt; IFS.toast({ title: `Opening ${r.collab.label.toLowerCase()} on ${r.name}` }))}
+          filterTabs={ideaTabs} search={{ placeholder: 'Search ideas', suggestions: QUESTIONS, noResults: ['Cedar Park', 'Birchwood', 'Northgate Full Replacement'] }}
+          onOpen={open} onPreview={setPreview} previewId={preview &amp;&amp; preview.id} rowActions={ideaActions} loading={loading}
+          configurable={{ suggestions: SUGGESTED_COLS }} /&gt;
+      &lt;/BuildShell&gt;
+    &lt;/Screen&gt;
+  );
+} });
+</code></pre></div></details>
+    </div>
+      <div class="d-example" id="ex-multi">
+      <div class="d-example__head"><h3>Several tables on a page</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-table.jsx" data-index="13" role="region" aria-label="Several tables on a page, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pattern: Multiple tables (fixed height, Show more)', figma: 'Investment details / Relationships [patterns] (190:232175)', render: () =&gt; (
+  &lt;Screen h={1500}&gt;
+    &lt;IFS.AppShell height={1500}
+      navBar={&lt;IFS.NavBar stages={STAGES} defaultValue=&quot;build&quot; hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /&gt;}
+      header={&lt;IFS.PageHeader title=&quot;Southern Feeder Replacement&quot; id=&quot;INV-2025-0842&quot; onBack={() =&gt; {}} backLabel=&quot;Back to Investments&quot; onTitleMenu={() =&gt; {}} status={&lt;IFS.Indicator type=&quot;purple&quot; size=&quot;xs&quot;&gt;Refining&lt;/IFS.Indicator&gt;}
+        views={&lt;div style={{ width: 360 }}&gt;&lt;IFS.StageProgress current={2} steps={['Shape', 'Review', 'Refine', 'Approve'].map(label =&gt; ({ label }))} /&gt;&lt;/div&gt;}
+        actions={&lt;&gt;&lt;IFS.Button type=&quot;secondary&quot; size=&quot;s&quot;&gt;Dismiss&lt;/IFS.Button&gt;&lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Send for approval&lt;/IFS.Button&gt;&lt;/&gt;} /&gt;}
+      bottom={&lt;IFS.BottomSheet type=&quot;value&quot; documents={{ label: '16 documents', icon: 'system-file' }} onUpload={() =&gt; {}} prompts={['Explain gaps in confidence', 'Draft value assessment']} /&gt;}&gt;
+      &lt;IFS.Stack gap=&quot;300&quot; style={{ padding: 'var(--space-300) var(--space-1000)' }}&gt;
+        &lt;PageTop title=&quot;Investment details&quot; description=&quot;Core investment details, context, and current status&quot;&gt;
+          &lt;IFS.Tabs items={[{ value: 'g', label: 'General' }, { value: 'c', label: 'Cost and schedule' }, { value: 'r', label: 'Relationships' }]} defaultValue=&quot;r&quot; /&gt;
+        &lt;/PageTop&gt;
+        &lt;DataTable title=&quot;Dependencies&quot; collapsible headerAction={cooperAdd} fixedHeight rows={DEPS} search={{ placeholder: 'Search investments', noResults: ['Circuit 13C', 'Northgate'] }}
+          columns={[
+            { key: 'name', title: 'Investment', name: true, width: '1fr', code: r =&gt; r.code, filter: false },
+            { key: 'type', title: 'Dependency type', width: 180, type: 'custom', render: r =&gt; &lt;IFS.Badge color=&quot;white&quot; size=&quot;m&quot;&gt;{r.type}&lt;/IFS.Badge&gt; },
+            { key: 'progress', title: 'Progress', width: 150, kind: 'number', sortable: false, type: 'custom', render: r =&gt; &lt;IFS.Inline as=&quot;span&quot; gap=&quot;200&quot; align=&quot;center&quot; style={{ width: '100%' }}&gt;&lt;IFS.ProgressBar value={r.progress} /&gt;&lt;span&gt;{r.progress}%&lt;/span&gt;&lt;/IFS.Inline&gt; },
+            { key: 'cost', title: 'Cost', width: 100, kind: 'number', step: 0.1, type: 'custom', render: r =&gt; IFS.format.money(r.cost * 1e6, { unit: 'M', decimals: 1 }) },
+            { key: 'value', title: 'Value', width: 100, kind: 'number', step: 0.1, type: 'custom', render: r =&gt; IFS.format.money(r.value * 1e6, { unit: 'M', decimals: 1 }) },
+          ]} /&gt;
+        &lt;DataTable title=&quot;Assets impacted&quot; collapsible headerAction={cooperAdd} fixedHeight rows={ASSETS}
+          columns={[{ key: 'name', title: 'Asset', name: true, width: '1fr', filter: 'chips' }, { key: 'segment', title: 'Segment', width: '1fr' }, ...sevCols]} /&gt;
+        &lt;DataTable title=&quot;Risks impacted&quot; collapsible headerAction={cooperAdd} fixedHeight rows={RISKS}
+          columns={[{ key: 'name', title: 'Risk', name: true, width: '1fr', filter: 'chips' }, ...sevCols]} /&gt;
+      &lt;/IFS.Stack&gt;
+    &lt;/IFS.AppShell&gt;
+  &lt;/Screen&gt;
+) });
+
+// Table states side by side: loading, searching, search no-results, filter combination with no matches.
+</code></pre></div></details>
+    </div>
+      <div class="d-example" id="ex-states">
+      <div class="d-example__head"><h3>Table states</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-table.jsx" data-index="14" role="region" aria-label="Table states, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pattern: Table states', figma: 'empty states [patterns] (190:231737)', render: () =&gt; {
+  const cols = ideaCols(() =&gt; {}).slice(0, 4);
+  return (
+    &lt;IFS.Stack gap=&quot;600&quot; style={{ width: 1100 }}&gt;
+      &lt;Cell title=&quot;Loading (skeleton rows inside the table)&quot; w={1100}&gt;&lt;DataTable variant=&quot;ranked&quot; defaultRows={IDEAS.slice(0, 3)} columns={cols} filterTabs={ideaTabs} search={{ placeholder: 'Search ideas' }} loading /&gt;&lt;/Cell&gt;
+      &lt;Cell title=&quot;Search → Searching… → results / No results for “…” (type a query and press Enter, for example “zzz”)&quot; w={1100}&gt;
+        &lt;DataTable variant=&quot;ranked&quot; defaultRows={IDEAS.slice(0, 5)} columns={cols} filterTabs={ideaTabs} search={{ placeholder: 'Search ideas', suggestions: QUESTIONS, noResults: ['Cedar Park', 'Birchwood', 'Northgate Full Replacement'] }} /&gt;
+      &lt;/Cell&gt;
+      &lt;Cell title=&quot;Filter combination with no matches (open Horizon › Short, then Ideas › Substation)&quot; w={1100}&gt;
+        &lt;DataTable variant=&quot;standard&quot; defaultSort={{ key: 'modified', dir: 'desc' }} defaultRows={IDEAS.slice(0, 5)} columns={cols} filterTabs={{ ...ideaTabs, variant: 'tabs' }} /&gt;
+      &lt;/Cell&gt;
+      &lt;Cell title=&quot;Progressive loading (single table on the page: more rows load on scroll)&quot; w={1100}&gt;
+        &lt;div style={{ height: 360, overflow: 'auto' }}&gt;&lt;DataTable defaultSort={{ key: 'modified', dir: 'desc' }} defaultRows={[...IDEAS, ...IDEAS.map(r =&gt; ({ ...r, id: r.id + 'b' }))]} columns={cols} progressive={{ pageSize: 6 }} /&gt;&lt;/div&gt;
+      &lt;/Cell&gt;
+    &lt;/IFS.Stack&gt;
+  );
+} });
+</code></pre></div></details>
+    </div>
+    </section>
+    <section class="d-section" aria-labelledby="parts"><h2 id="parts">Parts</h2><p class="d-soft"><a href="../components/data-table.html"><code>DataTable</code></a> card around <a href="../components/table.html"><code>Table</code></a> · <code>TableToolbar</code> (40): the row filter at the start (<a href="../components/segmented-control.html"><code>SegmentedControl</code></a> M in the card, or <a href="../components/tabs.html"><code>Tabs</code></a> in <a href="../components/page-top.html"><code>PageTop</code></a> on library pages, <a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>), at the end <a href="../components/smart-search.html"><code>SmartSearch</code></a>, a divider and a Tertiary S <a href="../components/icon-button.html"><code>IconButton</code></a> (<code>system-filter-settings</code>) for the Columns drawer · <code>ColumnFilter</code> (list + <a href="../components/chip.html"><code>Chip</code></a>s, <a href="../components/date-picker.html"><code>DatePicker</code></a>, <a href="../components/search.html"><code>Search</code></a> or From/To fields by column) · cells: <a href="../components/indicator.html"><code>Indicator</code></a>, <a href="../components/badge.html"><code>Badge</code></a>, <a href="../components/collaboration-badge.html"><code>CollaborationBadge</code></a>, <a href="../components/truncated-text.html"><code>TruncatedText</code></a>, <a href="../components/avatar.html"><code>Avatar</code></a>, <a href="../components/progress-bar.html"><code>ProgressBar</code></a> · row controls: pin <a href="../components/icon-button.html"><code>IconButton</code></a> and drag handle (ranked), preview <a href="../components/icon-button.html"><code>IconButton</code></a> (eye), <code>Menu more</code>, <code>FollowButton</code>, <a href="../components/drop-indicator.html"><code>DropIndicator</code></a> while dragging · <a href="../components/record-preview.html"><code>RecordPreview</code></a> (<code>over</code> panel) · Columns drawer (<a href="../components/drawer.html"><code>Drawer</code></a> + <code>ColumnSettings</code> with <a href="../components/content-card.html"><code>ContentCard</code></a> S rows) · <a href="../components/empty-state.html"><code>EmptyState</code></a>, <a href="../components/skeleton.html"><code>Skeleton</code></a> cells, <a href="../components/loading-more.html"><code>LoadingMore</code></a>, <code>toast</code>.</p>
+      <ul class="d-anatomy"><li><a href="../components/data-table.html"><code>DataTable</code></a><span>The table with the Table pattern built in: filters, search, sort, ranking and preview.</span></li><li><a href="../components/table.html"><code>Table</code></a><span>Shows records in rows and columns, with groups, sorting and filters built in.</span></li><li><a href="../components/smart-search.html"><code>SmartSearch</code></a><span>The default search: keywords or a question in plain words, with suggestions and voice.</span></li><li><a href="../components/record-preview.html"><code>RecordPreview</code></a><span>A side panel with a record’s details, opened from a table row.</span></li><li><a href="../components/truncated-text.html"><code>TruncatedText</code></a><span>A long name that shortens to fit, with the full name in a tooltip.</span></li><li><a href="../components/collaboration-badge.html"><code>CollaborationBadge</code></a><span>A request from a collaborator on a table row, which opens where it came from.</span></li></ul></section>
+    <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ol class="d-steps"><li>Display: a table that is the only or last block loads more rows as you scroll (<code>progressive</code>); with several tables or blocks, each sits in a 600 card with Show more / Show less (<code>fixedHeight</code>). Loading = skeleton rows in the card; toolbar, tabs and header stay live.</li><li>Tab and segment counts follow the search; tabs with zero results hide while a search has results.</li><li>Only date and number columns sort. Text columns are narrowed with the column filter. Headers show only the controls a column supports. Empty dates and numbers sort last in both directions.</li><li>Two table types on one component. <b>Standard:</b> default order Last modified, newest first; sort toggles ↓ ↔ ↑, no &quot;off&quot;; no pin, rank or drag. <b>Ranked</b> (Build library): the user's manual order with pinned rows on top; sort is a temporary override ↓ → ↑ → off. Turn ranking on only where users set priorities.</li><li>Pins: the pin shows on every row, never hover-only: off = the outline <code>chat-pin</code> in <code>--color-icon-toggle-off</code>, never darker on row hover or focus; pinned = <code>chat-pin-filled</code> (hover: Unpin); no limit; a new pin joins the bottom of the pinned group; while sorted, pinned and unpinned groups sort separately. Dragging within a zone reorders; across zones pins or unpins; a thin drop line marks the spot. Drag is off while a sort, search or filter is active.</li><li>Filters: chips for a finite vocabulary (status, type, segment); a From/To range for numbers, currency, percentages and dates; never both on one column. Chips show only values present in the table, about 6–8 at most (smart search covers the rest); Ideas and Collaboration chips are generated by AI from keywords or frequent values; users don't manage them. The default is All; picking a chip deselects All. The header shows &quot;Filter n&quot; and Clear all; the funnel shows a dot while active; click outside closes.</li><li>Chips + period (Horizon, Modified) combine with AND. A horizon matches when it overlaps the period. Modified presets: Last 7 / 30 / 90 days and This year, from today in the user's time zone, one at a time. Custom periods include both ends and apply on Apply.</li><li>Ranges: bounds optional and inclusive (&quot;from X up&quot;, &quot;up to X&quot;); arrows step one unit (1, 0.1 for ratios, $0.1M for currency) and repeat while held; a value applies live and commits on blur.</li><li>Clear filters resets every column filter, not the search or the tab. Filters also clear one column at a time.</li><li>Search: suggested questions on focus → type → Enter → &quot;Searching…&quot; row → results. No match: &quot;No results for “{term}”&quot; with suggestion chips, tabs disabled at 0, header hidden. Filters with no match keep the header and show <a href="../components/empty-state.html"><code>EmptyState</code></a> &quot;No matches for these filters / Try a different term, or clear filters to see everything.&quot; + Clear filters; tab counts show 0 (<a href="../kit/guide/rules.html#r-8-51">rule 8.51</a>).</li><li>Collaboration badge: opens the record where the request came from; the label names what's expected (&quot;View reply&quot;); its tooltip is read-only (who, what, when) and follows the badge; several requests show a count and open the newest.</li><li>Name truncation is a per-tenant setting: end, middle (≈50/50), start, wrap to 2 lines, or segment (whole words removed from the middle). Display-only; every mode has the full-name tooltip; the INV code under the name never truncates.</li><li>Row: hover highlights; click opens the record; double-click the name renames inline (the name must be unique, or the save is blocked with an error, confirm with a toast + Undo, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>); ⋯ opens more actions; the eye opens the preview.</li><li>More actions: each library sets its list (it may depend on status); omitted vs disabled: <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>; destructive last (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</li><li>Preview: the eye on hover opens a side panel with ID, details and ✕; the table stays usable; a new preview replaces the open one; row click still opens the record page.</li><li>Columns drawer: Cooper search (&quot;Search columns&quot;); shown columns drag to reorder and hide with the eye (both apply at once, hidden columns stay in the list); &quot;Suggested by Cooper&quot; + adds a column, whose cells load before values appear.</li><li>Don't put interactive content in the collaboration tooltip.</li></ol></section>
+    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

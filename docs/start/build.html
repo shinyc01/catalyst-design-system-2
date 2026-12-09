@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started for developers – Get started – Catalyst Design System</title>
+<meta name="description" content="For developers: load the kit, set theme and density, formatting, layout helpers, find a component by Figma or code name, props and tokens, the kit’s checks and upgrading.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="start-build" data-section="start">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="../get-started.html">Get started</a></div>
+    <h1>Get started for developers</h1>
+    <p class="d-lead">Build screens from <code>IFS.*</code> components and tokens, the same names the designs use.</p>
+  </header>
+  
+  <section class="d-section" aria-labelledby="load">
+    <h2 id="load"><span class="d-stepnum">1</span>Load the kit</h2>
+    <p class="d-soft">Load the kit’s <code>ifs-ds.css</code> and <code>ifs-ds.js</code> after React 18, then build screens from <code>IFS.*</code> components. The kit, its rules and its API are on <a href="https://github.com/shinyc01/catalyst-design-system-2" target="_blank" rel="noopener">GitHub<span class="ifs-sr-only"> (opens in a new tab)</span></a>.</p>
+    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;ifs-ds.css&quot;&gt;
+&lt;script src=&quot;react.production.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;react-dom.production.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;ifs-ds.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  const h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('app')).render(
+    h(IFS.Button, { type: 'primary' }, 'Create scenario'));
+&lt;/script&gt;</code></pre></div>
+  </section>
+  
+  <section class="d-section" aria-labelledby="theme-density">
+    <h2 id="theme-density"><span class="d-stepnum">2</span>Set the theme and density</h2>
+    <p class="d-soft">Density is a user setting: <code>IFS.setDensity</code> sets it on <code>&lt;html&gt;</code> and remembers it. Pass an element to set it on one container only. Dark is the default theme; <code>IFS.setTheme(&#39;light&#39;)</code> turns on Light (rule 1.5).</p>
+    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS.setDensity('compact');            // spacious | comfortable (default) | compact, remembered
+IFS.getDensity();                      // what the person picked
+IFS.setDensity('spacious', element);   // one container only
+IFS.setTheme('dark');                  // sets data-theme on &lt;html&gt; or a given element</code></pre></div>
+  </section>
+  
+  <section class="d-section" aria-labelledby="format">
+    <h2 id="format"><span class="d-stepnum">3</span>Format numbers, money and dates</h2>
+    <p class="d-soft">Use <code>IFS.format</code> for every number, amount and date on a screen, so they read the same everywhere.</p>
+    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS.format.money(19400000);          // &quot;$19.4M&quot;
+IFS.format.number(1621);             // &quot;1,621&quot;
+IFS.format.percent(4.8);             // &quot;4.8%&quot;
+IFS.format.change(1300000, 'money'); // &quot;+$1.3M&quot;
+IFS.format.date('2026-11-12');       // &quot;Nov 12, 2026&quot;</code></pre></div>
+  </section>
+  
+  <section class="d-section" aria-labelledby="layout">
+    <h2 id="layout"><span class="d-stepnum">4</span>Lay out with the helpers</h2>
+    <p class="d-soft">Space between things on a screen with <a href="../components/stack.html"><code>IFS.Stack</code></a> (top to bottom) and <a href="../components/inline.html"><code>IFS.Inline</code></a> (side by side), never hand-written flex and gap. Their <code>gap</code> takes a spacing role such as <code>stack</code>, <code>inset</code> or <code>section</code>.</p>
+  </section>
+  
+  <section class="d-section" aria-labelledby="find">
+    <h2 id="find"><span class="d-stepnum">5</span>Find a component by its Figma or code name</h2>
+    <p class="d-soft">Search (<kbd>/</kbd> or Ctrl K) finds a component by either name. Each component page shows both in its header (<code>IFS.Name</code> and the Figma name). Its <b>Code</b> tab has the kit’s example code, the props and the tokens it uses; the <b>Accessibility</b> tab has its keyboard and screen reader behaviour. A link to <code>components/button.html#code</code> opens the Code tab.</p>
+  </section>
+  
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens"><span class="d-stepnum">6</span>Use tokens, never raw values</h2>
+    <p class="d-soft">Every colour, space, size, radius and shadow is a token: <code>var(--color-text-soft)</code>, <code>var(--space-inset)</code>. The <a href="../tokens.html">token explorer</a> has every name with its value in each density, and the old names with what replaces them.</p>
+  </section>
+  
+  <section class="d-section" aria-labelledby="checks">
+    <h2 id="checks"><span class="d-stepnum">7</span>Run the kit’s checks</h2>
+    <p class="d-soft">In the kit repository, two checks keep code on the rules:</p>
+    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>node tools/color-lint.mjs        # components use colour roles only: no palette steps, old or deprecated names
+node tools/check-direction.mjs   # start / end, never left / right (right-to-left readiness)</code></pre></div>
+  </section>
+  
+  <section class="d-section" aria-labelledby="upgrade">
+    <h2 id="upgrade"><span class="d-stepnum">8</span>Upgrade</h2>
+    <p class="d-soft"><a href="../resources/whats-new.html">What’s new</a> lists each release in plain words; the kit’s README on GitHub has the full change log. Renamed tokens keep their old names until 3.0, and the token explorer shows what replaces each.</p>
+  </section>
+  <section class="d-section" aria-labelledby="next"><h2 id="next">Where next</h2><div class="d-tiles"><a class="d-tile" href="../components/index.html"><span class="d-tile__n">Components</span><b>Browse components</b><span>Every component with its Code tab.</span></a><a class="d-tile" href="../tokens.html"><span class="d-tile__n">Tokens</span><b>Token explorer</b><span>Every token, per density.</span></a><a class="d-tile" href="../llms.txt"><span class="d-tile__n">AI</span><b>llms.txt</b><span>The kit files an AI agent should read.</span></a></div></section>
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/frame.js?v=202612090059"></script>
+</body>
+</html>

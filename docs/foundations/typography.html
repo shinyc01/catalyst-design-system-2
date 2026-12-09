@@ -7,15 +7,19 @@
 <title>Typography – Foundations – Catalyst Design System</title>
 <meta name="description" content="Typography in the Catalyst Design System 2.0: type scale per density, the 16 styles, picking a style by role, rules, accessibility and tokens.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/typography.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/typography.css?v=202612090059">
 </head>
 <body data-root="../" data-page="typography">
 <a class="d-skip" href="#main">Skip to content</a>
-<header class="d-top" id="d-top"></header>
+<header class="d-top" id="d-top" data-density="spacious"></header>
 <div class="d-frame">
-<nav class="d-nav" id="d-nav"></nav>
-<main class="d-main" id="main" tabindex="-1">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
   <!-- 1 · Header -->
@@ -24,8 +28,6 @@
     <h1>Typography</h1>
     <p class="d-lead">Type tells people what each piece of text is. Catalyst uses one family, Inter, with 16 styles picked by role. Sizes follow the density the user picks.</p>
     <div class="d-meta">
-      <span id="page-status"></span>
-      <span>Last updated Nov 30, 2026</span>
       <a href="../kit/guide/rules.html#2-typography" target="_blank" rel="noopener">Kit rules, section 2<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
@@ -276,11 +278,12 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js"></script>
+<script src="../data/tokens.js?v=202612090059"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/shell.js"></script>
-<script src="../assets/typography.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/typography.js?v=202612090059"></script>
 </body>
 </html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContentCard – Components – Catalyst Design System</title>
+<meta name="description" content="ContentCard: Every content card (content, selectable, settings, link, media, rule 14.8); vary it with props.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="content-card" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">5 · Containers and overlays</a></div>
+    <h1>ContentCard</h1>
+    <p class="d-lead">Every content card (content, selectable, settings, link, media, <a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>); vary it with props.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.ContentCard</code></span><span>Figma: content-card-organism</span><a href="#rules">4 rules</a></div>
+    <div id="review-slot" data-component="ContentCard"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="data.jsx" data-index="7" data-preview="1" role="region" aria-label="ContentCard preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>ContentCard</h3></div>
+      <div class="d-stage" data-gallery="data.jsx" data-index="7" data-name="ContentCard" role="region" aria-label="ContentCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>A form on a page (sign-in too); not Modal (blocking task).</li><li>Any content card; not legacy card sets.</li><li>Every content card (content, selectable, settings, link, media, <a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>); vary it with props. A form is a title and fields on a ContentCard, sign-in too (FormCard retired, 2-F): <code>title</code>, the fields in <code>bottom</code>, the actions after them (Cancel tertiary, the primary last, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>). A slot's children can shrink (<code>min-width:0</code>), so a form column never grows past the card. M in primary areas, dashboards and full-width lists; S nested in drawers, side panels, popovers and dense lists. Short info beside the title (&quot;9d left&quot;, a count, a date) goes in <code>meta</code>, not the description (<a href="../kit/guide/rules.html#r-14-17">rule 14.17</a>).</li></ul>
+    <h3>When not to use</h3><ul class="d-list d-soft"><li>One key metric: use <code>StatCard</code> (<code>StatCardsRow</code> for a row).</li></ul>
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-4">Rule 14.4</a> Forms</li><li><a href="../kit/guide/rules.html#r-14-7">Rule 14.7</a> Collections are tables</li><li><a href="../kit/guide/rules.html#r-14-8">Rule 14.8</a> Don't create new card, timeline or chart components</li><li><a href="../kit/guide/rules.html#r-14-15">Rule 14.15</a> Product defaults</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="modal.html"><b>Modal</b><span>A focused task people must finish or cancel before going back to the page.</span></a><a class="d-card" href="stat-card.html"><b>StatCard</b><span>One key metric: title + value + optional trend or badge; `compare` for from → to.</span></a><a class="d-card" href="stat-cards-row.html"><b>StatCardsRow</b><span>A row of stat cards with the key figures at the top of a page.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>ContentCard</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'ContentCard', figma: 'content-card-organism (3643:32067)', render: () =&gt; &lt;&gt;
+  {[undefined, 'hover', 'drag', 'selected', 'focus', 'cooper'].map(s =&gt; (
+    &lt;Row key={s || 'default'} label={s || 'default'} style={{ gap: 'var(--space-600)', alignItems: 'flex-start' }}&gt;
+      &lt;ContentCard style={{ width: 332 }} state={s} {...cardProps('m')} /&gt;
+      &lt;ContentCard style={{ width: 332 }} state={s} {...cardProps('s')} /&gt;
+    &lt;/Row&gt;
+  ))}
+  &lt;Row label=&quot;loading&quot; style={{ gap: 'var(--space-600)', alignItems: 'flex-start' }}&gt;
+    &lt;ContentCard style={{ width: 332 }} loading {...cardProps('m')} /&gt;
+    &lt;ContentCard style={{ width: 332 }} loading {...cardProps('s')} /&gt;
+  &lt;/Row&gt;
+  &lt;Row label=&quot;avatar + icon&quot; style={{ alignItems: 'flex-start' }}&gt;
+    &lt;ContentCard style={{ width: 332 }} avatar={{ name: 'Sam Okoro', type: 'blue' }} iconRight=&quot;arrow-right&quot; title=&quot;Sam Okoro&quot; description=&quot;Neighbouring asset manager&quot; /&gt;
+  &lt;/Row&gt;
+  &lt;Row label=&quot;icon left / slots only&quot; style={{ alignItems: 'flex-start' }}&gt;
+    &lt;ContentCard style={{ width: 332 }} iconLeft=&quot;arrow-caret-right-filled&quot; title=&quot;{card-title}&quot; description=&quot;{description}&quot; /&gt;
+    &lt;ContentCard style={{ width: 332 }} size=&quot;s&quot; iconLeft=&quot;arrow-caret-right-filled&quot; title=&quot;{card-title}&quot; description=&quot;{description}&quot; /&gt;
+    &lt;ContentCard style={{ width: 332 }} top={&lt;span className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-soft)' }}&gt;Top slot only&lt;/span&gt;}
+      bottom={&lt;IFS.ProgressBar value={60} label=&quot;Progress&quot; /&gt;} /&gt;
+  &lt;/Row&gt;
+  &lt;CardDemo /&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>m|s, title</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>(show-description)</td></tr><tr><td><code>meta</code></td><td><span class="d-softer">—</span></td><td>short read-only info at the end of the title row (a count, a date, time left, a value, Body/M secondary, truncates first, <a href="../kit/guide/rules.html#r-14-17">rule 14.17</a>)</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (show-avatar, L 40)</td></tr><tr><td><code>control</code></td><td><span class="d-softer">—</span></td><td>node (show-checkbox / show-radio-button / show-switch → pass IFS.Checkbox etc.)</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>icon name before the title (show-icon-left, Figma default arrow-caret-right-filled)</td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>icon name (Figma arrow-right)</td></tr><tr><td><code>iconButton</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick } (show-icon-button)</td></tr><tr><td><code>top</code></td><td><span class="d-softer">—</span></td><td>/ bottom = slot nodes (with no title/description/avatar/control/icons the title block is skipped, so a slots-only card holds just its slots)</td></tr><tr><td><code>bottom</code></td><td><span class="d-softer">—</span></td><td>slot nodes (with no title/description/avatar/control/icons the title block is skipped, so a slots-only card holds just its slots)</td></tr><tr><td><code>tertiaryAction</code></td><td><span class="d-softer">—</span></td><td>/ primaryAction = Button props incl. children (show-buttons, show-tertiary-button, show-primary-button), selected</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>Button props incl. children (show-buttons, show-tertiary-button, show-primary-button), selected</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td>(Figma State=Cooper), loading</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ContentCard</code></summary><div class="d-kitnotes"><p>Figma: content-card-organism (3643:32067)</p><p>Props: size m|s, title, description (show-description), avatar = Avatar props (show-avatar, L 40),</p><p>control = node (show-checkbox / show-radio-button / show-switch → pass IFS.Checkbox etc.), iconRight = icon name (Figma arrow-right),</p><p>iconLeft = icon name before the title (show-icon-left, Figma default arrow-caret-right-filled),</p><p>meta = short read-only info at the end of the title row (a count, a date, time left, a value, Body/M secondary, truncates first, <a href="../kit/guide/rules.html#r-14-17">rule 14.17</a>),</p><p>iconButton = { icon, label, onClick } (show-icon-button), top / bottom = slot nodes (with no title/description/avatar/control/icons</p><p>the title block is skipped, so a slots-only card holds just its slots),</p><p>tertiaryAction / primaryAction = Button props incl. children (show-buttons, show-tertiary-button, show-primary-button),</p><p>selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button.</p><pre class="d-code"><code>function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="ContentCard"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button.</li></ul>
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicator – Components – Catalyst Design System</title>
+<meta name="description" content="Indicator: A dot and a short text label for a status.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="indicator" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">6 · Feedback and status</a></div>
+    <h1>Indicator</h1>
+    <p class="d-lead">A dot and a short text label for a status.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Indicator</code></span><span>Figma: indicator-molecule</span></div>
+    <div id="review-slot" data-component="Indicator"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="data.jsx" data-index="5" data-preview="1" role="region" aria-label="Indicator preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Indicator</h3></div>
+      <div class="d-stage" data-gallery="data.jsx" data-index="5" data-name="Indicator" role="region" aria-label="Indicator examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Read-only status or category; not Chip.</li><li>Dot + text status label (e.g. &quot;● Active&quot; next to a page title). Types: the status words (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>, hue words still work); <code>archive</code> = neutral dot + <code>--color-text-softer</code>.</li></ul>
+    
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="badge.html"><b>Badge</b><span>A short, read-only label for a status or category.</span></a><a class="d-card" href="chip.html"><b>Chip</b><span>A clickable filter value or suggestion, which can be selected or removed.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Indicator</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251)', render: () =&gt; &lt;&gt;
+  {['s', 'xs'].map(z =&gt; (
+    &lt;Row key={z} label={z} style={{ gap: 'var(--space-600)' }}&gt;
+      {['orange', 'green', 'red', 'blue', 'purple', 'gray', 'cooper', 'archive', 'loading'].map(t =&gt; &lt;Indicator key={t} size={z} type={t}&gt;text&lt;/Indicator&gt;)}
+    &lt;/Row&gt;
+  ))}
+  &lt;Row label=&quot;button right&quot;&gt;&lt;Indicator type=&quot;blue&quot; buttonRight=&quot;system-close&quot; buttonLabel=&quot;Remove&quot;&gt;text&lt;/Indicator&gt;&lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>orange</code></td><td>info|success|warning|danger|neutral (the status words, <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>) or accent|disabled|cooper|archive|loading; the colour words orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3, the default is orange = warning)</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>s|xs</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>text</td></tr><tr><td><code>buttonRight</code></td><td><span class="d-softer">—</span></td><td>icon name (Figma &quot;button right&quot;: tertiary S icon-button), onButtonClick, buttonLabel.</td></tr><tr><td><code>onButtonClick</code></td><td><span class="d-softer">—</span></td><td>, buttonLabel.</td></tr><tr><td><code>buttonLabel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Indicator</code></summary><div class="d-kitnotes"><p>Figma: indicator-molecule (1074:180251)</p><p>Props: type info|success|warning|danger|neutral (the status words, <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>) or accent|disabled|cooper|archive|loading; the colour words</p><p>orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3, the default is orange = warning), size s|xs, children = text,</p><p>buttonRight = icon name (Figma &quot;button right&quot;: tertiary S icon-button), onButtonClick, buttonLabel.</p><pre class="d-code"><code>function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Indicator"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

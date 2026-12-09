@@ -6,7 +6,6 @@
   const mount = (el, node) => ReactDOM.createRoot(el).render(node);
   const NAMES = Object.keys(window.IFS_ICONS || {}).sort((a, b) => a.localeCompare(b));
 
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Icons are drawn from the kit’s own icon set (${NAMES.length} icons).`;
 

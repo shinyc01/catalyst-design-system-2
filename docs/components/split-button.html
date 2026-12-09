@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitButton – Components – Catalyst Design System</title>
+<meta name="description" content="SplitButton: A button with its main action and a caret that opens a menu of related actions.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="split-button" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
+    <h1>SplitButton</h1>
+    <p class="d-lead">A button with its main action and a caret that opens a menu of related actions.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.SplitButton</code></span><span>Figma: button</span></div>
+    <div id="review-slot" data-component="SplitButton"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="patterns-approval.jsx" data-index="3" data-preview="1" role="region" aria-label="SplitButton preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>SplitButton</h3></div>
+      <div class="d-stage" data-gallery="patterns-approval.jsx" data-index="3" data-name="SplitButton" role="region" aria-label="SplitButton examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Use (pattern helper, approval chain): the page's main action with a caret menu of related actions (Approve ▾ → Request revisions). Built from Button + IconButton + Menu.</li><li>Looks (1-S1 B + Stronger + Flip, 1-S2 B): Secondary = one outline round the whole button and one full-height divider in the Secondary edge colour; the halves lose their own edges and hover / press fill that half only. Primary keeps its two fills with the 1 px gap. Open: the caret half takes the open fill (Secondary Dark white 40, Light muted purple 500 at 40, Primary Light muted purple 400, Dark pressed) and the caret turns to point up (200 ms standard ease, none with reduced motion). The focused half sits on top, so its whole focus ring shows (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>).</li></ul>
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>SplitButton</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'SplitButton', figma: 'header-pattern main action [patterns] (138:291660)', render: () =&gt; (&lt;&gt;
+  &lt;Row label=&quot;states&quot;&gt;
+    &lt;SplitButton onClick={() =&gt; IFS.toast({ title: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () =&gt; IFS.toast({ title: 'Revisions requested', description: 'Sent back to Drew Ellis.' }) }]}&gt;Approve&lt;/SplitButton&gt;
+    &lt;SplitButton disabled iconLeft=&quot;system-check&quot; items={[{ label: 'Request revisions' }]}&gt;Approved&lt;/SplitButton&gt;
+    &lt;SplitButton disabled iconLeft=&quot;system-check&quot;&gt;Revisions requested&lt;/SplitButton&gt;
+    &lt;SplitButton type=&quot;secondary&quot; onClick={() =&gt; {}}&gt;Publish&lt;/SplitButton&gt;
+  &lt;/Row&gt;
+  {/* 1-S1 (owner Dec 7): Secondary = one outline and a full divider; open = the Stronger fill and the caret turned up (click the caret) */}
+  &lt;Row label=&quot;secondary with a menu · disabled&quot;&gt;
+    &lt;SplitButton type=&quot;secondary&quot; onClick={() =&gt; {}} items={[{ label: 'Publish and notify' }, { label: 'Schedule' }]}&gt;Publish&lt;/SplitButton&gt;
+    &lt;SplitButton type=&quot;secondary&quot; disabled items={[{ label: 'Schedule' }]}&gt;Publish&lt;/SplitButton&gt;
+  &lt;/Row&gt;
+&lt;/&gt;) });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label</td></tr><tr><td><code>type</code></td><td><code>primary</code></td><td>(default primary)</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>(default s), iconLeft, disabled, onClick</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>, disabled, onClick</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>, onClick</td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>items</code></td><td><span class="d-softer">—</span></td><td>[{ label, description, onClick, disabled }] (absent/empty = no dropdown)</td></tr><tr><td><code>menuLabel</code></td><td><code>More actions</code></td><td>(accessible name of the caret).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.SplitButton</code></summary><div class="d-kitnotes"><p>===================================================== SplitButton =====================================================</p><p>Pattern helper: header main action + dropdown menu — built from Button, IconButton, Menu. Figma draws it as (Figma: button + caret icon-button, the menu is a</p><p>single-select-list-molecule with a description line). Props: children = label, type (default primary), size (default s),</p><p>iconLeft, disabled, onClick, items = [{ label, description, onClick, disabled }] (absent/empty = no dropdown),</p><p>menuLabel (accessible name of the caret). Esc / outside click close the menu.</p><pre class="d-code"><code>function SplitButton({ children, type = 'primary', size = 's', iconLeft, disabled, disabledReason, onClick, items, menuLabel = 'More actions', className })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="SplitButton"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>menuLabel (accessible name of the caret). Esc / outside click close the menu.</li></ul>
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

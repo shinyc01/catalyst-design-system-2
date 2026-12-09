@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FolderItem – Components – Catalyst Design System</title>
+<meta name="description" content="FolderItem: One folder in the Cooper history.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="folder-item" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#cooper">10 · Cooper (AI)</a></div>
+    <h1>FolderItem</h1>
+    <p class="d-lead">One folder in the Cooper history.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.FolderItem</code></span><span>Figma: folder-item (3f47ea5f2935…) (Patterns 12:264108). One row in history: smart folder</span></div>
+    <div id="review-slot" data-component="FolderItem"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="patterns-cooper.jsx" data-index="12" data-preview="1" role="region" aria-label="FolderItem preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>FolderItem</h3></div>
+      <div class="d-stage" data-gallery="patterns-cooper.jsx" data-index="12" data-name="FolderItem" role="region" aria-label="FolderItem examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    
+    <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules below.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>FolderItem</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'FolderItem', figma: 'folder-item [patterns] (12:264108)', render: () =&gt; &lt;IFS.Inline gap=&quot;600&quot; align=&quot;start&quot; wrap style={stage}&gt;
+  &lt;Cap title=&quot;Default · Hover · Active&quot; w={231}&gt;&lt;div className=&quot;ifs-history__list&quot;&gt;&lt;FolderItem count={3}&gt;Strategy&lt;/FolderItem&gt;&lt;FolderItem state=&quot;hover&quot; onMore={() =&gt; {}} count={3}&gt;Harbor Substation&lt;/FolderItem&gt;&lt;FolderItem active count={2}&gt;Risk Analysis&lt;/FolderItem&gt;&lt;/div&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Select active · Selected&quot; w={231}&gt;&lt;div className=&quot;ifs-history__list&quot;&gt;&lt;FolderItem selectable&gt;Strategy&lt;/FolderItem&gt;&lt;FolderItem selectable selected&gt;Risk Analysis&lt;/FolderItem&gt;&lt;/div&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Rename&quot; w={231}&gt;&lt;FolderItem renaming&gt;Strategy&lt;/FolderItem&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Smart folders&quot; w={231}&gt;&lt;div className=&quot;ifs-history__list&quot;&gt;&lt;FolderItem icon=&quot;system-clock-time&quot; count={3}&gt;Reminders&lt;/FolderItem&gt;&lt;FolderItem icon=&quot;cooper-system-icon&quot; iconVariant=&quot;Default&quot; count={2}&gt;Recommendations&lt;/FolderItem&gt;&lt;FolderItem icon=&quot;system-trash-delete&quot; count={2}&gt;Trash&lt;/FolderItem&gt;&lt;/div&gt;&lt;/Cap&gt;
+&lt;/IFS.Inline&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icon</code></td><td><code>chat-folder</code></td><td>(default chat-folder)</td></tr><tr><td><code>iconVariant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>name</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>(Show counter), active, onClick</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>, onClick</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onMore</code></td><td><span class="d-softer">—</span></td><td>(⋯ on hover), selectable + selected + onSelectedChange (multi-select mode: checkbox replaces the icon), renaming + onRename(name) + onCancelRename, state hover (gallery).</td></tr><tr><td><code>selectable</code></td><td><span class="d-softer">—</span></td><td>+ selected + onSelectedChange (multi-select mode: checkbox replaces the icon), renaming + onRename(name) + onCancelRename, state hover (gallery).</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>+ onSelectedChange (multi-select mode: checkbox replaces the icon), renaming + onRename(name) + onCancelRename, state hover (gallery).</td></tr><tr><td><code>onSelectedChange</code></td><td><span class="d-softer">—</span></td><td>(multi-select mode: checkbox replaces the icon), renaming + onRename(name) + onCancelRename, state hover (gallery).</td></tr><tr><td><code>renaming</code></td><td><span class="d-softer">—</span></td><td>+ onRename(name) + onCancelRename, state hover (gallery).</td></tr><tr><td><code>onRename</code></td><td><span class="d-softer">—</span></td><td>(name) + onCancelRename, state hover (gallery).</td></tr><tr><td><code>onCancelRename</code></td><td><span class="d-softer">—</span></td><td>, state hover (gallery).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.FolderItem</code></summary><div class="d-kitnotes"><p>Figma: folder-item (3f47ea5f2935…) (Patterns 12:264108). One row in history: smart folder, user folder, Search, Start new chat.</p><p>Props: icon (default chat-folder), children = name, count (Show counter), active, onClick, onMore (⋯ on hover),</p><p>selectable + selected + onSelectedChange (multi-select mode: checkbox replaces the icon), renaming + onRename(name) + onCancelRename,</p><p>state hover (gallery).</p><pre class="d-code"><code>function FolderItem({ icon = 'chat-folder', iconVariant, children, count, active, onClick, onMore, selectable, selected, onSelectedChange, renaming, onRename, onCancelRename, state, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="FolderItem"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

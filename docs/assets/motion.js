@@ -9,7 +9,6 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Header status and kit line */
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Token values are generated from dist/tokens.json.`;
 
@@ -81,7 +80,7 @@
 
   /* Loops: the kit's own loader, skeleton and Cooper caret */
   mount($('#mo-loops'), h(React.Fragment, null,
-    box(`Spin · ${ms('--motion-loop-spin')} ms`, 'The dotted loader, the only loader. One turn every 1.4 s.', h(IFS.Spinner, { text: 'Loading investments…' }), true),
+    box(`Spin · ${ms('--motion-loop-spin')} ms`, 'The only loader. It doesn’t rotate: one line at a time grows outward and brightens, moving round once every 1.6 s.', h(IFS.Spinner, { text: 'Loading investments…' }), true),
     box(`Pulse · ${ms('--motion-loop-pulse')} ms`, 'Skeletons: still shapes with a slow pulse.',
       h('div', { className: 'd-mo-skel', 'aria-hidden': true }, h(IFS.Skeleton, { width: '60%', height: 16 }), h(IFS.Skeleton, { height: 12 }), h(IFS.Skeleton, { width: '80%', height: 12 }), h(IFS.Skeleton, { width: '40%', height: 12 })), true),
     box(`Blink · ${ms('--motion-loop-blink')} ms`, 'The Cooper caret while an answer is written.',
@@ -193,7 +192,7 @@
     '--motion-ease-standard': 'Changes on screen.', '--motion-ease-enter': 'Opening.', '--motion-ease-exit': 'Closing.', '--motion-ease-linear': 'Loops.',
     '--motion-distance-2': 'The small drop or rise of anything opening. 0 with reduced motion.',
     '--motion-distance-16': 'Arrivals from the end side: snackbars, notifications. 0 with reduced motion.',
-    '--motion-loop-spin': 'The dotted loader: one turn. Three times slower with reduced motion.',
+    '--motion-loop-spin': 'The loader: one round. Three times slower with reduced motion.',
     '--motion-loop-pulse': 'The skeleton pulse and the Cooper “thinking” shimmer. Stops with reduced motion.',
     '--motion-loop-blink': 'The Cooper text caret. Stops with reduced motion.',
     '--motion-end': 'A helper: 1 in left-to-right, −1 in right-to-left, so arrivals come from the end side.',

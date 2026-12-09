@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu – Components – Catalyst Design System</title>
+<meta name="description" content="Menu: The shared list that Select, MultiSelect, Combobox and menu buttons open: items, groups, dividers, checks and keyboard. It is not placed on its own; use it through one of those.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="menu" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">5 · Containers and overlays</a></div>
+    <h1>Menu</h1>
+    <p class="d-lead">The shared list that Select, MultiSelect, Combobox and menu buttons open: items, groups, dividers, checks and keyboard. It is not placed on its own; use it through one of those.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Menu</code></span><span>Figma: single-select-list-molecule (445715ff…</span><a href="#rules">4 rules</a></div>
+    <div id="review-slot" data-component="Menu"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="selection.jsx" data-index="4" data-preview="1" role="region" aria-label="Menu preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Menu</h3></div>
+      <div class="d-stage" data-gallery="selection.jsx" data-index="4" data-name="Menu" role="region" aria-label="Menu examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Small anchored list, picker or mini-form; not Tooltip, Drawer.</li><li>The one shared list: the items, groups, dividers, checks and keys that menu buttons (<code>Menu</code> with a <code>trigger</code> or <code>more</code>), <code>Select</code>, <code>MultiSelect</code> and <code>Combobox</code> open; it sits with <code>Popover</code> among the containers and overlays. Rules 14.9 (the list), 9.7 (keys), 3.8 (offsets). Figma: <code>single-select-list-molecule</code> and <code>-atom</code> (Selection).</li><li>The option popup. Group headers only when the list mixes kinds or sources (Recent / Suggested / Results).</li><li>One option row in a single-select popup: the shared Menu list row (see <code>menu · Menu</code> under Surfaces).</li></ul>
+    
+    
+    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Options (3-E, 3-E4, 3-E5): 1 line, or 2 lines with a <code>description</code> (pick by content, size <code>l</code> for descriptions); text in <code>--color-text</code> at rest, on hover and when picked; only the row fill marks hover (<code>--color-state-menu-hover</code>: Dark white 20, Light the normal hover) and only the check marks the pick, on the first line of a 2-line row; descriptions <code>--color-text-soft</code>, unchanged on hover.</li><li>Groups (3-E, 3-E2): <code>{ title }</code> draws a list group title (12 bold capitals, tracking +0.3, <code>--color-text-group-title</code>: Dark #999, Light core 450, extra space above, not hoverable) and the list adds a divider before every group title but the first.</li><li>Trigger: gets <code>aria-haspopup=&quot;menu&quot;</code> and <code>aria-expanded</code>; its open look is the menu trigger open look (buttons).</li><li>Code: the shared Menu list (the full entry is <code>menu · Menu</code> under Surfaces): <code>Select</code>, <code>MultiSelect</code> and <code>Combobox</code> open it as their option list, menu buttons as a command menu anchored to a trigger (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>, sizes and the 4 offset <a href="../kit/guide/rules.html#r-3-8">rule 3.8</a>). Motion: the list opens with a 2 drop in 100 and fades out in 50 (<a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>). Items take an icon, shortcut, description (a 2-line option), danger, disabled with a reason, a selected check, dividers, group titles and submenus; <code>Select</code> options take <code>description</code> and <code>{ title }</code> groups too. Pattern helpers such as SplitButton are built on it.</li></ul>
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-3-8">Rule 3.8</a> Menus, dropdowns and popovers</li><li><a href="../kit/guide/rules.html#r-12-7">Rule 12.7</a> NavBar</li><li><a href="../kit/guide/rules.html#r-14-2">Rule 14.2</a> One Primary per container</li><li><a href="../kit/guide/rules.html#r-14-9">Rule 14.9</a> One of each</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="select.html"><b>Select</b><span>Picks one option from a list that opens under the field.</span></a><a class="d-card" href="multi-select.html"><b>MultiSelect</b><span>Picks several options from a list; picked options show as chips in the field.</span></a><a class="d-card" href="combobox.html"><b>Combobox</b><span>Picks one option by typing to filter a long list.</span></a><a class="d-card" href="popover.html"><b>Popover</b><span>Small content anchored to a control: a list, a picker or a short form.</span></a><a class="d-card" href="tooltip.html"><b>Tooltip</b><span>A short hint that names or explains a control, on hover and on keyboard focus.</span></a><a class="d-card" href="drawer.html"><b>Drawer</b><span>An on-demand task or detail that slides in from the edge of the screen.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Menu</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Menu', figma: 'single-select-list-molecule (153:62054) · single-select-list-atom (153:61939)', render: () =&gt; &lt;&gt;
+  &lt;Row label=&quot;list · size s (200) · size l (320, with descriptions)&quot; style={{ alignItems: 'flex-start' }}&gt;
+    &lt;Menu inline items={MENU} /&gt;
+    &lt;Menu inline items={[{ label: 'Default' }, { label: 'Hover', state: 'hover' }, { label: 'Selected', selected: true }, { label: 'Disabled', disabled: true }, { label: 'Danger', danger: true }]} /&gt;
+    &lt;Menu inline size=&quot;l&quot; items={[{ label: 'Approve', description: 'Moves the item to the next stage' }, { label: 'Approve with note', description: 'Adds a note for the next approver' }]} /&gt;
+  &lt;/Row&gt;
+  &lt;Row label=&quot;groups (3-E, owner Dec 8): 1 line · 2 lines with a description (check on the first line, 3-E5) · a divider before each new group&quot; style={{ alignItems: 'flex-start' }}&gt;
+    &lt;Menu inline size=&quot;l&quot; label=&quot;Reviewer&quot; items={REVIEWERS(false)} /&gt;
+    &lt;Menu inline size=&quot;l&quot; label=&quot;Reviewer, with roles&quot; items={REVIEWERS(true)} /&gt;
+  &lt;/Row&gt;
+  &lt;Row label=&quot;Select opens the same list (groups, 2-line options)&quot; style={{ alignItems: 'flex-start', height: 300 }}&gt;
+    &lt;div style={{ width: 320 }}&gt;&lt;Select size=&quot;m&quot; defaultOpen label=&quot;Reviewer&quot; listSize=&quot;l&quot; defaultValue={1} options={REVIEWER_OPTS} /&gt;&lt;/div&gt;
+  &lt;/Row&gt;
+  &lt;Row label=&quot;destructive last · copy link · disabled with reason&quot; style={{ alignItems: 'flex-start' }}&gt;
+    &lt;Menu inline items={[{ label: 'Delete', icon: 'system-trash-delete', destructive: true }, { label: 'Copy link', copy: true }, { label: 'Compare', icon: 'compare', disabled: true, reason: 'Compare is not available for a Draft in the Input stage' }, { label: 'Rename', icon: 'system-edit-rename' }]} /&gt;
+  &lt;/Row&gt;
+  &lt;Row label=&quot;trigger: more (⋯) end / button start&quot; style={{ alignItems: 'flex-start', height: 280 }}&gt;
+    &lt;div style={{ width: 240, display: 'flex', justifyContent: 'flex-end' }}&gt;&lt;Menu defaultOpen more items={MENU} label=&quot;More actions&quot; /&gt;&lt;/div&gt;
+    &lt;div style={{ width: 240, marginLeft: 'var(--space-800)' }}&gt;&lt;Menu align=&quot;start&quot; items={[{ label: 'Resize', icon: 'arrow-diagonal-expand', items: [{ label: 'Small' }, { label: 'Medium', selected: true }, { label: 'Large' }] }, { label: 'Remove', icon: 'system-trash-delete', danger: true }]}
+      label=&quot;Widget actions&quot; trigger={&lt;IFS.Button type=&quot;secondary&quot; size=&quot;s&quot; iconRight=&quot;arrow-caret-down-filled&quot;&gt;Open menu&lt;/IFS.Button&gt;} /&gt;&lt;/div&gt;
+  &lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ label, icon, shortcut (Figma show-shortcut), description (Figma description line), danger, disabled, reason (tooltip on a disabled item), selected (check), prefix (node before the label), items (submenu), keepOpen, onClick(item, event), hidden } | { divider: true } | { title: 'Group' } (a list group title: not focusable, a divider is added before every one but the first, 3-E)]</td></tr><tr><td><code>trigger</code></td><td><span class="d-softer">—</span></td><td>(element, gets aria-haspopup/aria-expanded and the pressed look) or anchor (DOMRect or element, for menus opened elsewhere) or inline (just the list, in place: galleries and custom popovers), open / defaultOpen / onOpenChange</td></tr><tr><td><code>more</code></td><td><span class="d-softer">—</span></td><td>(true or a label): the standard &quot;more actions&quot; trigger, a ghost S IconButton with ⋯ (system-dots-horizont).</td></tr><tr><td><code>anchor</code></td><td><span class="d-softer">—</span></td><td>(DOMRect or element, for menus opened elsewhere) or inline (just the list, in place: galleries and custom popovers), open / defaultOpen / onOpenChange</td></tr><tr><td><code>inline</code></td><td><code>false</code></td><td>(just the list, in place: galleries and custom popovers), open / defaultOpen / onOpenChange</td></tr><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td>/ defaultOpen / onOpenChange</td></tr><tr><td><code>defaultOpen</code></td><td><code>false</code></td><td>/ onOpenChange</td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>(item)</td></tr><tr><td><code>align</code></td><td><code>end</code></td><td>end|start</td></tr><tr><td><code>position</code></td><td><code>down</code></td><td>down|up (flips when there is no room), size s (200, action menus) | l (320 = popover width, items with descriptions)</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>s (200, action menus) | l (320 = popover width, items with descriptions)</td></tr><tr><td><code>width</code></td><td><span class="d-softer">—</span></td><td>, items with descriptions</td></tr><tr><td><code>label</code></td><td><code>Menu</code></td><td>, icon</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Menu</code></summary><div class="d-kitnotes"><p>Figma: single-select-list-molecule (445715ff…, 153:62054) of single-select-list-atom (1e822b07…, 153:61939), Size S (32):</p><p>4px padding, radius 4, the level 2 dark glass (--color-surface-elevation-1, black 85), the solid level 2 edge --color-border-floating, --blur-80;</p><p>rows Body/M/regular in --color-text at rest, on hover and when picked (3-E4); hover = --color-state-menu-hover (Dark white 20, Light the normal hover).</p><p>Menu is the one shared list: menu buttons open it; Select, MultiSelect and Combobox open the same list look (OptionList above), with the same</p><p>option variants (1 line, or 2 lines with a description, the check on the first line: 3-E, 3-E5), group titles (12 bold capitals, 3-E2) and a divider before each new group.</p><p>A dropdown of commands anchored to a trigger. Rendered at the end of &lt;body&gt; (Floating), so no scrolling or blurred parent clips it.</p><p>Props: items = [{ label, icon, shortcut (Figma show-shortcut), description (Figma description line), danger, disabled, reason (tooltip on</p><p>a disabled item), selected (check), prefix (node before the label), items (submenu), keepOpen, onClick(item, event), hidden }</p><p>| { divider: true } | { title: 'Group' } (a list group title: not focusable, a divider is added before every one but the first, 3-E)],</p><p>trigger (element, gets aria-haspopup/aria-expanded and the pressed look) or anchor (DOMRect or element, for menus opened elsewhere)</p><p>or inline (just the list, in place: galleries and custom popovers),</p><p>open / defaultOpen / onOpenChange, onSelect(item), align end|start, position down|up (flips when there is no room),</p><p>size s (200, action menus) | l (320 = popover width, items with descriptions), label (accessible name).</p><p>more (true or a label): the standard &quot;more actions&quot; trigger, a ghost S IconButton with ⋯ (system-dots-horizont).</p><p>Item extras: destructive (red, moved last after a divider), copy (a &quot;Copy link&quot; item: shows &quot;Copied&quot; ✓ for 2 s and stays open),</p><p>submenu (same as items). width (px) only for a one-off fixed width; prefer size.</p><p>The one menu of the kit (CommentMenu, CooperMenu and the comment/thread ⋯ menus).</p><p>Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger.</p><pre class="d-code"><code>function Menu({ items = [], trigger, more, anchor, inline = false, open, defaultOpen = false, onOpenChange, onSelect, align = 'end', position = 'down', size = 's', width, label = 'Menu', className, style })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Menu"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>option variants (1 line, or 2 lines with a description, the check on the first line: 3-E, 3-E5), group titles (12 bold capitals, 3-E2) and a divider before each new group.</li><li>| { divider: true } | { title: 'Group' } (a list group title: not focusable, a divider is added before every one but the first, 3-E)],</li><li>trigger (element, gets aria-haspopup/aria-expanded and the pressed look) or anchor (DOMRect or element, for menus opened elsewhere)</li><li>Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger.</li></ul>
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

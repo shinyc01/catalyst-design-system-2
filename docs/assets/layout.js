@@ -24,7 +24,6 @@
   const px = v => { if (v == null) return ''; const n = num(v); return n == null ? String(v) : String(n); };
   const vals = n => (byName.get(n) || {}).values || {};
 
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Token values are generated from dist/tokens.json.`;
 

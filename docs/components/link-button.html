@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkButton – Components – Catalyst Design System</title>
+<meta name="description" content="LinkButton: Moves to another screen or page. A button-shaped link with an arrow at the end and a label that says what happens.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="link-button" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
+    <h1>LinkButton</h1>
+    <p class="d-lead">Moves to another screen or page. A button-shaped link with an arrow at the end and a label that says what happens.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.LinkButton</code></span><a href="#rules">1 rule</a></div>
+    <div id="review-slot" data-component="LinkButton"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="button.jsx" data-index="1" data-preview="1" role="region" aria-label="LinkButton preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>LinkButton</h3></div>
+      <div class="d-stage" data-gallery="button.jsx" data-index="1" data-name="LinkButton" role="region" aria-label="LinkButton examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>A move to another screen or object inside Catalyst: open an investment, go to the scenarios.</li><li>An action you do on another page: “Edit budget”, with the arrow saying it happens there.</li><li>A page outside Catalyst: the external-link icon in place of the arrow, and “(opens in a new tab)” for screen readers (<a href="../kit/guide/rules.html#r-8-10">rules 8.10</a>, 14.1).</li></ul>
+    <h3>When not to use</h3><ul class="d-list d-soft"><li>Anything that changes data or opens a surface on this screen (a dialog, drawer or menu): use <code>Button</code>.</li><li>A link inside a sentence people read: use a text link.</li></ul>
+    
+    <h3>How it behaves</h3><ul class="d-list d-soft"><li>It is a real link (<code>&lt;a href&gt;</code>): it opens in a new tab with Ctrl or ⌘ click and shows its address.</li><li>The Ghost look by default, with the same hover, press and focus as a Ghost button; Primary for the main call to action of a page.</li><li>Disabled stays a link without an address (<code>aria-disabled</code>), with the reason in a tooltip, as Button does.</li></ul>
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    <ul class="d-list d-soft"><li>The label always says what happens: “Open …”, “Go to …”, or the action itself when it is done on another page (“Edit budget”).</li><li>The words say what happens; the arrow says it happens on another page. Never an arrow alone, never “Click here”.</li></ul>
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-1">Rule 14.1</a> Actions are buttons; moves are LinkButtons</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="button.html"><b>Button</b><span>Starts an action on this screen: save, send, open a dialog. One button type per job, one Primary per container.</span></a><a class="d-card" href="page-header.html"><b>PageHeader</b><span>The thin header inside one entity: back, title, ID, status, progress and actions.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>LinkButton</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'LinkButton', figma: 'button (65:3211) on a link; arrow-right / chat-external-link at the end (not in Figma yet)', render: () =&gt; &lt;&gt;
+  {['ghost', 'secondary', 'tertiary', 'primary'].map(t =&gt; (
+    &lt;Row key={t} label={t}&gt;
+      {states.map(s =&gt; &lt;IFS.LinkButton key={s || 'default'} type={t} state={s} href=&quot;#scenario-12&quot; onClick={e =&gt; e.preventDefault()}&gt;Open scenario&lt;/IFS.LinkButton&gt;)}
+      &lt;IFS.LinkButton type={t} href=&quot;#scenario-12&quot; disabled&gt;Open scenario&lt;/IFS.LinkButton&gt;
+    &lt;/Row&gt;
+  ))}
+  &lt;Row label=&quot;the action happens on another page&quot;&gt;&lt;IFS.LinkButton href=&quot;#budget&quot; onClick={e =&gt; e.preventDefault()}&gt;Edit budget&lt;/IFS.LinkButton&gt;&lt;IFS.LinkButton href=&quot;#budgets&quot; onClick={e =&gt; e.preventDefault()}&gt;Go to budgets&lt;/IFS.LinkButton&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;external (opens in a new tab)&quot;&gt;&lt;IFS.LinkButton href=&quot;https://www.ifs.com&quot; external&gt;IFS help centre&lt;/IFS.LinkButton&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;sizes l / m / s&quot;&gt;{['l', 'm', 's'].map(z =&gt; &lt;IFS.LinkButton key={z} size={z} href=&quot;#scenario-12&quot; onClick={e =&gt; e.preventDefault()}&gt;Open scenario&lt;/IFS.LinkButton&gt;)}&lt;/Row&gt;
+  &lt;Row label=&quot;disabled with a reason&quot;&gt;&lt;IFS.LinkButton href=&quot;#scenario-12&quot; disabled disabledReason=&quot;Only portfolio owners can open draft scenarios&quot;&gt;Open draft scenario&lt;/IFS.LinkButton&gt;&lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>(required)</td></tr><tr><td><code>type</code></td><td><code>ghost</code></td><td>primary|secondary|tertiary|ghost (default ghost, as Button href was)</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>l|m|s (default m), iconLeft, external</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>, external</td></tr><tr><td><code>external</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>(stays a link: &lt;a aria-disabled&gt;, no href)</td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>)</td></tr><tr><td><code>target</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>rel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.LinkButton</code></summary><div class="d-kitnotes"><p>LinkButton (1-L1, <a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>): a move to another page with the Button look, rendered as a real link (&lt;a href&gt;), so it opens</p><p>in a new tab, shows its address and is read as a link. Button stays for actions on this screen.</p><p>The label says where it goes (&quot;Open scenario&quot;, &quot;Go to budgets&quot;) or names the action when it happens on another page (&quot;Edit budget&quot;);</p><p>arrow-right at the end says it happens on another page (it flips in RTL). external (or target=&quot;_blank&quot;): a page that opens in a new</p><p>tab shows chat-external-link instead, adds visually hidden &quot;(opens in a new tab)&quot; and rel=&quot;noopener noreferrer&quot;.</p><p>Props: href (required), children = label, type primary|secondary|tertiary|ghost (default ghost, as Button href was), size l|m|s</p><p>(default m), iconLeft, external, disabled (stays a link: &lt;a aria-disabled&gt;, no href), disabledReason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), state (gallery),</p><p>plus any &lt;a&gt; attribute.</p><pre class="d-code"><code>function LinkButton({ href, type = 'ghost', size = 'm', iconLeft, external, children, state, className, onClick, disabled, disabledReason, target, rel, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="LinkButton"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <ul class="d-list d-soft"><li>Screen readers say “link”, so people know it moves them (WCAG 2.4.4, link purpose).</li><li>The arrow and the external icon are decoration; the label carries the meaning. An outside page adds “(opens in a new tab)” to the name.</li></ul>
+    
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

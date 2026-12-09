@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawer – Components – Catalyst Design System</title>
+<meta name="description" content="Drawer: An on-demand task or detail that slides in from the edge of the screen.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="drawer" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">5 · Containers and overlays</a></div>
+    <h1>Drawer</h1>
+    <p class="d-lead">An on-demand task or detail that slides in from the edge of the screen.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Drawer</code></span><span>Figma: drawer-organism</span></div>
+    <div id="review-slot" data-component="Drawer"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="surfaces.jsx" data-index="4" data-preview="1" role="region" aria-label="Drawer preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Drawer</h3></div>
+      <div class="d-stage" data-gallery="surfaces.jsx" data-index="4" data-name="Drawer" role="region" aria-label="Drawer examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>A larger task or detail on the same view, opened when needed (<a href="../kit/guide/rules.html#r-14-14">rule 14.14</a>).</li></ul>
+    <h3>When not to use</h3><ul class="d-list d-soft"><li>Context that is always relevant: use <code>Panel</code>.</li><li>A short blocking task: use <code>Modal</code>.</li></ul>
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="panel.html"><b>Panel</b><span>Always-relevant side context, docked in the layout next to the page.</span></a><a class="d-card" href="modal.html"><b>Modal</b><span>A focused task people must finish or cancel before going back to the page.</span></a><a class="d-card" href="popover.html"><b>Popover</b><span>Small content anchored to a control: a list, a picker or a short form.</span></a><a class="d-card" href="menu.html"><b>Menu</b><span>The shared list that Select, MultiSelect, Combobox and menu buttons open: items, groups, dividers, checks and keyboard. It is not placed on its own; use it through one of those.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Drawer</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Drawer', figma: 'drawer-organism (4394:21241)', render: () =&gt; &lt;SurfDemoDrawer /&gt; });
+function SurfDemoDrawer() {
+  const [open, setOpen] = React.useState(false);
+  return &lt;&gt;
+    &lt;Row label=&quot;Expanded true / false&quot; top&gt;
+      &lt;Drawer inline height={709} title=&quot;{title}&quot; tabs={&lt;Tabs /&gt;} subtitle=&quot;{Subtitle}&quot; segmented={&lt;Seg /&gt;} /&gt;
+      &lt;Drawer inline title=&quot;{title}&quot; defaultExpanded={false} /&gt;
+    &lt;/Row&gt;
+    &lt;Live&gt;
+      &lt;Button type=&quot;primary&quot; onClick={() =&gt; setOpen(true)}&gt;Open drawer&lt;/Button&gt;
+      &lt;Drawer open={open} onOpenChange={setOpen} title=&quot;Node details&quot; subtitle=&quot;Pump station 4&quot;&gt;&lt;Filler&gt;Esc or ✕ closes. Diagonal button collapses to the header.&lt;/Filler&gt;&lt;/Drawer&gt;
+    &lt;/Live&gt;
+  &lt;/&gt;;
+}</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td>/ defaultOpen / onOpenChange</td></tr><tr><td><code>defaultOpen</code></td><td><span class="d-softer">—</span></td><td>/ onOpenChange</td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(Header slot)</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>/ defaultExpanded=true / onExpandedChange (Figma Expanded, False = header only)</td></tr><tr><td><code>defaultExpanded</code></td><td><code>true</code></td><td>true / onExpandedChange (Figma Expanded, False = header only)</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>(Figma Expanded, False = header only)</td></tr><tr><td><code>collapsible</code></td><td><code>true</code></td><td>(show the diagonal collapse/expand button)</td></tr><tr><td><code>showClose</code></td><td><code>true</code></td><td>(show-button-close)</td></tr><tr><td><code>tabs</code></td><td><span class="d-softer">—</span></td><td>(node, show-tabs), subtitle + segmented (node, show-subtitle / show-segmented-control)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>+ segmented (node, show-subtitle / show-segmented-control)</td></tr><tr><td><code>segmented</code></td><td><span class="d-softer">—</span></td><td>(node, show-subtitle / show-segmented-control)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>(Content slot)</td></tr><tr><td><code>side</code></td><td><code>right</code></td><td>right|left</td></tr><tr><td><code>overlay</code></td><td><code>none</code></td><td>none|strong|base, height</td></tr><tr><td><code>height</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>(renders in place — gallery).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Drawer</code></summary><div class="d-kitnotes"><p>Figma: drawer-organism (4394:21241)</p><p>Props: open / defaultOpen / onOpenChange, title (Header slot), expanded / defaultExpanded=true / onExpandedChange</p><p>(Figma Expanded, False = header only), collapsible (show the diagonal collapse/expand button),</p><p>showClose (show-button-close), tabs (node, show-tabs), subtitle + segmented (node, show-subtitle /</p><p>show-segmented-control), children (Content slot), side right|left, overlay none|strong|base,</p><p>height, inline (renders in place — gallery). Esc closes.</p><pre class="d-code"><code>function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Drawer"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <ul class="d-list d-soft"><li>Esc closes it and focus returns to the trigger (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>).</li></ul>
+    
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

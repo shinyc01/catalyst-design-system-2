@@ -8,7 +8,6 @@
   const val = (n, m = 'comfortable') => (byName.get(n) || {}).values?.[m];
   const px = v => { const m = /^(-?[\d.]+)rem(\/([\d.]+)rem)?$/.exec(v || ''); return m ? ` (${+m[1] * 16}${m[3] ? '/' + +m[3] * 16 : ''}px)` : ''; };
 
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). ${T.count} tokens and ${T.deprecatedCount} old names, generated from dist/tokens.json.`;
 

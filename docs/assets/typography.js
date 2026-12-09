@@ -27,7 +27,6 @@
   const signed = v => { const n = parseFloat(v); return n === 0 ? '0' : (n < 0 ? '−' + Math.abs(n) : '+' + n); };
 
   /* Header status and kit line */
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Token values are generated from dist/tokens.json.`;
 

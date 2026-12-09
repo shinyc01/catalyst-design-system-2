@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextArea – Components – Catalyst Design System</title>
+<meta name="description" content="TextArea: Several lines of text, such as a business case or a reason.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="text-area" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
+    <h1>TextArea</h1>
+    <p class="d-lead">Several lines of text, such as a business case or a reason.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.TextArea</code></span><span>Figma: text-area-organism</span><a href="#rules">1 rule</a></div>
+    <div id="review-slot" data-component="TextArea"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="forms.jsx" data-index="1" data-preview="1" role="region" aria-label="TextArea preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>TextArea</h3></div>
+      <div class="d-stage" data-gallery="forms.jsx" data-index="1" data-name="TextArea" role="region" aria-label="TextArea examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Single-line / multi-line text.</li><li>Multi-line text. L full page (starts 140 tall), M compact (starts 100). Width 140–400px. Grows with the text up to <code>maxHeight</code>, then scrolls inside; it never grows without end (2-D). No edit icon (IF-U2). Set <code>maxHeight</code> per use: a page form larger (default 400 at L), a dialog or chat input smaller (default 160 at M). <code>maxLength</code> shows the count &quot;n / max&quot; at the end of the description line, only when there is a limit; past it the count turns red and the field shows &quot;Shorten it to {max} characters&quot; (the limit isn't enforced while typing, so pasted text can be shortened).</li></ul>
+    
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="read-only">
+    <h2 id="read-only">Read-only</h2>
+    <p class="d-soft">Decided Dec 7 (2-A). For a value people may read and copy but not change, such as an approved or locked investment: a quiet box with no fill, no bottom line and a soft outline. The text stays full contrast, and Tab still reaches it. Disabled is for a field that does not apply right now; its text is faint on purpose.</p>
+    <div class="d-stage" id="read-only-text-area" data-readonly-for="TextArea" role="region" aria-label="Read-only, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <ul class="d-list d-soft"><li>Set <code>readOnly</code> on the field (rule 14.23).</li></ul>
+  </section>
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-4">Rule 14.4</a> Forms</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="text-field.html"><b>TextField</b><span>One line of text or a number someone types, with a label above it.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>TextArea</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'TextArea', figma: 'text-area-organism (3024:9383)', render: () =&gt; &lt;&gt;
+  {fieldStates(TextArea)}
+  &lt;Row label=&quot;grows to maxHeight, then scrolls; count with maxLength (2-D, Dec 8)&quot;&gt;
+    &lt;TextArea style={W} label=&quot;Business case&quot; description=&quot;Why this investment, in a few sentences.&quot; maxLength={500} maxHeight={400}
+      defaultValue=&quot;Replaces the 1968 transformer at North Substation. The 2025 inspection rated failure risk high.&quot; /&gt;
+    &lt;TextArea size=&quot;m&quot; style={W} label=&quot;Comment for the reviewer&quot; maxHeight={160} description=&quot;No limit: grows to 160, then scrolls.&quot; defaultValue={'Line 1\nLine 2\nLine 3\nLine 4\nLine 5\nLine 6\nLine 7\nLine 8'} /&gt;
+    &lt;TextArea size=&quot;m&quot; style={W} label=&quot;Summary&quot; maxLength={40} defaultValue=&quot;Past the limit: the count turns red and the error shows.&quot; /&gt;
+  &lt;/Row&gt;
+  &lt;Row label=&quot;Cooper writes in real time (IF-U3, simulated stream)&quot;&gt;&lt;CooperStream C={TextArea} label=&quot;Business case&quot;
+    text=&quot;Replaces the 1968 transformer at North Substation. The 2025 inspection rated failure risk high, and a failure would cut power to 4,200 customers.&quot; /&gt;&lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>l</code></td><td>l (starts 140 tall) | m (starts 100), label, hint, placeholder, description, error, warning, readOnly, disabled, iconLeft, cooper</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>, hint, placeholder, description, error, warning, readOnly, disabled, iconLeft, cooper</td></tr><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td>, placeholder, description, error, warning, readOnly, disabled, iconLeft, cooper</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>, error, warning, readOnly, disabled, iconLeft, cooper</td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>, warning, readOnly, disabled, iconLeft, cooper</td></tr><tr><td><code>warning</code></td><td><span class="d-softer">—</span></td><td>, readOnly, disabled, iconLeft, cooper</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>, iconLeft, cooper</td></tr><tr><td><code>readOnly</code></td><td><span class="d-softer">—</span></td><td>, disabled, iconLeft, cooper</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>, cooper</td></tr><tr><td><code>suffix</code></td><td><span class="d-softer">—</span></td><td>(Figma show-right-text): a code or unit at the top end of the box. cooper + onCooperChange: the mark stays until the first edit.</td></tr><tr><td><code>cooper</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onCooperChange</code></td><td><span class="d-softer">—</span></td><td>: the mark stays until the first edit.</td></tr><tr><td><code>cooperWriting</code></td><td><span class="d-softer">—</span></td><td>(IF-U3, as TextField)</td></tr><tr><td><code>cooperDoneLabel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>generating</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td>(the * marker + native <code>required</code>, as TextField), value / defaultValue / onChange(value, event)</td></tr><tr><td><code>maxHeight</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>maxLength</code></td><td><span class="d-softer">—</span></td><td>: the count &quot;n / max&quot; shows at the end of the description line, only when there is a limit; past the limit it turns red and the field shows the error &quot;Shorten it to {max} characters&quot; (or your <code>error</code>).</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>/ defaultValue / onChange(value, event)</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>/ onChange(value, event)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(value, event)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.TextArea</code></summary><div class="d-kitnotes"><p>Figma: text-area-organism (3024:9383)</p><p>Props: size l (starts 140 tall) | m (starts 100), label, hint, placeholder, description, error, warning, readOnly, disabled, iconLeft,</p><p>cooper, cooperWriting (IF-U3, as TextField), required (the * marker + native <code>required</code>, as TextField), value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only).</p><p>2-D: the box grows with the text up to <code>maxHeight</code>, then scrolls inside; it never grows without end. Set it per use: a page</p><p>form larger, a dialog or chat input smaller (a number in px, or a CSS length, default 400 at l, 160 at m, the sizes the owner saw).</p><p>maxLength: the count &quot;n / max&quot; shows at the end of the description line, only when there is a limit; past the limit it turns red and</p><p>the field shows the error &quot;Shorten it to {max} characters&quot; (or your <code>error</code>). The limit is not enforced while typing, so pasted text can be shortened.</p><p>suffix (Figma show-right-text): a code or unit at the top end of the box. cooper + onCooperChange: the mark stays until the</p><p>first edit. Read-only inside IFS.Form busy.</p><pre class="d-code"><code>function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, maxHeight, maxLength, value, defaultValue = '', onChange, state, className, style, id, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="TextArea"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>cooper, cooperWriting (IF-U3, as TextField), required (the * marker + native <code>required</code>, as TextField), value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only).</li></ul>
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/forms-decided.js?v=202612090059"></script>
+</body>
+</html>

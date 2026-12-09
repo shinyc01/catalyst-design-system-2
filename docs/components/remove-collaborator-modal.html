@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemoveCollaboratorModal – Components – Catalyst Design System</title>
+<meta name="description" content="RemoveCollaboratorModal: Confirms removing a collaborator from a record.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="remove-collaborator-modal" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">11 · Collaboration and comments</a></div>
+    <h1>RemoveCollaboratorModal</h1>
+    <p class="d-lead">Confirms removing a collaborator from a record.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>In the kit as <code>IFS.RemoveCollaboratorModal</code></span></div>
+    <div id="review-slot" data-component="RemoveCollaboratorModal"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="patterns-collaboration.jsx" data-index="8" data-preview="1" role="region" aria-label="RemoveCollaboratorModal preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>RemoveCollaboratorModal</h3></div>
+      <div class="d-stage" data-gallery="patterns-collaboration.jsx" data-index="8" data-name="RemoveCollaboratorModal" role="region" aria-label="RemoveCollaboratorModal examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    
+    <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules below.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>RemoveCollaboratorModal</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'RemoveCollaboratorModal', figma: 'modal-organism Remove this collaborator? [patterns] (12:12281)', render: () =&gt;
+  &lt;IFS.RemoveCollaboratorModal inline open person={waiting(JAMES, 2)} body=&quot;They lose access to this framework.&quot; onCancel={() =&gt; {}} onConfirm={() =&gt; {}} /&gt; });
+
+/* ---------------- pattern screens ---------------- */
+const shell = { position: 'relative', width: 1440, height: 900, display: 'grid', gridTemplateRows: '48px 1fr', overflow: 'hidden',
+  background: 'var(--color-surface-canvas)', border: '1px solid var(--color-border-soft)', boxSizing: 'content-box' };
+const NODES = [['enterprise-goal', 'Enterprise goals', 5], ['value-framework', 'Value Framework v12'], ['strategic-objective', 'Strategic objectives', 5], ['value-model', 'Value models', 7], ['measure', 'Measures', 29]];
+const COLS = ['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output'];
+
+function FrameworkScreen({ c, panelOpen, onPanelOpen, cursors }) {
+  const online = c.members.filter(p =&gt; p.online &amp;&amp; p.status !== 'owner');
+  return (
+    &lt;div style={shell} aria-label=&quot;Draft framework with collaborators&quot;&gt;
+      &lt;IFS.NavBar defaultValue=&quot;value&quot; hasNotifications user={{ initials: 'JP', name: 'Jordan P.' }} /&gt;
+      &lt;div style={{ display: 'grid', gridTemplateColumns: '48px 1fr', minHeight: 0 }}&gt;
+        &lt;div style={{ display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)', boxShadow: 'inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft)' }}&gt;&lt;IFS.ArrowButton label=&quot;Open navigation&quot; /&gt;&lt;/div&gt;
+        &lt;div style={{ display: 'grid', gridTemplateRows: 'auto auto 1fr 40px', minHeight: 0, minWidth: 0 }}&gt;
+          &lt;div style={{ position: 'relative', zIndex: 9 }}&gt;
+            &lt;IFS.PageHeader title=&quot;Q1 2027 Strategy Framework&quot; onBack={() =&gt; {}} backLabel=&quot;Back to Value frameworks&quot; onTitleMenu={() =&gt; {}}
+              status={&lt;IFS.Indicator type=&quot;gray&quot; size=&quot;xs&quot;&gt;Draft&lt;/IFS.Indicator&gt;}
+              views={&lt;IFS.SegmentedControl size=&quot;s&quot; defaultValue=&quot;map&quot; aria-label=&quot;View&quot; options={[{ value: 'grid', iconLeft: 'overview', ariaLabel: 'Overview' }, { value: 'map', iconLeft: 'node-map', ariaLabel: 'Node map' }, { value: 'flow', iconLeft: 'capital-flow', ariaLabel: 'Capital flow' }]} /&gt;}
+              actions={&lt;IFS.Inline as=&quot;span&quot; gap=&quot;100&quot; align=&quot;center&quot;&gt;
+                &lt;IFS.CollaboratorsMenu controller={c} open={panelOpen} onOpenChange={onPanelOpen} /&gt;
+                &lt;IFS.CommentButton /&gt;
+                &lt;span style={{ width: 'var(--border-width-default)', height: 'var(--size-24)', margin: '0 var(--space-200)', background: 'var(--color-border-soft)' }} aria-hidden=&quot;true&quot; /&gt;
+                &lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Review&lt;/IFS.Button&gt;
+              &lt;/IFS.Inline&gt;} /&gt;
+            &lt;div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}&gt;
+              &lt;IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={1} /&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div style={{ isolation: 'isolate' }}&gt;&lt;IFS.CanvasHeader columns={COLS} /&gt;&lt;/div&gt;
+          &lt;div style={{ position: 'relative', minHeight: 0, isolation: 'isolate' }}&gt;
+            &lt;IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }}
+              overlay={&lt;&gt;
+                &lt;div style={{ position: 'absolute', insetInlineStart: 14, bottom: 14, zIndex: 3 }}&gt;&lt;IFS.ValueMapButton type=&quot;shape&quot; /&gt;&lt;/div&gt;
+                {cursors &amp;&amp; &lt;IFS.LiveCursors users={online} /&gt;}
+              &lt;/&gt;}&gt;
+              {NODES.map(([t, title, n], i) =&gt; &lt;div key={t} style={{ position: 'absolute', left: 140 + i * 240, top: 360 }}&gt;&lt;IFS.NodeCard type={t} title={title} counter={n} /&gt;&lt;/div&gt;)}
+            &lt;/IFS.CanvasBackground&gt;
+          &lt;/div&gt;
+          &lt;IFS.BottomSheet type=&quot;value&quot; style={{ position: 'relative' }} documents={{ label: '3 documents', icon: 'system-file' }} onUpload={() =&gt; {}}
+            prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td>, person, title, body, onCancel, onConfirm, inline.</td></tr><tr><td><code>person</code></td><td><span class="d-softer">—</span></td><td>, title, body, onCancel, onConfirm, inline.</td></tr><tr><td><code>title</code></td><td><code>Remove this collaborator?</code></td><td>, body, onCancel, onConfirm, inline.</td></tr><tr><td><code>body</code></td><td><span class="d-softer">—</span></td><td>, onCancel, onConfirm, inline.</td></tr><tr><td><code>onCancel</code></td><td><span class="d-softer">—</span></td><td>, onConfirm, inline.</td></tr><tr><td><code>onConfirm</code></td><td><span class="d-softer">—</span></td><td>, inline.</td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.RemoveCollaboratorModal</code></summary><div class="d-kitnotes"><p>───────────────────────────── RemoveCollaboratorModal ─────────────────────────────</p><p>Pattern component: modal-organism &quot;Remove this collaborator?&quot;: person card (avatar L) + the consequence (body, default</p><p>&quot;They lose access.&quot;; the screen names its record) + Cancel / Remove. Props: open, person, title, body, onCancel, onConfirm, inline.</p><pre class="d-code"><code>function RemoveCollaboratorModal({ open, person, title = &quot;Remove this collaborator?&quot;, body, onCancel, onConfirm, inline }) { // title: the screen's text (section 8 intro: component text is the screen's content)</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="RemoveCollaboratorModal"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

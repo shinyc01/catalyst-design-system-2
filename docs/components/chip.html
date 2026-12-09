@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip – Components – Catalyst Design System</title>
+<meta name="description" content="Chip: A clickable filter value or suggestion, which can be selected or removed.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="chip" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
+    <h1>Chip</h1>
+    <p class="d-lead">A clickable filter value or suggestion, which can be selected or removed.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Chip</code></span><span>Figma: chips</span></div>
+    <div id="review-slot" data-component="Chip"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="selection.jsx" data-index="5" data-preview="1" role="region" aria-label="Chip preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Chip</h3></div>
+      <div class="d-stage" data-gallery="selection.jsx" data-index="5" data-name="Chip" role="region" aria-label="Chip examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Applied filter values and filter choices from a finite list (status, type) (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>).</li><li>Suggestions people can pick.</li></ul>
+    <h3>When not to use</h3><ul class="d-list d-soft"><li>A read-only status or category: use <code>Badge</code>.</li></ul>
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="search.html"><b>Search</b><span>A plain keyword search for small lists and column filters.</span></a><a class="d-card" href="multi-select.html"><b>MultiSelect</b><span>Picks several options from a list; picked options show as chips in the field.</span></a><a class="d-card" href="badge.html"><b>Badge</b><span>A short, read-only label for a status or category.</span></a><a class="d-card" href="indicator.html"><b>Indicator</b><span>A dot and a short text label for a status.</span></a><a class="d-card" href="chip-row.html"><b>ChipRow</b><span>A row of filter chips that stays on one line; the chips that don’t fit go behind a “+N” chip that lists them.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Chip</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Chip', figma: 'chips (832:235895)', render: () =&gt; &lt;&gt;
+  {[false, true].map(sel =&gt; &lt;Row key={String(sel)} label={sel ? 'selected' : 'unselected'}&gt;
+    {[undefined, 'hover', 'pressed'].map(s =&gt; &lt;Chip key={s || 'd'} defaultSelected={sel} state={s} iconLeft=&quot;system-star-favourite&quot; iconRight=&quot;system-heart&quot;&gt;{'{label}'}&lt;/Chip&gt;)}
+    &lt;Chip defaultSelected={sel} disabled iconLeft=&quot;system-star-favourite&quot; iconRight=&quot;system-heart&quot;&gt;{'{label}'}&lt;/Chip&gt;
+    &lt;Chip defaultSelected={sel} state=&quot;focus&quot; iconLeft=&quot;system-star-favourite&quot; iconRight=&quot;system-heart&quot;&gt;{'{label}'}&lt;/Chip&gt;
+  &lt;/Row&gt;)}
+  &lt;Row label=&quot;suggestion (2.0.11, SO-4)&quot;&gt;&lt;Chip kind=&quot;suggestion&quot;&gt;Replacement&lt;/Chip&gt;&lt;Chip kind=&quot;suggestion&quot;&gt;Feeder&lt;/Chip&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;options&quot;&gt;
+    &lt;Chip indicator=&quot;warning&quot;&gt;Indicator&lt;/Chip&gt;
+    &lt;Chip counter={3}&gt;Counter&lt;/Chip&gt;
+    &lt;Chip kind=&quot;input&quot; onRemove={() =&gt; {}}&gt;Input (removable)&lt;/Chip&gt;
+  &lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft</td></tr><tr><td><code>kind</code></td><td><code>selection</code></td><td>: selection (default): a filter value that toggles on and off (aria-pressed)</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>/onChange(selected) (Figma Select=True|False), iconLeft</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(selected) (Figma Select=True|False), iconLeft</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>(icon names)</td></tr><tr><td><code>indicator</code></td><td><span class="d-softer">—</span></td><td>warning|danger|success|info (Figma &quot;Show indicator&quot;)</td></tr><tr><td><code>counter</code></td><td><span class="d-softer">—</span></td><td>(Figma show-counter)</td></tr><tr><td><code>onRemove</code></td><td><span class="d-softer">—</span></td><td>(input chips: the ✕, default system-close, Delete/Backspace also removes, its name is &quot;Remove {label}&quot;), disabled</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Chip</code></summary><div class="d-kitnotes"><p>Figma: chips (832:235895)</p><p>Props: children = label, selected/defaultSelected/onChange(selected) (Figma Select=True|False), iconLeft, iconRight (icon names),</p><p>indicator warning|danger|success|info (Figma &quot;Show indicator&quot;), counter (Figma show-counter), onRemove (input chips: the ✕, default</p><p>system-close; Delete/Backspace also removes; its name is &quot;Remove {label}&quot;, SO-5), disabled, state hover|pressed|focus.</p><p>kind:</p><p>selection (default): a filter value that toggles on and off (aria-pressed);</p><p>input: a value someone chose (the Search scope chip, an applied filter): the selected fill plus the ✕ (Figma removable chip); it never</p><p>toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);</p><p>suggestion (Figma Usage: a suggestion &quot;runs once&quot;): no on state, no aria-pressed, no ✕; it only calls onClick.</p><p>A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.</p><pre class="d-code"><code>function Chip({ children, kind: kindProp = 'selection', selected, defaultSelected = false, onChange, iconLeft, iconRight, indicator, counter, onRemove: onRemoveProp, disabled, state, className, onClick, onKeyDown, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Chip"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <ul class="d-list d-soft"><li>Delete or Backspace removes a removable chip; its remove button has a name.</li></ul>
+    
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

@@ -7,17 +7,21 @@
 <title>Token explorer – Catalyst Design System</title>
 <meta name="description" content="Every Catalyst Design System 2.0 token: search, filter by section, value per density, and old names with what to use instead.">
 <link rel="stylesheet" href="kit/ifs-ds.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/light.css?v=202612090059">
+<link rel="stylesheet" href="assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="assets/decided-buttons.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css?v=202612090059">
 </head>
 <body data-root="./" data-page="tokens">
 <a class="d-skip" href="#main">Skip to content</a>
-<header class="d-top" id="d-top"></header>
+<header class="d-top" id="d-top" data-density="spacious"></header>
 <div class="d-frame">
-<nav class="d-nav" id="d-nav"></nav>
-<main class="d-main d-main--wide" id="main" tabindex="-1">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main d-main--wide" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content" style="gap:var(--space-600)">
   <header class="d-head">
-    <div class="d-eyebrow">Tokens</div>
+    <div class="d-eyebrow"><a class="d-anchor" href="foundations/index.html">Foundations</a></div>
     <h1>Token explorer</h1>
     <p class="d-lead">Every token in the kit, with its value in each density. Values are generated from the kit, never typed by hand.</p>
     <p class="d-soft">Dark is the only theme for now; Light values come after phase 1. Comfortable is the default density.</p>
@@ -27,11 +31,11 @@
 </div>
 </main>
 </div>
-<script src="data/tokens.js"></script>
+<script src="data/tokens.js?v=202612090059"></script>
 <script src="kit/vendor/react.production.min.js"></script>
 <script src="kit/vendor/react-dom.production.min.js"></script>
-<script src="kit/ifs-ds.js"></script>
-<script src="assets/shell.js"></script>
-<script src="assets/tokens-page.js"></script>
+<script src="kit/ifs-ds.js"></script><script src="assets/decided-icons.js?v=202612090059"></script>
+<script src="assets/shell.js?v=202612090059"></script>
+<script src="assets/tokens-page.js?v=202612090059"></script>
 </body>
 </html>

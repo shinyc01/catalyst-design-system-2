@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BottomSheet – Components – Catalyst Design System</title>
+<meta name="description" content="BottomSheet: The bar at the bottom of a page: the Cooper button, prompts and, inside an entity, its documents.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="bottom-sheet" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
+    <h1>BottomSheet</h1>
+    <p class="d-lead">The bar at the bottom of a page: the Cooper button, prompts and, inside an entity, its documents.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.BottomSheet</code></span><span>Figma: base-bottom-sheet-organism</span><a href="#rules">1 rule</a></div>
+    <div id="review-slot" data-component="BottomSheet"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="states.jsx" data-index="7" data-preview="1" role="region" aria-label="BottomSheet preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>BottomSheet</h3></div>
+      <div class="d-stage" data-gallery="states.jsx" data-index="7" data-name="BottomSheet" role="region" aria-label="BottomSheet examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Default bottom sheet for any tab: Cooper FAB + prompt chips.</li><li>base + the entity's documents and upload, which build Cooper's context (where: <a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>); read-only (no upload) once a framework is Active. <code>type=&quot;value&quot;</code> is the old name and still works.</li><li>Explore tab only: base + map controls.</li></ul>
+    
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-18">Rule 14.18</a> Cooper bar (<code>BottomSheet</code>) by page</li></ul></section>
+
+  
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>BottomSheet</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'BottomSheet', figma: 'base-bottom-sheet-organism (4406:25590), value-bottom-sheet-organism (789:37502), explore-bottom-sheet (72:4676)', render: () =&gt; &lt;IFS.Stack gap=&quot;600&quot; style={{ width: 1141 }}&gt;
+  &lt;Labeled label=&quot;type=base&quot;&gt;&lt;BottomSheet prompts={prompts} /&gt;&lt;/Labeled&gt;
+  &lt;Labeled label=&quot;value, in progress&quot;&gt;&lt;BottomSheet type=&quot;value&quot; inProgress coverage={10} prompts={prompts} documents={{ label: '3 documents' }} onUpload={() =&gt; {}} /&gt;&lt;/Labeled&gt;
+  &lt;Labeled label=&quot;value, not in progress&quot;&gt;&lt;BottomSheet type=&quot;value&quot; prompts={prompts} documents={{ label: '3 documents' }} onUpload={() =&gt; {}} /&gt;&lt;/Labeled&gt;
+  &lt;Labeled label=&quot;value, Active (read-only)&quot;&gt;&lt;BottomSheet type=&quot;value&quot; prompts={prompts} documents={{ label: '16 documents' }} /&gt;&lt;/Labeled&gt;
+  &lt;Labeled label=&quot;type=explore&quot;&gt;&lt;BottomSheet type=&quot;explore&quot; prompts={['What’s this signal?', 'Open overnight log']} /&gt;&lt;/Labeled&gt;
+  &lt;Labeled label=&quot;600px wide: left side and prompts scroll sideways, nothing overflows&quot;&gt;&lt;IFS.Stack gap=&quot;300&quot; style={{ width: 600 }}&gt;
+    &lt;BottomSheet type=&quot;value&quot; inProgress coverage={10} prompts={prompts} documents={{ label: '3 documents' }} onUpload={() =&gt; {}} /&gt;
+    &lt;BottomSheet type=&quot;explore&quot; prompts={['What’s this signal?', 'Open overnight log']} /&gt;
+  &lt;/IFS.Stack&gt;&lt;/Labeled&gt;
+&lt;/IFS.Stack&gt; });
+}</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>base</code></td><td>base|documents|explore (base = broad pages, documents = every page inside one entity, <a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>, 'value' is the old name for documents and still works, explore = Explore tab)</td></tr><tr><td><code>prompts</code></td><td><code>[]</code></td><td>(labels → PromptButton M, Figma shows two)</td></tr><tr><td><code>onPrompt</code></td><td><span class="d-softer">—</span></td><td>(label)</td></tr><tr><td><code>showPrompts</code></td><td><code>true</code></td><td>(default true)</td></tr><tr><td><code>showCooper</code></td><td><code>true</code></td><td>(show-cooper, default true)</td></tr><tr><td><code>onCooper</code></td><td><span class="d-softer">—</span></td><td>(FAB click)</td></tr><tr><td><code>cooperIndicator</code></td><td><code>false</code></td><td>(FAB Show indicator, Figma sheets turn it off). type=&quot;documents&quot; (or &quot;value&quot;): inProgress (Figma In progress: shows the coverage bar), coverage 0–100</td></tr><tr><td><code>inProgress</code></td><td><code>false</code></td><td>(Figma In progress: shows the coverage bar), coverage 0–100</td></tr><tr><td><code>coverage</code></td><td><code>0</code></td><td>bar</td></tr><tr><td><code>cooperContext</code></td><td><code>true</code></td><td>(cooper-context, default true)</td></tr><tr><td><code>documents</code></td><td><span class="d-softer">—</span></td><td>every page inside one entity, <a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>; 'value' is the old name for documents and still works</td></tr><tr><td><code>onUpload</code></td><td><span class="d-softer">—</span></td><td>(show-upload-button, omit on an Active framework = read-only). type=&quot;explore&quot;: fields [{ key, label, options, value, zoom }]</td></tr><tr><td><code>fields</code></td><td><code>DEFAULT_MAP_FIELDS</code></td><td>[{ key, label, options, value, zoom }]</td></tr><tr><td><code>values</code></td><td><span class="d-softer">—</span></td><td>/onFieldChange(key, value), zoom/onZoomChange, lastSync, tools [{ icon, label, onClick }] (ghost S icon buttons). <code>left</code> replaces the whole left side for any type.</td></tr><tr><td><code>onFieldChange</code></td><td><span class="d-softer">—</span></td><td>(key, value), zoom/onZoomChange, lastSync, tools [{ icon, label, onClick }] (ghost S icon buttons). <code>left</code> replaces the whole left side for any type.</td></tr><tr><td><code>zoom</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultZoom</code></td><td><code>20</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onZoomChange</code></td><td><span class="d-softer">—</span></td><td>, lastSync, tools [{ icon, label, onClick }] (ghost S icon buttons). <code>left</code> replaces the whole left side for any type.</td></tr><tr><td><code>lastSync</code></td><td><span class="d-softer">—</span></td><td>, tools [{ icon, label, onClick }] (ghost S icon buttons). <code>left</code> replaces the whole left side for any type.</td></tr><tr><td><code>tools</code></td><td><code>DEFAULT_MAP_TOOLS</code></td><td>[{ icon, label, onClick }] (ghost S icon buttons). <code>left</code> replaces the whole left side for any type.</td></tr><tr><td><code>left</code></td><td><span class="d-softer">—</span></td><td>side for any type.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.BottomSheet</code></summary><div class="d-kitnotes"><p>Figma: base-bottom-sheet-organism (4406:25590), value-bottom-sheet-organism (789:37502), explore-bottom-sheet (72:4676)</p><p>The Cooper entry point at the bottom of the content area, 40px tall, full width. Place it in AppShell's <code>bottom</code> slot.</p><p>Props (all types): type base|documents|explore (base = broad pages; documents = every page inside one entity, <a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>;</p><p>'value' is the old name for documents and still works; explore = Explore tab),</p><p>prompts (labels → PromptButton M, Figma shows two), onPrompt(label), showPrompts (default true), showCooper (show-cooper, default true),</p><p>onCooper (FAB click), cooperIndicator (FAB Show indicator, Figma sheets turn it off).</p><p>type=&quot;documents&quot; (or &quot;value&quot;): inProgress (Figma In progress: shows the coverage bar), coverage 0–100, cooperContext (cooper-context, default true),</p><p>documents = { label, icon, onClick } (show-documents-button, tertiary M), onUpload (show-upload-button, omit on an Active framework = read-only).</p><p>type=&quot;explore&quot;: fields [{ key, label, options, value, zoom }], values/onFieldChange(key, value), zoom/onZoomChange, lastSync,</p><p>tools [{ icon, label, onClick }] (ghost S icon buttons). <code>left</code> replaces the whole left side for any type.</p><p>Narrow widths (e.g. 600px): the left side shrinks first (coverage bar, then the map fields scroll sideways), then the</p><p>prompts scroll sideways; the FAB, buttons and map tools never get cut.</p><pre class="d-code"><code>function BottomSheet({ type = 'base', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, left, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="BottomSheet"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>'value' is the old name for documents and still works; explore = Explore tab),</li></ul>
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

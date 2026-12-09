@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvidenceChainDrawer – Components – Catalyst Design System</title>
+<meta name="description" content="EvidenceChainDrawer: Why a Cooper value is trusted: strength, rationale, sources and peers.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="evidence-chain-drawer" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">12 · Workflow patterns</a></div>
+    <h1>EvidenceChainDrawer</h1>
+    <p class="d-lead">Why a Cooper value is trusted: strength, rationale, sources and peers.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>In the kit as <code>IFS.EvidenceChainDrawer</code></span><span>Figma: drawer-organism &quot;Evidence chain&quot; (Patterns 31:76682</span></div>
+    <div id="review-slot" data-component="EvidenceChainDrawer"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="patterns-evidence.jsx" data-index="4" data-preview="1" role="region" aria-label="EvidenceChainDrawer preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>EvidenceChainDrawer</h3></div>
+      <div class="d-stage" data-gallery="patterns-evidence.jsx" data-index="4" data-name="EvidenceChainDrawer" role="region" aria-label="EvidenceChainDrawer examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    
+    <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules below.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>EvidenceChainDrawer</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EvidenceChainDrawer', figma: 'drawer-organism &quot;Evidence chain&quot; [patterns] (31:76682)', render: () =&gt; {
+  const [open, setOpen] = React.useState(true);
+  return &lt;&gt;
+    {!open &amp;&amp; &lt;IFS.Button size=&quot;s&quot; type=&quot;secondary&quot; onClick={() =&gt; setOpen(true)}&gt;Reopen&lt;/IFS.Button&gt;}
+    &lt;IFS.Inline gap=&quot;400&quot; align=&quot;start&quot;&gt;
+      {[60, 87, 96].map((v, i) =&gt; &lt;div key={v} style={{ height: 760, display: 'flex' }}&gt;
+        &lt;EvidenceChainDrawer floating={false} value={v} rationale={rationale(FLAGGED_DOCS)} benchmark={BENCHMARK} defaultTab={i === 2 ? 'benchmark' : 'rationale'}
+          {...(i === 0 ? { open, onOpenChange: setOpen } : {})} /&gt;
+      &lt;/div&gt;)}
+    &lt;/IFS.Inline&gt;
+  &lt;/&gt;;
+} });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>open</code></td><td><span class="d-softer">—</span></td><td>/ defaultOpen / onOpenChange (✕ and Esc close)</td></tr><tr><td><code>defaultOpen</code></td><td><code>true</code></td><td>/ onOpenChange (✕ and Esc close)</td></tr><tr><td><code>onOpenChange</code></td><td><span class="d-softer">—</span></td><td>(✕ and Esc close)</td></tr><tr><td><code>value</code></td><td><code>87</code></td><td>(confidence %), thresholds</td></tr><tr><td><code>thresholds</code></td><td><code>[70, 90]</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>tab</code></td><td><span class="d-softer">—</span></td><td>/ defaultTab ('rationale') / onTabChange, title</td></tr><tr><td><code>defaultTab</code></td><td><code>rationale</code></td><td>('rationale') / onTabChange, title</td></tr><tr><td><code>onTabChange</code></td><td><span class="d-softer">—</span></td><td>, title</td></tr><tr><td><code>rationale</code></td><td><code>[]</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>benchmark</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>title</code></td><td><code>Evidence chain</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>floating</code></td><td><code>true</code></td><td>(slide-in animation), className, style.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.EvidenceChainDrawer</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: drawer-organism &quot;Evidence chain&quot; (Patterns 31:76682, same content in modal-organism 297:76633 on the empty-state frames).</p><p>The floating drawer that shows the sources and reasoning steps behind one Cooper value (glass box).</p><p>Header &quot;Evidence chain&quot; + ✕; content: EvidenceStrength (no title, captions &lt;70% Reject · {value}% Review · &gt;90% Approve),</p><p>SegmentedControl M Rationale | Peer benchmark, then the tab:</p><p>Rationale = EvidenceSection list (<code>rationale</code> = [{ title, items: [SourceCard props] }]) — never empty;</p><p>Peer benchmark = PeerBenchmark props (<code>benchmark</code>, null/{ empty: true} → empty state, tab stays selectable).</p><p>Props: open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,</p><p>tab / defaultTab ('rationale') / onTabChange, title, floating (slide-in animation), className, style.</p><p>Placement is the screen's job: it floats top-end, one --layout-float-inset in (below the header, components.md Evidence rule 2).</p><pre class="d-code"><code>function EvidenceChainDrawer({ open, defaultOpen = true, onOpenChange, value = 87, thresholds = [70, 90], tab, defaultTab = 'rationale', onTabChange, rationale = [], benchmark, title = 'Evidence chain', floating = true, className, style })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="EvidenceChainDrawer"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>SegmentedControl M Rationale | Peer benchmark, then the tab:</li><li>Peer benchmark = PeerBenchmark props (<code>benchmark</code>, null/{ empty: true} → empty state, tab stays selectable).</li><li>Props: open / defaultOpen / onOpenChange (✕ and Esc close), value (confidence %), thresholds,</li><li>tab / defaultTab ('rationale') / onTabChange, title, floating (slide-in animation), className, style.</li></ul>
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

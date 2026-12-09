@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs – Components – Catalyst Design System</title>
+<meta name="description" content="Tabs: Switches between peer views of one page, or filters a library with counts.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="tabs" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
+    <h1>Tabs</h1>
+    <p class="d-lead">Switches between peer views of one page, or filters a library with counts.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Tabs</code></span><span>Figma: tab-organism — peer views of one page; also the table filter (tabs with counts).</span><a href="#rules">3 rules</a></div>
+    <div id="review-slot" data-component="Tabs"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="navigation.jsx" data-index="2" data-preview="1" role="region" aria-label="Tabs preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Tabs</h3></div>
+      <div class="d-stage" data-gallery="navigation.jsx" data-index="2" data-name="Tabs" role="region" aria-label="Tabs examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Peer views of the same page.</li><li>The table filter on a library page, with counts, in PageTop (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>).</li></ul>
+    <h3>When not to use</h3><ul class="d-list d-soft"><li>Moving between a stage’s sections or an entity’s pages: use <code>SideNav</code> or <code>NavBar</code> (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>).</li><li>Steps of a flow: use <code>StageProgress</code>.</li><li>A filter inside a table card: use <code>SegmentedControl</code> with counts.</li></ul>
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    <ul class="d-list d-soft"><li>Tab labels are one or two words in sentence case; counts sit after the label.</li></ul>
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="tab">
+    <h2 id="tab">Tab</h2>
+    <p class="d-soft">One tab in a row of tabs. In the kit as <code>IFS.Tab</code>.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="navigation.jsx" data-index="2" data-name="Tabs" role="region" aria-label="Tab example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>m|l, selected, disabled</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>, disabled</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>(Figma show-counter + counter value), state.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-6">Rule 14.6</a> No table pagination,</li><li><a href="../kit/guide/rules.html#r-14-15">Rule 14.15</a> Product defaults</li><li><a href="../kit/guide/rules.html#r-14-19">Rule 14.19</a> Side nav = the pages of where you are</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="segmented-control.html"><b>SegmentedControl</b><span>Picking one of 2–5 always-visible options, usually switching a view mode in a card, drawer or chart header.</span></a><a class="d-card" href="nav-bar.html"><b>NavBar</b><span>Level 1 navigation between product stages; one on every screen (Nav bar pattern).</span></a><a class="d-card" href="side-nav.html"><b>SideNav</b><span>Level 2 navigation (what it lists and when it shows: rule 14.19).</span></a><a class="d-card" href="stage-progress.html"><b>StageProgress</b><span>Shows the stages of a lifecycle: done, current and still ahead. Not interactive.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Tabs</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Tabs', figma: 'tab (1440:5039), tab-organism (3412:32038)', render: () =&gt; {
+  const [v, setV] = React.useState('all');
+  return &lt;&gt;
+    {['m', 'l'].map(z =&gt; (
+      &lt;Row key={z} label={`tab ${z}`}&gt;
+        &lt;IFS.Inline gap=&quot;200&quot; wrap role=&quot;tablist&quot; aria-label={`Tab states, size ${z}`} /* A11Y L5: tabs shown alone sit in their parent role */&gt;
+        &lt;Tab size={z} count={7}&gt;Text&lt;/Tab&gt;
+        &lt;Tab size={z} count={7} state=&quot;hover&quot;&gt;Text&lt;/Tab&gt;
+        &lt;Tab size={z} count={7} selected&gt;Text&lt;/Tab&gt;
+        &lt;Tab size={z} count={7} state=&quot;focus&quot;&gt;Text&lt;/Tab&gt;
+        &lt;Tab size={z} count={0} disabled&gt;Text&lt;/Tab&gt;
+        &lt;/IFS.Inline&gt;
+      &lt;/Row&gt;
+    ))}
+    &lt;Row label=&quot;organism m&quot;&gt;
+      &lt;Tabs aria-label=&quot;Filter&quot; value={v} onChange={setV} items={[
+        { value: 'all', label: 'All', count: 8 }, { value: 'active', label: 'Active', count: 1 },
+        { value: 'draft', label: 'Draft', count: 5 }, { value: 'archived', label: 'Archived', count: 2, disabled: true }]} /&gt;
+      &lt;span className=&quot;g-label t-body-m-regular&quot;&gt;value: {v}&lt;/span&gt;
+    &lt;/Row&gt;
+    &lt;Row label=&quot;organism l&quot;&gt;
+      &lt;Tabs size=&quot;l&quot; aria-label=&quot;Views&quot; items={[{ value: 'o', label: 'Overview' }, { value: 'd', label: 'Details' }, { value: 'h', label: 'History' }]} /&gt;
+    &lt;/Row&gt;
+  &lt;/&gt;;
+} });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ value, label, count, disabled }], value / defaultValue / onChange(value)</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>, label, count, disabled</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>/ onChange(value)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(value)</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>m|l, aria-label.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Tabs</code></summary><div class="d-kitnotes"><p>Figma: tab-organism (3412:32038) — peer views of one page; also the table filter (tabs with counts).</p><p>Props: items [{ value, label, count, disabled }], value / defaultValue / onChange(value), size m|l, aria-label.</p><p>Arrow keys / Home / End move between tabs (automatic activation).</p><pre class="d-code"><code>function Tabs({ items = [], value, defaultValue, onChange, size = 'm', className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Tabs"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <ul class="d-list d-soft"><li>The row is one tab stop; arrow keys, Home and End move between tabs (<a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>).</li></ul>
+    
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

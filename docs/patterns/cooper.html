@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooper – Patterns – Catalyst Design System</title>
+<meta name="description" content="The AI assistant on every stage screen: asking about the screen, recommendations and past conversations.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="cooper" data-section="patterns">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+<header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a></div><h1>Cooper</h1><p class="d-lead">The AI assistant on every stage screen: asking about the screen, recommendations and past conversations.</p>
+    <div class="d-meta"><span class="d-status d-status--warning">In progress</span></div></header>
+    <div class="d-inprogress"><span class="d-status d-status--warning">In progress</span><span>The Cooper review is under way: entry points are settled; the chat, history and recommendations may still change.</span></div>
+    <section class="d-section" aria-labelledby="when"><h2 id="when">When it comes up</h2><p class="d-soft">The AI assistant on every stage screen: asking about the current screen, Cooper's proactive recommendations, and past conversations. Always over the content area of an AppShell screen (the full chat floats one page margin in, <a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>); never docked, a modal or a full page.</p></section>
+    <section class="d-section" aria-labelledby="live"><h2 id="live">The pattern, live</h2>
+      <div class="d-example" id="ex-chat">
+      <div class="d-example__head"><h3>Chat: the three sizes</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-cooper.jsx" data-index="22" role="region" aria-label="Chat: the three sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pattern: Cooper chat', figma: 'Chat — Text: Default → inline → floating window → sidebar [patterns] (67:122974)', render: () =&gt; {
+  const [size, setSize] = React.useState('closed');
+  const [mode, setMode] = React.useState('voice');
+  const api = React.useRef();
+  const open = size !== 'closed';
+  return (
+    &lt;div&gt;
+      &lt;p className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)', margin: '0 0 var(--space-300)' }}&gt;
+        Click the Cooper avatar (or press Ctrl+. / ⌘.) → collapsed bar (voice by default; keyboard icon switches to text) → send → floating window with Analysing, streaming and Stop →
+        window icon docks it as the side panel; − collapses back to the avatar. Prompt chips send straight away.&lt;/p&gt;
+      &lt;MapScreen sheet={&lt;IFS.BottomSheet {...sheetProps} prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} showPrompts={!open} showCooper={!open}
+        onCooper={() =&gt; { setMode('voice'); setSize('bar'); }} onPrompt={p =&gt; { setMode('text'); api.current.send(p); }} /&gt;}&gt;
+        &lt;CooperChat size={size} onSizeChange={setSize} mode={mode} onModeChange={setMode} apiRef={api} /&gt;
+      &lt;/MapScreen&gt;
+    &lt;/div&gt;
+  );
+} });
+</code></pre></div></details>
+    </div>
+      <div class="d-example" id="ex-conv">
+      <div class="d-example__head"><h3>A conversation</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-cooper.jsx" data-index="23" role="region" aria-label="A conversation, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pattern: Cooper conversation', figma: 'Map - Cooper - Interrupted / Answered 4 - detail [patterns] (67:123835)', render: () =&gt; {
+  const seeded = [{ id: 'u0', role: 'user', text: Q }, { id: 'c0', role: 'cooper', q: Q, ...answer, defaultReasoningOpen: true, sources: [{ label: 'Q1 2026 Strategy Framework: coverage report' }] }];
+  const [key, setKey] = React.useState(0);
+  return (
+    &lt;div&gt;
+      &lt;p className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)', margin: '0 0 var(--space-300)' }}&gt;
+        Docked full panel with an answered message. Click a follow-up or type a question: a user bubble appears, then Cooper runs Step 1 of 2…, streams, and answers; press Stop to interrupt (Try again / Regenerate).
+        Hover your message to copy or edit it. Drag a file onto the panel to attach it. &lt;button type=&quot;button&quot; className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-soft)', background: 'none', border: 0, textDecoration: 'underline', cursor: 'pointer' }} onClick={() =&gt; setKey(key + 1)}&gt;Reset&lt;/button&gt;&lt;/p&gt;
+      &lt;MapScreen key={key} sheet={&lt;IFS.BottomSheet {...sheetProps} showPrompts={false} showCooper={false} /&gt;}&gt;
+        &lt;CooperChat defaultSize=&quot;full&quot; defaultMode=&quot;text&quot; defaultMessages={seeded} defaultTitle=&quot;Current strategy overview&quot; /&gt;
+      &lt;/MapScreen&gt;
+    &lt;/div&gt;
+  );
+} });
+</code></pre></div></details>
+    </div>
+      <div class="d-example" id="ex-hist">
+      <div class="d-example__head"><h3>History and folders</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-cooper.jsx" data-index="24" role="region" aria-label="History and folders, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pattern: Cooper chat history', figma: 'history - smart folders / user folders / chats [patterns] (67:126290)', render: () =&gt; {
+  const [historyOpen, setHistoryOpen] = React.useState(true);
+  const [active, setActive] = React.useState('c1');
+  const [list, setList] = React.useState(chats);
+  const [fols, setFols] = React.useState(folders);
+  // Each saved chat reopens with its conversation (sample: the strategy answer, asked with the chat's title).
+  const convo = id =&gt; { const t = (list.find(c =&gt; c.id === id) || {}).title; return id ? [{ id: 'u' + id, role: 'user', text: t === 'Current strategy overview' ? Q : t }, { id: 'a' + id, role: 'cooper', q: t, ...answer, defaultReasoningOpen: false }] : []; };
+  const [msgs, setMsgs] = React.useState(() =&gt; convo('c1'));
+  const [title, setTitle] = React.useState('Current strategy overview');
+  const open = id =&gt; { setActive(id); setMsgs(convo(id)); setTitle(id ? (list.find(c =&gt; c.id === id) || {}).title : 'New chat'); };
+  return (
+    &lt;div&gt;
+      &lt;p className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)', margin: '0 0 var(--space-300)' }}&gt;
+        History docks left of the side panel (history icon in the chat header). Hover a chat for ⋯ (Pin, Rename, Move to folder, Select, Delete → Trash).
+        Folders ⋯ creates folders with an icon; smart folders (Reminders, Recommendations, Trash) open in a second column; Search opens the search overlay.&lt;/p&gt;
+      &lt;MapScreen sheet={&lt;IFS.BottomSheet {...sheetProps} showPrompts={false} showCooper={false} /&gt;}&gt;
+        &lt;CooperChat defaultSize=&quot;full&quot; defaultMode=&quot;text&quot; messages={msgs} onMessagesChange={setMsgs} title={title} onTitleChange={setTitle}
+          historyOpen={historyOpen} onHistory={setHistoryOpen} onNewChat={() =&gt; open(null)}
+          renderPanel={panel =&gt; historyOpen ? &lt;div className=&quot;ifs-cooper-dock ifs-cooper-surface&quot;&gt;
+            &lt;CooperHistory chats={list} onChatsChange={setList} folders={fols} onFoldersChange={setFols} activeChatId={active} onOpenChat={open} onNewChat={() =&gt; open(null)} onCollapse={() =&gt; setHistoryOpen(false)} /&gt;
+            {panel}&lt;/div&gt; : panel} /&gt;
+      &lt;/MapScreen&gt;
+    &lt;/div&gt;
+  );
+} });
+</code></pre></div></details>
+    </div>
+      <div class="d-example" id="ex-rec">
+      <div class="d-example__head"><h3>Recommendations</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-cooper.jsx" data-index="25" role="region" aria-label="Recommendations, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Pattern: Cooper recommendations', figma: 'Recommendation — Shape / Decline [patterns] (67:108295)', render: () =&gt; {
+  const [open, setOpen] = React.useState(false);
+  const [list, setList] = React.useState(recs);
+  const [chat, setChat] = React.useState('closed');
+  return (
+    &lt;div&gt;
+      &lt;p className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)', margin: '0 0 var(--space-300)' }}&gt;
+        The “N Recommendations” chip opens Cooper’s window. Expand an item, Explore or Shape to walk through them, Decline / Do it; the count updates and the chip disappears at 0.
+        Ask opens the Cooper chat (the two are never open together).&lt;/p&gt;
+      &lt;MapScreen recCount={list.length} recSelected={open} onRecs={() =&gt; { setChat('closed'); setOpen(!open); }}
+        sheet={&lt;IFS.BottomSheet {...sheetProps} prompts={['Walk me through this framework', 'What hasn’t been updated in a while?']} showPrompts={chat === 'closed' &amp;&amp; !open} showCooper={chat === 'closed' &amp;&amp; !open} onCooper={() =&gt; { setOpen(false); setChat('bar'); }} /&gt;}&gt;
+        {open &amp;&amp; list.length &gt; 0 &amp;&amp; &lt;div className=&quot;ifs-cooper-float ifs-cooper-fade&quot; style={{ top: 8, right: 8, maxHeight: 'calc(100% - 16px)', display: 'flex' }}&gt;
+          &lt;CooperRecommendations recommendations={list} onRecommendationsChange={setList} onClose={() =&gt; setOpen(false)} onDone={() =&gt; setOpen(false)}
+            onAsk={() =&gt; { setOpen(false); setChat('full'); }} /&gt;
+        &lt;/div&gt;}
+        &lt;CooperChat size={chat} onSizeChange={setChat} defaultMode=&quot;text&quot; /&gt;
+      &lt;/MapScreen&gt;
+    &lt;/div&gt;
+  );
+} });
+</code></pre></div></details>
+    </div>
+    </section>
+    <section class="d-section" aria-labelledby="parts"><h2 id="parts">Parts</h2><p class="d-soft">entry = <a href="../components/bottom-sheet.html"><code>BottomSheet</code></a> prompts (<a href="../components/prompt-button.html"><code>PromptButton</code></a>) + <a href="../components/fta-button.html"><code>FtaButton</code></a>, shortcut Ctrl+. / ⌘. (by platform, <code>IFS.cooperHotkey</code>, &quot;/&quot; is search, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>) · three sizes: <a href="../components/chat-collapsed-bar.html"><code>ChatCollapsedBar</code></a> (320 pill above the bottom sheet), <a href="../components/chat-compact-panel.html"><code>ChatCompactPanel</code></a> (320×360 floating, it opens from the orb's spot, above the bottom sheet, <a href="../kit/guide/rules.html#r-3-20">rule 3.20</a>), <a href="../components/chat-full-panel.html"><code>ChatFullPanel</code></a> (floating a level above the page, <a href="../kit/guide/rules.html#r-3-18">rule 3.18</a>); each with <a href="../components/chat-header.html"><code>ChatHeader</code></a>, <a href="../components/text-message-input.html"><code>TextMessageInput</code></a> or <a href="../components/voice-message-input.html"><code>VoiceMessageInput</code></a>, <a href="../components/attachment.html"><code>Attachment</code></a> · conversation: <a href="../components/user-message.html"><code>UserMessage</code></a>, <a href="../components/cooper-message.html"><code>CooperMessage</code></a> (<a href="../components/cooper-progress.html"><code>CooperProgress</code></a>, <a href="../components/chat-card.html"><code>ChatCard</code></a>, <a href="../components/chat-link.html"><code>ChatLink</code></a>, <a href="../components/button.html"><code>Button</code></a>) · history: <a href="../components/history-panel.html"><code>HistoryPanel</code></a> (240, beside the full panel, inside the same floating panel) with <a href="../components/folder-item.html"><code>FolderItem</code></a>, <a href="../components/section-header.html"><code>SectionHeader</code></a>, <a href="../components/chat-history-card.html"><code>ChatHistoryCard</code></a>; <a href="../components/folder-content.html"><code>FolderContent</code></a>; <a href="../components/history-search.html"><code>HistorySearch</code></a> + <a href="../components/search-chat-history-card.html"><code>SearchChatHistoryCard</code></a>; <a href="../components/modal.html"><code>Modal</code></a> + <a href="../components/confirm-delete-card.html"><code>ConfirmDeleteCard</code></a>; create folder <a href="../components/modal.html"><code>Modal</code></a> + <a href="../components/text-field.html"><code>TextField</code></a> + <a href="../components/icon-picker.html"><code>IconPicker</code></a> · recommendations: <a href="../components/cooper-chip.html"><code>CooperChip</code></a> in <a href="../components/page-header.html"><code>PageHeader</code></a> → <a href="../components/agent-window.html"><code>AgentWindow</code></a> (<a href="../components/speaking-control.html"><code>SpeakingControl</code></a>, <a href="../components/recommendation-group.html"><code>RecommendationGroup</code></a>, <a href="../components/recommendation-item.html"><code>RecommendationItem</code></a>, <a href="../components/recommendation-detail.html"><code>RecommendationDetail</code></a>, <a href="../components/recommendation-impact.html"><code>RecommendationImpact</code></a>) · behaviour: <a href="../components/cooper-chat.html"><code>CooperChat</code></a>, <a href="../components/cooper-history.html"><code>CooperHistory</code></a>, <a href="../components/cooper-recommendations.html"><code>CooperRecommendations</code></a>.</p>
+      <ul class="d-anatomy"><li><a href="../components/fta-button.html"><code>FtaButton</code></a><span>The Cooper button: opens Cooper from the bottom of every screen.</span></li><li><a href="../components/prompt-button.html"><code>PromptButton</code></a><span>Quick prompt placed near the Cooper FAB for fast interaction.</span></li><li><a href="../components/cooper-chip.html"><code>CooperChip</code></a><span>Marks something Cooper has a recommendation for, and opens it.</span></li><li><a href="../components/chat-collapsed-bar.html"><code>ChatCollapsedBar</code></a><span>Cooper chat size S — the default when chat opens; quick exchanges.</span></li><li><a href="../components/chat-compact-panel.html"><code>ChatCompactPanel</code></a><span>Cooper chat size M — enlarged from S for longer threads.</span></li><li><a href="../components/chat-full-panel.html"><code>ChatFullPanel</code></a><span>Cooper chat size L — full workspace with folders and history.</span></li><li><a href="../components/cooper-message.html"><code>CooperMessage</code></a><span>An answer from Cooper, with its steps, content and follow-ups.</span></li><li><a href="../components/user-message.html"><code>UserMessage</code></a><span>A message the person sent to Cooper.</span></li><li><a href="../components/text-message-input.html"><code>TextMessageInput</code></a><span>Text input footer of Cooper chat.</span></li><li><a href="../components/history-panel.html"><code>HistoryPanel</code></a><span>The Cooper history beside the full chat: folders and past chats.</span></li><li><a href="../components/agent-window.html"><code>AgentWindow</code></a><span>The window where Cooper shows recommendations to accept or decline.</span></li><li><a href="../components/cooper-chat.html"><code>CooperChat</code></a><span>The whole Cooper chat: sizes, sending, answers, stop and errors.</span></li></ul></section>
+    <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ol class="d-steps"><li>Opens in voice mode (&quot;Listening…&quot;) by &quot;Hey Cooper&quot;, Ctrl+. / ⌘. or the avatar; the keyboard icon switches to text (&quot;Ask Cooper&quot;, &quot;Ask a follow-up&quot; in a conversation, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>, the chat-input exception), the mic back. In voice mode the transcript shows large while the user speaks. A prompt chip sends at once.</li><li>&quot;Hey Cooper&quot;: the avatar expands into the inline field, a sound plays, the chips hide; Cooper doesn't reply by voice. After ~1.5s of silence the question sends and the floating window opens; after ~6s with nothing said, it collapses back.</li><li>Sizes: bar → expand on hover (tooltip &quot;Expand to floating window&quot;) → compact; the window icon switches compact ↔ full panel. − or a click outside collapses to the avatar; it never closes completely. While the chat is open the bottom sheet hides its chips and avatar (<code>display:none</code>, one entry point at a time): the orb turns into the chat.</li><li>The full panel resizes from its edge up to a maximum; the bar and floating window can be dragged anywhere. The chat never overlaps a widget it generates (the widget appears on the other side).</li><li>Sending from the bar opens the compact panel. An answer goes Analysing (&quot;Step 2 of 3: Reviewing framework structure…&quot;, <a href="../kit/guide/rules.html#r-8-71">rule 8.71</a>, never &quot;n/total&quot; in a sentence, <a href="../kit/guide/rules.html#r-8-35">rule 8.35</a>) → Streaming → Answered; Send becomes Stop meanwhile. Step total is 2 for a simple question, 3–4 for building a widget or alternative; only the step text changes.</li><li>A message has four blocks: &quot;Analyzed your request&quot; (collapsed once complete), content (always), follow-ups, clarifying options. Empty blocks hide with their header; follow-ups hide while options show. Picking one sends it as the user's message; the user can also type their own answer.</li><li>Stop during Analysing: the progress freezes, &quot;Stopped&quot;, no answer, Try again resends. Stop during Streaming: the partial answer stays, blocks that hadn't rendered stay hidden, and Regenerate is offered. Stop never deletes the user's message.</li><li>Errors (<a href="../kit/guide/rules.html#r-8-62">rule 8.62</a>): &quot;Cooper couldn’t finish this answer.&quot; or &quot;You’re offline. Cooper will answer when you reconnect.&quot;, each with a retry icon (tooltip &quot;Try again&quot;); a stopped answer says &quot;You stopped this answer.&quot; with Regenerate (Try again when it stopped while analysing); offline questions resend when the connection returns; a partial answer stays above the line.</li><li>The chat title is &quot;New chat&quot; until the first answer; then Cooper names it.</li><li>Input: typing shows Send; multi-line (radius 4, <code>--radius-control</code>) moves the buttons below; files by + or drag onto the panel (any number, the input grows to 400 then scrolls, ✕ removes a file, a file can send without text). Hover your message to copy or edit; saving an edit resends.</li><li>History: Search, Start a new chat (the chat header button says the short &quot;New chat&quot;, a chat isn't a record, so not Create, words.md), smart folders, your folders (See all after 3), chats grouped Today / This week / Earlier. Chat ⋯: Pin, Rename, Move to folder, Select, Delete. Section ⋯: chats Select, Delete all; folders Create folder, Select, Delete all. Select mode adds a footer (Move, Delete, &quot;Selected n ✕&quot;); Cancel clears the selection. ✕ on an item in a Delete or Move dialog only deselects it.</li><li>Smart folders (Reminders, Recommendations, Trash) are system-managed; deleted chats stay in Trash 30 days. Users create, rename, give an icon to, bulk move and delete their own folders; deleting a folder never deletes its chats.</li><li>Show the history panel only beside the full panel; from the compact window the history button first switches to the full panel.</li><li>Recommendations: chip → window grouped by framework column → expand an item (description, impact, Explore) → Shape walks through them (Back, Decline, and a button naming the change: <code>RecommendationDetail applyLabel</code>, default the recommendation title, never &quot;Do it&quot;, <a href="../kit/guide/rules.html#r-8-60">rule 8.60</a>) → a progress line naming the change (&quot;Applying to framework structure…&quot;, <a href="../kit/guide/rules.html#r-8-71">rule 8.71</a>) → &quot;I added … N more to review.&quot;; after the last, &quot;I made all the recommended changes.&quot; and the window closes. Every recommendation is saved as a chat in Recommendations. Decline removes it and updates the count (the chip disappears at 0, &quot;Decline all&quot; only with more than one); declined items stay in history. Each shows the two impact metrics the backend marks. Cooper never auto-commits.</li><li>Recommendations and the chat are never open together; &quot;Ask&quot; switches to the chat.</li><li>After a canvas change Cooper opens with a working message, then a result and Undo; Undo discards only Cooper's recalculation.</li><li>Selecting text anywhere offers &quot;Ask Cooper to explain&quot; (opens the chat with the text in context). A closed walkthrough resumes where it stopped; &quot;Start over&quot; restarts it.</li></ol></section>
+    <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

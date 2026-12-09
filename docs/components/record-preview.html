@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecordPreview – Components – Catalyst Design System</title>
+<meta name="description" content="RecordPreview: A side panel with a record’s details, opened from a table row.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="record-preview" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">7 · Data display</a></div>
+    <h1>RecordPreview</h1>
+    <p class="d-lead">A side panel with a record’s details, opened from a table row.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>In the kit as <code>IFS.RecordPreview</code></span></div>
+    <div id="review-slot" data-component="RecordPreview"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="patterns-table.jsx" data-index="10" data-preview="1" role="region" aria-label="RecordPreview preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>RecordPreview</h3></div>
+      <div class="d-stage" data-gallery="patterns-table.jsx" data-index="10" data-name="RecordPreview" role="region" aria-label="RecordPreview examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    
+    <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules below.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>RecordPreview</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'RecordPreview', figma: 'panel-organism preview [patterns] (95:128070)', render: () =&gt; (
+  &lt;div style={{ height: 320, display: 'flex' }}&gt;
+    &lt;RecordPreview id=&quot;INV-2026-0912&quot; onDetails={() =&gt; {}} onClose={() =&gt; {}}&gt;
+      &lt;h3 className=&quot;t-heading-h2-medium&quot; style={{ margin: '0 0 var(--space-150)', color: 'var(--color-text)' }}&gt;Southern Feeder Replacement — Circuit 17C&lt;/h3&gt;
+      &lt;IFS.Indicator type=&quot;purple&quot;&gt;Shaping&lt;/IFS.Indicator&gt;
+      &lt;p className=&quot;t-body-l-regular&quot; style={{ color: 'var(--color-text-soft)' }}&gt;7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising.&lt;/p&gt;
+    &lt;/RecordPreview&gt;
+  &lt;/div&gt;
+) });
+
+// ───────────────────────── Pattern screens ─────────────────────────
+const d = s =&gt; new Date(`${s}T00:00`); // local dates
+const today = new Date();
+const ago = n =&gt; new Date(today.getFullYear(), today.getMonth(), today.getDate() - n);
+const IDEAS = [
+  { id: 'i1', name: 'Northgate Substation Transformer Replacement', program: true, pinned: true, status: { type: 'orange', label: 'Under review', count: '0/4' }, horizon: 'FY29–FY43', hz: [29, 43], term: 'Long', modified: ago(3), collab: { label: 'View reply', avatar: { initials: 'IO', type: 'purple' }, kind: 'Replied', who: 'I. Okafor', request: { name: 'Noor Haddad', role: 'Asset Planning', time: '2h ago', text: '“Added the outage history you asked for. See the 2024 tab.”', meta: 'INV-2026-0812 · replied' } }, keywords: ['Replacement', 'Substation'] },
+  { id: 'i2', name: 'Ridgeview Village Backup Tie to Feeder 5', program: true, status: { type: 'blue', label: 'New' }, horizon: 'FY30–FY50', hz: [30, 50], term: 'Long', modified: ago(20), keywords: ['Feeder'] },
+  { id: 'i3', name: 'Cedar Park Feeder Hardening Program', program: true, status: { type: 'gray', label: 'Deferred' }, horizon: 'FY29–FY39', hz: [29, 39], term: 'Long', modified: d('2026-04-29'), collab: { label: 'Provide asset health', avatar: { initials: 'MR', type: 'red' }, kind: 'Input required', who: 'M. Rivera', count: 2, request: { name: 'Taylor Vance', role: 'Engineering Review', time: '1h ago', text: '“Cost model is locked. Focus on the risk-deferral trade-off in Alternative B.”', meta: 'INV-2026-0840 · sent for review' } }, keywords: ['Feeder', 'Refurbishment'] },
+  { id: 'i4', name: 'Southern Feeder Replacement — Circuit 17C', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY34–FY41', hz: [34, 41], term: 'Mid', modified: d('2026-03-11'), keywords: ['Replacement', 'Feeder'] },
+  { id: 'i5', name: 'Elmwood Feeder 2 Underground Cable Renewal', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY34–FY36', hz: [34, 36], term: 'Short', modified: d('2026-02-09'), keywords: ['Feeder', 'Refurbishment'] },
+  { id: 'i6', name: 'West Corridor Protection Relay Upgrade', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY30–FY32', hz: [30, 32], term: 'Short', modified: d('2026-05-18'), collab: { label: 'View reply', avatar: { initials: 'TN', type: 'blue' }, kind: 'Replied', who: 'T. Nguyen', request: { name: 'Lee Moss', role: 'Protection', time: '1d ago', text: '“Relay settings attached.”', meta: 'INV-2026-0790 · replied' } }, keywords: ['Upgrade'] },
+  { id: 'i7', name: 'Battery Storage at Northgate to Defer Feeder Upgrade', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY30–FY32', hz: [30, 32], term: 'Short', modified: ago(5), collab: { label: 'Provide asset condition', avatar: { initials: 'SC', type: 'green' }, kind: 'Input required', who: 'S. Chen', request: { name: 'Remy Cole', role: 'Asset Health', time: '3h ago', text: '“Need the latest condition score for T2.”', meta: 'INV-2026-0811 · input required' } }, keywords: ['Upgrade', 'Feeder'] },
+  { id: 'i8', name: 'Reccloser Swap-outs on Northgate Leftovers (F2, F7)', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY30–FY32', hz: [30, 32], term: 'Short', modified: d('2026-06-15'), keywords: ['Replacement'] },
+  { id: 'i9', name: 'Flood Erosion Protection at River Crossing Structure', status: { type: 'archive', label: 'Rejected' }, horizon: 'FY30–FY32', hz: [30, 32], term: 'Short', modified: d('2026-01-28'), keywords: [] },
+  { id: 'i10', name: 'Birchwood Lateral Undergrounding Study', status: { type: 'purple', label: 'Shaping' }, horizon: 'FY31–FY35', hz: [31, 35], term: 'Mid', modified: null, keywords: ['Feeder'] },
+  { id: 'i11', name: 'Harbor Road Pole Line Rebuild', status: { type: 'blue', label: 'New' }, horizon: 'FY33–FY38', hz: [33, 38], term: 'Mid', modified: ago(40), keywords: ['Replacement'] },
+].map(r =&gt; ({ ...r, icon: r.program ? 'chat-folder' : undefined }));
+const fmt = v =&gt; IFS.format.date(v); // '—' when empty
+const ideaCols = (onOpenCollab) =&gt; [
+  { key: 'name', title: 'Ideas', name: true, width: '1fr', truncate: 'end', filterValue: r =&gt; r.keywords, filter: 'chips' },
+  { key: 'status', title: 'Status', width: 200, type: 'custom', filterValue: r =&gt; r.status.label,
+    render: r =&gt; &lt;&gt;&lt;IFS.Indicator type={r.status.type}&gt;{r.status.label}&lt;/IFS.Indicator&gt;{r.status.count &amp;&amp; &lt;IFS.Badge color=&quot;white&quot; size=&quot;m&quot;&gt;{r.status.count}&lt;/IFS.Badge&gt;}&lt;/&gt; },
+  { key: 'horizon', title: 'Horizon', width: 140, filter: 'chips+period', filterValue: r =&gt; r.term, filterOptions: ['Long', 'Mid', 'Short'].map(v =&gt; ({ value: v, label: v })),
+    overlaps: (r, s, e) =&gt; r.hz[0] &lt;= e.getFullYear() - 2000 + 1 &amp;&amp; r.hz[1] &gt;= s.getFullYear() - 2000 + 1 },
+  { key: 'modified', title: 'Modified', width: 140, kind: 'date', render: r =&gt; fmt(r.modified), type: 'custom' },
+  { key: 'collab', title: 'Collaboration', width: 200, type: 'custom', filter: 'search-chips', filterValue: r =&gt; (r.collab ? [r.collab.kind, r.collab.who] : []),
+    render: r =&gt; r.collab &amp;&amp; &lt;CollaborationBadge {...r.collab} onOpen={() =&gt; onOpenCollab(r)} /&gt; },
+];
+const SUGGESTED_COLS = [
+  { key: 'conf', title: 'Data confidence', width: 140, render: r =&gt; `${60 + (r.id.length * 7) % 35}%` },
+  { key: 'chg', title: 'Changed since approval', width: 180, render: r =&gt; (r.pinned ? 'Scope +2 assets' : '—') },
+  { key: 'down', title: 'Downstream exposure', width: 160, render: r =&gt; `${(r.hz[1] - r.hz[0]) * 310} customers` },
+];
+const ideaTabs = { variant: 'segmented', items: [{ value: 'all', label: 'All ideas' }, { value: 'project', label: 'Project ideas', match: r =&gt; !r.program }, { value: 'program', label: 'Program ideas', match: r =&gt; r.program }] };
+const ideaActions = (r) =&gt; [{ label: 'Navigate to', icon: 'capital-flow', submenu: true }, { label: 'View on map', icon: 'map' }, { label: 'Activity', icon: 'users-group' }, { label: 'Duplicate', icon: 'duplicate' }];
+const PREVIEW_BODY = r =&gt; &lt;&gt;
+  &lt;h3 className=&quot;t-heading-h2-medium&quot; style={{ margin: '0 0 var(--space-150)', color: 'var(--color-text)' }}&gt;{r.name}&lt;/h3&gt;
+  &lt;IFS.Indicator type={r.status.type}&gt;{r.status.label}&lt;/IFS.Indicator&gt;
+  &lt;p className=&quot;t-body-l-regular&quot; style={{ color: 'var(--color-text-soft)' }}&gt;7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising, flagged before failure, with an investment idea already drafted.&lt;/p&gt;
+  &lt;IFS.ContentCard size=&quot;s&quot; title=&quot;The need&quot; description=&quot;Fault frequency on these feeders is up 3.1× over 24 months, with two sustained outages this year.&quot; /&gt;
+&lt;/&gt;;
+
+const BuildShell = ({ children, aside, header }) =&gt; (
+  &lt;IFS.AppShell height={900} header={header}
+    navBar={&lt;IFS.NavBar stages={STAGES} defaultValue=&quot;build&quot; hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /&gt;}
+    bottom={&lt;IFS.BottomSheet prompts={['Brief me', 'What needs my input first?']} /&gt;}&gt;
+    &lt;div style={{ display: 'flex', minHeight: '100%' }}&gt;
+      &lt;IFS.Stack gap=&quot;500&quot; style={{ flex: 1, minWidth: 0, padding: 'var(--space-300)' }}&gt;{children}&lt;/IFS.Stack&gt;
+      {aside}
+    &lt;/div&gt;
+  &lt;/IFS.AppShell&gt;
+);</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td>(record code), onDetails, onClose</td></tr><tr><td><code>onDetails</code></td><td><span class="d-softer">—</span></td><td>, onClose</td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>(preview content)</td></tr><tr><td><code>width</code></td><td><code>var(--layout-region-panel)</code></td><td>(default 380).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.RecordPreview</code></summary><div class="d-kitnotes"><p>───────────────────────────── Record preview ─────────────────────────────</p><p>Preview sidebar for &quot;table with preview&quot; (Figma uses panel-organism): record ID, Details (navigates), ✕ closes.</p><p>The table stays fully interactive while it is open; a new preview replaces the current one.</p><p>Props: id (record code), onDetails, onClose, children (preview content), width (default 380).</p><pre class="d-code"><code>function RecordPreview({ id, onDetails, onClose, children, width = 'var(--layout-region-panel)', className })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="RecordPreview"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

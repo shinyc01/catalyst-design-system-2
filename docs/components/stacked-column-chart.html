@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackedColumnChart – Components – Catalyst Design System</title>
+<meta name="description" content="StackedColumnChart: Composition of a total per category; the one stacked-column component (rule 10.9).">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="stacked-column-chart" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">8 · Data visualisation</a></div>
+    <h1>StackedColumnChart</h1>
+    <p class="d-lead">Composition of a total per category; the one stacked-column component (<a href="../kit/guide/rules.html#r-10-9">rule 10.9</a>).</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.StackedColumnChart</code></span><span>Figma: chart-stacked-column — composition of a total per category; the one stacked-column component.</span><a href="#rules">3 rules</a></div>
+    <div id="review-slot" data-component="StackedColumnChart"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="charts.jsx" data-index="13" data-preview="1" role="region" aria-label="StackedColumnChart preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>StackedColumnChart</h3></div>
+      <div class="d-stage" data-gallery="charts.jsx" data-index="13" data-name="StackedColumnChart" role="region" aria-label="StackedColumnChart examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Composition of a total per category; the one stacked-column component (<a href="../kit/guide/rules.html#r-10-9">rule 10.9</a>). Up to 8 named segments + one grey &quot;Other&quot; (5 or fewer read best), most important on the baseline, a 1 card-colour gap, only the outer end rounded; legend below in stack order; the tooltip lists the named segments top to bottom, then &quot;Other&quot; with its total and each folded series under it. <code>levels</code> (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>): each column is a group with levels inside: the group's dark slot on the baseline and its family's ramp upwards (every other step up to 4 levels, every step up to 8, then Other); the legend shows the levels in the hovered column's ramp. <code>forecastFrom</code> adds the Actual zone and the Today line, as on <code>ColumnChart</code> (DV-N1, off unless the screen sets it, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</li></ul>
+    
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-10-7">Rule 10.7</a> Categorical palette</li><li><a href="../kit/guide/rules.html#r-10-9">Rule 10.9</a> Stacks and bars</li><li><a href="../kit/guide/rules.html#r-10-13">Rule 10.13</a> Reference lines, actual, plan and forecast</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="column-chart.html"><b>ColumnChart</b><span>One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1).</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>StackedColumnChart</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'StackedColumnChart', figma: 'chart-stacked-column (9863:11139)', render: states(StackedColumnChart, { title: 'Spend by category', data: cat, format: usdAxis,
+  series: [{ key: 'capital', label: 'Capital' }, { key: 'maintenance', label: 'Maintenance' }, { key: 'emergency', label: 'Emergency' }] }, 3) });
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ty = [128, 121, 134, 118, 112, 125, 108, 104, 117, 99, 96, 102], ly = [135, 130, 127, 131, 126, 129, 122, 125, 119, 121, 114, 118], pa = [124, 122, 123, 119, 116, 118, 114, 112, 113, 108, 106, 107];
+const trend = months.map((m, i) =&gt; ({ label: m, ty: ty[i], ly: ly[i], avg: pa[i], lo: pa[i] - 6, hi: pa[i] + 6 }));
+const plan = months.map((m, i) =&gt; ({ label: m, ty: ty[i], plan: 126 - i * 2 }));</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <p class="d-soft">No props: use it as it is.</p>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StackedColumnChart</code></summary><div class="d-kitnotes"><p>Figma: chart-stacked-column (9863:11139) — composition of a total per category; the one stacked-column component.</p><p>Series stack bottom → top in series order (most important first, on the baseline); up to 8 segments, the rest fold into &quot;Other&quot;</p><p>(fewer read better: 5 or fewer recommended). 1 px card-colour gap between segments (--border-width-default, WCAG 1.4.11); only the outer end of the whole column is rounded.</p><p>Props: data = [{ label, [series.key]: number, color?, delta?, details? }], series = [{ key, label, color? }], format, tooltip, valueTicks,</p><p>references = [{ value, label }] (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). + shell props.</p><p>DV-N1 (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>, off unless the screen sets it): forecastFrom = the last actual point (an index or a label), as ColumnChart: a</p><p>&quot;Today&quot; line after that column and a faint &quot;Actual&quot; zone behind the past columns (only with columns on both sides); the tooltip says</p><p>&quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (actualLabel, todayLabel, actualSuffix).</p><p>levels (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a> &quot;groups with levels inside&quot;): each column is a group and the series are its levels (baseline first). The group</p><p>takes a dark slot (data[i].color: 1 · 3 · 5 · 7 · 9 · 11 or a family name, default the i-th dark slot) and its levels take that family's</p><p>sequential ramp from step 2 (= the slot) upwards: up to 4 levels every other step (2 · 4 · 6 · 8), 5–8 every step (2 … 9), past 8 the</p><p>rest fold into &quot;Other&quot;. Up to 6 groups. The legend names the levels in the ramp of the hovered column (the first column at rest); the</p><p>tooltip and table name each level.</p><pre class="d-code"><code>function StackedColumnChart(props)</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="StackedColumnChart"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>(fewer read better: 5 or fewer recommended). 1 px card-colour gap between segments (--border-width-default, WCAG 1.4.11); only the outer end of the whole column is rounded.</li></ul>
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

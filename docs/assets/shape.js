@@ -23,7 +23,6 @@
   const val = n => ((byName.get(n) || {}).values || {}).comfortable;
   const px = v => { const m = /^(-?[\d.]+)(rem|px)$/.exec(String(v || '').trim()); return m ? String(+(+m[1] * (m[2] === 'rem' ? 16 : 1)).toFixed(2)) : String(v ?? ''); };
 
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Token values are generated from dist/tokens.json.`;
 
@@ -67,7 +66,7 @@
   mount($('#glass-sample'), h('div', { className: 'd-kits' },
     fig('Menu: dark glass', h(IFS.Menu, { inline: true, label: 'Actions', items: menuItems })),
     fig('Snackbar: dark glass', h(IFS.Snackbar, { title: 'Alternative saved', onClose: () => {} }, 'Cooper will update the comparison.')),
-    fig('Tooltip: solid black', h(IFS.Tooltip, { inline: true, content: 'Open the evidence chain' }))));
+    fig('Tooltip: solid page colour', h(IFS.Tooltip, { inline: true, content: 'Open the evidence chain' }))));
 
   /* Do / Don't pairs */
   const btns = cls => h(IFS.Inline, { gap: '200', align: 'center', wrap: true },

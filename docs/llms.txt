@@ -1,0 +1,32 @@
+# Catalyst Design System 2.0 (IFS Copperleaf)
+
+> The design system for IFS Copperleaf, enterprise investment planning software: a coded React kit (window.IFS) with tokens, components, rules and patterns. Build screens from IFS.* components and var(--…) tokens only, never raw values. Dark is the default theme; three densities (spacious, comfortable, compact). Light is a draft and not in the kit yet.
+
+Kit 2.0.11, synced into this site 2026-12-09. Links are relative to this file.
+
+## Kit files (plain text; read these first)
+
+- [Rules](kit/guide/rules.md): every numbered rule: screen anatomy, picking components, content, accessibility, patterns
+- [Components guide](kit/guide/components.md): use, don’t and notes per component, the “pick the right component” table, pattern rules
+- [Component API](kit/api.md): every IFS.<Name> with its tier, Figma name, props and how often designs use it
+- [Examples](kit/examples.md): a working example for each component, from the kit gallery
+- [Tokens](kit/tokens.txt): every CSS token name and value, the text-style and effect classes
+- [Word list](kit/guide/words.md): the terms to use and to avoid, and the UI verbs
+- [Figma differences](kit/guide/figma-differences.md): where the kit and the Figma library differ
+- [Release notes](kit/guide/release.md): the kit’s release notes
+
+## Pages
+
+- [Get started](get-started.html): what Alloy is, using the site, design, develop, prototype
+- [Get started for developers](start/build.html): load the kit, theme and density, formatting, layout helpers, checks
+- [Make a prototype](start/prototype.html): the catalyst-prototype skill: what it does, setup, prompts
+- [Foundations](foundations/index.html): the 11 foundations: colour, type, space, shape, motion, icons, states, content, accessibility, charts, tokens
+- [Token explorer](tokens.html): every token with its value per density, and deprecated names with their replacement
+- [Components](components/index.html): 222 pages at components/<kebab-name>.html (Button → components/button.html), each with Usage, Code (#code: example code, props, tokens) and Accessibility tabs
+- [Patterns](patterns/index.html): how components work together: Explore, Cooper, page headers, tables
+- [What’s new](resources/whats-new.html): release notes, newest first
+
+## Optional
+
+- [Kit on GitHub](https://github.com/shinyc01/catalyst-design-system-2): the kit source, gallery and full change log
+- Markdown copies of each page are on the roadmap; the kit files above hold the same rules.

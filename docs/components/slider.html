@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider – Components – Catalyst Design System</title>
+<meta name="description" content="Slider: Picks a value or a range on a scale.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="slider" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
+    <h1>Slider</h1>
+    <p class="d-lead">Picks a value or a range on a scale.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Slider</code></span><span>Figma: slider-organism — title (</span></div>
+    <div id="review-slot" data-component="Slider"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="extras.jsx" data-index="6" data-preview="1" role="region" aria-label="Slider preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Slider</h3></div>
+      <div class="d-stage" data-gallery="extras.jsx" data-index="6" data-name="Slider" role="region" aria-label="Slider examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Value on a scale or range; not TextField.</li><li>A slider as a form field, with title, value and hint; put the right <code>slider-molecule</code> type in its slot. The title is the control label (Label/M/medium, 14, <code>--color-text-label</code>, 3-J).</li><li>The slider thumb; building block only.</li></ul>
+    
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="slider-track">
+    <h2 id="slider-track">SliderTrack</h2>
+    <p class="d-soft">The track and thumbs of a slider, without its label and value. In the kit as <code>IFS.SliderTrack</code>.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="extras.jsx" data-index="6" data-name="Slider" role="region" aria-label="SliderTrack example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>default</code></td><td>default (zero is the floor) | centered (zero in the middle, fill from 0 toward the value) | range (two thumbs), min, max, step, value / defaultValue / onChange(value) — a number, or [from, to] for range, disabled</td></tr><tr><td><code>min</code></td><td><span class="d-softer">—</span></td><td>, max, step, value / defaultValue / onChange(value) — a number, or [from, to] for range, disabled</td></tr><tr><td><code>max</code></td><td><span class="d-softer">—</span></td><td>, step, value / defaultValue / onChange(value) — a number, or [from, to] for range, disabled</td></tr><tr><td><code>step</code></td><td><code>1</code></td><td>, value / defaultValue / onChange(value) — a number, or [from, to] for range, disabled</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>/ defaultValue / onChange(value) — a number, or [from, to] for range, disabled</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>/ onChange(value) — a number, or [from, to] for range, disabled</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(value) — a number, or [from, to] for range, disabled</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>thumbState</code></td><td><span class="d-softer">—</span></td><td>hover|drag|focus (gallery)</td></tr><tr><td><code>label</code></td><td><code>Value</code></td><td>/ labels (aria-label of the thumb(s))</td></tr><tr><td><code>labels</code></td><td><span class="d-softer">—</span></td><td>(aria-label of the thumb(s))</td></tr><tr><td><code>formatValue</code></td><td><span class="d-softer">—</span></td><td>(aria-valuetext).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+
+  
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="text-field.html"><b>TextField</b><span>One line of text or a number someone types, with a label above it.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Slider</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Slider', figma: 'sliter-atom (3029:21077), slider-molecule (3029:20933), slider-organism (3029:20689)', render: () =&gt; &lt;&gt;
+  &lt;div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 352px)', gap: 'var(--space-600)', marginBottom: 'var(--space-600)' }}&gt;
+    &lt;Slider defaultValue={0} /&gt;
+    &lt;Slider type=&quot;centered&quot; defaultValue={0} /&gt;
+    &lt;Slider type=&quot;range&quot; defaultValue={[40, 60]} /&gt;
+    &lt;Slider defaultValue={12} /&gt;
+    &lt;Slider type=&quot;centered&quot; defaultValue={25} /&gt;
+    &lt;Slider type=&quot;centered&quot; defaultValue={-25} /&gt;
+  &lt;/div&gt;
+  &lt;div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 384px)', gap: 'var(--space-600)' }}&gt;
+    {[undefined, 'hover', 'drag', 'focus'].map(s =&gt; &lt;Slider key={s || 'd'} label=&quot;{heading-slider}&quot; hint=&quot;Hint&quot; description=&quot;{text}&quot; icon=&quot;system-star-favourite&quot;
+      defaultValue={15} thumbState={s} /&gt;)}
+    &lt;Slider label=&quot;{heading-slider}&quot; hint=&quot;Hint&quot; description=&quot;{text}&quot; icon=&quot;system-star-favourite&quot; defaultValue={15} disabled /&gt;
+    &lt;Slider label=&quot;Budget range&quot; description=&quot;Drag either end&quot; type=&quot;range&quot; defaultValue={[20, 70]} formatValue={v =&gt; `$${v}k`} /&gt;
+  &lt;/div&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(Title, absent = show-title off)</td></tr><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td>(clue-icon tooltip)</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>(Hint text)</td></tr><tr><td><code>showValue</code></td><td><code>true</code></td><td>(Number, default true)</td></tr><tr><td><code>formatValue</code></td><td><span class="d-softer">—</span></td><td>(v) for the Number</td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>(show-left-icon: a Ghost S circle icon-button, e.g. &quot;system-star-favourite&quot;), iconLabel, onIconClick, and every SliderTrack prop (type, min, max, step, value/defaultValue/onChange, disabled, thumbState).</td></tr><tr><td><code>iconLabel</code></td><td><span class="d-softer">—</span></td><td>, onIconClick, and every SliderTrack prop (type, min, max, step, value/defaultValue/onChange, disabled, thumbState).</td></tr><tr><td><code>onIconClick</code></td><td><span class="d-softer">—</span></td><td>, and every SliderTrack prop (type, min, max, step, value/defaultValue/onChange, disabled, thumbState).</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>/defaultValue/onChange, disabled, thumbState</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>/onChange, disabled, thumbState</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>, disabled, thumbState</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Slider</code></summary><div class="d-kitnotes"><p>Figma: slider-organism (3029:20689) — title (+ clue icon) and Number on top, optional left icon-button + slider-molecule, hint text.</p><p>Props: label (Title, absent = show-title off), hint (clue-icon tooltip), description (Hint text), showValue (Number, default true),</p><p>formatValue(v) for the Number, icon (show-left-icon: a Ghost S circle icon-button, e.g. &quot;system-star-favourite&quot;), iconLabel, onIconClick,</p><p>and every SliderTrack prop (type, min, max, step, value/defaultValue/onChange, disabled, thumbState).</p><p>Use &lt;Slider&gt; without label for the bare molecule. The track fills its parent: inside a flex row give the Slider flex:1, or it shrinks to 60.</p><pre class="d-code"><code>function Slider({ label, hint, description, showValue = true, formatValue, icon, iconLabel, onIconClick, value, defaultValue, onChange, className, style, ...track })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Slider"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

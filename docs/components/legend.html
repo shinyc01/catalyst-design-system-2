@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legend – Components – Catalyst Design System</title>
+<meta name="description" content="Legend: The legend of one chart.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="legend" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">8 · Data visualisation</a></div>
+    <h1>Legend</h1>
+    <p class="d-lead">The legend of one chart.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Legend</code></span></div>
+    <div id="review-slot" data-component="Legend"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="charts.jsx" data-index="5" data-preview="1" role="region" aria-label="Legend preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>LegendSwatch</h3><span class="d-softer">Shown inside the LegendSwatch example</span></div>
+      <div class="d-stage" data-gallery="charts.jsx" data-index="5" data-name="LegendSwatch" role="region" aria-label="LegendSwatch examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    
+    <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules below.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="legend-swatch.html"><b>LegendSwatch</b><span>One legend entry (`LegendSwatch`, `Legend` for a whole legend).</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>LegendSwatch</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'LegendSwatch', figma: 'legend-swatch-atom (4440:32628) + info-hint-item (12:121968)', render: () =&gt; {
+  // good / bad on the diverging palette (D7): worse = rose, better = azure, the words name both sides
+  const items = [{ label: 'Loss', color: 'var(--color-data-viz-diverging-positive-2)', value: '357' }, { label: 'Unchanged', color: 'neutral', value: '745' }, { label: 'Gain', color: 'var(--color-data-viz-diverging-negative-2)', value: '519' }];
+  return &lt;&gt;
+    &lt;Row label=&quot;states&quot;&gt;{['default', 'hover', 'out-of-hover'].map(s =&gt; &lt;LegendSwatch key={s} state={s} label=&quot;Title&quot; value=&quot;Value&quot; /&gt;)}
+      &lt;LegendSwatch state=&quot;intended-target&quot; label=&quot;Intended target&quot; /&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;inline · values&quot;&gt;&lt;IFS.Legend items={items} /&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;inline · no values&quot;&gt;&lt;IFS.Legend items={items} showValues={false} /&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;row (vertical list)&quot; top&gt;&lt;div style={{ width: 240 }}&gt;&lt;IFS.Legend layout=&quot;row&quot; items={[...items, { label: 'A very long category name that truncates', color: 7, value: '12', icon: 'system-info-hint' }]} /&gt;&lt;/div&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;row · no values&quot; top&gt;&lt;div style={{ width: 240 }}&gt;&lt;IFS.Legend layout=&quot;row&quot; items={items} showValues={false} /&gt;&lt;/div&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;shape (matches the mark)&quot;&gt;{['square', 'line', 'dashed', 'dot'].map((sh, i) =&gt; &lt;LegendSwatch key={sh} shape={sh} color={i + 1} label={sh} /&gt;)}&lt;/Row&gt;
+    &lt;Row label=&quot;categorical slots&quot;&gt;{Array.from({ length: 12 }, (_, i) =&gt; &lt;LegendSwatch key={i} color={i + 1} label={String(i + 1)} /&gt;)}&lt;LegendSwatch color=&quot;other&quot; label=&quot;Other&quot; /&gt;&lt;/Row&gt;
+  &lt;/&gt;;
+} });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td>[{ key, label, color, step, shape, neutral, value, icon }] (the same colours the chart draws), layout inline (horizontal, wraps) | row (vertical list)</td></tr><tr><td><code>layout</code></td><td><code>inline</code></td><td>inline (horizontal, wraps) | row (vertical list)</td></tr><tr><td><code>showValues</code></td><td><code>true</code></td><td>(default true: shows each item's value when it has one, false hides all values)</td></tr><tr><td><code>align</code></td><td><code>center</code></td><td>center|start (inline only).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Legend</code></summary><div class="d-kitnotes"><p>A legend: the entries for one chart. Props: items [{ key, label, color, step, shape, neutral, value, icon }] (the same colours the chart</p><p>draws), layout inline (horizontal, wraps) | row (vertical list), showValues (default true: shows each item's value</p><p>when it has one; false hides all values), align center|start (inline only).</p><pre class="d-code"><code>function Legend({ items = [], layout = 'inline', showValues = true, align = 'center', className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Legend"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

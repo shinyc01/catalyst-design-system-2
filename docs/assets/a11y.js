@@ -6,7 +6,6 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const mount = (el, node) => ReactDOM.createRoot(el).render(node);
 
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Samples are the kit’s own components; token values are generated from dist/tokens.json.`;
 
@@ -117,7 +116,7 @@
   const USE = {
     '--focus-ring': 'The focus ring on every control: 2px gap + 2px blue, outside.', '--focus-ring-inset': 'Focus inside clipped lists and scroll areas.',
     '--focus-ring-offset': 'Focus outside a 4px ring (Cooper field and composer).', '--focus-ring-offset-s': 'Focus outside a 2px ring.',
-    '--color-focus-inner': 'The black gap of the focus ring.', '--color-focus-outer': 'The blue ring of focus.', '--color-ring-gap': 'The black gap of rings that aren’t focus.',
+    '--color-focus-inner': 'The page-coloured gap (#0f0f0f) of the focus ring.', '--color-focus-outer': 'The blue ring of focus.', '--color-ring-gap': 'The page-coloured gap (#0f0f0f) of rings that aren’t focus.',
     '--size-target-min': 'The smallest clickable box: 24 × 24, every density.',
     '--color-surface-elevation-1-solid': 'Floating glass with reduced transparency.', '--color-surface-elevation-2-solid': 'Level 2 glass with reduced transparency, and glass over light content.',
     '--color-surface-secondary-solid': 'The modal and a lifted chart card with reduced transparency.',

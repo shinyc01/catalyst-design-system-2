@@ -7,15 +7,19 @@
 <title>Interaction and states – Foundations – Catalyst Design System</title>
 <meta name="description" content="Interaction and states in the Catalyst Design System 2.0: hover, pressed, selected, focus, disabled, loading, empty and error.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/interaction.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/interaction.css?v=202612090059">
 </head>
 <body data-root="../" data-page="interaction">
 <a class="d-skip" href="#main">Skip to content</a>
-<header class="d-top" id="d-top"></header>
+<header class="d-top" id="d-top" data-density="spacious"></header>
 <div class="d-frame">
-<nav class="d-nav" id="d-nav"></nav>
-<main class="d-main" id="main" tabindex="-1">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
   <!-- 1 · Header -->
@@ -24,8 +28,6 @@
     <h1>Interaction and states</h1>
     <p class="d-lead">Every control shows its state the same way: four state colours for hover, pressed and selected, one focus ring, and one way to show loading, empty and error.</p>
     <div class="d-meta">
-      <span id="page-status"></span>
-      <span>Last updated Nov 30, 2026</span>
       <a href="../kit/guide/rules.html#7-interaction-and-states" target="_blank" rel="noopener">Kit rules, section 7<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
@@ -36,7 +38,7 @@
     <h2 id="principles">Principles</h2>
     <ul class="d-principles">
       <li><b>One pattern</b><span class="d-soft">Hover, pressed and selected come from the same four state colours in every component.</span></li>
-      <li><b>Pressed sinks</b><span class="d-soft">A press always moves toward the black canvas, so it reads as pushed in. Hover is the strongest step.</span></li>
+      <li><b>Pressed sinks</b><span class="d-soft">A press always steps back from hover toward the canvas, so it reads as pushed in. Hover is the strongest step.</span></li>
       <li><b>Focus is the ring</b><span class="d-soft">Keyboard focus is always the blue ring, never only a fill change, so it can’t be mistaken for hover.</span></li>
     </ul>
   </section>
@@ -59,9 +61,9 @@
         <thead><tr><th scope="col">State</th><th scope="col">What it looks like</th><th scope="col">Token</th></tr></thead>
         <tbody>
           <tr><td>Default</td><td>The component’s own rest fill.</td><td>—</td></tr>
-          <tr><td>Hover</td><td>White 15. On a rest fill that is already 15, white 20. A white fill dims to 75%.</td><td><code>--color-state-hover</code> · <code>--color-state-strong-hover</code></td></tr>
-          <tr><td>Pressed</td><td>White 5, always, below rest and hover. A white fill dims to 60%.</td><td><code>--color-state-pressed</code></td></tr>
-          <tr><td>Selected or current</td><td>White 10 with a white label. The current nav item, nav bar item and nav-tree row, and a tool toggle that is on, also get a 1px line on the start edge (tool toggles: along the bottom), and so do the selected list row and the current and selected Cooper history rows. A selected calendar day keeps its 40% outline. A selected chip, checkbox, radio or switch is white with its own edge.</td><td><code>--color-state-selected</code> · <code>--color-border-strong</code> · <code>--color-border-selected</code></td></tr>
+          <tr><td>Hover</td><td>White 8. On a rest fill of 10 or 15, white 20. A white fill dims to 75%. Ghost and Tertiary buttons: white 15 (Light muted purple 15; decided Dec 7).</td><td><code>--color-state-hover</code> · <code>--color-state-strong-hover</code></td></tr>
+          <tr><td>Pressed</td><td>White 5, below rest and hover. A white fill dims to 60%. Ghost and Tertiary buttons: white 10 (Light muted purple 20), below hover but not the same as their empty rest (decided Dec 7).</td><td><code>--color-state-pressed</code></td></tr>
+          <tr><td>Selected or current</td><td>White 5 with a white label. The current nav item, nav bar item and nav-tree row, also get a 1px line on the start edge, and so do the selected list row and the current and selected Cooper history rows. A selected calendar day keeps its strong edge outline. A selected chip, checkbox, radio or switch is white with its own edge. A tool toggle that is on (map tools) shows a solid fill instead: Dark core 750 with a black icon, Light muted purple 400 with a white icon (decided Dec 7).</td><td><code>--color-state-selected</code> · <code>--color-border-strong</code> · <code>--color-border-selected</code></td></tr>
           <tr><td>Focus</td><td>The focus ring only. The fill doesn’t change.</td><td><code>--focus-ring</code> · <code>--focus-ring-inset</code></td></tr>
           <tr><td>Disabled</td><td>Its own disabled fill, never the rest fill. Text and icon in the disabled grey. No hover. A tooltip says why. Chips are the one exception: an off chip stays clear and only its edge fades; a selected chip drops to white 10.</td><td><code>--color-background-neutral-softer</code> · <code>--color-text-disabled</code> · <code>--color-icon-disabled</code></td></tr>
           <tr><td>Loading</td><td>Keeps its size. Data shows a skeleton; an action shows the loader in place of its icon. Not clickable.</td><td><code>--motion-loop-spin</code> · <code>--motion-loop-pulse</code></td></tr>
@@ -110,7 +112,7 @@
       <article class="d-rule" aria-labelledby="brighten-selected-on-hover">
         <div class="d-rule__head"><h3 id="brighten-selected-on-hover"><a class="d-anchor" href="#brighten-selected-on-hover">Show selected with one fill, and brighten it on hover</a></h3>
           <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-1" target="_blank" rel="noopener">rule 7.1</a></span></div>
-        <p class="d-soft">The current nav item, the selected segment and the selected row share one selected fill, white 10. Hovering a selected item brightens it, never dims it, so it never looks switched off. The fill alone is too faint to see (1.21:1), so current nav items, the selected list row and the current and selected Cooper history rows also get a 1px line on the start edge, which stays on hover and press. The selected segment keeps its outline, and a selected calendar day its 40% outline.</p>
+        <p class="d-soft">The current nav item, the selected segment and the selected row share one selected fill, white 5. Hovering a selected item brightens it, never dims it, so it never looks switched off. The fill alone is too faint to see (1.11:1), so current nav items, the selected list row and the current and selected Cooper history rows also get a 1px line on the start edge, which stays on hover and press. The selected segment keeps its outline, and a selected calendar day its strong edge outline.</p>
         <div class="d-ix-stage d-ix-stage--split" id="ix-selected"></div>
         <div class="d-rule__tokens"><code>--color-state-selected</code><code>--color-border-strong</code></div>
       </article>
@@ -181,6 +183,59 @@
     </div>
   </section>
 
+  <!-- 5b · Keyboard shortcuts (owner Dec 7: Hotkey folded in here from its component page) -->
+  <section class="d-section" aria-labelledby="keyboard-shortcuts">
+    <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+    <p class="d-soft">A few actions have a keyboard shortcut. The shortcut always sits next to the action it runs, written the way the platform writes it, and never replaces the button or menu item.</p>
+    <h3>The shortcuts we have</h3>
+    <div class="d-table-wrap">
+      <table class="d-table">
+        <thead><tr><th scope="col">Shortcut</th><th scope="col">What it does</th><th scope="col">When it works</th></tr></thead>
+        <tbody>
+          <tr><td><kbd class="ifs-hotkey">/</kbd></td><td>Moves focus to the global search.</td><td>Only while focus is not in a text field and no modifier is held. The user can turn single-key shortcuts off.</td></tr>
+          <tr><td><kbd class="ifs-hotkey">⌘.</kbd> Mac · <kbd class="ifs-hotkey">Ctrl+.</kbd> Windows</td><td>Opens Cooper.</td><td>Anywhere, text fields included (it has a modifier). The Cooper button stays and its tooltip shows the key.</td></tr>
+          <tr><td>Set per action, e.g. <kbd class="ifs-hotkey">⌘1</kbd></td><td>Runs one action of a CircularMenu.</td><td>While the menu is open. The key shows on its button.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Where a shortcut shows</h3>
+    <div class="d-table-wrap">
+      <table class="d-table">
+        <thead><tr><th scope="col">Where</th><th scope="col">How</th></tr></thead>
+        <tbody>
+          <tr><td>Tooltip</td><td><code>Tooltip hotkey="⌘K"</code>, after the label: “Search (/)”.</td></tr>
+          <tr><td>Menu item</td><td><code>shortcut</code> on the item, at the end of the row.</td></tr>
+          <tr><td>CircularMenu</td><td><code>hotkey</code> (what shows) and <code>shortcut</code> (the key combo) on each action.</td></tr>
+          <tr><td>Anywhere else</td><td><code>Hotkey</code>, below: a shortcuts help list, or a hint in a field.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>How to write them</h3>
+    <ul class="d-list">
+      <li>As the platform writes it: <b>⌘Z</b> on Mac, <b>Ctrl+Z</b> on Windows. A single key is the key itself: <b>/</b>. Use <code>IFS.cooperHotkey</code> for Cooper’s key, so each platform gets its own.</li>
+      <li>After the label, never instead of it. Do: menu item “Undo” with “Ctrl+Z”, tooltip “Search (/)”. Don’t: “Press CTRL + Z to undo”, “Hit / to search”.</li>
+      <li>A menu or help text never relies on a single-key shortcut: it can be turned off, so name the action first.</li>
+    </ul>
+    <h3 id="hotkey">Hotkey</h3>
+    <p class="d-soft"><code>IFS.Hotkey</code> is the key label itself, the same one the CircularMenu buttons use. Place it yourself only where a tooltip, menu item or CircularMenu doesn’t already show the shortcut.</p>
+    <div class="d-ix-stage" id="ix-keys" role="region" aria-label="Hotkey, live" tabindex="0"></div>
+    <div class="d-table-wrap">
+      <table class="d-table">
+        <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>children</code></td><td>⌘/</td><td>The shortcut text, as the platform writes it.</td></tr>
+          <tr><td><code>className</code></td><td>—</td><td>Passed to the root <code>&lt;kbd&gt;</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="d-small d-softer">Figma: hotkey-atom. Code: <code>&lt;IFS.Hotkey&gt;⌘K&lt;/IFS.Hotkey&gt;</code>. Kit rules <a href="../kit/guide/rules.html#r-8-41" target="_blank" rel="noopener">8.41<span class="ifs-sr-only"> (opens in a new tab)</span></a> and <a href="../kit/guide/rules.html#r-9-18" target="_blank" rel="noopener">9.18<span class="ifs-sr-only"> (opens in a new tab)</span></a>.</p>
+    <h3>For developers</h3>
+    <ul class="d-list">
+      <li>Every shortcut checks <code>IFS.shortcutAllowed(e)</code> first; <code>IFS.setShortcuts('off')</code> turns single-key shortcuts off (a user setting, WCAG 2.1.4).</li>
+      <li>Give the control <code>aria-keyshortcuts</code> so screen readers announce the key.</li>
+    </ul>
+  </section>
+
   <!-- 6 · Accessibility -->
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
@@ -231,7 +286,7 @@
   </section>
 
   <footer class="d-foot">
-    <div><b>Changelog.</b> Dec 1, 2026 (2.0.8): canvas view tools are plain buttons with no selected state (rule 7.1). Nov 30, 2026 (2.0.8): the focus ring is its own rule (7.3) with an offset ring for the Cooper field; fields show the error icon; disabled chips are a named exception; “current” gets a 1px line (rule 7.1).</div>
+    <div><b>Changelog.</b> Dec 7, 2026: new Keyboard shortcuts section; Hotkey moved here from its own component page. Dec 1, 2026 (2.0.8): canvas view tools are plain buttons with no selected state (rule 7.1). Nov 30, 2026 (2.0.8): the focus ring is its own rule (7.3) with an offset ring for the Cooper field; fields show the error icon; disabled chips are a named exception; “current” gets a 1px line (rule 7.1).</div>
     <div id="kit-line"></div>
     <div><a href="https://github.com/shinyc01/catalyst-design-system-2/issues" target="_blank" rel="noopener">Give feedback on this page</a></div>
   </footer>
@@ -239,11 +294,12 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js"></script>
+<script src="../data/tokens.js?v=202612090059"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/shell.js"></script>
-<script src="../assets/interaction.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/interaction.js?v=202612090059"></script>
 </body>
 </html>

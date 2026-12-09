@@ -8,7 +8,6 @@
   const mount = (el, node) => ReactDOM.createRoot(el).render(node);
   const f = IFS.format;
 
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Number and date examples are made live by IFS.format; the word list is words.json ${WORDS.version} (${WORDS.updated}).`;
 

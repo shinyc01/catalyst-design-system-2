@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NavBar – Components – Catalyst Design System</title>
+<meta name="description" content="NavBar: Level 1 navigation between product stages; one on every screen (Nav bar pattern).">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="nav-bar" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
+    <h1>NavBar</h1>
+    <p class="d-lead">Level 1 navigation between product stages; one on every screen (Nav bar pattern).</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.NavBar</code></span><span>Figma: global-header / nav-bar-organism Type=Default</span><a href="#rules">1 rule</a></div>
+    <div id="review-slot" data-component="NavBar"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="navigation.jsx" data-index="7" data-preview="1" role="region" aria-label="NavBar preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>NavBar</h3></div>
+      <div class="d-stage" data-gallery="navigation.jsx" data-index="7" data-name="NavBar" role="region" aria-label="NavBar examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <div class="d-example" id="ex-1">
+      <div class="d-example__head"><h3>NavBar: collapsed by width</h3></div>
+      <div class="d-stage" data-gallery="patterns-nav-bar.jsx" data-index="0" data-name="NavBar: collapsed by width" role="region" aria-label="NavBar: collapsed by width examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Stages / a stage's sections or one entity's own pages (<a href="../kit/guide/rules.html#r-14-19">rule 14.19</a>); not Tabs.</li><li>Level 1 navigation between product stages; one on every screen (Nav bar pattern).</li></ul>
+    
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="nav-bar-item">
+    <h2 id="nav-bar-item">NavBarItem</h2>
+    <p class="d-soft">One stage tab in the nav bar. In the kit as <code>IFS.NavBarItem</code>.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="navigation.jsx" data-index="7" data-name="NavBar" role="region" aria-label="NavBarItem example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>, disabled, state.</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>, state.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-9">Rule 14.9</a> One of each</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="side-nav.html"><b>SideNav</b><span>Level 2 navigation (what it lists and when it shows: rule 14.19).</span></a><a class="d-card" href="tabs.html"><b>Tabs</b><span>Switches between peer views of one page, or filters a library with counts.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>NavBar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'NavBar', figma: 'global-header (69:3736), nav-bar-page-atom (69:4012)', render: () =&gt; &lt;&gt;
+  &lt;Row label=&quot;page atom&quot;&gt;
+    &lt;NavBarItem&gt;Default&lt;/NavBarItem&gt;&lt;NavBarItem state=&quot;hover&quot;&gt;Hover&lt;/NavBarItem&gt;&lt;NavBarItem state=&quot;pressed&quot;&gt;Pressed&lt;/NavBarItem&gt;
+    &lt;NavBarItem active&gt;Active&lt;/NavBarItem&gt;&lt;NavBarItem state=&quot;focus&quot;&gt;Focus&lt;/NavBarItem&gt;&lt;NavBarItem disabled&gt;Disabled&lt;/NavBarItem&gt;
+  &lt;/Row&gt;
+  &lt;div style={{ width: 1200 }}&gt;&lt;NavBar defaultValue=&quot;value&quot; hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /&gt;&lt;/div&gt;
+&lt;/&gt; });</code></pre></div></details>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore><summary>NavBar: collapsed by width</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'NavBar: collapsed by width', figma: 'nav-bar-organism Type=Default ↔ Collapsed / Collapsed opened (3412:29453)', render: () =&gt; {
+  const [w, setW] = useState(1200);
+  const [stage, setStage] = useState('plan');
+  return (
+    &lt;IFS.Stack gap=&quot;600&quot;&gt;
+      &lt;Row label=&quot;Width (collapses below 800)&quot;&gt;&lt;IFS.SegmentedControl size=&quot;s&quot; value={String(w)} onChange={v =&gt; setW(+v)} options={['1200', '900', '760', '600'].map(v =&gt; ({ value: v, label: `${v}px` }))} /&gt;&lt;/Row&gt;
+      &lt;div style={{ width: w, transition: 'width var(--motion-duration-200)' }}&gt;&lt;IFS.NavBar stages={STAGES} value={stage} onChange={setStage} hasNotifications user={USER} /&gt;&lt;/div&gt;
+      &lt;Row label=&quot;Collapsed opened&quot; top&gt;&lt;div style={{ width: 600, height: 300 }}&gt;&lt;IFS.NavBar collapsed stages={STAGES} defaultValue=&quot;value&quot; defaultMenuOpen hasNotifications user={USER} /&gt;&lt;/div&gt;&lt;/Row&gt;
+    &lt;/IFS.Stack&gt;
+  );
+} });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>stages</code></td><td><code>DEFAULT_STAGES</code></td><td>[{ value, label, disabled }], value / defaultValue / onChange</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>, label, disabled</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>/ onChange</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>collapsed</code></td><td><span class="d-softer">—</span></td><td>(force true/false, omit = by width), collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list)</td></tr><tr><td><code>collapseBelow</code></td><td><code>800</code></td><td>, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list)</td></tr><tr><td><code>menuOpen</code></td><td><span class="d-softer">—</span></td><td>/ defaultMenuOpen / onMenuOpenChange (the collapsed list)</td></tr><tr><td><code>defaultMenuOpen</code></td><td><code>false</code></td><td>/ onMenuOpenChange (the collapsed list)</td></tr><tr><td><code>onMenuOpenChange</code></td><td><span class="d-softer">—</span></td><td>(the collapsed list)</td></tr><tr><td><code>menuLabel</code></td><td><code>Stages</code></td><td>(default &quot;Stages&quot;)</td></tr><tr><td><code>logo</code></td><td><span class="d-softer">—</span></td><td>(node, defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications</td></tr><tr><td><code>onSearch</code></td><td><span class="d-softer">—</span></td><td>, onSettings, onNotifications, hasNotifications</td></tr><tr><td><code>onSettings</code></td><td><span class="d-softer">—</span></td><td>, onNotifications, hasNotifications</td></tr><tr><td><code>onNotifications</code></td><td><span class="d-softer">—</span></td><td>, hasNotifications</td></tr><tr><td><code>hasNotifications</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>user</code></td><td><span class="d-softer">—</span></td><td>{ initials, name } or avatar (node)</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>(node)</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>(node: replaces the default search/settings/bell buttons).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.NavBar</code></summary><div class="d-kitnotes"><p>Stage values: command | value | explore | build | plan | results ('home' is accepted as an alias of 'command').</p><p>Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Collapsed (12:2340) and Collapsed opened (12:2352).</p><p>One bar. It collapses by its own width: below collapseBelow (px,</p><p>default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton secondary S) that</p><p>opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.</p><p>Props: stages [{ value, label, disabled }], value / defaultValue / onChange, collapsed (force true/false, omit = by width),</p><p>collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default &quot;Stages&quot;),</p><p>logo (node, defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications,</p><p>user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).</p><pre class="d-code"><code>function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, onSearch, onSettings, onNotifications, hasNotifications, user, avatar, actions, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="NavBar"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

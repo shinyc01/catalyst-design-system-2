@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a prototype – Get started – Catalyst Design System</title>
+<meta name="description" content="Make a clickable Catalyst prototype with Claude and the catalyst-prototype skill: what it does, setup, example prompts, sharing and when to involve a designer.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="start-prototype" data-section="start">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="../get-started.html">Get started</a></div>
+    <h1>Make a prototype</h1>
+    <p class="d-lead">Describe a screen or a flow to Claude and get a clickable prototype built with the real kit. You don’t need to read the rest of these docs: the skill reads them for you.</p>
+  </header>
+  <div class="d-note"><span class="d-status d-status--warning">Moving to 2.0</span><span>The prototype skill is moving from the 1.0 kit to the 2.0 kit. Until it moves, prototypes use the 1.0 components and look.</span></div>
+  
+  <section class="d-section" aria-labelledby="what">
+    <h2 id="what"><span class="d-stepnum">1</span>What the skill does</h2>
+    <ol class="d-steps">
+      <li><b>It asks first.</b> One batch of questions about who uses the screen, which screens and moves, the data, the actions and the states that matter. It skips anything you already said.</li>
+      <li><b>It writes a plan in plain words.</b> Each screen and what is on it, its assumptions, anything the design system doesn’t have and any clash with the rules. It builds nothing until you approve.</li>
+      <li><b>It builds a clickable prototype.</b> An HTML file made only from the real kit’s components, filled with the Whistler demo data (the standard Copperleaf demo), so every prototype shows the same investments and totals. It checks its own screenshots before showing you.</li>
+    </ol>
+  </section>
+  
+  <section class="d-section" aria-labelledby="setup">
+    <h2 id="setup"><span class="d-stepnum">2</span>Set it up</h2>
+    <ol class="d-steps">
+      <li>Use Claude: the desktop app or Claude Code.</li>
+      <li>Ask the design system team for the <code>catalyst-prototype</code> skill and add it to Claude. It is a small loader: each time it runs it fetches the current kit instructions, so you never update it yourself.</li>
+      <li>Optional: install Google Chrome, which the skill uses to screenshot and check its own work.</li>
+      <li>Start a conversation and describe your idea. Saying “prototype this” or “make this clickable” is enough.</li>
+    </ol>
+  </section>
+  
+  <section class="d-section" aria-labelledby="prompts">
+    <h2 id="prompts"><span class="d-stepnum">3</span>Example prompts</h2>
+    <ul class="d-prompts">
+      <li>Prototype an investment list for a portfolio manager: a table with status and cost, tabs for Draft and Submitted, and a detail page for each investment.</li>
+      <li>Make this clickable: a modal to request revisions on an investment, with a comment and a confirmation.</li>
+      <li>Show the approval flow for a capital plan: submit, review and approve, with what each person sees.</li>
+      <li>Add an empty state, a loading state and an error to the scenarios page.</li>
+    </ul>
+  </section>
+  
+  <section class="d-section" aria-labelledby="share">
+    <h2 id="share"><span class="d-stepnum">4</span>Share it</h2>
+    <p class="d-soft">The skill makes one standalone <code>.html</code> file. It opens in any browser and keeps its look even after the kit changes, so you can send the file as it is. Every screen has its own link (for example <code>#detail</code>) to point people at. Claude can also publish it as a private page you can share.</p>
+  </section>
+  
+  <section class="d-section" aria-labelledby="designer">
+    <h2 id="designer"><span class="d-stepnum">5</span>When to involve a designer</h2>
+    <ul class="d-list d-soft">
+      <li>Before the prototype goes to customers or becomes a spec for developers.</li>
+      <li>When the plan lists something the design system doesn’t have. The prototype shows it as a dashed “Not in DS” box, never a look-alike.</li>
+      <li>When the plan flags a clash with the rules, or the idea needs a new pattern or flow.</li>
+    </ul>
+  </section>
+  
+  <section class="d-section" aria-labelledby="agents">
+    <h2 id="agents"><span class="d-stepnum">6</span>For AI agents</h2>
+    <p class="d-soft">AI agents read the kit’s own files: the rules, the component API and examples, and the token list. <a href="../llms.txt">llms.txt</a> at the root of this site lists them.</p>
+  </section>
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/frame.js?v=202612090059"></script>
+</body>
+</html>

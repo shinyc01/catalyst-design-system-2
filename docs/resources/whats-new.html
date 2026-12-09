@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What’s new – Catalyst Design System</title>
+<meta name="description" content="Catalyst Design System release notes, newest first.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+
+</head>
+<body data-root="../" data-page="whats-new" data-section="resources">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow">Resources</div>
+    <h1>What’s new</h1>
+    <p class="d-lead">What changed in Catalyst, newest first, written for the people who use it. The full technical change log is in the kit’s README on GitHub.</p>
+    <div class="d-meta"><span>Kit 2.0.11</span></div>
+  </header>
+  <div class="d-notes">
+    <section class="d-section d-release" aria-labelledby="v-2011">
+      <div class="d-release__head"><h2 id="v-2011">2.0.11</h2><span class="d-softer">Dec 8, 2026 · Fields, choices and pickers</span></div>
+      <ul class="d-list d-soft"><li>Fields, choices and pickers now behave as the Figma interaction specs describe.</li><li>New TimePicker: type a time, or pick a round time from a list that narrows as you type. AM / PM shows only where the locale uses it.</li><li>New FilterPanel for maps and special tables, with chip groups or fields. Filters apply at once everywhere: there is no Apply or Reset, and Clear all resets.</li><li>Date pickers can be typed in. The calendar title opens a month view, then a 12-year grid, all in the same popover. Screens can block dates that can’t be picked.</li><li>A range date picker closes on its second click, with no Apply button.</li><li>MultiSelect can be searchable. Its list opens with your picks on top, under “Selected”, and clearing two or more values offers Undo.</li><li>When a value, option or tag is cut off, a tooltip shows it in full. Option tooltips sit beside the list, so they never cover the next row.</li><li>Checkbox, radio and switch labels are regular weight in the main text colour. Group labels stay medium weight.</li><li>Fields you can type in show the focus ring when you click them too, not only when you tab to them.</li><li>When Cooper writes into a field, the text types in letter by letter at an even pace, with a caret and no loader.</li><li>Form helpers: a hint button beside a label, a required-fields note, a busy state that locks a form while it saves, and focus on the first error.</li></ul>
+    </section>
+    <section class="d-section d-release" aria-labelledby="v-2010">
+      <div class="d-release__head"><h2 id="v-2010">2.0.10</h2><span class="d-softer">Dec 8, 2026 · Three missed decisions</span></div>
+      <ul class="d-list d-soft"><li>Stepper is now StageProgress. It shows where a lifecycle stands and is not a control. The old name keeps working until 3.0.</li><li>A button that opens a popover or panel shows the open look while it is open, the same as a button that opens a menu.</li><li>Cooper’s history button shows open with its fill only, with no line under it.</li></ul>
+    </section>
+    <section class="d-section d-release" aria-labelledby="v-209">
+      <div class="d-release__head"><h2 id="v-209">2.0.9</h2><span class="d-softer">Dec 8, 2026 · Light theme and component review</span></div>
+      <ul class="d-list d-soft"><li>The Light theme is in the kit, so screens can switch between Dark and Light.</li><li>New components: LinkButton for moves to another page, NumberField for money and amounts, CheckboxGroup, ToolGroup and ChipRow.</li><li>Buttons, menus, fields and checkbox and radio groups follow the component review decisions.</li><li>The page background is a softer black (#0f0f0f), so cards, menus and panels show their depth with a real shadow.</li><li>Text, icons, lines and outlines are solid colours, never see-through, so they look the same on every surface. Only surfaces such as cards, menus and dialogs are see-through.</li><li>Every field has a solid bottom line that brightens on hover and when the field is active, so you can always tell which field you’re in.</li><li>Hover and selected fills are calmer and the same on every component.</li><li>The loader no longer spins: one line at a time grows and lights up, and it keeps a slower pace when reduced motion is on.</li><li>While a form saves, its fields lock but keep their normal look; the button’s loader shows the work.</li><li>Cooper’s purple text is brighter, so it reads on every card.</li></ul>
+    </section>
+    <section class="d-section d-release" aria-labelledby="v-208">
+      <div class="d-release__head"><h2 id="v-208">2.0.8</h2><span class="d-softer">Nov 30 – Dec 1, 2026 · Foundation clean-up</span></div>
+      <ul class="d-list d-soft"><li>Menus, popovers, date pickers and snackbars sit on darker glass with a solid edge, so they read clearly over light content such as white buttons and charts.</li><li>Text links take the colour of the text around them and are always underlined.</li><li>The canvas view tools (Fit, Expand all, Collapse all) are plain buttons, because they are commands, not modes.</li><li>A snackbar with Undo stays at least 10 seconds, and anything it can undo can also be undone where the change shows.</li><li>In narrow cards, impact charts switch to horizontal bars with the label and value always showing.</li><li>Every token name starts with one type word (color, space, size, radius…). Old names keep working until 3.0, and the token explorer shows what replaces each.</li><li>Gradients read colour roles only, so they follow the theme.</li><li>“On” and “current” always have a second cue besides colour (a line, an icon or weight).</li><li>Charts gained an “actual” zone behind past periods and plan lines on columns, lines and areas.</li></ul>
+    </section>
+    <section class="d-section d-release" aria-labelledby="v-207">
+      <div class="d-release__head"><h2 id="v-207">2.0.7</h2><span class="d-softer">Nov 26, 2026 · Content and components</span></div>
+      <ul class="d-list d-soft"><li>Content foundations: the voice, a word list with the terms we use and avoid, sentence case everywhere, and clear rules for help text, errors and confirmations.</li><li>One state pattern: hover, pressed, selected and focus look the same on every component.</li><li>Required fields show an asterisk; forms show each error inline and focus the first one.</li><li>Tooltips can be hovered and closed with Esc; buttons never truncate their labels.</li><li>Create, not New; “Request revisions” for sending work back; placeholders are examples, never instructions.</li><li>A new categorical chart palette of six colour families that stays distinct for colour-blind vision.</li></ul>
+    </section>
+    <section class="d-section d-release" aria-labelledby="v-206">
+      <div class="d-release__head"><h2 id="v-206">2.0.6</h2><span class="d-softer">Nov 25, 2026 · The remaining foundations</span></div>
+      <ul class="d-list d-soft"><li>The data visualisation foundation: one chart card, chart colours, axes, legends, tooltips and a table view for every chart.</li><li>High contrast mode support, keyboard and focus rules, a skip link and screen-reader announcements built into the kit.</li><li>Self-hosted Inter fonts and a lite glass option for slower machines.</li></ul>
+    </section>
+    <section class="d-section d-release" aria-labelledby="v-205">
+      <div class="d-release__head"><h2 id="v-205">2.0.5</h2><span class="d-softer">Nov 24, 2026 · Foundations restructured</span></div>
+      <ul class="d-list d-soft"><li>The foundations became the 11 categories you see on this site, matched in Figma.</li><li>One focus ring on every control, one loader, one pulsing skeleton and five status words: info, success, warning, danger, neutral.</li></ul>
+    </section>
+    <section class="d-section d-release" aria-labelledby="v-201204">
+      <div class="d-release__head"><h2 id="v-201204">2.0.1 – 2.0.4</h2><span class="d-softer">Nov 17 – 20, 2026 · Type, space and layout</span></div>
+      <ul class="d-list d-soft"><li>Two-layer type tokens with 16 styles; one spacing scale with roles that follow density.</li><li>A 12-column page grid by screen width, panels at fixed sizes and three page headers chosen by page type.</li><li>Map slots for floating panels, start and end instead of left and right, and sizes in rem so they follow the user’s text size.</li></ul>
+    </section></div>
+  <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/frame.js?v=202612090059"></script>
+</body>
+</html>

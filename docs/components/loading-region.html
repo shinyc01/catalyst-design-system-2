@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoadingRegion – Components – Catalyst Design System</title>
+<meta name="description" content="LoadingRegion: Marks a region as loading and shows its skeleton, announced once to screen readers.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="loading-region" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">6 · Feedback and status</a></div>
+    <h1>LoadingRegion</h1>
+    <p class="d-lead">Marks a region as loading and shows its skeleton, announced once to screen readers.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.LoadingRegion</code></span><a href="#rules">2 rules</a></div>
+    <div id="review-slot" data-component="LoadingRegion"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="states.jsx" data-index="3" data-preview="1" role="region" aria-label="LoadingRegion preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Skeleton</h3><span class="d-softer">Shown inside the Skeleton example</span></div>
+      <div class="d-stage" data-gallery="states.jsx" data-index="3" data-name="Skeleton" role="region" aria-label="Skeleton examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>One skeleton look for every loading variant: static shapes on <code>--color-background-skeleton</code> (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on <code>--motion-loop-pulse</code> (1.6 s, linear); no shimmer. The class is <code>.ifs-sk</code>; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. <code>Skeleton</code> only for an owning component without a Loading variant; <code>LoadingRegion</code> around the component that owns the async data. Which indicator, when: <a href="../kit/guide/rules.html#r-8-23">rule 8.23</a>.</li></ul>
+    
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-23">Rule 8.23</a> Loading: prefer a skeleton</li></ul>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><p class="d-soft">The rules that name it are under Content here and in the Accessibility tab.</p></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="skeleton.html"><b>Skeleton</b><span>A grey placeholder in the shape of content that is loading.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Skeleton</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Skeleton', figma: 'Content States › Skeleton (4759:9600)', render: () =&gt; {
+  function Demo() {
+    const [loading, setLoading] = React.useState(true);
+    return &lt;&gt;
+      &lt;Row label=&quot;LoadingRegion&quot;&gt;&lt;Button size=&quot;s&quot; onClick={() =&gt; setLoading(l =&gt; !l)}&gt;{loading ? 'Finish loading' : 'Reload'}&lt;/Button&gt;&lt;/Row&gt;
+      &lt;Row label=&quot;owning component&quot;&gt;
+        &lt;div style={{ width: 286 }}&gt;&lt;LoadingRegion loading={loading} label=&quot;stat&quot; skeleton={&lt;StatCard size=&quot;s&quot; loading /&gt;}&gt;&lt;StatCard size=&quot;s&quot; title=&quot;Total capex&quot; value=&quot;$4.2M&quot; trend=&quot;+4%&quot; /&gt;&lt;/LoadingRegion&gt;&lt;/div&gt;
+        &lt;div style={{ width: 286 }}&gt;&lt;LoadingRegion loading={loading} label=&quot;results&quot; /&gt;&lt;/div&gt;
+      &lt;/Row&gt;
+    &lt;/&gt;;
+  }
+  return &lt;&gt;
+    &lt;Row label=&quot;shapes&quot;&gt;&lt;Skeleton width={180} height={14} /&gt;&lt;Skeleton shape=&quot;circle&quot; width={32} height={32} /&gt;&lt;Skeleton shape=&quot;block&quot; width={180} height={56} /&gt;&lt;/Row&gt;
+    &lt;Demo /&gt;
+  &lt;/&gt;;
+} });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>skeleton</code></td><td><span class="d-softer">—</span></td><td>(node shown while loading — a Loading variant or Skeleton blocks, omit for an unknown shape → Spinner)</td></tr><tr><td><code>delay</code></td><td><code>300</code></td><td>(ms before the skeleton shows, fast loads never flash, default 300)</td></tr><tr><td><code>minDuration</code></td><td><code>300</code></td><td>(ms it stays once shown, default 300)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(announced &quot;Loading &lt;label&gt;&quot; / &quot;Loaded&quot;)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>loaded content (or the empty state — decided by the caller after loading).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.LoadingRegion</code></summary><div class="d-kitnotes"><p>Loading wrapper for the component that owns async data (<a href="../kit/guide/rules.html#r-7-2">rule 7.2</a>: skeletons only in the component that owns the data, <a href="../kit/guide/rules.html#r-8-23">rule 8.23</a>).</p><p>Props: loading, skeleton (node shown while loading — a Loading variant or Skeleton blocks, omit for an unknown shape → Spinner),</p><p>delay (ms before the skeleton shows, fast loads never flash, default 300), minDuration (ms it stays once shown, default 300),</p><p>label (announced &quot;Loading &lt;label&gt;&quot; / &quot;Loaded&quot;), children = loaded content (or the empty state — decided by the caller after loading).</p><p>Which indicator, when (<a href="../kit/guide/rules.html#r-8-23">rule 8.23</a>): under 300 ms nothing · 300 ms–10 s with a known layout → skeleton, kept at least 300 ms ·</p><p>unknown shape → Spinner (an action → Button loading) · over 10 s → determinate progress saying what and how far, Cancel where possible,</p><p>the page stays usable · appending to a list → LoadingMore.</p><pre class="d-code"><code>function LoadingRegion({ loading, skeleton, delay = 300, minDuration = 300, label = '', children, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="LoadingRegion"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>Props: loading, skeleton (node shown while loading — a Loading variant or Skeleton blocks, omit for an unknown shape → Spinner),</li><li>label (announced &quot;Loading &lt;label&gt;&quot; / &quot;Loaded&quot;), children = loaded content (or the empty state — decided by the caller after loading).</li></ul>
+    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-9">Rule 9.9</a> <code>LoadingRegion</code> announces &quot;Loading &lt;label&gt;&quot; and &quot;Loaded&quot;; the <code>Spinner</code> inside it has no live role of its own, so nothing is read twice (a standalone <code>Spinner</code> keeps its role)</li></ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

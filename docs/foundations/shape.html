@@ -7,15 +7,19 @@
 <title>Shape and depth – Foundations – Catalyst Design System</title>
 <meta name="description" content="Shape and depth in the Catalyst Design System 2.0: radius and stroke roles, elevation levels, materials, layers, rules, accessibility and tokens.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/shape.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/shape.css?v=202612090059">
 </head>
 <body data-root="../" data-page="shape">
 <a class="d-skip" href="#main">Skip to content</a>
-<header class="d-top" id="d-top"></header>
+<header class="d-top" id="d-top" data-density="spacious"></header>
 <div class="d-frame">
-<nav class="d-nav" id="d-nav"></nav>
-<main class="d-main" id="main" tabindex="-1">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
   <!-- 1 · Header -->
@@ -24,8 +28,6 @@
     <h1>Shape and depth</h1>
     <p class="d-lead">Corners, strokes, shadows and layers tell people what kind of thing they’re looking at and how high it sits. Each is a small set of roles named by what the thing is.</p>
     <div class="d-meta">
-      <span id="page-status"></span>
-      <span>Last updated Nov 30, 2026</span>
       <a href="../kit/guide/rules.html#4-shape-and-depth" target="_blank" rel="noopener">Kit rules, section 4<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
@@ -55,7 +57,7 @@
   <!-- 4 · Depth -->
   <section class="d-section" aria-labelledby="depth">
     <h2 id="depth">Elevation</h2>
-    <p class="d-soft">Four levels. Level 1 has no shadow: a card sits higher by its lighter fill. Levels 2 and 3 float, so they cast a shadow and carry a 1px edge, which keeps them visible on black. Level 2’s edge is solid, <code>--color-border-floating</code> (#333333), so it looks the same over light content; the modal keeps the soft edge. The samples are kit components in their natural state.</p>
+    <p class="d-soft">Four levels. Level 1 has no shadow: a card sits higher by its lighter fill. Levels 2 and 3 float, so they cast a shadow and carry a 1px edge, which keeps them visible on the dark page (#0f0f0f). Level 2’s edge is solid, <code>--color-border-floating</code> (#333333), so it looks the same over light content; the modal keeps the soft edge. The samples are kit components in their natural state.</p>
     <div data-dens-switch></div>
     <div class="d-levels" data-sample data-density="comfortable" id="levels"></div>
   </section>
@@ -158,7 +160,7 @@
       <article class="d-rule" aria-labelledby="shadows-only-for-floating">
         <div class="d-rule__head"><h3 id="shadows-only-for-floating"><a class="d-anchor" href="#shadows-only-for-floating">Keep shadows for things that float</a></h3>
           <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">rule 4.2</a></span></div>
-        <p class="d-soft">Cards and docked panels are level 1 and have no shadow. Each floating surface takes its level’s role, which carries the edge and the shadow together, so never write them out in a component. Level 2’s edge is the solid <code>--color-border-floating</code>; level 3’s is the soft white 10.</p>
+        <p class="d-soft">Cards and docked panels are level 1 and have no shadow. Each floating surface takes its level’s role, which carries the edge and the shadow together, so never write them out in a component. Level 2’s edge is the solid <code>--color-border-floating</code>; level 3’s is the soft edge, a solid #333333 (<code>--color-border-soft</code>).</p>
         <div class="d-rule__tokens"><code>--elevation-raised</code><code>--elevation-floating</code><code>--elevation-modal</code></div>
       </article>
 
@@ -274,11 +276,12 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js"></script>
+<script src="../data/tokens.js?v=202612090059"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/shell.js"></script>
-<script src="../assets/shape.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/shape.js?v=202612090059"></script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+/* The button decisions (Dec 7) are built in kit 2.0.9 (231a41b), so this file no longer draws anything. The Dec 7 version is in kit-dec4/decided/.
+   It only keeps the four helper names a few review pages still read, pointed at the kit's own roles, restated on every theme container. */
+:root,[data-theme]{
+  --dc-on-fill:var(--color-background-toggle-on);           /* 1-I1 tool toggle on */
+  --dc-on-icon:var(--color-icon-toggle-on);
+  --dc-on-press:var(--color-background-toggle-on-pressed);
+  --dc-open-quiet:var(--color-state-control-open);          /* the one open fill (6a78487) */
+}

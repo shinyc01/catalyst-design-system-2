@@ -10,7 +10,6 @@
   const money = v => F.money(v);
   const moneyFull = v => F.money(v, { compact: false }); // tooltips show full values (rule 10.6)
 
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Charts are the kit’s own components; token values are generated from dist/tokens.json.`;
 

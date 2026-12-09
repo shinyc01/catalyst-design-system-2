@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table – Components – Catalyst Design System</title>
+<meta name="description" content="Table: Shows records in rows and columns, with groups, sorting and filters built in.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="table" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">7 · Data display</a></div>
+    <h1>Table</h1>
+    <p class="d-lead">Shows records in rows and columns, with groups, sorting and filters built in.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.Table</code></span><span>Figma: table-card-organism with table-header-molecule</span><a href="#rules">4 rules</a></div>
+    <div id="review-slot" data-component="Table"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="data.jsx" data-index="8" data-preview="1" role="region" aria-label="Table preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Table</h3></div>
+      <div class="d-stage" data-gallery="data.jsx" data-index="8" data-name="Table" role="region" aria-label="Table examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Any collection of records: collections are tables, not card grids (<a href="../kit/guide/rules.html#r-14-7">rule 14.7</a>).</li><li>A static table; for any list with behaviour (search, filters, ranking, preview) use <code>DataTable</code>.</li></ul>
+    <h3>When not to use</h3><ul class="d-list d-soft"><li>Comparing 2–4 alternatives side by side: use <code>ContentCard</code> columns (<a href="../kit/guide/rules.html#r-14-7">rule 14.7</a>).</li><li>Pagination: tables show every row and narrow with filters that show counts (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>).</li></ul>
+    
+    
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    <ul class="d-list d-soft"><li>Column titles are short nouns in sentence case. Numbers and money are end-aligned and formatted with <code>IFS.format</code>.</li><li>A missing value shows “—” and is read as “No value”; zero is never a dash.</li></ul>
+    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-25">Rule 8.25</a> Money: under $10,000 in full, no cents unless present ($8,450 · $12.50); from $10,000 K / M / B / T with 3 significant digits ($860K · $19.4M · $3.04B) [<code>money</code>]</li></ul>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-7">Rule 14.7</a> Collections are tables</li><li><a href="../kit/guide/rules.html#r-14-9">Rule 14.9</a> One of each</li></ul></section>
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="data-table.html"><b>DataTable</b><span>The table with the Table pattern built in: filters, search, sort, ranking and preview.</span></a><a class="d-card" href="filter-panel.html"><b>FilterPanel</b><span>The filter surface for a map or a special table that needs filters beyond its columns (rule 14.5, tables filter with their column filters).</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Table</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Table', figma: 'table-card-organism (4835:4031), table-header (1440:5904), table-cell (1440:5941), group-row (4833:19072), content-row (4835:3501)', render: () =&gt; &lt;&gt;
+  &lt;TableDemo /&gt;
+  &lt;div style={{ height: 24 }} /&gt;
+  &lt;TableDemo grouped /&gt;
+  &lt;div style={{ height: 24 }} /&gt;
+  &lt;Table columns={[
+    { key: 'a', title: 'Check', type: 'check' }, { key: 'b', title: 'User description', type: 'user-description', width: '1.5fr' },
+    { key: 'c', title: 'Counter', render: r =&gt; &lt;IFS.Icon name=&quot;system-dots-horizont&quot; size={16} /&gt; }]}
+    rows={[{ id: 1, a: 'Text', b: { name: 'Sam Okoro', description: 'Neighbouring asset manager', type: 'blue' } }]} /&gt;
+  &lt;div style={{ height: 24 }} /&gt;
+  &lt;Table columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHeight={60}
+    rowProps={r =&gt; (r.id === 2 ? { className: 'g-dim', style: { opacity: 0.4 }, 'data-row-id': r.id } : { 'data-row-id': r.id })} /&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>columns</code></td><td><code>[]</code></td><td>[{ key, title, width ('1fr' | 240 | 'auto'), align start|center|end (Figma Align=Left|Right, left|right still work as aliases, the header follows its column), sortable, sortValue(row), primary (medium-weight name column, default the first text column), type text|number|description|counter|badge|status|check|user|user-description|custom, render(row), filter: { applied, onClick },</td></tr><tr><td><code>rows</code></td><td><code>[]</code></td><td>[{ id,...data }]</td></tr><tr><td><code>groupBy</code></td><td><span class="d-softer">—</span></td><td>key or fn(row) → group title (group-row-molecule, expand/collapse)</td></tr><tr><td><code>defaultCollapsed</code></td><td><code>[]</code></td><td>[titles]</td></tr><tr><td><code>collapsed</code></td><td><span class="d-softer">—</span></td><td>/ onCollapsedChange(titles) to control which are folded</td></tr><tr><td><code>onCollapsedChange</code></td><td><span class="d-softer">—</span></td><td>(titles) to control which are folded</td></tr><tr><td><code>groupOrder</code></td><td><span class="d-softer">—</span></td><td>[titles] (fixed order, groups with no rows still show)</td></tr><tr><td><code>groupInfo</code></td><td><span class="d-softer">—</span></td><td>(title, rows) → { locked, note, end }: locked = a lock instead of the caret, can't open, rows hidden</td></tr><tr><td><code>headerPerGroup</code></td><td><span class="d-softer">—</span></td><td>the column header sits under each open group instead of once at the top (sectioned table, e.g. approval stages)</td></tr><tr><td><code>sort</code></td><td><span class="d-softer">—</span></td><td>/ defaultSort = { key, dir: 'asc'|'desc' }, onSortChange</td></tr><tr><td><code>defaultSort</code></td><td><code>null</code></td><td>{ key, dir: 'asc'|'desc' }, onSortChange</td></tr><tr><td><code>onSortChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>selectedId</code></td><td><span class="d-softer">—</span></td><td>/ onRowClick (row hover + selected)</td></tr><tr><td><code>onRowClick</code></td><td><span class="d-softer">—</span></td><td>(row hover + selected)</td></tr><tr><td><code>rowKey</code></td><td><code>id</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>rowHeight</code></td><td><span class="d-softer">—</span></td><td>content-row min height in px (default 60, Figma content-row-molecule)</td></tr><tr><td><code>rowProps</code></td><td><span class="d-softer">—</span></td><td>(row) → { className, style,...attributes } merged onto that content row (drag states, data-* hooks).</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>tabs</code></td><td><span class="d-softer">—</span></td><td>(show-segmanted-control)</td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>(right side of the bar).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Table</code></summary><div class="d-kitnotes"><p>Figma: table-card-organism (4835:4031) with table-header-molecule (1440:5904), table-cell-atom (1440:5941),</p><p>table-sort-atom (1440:5921), table-filter-atom (1440:5932), group-row-molecule (4833:19072), content-row-molecule (4835:3501).</p><p>Figma rule: tables show every row (no pagination). Filter with the <code>tabs</code> slot: the Figma table card puts a</p><p>SegmentedControl there (prop &quot;show-segmanted-control&quot;); the canvas notes call it &quot;tabs with counts&quot;.</p><p>Props:</p><p>columns = [{ key, title, width ('1fr' | 240 | 'auto'), align start|center|end (Figma Align=Left|Right, left|right still work as aliases, the header follows its column), sortable, sortValue(row), primary (medium-weight name column, default the first text column),</p><p>type text|number|description|counter|badge|status|check|user|user-description|custom, render(row), filter: { applied, onClick },</p><p>filterLabel (plain text for the filter button's name &quot;Filter {filterLabel}&quot; when title isn't a string, a console warning otherwise) }]</p><p>cell values by type: text → row[key]; number → row[key] (Figma Type=Number, right-aligned unless align is set); description → { text, description }; counter → { text, value, direction };</p><p>badge → Badge props; status → { type, label, description }; check → label; user → { name, initials, type, description }.</p><p>rows = [{ id,...data }], groupBy = key or fn(row) → group title (group-row-molecule, expand/collapse), defaultCollapsed = [titles],</p><p>groups: collapsed / onCollapsedChange(titles) to control which are folded; groupOrder = [titles] (fixed order, groups with no</p><p>rows still show); groupInfo(title, rows) → { locked, note, end }: locked = a lock instead of the caret, can't open, rows hidden;</p><p>note = short text after the title (&quot;Opens when Executive is approved&quot;); end = node at the row's end (default: the row count);</p><p>headerPerGroup = the column header sits under each open group instead of once at the top (sectioned table, e.g. approval stages),</p><p>sort / defaultSort = { key, dir: 'asc'|'desc' }, onSortChange, selectedId / onRowClick (row hover + selected),</p><p>title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.</p><p>rowHeight = content-row min height in px (default 60, Figma content-row-molecule),</p><p>rowProps(row) → { className, style,...attributes } merged onto that content row (drag states, data-* hooks).</p><p>The filter button's name: plain text only, never &quot;[object Object]&quot; from an element title.</p><pre class="d-code"><code>function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Table"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    <ul class="d-list d-soft"><li>The header row sticks while the table scrolls; only date and number columns sort.</li><li>Row actions that show on hover are still reachable with Tab (<a href="../kit/guide/rules.html#r-9-20">rule 9.20</a>).</li></ul>
+    
+    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-20">Rule 9.20</a> Tables, until the grid (interim keyboard rule, WCAG 2.1.1)</li></ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

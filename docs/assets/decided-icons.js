@@ -1,0 +1,1 @@
+/* The review icons (chat-pin-filled, status-warning-triangle-filled, the redrawn system-notification) are in kit 2.0.9 (b1ff5dd, cc3d0a1, 5e29b0c), so this file does nothing now. The Dec 7 version is in kit-dec4/decided/. */

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapPinDot – Components – Catalyst Design System</title>
+<meta name="description" content="MapPinDot: A map pin dot for one asset or a cluster, coloured by status.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="map-pin-dot" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">9 · Canvas and map</a></div>
+    <h1>MapPinDot</h1>
+    <p class="d-lead">A map pin dot for one asset or a cluster, coloured by status.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.MapPinDot</code></span><span>Figma: map-pin-dot (key d2686af3…</span></div>
+    <div id="review-slot" data-component="MapPinDot"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="patterns-documents.jsx" data-index="0" data-preview="1" role="region" aria-label="MapPinDot preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>MapPinDot</h3></div>
+      <div class="d-stage" data-gallery="patterns-documents.jsx" data-index="0" data-name="MapPinDot" role="region" aria-label="MapPinDot examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    
+    <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules below.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="map-pin.html"><b>MapPin</b><span>Default location marker for one asset on an exact spot.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>MapPinDot</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'MapPinDot', figma: 'map-pin-dot (d2686af3) [patterns] (12:107153)', render: () =&gt; &lt;IFS.Stack gap=&quot;100&quot; style={mapBg}&gt;
+  {['danger', 'warning', 'neutral'].map(st =&gt; &lt;React.Fragment key={st}&gt;
+    {[['out-of-hover', 'out of hover'], [undefined, 'default'], ['highlight', 'higlight=yes'], ['selected', 'selected']].map(([s, l]) =&gt; (
+      (s === 'highlight' &amp;&amp; st === 'neutral') ? null :
+      &lt;Row key={l} label={`${st} · ${l}`} style={{ gap: 'var(--space-700)', minHeight: 56 }}&gt;
+        {['l', 'm'].map(z =&gt; &lt;MapPinDot key={z} size={z} status={st} highlight={s === 'highlight'} state={s === 'highlight' ? undefined : s} /&gt;)}
+        &lt;MapPinDot size=&quot;m&quot; type=&quot;icon&quot; status={st} highlight={s === 'highlight'} state={s === 'highlight' ? undefined : s} /&gt;
+        {['s', 'xs'].map(z =&gt; &lt;MapPinDot key={z} size={z} status={st} highlight={s === 'highlight' &amp;&amp; z === 's'} state={s === 'highlight' ? undefined : s} /&gt;)}
+      &lt;/Row&gt;
+    ))}
+  &lt;/React.Fragment&gt;)}
+  &lt;Row label=&quot;interactive&quot;&gt;&lt;MapPinDot counter=&quot;12&quot; label=&quot;12 faults&quot; /&gt;&lt;MapPinDot size=&quot;s&quot; status=&quot;warning&quot; label=&quot;Warning&quot; /&gt;&lt;/Row&gt;
+&lt;/IFS.Stack&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>l (32) | m (24) | s (16) | xs (8)</td></tr><tr><td><code>status</code></td><td><code>danger</code></td><td>danger|warning|neutral (C1 word, red high, yellow medium, grey low, old-name aliases: error draws danger, success and info draw neutral)</td></tr><tr><td><code>type</code></td><td><code>text</code></td><td>text|icon</td></tr><tr><td><code>counter</code></td><td><code>999</code></td><td>(Figma &quot;counter&quot;, shown on L/M only)</td></tr><tr><td><code>icon</code></td><td><code>system-close</code></td><td>(type=icon glyph, default system-close)</td></tr><tr><td><code>highlight</code></td><td><span class="d-softer">—</span></td><td>(Figma higlight=yes: glow ring), selected / defaultSelected / onSelectedChange (click toggles)</td></tr><tr><td><code>selected</code></td><td><span class="d-softer">—</span></td><td>/ defaultSelected / onSelectedChange (click toggles)</td></tr><tr><td><code>defaultSelected</code></td><td><code>false</code></td><td>/ onSelectedChange (click toggles)</td></tr><tr><td><code>onSelectedChange</code></td><td><span class="d-softer">—</span></td><td>(click toggles)</td></tr><tr><td><code>dimmed</code></td><td><span class="d-softer">—</span></td><td>(Figma state=out of hover)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(accessible name)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>scale</code></td><td><span class="d-softer">—</span></td><td>(the transform scale of a scaled map preview the pin sits in, default 1): keeps the 24 px hit area on screen (WCAG 2.5.8).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.MapPinDot</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: map-pin-dot (key d2686af3…, Patterns copy 12:107153, Figma set name &quot;dot-pin&quot;).</p><p>A round status marker: counts on clusters (text) or a status glyph (icon) at map points.</p><p>Props: size l (32) | m (24) | s (16) | xs (8), status danger|warning|neutral (C1 word; the map only flags risk, red high,</p><p>yellow medium, grey low; old-name aliases: error draws danger, success and info draw neutral),</p><p>type text|icon, counter (Figma &quot;counter&quot;, shown on L/M only), icon (type=icon glyph, default system-close),</p><p>highlight (Figma higlight=yes: glow ring), selected / defaultSelected / onSelectedChange (click toggles),</p><p>dimmed (Figma state=out of hover), label (accessible name), state default|selected|out-of-hover (forced, gallery),</p><p>scale (the transform scale of a scaled map preview the pin sits in, default 1): keeps the 24 px hit area on screen (WCAG 2.5.8).</p><pre class="d-code"><code>function MapPinDot({ size = 'm', status: st = 'danger', type = 'text', counter = '999', icon = 'system-close', highlight, selected, defaultSelected = false, onSelectedChange, dimmed, label, state, scale, className, onClick, style, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="MapPinDot"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    <ul class="d-list d-soft"><li>scale (the transform scale of a scaled map preview the pin sits in, default 1): keeps the 24 px hit area on screen (WCAG 2.5.8).</li></ul>
+    
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

@@ -7,15 +7,19 @@
 <title>Content – Foundations – Catalyst Design System</title>
 <meta name="description" content="Writing in the Catalyst Design System 2.0: voice, case, buttons, messages, empty states, help text, numbers and dates, grammar, Cooper's voice and the word list.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/content.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/content.css?v=202612090059">
 </head>
 <body data-root="../" data-page="content">
 <a class="d-skip" href="#main">Skip to content</a>
-<header class="d-top" id="d-top"></header>
+<header class="d-top" id="d-top" data-density="spacious"></header>
 <div class="d-frame">
-<nav class="d-nav" id="d-nav"></nav>
-<main class="d-main" id="main" tabindex="-1">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
   <!-- 1 · Header -->
@@ -24,8 +28,6 @@
     <h1>Content</h1>
     <p class="d-lead">Readers are experts short of time, making decisions worth millions. Catalyst words are exact, short and calm: the key point first, the evidence ready, the decision left to the reader.</p>
     <div class="d-meta">
-      <span id="page-status"></span>
-      <span>Last updated Nov 30, 2026</span>
       <a href="../kit/guide/rules.html#8-content" target="_blank" rel="noopener">Kit rules, section 8<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="../kit/guide/words.html" target="_blank" rel="noopener">Word list<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
@@ -440,7 +442,7 @@
       <li><b>A disabled action says why</b> in its tooltip and in its description for screen readers (rule 9.10).</li>
       <li><b>Images and icons</b> have alt text that says what they mean (rule 9.22).</li>
       <li><b>Plain words translate better.</b> Leave room for text to grow; strings are built to be translated (rule 11.8).</li>
-      <li><b>Placeholder text</b> reads <code>--color-text-placeholder</code> (4.64:1 on a card in a card), and becomes <code>--color-text-soft</code> on hover surfaces.</li>
+      <li><b>Placeholder text</b> reads <code>--color-text-placeholder</code> (4.51:1 in a field on a card; a field in a card in a card is an open decision since the #0f0f0f page), and becomes <code>--color-text-soft</code> on hover surfaces.</li>
     </ul>
     <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-9-10" target="_blank" rel="noopener">9.10, 9.19 and 9.22</a>, <a href="../kit/guide/rules.html#r-11-8" target="_blank" rel="noopener">11.8</a>, <a href="../kit/guide/rules.html#r-14-4" target="_blank" rel="noopener">14.4</a>.</p>
   </section>
@@ -489,12 +491,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js"></script>
-<script src="../data/words.js"></script>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/words.js?v=202612090059"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/shell.js"></script>
-<script src="../assets/content.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/content.js?v=202612090059"></script>
 </body>
 </html>

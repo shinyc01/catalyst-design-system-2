@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimelineChart – Components – Catalyst Design System</title>
+<meta name="description" content="TimelineChart: A Gantt chart: phases and tasks on a time axis.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="timeline-chart" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">9 · Canvas and map</a></div>
+    <h1>TimelineChart</h1>
+    <p class="d-lead">A Gantt chart: phases and tasks on a time axis.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.TimelineChart</code></span><span>Figma: timeline-chart-organism — &quot;use this&quot;. Gantt: phases on a time axis (e.g. investment phases</span></div>
+    <div id="review-slot" data-component="TimelineChart"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="canvas.jsx" data-index="11" data-preview="1" role="region" aria-label="TimelineChart preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>TimelineChart</h3></div>
+      <div class="d-stage" data-gallery="canvas.jsx" data-index="11" data-name="TimelineChart" role="region" aria-label="TimelineChart examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    <h3>When to use</h3><ul class="d-list d-soft"><li>Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.</li></ul>
+    
+    
+    <h3>How it behaves</h3><ul class="d-list d-soft"><li>A phase row expands and collapses with a caret <code>IconButton</code> S; the phase name is plain text, not a button (<a href="../kit/guide/rules.html#r-6-2">rule 6.2</a>).</li><li>Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (<a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>, <code>state</code>, <code>onRetry</code>, <code>onClearFilters</code>), and the props <code>title</code>, <code>subtitle</code>, <code>description</code> (screen-reader only), <code>size</code> (default | large), <code>valueTicks</code> (2–8 value-axis intervals, default 4), <code>view</code> / <code>onViewChange</code>, <code>onCooper</code>, <code>onEditWithCooper</code>, <code>actions</code>, <code>menuItems</code>, <code>movable</code> / <code>onMove</code> / <code>onMoveEnd</code> / <code>onDragEnd</code>, <code>bare</code>, <code>height</code> (escape hatch), <code>legendPosition</code> (unset = the type's default, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>). Column, bar, grouped, stacked, line and area charts take <code>references = [{ value, label }]</code>: dashed <code>--color-border-strong</code> lines labelled at the end, in the legend and the table (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). Give the same entity the same <code>color</code> on every chart of a screen (<a href="../kit/guide/rules.html#r-10-12">rule 10.12</a>). Series take the categorical slots in order (keep it to 8: guidance, lines colour up to 12, stacks and slices fold into &quot;Other&quot;, <a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>). Types with no kit component: box plot, radar, treemap.</li></ul>
+    
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="timeline-phase">
+    <h2 id="timeline-phase">TimelinePhase</h2>
+    <p class="d-soft">One phase row of the Gantt; building block. In the kit as <code>IFS.TimelinePhase</code>.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="canvas.jsx" data-index="11" data-name="TimelineChart" role="region" aria-label="TimelinePhase example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(Figma Title)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>(&quot;Internal&quot;)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>red badge text (Figma Badge=True, e.g. &quot;6 weeks behind&quot;)</td></tr><tr><td><code>color</code></td><td><code>1</code></td><td>a categorical slot 1–12 (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>, default 1); the pre-2.0.6 family names (teal, muted-purple, steel-blue, rose …) still work and draw the current role their data-4 step became (deprecated, until 3.0)</td></tr><tr><td><code>start</code></td><td><code>0</code></td><td>/ end (fractional slot indexes on the axis)</td></tr><tr><td><code>end</code></td><td><code>1</code></td><td>(fractional slot indexes on the axis)</td></tr><tr><td><code>tasks</code></td><td><code>[]</code></td><td>[{ title, label (&quot;Q1 2027&quot;), start, end }], expanded / defaultExpanded / onExpandedChange, onAdd</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>/ defaultExpanded / onExpandedChange, onAdd</td></tr><tr><td><code>defaultExpanded</code></td><td><code>false</code></td><td>/ onExpandedChange, onAdd</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>, onAdd</td></tr><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onMore</code></td><td><span class="d-softer">—</span></td><td>(hover actions)</td></tr><tr><td><code>slots</code></td><td><code>20</code></td><td>(number of axis slots, set by the chart), state hover (gallery). old group names → the same step-3 targets charts use, so one old name draws one colour everywhere</td></tr><tr><td><code>groups</code></td><td><code>5</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+
+  
+
+  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="icon-button.html"><b>IconButton</b><span>An action shown as an icon alone, for dense places where a label won’t fit. Always has a tooltip and a name.</span></a></div></section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>TimelineChart</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'TimelineChart', figma: 'timeline-chart-organism (3967:38286) + timiline-phase-molecule (3967:1765)', render: () =&gt; &lt;div style={{ width: 1368 }}&gt;
+  &lt;Row label=&quot;default&quot; top&gt;&lt;div style={{ flex: 1 }}&gt;&lt;TimelineChart groups={groups} phases={phases} /&gt;&lt;/div&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;hover&quot; top&gt;&lt;div style={{ flex: 1 }}&gt;&lt;TimelineChart groups={groups} state=&quot;hover&quot; onAddPhase={() =&gt; {}}
+    phases={phases.map((p, i) =&gt; i === 0 ? { ...p, state: 'hover' } : p)} /&gt;&lt;/div&gt;&lt;/Row&gt;
+&lt;/div&gt; });
+
+// ---- Demo: a pannable framework canvas with nodes, connectors, the map tools and a mini-map ----
+const NODES = [
+  { id: 'eg', type: 'enterprise-goal', badge: 'Goal', title: 'Enterprise goals', caption: '3 goals', x: 40, y: 220 },
+  { id: 'vf', type: 'value-framework', badge: 'Framework', title: 'Value Framework v12', caption: 'Active', x: 320, y: 220 },
+  { id: 'so1', type: 'strategic-objective', badge: 'Objective', title: 'Reliability', caption: '$1.27B', x: 600, y: 120 },
+  { id: 'so2', type: 'strategic-objective', badge: 'Objective', title: 'Safety', caption: '$1.24B', x: 600, y: 320 },
+  { id: 'vm1', type: 'value-model', badge: 'Model', title: 'WDRM v4', caption: '$1.27B', x: 880, y: 60 },
+  { id: 'vm2', type: 'value-model', badge: 'Model', title: 'SAIDI / SAIFI v1', caption: '$1.27B', x: 880, y: 200 },
+  { id: 'vm3', type: 'value-model', badge: 'Model', title: 'Public Safety Risk', caption: '$1.24B', x: 880, y: 340 },
+  { id: 'ms', type: 'measure', badge: 'Measure', title: 'Measures', caption: '24 outputs', x: 1160, y: 200 },
+];
+const EDGES = [['eg', 'vf'], ['vf', 'so1'], ['vf', 'so2'], ['so1', 'vm1'], ['so1', 'vm2'], ['so2', 'vm3'], ['vm1', 'ms'], ['vm2', 'ms'], ['vm3', 'ms']];
+const W = 200, H = 78, WORLD = { x: 0, y: 0, width: 1400, height: 480 };
+
+// NOTE: MiniMap is NOT a Figma component. The Navigation page only has notes describing a canvas navigator
+// (&quot;compact overview of the full canvas … current viewport indicated&quot;) illustrated by a flat image. This is a
+// gallery-local stand-in so the composition can be reviewed; it is not exported from the kit.
+function DemoMiniMap({ view, size, onJump }) {
+  const mw = 180, scale = mw / WORLD.width, mh = WORLD.height * scale;
+  const vp = { x: -view.x / view.zoom * scale, y: -view.y / view.zoom * scale, w: size.w / view.zoom * scale, h: size.h / view.zoom * scale };
+  const jump = e =&gt; { const r = e.currentTarget.getBoundingClientRect(); onJump((e.clientX - r.left) / scale, (e.clientY - r.top) / scale); };
+  return (
+    &lt;div onPointerDown={jump} title=&quot;Mini-map (not a Figma component)&quot; style={{ position: 'relative', width: mw, height: mh, overflow: 'hidden', cursor: 'pointer',
+      borderRadius: 'var(--radius-floating)', background: 'var(--color-background-neutral-soft-inverse)', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft), var(--elevation-1)',
+      backdropFilter: 'blur(var(--blur-glass))' }}&gt;
+      {NODES.map(n =&gt; &lt;span key={n.id} style={{ position: 'absolute', left: n.x * scale, top: n.y * scale, width: W * scale, height: H * scale, borderRadius: 'var(--radius-mark)',
+        background: 'var(--color-border-strong)' }} /&gt;)}
+      &lt;span style={{ position: 'absolute', left: vp.x, top: vp.y, width: vp.w, height: vp.h, boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-selected)', borderRadius: 'var(--radius-mark)' }} /&gt;
+    &lt;/div&gt;
+  );
+}
+
+function CanvasDemo() {
+  const api = React.useRef(null);
+  const box = React.useRef(null);
+  const [view, setView] = React.useState({ x: 0, y: 30, zoom: 1 });
+  const [size, setSize] = React.useState({ w: 1100, h: 560 });
+  const [selected, setSelected] = React.useState('vf');
+  const [hovered, setHovered] = React.useState(null);
+  const [collapsed, setCollapsed] = React.useState(false);
+  React.useEffect(() =&gt; { if (box.current) setSize({ w: box.current.clientWidth, h: box.current.clientHeight }); }, []);
+  const hidden = id =&gt; collapsed &amp;&amp; ['vm1', 'vm2', 'vm3', 'ms'].includes(id);
+  const pos = Object.fromEntries(NODES.map(n =&gt; [n.id, n]));
+  return (
+    &lt;div ref={box} style={{ width: 1100, height: 560, borderRadius: 'var(--radius-floating)', overflow: 'hidden', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft)' }}&gt;
+      &lt;CanvasBackground apiRef={api} view={view} onViewChange={setView} aria-label=&quot;Value framework canvas&quot;
+        overlay={&lt;&gt;
+          &lt;div style={{ position: 'absolute', insetInlineStart: 16, bottom: 16 }}&gt;
+            &lt;ValueMapButton type=&quot;shape&quot; onFit={() =&gt; api.current.fit(WORLD)} onExpand={() =&gt; setCollapsed(false)} onCollapse={() =&gt; setCollapsed(true)} /&gt;
+          &lt;/div&gt;
+          &lt;div style={{ position: 'absolute', insetInlineEnd: 16, top: 16 }}&gt;
+            &lt;MapToolbar onAction={a =&gt; { if (a === 'zoom-in') api.current.zoomBy(1.2); if (a === 'zoom-out') api.current.zoomBy(1 / 1.2); }} /&gt;
+          &lt;/div&gt;
+          &lt;div style={{ position: 'absolute', insetInlineEnd: 16, bottom: 16 }}&gt;
+            &lt;DemoMiniMap view={view} size={size} onJump={(wx, wy) =&gt; setView(v =&gt; ({ ...v, x: size.w / 2 - wx * v.zoom, y: size.h / 2 - wy * v.zoom }))} /&gt;
+          &lt;/div&gt;
+        &lt;/&gt;}&gt;
+        {EDGES.filter(([a, b]) =&gt; !hidden(a) &amp;&amp; !hidden(b)).map(([a, b]) =&gt;
+          &lt;CanvasConnector key={a + b} from={{ x: pos[a].x + W, y: pos[a].y + H / 2 }} to={{ x: pos[b].x, y: pos[b].y + H / 2 }}
+            highlighted={selected === a || selected === b} /&gt;)}
+        {NODES.filter(n =&gt; !hidden(n.id)).map(n =&gt; (
+          &lt;div key={n.id} style={{ left: n.x, top: n.y }} onMouseEnter={() =&gt; setHovered(n.id)} onMouseLeave={() =&gt; setHovered(null)}&gt;
+            &lt;NodeCard type={n.type} badge={n.badge} title={n.title} caption={n.caption} selected={selected === n.id}
+              onSelectedChange={on =&gt; setSelected(on ? n.id : null)} outOfFocus={selected &amp;&amp; selected !== n.id &amp;&amp; !EDGES.some(e =&gt; e.includes(selected) &amp;&amp; e.includes(n.id))} /&gt;
+            {hovered === n.id &amp;&amp; n.id === 'vf' &amp;&amp; &lt;div style={{ position: 'absolute', left: W + 8, top: 0, zIndex: 3 }}&gt;
+              &lt;NodeHoverActions type={collapsed ? 'expand' : 'collapse'} onAction={a =&gt; setCollapsed(a === 'collapse')} /&gt;&lt;/div&gt;}
+          &lt;/div&gt;
+        ))}
+        &lt;div style={{ left: 880, top: 440 }}&gt;&lt;AddNodeButton /&gt;&lt;/div&gt;
+        &lt;div style={{ left: 640, top: 40 }}&gt;&lt;MapPin status=&quot;warning&quot; icon=&quot;asset-structure&quot; label=&quot;Asset at risk&quot; /&gt;&lt;/div&gt;
+      &lt;/CanvasBackground&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>groups</code></td><td><code>[]</code></td><td>[{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis)</td></tr><tr><td><code>phases</code></td><td><code>[]</code></td><td>TimelinePhase props[] (+ id)</td></tr><tr><td><code>title</code></td><td><code>Phase</code></td><td>(&quot;Phase&quot;)</td></tr><tr><td><code>onAddPhase</code></td><td><span class="d-softer">—</span></td><td>(shows the header + on hover, Figma State=Hover), slot positions are global indexes across all groups (…).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.TimelineChart</code></summary><div class="d-kitnotes"><p>Figma: timeline-chart-organism (3967:38286) — &quot;use this&quot;. Gantt: phases on a time axis (e.g. investment phases</p><p>across a 5-year plan); shows sequential vs parallel work.</p><p>Props: groups = [{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis), phases = TimelinePhase props[] (+ id),</p><p>title (&quot;Phase&quot;), onAddPhase (shows the header + on hover, Figma State=Hover), slot positions are global indexes</p><p>across all groups (…).</p><pre class="d-code"><code>function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, state, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="TimelineChart"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+/* Docs site copy of the kit's Light theme (src/theme-light.css, rule 1.5; ifs-ds.css already holds the same rules). Copied unchanged
+   by docs-site/tools/sync-kit.mjs; edit the kit, never this copy. Applies under [data-theme="light"]. */
+/* Catalyst DS 2.0 — Light theme (L01; owner Dec 4, frozen as the Light base; Dec 7 solid Light lines; Dec 8 warning light 600).
+   Base: the Figma Light mode ("2. Colours semantic"), mapped onto the kit's colour roles. Every role points to an EXISTING palette step
+   (foundations/palette.css) or an existing alpha primitive (surface backgrounds and state fills only, rules 1.4 / 7.1). No new step.
+   Turn it on with IFS.setTheme('light') (data-theme="light" on <html>, or on any container). Roles that read other roles and the composite
+   tokens (focus ring, elevation, shadows) are restated so they re-resolve inside a Light container. The six diverging data-viz roles keep
+   their Dark values by inheritance (restating them would override [data-diverging="red-green"]; they already suit a light card).
+   Loaded after every component stylesheet (components/index.js), so the Light component rules at the end win over the Dark defaults.
+   Decisions: rule 1.5 (Light theme) in guide/rules.md. */
+[data-theme="light"]{
+/* Base: Figma Light mode (owner, Dec 4). Figma values below; roles Figma doesn't set keep the Dec 3 draft. */
+--color-background-checked:var(--palette-lavender-900); /* Figma Light: owner Dec 4: checked controls = the primary dark lavender (13.2 on the page, white check 14.7) */
+--color-background-checked-hover:var(--palette-lavender-700); /* Figma Light: owner Dec 4 */
+--color-background-checked-pressed:var(--palette-lavender-800); /* Figma Light: owner Dec 4 */
+--color-surface-nested:var(--palette-core-1000); /* Figma Light: owner Dec 4, levels B: rows, tiles and a card in a card are white (was muted purple 5%) */
+--color-border-button:var(--palette-muted-purple-200); /* 1-B6 B (owner Dec 7): the Light Secondary gets an outline, like Dark, muted purple 200 (supersedes the Dec 4 "no edge") */
+--color-border-button-hover:var(--palette-muted-purple-300); /* 1-B6 B: hover muted purple 300 */
+--color-border-button-tertiary:var(--color-border); /* 1-B1 B3 (owner Dec 7): the Light Tertiary gets an edge, like Dark: rest core 850 */
+--color-border-button-tertiary-hover:var(--palette-core-750); /* 1-B1 B3: hover core 750 (a field's hover edge) */
+--color-border-button-tertiary-pressed:var(--color-border-soft); /* 1-B1 B3: pressed core 900 */
+/* Surfaces. Model: grey page, white see-through cards (D1). Raised = lighter, as in Dark; a white card cannot get lighter, so hover and nesting step down with black state fills (rule 7.1: hover dims a white fill). */
+--color-surface-primary:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
+--color-surface-page:var(--palette-lavender-100); /* Figma Light: @neutral/lavender/100 (Dec 3 draft: core-900) */
+--color-surface-secondary:var(--palette-core-1000); /* Figma Light: spec "surface/card: solid white" (the Figma variable surface/secondary = muted purple 5% is the in-card tint) (Dec 3 draft: white-alpha-90) */
+--color-surface-tertiary:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-5) */
+--color-surface-overlay:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: white-alpha-90) */
+--color-surface-map-glass:var(--color-surface-overlay); /* Figma Light: @color/surface/overlay (Dec 3 draft: white-alpha-40) */
+--color-surface-primary-inverse:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
+--color-surface-overlay-inverse:var(--palette-black-alpha-85); /* Dark white 85 */
+--color-surface-elevation-1:var(--palette-core-1000); /* level 2 (menus, popovers, snackbar): solid white (D3). White 90, the most opaque white step, fails hovered-row descriptions over a dark element (4.15) */
+--color-surface-elevation-2:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: black-alpha-10) */
+--color-surface-elevation-1-solid:var(--palette-core-1000); /* reduced transparency twin */
+--color-surface-elevation-2-solid:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-850) */
+--color-surface-secondary-solid:var(--palette-core-1000); /* white 90 on the page = #fefefe, nearest step white */
+--color-surface-elevation-3:var(--palette-black-alpha-10); /* Figma Light: @black/alpha-10 (Dec 3 draft: black-alpha-5) */
+--color-surface-canvas:var(--palette-black-alpha-5); /* Figma Light: @black/alpha-5 (Dec 3 draft: white-alpha-90) */
+--color-surface-raised:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: white-alpha-90) */
+--color-surface-raised-hover:var(--palette-muted-purple-500-alpha-10); /* Figma Light: owner Dec 4: row hover = a see-through ink tint (the table card shows under it) (Dec 3 draft: black-alpha-3) */
+--color-surface-raised-pressed:var(--palette-muted-purple-500-alpha-15);
+--color-surface-table-card:var(--palette-white-alpha-50); /* owner Dec 4, levels B: the table card is white 50%, its rows white (--color-surface-nested) */
+--color-background-counter:var(--palette-muted-purple-500-alpha-10); /* owner Dec 4: badges and counters muted purple 10% everywhere (were solid white) */ /* Figma Light: owner Dec 4, levels B: pressed darker than hover (Dec 3 draft: white-alpha-90) */
+--color-surface-row:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: white-alpha-90) */
+/* Text (ladder: the Dark page and text swap ends; soft and softer mirror #cccccc -> #333333, #999999 -> #666666) */
+--color-text:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
+--color-text-soft:var(--palette-core-300); /* Figma Light: owner Dec 4: core grey, not lavender (Figma lavender 700) (Dec 3 draft: core-200) */
+--color-text-softer:var(--palette-core-300); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.42 to 3.89 -> 5.74; now the same as soft (no core step between 300 and 400) (Dec 3 draft: core-400) */
+--color-text-disabled:var(--palette-core-550); /* Figma Light: @core/550 (Dec 3 draft: core-600) */
+--color-text-completed:var(--palette-core-200); /* as soft */
+--color-text-group-title:var(--palette-core-450); /* list group titles, Light only (owner Dec 8): lighter, core 450 #737373, 4.74:1 on white (the lightest passing step) */
+--color-text-label:var(--color-text); /* 3-J (owner Dec 8): control labels in the main text colour; restated so it re-resolves */
+--color-text-placeholder:var(--color-text-softer); /* restated so it re-resolves */
+--color-text-focus:var(--palette-info-700); /* info 600 is 4.34 on a hovered row in a modal */
+--color-text-accent-purple:var(--palette-purple-600); /* #6952c6 */
+--color-text-inverse:var(--palette-core-1000); /* label on dark fills (the primary button, selected chip) */
+--color-text-soft-inverse:var(--palette-core-750); /* reserved; = Dark soft */
+--color-text-softer-inverse:var(--palette-core-600); /* reserved; = Dark softer */
+--color-text-disabled-inverse:var(--palette-core-300); /* = Dark disabled */
+--color-text-info:var(--palette-info-700);
+--color-text-link:currentColor; /* restated */
+--color-text-success:var(--palette-success-800); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.05 -> 6.93 (Dec 3 draft: success-700) */
+--color-text-danger:var(--palette-danger-600); /* #c81b23 */
+--color-text-warning:var(--palette-warning-800); /* warning 700 is 4.0 on the modal (D4) */
+--color-text-on-solid:var(--palette-core-1000);
+--color-text-on-solid-soft:var(--palette-core-850);
+--color-text-on-solid-dark:var(--palette-core-0);
+--color-text-on-solid-softer:var(--palette-core-750);
+/* Icons (same steps as text; status icons need 3:1) */
+--color-icon:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
+--color-icon-soft:var(--palette-core-300); /* Figma Light: owner Dec 4: core grey like the text (Figma lavender 700) (Dec 3 draft: core-200) */
+--color-icon-softer:var(--palette-core-400);
+--color-icon-disabled:var(--palette-core-550); /* Figma Light: @core/550 (Dec 3 draft: core-600) */
+--color-icon-focus:var(--palette-info-600);
+--color-icon-accent-purple:var(--palette-purple-600); /* Figma Light: @brand/purple/600 (Dec 3 draft: purple-500) */
+--color-icon-inverse:var(--palette-core-1000); /* the icon on dark fills (primary, checked boxes, switch knob). Kit fix needed: the warning / success map pins and the approval "awaiting" glyph read this role for a dark glyph on a light fill */
+--color-icon-soft-inverse:var(--palette-core-750); /* reserved */
+--color-icon-softer-inverse:var(--palette-core-550); /* reserved */
+--color-icon-disabled-inverse:var(--palette-core-300);
+--color-icon-loader-rest:var(--palette-core-600); /* about 35% black on the page */
+--color-icon-loader-rest-inverse:var(--palette-core-400); /* on the dark primary fill */
+--color-icon-info:var(--palette-info-600);
+--color-icon-success:var(--palette-success-700); /* Figma Light: contrast fix Dec 4: nearest passing step (Dec 3 draft: success-600) */
+--color-icon-danger:var(--palette-danger-600);
+--color-icon-warning:var(--palette-warning-light-600); /* owner Dec 8: every Light warning icon and line = warning light 600, retuned to #a86a00 (foundations/palette.css): 3.01 on the darkest state, 4.44 on white */
+--color-icon-map-pin-neutral:var(--palette-core-450); /* pin fills keep their own contrast */
+--color-icon-map-pin-danger:var(--palette-danger-550);
+--color-icon-completed:var(--color-icon-soft); /* Figma Light: @color/icon/soft (Dec 3 draft: core-200) */
+/* Borders. Decorative edges = the Dark look of black 10 / 20 on a white card; 3:1 lines = the lightest grey that passes on every Light surface */
+--color-border-soft:var(--palette-core-900); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, nearest look (Dec 3 draft: core-850) */
+--color-border:var(--palette-core-850); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, nearest look (Dec 3 draft: core-750) */
+--color-border-strong:var(--palette-core-450); /* Figma Light: solid lines, owner Dec 7 (option B): 2.68 -> 4.7 card / 3.2+ on pressed and hovered surfaces (core 500 failed there, 2.67) (Dec 3 draft: core-500) */
+--color-border-floating:var(--palette-core-850); /* level 2 edge */
+--color-border-soft-inverse:var(--palette-white-alpha-10); /* reserved */
+--color-border-inverse:var(--palette-white-alpha-20); /* reserved */
+--color-border-strong-inverse:var(--palette-white-alpha-40); /* reserved */
+--color-border-on-solid:var(--palette-core-1000);
+--color-border-on-solid-dark:var(--palette-core-0);
+--color-border-accent-purple:var(--palette-purple-600); /* Figma Light: @brand/purple/600 (Dec 3 draft: purple-500) */
+--color-border-info:var(--palette-info-600); /* reserved */
+--color-border-success:var(--palette-success-700); /* Figma Light: contrast fix Dec 4: nearest passing step (Dec 3 draft: success-600) */
+--color-border-danger:var(--palette-danger-600); /* the field error outline; Figma Light had #bf302f (no such step; 600 is the nearest) */
+--color-border-warning:var(--palette-warning-light-600); /* owner Dec 8: every Light warning icon and line = warning light 600, retuned to #a86a00 (foundations/palette.css): 3.01 on the darkest state, 4.44 on white */
+--color-border-accent-grey:var(--palette-core-750); /* Figma Light: @core/750 (Dec 3 draft: grey-1000) */
+--color-border-accent-blue:var(--palette-info-500);
+--color-border-selected:var(--palette-core-0); /* Figma Light: @core/0 (Dec 3 draft: core-60) */
+--color-border-transparent:var(--palette-black-alpha-0); /* Figma Light: @black/alpha-0 (Dec 3 draft: white-alpha-0) */
+--color-border-softer:var(--palette-core-900); /* disabled edges (exempt); #f6f6f6 = the page, shows on white only */
+--color-border-input:var(--palette-core-850); /* Figma Light: solid lines, owner Dec 7 (option B): decorative field edge, nearest look (Dec 3 draft: core-750) */
+--color-border-input-hover:var(--palette-core-750); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, darker than rest (Dec 3 draft: core-500) */
+--color-border-input-focus:var(--palette-core-400); /* Figma Light: solid lines, owner Dec 7 (option B): darker than hover (Dec 3 draft: core-300) */
+--color-border-input-disabled:var(--palette-core-900);
+--color-border-input-strong:var(--palette-core-500); /* the field line #808080: 3.06+ on the field fill everywhere (Dark #737373) */
+--color-border-input-strong-hover:var(--palette-core-450); /* Figma Light: solid lines, owner Dec 7 (option B): darker than rest (Dec 3 draft: core-400) */
+--color-border-control-pressed:var(--palette-black-alpha-15); /* Figma Light: @black/alpha-15 (Dec 3 draft: core-850) */
+--color-border-control:var(--palette-core-400); /* checkbox / radio off #666666 (Dark #999999) */
+--color-border-control-hover:var(--palette-core-400); /* Figma Light: solid lines, owner Dec 7 (option B): hover no longer gets lighter (3-X1) (Dec 3 draft: core-150) */
+--color-border-selected-hover:var(--palette-black-alpha-85); /* Figma Light: @black/alpha-85 (Dec 3 draft: core-200) */
+--color-border-selected-pressed:var(--palette-core-400);
+--color-border-selected-soft:var(--palette-core-450);
+--color-border-completed:var(--color-border-strong); /* Figma Light: @color/border/strong (Dec 3 draft: core-200) */
+--color-border-chart-gap:var(--palette-core-1000); /* slice gap = the white chart card */
+--color-border-on-overlay:var(--palette-core-850);
+--color-border-soft-hover:var(--palette-core-850);
+--color-border-pin-label:var(--palette-slate-700); /* map label outline */
+/* Focus and rings */
+--color-focus-inner:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
+--color-focus-outer:var(--palette-info-600); /* #0f63d9: 5.0 on the page gap, 4.4+ on every surface (Dark info 400) */
+--color-ring-gap:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
+/* Fills. Neutral fills step down from white with black (Dark steps up with white); white ladder 100 -> 75 -> 60 becomes #0f0f0f -> black 80 -> black 60 */
+--color-background-neutral-soft:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-5) */
+--color-background-neutral:var(--palette-muted-purple-500-alpha-15); /* Figma Light: @neutral/muted-purple/500-alpha-15 (Dec 3 draft: black-alpha-10) */
+--color-background-accent-black-strong:var(--palette-core-0); /* literal black (image canvas, nav pill). Kit fix needed: chart and pin dimming mix toward it */
+--color-background-accent-white-strong:var(--palette-core-900); /* Figma Light: @core/900 (Dec 3 draft: core-1000) */
+--color-background-accent-purple-strong:var(--palette-purple-500);
+--color-background-accent-blue-strong:var(--palette-info-400);
+--color-background-accent-dark-blue-strong:var(--palette-info-700);
+--color-background-accent-dark-purple-strong:var(--palette-purple-700);
+--color-background-accent-dark-green-strong:var(--palette-success-700);
+--color-background-accent-dark-red-strong:var(--palette-danger-700); /* Figma Light: @system/danger/700 (Dec 3 draft: danger-850) */
+--color-background-accent-dark-pink-strong:var(--palette-rose-700);
+--color-background-neutral-stronger:var(--palette-lavender-900); /* Figma Light: owner Dec 4: primary, dark lavender (white label 14.7) (Dec 3 draft: core-60) */
+--color-background-neutral-stronger-hover:var(--palette-lavender-700); /* Figma Light: owner Dec 4: a hover you can see (Dec 3 draft: black-alpha-80) */
+--color-background-neutral-stronger-pressed:var(--palette-lavender-800); /* Figma Light: owner Dec 4 (Dec 3 draft: black-alpha-60) */
+--color-background-neutral-softer:var(--palette-muted-purple-500-alpha-5); /* Figma Light: @neutral/muted-purple/500-alpha-5 (Dec 3 draft: black-alpha-3) */
+--color-background-neutral-soft-inverse:var(--palette-white-alpha-10);
+--color-background-neutral-softer-inverse:var(--palette-white-alpha-5);
+--color-background-danger-strong:var(--palette-danger-500);
+--color-background-danger-strong-hover:var(--palette-danger-400);
+--color-background-danger-strong-pressed:var(--palette-danger-600);
+--color-background-danger-strong-disabled:var(--palette-danger-200); /* Figma Light: @system/danger/200 (Dec 3 draft: danger-150) */
+--color-background-input:var(--palette-muted-purple-500-alpha-5); /* Figma Light: owner Dec 4: field fill (Figma white) (Dec 3 draft: black-alpha-5) */
+--color-background-transparent:var(--palette-black-alpha-0);
+--color-background-neutral-strong:var(--palette-muted-purple-500-alpha-20); /* Figma Light: @neutral/muted-purple/500-alpha-20 (Dec 3 draft: black-alpha-15) */
+--color-background-size-option-selected:var(--palette-core-400); /* the softer grey */
+--color-background-neutral-strong-hover:var(--palette-muted-purple-500-alpha-20); /* Figma Light: @neutral/muted-purple/500-alpha-20 (Dec 3 draft: black-alpha-20) */
+--color-state-hover:var(--palette-muted-purple-500-alpha-10); /* Figma Light: owner Dec 4: subtle like Dark (Figma 15) (Dec 3 draft: black-alpha-5) */
+--color-state-strong-hover:var(--palette-muted-purple-500-alpha-20); /* Figma Light: owner Dec 4, levels B: secondary hover 20 (Figma 20) (Dec 3 draft: black-alpha-15) */
+--color-state-pressed:var(--palette-muted-purple-500-alpha-15); /* Figma Light: owner Dec 4, levels B: pressed darker than hover (Dec 3 draft: black-alpha-3) */
+--color-state-selected:var(--palette-muted-purple-500-alpha-5); /* Figma Light: owner Dec 4: below hover (rule 7.1) (Dec 3 draft: black-alpha-3) */
+--color-state-control-hover:var(--palette-muted-purple-500-alpha-15); /* 1-B3 D (owner Dec 7): Ghost / Tertiary hover (rows and menus stay 10) */
+--color-state-control-pressed:var(--palette-muted-purple-500-alpha-20); /* 1-B3 D: Ghost / Tertiary pressed, darker than hover */
+--color-state-control-open:var(--palette-muted-purple-500-alpha-40); /* menu trigger open, Ghost / Tertiary (owner Dec 7: B, the Secondary open fill; 20 was 1.09:1 from hover) */
+--color-background-button-secondary:var(--palette-muted-purple-500-alpha-10); /* 1-B6 B: the Light Secondary fill unchanged (muted purple 10) */
+--color-background-button-secondary-hover:var(--palette-muted-purple-500-alpha-20); /* 1-B6 B: hover unchanged (20) */
+--color-background-button-secondary-pressed:var(--palette-muted-purple-500-alpha-40); /* owner Dec 4: the Light Secondary presses to muted purple 500 at 40 */
+--color-background-button-secondary-open:var(--palette-muted-purple-500-alpha-40); /* 1-S1 Stronger + menu trigger open (owner Dec 7): 1.72:1 from rest */
+--color-background-button-primary-open:var(--palette-muted-purple-400); /* menu trigger open (owner Dec 7): the Light Primary takes the 1-I1 on fill (2.71:1 from rest) */
+--color-text-button-secondary-pressed:var(--palette-core-200); /* 1-B4 D: on its 40% pressed fill the Light Secondary label softens one step less, core 200 (5.52:1) */
+--color-background-toggle-on:var(--palette-muted-purple-400); /* 1-I1 (owner Dec 7): on fill, muted purple 400 */
+--color-background-toggle-on-pressed:var(--palette-muted-purple-500); /* 1-I1: on, while pressed */
+--color-icon-toggle-on:var(--palette-core-1000); /* 1-I1: white icon on the on fill (5.42:1) */
+--color-icon-toggle-off:var(--palette-core-550); /* pin / follow off (owner Dec 7): core 550, the lightest step that passes on a row (3.36:1) */
+--color-state-menu-hover:var(--color-state-hover); /* Menu (owner Dec 8): Light keeps the normal hover, muted purple 500 at 10 (Dark is one step stronger) */
+--color-background-info-soft:var(--palette-info-500-alpha-10);
+--color-background-info:var(--palette-info-500-alpha-25);
+--color-background-accent-purple-soft:var(--palette-purple-500-alpha-10);
+--color-background-accent-purple:var(--palette-purple-500-alpha-25);
+--color-background-accent-black-soft:var(--palette-black-alpha-5);
+--color-background-accent-black:var(--palette-black-alpha-20); /* Figma Light: @black/alpha-20 (Dec 3 draft: black-alpha-10) */
+--color-background-accent-white-soft:var(--palette-white-alpha-10);
+--color-background-accent-white:var(--palette-white-alpha-20);
+--color-background-danger-soft:var(--palette-danger-500-alpha-10);
+--color-background-success-soft:var(--palette-success-500-alpha-10);
+--color-background-warning-soft:var(--palette-warning-500-alpha-10);
+--color-background-info-strong:var(--palette-info-500);
+--color-background-success-strong:var(--palette-success-500);
+--color-background-warning-strong:var(--palette-warning-light-600); /* Figma Light: contrast fix Dec 4: nearest passing step (Dec 3 draft: warning-500) */
+--color-background-track:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-15) */
+--color-background-accent-grey-strong:var(--palette-grey-1000);
+--color-background-accent-dark-amber-strong:var(--palette-warning-700);
+--color-background-comment-pin:var(--palette-info-400); /* Figma Light: @system/info/400 (Dec 3 draft: info-600) */
+--color-background-skeleton:var(--palette-white-alpha-10); /* Figma Light: @white/alpha-10 (Dec 3 draft: var(--color-background-neutral-soft) */
+--color-background-sheen:var(--palette-white-alpha-40); /* avatar rim */
+--color-background-sheen-from:var(--palette-black-alpha-20);
+--color-background-sheen-to:var(--palette-core-400-alpha-20);
+--color-background-accent-purple-glow:var(--palette-indigo-400-alpha-25);
+/* Scrims and overlays (lighter scrim: the modal card is see-through, so a black 60 scrim makes it #e3e3e3 and softer text 4.46) */
+--color-overlay-element:var(--palette-white-alpha-20); /* avatar hover */
+--color-overlay-screen:var(--palette-black-alpha-20); /* Dark black 30 */
+--color-overlay-screen-strong:var(--palette-black-alpha-40); /* Dark black 60 */
+/* Shadows (lighter than Dark: black on a light page reads at a lower alpha) */
+--color-shadow-elevation-1:var(--palette-black-alpha-10); /* Dark 25 */
+--color-shadow-elevation-2:var(--palette-black-alpha-10); /* Figma Light: @black/alpha-10 (Dec 3 draft: black-alpha-15) */
+--color-shadow-elevation-3:var(--palette-black-alpha-15); /* Figma Light: @black/alpha-15 (Dec 3 draft: black-alpha-20) */
+--color-shadow-floating:var(--palette-black-alpha-10); /* Figma Light: @black/alpha-10 (Dec 3 draft: black-alpha-15) */
+--color-shadow-card-rest:var(--palette-black-alpha-25); /* deprecated: Light cards have no shadow either, so both can go at 3.0 */
+--color-shadow-card-hover:var(--palette-black-alpha-40); /* deprecated */
+--color-shadow-map-highlight-resolved:var(--palette-success-500-alpha-40);
+--color-shadow-map-highlight-critical:var(--palette-danger-500-alpha-40);
+--color-shadow-map-highlight-moderate:var(--palette-warning-500-alpha-40);
+--color-shadow-map-highlight-cooper:var(--palette-cooper-500-alpha-40);
+--color-shadow-map-highlight-evaluated:var(--palette-info-500-alpha-40);
+--color-shadow-map-highlight-grey:var(--palette-core-330-alpha-40);
+--color-shadow-label:var(--palette-black-alpha-70); /* map labels */
+--color-shadow-soft:var(--palette-black-alpha-15);
+--color-shadow-softer:var(--palette-black-alpha-4);
+--color-shadow-cursor:var(--palette-black-alpha-16);
+--color-shadow-pin:var(--palette-slate-950-alpha-20);
+/* Cooper (copper darkens two steps for text, one for icons and edges) */
+--color-cooper-text:var(--palette-cooper-700); /* cooper 600 is 3.9 on a hovered row in a modal (D4) */
+--color-cooper-icon:var(--palette-cooper-light-700); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 2.67 -> 4.01 (Dec 3 draft: cooper-600) */
+--color-cooper-border:var(--palette-cooper-light-700); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 2.67 -> 4.01 (Dec 3 draft: cooper-600) */
+--color-cooper-background-strong:var(--palette-cooper-500);
+--color-cooper-background-stronger:var(--palette-cooper-600);
+--color-cooper-logo:var(--palette-cooper-600); /* Figma Light: @brand/cooper/600 (Dec 3 draft: core-60) */
+--color-cooper-logo-soft:var(--palette-cooper-400); /* Figma Light: @brand/cooper/400 (Dec 3 draft: black-alpha-50) */
+--color-cooper-logo-softer:var(--palette-cooper-150); /* Figma Light: @brand/cooper/150 (Dec 3 draft: black-alpha-10) */
+--color-cooper-insight-strong:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: white-alpha-90) */
+--color-cooper-insight:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: white-alpha-90) */
+--color-cooper-insight-inverse:var(--palette-black-alpha-5); /* Figma Light: @black/alpha-5 (Dec 3 draft: black-alpha-3) */
+--color-cooper-background-soft:var(--palette-cooper-500-alpha-10);
+--color-cooper-background:var(--palette-cooper-500-alpha-25);
+--color-cooper-glow-center:var(--palette-cooper-light-400-alpha-35); /* Figma Light: #e8a46f59 (Dec 3 draft: cooper-500-alpha-20) */
+--color-cooper-glow-edge:var(--palette-cooper-light-400-alpha-0); /* Figma Light: #e8a46f00 (Dec 3 draft: white-alpha-20) */
+--color-cooper-speaking-center:var(--palette-purple-500-alpha-25); /* Figma Light: #8366f747 (Dec 3 draft: purple-500-alpha-48) */
+--color-cooper-speaking-edge:var(--palette-purple-500-alpha-0); /* Figma Light: #8366f700 (Dec 3 draft: black-alpha-24) */
+--color-cooper-button-fill:var(--palette-white-alpha-85); /* Figma Light: #ffffffd9 (Dec 3 draft: white-alpha-60) */
+--color-cooper-button-fill-pressed:var(--palette-black-alpha-5); /* Figma Light: @black/alpha-5 (Dec 3 draft: white-alpha-60) */
+--color-cooper-button-glow:var(--palette-cooper-light-400); /* Figma Light: #e8a46fcc (Dec 3 draft: cooper-500) */
+--color-cooper-button-glow-hover:var(--palette-cooper-light-400); /* Figma Light: #e8a46f (Dec 3 draft: cooper-500) */
+--color-cooper-button-glow-pressed:var(--palette-cooper-500-alpha-40); /* Figma Light: #c8794180 (Dec 3 draft: cooper-700) */
+--color-cooper-button-glow-edge:var(--palette-cooper-light-400-alpha-0); /* Figma Light: #e8a46f00 (Dec 3 draft: black-alpha-0) */
+--color-cooper-button-rim:var(--palette-purple-500-alpha-15); /* Figma Light: owner Dec 4: purple 500 at 15% (Figma #b9a8fb at 35% ~ purple 500 at 25%) (Dec 3 draft: purple-150-alpha-25) */
+--color-cooper-button-rim-center:var(--palette-white-alpha-0); /* Figma Light: #ffffff00 (Dec 3 draft: black-alpha-0) */
+--color-cooper-evidence-hover:var(--palette-cooper-light-600); /* 1-E1 L6 (owner Dec 7): the Light Cooper orange (3.95:1 on white) */
+--color-cooper-highlight-purple-strong:var(--palette-purple-500-alpha-25); /* Figma Light: #8366f745 (Dec 3 draft: purple-700-alpha-60) */
+--color-cooper-highlight-purple:var(--palette-purple-500-alpha-15); /* Figma Light: #8366f72e (Dec 3 draft: purple-700-alpha-24) */
+--color-cooper-highlight-edge:var(--palette-purple-500-alpha-0); /* Figma Light: #8366f700 (Dec 3 draft: white-alpha-60) */
+--color-cooper-fab-rim:var(--palette-cooper-400); /* Figma Light: @brand/cooper/400 (Dec 3 draft: core-60) */
+--color-cooper-fab-shadow:var(--palette-black-alpha-15); /* Figma Light: @black/alpha-15 (Dec 3 draft: purple-300) */
+--color-cooper-button-shade:var(--palette-core-1000); /* Figma Light: solid white base (owner Dec 4: buttons are solid; Figma fill white 85 at 60% layer = white 51%) (Dec 3 draft: white-alpha-40) */
+--color-cooper-button-fill-disabled:var(--palette-black-alpha-3);
+--color-cooper-art-light:var(--palette-core-1000); /* artwork */
+--color-cooper-art-pink:var(--palette-cooper-art-pink);
+--color-cooper-art-copper:var(--palette-cooper-art-copper);
+--color-cooper-art-violet:var(--palette-cooper-art-violet);
+/* Purpose roles */
+--color-icon-handle:var(--palette-core-300); /* drag handle: core grey (owner Dec 4: no lavender on the handle); #4d4d4d, the core step nearest the Light soft icon */
+/* Data viz. Categorical kept (D5: the six light partners fail 3:1 on a white card). Sequential ramps reversed (more = darker on a light card): Light step n = ramp step 10 - n. Status marks follow the icons */
+--color-data-viz-categorical-1:var(--palette-data-viz-categorical-1);
+--color-data-viz-categorical-2:var(--palette-data-viz-categorical-2);
+--color-data-viz-categorical-3:var(--palette-data-viz-categorical-3);
+--color-data-viz-categorical-4:var(--palette-data-viz-categorical-4);
+--color-data-viz-categorical-5:var(--palette-data-viz-categorical-5);
+--color-data-viz-categorical-6:var(--palette-data-viz-categorical-6);
+--color-data-viz-categorical-7:var(--palette-data-viz-categorical-7);
+--color-data-viz-categorical-8:var(--palette-data-viz-categorical-8);
+--color-data-viz-categorical-9:var(--palette-data-viz-categorical-9);
+--color-data-viz-categorical-10:var(--palette-data-viz-categorical-10);
+--color-data-viz-categorical-11:var(--palette-data-viz-categorical-11);
+--color-data-viz-categorical-12:var(--palette-data-viz-categorical-12);
+--color-data-viz-other:var(--palette-core-450); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 2.67 -> 3.22 (Dec 3 draft: core-500) */
+--color-data-viz-sequential-1:var(--color-data-viz-sequential-violet-1);
+--color-data-viz-sequential-2:var(--color-data-viz-sequential-violet-2);
+--color-data-viz-sequential-3:var(--color-data-viz-sequential-violet-3);
+--color-data-viz-sequential-4:var(--color-data-viz-sequential-violet-4);
+--color-data-viz-sequential-5:var(--color-data-viz-sequential-violet-5);
+--color-data-viz-sequential-6:var(--color-data-viz-sequential-violet-6);
+--color-data-viz-sequential-7:var(--color-data-viz-sequential-violet-7);
+--color-data-viz-sequential-8:var(--color-data-viz-sequential-violet-8);
+--color-data-viz-sequential-9:var(--color-data-viz-sequential-violet-9);
+--color-data-viz-sequential-violet-1:var(--palette-data-viz-violet-9);
+--color-data-viz-sequential-violet-2:var(--palette-data-viz-violet-8);
+--color-data-viz-sequential-violet-3:var(--palette-data-viz-violet-7);
+--color-data-viz-sequential-violet-4:var(--palette-data-viz-violet-6);
+--color-data-viz-sequential-violet-5:var(--palette-data-viz-violet-5);
+--color-data-viz-sequential-violet-6:var(--palette-data-viz-violet-4);
+--color-data-viz-sequential-violet-7:var(--palette-data-viz-violet-3);
+--color-data-viz-sequential-violet-8:var(--palette-data-viz-violet-2);
+--color-data-viz-sequential-violet-9:var(--palette-data-viz-violet-1);
+--color-data-viz-sequential-indigo-1:var(--palette-data-viz-indigo-9);
+--color-data-viz-sequential-indigo-2:var(--palette-data-viz-indigo-8);
+--color-data-viz-sequential-indigo-3:var(--palette-data-viz-indigo-7);
+--color-data-viz-sequential-indigo-4:var(--palette-data-viz-indigo-6);
+--color-data-viz-sequential-indigo-5:var(--palette-data-viz-indigo-5);
+--color-data-viz-sequential-indigo-6:var(--palette-data-viz-indigo-4);
+--color-data-viz-sequential-indigo-7:var(--palette-data-viz-indigo-3);
+--color-data-viz-sequential-indigo-8:var(--palette-data-viz-indigo-2);
+--color-data-viz-sequential-indigo-9:var(--palette-data-viz-indigo-1);
+--color-data-viz-sequential-azure-1:var(--palette-data-viz-azure-9);
+--color-data-viz-sequential-azure-2:var(--palette-data-viz-azure-8);
+--color-data-viz-sequential-azure-3:var(--palette-data-viz-azure-7);
+--color-data-viz-sequential-azure-4:var(--palette-data-viz-azure-6);
+--color-data-viz-sequential-azure-5:var(--palette-data-viz-azure-5);
+--color-data-viz-sequential-azure-6:var(--palette-data-viz-azure-4);
+--color-data-viz-sequential-azure-7:var(--palette-data-viz-azure-3);
+--color-data-viz-sequential-azure-8:var(--palette-data-viz-azure-2);
+--color-data-viz-sequential-azure-9:var(--palette-data-viz-azure-1);
+--color-data-viz-sequential-teal-1:var(--palette-data-viz-teal-9);
+--color-data-viz-sequential-teal-2:var(--palette-data-viz-teal-8);
+--color-data-viz-sequential-teal-3:var(--palette-data-viz-teal-7);
+--color-data-viz-sequential-teal-4:var(--palette-data-viz-teal-6);
+--color-data-viz-sequential-teal-5:var(--palette-data-viz-teal-5);
+--color-data-viz-sequential-teal-6:var(--palette-data-viz-teal-4);
+--color-data-viz-sequential-teal-7:var(--palette-data-viz-teal-3);
+--color-data-viz-sequential-teal-8:var(--palette-data-viz-teal-2);
+--color-data-viz-sequential-teal-9:var(--palette-data-viz-teal-1);
+--color-data-viz-sequential-terracotta-1:var(--palette-data-viz-terracotta-9);
+--color-data-viz-sequential-terracotta-2:var(--palette-data-viz-terracotta-8);
+--color-data-viz-sequential-terracotta-3:var(--palette-data-viz-terracotta-7);
+--color-data-viz-sequential-terracotta-4:var(--palette-data-viz-terracotta-6);
+--color-data-viz-sequential-terracotta-5:var(--palette-data-viz-terracotta-5);
+--color-data-viz-sequential-terracotta-6:var(--palette-data-viz-terracotta-4);
+--color-data-viz-sequential-terracotta-7:var(--palette-data-viz-terracotta-3);
+--color-data-viz-sequential-terracotta-8:var(--palette-data-viz-terracotta-2);
+--color-data-viz-sequential-terracotta-9:var(--palette-data-viz-terracotta-1);
+--color-data-viz-sequential-rose-1:var(--palette-data-viz-rose-9);
+--color-data-viz-sequential-rose-2:var(--palette-data-viz-rose-8);
+--color-data-viz-sequential-rose-3:var(--palette-data-viz-rose-7);
+--color-data-viz-sequential-rose-4:var(--palette-data-viz-rose-6);
+--color-data-viz-sequential-rose-5:var(--palette-data-viz-rose-5);
+--color-data-viz-sequential-rose-6:var(--palette-data-viz-rose-4);
+--color-data-viz-sequential-rose-7:var(--palette-data-viz-rose-3);
+--color-data-viz-sequential-rose-8:var(--palette-data-viz-rose-2);
+--color-data-viz-sequential-rose-9:var(--palette-data-viz-rose-1);
+--color-data-viz-sequential-red-1:var(--palette-data-viz-red-9);
+--color-data-viz-sequential-red-2:var(--palette-data-viz-red-8);
+--color-data-viz-sequential-red-3:var(--palette-data-viz-red-7);
+--color-data-viz-sequential-red-4:var(--palette-data-viz-red-6);
+--color-data-viz-sequential-red-5:var(--palette-data-viz-red-5);
+--color-data-viz-sequential-red-6:var(--palette-data-viz-red-4);
+--color-data-viz-sequential-red-7:var(--palette-data-viz-red-3);
+--color-data-viz-sequential-red-8:var(--palette-data-viz-red-2);
+--color-data-viz-sequential-red-9:var(--palette-data-viz-red-1);
+--color-data-viz-sequential-green-1:var(--palette-data-viz-green-9);
+--color-data-viz-sequential-green-2:var(--palette-data-viz-green-8);
+--color-data-viz-sequential-green-3:var(--palette-data-viz-green-7);
+--color-data-viz-sequential-green-4:var(--palette-data-viz-green-6);
+--color-data-viz-sequential-green-5:var(--palette-data-viz-green-5);
+--color-data-viz-sequential-green-6:var(--palette-data-viz-green-4);
+--color-data-viz-sequential-green-7:var(--palette-data-viz-green-3);
+--color-data-viz-sequential-green-8:var(--palette-data-viz-green-2);
+--color-data-viz-sequential-green-9:var(--palette-data-viz-green-1);
+--color-data-viz-diverging-midpoint:var(--palette-core-750); /* reserved */
+--color-data-viz-neutral:var(--color-icon-softer);
+--color-data-viz-good:var(--color-icon-success);
+--color-data-viz-warning:var(--color-icon-warning);
+--color-data-viz-bad:var(--color-icon-danger);
+--color-data-viz-reference:var(--palette-core-60);
+--color-data-viz-target:var(--palette-core-200);
+--color-data-viz-band:var(--palette-black-alpha-16);
+--color-data-viz-baseline:var(--palette-core-750); /* the base edge step */
+--color-data-viz-actual-zone:var(--palette-black-alpha-3);
+--color-data-viz-dim-filter:brightness(1.6) saturate(0.5); /* PROPOSAL: lightens toward the white card (Dark darkens). Bars and pin dots dim with color-mix toward --color-background-accent-black-strong: a kit fix */
+/* Collaboration users (cursors and initials keep their colours; all pass 3:1 on the page, see MEASURE.md) */
+--color-collaboration-user-1:var(--palette-collaboration-light-user-1); /* Figma Light: @expressive/coral-orange/500 (collaboration light family) (Dec 3 draft: collaboration-user-1) */
+--color-collaboration-user-2:var(--palette-collaboration-light-user-2); /* Figma Light: @neutral/steel-blue/700 (collaboration light family) (Dec 3 draft: collaboration-user-2) */
+--color-collaboration-user-3:var(--palette-collaboration-light-user-3); /* Figma Light: @system/success/600 (collaboration light family) (Dec 3 draft: collaboration-user-3) */
+--color-collaboration-user-4:var(--palette-collaboration-light-user-4); /* Figma Light: @system/info/200 (collaboration light family) (Dec 3 draft: collaboration-user-4) */
+--color-collaboration-user-5:var(--palette-collaboration-light-user-5); /* Figma Light: @expressive/fuchsia/500 (collaboration light family) (Dec 3 draft: collaboration-user-5) */
+--color-collaboration-user-6:var(--palette-collaboration-light-user-6); /* Figma Light: @expressive/lime/500 (collaboration light family) (Dec 3 draft: collaboration-user-6) */
+--color-collaboration-user-7:var(--palette-collaboration-light-user-7); /* Figma Light: @expressive/coral-orange/300 (collaboration light family) (Dec 3 draft: collaboration-user-7) */
+--color-collaboration-user-8:var(--palette-collaboration-light-user-8); /* Figma Light: @expressive/violet/500 (collaboration light family) (Dec 3 draft: collaboration-user-8) */
+--color-collaboration-user-9:var(--palette-collaboration-light-user-9); /* Figma Light: @system/danger/900 (collaboration light family) (Dec 3 draft: collaboration-user-9) */
+--color-collaboration-user-10:var(--palette-collaboration-light-user-10); /* Figma Light: @expressive/electric-blue/500 (collaboration light family) (Dec 3 draft: collaboration-user-10) */
+--color-collaboration-user-11:var(--palette-collaboration-light-user-11); /* Figma Light: @expressive/violet/200 (collaboration light family) (Dec 3 draft: collaboration-user-11) */
+--color-collaboration-user-12:var(--palette-collaboration-light-user-12); /* Figma Light: @system/danger/500 (collaboration light family) (Dec 3 draft: collaboration-user-12) */
+--color-collaboration-user-13:var(--palette-collaboration-light-user-13); /* Figma Light: @system/warning/500 (collaboration light family) (Dec 3 draft: collaboration-user-13) */
+--color-collaboration-user-14:var(--palette-collaboration-light-user-14); /* Figma Light: @expressive/violet/300 (collaboration light family) (Dec 3 draft: collaboration-user-14) */
+--color-collaboration-user-15:var(--palette-collaboration-light-user-15); /* Figma Light: @expressive/fuchsia/200 (collaboration light family) (Dec 3 draft: collaboration-user-15) */
+--color-collaboration-user-16:var(--palette-core-0);
+/* Composite tokens that read colour roles: restated verbatim so a scoped container re-resolves them (values unchanged) */
+--focus-ring:0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer);
+--focus-ring-inset:inset 0 0 0 var(--border-width-200) var(--color-focus-outer);
+--focus-ring-offset:0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer);
+--focus-ring-offset-s:0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-200) + var(--border-width-400)) var(--color-focus-outer);
+--drop-shadow-floating:0 4px 8px 0 var(--color-shadow-floating);
+--elevation-1:0 4px 8px 0 var(--color-shadow-elevation-1);
+--elevation-2:0 8px 12px -1px var(--color-shadow-elevation-2);
+--elevation-3:0 12px 16px -2px var(--color-shadow-elevation-3);
+--elevation-floating:0 0 0 var(--border-width-default) var(--color-border-floating),var(--elevation-floating-shadow);
+--elevation-modal:0 0 0 var(--border-width-default) var(--color-border-soft),var(--elevation-modal-shadow);
+--elevation-floating-filter:drop-shadow(0 8px 12px var(--color-shadow-elevation-2));
+--shadow-map-highlight-resolved:inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved);
+--shadow-map-highlight-critical:inset 0 0 12px 7px var(--color-shadow-map-highlight-critical);
+--shadow-map-highlight-moderate:inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate);
+--shadow-map-highlight-cooper:inset 0 0 12px 7px var(--color-shadow-map-highlight-cooper);
+--shadow-map-highlight-evaluated:inset 0 0 12px 7px var(--color-shadow-map-highlight-evaluated);
+--shadow-map-highlight-grey:inset 0 0 12px 7px var(--color-shadow-map-highlight-grey);
+--shadow-pin:0 0 10px 0 var(--color-shadow-pin);
+--shadow-pin-filter:drop-shadow(0 0 10px var(--color-shadow-pin));
+--shadow-pin-xs:0 0 5px 0 var(--color-shadow-pin);
+--shadow-pin-glow:0 0 10px var(--color-shadow-soft),0 0 4px var(--color-shadow-soft);
+--shadow-pin-glow-selected:0 0 10px var(--color-shadow-soft);
+--shadow-pin-label:0 0 4px var(--color-shadow-label);
+--shadow-map-pin-filter:drop-shadow(0 0 3.6px var(--color-shadow-floating));
+--shadow-map-pin-opened-filter:drop-shadow(0 0 5px var(--color-shadow-floating));
+--shadow-cursor:0 1px 4px var(--color-shadow-cursor);
+--shadow-risk:0 4px 24px var(--color-shadow-softer);
+--shadow-cooper-fab:0 0 3.55px 0 var(--color-cooper-fab-shadow);
+--shadow-cooper-fab-filter:drop-shadow(0 0 1.8px var(--color-cooper-fab-shadow));
+--elevation-floating-shadow:var(--elevation-2);--elevation-modal-shadow:var(--elevation-3);
+}
+/* Map glass in Light (mirror of layout.css): a light base map matches the theme (map glass, white 40); dark maps and imagery are mismatched (overlay, white 90). */
+[data-theme="light"][data-base-map="light"],[data-theme="light"] [data-base-map="light"]{--map-glass:var(--color-surface-map-glass)}
+[data-theme="light"][data-base-map="dark"],[data-theme="light"] [data-base-map="dark"]{--map-glass:var(--color-surface-overlay)}
+/* Reduced transparency: the solid twins (the kit's :root block would lose to the Light block above) */
+@media (prefers-reduced-transparency: reduce){
+  [data-theme="light"]{--color-surface-elevation-1:var(--color-surface-elevation-1-solid);--color-surface-elevation-2:var(--color-surface-elevation-2-solid);
+    --color-surface-map-glass:var(--color-surface-primary);--color-surface-overlay:var(--color-surface-primary)}
+}
+
+/* ---------- Light component rules (owner Dec 4). Roles only. ---------- */
+/* Page: lavender 100 (--color-surface-page). The Figma page gradient (owner Dec 4) needs colours that are not palette steps; it waits for the owner's OK. */
+/* Chrome C1: nav bar, page header, side nav and footer bar sit on the page background (no fill of their own; the page header keeps its line and blur) */
+[data-theme="light"] :is(.ifs-navbar,.ifs-sidenav,.ifs-bottom-sheet),[data-theme="light"] .ifs-page-header::before{background:transparent}
+/* Panels: a push panel sits on the page level (page background + its edge line, like the chrome and Dark); an overlay panel floats: white 85%
+   glass (--color-surface-elevation-2), blur and the floating shadow, mirroring Dark's black 85% floating drawer. Reduced transparency swaps
+   elevation-2 for its solid twin (block above). On a base map the Drawer takes the map glass instead (3-C3, owner Dec 8; foundations/layout.css). */
+[data-theme="light"] .ifs-app-shell__panel .ifs-panel{background:transparent}
+[data-theme="light"] :is(.ifs-app-shell--panel-over,.ifs-app-shell--panel-rail) .ifs-app-shell__panel .ifs-panel,
+[data-theme="light"] .ifs-activity-panel--overlay .ifs-panel,
+[data-theme="light"] .ifs-drawer{background:var(--color-surface-elevation-2);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
+/* Cooper button at rest (1-B2 D, owner Dec 7): the Light glow keeps its colour and rests further toward the end, 110% across (was 99%), so the
+   copper starts later as in Dark; RTL mirrors it (button.css). A position, not a colour, so a component rule rather than a role. */
+[data-theme="light"] .ifs-button--cooper{--cg-rest-x:110%}

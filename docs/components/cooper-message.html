@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CooperMessage – Components – Catalyst Design System</title>
+<meta name="description" content="CooperMessage: An answer from Cooper, with its steps, content and follow-ups.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="cooper-message" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">10 · Cooper (AI)</a></div>
+    <h1>CooperMessage</h1>
+    <p class="d-lead">An answer from Cooper, with its steps, content and follow-ups.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>In the kit as <code>IFS.CooperMessage</code></span><a href="#rules">2 rules</a></div>
+    <div id="review-slot" data-component="CooperMessage"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="patterns-cooper.jsx" data-index="9" data-preview="1" role="region" aria-label="CooperMessage preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>CooperMessage</h3></div>
+      <div class="d-stage" data-gallery="patterns-cooper.jsx" data-index="9" data-name="CooperMessage" role="region" aria-label="CooperMessage examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    
+    <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules below.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-59">Rule 8.59</a> Sources</li><li><a href="../kit/guide/rules.html#r-8-64">Rule 8.64</a> Ask, don't guess</li></ul>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><p class="d-soft">The rules that name it are under Content here and in the Accessibility tab.</p></section>
+
+  
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>CooperMessage</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'CooperMessage', figma: 'Cooper Message content — anatomy &amp; states [patterns] (67:134213)', render: () =&gt; &lt;IFS.Inline gap=&quot;600&quot; align=&quot;start&quot; wrap style={stage}&gt;
+  &lt;Cap title=&quot;Analysing (Step n of total)&quot; w={426}&gt;&lt;CooperProgress step={step.n} total={step.total} label={step.label} /&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Streaming&quot; w={426}&gt;&lt;CooperMessage status=&quot;streaming&quot; text={answerText} streamed={120} /&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Stopped while analysing → Try again&quot; w={426}&gt;&lt;CooperMessage status=&quot;stopped&quot; step={step} onRetry={() =&gt; {}} /&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Stopped while streaming → Regenerate&quot; w={426}&gt;&lt;CooperMessage status=&quot;stopped&quot; text={answerText} streamed={120} onRegenerate={() =&gt; {}} /&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Didn’t reply (error)&quot; w={426}&gt;&lt;CooperMessage status=&quot;error&quot; onRetry={() =&gt; {}} /&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Network error&quot; w={426}&gt;&lt;CooperMessage status=&quot;offline&quot; onRetry={() =&gt; {}} /&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Answered — full anatomy&quot; w={426}&gt;&lt;CooperMessage {...answer} sources={[{ label: 'Q1 2026 Strategy Framework: coverage report' }]} /&gt;&lt;/Cap&gt;
+  &lt;Cap title=&quot;Answer with clarifying options (follow-ups hidden)&quot; w={426}&gt;&lt;CooperMessage status=&quot;answered&quot; text=&quot;I need a little more context. Which would you like to start with?&quot; followUps={followUps}
+    options={{ title: 'Let’s build your priorities together', intro: 'I’ll suggest a few options that are common for enterprises like yours. Select one or type another in your message:', items: ['Grow recurring revenue', 'Improve operating margin', 'Deepen customer retention'] }} /&gt;&lt;/Cap&gt;
+&lt;/IFS.Inline&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>answered</code></td><td>analyzing|streaming|answered|stopped|error|offline, step {n,total,label} (analyzing / stopped while analysing)</td></tr><tr><td><code>step</code></td><td><span class="d-softer">—</span></td><td>{n,total,label} (analyzing / stopped while analysing)</td></tr><tr><td><code>reasoning</code></td><td><code>[]</code></td><td>(strings), reasoningOpen / defaultReasoningOpen</td></tr><tr><td><code>reasoningOpen</code></td><td><span class="d-softer">—</span></td><td>/ defaultReasoningOpen</td></tr><tr><td><code>defaultReasoningOpen</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onReasoningOpenChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>text</code></td><td><span class="d-softer">—</span></td><td>(answer text)</td></tr><tr><td><code>streamed</code></td><td><span class="d-softer">—</span></td><td>(chars shown while streaming), scenarios { title, aside, cards:[ChatCard props], actions:[{label,onClick}] }, metrics [{category,value}], insight { title, text }, sources [{label}] (Supporting evidence)</td></tr><tr><td><code>scenarios</code></td><td><span class="d-softer">—</span></td><td>{ title, aside, cards:[ChatCard props], actions:[{label,onClick}] }, metrics [{category,value}], insight { title, text }, sources [{label}] (Supporting evidence)</td></tr><tr><td><code>metrics</code></td><td><span class="d-softer">—</span></td><td>[{category,value}], insight { title, text }, sources [{label}] (Supporting evidence)</td></tr><tr><td><code>insight</code></td><td><span class="d-softer">—</span></td><td>{ title, text }, sources [{label}] (Supporting evidence)</td></tr><tr><td><code>sources</code></td><td><span class="d-softer">—</span></td><td>[{label}] (Supporting evidence)</td></tr><tr><td><code>followUps</code></td><td><code>[]</code></td><td>(strings) + onFollowUp(text), options { title, intro, items } + onOption(text)</td></tr><tr><td><code>onFollowUp</code></td><td><span class="d-softer">—</span></td><td>(text), options { title, intro, items } + onOption(text)</td></tr><tr><td><code>options</code></td><td><span class="d-softer">—</span></td><td>{ title, intro, items } + onOption(text)</td></tr><tr><td><code>onOption</code></td><td><span class="d-softer">—</span></td><td>(text)</td></tr><tr><td><code>onRetry</code></td><td><span class="d-softer">—</span></td><td>(error/offline/stopped-before-answer: &quot;Try again&quot;)</td></tr><tr><td><code>onRegenerate</code></td><td><span class="d-softer">—</span></td><td>(stopped mid-stream)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>(extra content).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CooperMessage</code></summary><div class="d-kitnotes"><p>Cooper message (answer bubble). Anatomy (Figma dev note, 67:134213), top to bottom — a block with no content is hidden with its header:</p><p>1 &quot;Analyzed your request&quot; (collapsible reasoning, collapsed by default once the answer is complete),</p><p>2 content (text, cards, metrics, actions, supporting evidence), 3 follow-ups (hidden while clarifying options show),</p><p>4 clarifying options (selecting one sends it as the user's reply).</p><p>Props: status analyzing|streaming|answered|stopped|error|offline, step {n,total,label} (analyzing / stopped while analysing),</p><p>reasoning (strings), reasoningOpen / defaultReasoningOpen, text (answer text), streamed (chars shown while streaming),</p><p>scenarios { title, aside, cards:[ChatCard props], actions:[{label,onClick}] }, metrics [{category,value}], insight { title, text },</p><p>sources [{label}] (Supporting evidence), followUps (strings) + onFollowUp(text), options { title, intro, items } + onOption(text),</p><p>onRetry (error/offline/stopped-before-answer: &quot;Try again&quot;), onRegenerate (stopped mid-stream), children (extra content).</p><pre class="d-code"><code>function CooperMessage({ status = 'answered', step, reasoning = [], reasoningOpen, defaultReasoningOpen = false, onReasoningOpenChange, text, streamed, scenarios, metrics, insight, sources, followUps = [], onFollowUp, options, onOption, onRetry, onRegenerate, children, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="CooperMessage"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

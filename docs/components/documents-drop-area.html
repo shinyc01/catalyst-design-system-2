@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocumentsDropArea – Components – Catalyst Design System</title>
+<meta name="description" content="DocumentsDropArea: Lets people drop files anywhere on the page to upload them.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612090059">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612090059">
+<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+</head>
+<body data-root="../" data-page="documents-drop-area" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">12 · Workflow patterns</a></div>
+    <h1>DocumentsDropArea</h1>
+    <p class="d-lead">Lets people drop files anywhere on the page to upload them.</p>
+    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>In the kit as <code>IFS.DocumentsDropArea</code></span></div>
+    <div id="review-slot" data-component="DocumentsDropArea"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="preview">
+    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
+    <div class="d-stage d-stage--preview" data-gallery="patterns-documents.jsx" data-index="7" data-preview="1" role="region" aria-label="DocumentsDropArea preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="examples">
+    <h2 id="examples">Examples</h2>
+    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
+    
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>DocumentsPopover</h3><span class="d-softer">Shown inside the DocumentsPopover example</span></div>
+      <div class="d-stage" data-gallery="patterns-documents.jsx" data-index="7" data-name="DocumentsPopover" role="region" aria-label="DocumentsPopover examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+
+  <section class="d-section" aria-labelledby="usage">
+    <h2 id="usage">Guidelines</h2>
+    
+    
+    
+    
+    <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules below.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Content</h2>
+    
+    
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+
+  
+
+  
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>DocumentsPopover</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'DocumentsPopover', figma: 'popover-organism with file-card rows [patterns] (168:426540)', render: () =&gt; (
+  &lt;IFS.Inline gap=&quot;600&quot; align=&quot;start&quot; wrap&gt;
+    {[[1, '1 document'], [7, '7 — height adapts'], [8, '8 — max 360 + scroll'], [10, '10 — search appears']].map(([n, l]) =&gt; (
+      &lt;IFS.Stack gap=&quot;200&quot; key={n}&gt;&lt;span className=&quot;g-label t-body-m-regular&quot; style={{ width: 'auto' }}&gt;{l}&lt;/span&gt;
+        &lt;DocumentsPopover documents={SAMPLE.slice(0, n)} onOpen={noop} onClose={noop} /&gt;&lt;/IFS.Stack&gt;
+    ))}
+    &lt;IFS.Stack gap=&quot;200&quot;&gt;&lt;span className=&quot;g-label t-body-m-regular&quot; style={{ width: 'auto' }}&gt;no results&lt;/span&gt;
+      &lt;DocumentsPopover documents={SAMPLE} defaultQuery=&quot;Strategy&quot; onClose={noop} /&gt;&lt;/IFS.Stack&gt;
+    &lt;IFS.Stack gap=&quot;200&quot;&gt;&lt;span className=&quot;g-label t-body-m-regular&quot; style={{ width: 'auto' }}&gt;long names (middle truncation)&lt;/span&gt;
+      &lt;DocumentsPopover documents={LONG} onOpen={noop} onClose={noop} /&gt;&lt;/IFS.Stack&gt;
+  &lt;/IFS.Inline&gt;
+) });
+
+/* ---------------- pattern screens ---------------- */
+const shell = { position: 'relative', width: 1440, height: 900, display: 'grid', gridTemplateRows: '48px auto 1fr 40px', overflow: 'hidden',
+  background: 'var(--color-surface-canvas)', border: '1px solid var(--color-border-soft)', boxSizing: 'content-box' };
+const evidenceBtn = &lt;IFS.EvidenceButton label=&quot;Evidence&quot; /&gt;;
+
+// Investment overview content (the record the documents belong to). Map card uses the new pins.
+function AffectedAssets() {
+  const S = 0.47; // the Figma map draws its pins at ~47%
+  // MapPinDot scale={S} keeps each pin's hit area 24 px on screen inside the scaled thumbnail (audit run 2 M3, final H9)
+  const at = (x, y, node, k) =&gt; &lt;div key={k} style={{ position: 'absolute', left: x, top: y, transform: `scale(${S})`, transformOrigin: '0 0' }}&gt;{node}&lt;/div&gt;;
+  const route = '88,128 136,159 187,173 232,190 252,191 308,190 360,189 319,118';
+  return (
+    &lt;div style={{ position: 'relative', width: '100%', height: 236, overflow: 'hidden', borderRadius: 'var(--radius-control)', background: 'var(--color-surface-secondary)' }}&gt;
+      &lt;svg width=&quot;646&quot; height=&quot;236&quot; style={{ position: 'absolute', inset: 0 }} aria-hidden=&quot;true&quot;&gt;
+        &lt;path d=&quot;M20 -16 L84 78 L87 145&quot; fill=&quot;none&quot; stroke=&quot;var(--color-border-strong)&quot; strokeWidth=&quot;.5&quot; strokeDasharray=&quot;2.6 1.7&quot; /&gt;
+        &lt;polyline points={route} fill=&quot;none&quot; stroke=&quot;var(--color-icon-danger)&quot; strokeOpacity=&quot;.35&quot; strokeWidth=&quot;3.7&quot; /&gt;
+        &lt;polyline points={route} fill=&quot;none&quot; stroke=&quot;var(--color-icon-danger)&quot; strokeWidth=&quot;.5&quot; strokeDasharray=&quot;2.6 1.7&quot; /&gt;
+      &lt;/svg&gt;
+      {[[-3, -22], [80, -21], [230, -13], [83, 74]].map(([x, y], i) =&gt; at(x, y, &lt;MapPinDot size=&quot;xs&quot; state=&quot;out-of-hover&quot; label=&quot;Fault&quot; scale={S}
+        {...(y &lt; 0 ? { tabIndex: -1, 'aria-hidden': true } : {})} /* cut off by the frame: out of the Tab order, so focus never lands under the card header (audit round 4 M6) */ /&gt;, `o${i}`))}
+      {[[135, 157], [186, 171], [252, 189], [306, 188], [358, 187]].map(([x, y], i) =&gt; at(x, y, &lt;MapPinDot size=&quot;xs&quot; label=&quot;Fault&quot; scale={S} /&gt;, `d${i}`))}
+      {at(230, 188, &lt;MapPinDot size=&quot;xs&quot; state=&quot;selected&quot; label=&quot;Fault&quot; scale={S} /&gt;, 'sel')}
+      {at(314, 116, &lt;MapPinDot size=&quot;s&quot; label=&quot;Fault&quot; scale={S} /&gt;, 's1')}{at(84, 142, &lt;MapPinDot size=&quot;s&quot; label=&quot;Fault&quot; scale={S} /&gt;, 's2')}
+      {[[155, 159, 169], [275, 187, 180], [336, 143, -63]].map(([x, y, r], i) =&gt; at(x, y, &lt;MapPinFlow type=&quot;error&quot; rotate={r} /&gt;, `f${i}`))}
+      {[[129, 145, 6], [354, 175, 1], [299, 179, 2], [246, 178, 3], [180, 161, 5]].map(([x, y, n]) =&gt; at(x, y, &lt;MapPinPole pin={false} number={n} /&gt;, `p${n}`))}
+      {at(224, 174, &lt;MapPinPole pin={false} number={4} defaultSelected /&gt;, 'p4')}
+      {at(306, 85, &lt;MapPinPole number=&quot;Demeter SS&quot; pinIcon=&quot;asset type-substation&quot; /&gt;, 'dem')}
+      {at(74, 110, &lt;MapPinPole number=&quot;Recloser R-1&quot; pinIcon=&quot;asset type-switcher&quot; /&gt;, 'rec')}
+      {at(62, 8, &lt;MapPinPole symbol=&quot;defect&quot; number=&quot;Ridgeview Village&quot; defect={{ type: 'cyclone', state: 'confirmed' }} /&gt;, 'rv')}
+      &lt;div style={{ position: 'absolute', left: 326, top: 184, transform: `scale(${S})`, transformOrigin: '0 0' }}&gt;&lt;IFS.Badge color=&quot;red&quot; size=&quot;s&quot;&gt;88%&lt;/IFS.Badge&gt;&lt;/div&gt;
+      &lt;div style={{ position: 'absolute', right: 8, top: 8 }}&gt;&lt;IFS.IconButton type=&quot;tertiary&quot; size=&quot;s&quot; icon=&quot;map&quot; label=&quot;Open map&quot; /&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+function YearlyForecast() {
+  const data = [['FY25', 0.42], ['FY26', 1.7], ['FY27', 1.45], ['FY28', 2.25], ['FY29', 1.5]];
+  const [sel, setSel] = React.useState(null);
+  return (
+    &lt;div style={{ width: '100%', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: '48px 1fr', gridTemplateRows: '200px 20px', gap: 'var(--space-100) 0', padding: 'var(--space-200) var(--space-250) 0' }}&gt;
+      &lt;div className=&quot;t-body-m-regular&quot; style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', color: 'var(--color-text-soft)' }}&gt;
+        {['$2.5M', '$2M', '$1.5M', '$1M', '$0.5M', '$0'].map(t =&gt; &lt;span key={t}&gt;{t}&lt;/span&gt;)}&lt;/div&gt;
+      &lt;div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}&gt;
+        {data.map(([l, v], i) =&gt; &lt;VerticalBarChartItem key={l} label={`${l}: $${v}M`} value={v} max={2.5} width={113} height={200}
+          active={sel === i} onActiveChange={a =&gt; setSel(a ? i : null)} segments={[{ value: 1, fill: 'var(--color-data-viz-categorical-7)' }]} /&gt;)}
+      &lt;/div&gt;
+      &lt;span /&gt;
+      &lt;div className=&quot;t-body-m-regular&quot; style={{ display: 'flex', justifyContent: 'space-around', color: 'var(--color-text-soft)' }}&gt;{data.map(([l]) =&gt; &lt;span key={l}&gt;{l}&lt;/span&gt;)}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+function InvestmentValue() {
+  const rows = [['Electrical Distribution Reliability', -0.36], ['Electrical Delivery Capacity', -0.1], ['Compliance Risk', 0.05], ['Financial benefits: opex', 0.11], ['Project Execution Risk', 0.36], ['Total Investment Cost', 0.21]];
+  return (
+    &lt;div style={{ width: '100%', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: '180px 1fr', rowGap: 'var(--space-250)', padding: 'var(--space-400) var(--space-250) var(--space-200)', alignItems: 'center' }}&gt;
+      {rows.map(([l, v], i) =&gt; &lt;React.Fragment key={l}&gt;
+        &lt;span className=&quot;t-body-m-regular&quot; style={{ color: i === rows.length - 1 ? 'var(--color-text)' : 'var(--color-text-soft)' }}&gt;{l}&lt;/span&gt;
+        &lt;div style={{ position: 'relative', height: 16, borderLeft: '1px solid var(--color-border-soft)', borderRight: '1px solid var(--color-border-soft)' }}&gt;
+          &lt;span style={{ position: 'absolute', left: '50%', top: -6, bottom: -6, borderLeft: '1px dashed var(--color-text)' }} /&gt;
+          &lt;BarChartItem color={v &lt; 0 ? 1 : 3} number={false} style={{ position: 'absolute', height: 16, top: 0, width: `${Math.abs(v) * 100}%`, left: v &lt; 0 ? `${50 + v * 100}%` : '50%' }} /&gt;
+        &lt;/div&gt;
+      &lt;/React.Fragment&gt;)}
+    &lt;/div&gt;
+  );
+}
+function InvestmentDetails() {
+  const kv = [['Name', 'Southern Feeder Replacement — Circuit 14B'], ['Code', 'INV-2026-0418'], ['Type', 'Capital Replacement'], ['Planning portfolio', 'FY26–27 Distribution Capital · Northern Region']];
+  return (
+    &lt;div className=&quot;t-body-l-regular&quot; style={{ width: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', padding: '0 var(--space-250) var(--space-250)' }}&gt;
+      {kv.map(([k, v]) =&gt; &lt;div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: 'var(--space-150) 0' }}&gt;&lt;span style={{ color: 'var(--color-text-soft)' }}&gt;{k}&lt;/span&gt;&lt;span&gt;{v}&lt;/span&gt;&lt;/div&gt;)}
+      &lt;div style={{ borderTop: '1px solid var(--color-border-soft)', marginTop: 'var(--space-150)', paddingTop: 'var(--space-300)' }}&gt;
+        &lt;div style={{ color: 'var(--color-text-soft)' }}&gt;Problem statement&lt;/div&gt;
+        &lt;div style={{ marginTop: 'var(--space-150)' }}&gt;7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising, flagged before failure, with an investment idea already drafted.&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+function InvestmentOverview() {
+  // Figma: content-card-organism with Top (header) + Bottom slots; the kit ContentCard always draws its title block, so DataVizCard
+  // (same surface, data-viz-header-molecule header) stands in. See guide/figma.json › patterns › Documents.
+  const card = (title, body) =&gt; &lt;IFS.DataVizCard title={title} header={{ draggable: false, slot: evidenceBtn }}&gt;{body}&lt;/IFS.DataVizCard&gt;;
+  return (
+    &lt;IFS.Stack gap=&quot;300&quot; style={{ padding: 'var(--space-300) var(--space-300) var(--space-600)' }}&gt;
+      &lt;div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}&gt;
+        &lt;div&gt;&lt;div className=&quot;t-heading-h1-medium&quot;&gt;Investment overview&lt;/div&gt;
+          &lt;div className=&quot;t-body-l-regular&quot; style={{ color: 'var(--color-text-soft)', marginTop: 'var(--space-200)' }}&gt;High-level investment summary, key metrics, and current progress&lt;/div&gt;&lt;/div&gt;
+        &lt;IFS.Button type=&quot;secondary&quot; iconLeft=&quot;chart&quot;&gt;Widgets&lt;/IFS.Button&gt;
+      &lt;/div&gt;
+      {(() =&gt; {
+        const cards = [{ title: 'Benefit-cost ratio', value: '2.5x', description: 'Benefit returned per $1 spent' }, { title: 'Estimated cost', value: '$4.2M', description: 'Expected delivery cost' },
+          { title: 'Investment value', value: '$23k', description: 'Total expected value' }, { title: 'Baseline risk', value: '$12.6M', description: 'Risk before intervention' }];
+        // stat-cards-row (IFS.StatCardsRow, built by the widget-builder pattern); falls back to a row of StatCards.
+        return IFS.StatCardsRow ? &lt;IFS.StatCardsRow cards={cards} /&gt;
+          : &lt;div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-300)' }}&gt;{cards.map(c =&gt; &lt;IFS.StatCard key={c.title} {...c} /&gt;)}&lt;/div&gt;;
+      })()}
+      &lt;div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-300)' }}&gt;
+        {card('Investment details', &lt;InvestmentDetails /&gt;)}
+        {card('Affected assets and area', &lt;AffectedAssets /&gt;)}
+        {card('Yearly forecast', &lt;YearlyForecast /&gt;)}
+        {card('Investment value', &lt;InvestmentValue /&gt;)}
+      &lt;/div&gt;
+    &lt;/IFS.Stack&gt;
+  );
+}
+
+// Demo controls (outside the screen): sample files to drag in, failure simulation, record stage.
+const FAKE = [
+  { name: 'Investment ideas.pdf', size: 820000 }, { name: 'Northgate Feeder Photos 2026.pdf', size: 3100000 }, { name: 'Substation Drone Survey Footage.mp4', size: 90000000 },
+  { name: 'Capital Portfolio Planning Deck.pptx', size: 2400000 }, { name: 'Asset Condition Field Data.xlsx', size: 610000 }, { name: 'Board Approval Memo South.pdf', size: 400000 },
+  { name: 'Quarterly Review.zip', size: 1200000 }, { name: 'Ridgeview LiDAR Scan.pdf', size: 61000000 },
+];
+function DemoBar({ c, extra }) {
+  const chip = (f) =&gt; (
+    &lt;span key={f.name} {...c.dragSource(f)} title=&quot;Drag onto the screen&quot; className=&quot;t-body-m-regular&quot;
+      style={{ padding: 'var(--space-100) var(--space-200)', borderRadius: 'var(--radius-control)', cursor: 'grab', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft)', color: 'var(--color-text-soft)' }}&gt;{f.name}&lt;/span&gt;
+  );
+  return (
+    &lt;IFS.Inline gap=&quot;200&quot; align=&quot;center&quot; wrap style={{ marginBottom: 'var(--space-300)', maxWidth: 1440 }}&gt;
+      &lt;span className=&quot;t-label-m-medium&quot; style={{ color: 'var(--color-text-softer)' }}&gt;Demo — drag a file onto the screen:&lt;/span&gt;
+      {FAKE.slice(0, 2).map(chip)}
+      &lt;span {...c.dragSource(FAKE.slice(1, 6))} className=&quot;t-body-m-regular&quot; style={{ padding: 'var(--space-100) var(--space-200)', borderRadius: 'var(--radius-control)', cursor: 'grab', boxShadow: 'inset 0 0 0 var(--border-width-default) var(--color-border-soft)', color: 'var(--color-text-soft)' }}&gt;5 files&lt;/span&gt;
+      &lt;span className=&quot;t-label-m-medium&quot; style={{ color: 'var(--color-text-softer)', marginLeft: 'var(--space-200)' }}&gt;or add:&lt;/span&gt;
+      &lt;IFS.Button size=&quot;s&quot; type=&quot;tertiary&quot; onClick={() =&gt; c.addFiles([FAKE[0]])}&gt;Valid file&lt;/IFS.Button&gt;
+      &lt;IFS.Button size=&quot;s&quot; type=&quot;tertiary&quot; onClick={() =&gt; c.addFiles([FAKE[6]])}&gt;Unsupported (.zip)&lt;/IFS.Button&gt;
+      &lt;IFS.Button size=&quot;s&quot; type=&quot;tertiary&quot; onClick={() =&gt; c.addFiles([FAKE[7]])}&gt;Too large&lt;/IFS.Button&gt;
+      &lt;IFS.Button size=&quot;s&quot; type=&quot;tertiary&quot; onClick={() =&gt; c.addFiles(FAKE.slice(1, 8))}&gt;7 files, 3 rejected&lt;/IFS.Button&gt;
+      &lt;IFS.Checkbox checked={c.failNext} onChange={v =&gt; c.setFailNext(typeof v === 'boolean' ? v : !c.failNext)}&gt;Next upload fails (network)&lt;/IFS.Checkbox&gt;
+      {extra}
+    &lt;/IFS.Inline&gt;
+  );
+}
+
+function InvestmentScreen({ initial, editable = true, required = false, label }) {
+  const c = IFS.useDocuments({ defaultDocuments: initial, editable, required });
+  return &lt;&gt;
+    &lt;DemoBar c={c} /&gt;
+    &lt;div style={shell} aria-label={label}&gt;
+      &lt;IFS.NavBar defaultValue=&quot;build&quot; hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /&gt;
+      &lt;div style={{ position: 'relative' }}&gt;
+        &lt;IFS.PageHeader title=&quot;Southern Feeder Replacement&quot; id=&quot;INV-2025-0842&quot; onBack={() =&gt; {}} backLabel=&quot;Back to Investments&quot; onTitleMenu={() =&gt; {}}
+          status={&lt;IFS.Indicator type=&quot;purple&quot; size=&quot;xs&quot;&gt;Refining&lt;/IFS.Indicator&gt;}
+          actions={&lt;&gt;
+            &lt;IFS.Inline as=&quot;span&quot; gap=&quot;100&quot;&gt;&lt;IFS.CollaboratorsButton accepted={3} invited={5} /&gt;&lt;IFS.CommentButton /&gt;&lt;/IFS.Inline&gt;
+            &lt;IFS.Inline as=&quot;span&quot; gap=&quot;200&quot;&gt;&lt;IFS.Button type=&quot;secondary&quot; size=&quot;s&quot;&gt;Dismiss&lt;/IFS.Button&gt;&lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Send for approval&lt;/IFS.Button&gt;&lt;/IFS.Inline&gt;
+          &lt;/&gt;} /&gt;
+        &lt;div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}&gt;
+          &lt;IFS.StageProgress steps={[{ label: 'Shape' }, { label: 'Review' }, { label: 'Refine' }, { label: 'Approve' }]} current={2} /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div style={{ display: 'grid', gridTemplateColumns: '48px 1fr 48px', minHeight: 0 }}&gt;
+        &lt;div style={{ display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)' }}&gt;&lt;IFS.ArrowButton label=&quot;Open navigation&quot; /&gt;&lt;/div&gt;
+        &lt;IFS.DocumentsDropArea controller={c} style={{ overflow: 'auto', minHeight: 0 }}&gt;&lt;InvestmentOverview /&gt;&lt;/IFS.DocumentsDropArea&gt;
+        &lt;div style={{ display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)' }}&gt;&lt;IFS.IconButton type=&quot;tertiary&quot; size=&quot;s&quot; icon=&quot;arrow-bar-left&quot; label=&quot;Open panel&quot; /&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;IFS.BottomSheet type=&quot;value&quot; style={{ position: 'relative' }} left={&lt;IFS.DocumentsContext controller={c} popoverOffset={48} /&gt;}
+        prompts={['Generate Annualized outcome risk by risk type chart', 'Compare to best practice']} /&gt;
+      &lt;IFS.DocumentsFeedback controller={c} /&gt;
+    &lt;/div&gt;
+  &lt;/&gt;;
+}
+
+// Active value framework (read-only list) — &quot;Map - Overview - Documents …&quot; frames.
+function FrameworkScreen({ initial, editable = false, required = false, draft = false, label }) {
+  const c = IFS.useDocuments({ defaultDocuments: initial, editable, required });
+  const nav = [{ id: 'active', label: 'Active framework' }, { type: 'section', label: 'Library', items: [
+    { id: 'sf', label: 'Strategy frameworks' }, { id: 'vf', label: 'Value frameworks' }, { id: 'vm', label: 'Value models' }] }, { id: 'hp', label: 'Human Performance' }];
+  const cols = draft ? ['Input', 'Enterprise goals'] : ['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output'];
+  const nodes = [['enterprise-goal', 'Enterprise goals', 5], ['value-framework', 'Value Framework v12'], ['strategic-objective', 'Strategic objectives', 5], ['value-model', 'Value models', 7], ['measure', 'Measures', 29]];
+  return &lt;&gt;
+    {editable &amp;&amp; &lt;DemoBar c={c} /&gt;}
+    &lt;div style={{ ...shell, gridTemplateRows: '48px 1fr' }} aria-label={label}&gt;
+      &lt;IFS.NavBar defaultValue=&quot;value&quot; hasNotifications user={{ initials: 'JP', name: 'J. Parker' }} /&gt;
+      &lt;div style={{ display: 'grid', gridTemplateColumns: draft ? '48px 1fr' : '240px 1fr', minHeight: 0 }}&gt;
+        {draft ? &lt;div style={{ display: 'flex', justifyContent: 'center', paddingTop: 'var(--space-400)', boxShadow: 'inset calc(-1 * var(--border-width-default)) 0 0 var(--color-border-soft)' }}&gt;&lt;IFS.ArrowButton label=&quot;Open navigation&quot; /&gt;&lt;/div&gt;
+          : &lt;IFS.SideNav title=&quot;Value&quot; items={nav} defaultValue=&quot;active&quot; /&gt;}
+        &lt;div style={{ display: 'grid', gridTemplateRows: 'auto auto 1fr 40px', minHeight: 0, minWidth: 0 }}&gt;
+          &lt;div style={{ position: 'relative' }}&gt;
+            &lt;IFS.PageHeader title={draft ? 'Q1 2027 Strategy Framework' : 'Q1 2026 Strategy Framework'} onBack={draft ? () =&gt; {} : undefined} backLabel=&quot;Back to Value frameworks&quot; onTitleMenu={() =&gt; {}}
+              status={&lt;IFS.Indicator type={draft ? 'gray' : 'green'} size=&quot;xs&quot;&gt;{draft ? 'Draft' : 'Active'}&lt;/IFS.Indicator&gt;}
+              views={&lt;IFS.SegmentedControl size=&quot;s&quot; defaultValue=&quot;map&quot; options={[{ value: 'grid', iconLeft: 'node-map' }, { value: 'map', iconLeft: 'map-view-2d' }, { value: 'flow', iconLeft: 'map-views' }]} /&gt;}
+              actions={draft ? &lt;IFS.Button type=&quot;secondary&quot; size=&quot;s&quot; disabled&gt;Shape&lt;/IFS.Button&gt; : &lt;IFS.CooperChip /&gt;} /&gt;
+            {draft &amp;&amp; &lt;div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: 344 }}&gt;
+              &lt;IFS.StageProgress steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} current={0} /&gt;&lt;/div&gt;}
+          &lt;/div&gt;
+          &lt;IFS.CanvasHeader columns={cols} /&gt;
+          &lt;IFS.DocumentsDropArea controller={c} style={{ minHeight: 0 }}&gt;
+            &lt;IFS.CanvasBackground style={{ position: 'absolute', inset: 0 }} overlay={&lt;div style={{ position: 'absolute', left: 14, bottom: 14 }}&gt;&lt;IFS.ValueMapButton type={draft ? 'input' : 'shape'} /&gt;&lt;/div&gt;}&gt;
+              {!draft &amp;&amp; nodes.map(([t, title, n], i) =&gt; &lt;div key={t} style={{ position: 'absolute', left: 52 + i * 240, top: 360 }}&gt;&lt;IFS.NodeCard type={t} title={title} counter={n} /&gt;&lt;/div&gt;)}
+            &lt;/IFS.CanvasBackground&gt;
+          &lt;/IFS.DocumentsDropArea&gt;
+          &lt;IFS.BottomSheet type=&quot;value&quot; style={{ position: 'relative' }} left={&lt;IFS.DocumentsContext controller={c} popoverOffset={54} /&gt;}
+            prompts={draft ? [] : ['Walk me through this framework', 'What hasn’t been updated in a while?']} /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;IFS.DocumentsFeedback controller={c} /&gt;
+    &lt;/div&gt;
+  &lt;/&gt;;
+}
+
+const withDates = list =&gt; list.map(d =&gt; ({ ...d }));</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>controller</code></td><td><span class="d-softer">—</span></td><td>, children, className, style.</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>, className, style.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.DocumentsDropArea</code></summary><div class="d-kitnotes"><p>Pattern: DocumentsDropArea — wraps the content region. While files are dragged over it (editable only) it shows the purple dashed</p><p>overlay (kit DropZone = move-and-drop-background / change-position-overlay) and, for in-app drags started with controller.dragSource(file),</p><p>node-card Type=Document ghosts at the cursor. Drop = upload. Read-only records ignore drops.</p><p>Props: controller, children, className, style.</p><pre class="d-code"><code>function DocumentsDropArea({ controller: c, children, className, style, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="DocumentsDropArea"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+    
+    
+    
+    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/components.js?v=202612090059"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612090059"></script>
+<script src="../assets/shell.js?v=202612090059"></script>
+<script src="../assets/gallery.js?v=202612090059"></script>
+<script src="../assets/curated.js?v=202612090059"></script>
+<script src="../assets/components.js?v=202612090059"></script>
+</body>
+</html>

@@ -5,18 +5,17 @@
   const $ = s => document.querySelector(s);
   const mount = (el, node) => ReactDOM.createRoot(el).render(node);
 
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Token values are generated from dist/tokens.json.`;
 
   /* 3 · The state ladder: rest · hover · pressed · selected · disabled. Each cell is the kit component in that state. */
   const none = () => h('span', { className: 'd-ix-ladder__none' }, '—');
   const LADDER = [
-    ['Ghost button', '0 → 15 → 5', s => h(IFS.Button, { type: 'ghost', iconLeft: 'chat-share', state: s, tabIndex: -1 }, 'Share'), null, () => h(IFS.Button, { type: 'ghost', iconLeft: 'chat-share', disabled: true }, 'Share')],
-    ['Secondary button', '10 → 15 → 5', s => h(IFS.Button, { type: 'secondary', state: s, tabIndex: -1 }, 'Edit'), null, () => h(IFS.Button, { type: 'secondary', disabled: true }, 'Edit')],
+    ['Ghost button', '0 → 8 → 5', s => h(IFS.Button, { type: 'ghost', iconLeft: 'chat-share', state: s, tabIndex: -1 }, 'Share'), null, () => h(IFS.Button, { type: 'ghost', iconLeft: 'chat-share', disabled: true }, 'Share')],
+    ['Secondary button', '10 → 20 → 5', s => h(IFS.Button, { type: 'secondary', state: s, tabIndex: -1 }, 'Edit'), null, () => h(IFS.Button, { type: 'secondary', disabled: true }, 'Edit')],
     ['Primary button', 'white 100 → 75 → 60', s => h(IFS.Button, { type: 'primary', state: s, tabIndex: -1 }, 'Save'), null, () => h(IFS.Button, { type: 'primary', disabled: true }, 'Save')],
-    ['Chip', '0 → 15 → 5; on is white', s => h(IFS.Chip, { state: s, tabIndex: -1 }, 'Capital'), () => h(IFS.Chip, { selected: true, tabIndex: -1 }, 'Capital'), () => h(IFS.Chip, { disabled: true }, 'Capital')],
-    ['Nav item', '0 → 15 → 5; current 10', s => h(IFS.NavItem, { state: s, tabIndex: -1 }, 'Models'), () => h(IFS.NavItem, { active: true, tabIndex: -1 }, 'Models'), () => h(IFS.NavItem, { disabled: true }, 'Models')],
+    ['Chip', '0 → 8 → 5; on is white', s => h(IFS.Chip, { state: s, tabIndex: -1 }, 'Capital'), () => h(IFS.Chip, { selected: true, tabIndex: -1 }, 'Capital'), () => h(IFS.Chip, { disabled: true }, 'Capital')],
+    ['Nav item', '0 → 8 → 5; current 5', s => h(IFS.NavItem, { state: s, tabIndex: -1 }, 'Models'), () => h(IFS.NavItem, { active: true, tabIndex: -1 }, 'Models'), () => h(IFS.NavItem, { disabled: true }, 'Models')],
   ];
   const HEAD = ['Rest', 'Hover', 'Pressed', 'Selected', 'Disabled'];
   mount($('#ix-ladder'), h(React.Fragment, null,
@@ -127,11 +126,11 @@
   const fmt = v => { const m = /^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/.exec((v || '').replace(/\s/g, '')); if (!m) return v;
     return '#' + [m[1], m[2], m[3]].map(n => (+n).toString(16).padStart(2, '0')).join('') + ` at ${Math.round(+m[4] * 100)}%`; };
   const USE = {
-    '--color-state-hover': 'Hover, every component.', '--color-state-strong-hover': 'Hover when the rest fill is already 15.',
+    '--color-state-hover': 'Hover, every component.', '--color-state-strong-hover': 'Hover when the rest fill is already 10 or 15.',
     '--color-state-pressed': 'Pressed, always: below rest and hover.', '--color-state-selected': 'Selected or current, with a white label.',
     '--focus-ring': 'The one focus ring: a 2px gap and a 2px blue band, outside.', '--focus-ring-inset': 'Focus inside clipped lists and scroll areas.',
     '--focus-ring-offset': 'Focus outside a 4px ring: the Cooper field and comment composer.', '--focus-ring-offset-s': 'Focus outside a 2px ring.',
-    '--color-focus-inner': 'The black gap of the focus ring.', '--color-focus-outer': 'The blue band of the focus ring.', '--color-ring-gap': 'The black gap of rings that aren’t focus.',
+    '--color-focus-inner': 'The page-coloured gap (#0f0f0f) of the focus ring.', '--color-focus-outer': 'The blue band of the focus ring.', '--color-ring-gap': 'The page-coloured gap (#0f0f0f) of rings that aren’t focus.',
     '--color-border-strong': 'The 1px “current” line and the selected segment’s outline.', '--color-border-selected': 'The edge of a selected chip, checkbox, radio or switch.',
     '--color-background-neutral-softer': 'The disabled fill (5%).', '--color-background-neutral-softer-inverse': 'The disabled fill of a tertiary button.',
     '--color-text-disabled': 'Text you can’t use right now.', '--color-icon-disabled': 'Icons you can’t use right now.', '--color-border-input-disabled': 'The field line when disabled.',
@@ -172,4 +171,12 @@
     t.classList.add('d-table--stack');
     t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (i) td.dataset.label = hs[i]; }));
   }), 60);
+})();
+/* Keyboard shortcuts (owner Dec 7): Hotkey on its own and in a tooltip, drawn by the kit */
+(function () {
+  const el = document.getElementById('ix-keys'); if (!el || !window.IFS) return;
+  const h = React.createElement;
+  ReactDOM.createRoot(el).render(h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-500)', alignItems: 'center' } },
+    h(IFS.Hotkey, null, '/'), h(IFS.Hotkey, null, IFS.cooperHotkey), h(IFS.Hotkey, null, '⌘K'), h(IFS.Hotkey, null, '⇧⌘P'),
+    h(IFS.Tooltip, { inline: true, content: 'Search', hotkey: '/' })));
 })();

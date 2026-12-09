@@ -12,7 +12,6 @@
   const mount = (el, node) => ReactDOM.createRoot(el).render(node);
 
   /* Header status: a kit Indicator (dot + word, never colour alone) */
-  mount($('#page-status'), window.DOCS.status());
   const k = T.kit || {};
   $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Token values are generated from dist/tokens.json.`;
 
@@ -39,7 +38,7 @@
     ramp('Success', 'System colour: done, passed, approved.', family('success')),
     ramp('Warning', 'System colour: at risk, needs attention.', family('warning')),
     ramp('Danger', 'System colour: failed, blocked, rejected.', family('danger')),
-    ramp('Info', 'System colour: information, evaluated.', family('info')),
+    ramp('Info', 'System colour: information.', family('info')),
     ramp('Purple', 'Brand accent.', family('purple')),
     ramp('Cooper', 'Brand: Cooper, the AI assistant.', family('cooper')),
   ].join('');
@@ -75,7 +74,7 @@
 
   /* Rule 1.1 status table, rendered with kit components */
   const WORDS = [
-    ['Information, evaluated', 'info', 'status-evaluated-filled', '--color-icon-info'],
+    ['Information', 'info', null, '--color-icon-info'], // no info status icon since Dec 3 (RiskStatus Evaluated removed)
     ['Done, passed, approved', 'success', 'status-success-filled', '--color-icon-success'],
     ['At risk, needs attention', 'warning', 'status-warning-filled', '--color-icon-warning'],
     ['Failed, blocked, rejected', 'danger', 'status-error-filled', '--color-icon-danger'],
@@ -87,7 +86,7 @@
     const cell = tb.querySelector(`[data-word="${i}"]`);
     mount(cell, h(IFS.Inline, { gap: '200', align: 'center' },
       h(IFS.Indicator, { type: w, size: 's' }, w[0].toUpperCase() + w.slice(1)),
-      icon ? h('span', { style: { color: `var(--color-icon-${w})`, display: 'inline-flex' } }, h(IFS.Icon, { name: icon, size: 16, title: w })) : h(IFS.StatusIndicator, { state: 'neutral', label: 'Neutral' })));
+      icon ? h('span', { style: { color: `var(--color-icon-${w})`, display: 'inline-flex' } }, h(IFS.Icon, { name: icon, size: 16, title: w })) : w === 'neutral' ? h(IFS.StatusIndicator, { state: 'neutral', label: 'Neutral' }) : null));
   });
 
   /* 6 · Do / Don't pairs: real kit components in their natural state */
@@ -180,9 +179,9 @@
     '--color-border-soft': 'Dividers and quiet edges.', '--color-border-floating': 'The solid 1px edge of every level 2 glass surface (menus, popovers, the snackbar).', '--color-border': 'Default outlines and chart gridlines.', '--color-border-strong': 'Strong edges: selected cards, the zero line, the “current” line.',
     '--color-border-input-strong': 'The bottom line of a field.', '--color-border-input-strong-hover': 'The field line on hover.', '--color-border-input-disabled': 'The field line when disabled.',
     '--color-border-danger': 'The error outline of a field.', '--color-border-selected': 'The edge of a selected chip, checkbox, radio or switch.',
-    '--color-state-hover': 'Hover, every component.', '--color-state-strong-hover': 'Hover when the rest fill is already 15%.', '--color-state-pressed': 'Pressed, always.',
+    '--color-state-hover': 'Hover, every component.', '--color-state-strong-hover': 'Hover when the rest fill is already 10 or 15.', '--color-state-pressed': 'Pressed, always.',
     '--color-state-selected': 'Selected or current, with a white label.', '--color-focus-inner': 'The inner gap of the focus ring.', '--color-focus-outer': 'The blue outer ring of focus.',
-    '--color-ring-gap': 'The black gap of rings that aren’t focus.', '--color-background-transparent': 'The clear end of a fade.',
+    '--color-ring-gap': 'The page-coloured gap (#0f0f0f) of rings that aren’t focus.', '--color-background-transparent': 'The clear end of a fade.',
     '--color-cooper-text': 'Cooper labels and attribution.', '--color-cooper-icon': 'Cooper icons.', '--color-cooper-border': 'Cooper edges.',
   };
   const words = n => n.replace(/^--color-/, '').split('-').join(' ');
