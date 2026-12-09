@@ -207,9 +207,14 @@
   padding:var(--space-150) var(--space-250);margin:0;border:0;border-radius:var(--radius-control);cursor:pointer;white-space:nowrap;
   background:var(--color-background-transparent);color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
-.ifs-navbar__item[aria-current=page]{background-color:var(--color-state-selected)} /* rule 7.1: current 5, hover 8 (also on the current page), pressed 5 */
-.ifs-navbar__item:hover,.ifs-navbar__item[data-state=hover]{background-color:var(--color-state-hover)}
-.ifs-navbar__item:active,.ifs-navbar__item[data-state=pressed]{background-color:var(--color-state-pressed);color:var(--color-text-soft)}
+/* A6 (owner Dec 9): the ghost-button states (1-B3 D) and the SideNav text: the other stages rest in --color-text-soft and turn --color-text on
+   hover (pressed stays soft); the current page (aria-current=page) is --color-state-control-pressed + --color-text; hover --color-state-control-hover,
+   pressed --color-state-control-pressed (rule 7.1) */
+.ifs-navbar__item:not([aria-current=page]){color:var(--color-text-soft)}
+.ifs-navbar__item[aria-current=page]{background-color:var(--color-state-control-pressed)}
+.ifs-navbar__item:hover,.ifs-navbar__item[data-state=hover]{background-color:var(--color-state-control-hover);color:var(--color-text)}
+.ifs-navbar__item:active,.ifs-navbar__item[data-state=pressed]{background-color:var(--color-state-control-pressed)}
+.ifs-navbar__item:not([aria-current=page]):is(:active,[data-state=pressed]){color:var(--color-text-soft)}
 .ifs-navbar__item:disabled,.ifs-navbar__item[aria-disabled=true]{background:var(--color-background-transparent);color:var(--color-text-disabled);cursor:not-allowed}
 .ifs-navbar__actions{display:flex;align-items:center;gap:var(--space-200);flex:none}
 .ifs-navbar__buttons{display:flex;align-items:center;gap:var(--space-100)}

@@ -584,7 +584,7 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 12.4 **The thin header never scrolls away,** even on short screens.
 12.5 **PageTop below 720:** the tabs and the search go on separate rows; the search goes full width.
 12.6 **ExploreHeader below 720:** row 1 = back / context + collaborators and comments; row 2 = the search (full width) + filter.
-12.7 **NavBar** collapses to the hamburger below 800 of its own width: logo + `IconButton` secondary S `system-hamburger-menu` opening a `Menu` of the stages, with a check on the current one. Its tabs never wrap or scroll.
+12.7 **NavBar** collapses to the hamburger below 800 of its own width: logo + `IconButton` ghost S `system-hamburger-menu` (A6, owner Dec 9; was secondary; open = the menu-trigger open fill, `--color-state-control-open`) opening a `Menu` of the stages, with a check on the current one. Its tabs never wrap or scroll.
 
 ---
 

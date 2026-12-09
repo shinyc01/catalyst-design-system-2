@@ -378,7 +378,7 @@ function NavBarItem({ active, disabled, state, children, className, ...rest }) {
 // Stage values: command | value | explore | build | plan | results ('home' is accepted as an alias of 'command').
 // Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Collapsed (12:2340) and Collapsed opened (12:2352).
 // One bar (2.0.3: replaces NavBarCollapsed and ResponsiveNavBar). It collapses by its own width: below collapseBelow (px,
-// default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton secondary S) that
+// default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, A6 Dec 9; was secondary) that
 // opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
 // Props: stages [{ value, label, disabled }], value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 // collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
@@ -417,7 +417,7 @@ function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collap
           {isCollapsed
             ? <IFS.Menu align="start" label={menuLabel} open={menuOpen} defaultOpen={defaultMenuOpen} onOpenChange={onMenuOpenChange}
                 items={stages.map(s => ({ label: s.label, disabled: s.disabled, selected: navStage(s.value) === current, onClick: () => setCurrent(s.value) }))}
-                trigger={<IFS.IconButton icon="system-hamburger-menu" type="secondary" size="s" label={currentLabel ? `${menuLabel}: ${currentLabel}` : menuLabel} />} />
+                trigger={<IFS.IconButton icon="system-hamburger-menu" type="ghost" size="s" /* A6 (Dec 9): ghost, as the buttons beside it; open = the menu-trigger open fill */ label={currentLabel ? `${menuLabel}: ${currentLabel}` : menuLabel} />} />
             : <ul className="ifs-navbar__list">
                 {stages.map(s => (
                   <li key={s.value}><NavBarItem active={navStage(s.value) === current} disabled={s.disabled} onClick={() => setCurrent(s.value)}>{s.label}</NavBarItem></li>
