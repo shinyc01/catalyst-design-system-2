@@ -66,6 +66,7 @@
 --color-border-soft: var(--palette-core-200)
 --color-border: var(--palette-core-300)
 --color-border-strong: var(--palette-core-450)
+--color-scroll-thumb: var(--palette-core-450)
 --color-border-floating: var(--palette-core-200)
 --color-border-soft-inverse: var(--palette-black-alpha-10)
 --color-border-inverse: var(--palette-black-alpha-20)
@@ -511,6 +512,9 @@
 --layout-popover-width: 20rem
 --layout-modal-width-m: 27.5rem
 --layout-modal-width-l: 37.5rem
+--layout-modal-size-s: 25rem
+--layout-modal-size-m: 37.5rem
+--layout-modal-size-l: 55rem
 --layout-popover-width-s: 17.5rem
 --layout-menu-width-s: 12.5rem
 --layout-menu-width-l: var(--layout-popover-width)

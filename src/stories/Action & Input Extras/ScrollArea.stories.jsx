@@ -9,7 +9,7 @@ export default {
   component: IFS["ScrollArea"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** scroll-bar-atom (83:57650)\n\n\nUse: Custom scrollbar inside scrolling surfaces (popover, drawer): an 8 track with a 4 bar in place of the native scrollbar. The thumb is `--color-border-strong` (DD-U2, owner Dec 9; was `--color-background-neutral`, 1.26–1.62:1), as the kit scrollbar (`.ifs-scroll`) of panels, drawers, popovers and modals: 4.04 on the Dark page, 3.63 raised, 4.38 on the drawer / popover glass; Light 4.25 page, 4.74 white popover, 4.66 drawer glass (WCAG 1.4.11). It can still be dragged. A helper, not a component (B9, owner Dec 9): the scrollbar look is documented in Foundations › Layout; `ScrollBar` draws the bar alone for static mocks." } },
+    docs: { description: { component: "**Figma:** scroll-bar-atom (83:57650)\n\n\nUse: Custom scrollbar inside scrolling surfaces (popover, drawer): an 8 track with a 4 bar in place of the native scrollbar. The thumb is its own role `--color-scroll-thumb` (DD-U2, owner Dec 9), as the kit scrollbar (`.ifs-scroll`) of panels, drawers, popovers and modals. Dark = core 450 (was `--color-background-neutral`, 1.26–1.62:1): 4.04 on the page, 3.63 raised, 3.18 raised in raised, 4.38 on the drawer / popover glass (WCAG 1.4.11). Light = core 550 (owner Dec 9). It can still be dragged. A helper, not a component (B9, owner Dec 9): the scrollbar look is documented in Foundations › Layout; `ScrollBar` draws the bar alone for static mocks." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=83-57650"},
     
   },

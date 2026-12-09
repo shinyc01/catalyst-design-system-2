@@ -3303,9 +3303,22 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   function SurfDemoModal() {
     const [open, setOpen] = React.useState(false);
     return <>
-      <Row label="inline" top>
-        <Modal inline title="{title}" secondaryAction={{ label: '{label}' }} primaryAction={{ label: '{label}' }}><div style={{ height: 286 }} /></Modal>
-        <Modal inline title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+      <Row label="size s (400, default): a confirmation or one decision" top>
+        <Modal inline size="s" title="Delete this comment?" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Delete' }}>
+          <span className="t-body-m-regular">The comment and its replies are removed for everyone.</span></Modal>
+        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+      </Row>
+      <Row label="size m (600): a form with several fields" top>
+        <Modal inline size="m" title="Invite collaborator" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Invite' }}>
+          <IFS.TextField label="Name or role" placeholder="Jordan Price" />
+          <IFS.Select label="Access" options={[{ value: 'edit', label: 'Can edit' }, { value: 'view', label: 'Can view' }]} defaultValue="edit" />
+          <IFS.TextArea label="Brief" placeholder="What should they look at first?" />
+        </Modal>
+      </Row>
+      <Row label="size l (880): wide content (a table, a compare view)" top>
+        <Modal inline size="l" title="Skipped files" secondaryAction={{ label: 'Close' }} primaryAction={{ label: 'Upload again' }}><div style={{ height: 200 }} /></Modal>
+      </Row>
+      <Row label="overlay strong / base" top>
         <div style={{ position: 'relative', width: 240, height: 160, overflow: 'hidden', background: 'linear-gradient(135deg,#335,#a63)' /* raw-ok: demo backdrop art behind the glass sample */ }}>
           <Overlay inline type="strong" style={{ inset: '0 50% 0 0' }} /><Overlay inline type="base" style={{ inset: '0 0 0 50%' }} />
         </div>
@@ -3330,9 +3343,22 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   function SurfDemoModal() {
     const [open, setOpen] = React.useState(false);
     return <>
-      <Row label="inline" top>
-        <Modal inline title="{title}" secondaryAction={{ label: '{label}' }} primaryAction={{ label: '{label}' }}><div style={{ height: 286 }} /></Modal>
-        <Modal inline title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+      <Row label="size s (400, default): a confirmation or one decision" top>
+        <Modal inline size="s" title="Delete this comment?" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Delete' }}>
+          <span className="t-body-m-regular">The comment and its replies are removed for everyone.</span></Modal>
+        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+      </Row>
+      <Row label="size m (600): a form with several fields" top>
+        <Modal inline size="m" title="Invite collaborator" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Invite' }}>
+          <IFS.TextField label="Name or role" placeholder="Jordan Price" />
+          <IFS.Select label="Access" options={[{ value: 'edit', label: 'Can edit' }, { value: 'view', label: 'Can view' }]} defaultValue="edit" />
+          <IFS.TextArea label="Brief" placeholder="What should they look at first?" />
+        </Modal>
+      </Row>
+      <Row label="size l (880): wide content (a table, a compare view)" top>
+        <Modal inline size="l" title="Skipped files" secondaryAction={{ label: 'Close' }} primaryAction={{ label: 'Upload again' }}><div style={{ height: 200 }} /></Modal>
+      </Row>
+      <Row label="overlay strong / base" top>
         <div style={{ position: 'relative', width: 240, height: 160, overflow: 'hidden', background: 'linear-gradient(135deg,#335,#a63)' /* raw-ok: demo backdrop art behind the glass sample */ }}>
           <Overlay inline type="strong" style={{ inset: '0 50% 0 0' }} /><Overlay inline type="base" style={{ inset: '0 0 0 50%' }} />
         </div>
