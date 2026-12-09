@@ -378,7 +378,9 @@ function NumberField({ value, defaultValue = null, onChange, format = 'number', 
 // resultCount (2.0.11, IF-9; Figma "the number of results is announced", 4.1.3, rule 9.19): the screen passes the number of results for the
 // current text, and the field announces it politely once typing pauses ("12 results"; 0 = No results for “text”); resultLabel(count, text)
 // words it ("12 investments found").
-function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, className, style, ...rest }) {
+// inputRef (5-P1, Dec 9): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call
+// e.preventDefault() to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.
+function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest }) {
   const [val, setVal] = useFormsValue(value, defaultValue, onChange);
   React.useEffect(() => {
     if (resultCount == null || val == null || val === '') return undefined;
@@ -388,7 +390,8 @@ function Search({ placeholder = 'Search', value, defaultValue = '', onChange, on
     }, 500);
     return () => clearTimeout(t);
   }, [val, resultCount]);
-  const ref = React.useRef(null);
+  const own = React.useRef(null);
+  const ref = inputRef || own;
   const filled = val !== '' && val != null;
   const scoped = scope != null && scope !== false && scope !== '';
   const removeScope = () => { onScopeRemove && onScopeRemove(); ref.current && ref.current.focus(); };
@@ -403,7 +406,8 @@ function Search({ placeholder = 'Search', value, defaultValue = '', onChange, on
         aria-label={rest['aria-label'] || placeholder}
         onChange={e => setVal(e.target.value, e)}
         onKeyDown={e => {
-          if (e.key === 'Escape' && filled) { e.preventDefault(); setVal('', e); }
+          if (onKeyDown) { onKeyDown(e); if (e.defaultPrevented) return; }
+          if (e.key === 'Escape' && filled) { e.preventDefault(); e.stopPropagation(); setVal('', e); }
           if (e.key === 'Enter' && onSearch) onSearch(val);
           if (e.key === 'Backspace' && !filled && scoped && e.currentTarget.selectionStart === 0) { e.preventDefault(); removeScope(); }
         }}

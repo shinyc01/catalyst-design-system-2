@@ -105,6 +105,8 @@
   gap:var(--space-100);padding:var(--space-200);border-radius:var(--radius-control);
   color:var(--color-icon-soft);cursor:text;transition:none;
 } /* the boundary (SR-8: a full inside edge in the --line colours, no fill) is in the field line block below */
+/* SR-6 / 5-P1 (owner Dec 9): inside a popover, panel, drawer, modal or list menu the search is full width */
+:is(.ifs-popover,.ifs-panel,.ifs-drawer,.ifs-modal,.ifs-phone__menu) .ifs-search{width:100%}
 .ifs-search--has-action{padding-inline-end:var(--space-100)}
 .ifs-search__input{
   flex:1;min-width:0;margin:0;padding:0;border:0;outline:none;background:none;

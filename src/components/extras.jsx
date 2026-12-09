@@ -316,12 +316,11 @@ function PhoneField({ size = 'l', label, hint, description, error, warning, disa
         </button>
         {open && (
           <div id={`${fid}-cc`} className="ifs-phone__menu">
-            <div className="ifs-phone__search">
-              <IFS.Icon name="system-search" size={12} />
-              <input ref={searchRef} type="search" className="ifs-phone__search-input" placeholder="Search countries" aria-label="Search countries"
+            <div className="ifs-phone__search">{/* 5-P1 (owner Dec 9): the kit Search; a pick list, so no filter button */}
+              <IFS.Search inputRef={searchRef} placeholder="Search countries" aria-label="Search countries"
                 role="combobox" aria-expanded="true" aria-controls={`${fid}-cc-list`} aria-autocomplete="list"
                 aria-activedescendant={shownCountries[active] ? `${fid}-cc-${shownCountries[active].code}` : undefined}
-                value={q} onChange={e => { setQ(e.target.value); setActive(0); }} onKeyDown={onSearchKey} />
+                value={q} onChange={v => { setQ(v); setActive(0); }} onKeyDown={onSearchKey} style={{ width: '100%' }} />
             </div>
             <div ref={list} id={`${fid}-cc-list`} role="listbox" aria-label="Country" className="ifs-phone__list">
               {shownCountries.map((x, i) => (

@@ -597,8 +597,8 @@ function HistorySearch({ chats = [], query, defaultQuery = '', onQueryChange, on
     <div role="dialog" aria-label="Search chats" className={IFS.cx('ifs-history-search', 'ifs-cooper-surface', className)} {...rest}
       onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; onClose && onClose(); } }}>
       <div className="ifs-history-search__field">
-        <IFS.Icon name="system-search" size={16} />
-        <input autoFocus value={q} placeholder="Search chats" aria-label="Search chats" onChange={e => setQ(e.target.value)} />
+        {/* 5-P1 (owner Dec 9): the kit Search; nothing to filter, so no filter button. Esc clears the text first, then closes. */}
+        <IFS.Search autoFocus value={q} placeholder="Search chats" onChange={v => setQ(v)} style={{ flex: '1 1 auto', width: 'auto', minWidth: 0 }} />
         <Btn icon="system-close" label="Close search" size="s" tip={false} onClick={onClose} />
       </div>
       <div className="ifs-history-search__list">

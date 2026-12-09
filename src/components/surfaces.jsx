@@ -559,11 +559,11 @@ Panel.panelMode = 'push'; // AppShell panel mode by job (Nov 19): a docked panel
 // Props: trigger (element; click toggles), open / defaultOpen / onOpenChange, align start|end,
 // title (Title slot; absent = show-title off), count (counter-atom), showClose,
 // search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),
-// the field shows ✕ to clear once it has text, onFilter (show-filter: Secondary M icon-button),
+// the field is the kit Search (5-P1, Dec 9: ✕ once it has text, Esc clears), onFilter (show-filter: the in-field FilterButton; filtersApplied = its dot),
 // children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.
 // size m (default) | s: the compact popover for small pick lists (3-B compact popover, owner Dec 8): 280 wide, a compact header (title Label/M in
 // text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's "+N" uses it.
-function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, children, width, inline, className, style }) {
+function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, className, style }) {
   const [isOpen, setOpen] = useSurfaceState(open, defaultOpen, onOpenChange);
   const [innerQ, setInnerQ] = React.useState('');
   const q = searchValue !== undefined ? searchValue : innerQ;
@@ -599,15 +599,9 @@ function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', si
         {showClose && <IFS.IconButton icon="system-close" label="Close" type="ghost" size="s" onClick={() => setOpen(false)} />}
       </div>}
       {(search || onFilter) && <div className="ifs-popover__tools">
-        {search && <label className="ifs-popover__search">
-          <IFS.Icon name="system-search" size={12} />
-          <input ref={searchInput} type="search" value={q} placeholder={typeof search === 'string' ? search : 'Search'}
-            aria-label={typeof search === 'string' ? search : 'Search'} onChange={e => setQ(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Escape' && q) { e.stopPropagation(); setQ(''); } }} />
-          {q && <IFS.IconButton icon="system-close" label="Clear search" type="ghost" size="s" className="ifs-popover__clear"
-            onClick={() => { setQ(''); searchInput.current && searchInput.current.focus(); }} />}
-        </label>}
-        {onFilter && <IFS.IconButton icon="system-filter" label="Filter" type="secondary" size="m" onClick={onFilter} />}
+        {/* 5-P1 (owner Dec 9): the kit Search, full width, with the in-field FilterButton when the list has filters */}
+        <IFS.Search inputRef={searchInput} value={q} onChange={v => setQ(v)} placeholder={typeof search === 'string' ? search : 'Search'}
+          filter={!!onFilter} filtersApplied={filtersApplied} onFilter={onFilter} style={{ width: '100%' }} />
       </div>}
       <div className="ifs-popover__content ifs-scroll">{children}</div>
     </div>
