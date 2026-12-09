@@ -240,10 +240,10 @@ const ptFilterEmpty = v => v == null || v === '' || (Array.isArray(v) && !v.leng
 // you leave the field, not on every key; owner Dec 8, rule 14.5),
 // resultCount (said with the filter count, SO-21), maxHeight (default 400: the body scrolls under the fixed header, SO-20),
 // onClearAll, inline (gallery), width (default 240).
-// One surface (SO-U5, owner Dec 8): ColumnFilter is FilterPanel's "column" kind (`FilterPanel kind="column"` takes these props); onMoreFilters adds a
-// "More filters" button at the end of the list that the screen uses to open its full FilterPanel (moreFiltersLabel to rename it).
+// One surface (SO-U5, owner Dec 8): ColumnFilter is FilterPanel's "column" kind (`FilterPanel kind="column"` takes these props). It filters its
+// own column only (owner Dec 8, round 5: no "More filters" button).
 function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = [], onChange, multiple = true, period, search, range,
-  resultCount, maxHeight = 400, onClearAll, onMoreFilters, moreFiltersLabel = 'More filters', width = 240, inline = true, className, style }) {
+  resultCount, maxHeight = 400, onClearAll, width = 240, inline = true, className, style }) {
   const [sel, setSel] = usePtValue(value, defaultValue, onChange);
   const [q, setQ] = React.useState('');
   const cur = sel || [];
@@ -289,7 +289,6 @@ function ColumnFilter({ title = 'Filter', options = [], value, defaultValue = []
             </div>
           </div>
         )}
-        {onMoreFilters && <IFS.Button type="ghost" size="s" iconLeft="system-filter-settings" className="ifs-column-filter__more" onClick={onMoreFilters}>{moreFiltersLabel}</IFS.Button>}
     </PtFilterSurface>
   );
 }
