@@ -4,7 +4,7 @@
   display:inline-flex;align-items:center;justify-content:center;flex:none;
   margin:0;border:0;cursor:pointer;white-space:nowrap;text-decoration:none;
   background:var(--fill);color:var(--color-text);
-  box-shadow:var(--stroke-shadow),var(--ring);
+  box-shadow:var(--ring),var(--stroke-shadow);
   backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft));
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }

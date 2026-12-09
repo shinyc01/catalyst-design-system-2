@@ -378,10 +378,10 @@
 --color-collaboration-user-15:var(--palette-collaboration-light-user-15); /* Figma Light: @expressive/fuchsia/200 (collaboration light family) (Dec 3 draft: collaboration-user-15) */
 --color-collaboration-user-16:var(--palette-core-0);
 /* Composite tokens that read colour roles: restated verbatim so a scoped container re-resolves them (values unchanged) */
---focus-ring:0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer);
+--focus-ring:0 0 0 var(--border-width-100) var(--color-focus-outer),inset 0 0 0 var(--border-width-100) var(--color-focus-outer);
 --focus-ring-inset:inset 0 0 0 var(--border-width-200) var(--color-focus-outer);
---focus-ring-offset:0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer);
---focus-ring-offset-s:0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-200) + var(--border-width-400)) var(--color-focus-outer);
+--focus-ring-offset:0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-outer);
+--focus-ring-offset-s:0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-outer);
 --drop-shadow-floating:0 4px 8px 0 var(--color-shadow-floating);
 --elevation-1:0 4px 8px 0 var(--color-shadow-elevation-1);
 --elevation-2:0 8px 12px -1px var(--color-shadow-elevation-2);

@@ -99,7 +99,7 @@
 .ifs-dot-button--warning .ifs-dot-button__dot{background:var(--color-background-warning-strong)}
 /* shape round: 24 (control S) circle, --color-border-input 1px OUTSIDE stroke (icon-button-filter in explore-header) */
 .ifs-dot-button--round .ifs-icon-button{width:var(--size-control-s);height:var(--size-control-s);border-radius:var(--radius-pill);
-  box-shadow:var(--stroke-shadow),0 0 0 var(--border-width-default) var(--color-border-input),var(--ring)}
+  box-shadow:var(--ring),var(--stroke-shadow),0 0 0 var(--border-width-default) var(--color-border-input)}
 .ifs-dot-button--round .ifs-dot-button__dot{left:1.0625rem;top:var(--size-4)} /* ltr: badge offset on icon art */
 
 /* ================= PhoneField — mobile-number-field-organism (8947:11306) ================= */
@@ -189,7 +189,7 @@
 .ifs-icon-picker__item:disabled,.ifs-icon-picker__item:disabled:hover{--stroke:var(--color-border-softer);background:none;color:var(--color-icon-disabled);cursor:not-allowed}
 .ifs-icon-picker__item[aria-checked=true]:disabled{--stroke:var(--color-border-soft)}
 .ifs-icon-picker__item:focus-visible,.ifs-icon-picker__item[data-state=focus]{outline:none;
-  box-shadow:inset 0 0 0 var(--border-width-default) var(--stroke),var(--focus-ring)}
+  box-shadow:var(--focus-ring),inset 0 0 0 var(--border-width-default) var(--stroke)}
 
 /* ================= Weekday — weekday-atom (2704:74414) ================= */
 .ifs-weekday{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:var(--size-32);

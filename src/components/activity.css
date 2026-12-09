@@ -178,7 +178,7 @@
 .ifs-user-card:is(:hover,[data-state=hover]) .ifs-user-card__drag{color:var(--color-icon-soft)}
 .ifs-user-card[data-state=drag]{background:var(--color-background-neutral);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-user-card[data-state=drag] .ifs-user-card__drag{color:var(--color-icon)}
-.ifs-user-card:focus-visible,.ifs-user-card[data-state=focus]{outline:none;box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft),var(--focus-ring)}
+.ifs-user-card:focus-visible,.ifs-user-card[data-state=focus]{outline:none;box-shadow:var(--focus-ring),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-user-card[role=button]{cursor:pointer}
 .ifs-user-card__main{display:flex;align-items:center;gap:var(--space-200);min-width:0}
 .ifs-user-card__drag{color:var(--color-icon-softer);flex:none;cursor:grab}

@@ -10,7 +10,7 @@
 .ifs-cpin--read{--pin-fill:var(--color-surface-elevation-1);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 .ifs-cpin--cooper{--pin-fill:var(--color-cooper-background-strong)}
 .ifs-cpin{pointer-events:auto}
-.ifs-cpin:focus-visible{box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),var(--focus-ring)}
+.ifs-cpin:focus-visible{box-shadow:var(--focus-ring),0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-cpin__avatars{display:flex;align-items:center}
 .ifs-cpin__avatars > * + *{margin-inline-start:calc(-1 * var(--space-200))}
 .ifs-cpin--open{width:21.6875rem;padding:var(--space-300);border-radius:var(--size-20) var(--size-20) var(--size-20) var(--radius-mark) /* the open comment pin: 20 round corners and a 2 mark corner (shape) */;z-index:1}

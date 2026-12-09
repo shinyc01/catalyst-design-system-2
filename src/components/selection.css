@@ -11,7 +11,7 @@
 }
 .ifs-select__field{
   flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:var(--space-100);
-  background:var(--f);box-shadow:inset 0 0 0 var(--border-width-default) var(--b),var(--ring);color:var(--tx);
+  background:var(--f);box-shadow:var(--ring),inset 0 0 0 var(--border-width-default) var(--b);color:var(--tx);
   font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking); /* Body/M/regular */
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
@@ -50,7 +50,7 @@
 .ifs-select__trigger.is-open,.ifs-select__trigger.is-loading,.ifs-select__trigger[data-state=open]{
   --f:var(--color-background-input);--b:var(--color-border-input-focus);--tx:var(--color-text);--ic:var(--color-icon)}
 .ifs-select__trigger.is-error{--b:var(--color-border-danger)}
-.ifs-select--quiet .ifs-select__trigger.is-error .ifs-select__field{background:var(--color-background-input);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-danger),var(--ring)}
+.ifs-select--quiet .ifs-select__trigger.is-error .ifs-select__field{background:var(--color-background-input);box-shadow:var(--ring),inset 0 0 0 var(--border-width-default) var(--color-border-danger)}
 .ifs-select__trigger:focus-visible,.ifs-select__trigger[data-state=focus],.ifs-combobox .ifs-select__trigger:focus-within,.ifs-datepicker--typeable .ifs-select__trigger:focus-within{--ring:var(--focus-ring)} /* fields you can type in: the ring on any focus, a click included, as TextField (owner Dec 8, rule 7.3) */
 .ifs-select__trigger.is-disabled{cursor:not-allowed;
   --f:var(--color-background-neutral-softer);--b:var(--color-border-input-disabled);--tx:var(--color-text-disabled);--ic:var(--color-icon-disabled)}
@@ -148,7 +148,7 @@
 .ifs-segmented__item{
   --fill:var(--color-background-transparent);--stroke:0 0 0 0 transparent;--ring:0 0 0 0 transparent;
   display:inline-flex;align-items:center;justify-content:center;gap:var(--space-100);flex:none;margin:0;border:0;cursor:pointer;white-space:nowrap;
-  border-radius:var(--radius-control);background:var(--fill);box-shadow:var(--stroke),var(--ring);
+  border-radius:var(--radius-control);background:var(--fill);box-shadow:var(--ring),var(--stroke);
   color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking); /* Label/M/medium */
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
@@ -194,7 +194,7 @@
   --fill:transparent;--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft);--ring:0 0 0 0 transparent;--ic:var(--color-icon);
   display:inline-flex;align-items:center;gap:var(--space-100);flex:none;box-sizing:border-box;height:var(--size-control-s) /* 28 / 24 / 24 */;margin:0;border:0;
   padding:var(--space-100) var(--space-200) /* SO-6: 8 at the sides (Figma chips 832:235895; was 6) */;border-radius:var(--radius-pill);cursor:pointer;white-space:nowrap;
-  background:var(--fill);box-shadow:var(--stroke),var(--ring);color:var(--color-text);
+  background:var(--fill);box-shadow:var(--ring),var(--stroke);color:var(--color-text);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking); /* Label/M/medium */
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard);
 }
@@ -241,7 +241,7 @@
 .ifs-calendar__date{
   --fill:transparent;--stroke:0 0 0 0 transparent;--ring:0 0 0 0 transparent;
   position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-32);height:var(--size-32);margin:0;padding:0;border:0;
-  border-radius:var(--radius-control);background:var(--fill);box-shadow:var(--stroke),var(--ring);cursor:pointer;
+  border-radius:var(--radius-control);background:var(--fill);box-shadow:var(--ring),var(--stroke);cursor:pointer;
   color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking); /* Body/M/regular (owner Dec 8: SO-11 reverted, the day number stays regular) */
 }
 .ifs-calendar__date.is-last{color:var(--color-text-softer)}

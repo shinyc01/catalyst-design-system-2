@@ -118,18 +118,20 @@
 --color-border-selected-soft:var(--palette-core-550); /* Dec 3 (owner, rule 1.4): solid, today's 50% look; 4.48+ (was white 50) */
 --color-border-completed:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed StageProgress bar, next to --color-border-selected on the current one (the check is --color-icon-completed) */
 /* Focus ring */
---color-focus-inner:var(--palette-core-60); /* Dec 3: the gap matches the page */
+--color-focus-inner:var(--palette-core-60); /* Dec 3: the gap matches the page. Dec 9 (7-F E): the ring has no gap, so no component draws this; kept until 3.0 */
 --color-focus-outer:var(--palette-info-400);
 /* Non-focus rings (Cooper, selected, active; S1): the page-coloured gap between a shape and its ring (Dec 3: #0f0f0f, was black). Same as the focus gap, but not focus */
 --color-ring-gap:var(--palette-core-60); /* Dec 3: the gap matches the page */
-/* S1 (Nov 24): one focus ring for every control at every size: a 2px gap in the page colour + 2px blue (meets WCAG 2.4.13: blue 6.75 on the gap and the page, 3.82 or more on any fill). Inset for items inside
-   clipped lists and scroll areas. The ring never transitions; forced colours get an outline (components/_core.css). */
---focus-ring:0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer);
+/* 7-F E (owner Dec 9; rule 7.3): one focus ring for every control at every size: a 2 px --color-focus-outer ring centred on the control's edge
+   (1 px outside + 1 px inset), no gap, so it replaces the edge line; components list it first, above their own edge. Inset (2 px inside) for items
+   inside clipped lists and scroll areas. The ring never transitions; forced colours get an outline (components/_core.css). Was S1 (Nov 24): 2 px gap + 2 px blue. */
+--focus-ring:0 0 0 var(--border-width-100) var(--color-focus-outer),inset 0 0 0 var(--border-width-100) var(--color-focus-outer);
 --focus-ring-inset:inset 0 0 0 var(--border-width-200) var(--color-focus-outer);
-/* IP4 (Nov 30; rule 7.3): the same ring drawn outside another ring, so no component writes it out: -offset outside a 4 px ring (the Cooper
-   field L and the Cooper comment composer: gap 4–6, blue 6–8), -offset-s outside a 2 px one (the Cooper field M: 2–4, 4–6) */
---focus-ring-offset:0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer);
---focus-ring-offset-s:0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-200) + var(--border-width-400)) var(--color-focus-outer);
+/* IP4 (Nov 30; rule 7.3): the same ring drawn outside another ring, so no component writes it out. 7-F E (Dec 9): no gap, a 2 px ring right
+   against that ring's outer edge (its own pixels can't be shared, the ring is drawn above): -offset outside a 4 px ring (the Cooper field L and the
+   Cooper comment composer: blue 4–6), -offset-s outside a 2 px one (the Cooper field M: blue 2–4) */
+--focus-ring-offset:0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-outer);
+--focus-ring-offset-s:0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-outer);
 /* Fills: neutral (softer · soft · base · strong · stronger), status and accent (soft · base · strong), purpose roles */
 --color-background-neutral-soft:var(--palette-white-alpha-10);
 --color-background-neutral:var(--palette-white-alpha-15);
@@ -338,7 +340,7 @@
 --border-width-150:/* deprecated: a step with no role; the avatar rim is 1 (SP4, Nov 30); removed in 3.0 */1.5px;
 /* Stroke roles (B1, Nov 23): default for every stroke, divider and edge; selected for selected cards and table rows (and pins,
    slider drag); emphasis (4) for the drag outline, the Cooper ring (what Cooper is working on or suggesting; its full rule waits for the
-   Cooper interaction review, phase 2) and the selected ring (SP1, Nov 30). Odd widths snap to 1. The focus ring is --focus-ring (200 + 400, S1). */
+   Cooper interaction review, phase 2) and the selected ring (SP1, Nov 30). Odd widths snap to 1. The focus ring is --focus-ring (1 out + 1 in, 7-F E). */
 --border-width-default:var(--border-width-100);--border-width-selected:var(--border-width-200);--border-width-emphasis:var(--border-width-400);
 --radius-0:0px;--radius-100:4px;--radius-200:8px;--radius-300:12px;--radius-full:1000px;
 --radius-150:/* deprecated: a step with no role, used nowhere (SP4, Nov 30); removed in 3.0 */6px;

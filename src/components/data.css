@@ -54,7 +54,7 @@
 .ifs-avatar--xl{--av:var(--size-56);--av-status:var(--size-16)}
 .ifs-avatar__base{--ring:0 0 0 0 transparent;--edge:0 0 0 0 transparent;position:relative;display:flex;align-items:center;justify-content:center;
   width:100%;height:100%;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:var(--radius-pill);overflow:hidden;
-  background:var(--av-fill,var(--color-collaboration-user-16));color:var(--av-text,var(--color-text-on-solid));box-shadow:var(--edge),var(--ring);
+  background:var(--av-fill,var(--color-collaboration-user-16));color:var(--av-text,var(--color-text-on-solid));box-shadow:var(--ring),var(--edge);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);text-transform:uppercase /* initials and abbreviations are capitals */} /* Label/M/medium, capitals for initials (M avatar, 32) */
 button.ifs-avatar__base{cursor:pointer}
 /* initials type per organism size (Figma overrides the atom text per size) */
@@ -124,7 +124,7 @@ button.ifs-avatar__base:active .ifs-avatar__overlay,.ifs-avatar__base[data-state
   height:var(--size-24);margin:0;border:0;padding-block:var(--space-100);padding-inline:var(--space-100) var(--space-200);
   border-radius:var(--radius-pill);background:var(--color-surface-secondary);color:var(--color-text);white-space:nowrap;
   backdrop-filter:blur(var(--blur-glass-softer));-webkit-backdrop-filter:blur(var(--blur-glass-softer)) /* Figma background blur 20 */;
-  box-shadow:var(--stroke),var(--ring),var(--shadow-risk);
+  box-shadow:var(--ring),var(--stroke),var(--shadow-risk);
   font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium: statuses are sentence case */
 button.ifs-risk{cursor:pointer}
 button.ifs-risk:hover,.ifs-risk[data-state=hover]{background:var(--color-state-hover);--stroke:0 0 0 var(--border-width-default) var(--color-border-soft)}
@@ -208,7 +208,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* ================= ContentCard — content-card-organism (3643:32067) ================= */
 .ifs-content-card{--fill:var(--color-surface-raised);--stroke:0 0 0 0 transparent;--ring:0 0 0 0 transparent;
   position:relative;display:flex;flex-direction:column;gap:var(--space-stack);box-sizing:border-box;padding:var(--space-inset);
-  border-radius:var(--radius-card);background:var(--fill);box-shadow:var(--stroke),var(--ring);color:var(--color-text);text-align:start;
+  border-radius:var(--radius-card);background:var(--fill);box-shadow:var(--ring),var(--stroke);color:var(--color-text);text-align:start;
   transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
 /* a card inside a card or table card takes the nested surface (owner Dec 4; Dark = the same veil, stacked) */
 :is(.ifs-content-card,.ifs-table-card,.ifs-dv-card,.ifs-readiness-card) .ifs-content-card{--fill:var(--color-surface-nested)}
@@ -264,7 +264,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
   .ifs-table-card__filter > .ifs-table-card__filter-narrow{display:flex;width:100%}
 }
 .ifs-table{display:flex;flex-direction:column;gap:var(--space-100);min-width:0;
-  overflow-x:auto;padding:var(--space-100);margin:calc(-1 * var(--space-100))} /* scrolls sideways when the columns' minimum widths don't fit; the 4px padding keeps row focus rings (--focus-ring, 4 out) visible */
+  overflow-x:auto;padding:var(--space-100);margin:calc(-1 * var(--space-100))} /* scrolls sideways when the columns' minimum widths don't fit; the 4px padding keeps row focus rings (--focus-ring, 1 out) visible */
 .ifs-table > *{min-width:min-content}
 /* content-row-molecule (4835:3501) */
 .ifs-table__row{display:grid;grid-template-columns:var(--cols);align-items:center;border-radius:var(--radius-control);min-width:min-content} /* rows widen to the column minimums, so fills and hover cover the whole row */
