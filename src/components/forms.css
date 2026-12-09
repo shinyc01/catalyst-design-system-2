@@ -197,7 +197,7 @@
 /* ---------- Switch ---------- */
 .ifs-switch-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-100);border-radius:var(--radius-control);cursor:pointer}
 .ifs-switch-row__text{display:flex;flex-direction:column;gap:var(--space-50);min-width:0}
-.ifs-switch-row__label{color:var(--color-text-label) /* 3-J */;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+.ifs-switch-row__label{color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* owner Dec 8: Body/M/regular in the body text colour, as checkbox and radio labels (3-J updated) */}
 .ifs-switch-row__desc{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */}
 .ifs-switch-row--disabled{cursor:not-allowed}
 .ifs-switch-row--disabled .ifs-switch-row__label,.ifs-switch-row--disabled .ifs-switch-row__desc{color:var(--color-text-disabled)}
