@@ -2,7 +2,7 @@
 
 > The design system for IFS Copperleaf, enterprise investment planning software: a coded React kit (window.IFS) with tokens, components, rules and patterns. Build screens from IFS.* components and var(--…) tokens only, never raw values. Dark is the default theme; three densities (spacious, comfortable, compact). Light is a draft and not in the kit yet.
 
-Kit 2.0.11, synced into this site 2026-12-09. Links are relative to this file.
+Kit 2.0.12, synced into this site 2026-12-09. Links are relative to this file.
 
 ## Kit files (plain text; read these first)
 
@@ -22,7 +22,7 @@ Kit 2.0.11, synced into this site 2026-12-09. Links are relative to this file.
 - [Make a prototype](start/prototype.html): the catalyst-prototype skill: what it does, setup, prompts
 - [Foundations](foundations/index.html): the 11 foundations: colour, type, space, shape, motion, icons, states, content, accessibility, charts, tokens
 - [Token explorer](tokens.html): every token with its value per density, and deprecated names with their replacement
-- [Components](components/index.html): 222 pages at components/<kebab-name>.html (Button → components/button.html), each with Usage, Code (#code: example code, props, tokens) and Accessibility tabs
+- [Components](components/index.html): 217 pages at components/<kebab-name>.html (Button → components/button.html), each with Usage, Code (#code: example code, props, tokens) and Accessibility tabs
 - [Patterns](patterns/index.html): how components work together: Explore, Cooper, page headers, tables
 - [What’s new](resources/whats-new.html): release notes, newest first
 

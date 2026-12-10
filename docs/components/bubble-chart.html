@@ -7,13 +7,14 @@
 <title>BubbleChart – Components – Catalyst Design System</title>
 <meta name="description" content="BubbleChart: Scatter with a third measure as size; the legend carries a size key (smallest and largest).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
 </head>
 <body data-root="../" data-page="bubble-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -26,50 +27,42 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">8 · Data visualisation</a></div>
     <h1>BubbleChart</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.BubbleChart</code></span><span>Figma: chart-bubble — scatter with a third measure as bubble area. Props: as ScatterChart; data items carry `size`.</span></div>
     <p class="d-lead">Scatter with a third measure as size; the legend carries a size key (smallest and largest).</p>
-    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.BubbleChart</code></span><span>Figma: chart-bubble — scatter with a third measure as bubble area. Props: as ScatterChart; data items carry `size`.</span></div>
     <div id="review-slot" data-component="BubbleChart"></div>
   </header>
 
-  <section class="d-section" aria-labelledby="preview">
-    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
-    <div class="d-stage d-stage--preview" data-gallery="charts.jsx" data-index="24" data-preview="1" role="region" aria-label="BubbleChart preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="charts.jsx" data-index="24" data-name="BubbleChart"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-visualisation-bubblechart--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
   <div class="d-tabset">
   <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
   <div class="d-tabpanels">
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
-  <section class="d-section" aria-labelledby="examples">
-    <h2 id="examples">Examples</h2>
-    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
-    
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Scatter with a third measure as size; the legend carries a size key (smallest and largest).</li></ul></div></div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
     <div class="d-example" id="ex-0">
       <div class="d-example__head"><h3>BubbleChart</h3></div>
-      <div class="d-stage" data-gallery="charts.jsx" data-index="24" data-name="BubbleChart" role="region" aria-label="BubbleChart examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-gallery="charts.jsx" data-index="24" data-name="BubbleChart" role="region" aria-label="BubbleChart examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
   </section>
-
-  <section class="d-section" aria-labelledby="usage">
-    <h2 id="usage">Guidelines</h2>
-    <h3>When to use</h3><ul class="d-list d-soft"><li>Scatter with a third measure as size; the legend carries a size key (smallest and largest).</li></ul>
-    
-    
-    
-    
-  </section>
-
   <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Content</h2>
-    
-    
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
 
-
-  
-
-  
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+  </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
@@ -91,36 +84,34 @@
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
-    <div class="d-token-chips" data-tokens-for="BubbleChart"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+    <div class="d-token-chips" data-tokens-for="BubbleChart"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-    
-    
-    
-    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/curated.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
 </body>
 </html>

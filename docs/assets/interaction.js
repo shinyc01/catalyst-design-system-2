@@ -103,7 +103,7 @@
       { kind: 'dont', cap: 'Don’t replace the whole page when one part fails.', why: 'People lose the parts that loaded.',
         el: () => h('div', { className: 'd-ix-dash d-ix-dash--one' }, loadError('full')) },
       { kind: 'do', cap: 'Keep what loaded, and warn above it when some is missing.',
-        el: () => h('div', { className: 'd-ix-dash d-ix-dash--one' }, h(IFS.Alert, { type: 'warning', title: '2 of 5 sources didn’t load', action: 'Try again', closable: false }), stat()) },
+        el: () => h('div', { className: 'd-ix-dash d-ix-dash--one' }, h(IFS.InlineNotification, { type: 'warning', title: '2 of 5 sources didn’t load', action: 'Try again', closable: false }), stat()) },
     ],
   };
   function Card({ p }) {
@@ -128,9 +128,9 @@
   const USE = {
     '--color-state-hover': 'Hover, every component.', '--color-state-strong-hover': 'Hover when the rest fill is already 10 or 15.',
     '--color-state-pressed': 'Pressed, always: below rest and hover.', '--color-state-selected': 'Selected or current, with a white label.',
-    '--focus-ring': 'The one focus ring: a 2px gap and a 2px blue band, outside.', '--focus-ring-inset': 'Focus inside clipped lists and scroll areas.',
+    '--focus-ring': 'The one focus ring: 2px blue on the edge (1px out, 1px in), no gap.', '--focus-ring-inset': 'Focus inside clipped lists and scroll areas.',
     '--focus-ring-offset': 'Focus outside a 4px ring: the Cooper field and comment composer.', '--focus-ring-offset-s': 'Focus outside a 2px ring.',
-    '--color-focus-inner': 'The page-coloured gap (#0f0f0f) of the focus ring.', '--color-focus-outer': 'The blue band of the focus ring.', '--color-ring-gap': 'The page-coloured gap (#0f0f0f) of rings that aren’t focus.',
+    '--color-focus-inner': 'No longer drawn since 2.0.12 (the ring has no gap); kept until 3.0.', '--color-focus-outer': 'The blue band of the focus ring.', '--color-ring-gap': 'The page-coloured gap (#0f0f0f) of rings that aren’t focus.',
     '--color-border-strong': 'The 1px “current” line and the selected segment’s outline.', '--color-border-selected': 'The edge of a selected chip, checkbox, radio or switch.',
     '--color-background-neutral-softer': 'The disabled fill (5%).', '--color-background-neutral-softer-inverse': 'The disabled fill of a tertiary button.',
     '--color-text-disabled': 'Text you can’t use right now.', '--color-icon-disabled': 'Icons you can’t use right now.', '--color-border-input-disabled': 'The field line when disabled.',

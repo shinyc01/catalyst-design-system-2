@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.11, generated 2026-12-09. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.12, generated 2026-12-09. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -89,10 +89,10 @@ Examples (read before using any component below — shows the data shapes props 
 ### Icon
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Icon artwork exported from Figma reuses fixed ids (clipPath, gradients, masks: e.g. the old cooper-evidence-icon clip0_4131_18650), so a second
-instance on the page would point at the first one's defs (and draw nothing once that one is hidden or gone). Each rendered instance gets
-its own suffix on every id and on the references to it (url(#…), href="#…").
-`function Icon({ name, size = 16, variant, className, style, title })`
+IC-U1 (Figma refresh Dec 9, built Dec 10): icon names follow Figma's fixed names; the old kit names keep working until 3.0 (each warns
+once). player-play-filled is Figma's name for the triangle the kit called player-pause-filled; player-pause-filled keeps that art until
+3.0 (in Figma it is the two bars, today's player-pause-fiiled), so its meaning doesn't change in a 2.x release.
+`function Icon({ name: asked, size = 16, variant, className, style, title })`
 
 ### remOf
 **Tier:** Component
@@ -234,16 +234,21 @@ Your own reply's ⋯ = Edit / Delete (12:46616). Edit → inline editor with Can
 ### UserCard
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: user-card (1440:5059) — legacy (guide: "can be content-card-organism").
-Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label, default "Owner"),
-date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button), draggable (assigned drag handle),
+Figma: user-card (1440:5059) — a specific card for a person on an item (assigned / owner).
+Props: type assigned|owner, name, position, avatar = Avatar props (default Black M), badge (label; default follows type: "Assigned" /
+"Owner", CD-12; null hides it), date (owner: under the badge), checked (show-checkmark-icon), onEdit (assigned: edit icon-button),
 loading, state hover|drag|focus (gallery), onClick.
-`function UserCard({ type = 'assigned', name, position, avatar, badge = 'Owner', date, checked, onEdit, loading, state, onClick, className, ...rest })`
+CD-11 (Figma refresh Dec 9): with onClick the open action is one real button stretched over the card; Edit is its sibling, not inside it.
+CD-10: draggable (assigned; HTML5 drag) and/or onMove / onMoveEnd make the drag handle a button ("Move {name}"): Space picks it up,
+arrows move, Space drops, Esc cancels, announced (IFS.useCardMove; onMove({ col, row }), onMoveEnd({ col, row, cancelled })).
+`function UserCard({ type = 'assigned', name, position, avatar, badge, date, checked, onEdit, loading, state, onClick, draggable, onMove, onMoveEnd, className, style, ...rest })`
 
 ### Collaborator
 **Tier:** Component
 **In handovers:** placed 9× (Value) · usual: type recommended 100%
-Figma: collaborator (1440:6097) — legacy (guide: "can be content-card-organism").
+Figma: collaborator (1440:6097) — a specific row for a person on the collaborators list (CD-19, Dec 10).
+CD-13 (Figma refresh Dec 9): the row is not a Tab stop and has no action of its own: it is a group named by the person; its role select
+and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus.
 Props: type joined|awaiting|recommended, name, position, avatar = Avatar props (default: Green joined, Awaiting, Black recommended),
 role / defaultRole / roles / onRoleChange (dropdown-item; joined + awaiting), iconButton = { icon, label, onClick } (show-icon-button),
 onAdd (recommended: "+" shown on hover/focus), loading, state hover|focus (gallery).
@@ -252,7 +257,7 @@ onAdd (recommended: "+" shown on hover/focus), loading, state hover|focus (galle
 ### FileCard
 **Tier:** Component
 **In handovers:** placed 4× (Explore) · usual: state=Default (100%)
-Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism").
+Figma: file-card (1440:5465) — legacy ("Documents"; guide: "can be content-card-organism"). CD-14: the open button has a pressed step.
 Props: name (long names truncate in the middle, full name as tooltip), date, error (State=error: red tile + delete / retry),
 loading, onDownload (shown on hover/focus), onDelete, onRetry, onClick (open), actions (node replacing the right-hand buttons,
 e.g. a Menu with more or Tooltip-wrapped icon-buttons; shown on hover/focus, always on error), active (keeps the hover look and
@@ -265,7 +270,9 @@ the actions visible, e.g. while its menu is open), state hover (gallery).
 Figma: version-card (2104:4022) — legacy (guide: "can be content-card-organism").
 Props: label (caption, default "Ready to publish"), items = [{ name, type (indicator colour, default orange), meta }] (the List slot),
 secondaryAction / primaryAction = Button props incl. children (default "Schedule" / "Publish"), loading, state hover (gallery).
-`function VersionCard({ label = 'Ready to publish', items = [], secondaryAction = { children: 'Schedule' }, primaryAction = { children: 'Publish' }, loading, state, className, ...rest })`
+onClick (CD-15, Figma refresh Dec 9): opens the version: one real button stretched over the card (named by openLabel, default the
+label), with the focus ring; the buttons sit above it. Without onClick the card has no hover or pressed fill.
+`function VersionCard({ label = 'Ready to publish', items = [], secondaryAction = { children: 'Schedule' }, primaryAction = { children: 'Publish' }, loading, state, onClick, openLabel, className, ...rest })`
 
 ### 
 **Tier:** Component
@@ -284,6 +291,8 @@ Props: type primary|secondary|tertiary|ghost|cooper (Figma "Accent (Cooper)"), s
 iconLeft / iconRight = icon names (Figma show-icon-* + Icon swap), children = Button label.
 Leave out children for Figma show-label=false.
 loading (S2, Nov 24): the loader (system-loader, eight lines since Dec 3) in the icon slot (in place of iconLeft, same size), aria-busy, not clickable; the label stays.
+AC-1 / AC-2 (Figma refresh Dec 9): when loading turns on, "{label}, loading" is announced once, politely (never on a re-render or at mount);
+iconRight hides while loading (Figma's Loading variants are narrower).
 disabledReason (rule 9.10, Nov 26): with `disabled`, the button stays focusable (aria-disabled) and a tooltip says why and what unlocks
 it ("Only portfolio owners can publish"). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).
 The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it
@@ -311,8 +320,15 @@ plus any <a> attribute.
 **In handovers:** placed 1,999× (Value, Explore, Build, Plan, Command) · usual: Shape square 88% · Type ghost 66% · Size s (24) 90%
 Figma: icon-button (71:4250)
 Props: icon (required), type ghost|primary|secondary|tertiary, size l|m|s (default s since 2.0.7, rules 6.2 / 14.15; was m), shape square|circle.
-Always pass a `label` — it becomes the accessible name and tooltip.
-`function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className, ...rest })`
+Always pass a `label` — it becomes the accessible name and the tooltip.
+AC-3 (Figma refresh Dec 9; NV-5): the tooltip is the kit IFS.Tooltip (anchored, so nothing wraps the button), not a native title: shown after
+the pointer wait and at once on keyboard focus, above the button. tooltip: false = no tooltip (a caller that shows its own), or a string /
+node to show instead of the label; hotkey (tooltip hotkey text); tooltipColor "grey" on black surfaces (FB-8: ContextBar, MapBar).
+The tooltip hides while the button's own menu or popover is open (aria-expanded=true).
+AC-4: loading = the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, "{label}, loading" announced once.
+AC-5: disabledReason (rule 9.10), as on Button: with `disabled` it stays focusable (aria-disabled), the tooltip shows the label and the
+reason, and the reason is its description at all times (a hidden copy, aria-describedby).
+`const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className, tooltip, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref)`
 
 ### EvidenceButton
 **Tier:** Component
@@ -366,8 +382,14 @@ inside a cluster, gaps separate clusters."
 MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
-`function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction, className, ...rest })`
+MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+"Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
+`function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction, zoomInDisabled, zoomOutDisabled, openPanel = null, className, onKeyDown, onFocus, ...rest })`
 
 ### MapToolCluster
 **Tier:** Component
@@ -380,7 +402,13 @@ inside a cluster, gaps separate clusters."
 MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
+MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+"Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
 `function MapToolCluster({ children, label, className, ...rest })`
 
 ### MapToolButton
@@ -394,8 +422,14 @@ inside a cluster, gaps separate clusters."
 MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
-`function MapToolButton({ icon, label, active, className, ...rest })`
+MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+"Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
+`function MapToolButton({ icon, label, active, haspopup, expanded, className, ...rest })`
 
 ### MapToolDivider
 **Tier:** Component
@@ -408,7 +442,13 @@ inside a cluster, gaps separate clusters."
 MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default
 (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).
 MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.
-MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.
+MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup ("dialog" | "menu") +
+expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason (AC-5).
+MapToolbar keyboard (AC-13, Figma refresh Dec 9; WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across
+every cluster, Home / End jump to the first / last tool. Custom children get the same keys.
+MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom
+limit; true or a reason string: the button stays focusable and its tooltip says why; default reason "Zoomed in all the way" /
+"Zoomed out all the way"), openPanel ("layers" | "settings" | null: the tool whose panel is open, AC-A2).
 `function MapToolDivider() { return <span className="ifs-map-cluster__divider" role="separator" />; }`
 
 ### NodeHoverActions
@@ -419,8 +459,10 @@ Figma: node-button (1851:191153)
 Contextual menu shown on hover over a framework node; the action depends on the node
 (collapsed → Expand, expanded → Collapse). Acts on that node only — not for global toolbar actions.
 Props: type expand|collapse|isolate-path|submodel (Figma Type; Submodel = Isolate path + Open formula),
-actions = [{ id, icon, label }] to override the preset, onAction(id).
-`function NodeHoverActions({ type = 'expand', actions, onAction, className, ...rest })`
+actions = [{ id, icon, label }] to override the preset, onAction(id), label (the menu's accessible name, default "Node actions").
+Keyboard (AC-16, Figma refresh Dec 9; rule 9.7 menu pattern): one tab stop; ↑ / ↓ move between the actions, Home / End jump to the
+first / last, Enter or Space runs one. Shown from NodeCard `hoverActions` (AC-15); onEscape is called on Esc.
+`function NodeHoverActions({ type = 'expand', actions, onAction, onEscape, label = 'Node actions', className, onKeyDown, onFocus, ...rest })`
 
 ### AddNodeButton
 **Tier:** Component
@@ -429,9 +471,11 @@ actions = [{ id, icon, label }] to override the preset, onAction(id).
 Figma: add-node-button (2879:7311)
 Creates a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.
 Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.
-Props: onAdd(name), onCancel, placeholder (none by default; an example name only, rule 8.46), disabled, editing / defaultEditing / onEditingChange,
-state hover|pressed|typing (forced, gallery), label (accessible name, default "Add node").
-`function AddNodeButton({ onAdd, onCancel, placeholder, disabled, editing, defaultEditing = false, onEditingChange, state, label = 'Add node', defaultValue = '', className, ...rest })`
+Props: onAdd(name), onCancel, placeholder (none by default; an example name only, rule 8.46), disabled, disabledReason (AC-18, rule 9.10:
+with `disabled` it stays focusable, aria-disabled, the tooltip says why and the reason is its description), editing / defaultEditing /
+onEditingChange, state hover|pressed|typing (forced, gallery), label (accessible name, default "Add node").
+AC-17 (Figma refresh Dec 9): after confirm or cancel, focus goes back to the Add node button when it was in the field.
+`function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason, editing, defaultEditing = false, onEditingChange, state, label = 'Add node', defaultValue = '', className, ...rest })`
 
 ### NodeCard
 **Tier:** Component
@@ -448,17 +492,27 @@ Props:
   checkbox + checked/defaultChecked/onCheckedChange (Figma Checkbox), editing + onRename(title)/onCancelEdit (Figma Edit),
   cooper (Cooper ring), outOfFocus (dimmed), disabled, loading (= Skeleton).
   state hover|drag|select|cooper|focus|cooper-drag|out-of-focus|disabled|checkbox|edit|loading forces a Figma State (gallery).
-`function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user, selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange, editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd, onOpen, onDelete, onClick, className, style, ...rest })`
+  hoverActions (AC-15, Figma refresh Dec 9): the node's action menu (NodeHoverActions) beside the card: a type ("expand", "collapse",
+  "isolate-path", "submodel") or NodeHoverActions props ({ type, actions, onAction }). It shows while the pointer is on the node or the
+  menu and while focus is inside the card, stays through a short grace (--motion-duration-100, rule 14.11) so the pointer can cross the
+  gap, and closes on Esc (focus back to the node) and when the pointer and focus leave.
+  CD-6 (Figma refresh Dec 9): the node's name is "{type}, {title}" (e.g. "Strategic objective, Grid reliability"), with or without a badge.
+  CD-7: with draggable, onMove or onMoveEnd the drag handle is a button ("Move {title}"): Space picks the node up, arrows move it one
+  --size-24 step, Space drops, Esc cancels, each step announced (IFS.useCardMove); onMove({ col, row }), onMoveEnd({ col, row, cancelled }).
+  CD-8: state "pressed" (and :active) on a solid node keeps the type fill and steps the edge up to --color-border.
+`function NodeCard({ type = 'strategic-objective', state, title = '{card-title}', caption, badge, counter, stackIcons = true, user, selected, defaultSelected = false, onSelectedChange, checkbox, checked, defaultChecked = true, onCheckedChange, editing, onRename, onCancelEdit, cooper, outOfFocus, disabled, loading, draggable, onDragStart, onDragEnd, onOpen, onDelete, onClick, hoverActions, onMove, onMoveEnd, className, style, ...rest })`
 
 ### SidebarNodeCard
 **Tier:** Component
 **In handovers:** placed 180× (Value, Build) · usual: open no 100% · type value model 100%
 ------------------------------------------------------------------------------------------ 
-Figma: sidebar-node-card (2667:6608) — a node in a side list, dragged onto the canvas.
-Figma marks it legacy ("can be content-card-organism"); kept because the canvas drag flow uses it.
+Figma: sidebar-node-card (2667:6608) — a node in a side list, dragged onto the canvas. A specific component (Figma lists it under
+Specific, "use this"; CD-19, Dec 10).
 Props: title, description, cooper (Cooper ring), dragData (string put on dataTransfer as text/plain),
 onDragStart/onDragEnd, state hover|drag|focus|cooper-hover|cooper-drag (forced, gallery).
-`function SidebarNodeCard({ title = '{card-title}', description, cooper, dragData, state, onDragStart, onDragEnd, className, ...rest })`
+onAdd (CD-9, Figma refresh Dec 9): the way without dragging: Enter, Space or a click places the node (the screen decides where) and
+"{title} added to the canvas" is announced; addedMessage overrides the words (null = none, when the screen announces it).
+`function SidebarNodeCard({ title = '{card-title}', description, cooper, dragData, state, onDragStart, onDragEnd, onAdd, addedMessage, onClick, onKeyDown, className, ...rest })`
 
 ### MapPin
 **Tier:** Component
@@ -480,10 +534,12 @@ Figma: canvas-background (1395:196712), Surfaces.
 Props: image (url; Figma State=Image — a map), view {x, y, zoom} / defaultView / onViewChange (drag to pan,
 ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom, children = world content (absolute-positioned
 in world px), overlay = fixed UI on top (toolbars, mini-map), apiRef receives { setView, fit(bounds) }.
+summary (SF-6, Figma refresh Dec 9): a text summary of what the canvas shows (text or node, e.g. "12 nodes in 3 columns, 2 with errors"),
+visually hidden and the canvas's description (aria-describedby; WCAG 1.1.1).
 baseMap dark|light|imagery (G3, Nov 25): what the map image is, so map glass picks its fill (data-base-map; foundations/layout.css):
 matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85). With an image and no
 baseMap the map is "undeclared" and takes the safe black 85 (user decision, Nov 25). Without an image (a node canvas) no attribute. Put the same attribute on the map container that holds the slots.
-`function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2, children, overlay, apiRef, className, style, ...rest })`
+`function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2, children, overlay, apiRef, summary, className, style, ...rest })`
 
 ### CanvasConnector
 **Tier:** Component
@@ -510,7 +566,8 @@ Figma: sankey-atom (1853:12325) — one Sankey node: connector stub + card.
 Props: type default|measure, label, from, to (values, e.g. "$1.24B" → "$1.27B"; leave `to` out for a single value),
 change (e.g. "4.5%"; Figma compare-data, shown on hover), changeDirection down|up, disabled, state hover (gallery),
 accent = colour of the left accent bar used by the organism (css colour / var).
-`function SankeyNode({ type = 'default', label, from, to, change, changeDirection = 'down', disabled, state, accent, className, style, ...rest })`
+DV-11 (Figma refresh Dec 9): with onClick the node is a button (role="button", Enter / Space run it); without it no role.
+`function SankeyNode({ type = 'default', label, from, to, change, changeDirection = 'down', disabled, state, accent, onClick, onKeyDown, className, style, ...rest })`
 
 ### SankeyHeader
 **Tier:** Component
@@ -531,7 +588,13 @@ Props:
             type=source draws the tall coloured source block (first column, e.g. "6 Goals").
   links   = [{ source, target, value }]  — band colour follows the source block it descends from.
   height (chart body px, default 575), onNodeClick(node), showFit + onFit (value-map-button Input in the corner).
-`function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, className, ...rest })`
+Figma refresh Dec 9:
+  NV-14 compact (Figma Expanded=False: the 24-high strip) and the zoom ruler under the strip (ruler, default true), as CanvasColumns.
+  DV-10 focus highlights a node's path as hover does; a source block is a tab stop. DV-11 nodes are buttons with onNodeClick.
+  DV-13 with more than one source block, a period legend under the strip: each source's colour and its `period` (default its label).
+  DV-14 the body scrolls when the laid-out content is taller than `height`; the strip and Fit stay put. DV-15 node.disabled is passed on
+  (no click).
+`function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, compact, ruler = true, className, ...rest })`
 
 ### TimelinePhase
 **Tier:** Component
@@ -543,8 +606,11 @@ color = a categorical slot 1–12 (rule 10.7; default 1); the pre-2.0.6 family n
 and draw the current role their data-4 step became (deprecated, until 3.0), start / end (fractional slot indexes on the axis),
 tasks = [{ title, label ("Q1 2027"), start, end }], expanded / defaultExpanded / onExpandedChange,
 onAdd, onMore (hover actions), slots (number of axis slots, set by the chart), state hover (gallery).
+Figma refresh Dec 9: DV-17 a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus (the other bars
+darken, rule 10.6); DV-19 each phase and task row says its dates in hidden text ("Q1 2027 to Q2 2027"). The labels come from the chart's
+axis (slotLabels, set by TimelineChart) or startLabel / endLabel on the phase or task. DV-18 rows take the hover fill.
 old group names → the same step-3 targets charts use (audit run 2 T2-14), so one old name draws one colour everywhere
-`function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, tasks = [], expanded, defaultExpanded = false, onExpandedChange, onAdd, onMore, slots = 20, groups = 5, state, className, ...rest })`
+`function TimelinePhase({ title, subtitle, badge, color = 1, start = 0, end = 1, tasks = [], expanded, defaultExpanded = false, onExpandedChange, onAdd, onMore, slots = 20, groups = 5, slotLabels, startLabel, endLabel, state, className, ...rest })`
 
 ### TimelineChart
 **Tier:** Component
@@ -554,7 +620,9 @@ across a 5-year plan); shows sequential vs parallel work.
 Props: groups = [{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis), phases = TimelinePhase props[] (+ id),
 title ("Phase"), onAddPhase (shows the header + on hover, Figma State=Hover), slot positions are global indexes
 across all groups (Q1 2027 = 0, Q2 2027 = 1, … ).
-`function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, state, className, ...rest })`
+DV-16 (Figma refresh Dec 9): the phase header can carry the table header parts, all off by default: sort ('asc' | 'desc' | null) +
+onSort(next), filter ({ applied, onClick }: the column filter button; open IFS.ColumnFilter from onClick), hint (text: FieldHint).
+`function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, sort, onSort, filter, hint, state, className, ...rest })`
 
 ### placeMapSlots
 **Tier:** Utility (function; the kit runs it for you)
@@ -687,7 +755,7 @@ variant chart (content-sized, 12–20rem, D5) | modal (256). children are append
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-column (9862:12468) — one measure across few or time-ordered categories; zero-based, one colour (slot 1).
-Props: data = [{ label, value, reference?, plan?, delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick),
+Props: data = [{ label, value, reference?, plan?, range?: { low, high } (DV-22), delta?, details? }], valueLabel (legend + table), referenceLabel (white peer-median tick), rangeLabel (default "Peer range"),
 references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines), forecastFrom (rule 10.13, as LineChart) = the last
 actual point (a data index or label): a "Today" line after that column and a faint "Actual" zone behind the past columns (only when there
 are columns on both sides); the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel, actualSuffix rename
@@ -876,7 +944,8 @@ Examples (read before using any component below — shows the data shapes props 
 **Tier:** Component
 **In handovers:** placed 363× (Explore, Build, Command, Plan, Value) · usual: Color white 84% · Size s (20) 64%
 Figma: badge-atom (83:52162)
-Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|false|loading (Figma "False" = no fill, sentence-case Label/M/medium caption; info = black fill
+DD-1 (Figma refresh Dec 9): color="ghost" is the name of the no-fill badge (Figma Color=Ghost); "false" / false stay as aliases until 3.0.
+Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|ghost|loading (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill
 with --color-text-info + --color-icon-info, as the Patterns source-card draws it), borderless (drops the black badge's --color-border edge —
 the library's Black variant has that stroke hidden), size l|m|s (default s since 2.0.7, rule 14.15; was m), iconLeft / iconRight (icon names; Figma default shows system-star-favourite on the left),
 indicator = status-indicator state (show-indicator), avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
@@ -903,11 +972,9 @@ onClick makes it a button with Figma Hover/Pressed/Focus states.
 ### RiskStatus
 **Tier:** Component
 **In handovers:** only inside other components (378×); don't place on its own
-Figma: status-risk-molecule (69:1729)
-Props: type success|warning|danger (the status words, rule 1.1; the old word error still works as an alias; info / evaluated removed Dec 3:
-unused, and its purple icon didn't match the blue info text), state hover|focus (forced, gallery) , disabled, loading,
-children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk), onClick → button.
-`function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, className, ...rest })`
+DD-4 (Figma refresh Dec 9; WCAG 4.1.3): announce (opt-in) says the new label once, politely, when the status changes or leaves loading
+after the first render (the same prop on ReadinessStatus and Indicator). Use it where the change matters while the user is on the page.
+`function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, announce, className, ...rest })`
 
 ### ReadinessStatus
 **Tier:** Component
@@ -917,7 +984,7 @@ Props: type success|warning|danger (the status words, rule 1.1; danger = red, e.
 the old words done|error still work as aliases, children = label (Figma Label),
 end = text at the end of the row (Right-section=Text; renamed from `right` in 2.0.7, rule 11.4: `right` still works, deprecated until 3.0)
 OR indicators = [{ type, label }] (Right-section=Status, XS indicators).
-`function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, className, ...rest })`
+`function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, announce, className, ...rest })`
 
 ### Indicator
 **Tier:** Component
@@ -926,7 +993,7 @@ Figma: indicator-molecule (1074:180251)
 Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
 orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
 buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
-`function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, className, ...rest })`
+`function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest })`
 
 ### StatCard
 **Tier:** Component
@@ -936,10 +1003,13 @@ Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on 
 Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
 badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
 compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
-without `from` only the `to` column shows). The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
+without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
+arrow as "to". The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
 Dashboards (Nov 25): one variant, size="m" descriptionPosition="inline" — its height comes from its content (--space-inset all round,
 title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.
-`function StatCard({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', badge, compare, loading, children, className, ...rest })`
+Row of stat cards (B7, owner Dec 9; Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with `cards` = [StatCard props] draws the row:
+rows 1 (every card on one line, equal width) | 2 (two per line), on the grid; children = extra cards/nodes. StatCardsRow stays a deprecated alias.
+`function StatCard({ cards, rows, ...props })`
 
 ### ContentCard
 **Tier:** Component
@@ -952,8 +1022,18 @@ meta = short read-only info at the end of the title row (a count, a date, time l
 iconButton = { icon, label, onClick } (show-icon-button), top / bottom = slot nodes (with no title/description/avatar/control/icons
 the title block is skipped, so a slots-only card holds just its slots),
 tertiaryAction / primaryAction = Button props incl. children (show-buttons, show-tertiary-button, show-primary-button),
-selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button.
-`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, className, ...rest })`
+selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button,
+href → the card opens that page. 5-C (owner Dec 9): with onClick / href and buttons, slots or a control (or any href), the card uses the
+stretched-target pattern (as NodeCard, FileCard, NotificationCard): one real button / link on the title stretched over the card, the other
+buttons beside it as their own tab stops; no button inside a button. No visual change.
+Title (CD-3, rule 2.12): a string title stays on one line with "…"; when it is cut, the kit Tooltip shows the full title on hover and on
+keyboard focus (the card's open button, the card, or the cut title itself, which then becomes focusable). A node title keeps its own layout.
+Control (CD-1): a checkbox, radio or switch passed as `control` with no label of its own is named by the card title (aria-labelledby).
+Move (CD-4): draggable makes the card a real drag source (HTML5 drag; onDragStart / onDragEnd), with the drag look while it is dragged, and
+a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
+(onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
+rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
+`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest })`
 
 ### Table
 **Tier:** Component
@@ -977,13 +1057,20 @@ Props:
   title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.
   rowHeight = content-row min height in px (default 60, Figma content-row-molecule),
   rowProps(row) → { className, style, ...attributes } merged onto that content row (drag states, data-* hooks).
+Figma refresh Dec 9:
+  DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
+    user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
+    at least 240; other text columns stay flexible.
+  DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
+  DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
 The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
-`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, className, ...rest })`
+`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, className, ...rest })`
 
 ### NotificationCard
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: notification-card (9943:5373)
+The tray card (A17, owner Dec 9): the snackbar notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
 Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).
 Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label "Critical").
 actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once
@@ -1016,17 +1103,20 @@ Props: children = hotkey text (Figma "hotkey", default "⌘/").
 **Tier:** Component
 **In handovers:** placed 1,548× (Build, Value, Command, Explore, Plan) · usual: Size s (18) 65%
 Figma: counter-atom (88:24147)
-Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a StatusIndicator state), children = number.
-`function Counter({ size = 's', indicator, children, className, ...rest })`
+Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a StatusIndicator state), children = number,
+indicatorLabel (DD-19, Figma refresh Dec 9; WCAG 1.4.1): the dot said in words after the number, default "new" ("12, new").
+`function Counter({ size = 's', indicator, indicatorLabel = 'new', children, className, ...rest })`
 
 ### ScrollArea
 **Tier:** Component
 **In handovers:** placed 1,265× (Build, Value, Explore, Plan, Command) · usual: top default 100% · Location top 100%
 Figma: scroll-bar-atom (83:57650)
 A scroll container with the Figma bar (8px track, 4px bar) in place of the native scrollbar.
-Props: height / maxHeight (the scroll box), children, label (aria-label; makes the viewport keyboard-focusable),
-plus any <div> attribute on the outer element.
-`function ScrollArea({ height, maxHeight, children, label, className, style, ...rest })`
+Props: height / maxHeight (the scroll box), children, label (aria-label; makes the viewport keyboard-focusable and a named region),
+aria-labelledby (the id of a visible heading that names it; set on the viewport), plus any <div> attribute on the outer element.
+Keyboard (DD-20, WCAG 2.1.1): while the content overflows and nothing inside can take focus, the viewport becomes a tab stop, so the arrow
+keys scroll it; it is a named region when label or aria-labelledby is given, and with neither it warns once in the console.
+`function ScrollArea({ height, maxHeight, children, label, 'aria-labelledby': labelledBy, className, style, ...rest })`
 
 ### ScrollBar
 **Tier:** Component
@@ -1055,6 +1145,8 @@ Props: actions = [{ direction top|right|bottom|left, label, hotkey (display text
 onSelect(action) (any action), onClose (Escape), hover (force the hover wedge: direction — gallery; an action's own `state`
 hover|pressed|focus forces that look on its direction button — gallery),
 autoFocus (focus the first action). Arrow keys move between actions by direction; Enter/Space activate.
+AC-8 (Figma refresh Dec 9): a single-key shortcut (no Mod / Ctrl / Alt) runs only when IFS.shortcutAllowed(e) (not in a text field, shortcuts
+on; rule 9.18). AC-9: focus goes back to where it was before the menu opened, on Esc and after an action, when focus was in the menu.
 `function CircularMenu({ actions = [], onSelect, onClose, hover, autoFocus, className, style, ...rest })`
 
 ### NotificationButton
@@ -1243,14 +1335,18 @@ the IFS.format currency), min, max, step (default 1), suffix, decimals (fixed de
 **In handovers:** placed 37× (Value, Build) · usual: type general 100%
 Figma: search-regular-organism (153:63462)
 Props: placeholder (default "Search"; screens name what it searches, "Search investments", rule 8.46), value / defaultValue / onChange(value, event), onSearch(value) on Enter,
-filter (Figma Filter boolean → filter icon button; onFilter called on click), disabled, state hover|focus (gallery only).
-scope + onScopeRemove (2-E, owner Dec 8): a type / scope filter at the start of the field (global search: only "Assets"), drawn as the
-kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
+filter (Figma Filter boolean → the kit FilterButton, Tertiary S with a 16 icon, SR-1 / SR-9 Dec 9; onFilter called on click), filtersApplied
+(SR-1 / SR-4: the dot while any filter is on; applied filters live behind the button, never as chips), disabled, state hover|focus (gallery only).
+Width (SR-6, Dec 9): 360 by default (a page or table toolbar), 248 in the map bar, full width inside a panel, drawer, popover or column filter.
+scope + onScopeRemove (2-E, owner Dec 8; SR-4 Dec 9: Global Search only): the Global Search type pill at the start of the field (only "Assets"),
+drawn as the kit's removable Chip; its ✕, Delete on the chip, or Backspace in the empty field call onScopeRemove. Part of Search, not its own component.
 A clear (×) button appears once there is text; Escape also clears.
 resultCount (2.0.11, IF-9; Figma "the number of results is announced", 4.1.3, rule 9.19): the screen passes the number of results for the
 current text, and the field announces it politely once typing pauses ("12 results"; 0 = No results for “text”); resultLabel(count, text)
 words it ("12 investments found").
-`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, className, style, ...rest })`
+inputRef (5-P1, Dec 9): a ref to the input (a list search that keeps focus there); onKeyDown runs before the field's own keys (call
+e.preventDefault() to skip them); other input attributes (role, aria-*, autoFocus) pass to the input.
+`function Search({ placeholder = 'Search', value, defaultValue = '', onChange, onSearch, filter, filtersApplied, onFilter, scope, onScopeRemove, disabled, state, resultCount, resultLabel, inputRef, onKeyDown, className, style, ...rest })`
 
 ### Checkbox
 **Tier:** Component
@@ -1328,32 +1424,42 @@ Examples (read before using any component below — shows the data shapes props 
 ### NavItem
 **Tier:** Component
 **In handovers:** only inside other components (3,234×); don't place on its own
-Figma: navigation-panel-atom (1544:2681) — one sidebar row.
+Figma: navigation-panel-atom (1544:2681) — one sidebar row (the atom; SideNav now draws its rows with Tree, A8 Dec 9).
 Props: type parent|child|submenu, active (Figma State=Active / Selected), disabled, cooper (Figma "Cooper recommended"),
-action = { icon, label, onClick } (Figma show-button; Child shows it on hover), expanded (submenu only), state (forced gallery state).
-`function NavItem({ type = 'parent', active, disabled, cooper, action, expanded, state, children, className, onClick, ...rest })`
+action = { icon, label, onClick } (Figma show-button; Child shows it on hover), expanded (submenu only), href (4-A, Dec 9: a link), state (forced gallery state).
+A8 (Dec 9): the child corner arrow is gone; states as every nav row (rule 7.1).
+`function NavItem({ type = 'parent', active, disabled, cooper, action, expanded, href, state, children, className, onClick, ...rest })`
 
 ### NavSubtitle
 **Tier:** Component
 Figma: navigation-panel-atom Type=Subtitle — section heading with optional "+" icon-button.
 `function NavSubtitle({ children, action, className })`
 
+### Tree
+**Tier:** Component
+Figma: navigation-panel-atom Type=Subtitle — section heading with optional "+" icon-button.
+`function Tree({ items = [], value, defaultValue, onSelect, expanded, defaultExpanded = [], onExpandedChange, icons = false, size = 's', role, className, ...rest })`
+
 ### SideNav
 **Tier:** Component
 **In handovers:** placed 2,718× (Value, Build, Explore, Plan, Command) · usual: View collapsed 75% · Page build 95%
 Figma: navigation-panel-organism (1545:2808) — the Level-2 sidebar (sidebar-pattern 4482:99996 is this filled in).
-Props: title (Figma "Bar name"), items: array of
-  { id, label, disabled, cooper, action }                         → Parent row
-  { type:'section', label, action, items:[{ id, label, ... }] }   → Subtitle + Child rows
-  { type:'submenu', id, label, defaultOpen, items:[...] }          → Submenu toggle + Child rows
-value / defaultValue / onSelect(id, item) for the active row; collapsed / defaultCollapsed / onCollapsedChange (View=Collapsed).
-children = Figma Content slot: custom content (e.g. a tree) shown under the title instead of / after the `items` rows.
-`function SideNav({ title, items = [], value, defaultValue, onSelect, collapsed, defaultCollapsed = false, onCollapsedChange, children, className, ...rest })`
+A8 (owner Dec 9): SideNav is the shell (title, collapse, sections with NavSubtitle, the Content slot); its rows are a Tree with no icons
+(icons for the Plan folder tree: `icons`). Props: title (Figma "Bar name"), items: array of
+  { id, label, href, disabled, cooper, action, children: [...] }   → a row; with children a group (caret; with href its label opens the page)
+  { type:'section', label, action, items:[...] }                   → NavSubtitle + its rows
+  { type:'submenu', id, label, defaultOpen, items:[...] }          → deprecated until 3.0 (warns once): a group = a row with children
+value / defaultValue / onSelect(id, item) for the current row; expanded / defaultExpanded / onExpandedChange (open group ids);
+icons, size (the Tree size: m by default, the SideNav row height --size-nav-row; s for the denser Plan folder tree); collapsed / defaultCollapsed / onCollapsedChange (View=Collapsed); hasNew (NV-U2: a dot on the collapsed
+rail's expand button, the kit ArrowButton, for the rare case that a page inside changed; no default use).
+children = Figma Content slot: custom content shown under the rows.
+`function SideNav({ title, items = [], value, defaultValue, onSelect, expanded, defaultExpanded, onExpandedChange, icons = false, size = 'm', collapsed, defaultCollapsed = false, onCollapsedChange, hasNew, children, className, ...rest })`
 
 ### Tab
 **Tier:** Component
 **In handovers:** placed 950× (Build, Plan, Value, Explore) · usual: Size m (36) 41% / l (40) 32%
 Figma: tab (1440:5039). Props: size m|l, selected, disabled, count (Figma show-counter + counter value), state.
+NV-7 (Figma refresh Dec 9): the counter is part of the name with a hidden ", " before it ("Open, 12").
 `function Tab({ size = 'm', selected, disabled, count, state, children, className, ...rest })`
 
 ### Tabs
@@ -1362,20 +1468,35 @@ Figma: tab (1440:5039). Props: size m|l, selected, disabled, count (Figma show-c
 Figma: tab-organism (3412:32038) — peer views of one page; also the table filter (tabs with counts).
 Props: items [{ value, label, count, disabled }], value / defaultValue / onChange(value), size m|l, aria-label.
 Arrow keys / Home / End move between tabs (automatic activation).
-`function Tabs({ items = [], value, defaultValue, onChange, size = 'm', className, ...rest })`
+Overflow (4-B / 4-B2, owner Dec 9): tabs that don't fit go into "More" on every device (no scroll). "More" sits right after the last visible
+tab and looks like a tab ("More" + 16 chevron, no count); it opens the kit Menu with each hidden tab and its count, in order. The selected tab
+always stays in the row: picking a hidden one swaps it in (it takes the last visible place). moreLabel (default "More").
+Panels (NV-6, Figma refresh Dec 9): each tab has an id ("{id}-tab-{value}"); render the content in IFS.TabPanel with the same `tabsId`
+(= Tabs `id`) and `value`: role="tabpanel", aria-labelledby its tab, tabIndex 0 while it holds nothing focusable. A tab gets
+aria-controls only when its panel is on the page. id (optional; one is made when it is left out).
+`function Tabs({ items = [], value, defaultValue, onChange, size = 'm', moreLabel = 'More', id: idIn, className, style, ...rest })`
+
+### TabPanel
+**Tier:** Component
+`function TabPanel({ tabsId, value, selected = true, children, className, ...rest })`
 
 ### Crumb
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: breadcrumb-atom (3492:9413). Props: type previous|current|next, icon (Figma show-icon-left, previous only), disabled, state.
-`function Crumb({ type = 'previous', icon, disabled, state, children, className, ...rest })`
+Figma: breadcrumb-atom (3492:9413). Props: type previous|current (next: deprecated until 3.0, warns once; the trail ends at the
+current page, NV-U6), icon (Figma show-icon-left, previous only), href (4-A, Dec 9: a link; a button only for an in-page action), disabled, state.
+Height --size-control-s (4-T1), Label/M medium (NV-8). The current crumb is plain text with aria-current="page", not focusable (NV-U5).
+`function Crumb({ type = 'previous', icon, href, disabled, state, children, className, ...rest })`
 
 ### Breadcrumb
 **Tier:** Component
 **In handovers:** placed 618× (Build, Plan, Command) · usual: State=Default (100%)
 Figma: breadcrumb-organism (67:4698).
-Props: items [{ label, onClick, disabled }], current (index of the current crumb, default last), onSelect(index, item),
-back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left). Crumbs after `current` render as Type=Next.
+Props: items [{ label, href, onClick, disabled }], current (index of the current crumb, default last), onSelect(index, item),
+back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left).
+NV-U6 (Dec 9): the trail ends at the current page; items after `current` are not shown (they used to render as Type=Next).
+4-C (Dec 9): from 5 levels the middle folds: first, "…" (ghost S IconButton "Show hidden levels", opening the kit Menu with each hidden
+level as a link, in order), parent, current.
 `function Breadcrumb({ items = [], current, onSelect, back = true, className, ...rest })`
 
 ### StageProgress
@@ -1387,6 +1508,8 @@ which are still ahead. Steps are not clickable (rule 14.10); a button or a compl
 Props: steps [{ label, tooltip, status, state }], current (index of the in-progress stage; earlier = completed, later = not started),
 or give each step its own `status`; a step's `state` is for the gallery (hover shows its tooltip).
 Deprecated: active (2.0.10, until 3.0; warns once): the highlight fill is removed (owner Nov 30), so it does nothing.
+NV-9 (Figma refresh Dec 9): when `current` (or a step's status) changes after the first render, the new state is announced once,
+politely: "{label}, in progress" (or "{label}, completed" when the last stage is done). Nothing is said on the first render.
 `function StageProgress({ steps = [], current = 0, active, className, ...rest })`
 
 ### Step
@@ -1415,20 +1538,32 @@ item (2.0.7: the noun paged through, default "issue": "Previous issue" / "Next i
 **Tier:** Component
 **In handovers:** only inside other components (2,730×); don't place on its own
 Figma: canvas-container-atom (1440:5305) — one column heading of the canvas header. Optional action = { icon, label, onClick }.
-`function CanvasColumn({ children, action, className, ...rest })`
+NV-11 (Figma refresh Dec 9): the label is a heading (role="heading", aria-level from CanvasColumns `headingLevel`, default 2, or its own
+`level`). NV-12: a cut name gets the kit Tooltip with the full name on hover and focus, and is focusable only while it is cut (as a stage).
+`function CanvasColumn({ children, action, level, className, ...rest })`
+
+### CanvasColumns
+**Tier:** Component
+**In handovers:** placed 184× (Value, Plan) · usual: State=Default (100%)
+Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.
+CanvasColumns (B1, owner Dec 9; was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).
+Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true), headingLevel (NV-11, default 2).
+NV-13 (Figma refresh Dec 9): the strip sticks to the top of its scrolling area (it has its own surface).
+`function CanvasColumns({ columns, children, ruler = true, headingLevel = 2, className, ...rest })`
 
 ### CanvasHeader
 **Tier:** Component
-**In handovers:** placed 184× (Value, Plan) · usual: State=Default (100%)
-Figma: canvas-header (1440:5321) — column strip under the page header on map views, plus the zoom ruler.
-Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true).
-`function CanvasHeader({ columns, children, ruler = true, className, ...rest })`
+Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.
+CanvasColumns (B1, owner Dec 9; was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).
+Props: columns (array of labels) or children (CanvasColumn elements; Figma "columns" slot), ruler (default true), headingLevel (NV-11, default 2).
+NV-13 (Figma refresh Dec 9): the strip sticks to the top of its scrolling area (it has its own surface).
+`function CanvasHeader(props)`
 
 ### NavBarItem
 **Tier:** Component
 **In handovers:** only inside other components (14,135×); don't place on its own
-Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: active, disabled, state.
-`function NavBarItem({ active, disabled, state, children, className, ...rest })`
+Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: active, disabled, href (4-A, Dec 9: a link), state.
+`function NavBarItem({ active, disabled, href, state, children, className, ...rest })`
 
 ### NavBar
 **Tier:** Component
@@ -1436,41 +1571,33 @@ Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: acti
 Stage values: command | value | explore | build | plan | results ('home' is accepted as an alias of 'command').
 Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Collapsed (12:2340) and Collapsed opened (12:2352).
 One bar (2.0.3: replaces NavBarCollapsed and ResponsiveNavBar). It collapses by its own width: below collapseBelow (px,
-default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton secondary S) that
+default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, A6 Dec 9; was secondary) that
 opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
-Props: stages [{ value, label, disabled }], value / defaultValue / onChange, collapsed (force true/false; omit = by width),
+Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
 logo (node; defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications,
 user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
 `function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, onSearch, onSettings, onNotifications, hasNotifications, user, avatar, actions, className, ...rest })`
 
-### PageHeader
+### EntityHeader
 **Tier:** Component
 **In handovers:** placed 1,023× (Build, Value, Plan, Command) · usual: status progress bar 67%
-Figma: page-header (1588:1971) — Level-3 header at the top of the content area (the instance the Map overview screen uses;
-page-header-pattern / header-pattern are near-duplicates). Props: title, id (Figma ID), onBack (Figma "Show button back"),
-onTitleMenu (the title menu ▾ after the title and ID: opens the entity's ActivityPanel; required on an entity header, rule 12.1), status (node, e.g. an indicator), views (node, a `SegmentedControl size="s"` of icons; a divider precedes it),
-center (node, centred between left and right: e.g. StageProgress), actions (node, right side: e.g. Cooper chip, Share, primary button).
-The blur sits on a ::before layer, so fixed popovers/modals opened from header actions aren't trapped by it.
-Narrow widths (Nov 19, measured on the header itself):
-  1100+   one row as drawn: title · id · status · views | StageProgress | actions · primary.
-  1100+   StageProgress stays in the bar (centred when there is room, else between the title side and the buttons).
-  < 1100  (or when it can't fit at all) StageProgress leaves the bar and opens in a
-          popover from the status (hover shows, click pins; a "Progress" button when there is no status). Decided Nov 19:
-          no separate row for it.
-  < 720   (or whenever one row doesn't fit even without StageProgress) two rows. Row 1: back, title (truncates, never hidden).
-          Row 2, starting under the title (not under back): id + status together, views, the other actions, primary last.
-Props: title, id, onBack, backLabel (the back button's name and tooltip, default "Back"; name the destination: "Back to Value frameworks",
-rule 14.1 / WCAG 2.4.4), onTitleMenu, status, views, center (e.g. StageProgress), actions (secondary actions), primaryAction (the
-main button: always visible, last), progressLabel.
-`function PageHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status, views: viewsIn, center, actions, primaryAction, progressLabel = 'Progress', className, ...rest })`
+EntityHeader variant="map" — Figma: explore-header (key ae9026ad…; Patterns copy 12:175111): the bar under the nav bar on the Explore map; its
+height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
+control height --size-control-s, "Search") + icon-button-filter (round, same height). End ("container-left"): collaborators button (Button
+Tertiary S, users-group, "3/5") + icon-button-comment.
+Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
+default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
+NV-18 (Figma refresh Dec 9): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).
+`function EntityHeader({ variant, ...props })`
 
-### PageTop
+### PageHeader
 **Tier:** Component
 **In handovers:** placed 405× (Value, Command, Plan) · usual: Type default 100%
 Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant
 Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.
-The page intro on a library / list page (a single object's page uses PageHeader instead). Column, gap 20:
+PageHeader (B1, owner Dec 9; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name
+PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
   title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
   then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
   tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
@@ -1478,16 +1605,32 @@ Props: title, description (one line; omit for a title-only page-top), eyebrow (F
 with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
 tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
 With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
-`function PageTop({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })`
+`function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })`
+
+### PageTop
+**Tier:** Component
+Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant
+Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.
+PageHeader (B1, owner Dec 9; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name
+PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:
+  title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),
+  then the actions on the right (Figma "Show button": button Secondary M "Create" with system-pencil-plus (rule 14.2; "Create ▾" with a Menu when the page creates more than one kind of thing));
+  tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) ("show search").
+Props: title, description (one line; omit for a title-only page-top), eyebrow (Figma "cooper": true → "Cooper", or a string)
+with the Cooper Insight mark, actions (node, e.g. <IFS.Button type="secondary" size="m" iconLeft="system-pencil-plus">Create</IFS.Button>),
+tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).
+With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).
+`function PageTop(props)`
 
 ### AppShell
 **Tier:** Component
 AppShell — NOT a Figma component. Reproduces the shell of pattern screen "Map - Overview - Default" (4484:116532):
-48px NavBar across the top, 240px SideNav below it on the left, then the content column with the PageHeader
-(+ optional CanvasHeader) on top, a scrolling content area and an optional side panel on the right.
+48px NavBar across the top, 240px SideNav below it on the left, then the content column with the EntityHeader
+(+ optional CanvasColumns) on top, a scrolling content area and an optional side panel on the right.
 Bar, sidebar, header and panel stay put; only content scrolls.
 Props: navBar, sideNav, header (nodes), panel (node, e.g. <Panel>; right of the content, below the header), bottom (node,
-e.g. a bottom sheet), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
+the ContextBar of a page inside one entity, or the MapBar), cooper (4-E2, owner Dec 9: on a page with no entity, no bar; { prompts, onPrompt,
+showPrompts, onCooper, cooperIndicator } floats the orb and prompts at the bottom end and pads the content; ignored when `bottom` is set), children (content), height (default 100vh), panelMode, onPanelClose, skipLabel (the skip link's text, G4),
 title + module + product (rule 9.27, WCAG 2.4.2): set the browser tab title "{title} – {module} – {product}" while the shell is shown; product defaults to "IFS Copperleaf", a second product passes its own name
 (title = the page's own name; module omitted on a module's landing page); the old title comes back on unmount.
 Panel mode (decided Nov 19, guide/rules.md 3.18): set by the panel's JOB, not the screen.
@@ -1502,7 +1645,7 @@ The shell measures its own width and sets data-size xs|sm|md|lg|xl. A side nav w
 panel with a controlled `expanded`, is left alone.
 Content (rule 3.15): wrap each page's content in `.ifs-page` (page margin on all four sides, 1600 cap, centred); map and canvas
 pages (rule 3.21) fill the content area instead.
-`function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bottom, children, height, skipLabel = 'Skip to content', title, module, product = SHELL_PRODUCT, className, style, ...rest })`
+`function AppShell({ navBar, sideNav, header, panel, panelMode, onPanelClose, bottom, cooper, children, height, skipLabel = 'Skip to content', title, module, product = SHELL_PRODUCT, className, style, ...rest })`
 
 ## patterns-activity
 
@@ -1686,18 +1829,23 @@ Examples (read before using any component below — shows the data shapes props 
 Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill.
 Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"),
   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion
-  jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (accessible name).
+  jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name).
+DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by the avatars and
+CollaboratorsButton. Pass `label` to make one a named image. turn (deg) rotates the pointer (LiveCursors' edge parking).
 Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma.
-`function CollaboratorCursor({ user = 1, name, x, y, wander, className, style, ...rest })`
+`function CollaboratorCursor({ user = 1, name, x, y, wander, label, turn, className, style, ...rest })`
 
 ### LiveCursors
 **Tier:** Pattern helper
 ───────────────────────────── LiveCursors ─────────────────────────────
 Pattern component: layer over a canvas that shows the cursors of the other people who are online.
-Props: users [{ id, name, avatar: { type } | user }], simulate (default true: each cursor wanders between random points,
+Props: users [{ id, name, avatar: { type } | user, idle }], simulate (default true: each cursor wanders between random points,
   like a remote user moving, gliding 1.4 s between them: a demo-only exception, rule 5.1; pass positions instead to drive them from real
-  presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y } }, interval (ms, simulate only).
+  presence data: each update is followed in --motion-duration-100, MP1, Nov 30), positions { [id]: { x, y, idle } }, interval (ms, simulate only).
 The current user never sees their own cursor (inferred).
+Figma refresh Dec 9: DD-5 a person off the visible layer is parked at its edge, the pointer turned toward where they are, the name kept;
+DD-6 a cursor fades out (--motion-duration-200) when the person leaves or goes idle (`idle` on the user or the position; reduced motion:
+no fade); DD-7 "{name} joined" / "{name} left" is announced politely, gathered over a second, never on the first render.
 `function LiveCursors({ users = [], simulate = true, positions, interval = 1400, className, style })`
 
 ### CollaboratorsButton
@@ -1753,7 +1901,7 @@ Props: controller (useCollaboration), open / onOpenChange, trigger (default Coll
 ### CollaboratorsMenu
 **Tier:** Pattern helper
 ───────────────────────────── CollaboratorsMenu ─────────────────────────────
-Pattern component: the drop-in for PageHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
+Pattern component: the drop-in for EntityHeader actions. CollaboratorsButton + CollaboratorsPanel + invite / edit-brief / remove
 modals + the push toast, all wired to one useCollaboration controller.
 Props: controller, defaultOpen, open / onOpenChange.
 `function CollaboratorsMenu({ controller: c, open, defaultOpen = false, onOpenChange })`
@@ -1780,7 +1928,7 @@ Pattern component: modal-organism "Remove this collaborator?": person card (avat
 
 ### collaborationUser
 **Tier:** Pattern helper
-`const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;  // ───────────────────────────── cursor-atom ───────────────────────────── // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill. // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"), //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion //   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (accessible name). // Users 4, 6, 11, 13, 15 use dark text (--color-text-inverse), as in Figma. const DARK_TEXT = []; // G2 (Nov 25): every collaboration colour takes white text (≥ 4.5:1), so no cursor uses dark text function CollaboratorCursor({ user = 1, name, x, y, wander, c`
+`const collaborationUser = avatarType => USER_OF_AVATAR[avatarType] || 16;  // ───────────────────────────── cursor-atom ───────────────────────────── // Figma: cursor-atom (55:1645; set key 80c816a4…) — live multiplayer cursor: cursor-pointer + name pill. // Props: user 1…16 | "cooper" (Figma User; pill = collaboration/user-N, Cooper = user-9 + Cooper visual), name (Figma "user name"), //   x / y (px; when given the cursor is absolutely positioned and follows each new position in --motion-duration-100, MP1; reduced motion //   jumps), wander (LiveCursors simulate only: the demo's slow 1.4 s glide, rule 5.1), label (opt-in accessible name). // DD-8 (Figma refresh Dec 9; WCAG 1.1.1): a cursor is decorative, hidden from screen readers; who is present is said by the avatars and // CollaboratorsButton. Pass `label` to make one a named image. turn (deg) rotates the pointer (LiveCursors' edge p`
 
 ## patterns-comments
 
@@ -1889,7 +2037,7 @@ onDragStart (pointerdown on the title area — compact window is draggable).
 
 ### CooperLimitsNote
 **Tier:** Pattern helper
-Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the bottom sheet.
+Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the context bar.
 Props: type voice|text|fab (Figma Type: Voice opens by default; FAB button = Cooper avatar only),
 value / defaultValue / onChange (text), onSend(text), onTypeChange(type) (mic ↔ keyboard), onAttach, onExpand (hover control:
 "Expand to floating window"), speech (voice transcript; replaces the placeholder while the user talks), onFab (type=fab),
@@ -1976,7 +2124,7 @@ onRetry (error/offline/stopped-before-answer: "Try again"), onRegenerate (stoppe
 ### ChatCollapsedBar
 **Tier:** Component
 **In handovers:** placed 119× (Build, Value, Explore) · usual: Type voice-input 86%
-Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the bottom sheet.
+Figma: chat-collapsed-bar-organism (cf1fb8a41862…) — "chat-inline-quick-mode" (Patterns 12:263488). 320px pill above the context bar.
 Props: type voice|text|fab (Figma Type: Voice opens by default; FAB button = Cooper avatar only),
 value / defaultValue / onChange (text), onSend(text), onTypeChange(type) (mic ↔ keyboard), onAttach, onExpand (hover control:
 "Expand to floating window"), speech (voice transcript; replaces the placeholder while the user talks), onFab (type=fab),
@@ -2107,7 +2255,7 @@ default the title, written as verb + object, "Add reliability model"; never "Do 
 ### CooperChat
 **Tier:** Pattern helper
 CooperChat — the whole Cooper chat behaviour (pattern component; Patterns "Chat" section 67:121910).
-Sizes: closed (avatar + prompt chips in the bottom sheet) → bar (chat-collapsed-bar, voice by default) → compact (floating window)
+Sizes: closed (avatar + prompt chips in the context bar) → bar (chat-collapsed-bar, voice by default) → compact (floating window)
 → full (floating panel, one page margin in). Sending a message adds a UserMessage, then a CooperMessage that runs Analysing (Step n of total) →
 Streaming → Answered; Stop interrupts (keeps the user message; partial answer stays + Regenerate; before any text: Try again).
 Props: size / defaultSize / onSizeChange ('closed'|'bar'|'compact'|'full'), mode / defaultMode ('voice'|'text'),
@@ -2115,7 +2263,7 @@ messages / defaultMessages / onMessagesChange ([{ id, role:'user'|'cooper', text
 (default canned answers), prompts (empty-state chips in the full panel), renderPanel (wrap the full panel, e.g. with HistoryPanel),
 onHistory, historyOpen, speed (ms per streamed word, default 40; 0 = instant), position {right,bottom} for bar/compact (default: --cooper-compact-end / --cooper-compact-bottom),
 fullInset (space around the full panel; default the page margin, the same inset as Explore's map tools, rule 13.3; Nov 20), title / defaultTitle / onTitleChange, onNewChat,
-apiRef receives { send(question), setSize(size) } — e.g. bottom-sheet prompt chips send straight into the chat.
+apiRef receives { send(question), setSize(size) } — e.g. context-bar prompt chips send straight into the chat.
 `function CooperChat({ size, defaultSize = 'closed', onSizeChange, mode, defaultMode = 'voice', onModeChange, messages, defaultMessages = [], onMessagesChange, answer, prompts = ['Highlight all my transformers for me in this area', 'I want to explore flood risks along the coast', 'What happens if I don’t act?'], onHistory, historyOpen, renderPanel, speed = 40, position /* ltr: prop keys {right, bottom}; applied as inset-inline-end */, fullInset = 'var(--layout-float-inset)', title, defaultTitle = 'New chat', onTitleChange, onNewChat, apiRef, className })`
 
 ### 
@@ -2171,7 +2319,7 @@ pin (Figma bool "Pin": false hides the symbol — numbered poles along a route),
 pinIcon (symbol=pin: the white asset icon; Figma Pin types Dum/Village/Station/… are drawn art, pass the nearest asset icon),
 pinStatus neutral|error|warning|evaluated, hierarchy group|segment|structure (symbol=hierarchy-pin: asset-<type> icon),
 defect = MapPinDefect props (symbol=defect), state default|selected (forced, gallery), label (accessible name).
-`function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = true, selected, defaultSelected = false, onSelectedChange, pinIcon = 'asset type-substation', pinStatus = 'neutral', hierarchy = 'group', defect, state, label, className, onClick, ...rest })`
+`function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = true, selected, defaultSelected = false, onSelectedChange, pinIcon = 'asset-type-substation', pinStatus = 'neutral', hierarchy = 'group', defect, state, label, className, onClick, ...rest })`
 
 ### BarChartItem
 **Tier:** Component
@@ -2226,9 +2374,9 @@ searchThreshold, defaultQuery, width (300), className, style.
 
 ### DocumentsContext
 **Tier:** Pattern helper
-Pattern: DocumentsContext — the left side of the value bottom sheet: "Cooper’s context", the progress bar (required context,
+Pattern: DocumentsContext — the left side of the ContextBar: "Cooper’s context", the progress bar (required context,
 until 100 %), the documents button ("1 Document" / "N Documents"; hidden at 0; spinner while uploading), the Upload icon-button
-(editable only) and the popover 4px above the bar (portalled, fixed). Pass it as BottomSheet `left`.
+(editable only) and the popover 4px above the bar (portalled, fixed). Pass it as ContextBar `left`.
 Props: controller (useDocuments()), popoverOffset (px from the bar's left edge, default 12), title (default "Cooper’s context").
 `function DocumentsContext({ controller: c, popoverOffset = 12, title = "Cooper’s context", className })`
 
@@ -2243,7 +2391,8 @@ Props: controller, children, className, style.
 ### DocumentsFeedback
 **Tier:** Pattern helper
 Pattern: DocumentsFeedback — top-right stack under the page header (place it inside the screen, which must be position:relative).
-Errors = alert-organism Type=Error with the error icon; they don't auto-dismiss and close on ✕ or on the user's next action.
+Errors = an error Snackbar (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
+don't auto-dismiss and close on ✕ or on the user's next action.
 "Several files, some rejected" adds "See details" (a modal listing each rejected file and why).
 Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one snackbar timing (rule 14.12: at least
 10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action snackbar; ✕ dismisses.
@@ -2267,7 +2416,10 @@ Props: type file|user (Figma Type) — file: `title` on a Tertiary S button (ico
 content quote|text (Figma Content: quote = left rule + inset, text = plain paragraph), children = the excerpt,
 badge = label (or { label, icon }) of the claim it supports (badge-atom black S, info colour, system-access-point),
 loading (Figma Loading=True skeleton).
-`function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, loading, className, ...rest })`
+date (CD-16, Figma refresh Dec 9): when the source is from, at the end of the head row in soft text (a Date goes through IFS.format.date).
+content="image" (CD-17): src + alt (required; the image is the evidence), children = an optional caption under it. A map thumbnail waits
+for the phase 2 Explore panels.
+`function SourceCard({ type = 'file', title, icon = 'system-file', onOpen, user, content = 'quote', children, badge, date, src, alt, loading, className, ...rest })`
 
 ### EvidenceSection
 **Tier:** Pattern helper
@@ -2316,13 +2468,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### ExploreHeader
 **Tier:** Component
 **In handovers:** placed 274× (Explore, Command) · usual: Cooper badge no 63%
-Figma: explore-header (key ae9026ad…; Patterns copy 12:175111) — the bar under the nav bar on the Explore map; its height follows the tallest part + 4 top and bottom, so 36 / 32 / 32.
-Left (Figma "Content right slot"): smart-search-organism (248 wide, small control height --size-control-s, "Search") + icon-button-filter (round, same height).
-Right ("container-left"): collaborators button (Button Tertiary S, users-group, "3/5") + icon-button-comment.
-Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot),
-collaborators (label, default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra left content),
-actions (node: replaces the right side).
-`function ExploreHeader({ search = {}, onFilter, filtersApplied, collaborators = '3/5', onCollaborators, onComments, hasNewComments, children, actions, className, ...rest })`
+`function ExploreHeader(props)`
 
 ### HomeRowCard
 **Tier:** Component
@@ -2334,19 +2480,19 @@ Props: type primary|secondary, rank (counter-atom S), title, badge (label → ba
 metrics [{ value, label }] (show-metric; Figma shows two: CPV and V/C), liveAlert = MapPinDefect props (show-live-alert),
 collaboration = Avatar props (show-collaboration), media (node: primary right side, e.g. a map), onOpen (card + arrow button),
 openLabel (arrow name, default "Open"), loading, state hover|focus (forced, gallery).
-`function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, className, ...rest })`
+Hover tools (HR-1, Figma Hover variant): on hover and keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with
+onMove) and a ⋯ menu (ghost IconButton S, the kit Menu) before the open button (with menu = Menu items, or onMove). Both sit beside the
+stretched open button, never inside it.
+Reorder (HR-2, WCAG 2.1.1 / 2.5.7; the move model of rule 10.2): onMove(from, to) with 0-based positions; the queue owns the order and
+re-renders the list (key the rows by id). Drag the handle (a drop line marks the gap); or focus the handle: Space picks the row up, ↑ / ↓
+move it one place (onMove at every step), Space drops it, Esc puts it back (onMove to where it started); or Move up / Move down in ⋯.
+Every step is announced (IFS.announce, rule 9.19). index / count give the position and the list length; without them the card counts its
+sibling HomeRowCards in the page.
+`function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, onMove, menu, index, count, className, ...rest })`
 
 ### SideNavTree
 **Tier:** Pattern helper
-Pattern: SideNavTree — navigation-panel-organism (sidebar-organism View=Expanded/Collapsed) whose Content slot holds a
-folder tree, as the Plan stage draws it (Patterns 244:120655). Same shell as IFS.SideNav (title H4 in sentence case + collapse).
-Tree row: 32px, padding 8/8/8/4, caret (folders) + chat-folder 16 + Body/M/medium label; children indent 18px with a
-hairline guide. The open path (folders above the current row) gets a --color-border-soft outline; the current row also the
---color-state-selected fill and the 1 px --color-border-strong start-edge line (Q1; hover --color-state-hover, pressed --color-state-pressed; rule 7.1). Sections (e.g. "Ad hoc plans") = NavSubtitle + flat rows.
-Props: title, tree [{ id, label, folder (default: has children), children: [...] }], sections [{ label, action, items: [{ id, label }] }],
-value / defaultValue / onSelect(id, item), expanded / defaultExpanded (ids) / onExpandedChange,
-collapsed / defaultCollapsed / onCollapsedChange.
-`function SideNavTree({ title, tree = [], sections = [], value, defaultValue, onSelect, expanded, defaultExpanded = [], onExpandedChange, collapsed, defaultCollapsed = false, onCollapsedChange, className, ...rest })`
+`function SideNavTree({ tree = [], sections = [], ...rest })`
 
 ## patterns-table
 
@@ -2359,10 +2505,12 @@ Examples (read before using any component below — shows the data shapes props 
 Figma: smart-search-organism (2145:3758) — the Cooper search bar (Figma placeholder "Ask anything…"; the kit default is "Search", rule 8.46) (shown in older screens as "ai smart search").
 Props: type text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens),
 placeholder, value / defaultValue / onChange(value), onSubmit(value) on Enter or suggestion pick, onClear,
-suggestions (strings or {label,type,query}; shown in a search-modal while focused), suggestionsTitle, listening (voice: "…" state),
+suggestions (strings or {label,type,query}; SR-3, Dec 9: the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code,
+rule 14.26), suggestionsTitle, listening (voice: "…" state),
 recording (IF-11: the mic is on and words are arriving: keeps the listening look and a trailing "…" after the text; clear stays available; Figma 2145:4545),
-disabled, width (default 360, Figma), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
-state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageTop and ExploreHeader pass "/", rule 9.18).
+disabled, width (default 360, Figma; SR-6, Dec 9: 360 in a page or table toolbar, 248 in the map bar, "100%" inside a panel, drawer or popover), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),
+The focus ring shows on any focus, a click included (SR-5, Dec 9, rule 7.3). The voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9).
+state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageHeader and EntityHeader variant="map" pass "/", rule 9.18).
 The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
 `function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })`
 
@@ -2489,7 +2637,7 @@ Props:
   title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),
   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
   loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),
-  pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageTop above the card with the table's tab filter and search in it).
+  pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
 `function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, className, style })`
 
 ## patterns-trace
@@ -2584,11 +2732,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### StatCardsRow
 **Tier:** Component
 **In handovers:** placed 93× (Build, Command) · usual: Type 1 row 100%
------------------------------------------------------------------------------------------- 
-Figma: stat-cards-row (key 88ffaeba129d4876c6ded6e6f3bbe9e983a8b46c; Patterns copy 12:104002), stat (12:121119)
-A row of stat-card-organism (StatCard). Props: rows 1 | 2 (Figma Type "1 row" = all cards in one line, equal width;
-"2 rows" = two per line), cards = [StatCard props] (Figma draws 4), children = extra cards/nodes.
-`function StatCardsRow({ rows = 1, cards = [], children, className, ...rest })`
+`function StatCardsRow(props)`
 
 ### PreviewWidgetCard
 **Tier:** Component
@@ -2657,7 +2801,7 @@ component child gets `bare` too, so a kit chart drops its own frame and header: 
 Pattern: WidgetBoard — widgets on a 3-column grid in rows of 1–3, with the Widget Builder rules:
 Auto / Fill widths (1/3 · 1/2 · 2/3 · 3/3), same height in a row, resize by edge handles (snap, limits, reflow),
 drag & drop by ⋮⋮ (indicator line → drop zone after 300 ms, blocked rows with tooltips, Esc cancels), ⋮ menu
-(Resize S/M/L, Remove), toast with Undo. A dashboard is one untitled section; a report has many titled sections.
+(Move, Resize S/M/L, Share, Remove), toast with Undo. A dashboard is one untitled section; a report has many titled sections.
 Props:
   value / defaultValue / onChange(layout) — layout = { sections: [{ id, title, rows: [{ id, items: [widgetId], widths: null | [sixths] }] }] }
   widgets = { [id]: { kind: 'text'|'chart'|'metrics'|'wide', title, render(ctx) → node, bare } }
@@ -2705,9 +2849,10 @@ open / defaultOpen / onOpenChange, onSelect(item), align end|start, position dow
 size s (200, action menus) | l (320 = popover width, items with descriptions), label (accessible name).
 more (true or a label): the standard "more actions" trigger, a ghost S IconButton with ⋯ (system-dots-horizont).
 Item extras: destructive (red, moved last after a divider), copy (a "Copy link" item: shows "Copied" ✓ for 2 s and stays open),
-submenu (same as items). width (px) only for a one-off fixed width; prefer size.
+submenu (same as items), href (4-A, Dec 9: the item is a link, for a menu of pages). width (px) only for a one-off fixed width; prefer size.
 The one menu of the kit (2.0.3: replaces ActionMenu, CommentMenu, CooperMenu and the comment/thread ⋯ menus).
-Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger.
+Keyboard: ↑/↓ move, Home/End, Enter/Space run, → / ← open / close a submenu, Esc closes and refocuses the trigger, a letter moves to the next item
+starting with it (typeahead, 3-G).
 `function Menu({ items = [], trigger, more, anchor, inline = false, open, defaultOpen = false, onOpenChange, onSelect, align = 'end', position = 'down', size = 's', width, label = 'Menu', className, style })`
 
 ### Select
@@ -2778,7 +2923,7 @@ indicator warning|danger|success|info (Figma "Show indicator"), counter (Figma s
 system-close; Delete/Backspace also removes; its name is "Remove {label}", SO-5), disabled, state hover|pressed|focus.
 kind (C-3, owner Dec 8: chips that behave differently are told apart):
   selection (default): a filter value that toggles on and off (aria-pressed);
-  input: a value someone chose (the Search scope chip, an applied filter): the selected fill plus the ✕ (Figma removable chip); it never
+  input: a value someone chose (the Global Search type pill, Search scope; applied filters never show as chips, SR-4): the selected fill plus the ✕ (Figma removable chip); it never
     toggles and has no aria-pressed; its only action is remove (the ✕, Delete or Backspace, onRemove);
   suggestion (2.0.11, SO-4; Figma Usage: a suggestion "runs once"): no on state, no aria-pressed, no ✕; it only calls onClick.
 A selection chip with onRemove is deprecated (until 3.0): it warns once and behaves as input. Never mix kinds in one group.
@@ -2787,13 +2932,18 @@ A selection chip with onRemove is deprecated (until 3.0): it warns once and beha
 ### ChipRow
 **Tier:** Component
 ---------- ChipRow ----------
-A row of filter chips that stays on one line (3-B, owner Dec 8): the chips that fit show; the rest go behind a "+N" chip that opens a compact
-Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them, each still removable (not a tooltip: a tooltip cannot hold buttons,
-WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is never clipped. Tables filter with their column filters by default; a chip
-filter row is only for a special table (or a map) that needs filters beyond its columns (rule 14.5).
-Props: children (Chip elements, usually removable, each with a key), label (accessible name of the group, default "Filters"),
+A row of chips that stays on one line. By use (B5, owner Dec 9; rule 14.5):
+- quick filters people click (the default; Command, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch,
+  Tab to a chip) with a fade on the side that has more; never "+N", so every preset stays one click away and in place.
+- fold: chips that show values already set and can only be removed (input chips with ✕, like the MultiSelect values in a field): the chips that
+  fit show; the rest go behind a "+N" chip that opens a compact Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them,
+  each still removable (not a tooltip: a tooltip cannot hold buttons, WCAG 1.4.13). The "+N" sits outside the clipped row, so its popover is
+  never clipped.
+Tables filter with their column filters by default; a chip filter row is only for a special table (or a map) that needs filters beyond its
+columns (rule 14.5). Never a row of applied filters: those live behind the filter button, which shows the dot (SR-4, owner Dec 9).
+Props: children (Chip elements, each with a key), label (accessible name of the group, default "Filters"), fold (the "+N" mode, above),
 moreTitle (popover title, default "More filters"), moreLabel(n) (the +N chip's accessible name, default "n more filters").
-`function ChipRow({ children, label = 'Filters', moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest })`
+`function ChipRow({ children, label = 'Filters', fold = false, moreTitle = 'More filters', moreLabel = n => `${n} more filters`, className, style, ...rest })`
 
 ### Calendar
 **Tier:** Component
@@ -2900,7 +3050,9 @@ Props: stroke (Figma Stroke: true = 48px glass ring for non-black surfaces; fals
 indicator (Show indicator), label (tooltip + accessible name, Figma tooltip "{label}" with a hotkey), hotkey (default IFS.cooperHotkey: Ctrl+. or
 ⌘. by platform, Nov 25; Figma's "/" moved to search, rule 9.18), state hover|pressed|focus (gallery),
 disabled, onClick. The FAB hides while Cooper chat is open (one entry point).
-`function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey = IFS.cooperHotkey, tooltip = true, state, className, ...rest })`
+AC-10 (Figma refresh Dec 9): with `indicator` the accessible name adds ", new insight" (the dot alone is not read); the tooltip stays plain.
+tooltipColor: "grey" on a black surface (FB-8; the bar's orb passes it).
+`function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest })`
 
 ### PromptButton
 **Tier:** Component
@@ -2922,22 +3074,41 @@ disabled, state hover|focus (gallery), onClick.
 zoom-slider-atom (3275:483), used in the Explore bottom sheet. value 0–100 (Figma "%"), keyboard ←/→.
 `function ZoomSlider({ value, defaultValue = 20, onChange, label = 'Zoom', className })`
 
-### BottomSheet
+### ContextBar
 **Tier:** Component
 **In handovers:** placed 2,128× (Value, Build, Plan, Command, Explore) · usual: In progress true 97%
-Figma: base-bottom-sheet-organism (4406:25590), value-bottom-sheet-organism (789:37502), explore-bottom-sheet (72:4676)
-The Cooper entry point at the bottom of the content area, 40px tall, full width. Place it in AppShell's `bottom` slot.
-Props (all types): type base|documents|explore (base = broad pages; documents = every page inside one entity, rule 14.18;
-'value' is the old name for documents and still works; explore = Explore tab),
-prompts (labels → PromptButton M; Figma shows two), onPrompt(label), showPrompts (default true), showCooper (show-cooper, default true),
-onCooper (FAB click), cooperIndicator (FAB Show indicator; Figma sheets turn it off).
-type="documents" (or "value"): inProgress (Figma In progress: shows the coverage bar), coverage 0–100, cooperContext (cooper-context, default true),
-  documents = { label, icon, onClick } (show-documents-button, tertiary M), onUpload (show-upload-button; omit on an Active framework = read-only).
-type="explore": fields [{ key, label, options, value, zoom }], values/onFieldChange(key, value), zoom/onZoomChange, lastSync,
-  tools [{ icon, label, onClick }] (ghost S icon buttons). `left` replaces the whole left side for any type.
-Narrow widths (e.g. 600px): the left side shrinks first (coverage bar, then the map fields scroll sideways), then the
-prompts scroll sideways; the FAB, buttons and map tools never get cut.
-`function BottomSheet({ type = 'base', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, left, className, ...rest })`
+Figma: value-bottom-sheet-organism (789:37502); renamed ContextBar (owner Dec 9, 4-E; was BottomSheet).
+One entity's context documents at the bottom of the content area (Cooper's context, N Documents, upload), 40 tall, full width,
+in AppShell's `bottom` slot, on every page inside one entity (rule 14.18). The orb and prompts sit in it only so the two don't clash.
+Pages with no entity (PageHeader pages: Command, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell `cooper`, 4-E2).
+Props: prompts (labels → PromptButton M), onPrompt(label), showPrompts (default true), showCooper (default true), onCooper (FAB click),
+cooperIndicator (FAB Show indicator; Figma bars turn it off), inProgress (shows the coverage bar), coverage 0–100, cooperContext (default true),
+documents = { label, icon, onClick } (tertiary M), onUpload (omit on an Active framework = read-only), left (replaces the whole left side,
+e.g. DocumentsContext). type: "documents" (default; "value" is the old name and still works); "base" is deprecated until 3.0 (warns once:
+pages with no entity float the orb instead); "explore" is deprecated until 3.0 (warns once: use MapBar).
+Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then the prompts hide; the FAB and buttons never get cut.
+`function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, left, className, ...rest })`
+
+### MapBar
+**Tier:** Component
+Figma: explore-bottom-sheet (72:4676); its own part MapBar (owner Dec 9, B2; was BottomSheet / ContextBar type="explore").
+The Explore / Study map bar: map fields, zoom, last sync, map tools, and the orb. It reuses the bar shell.
+Props: fields [{ key, label, options, value, zoom }], values / onFieldChange(key, value), zoom / defaultZoom / onZoomChange, lastSync,
+tools [{ icon, label, onClick }] (ghost S icon buttons), left (replaces the whole left side), prompts / onPrompt / showPrompts / showCooper /
+onCooper / cooperIndicator as ContextBar. Narrow: the map fields scroll sideways, then the prompts hide; the FAB and map tools never get cut.
+`function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, left, className, ...rest })`
+
+### BottomSheet
+**Tier:** Component
+BottomSheet: the old name of ContextBar (owner Dec 9, 4-E), deprecated until 3.0 (warns once). type explore → MapBar, base → the
+deprecated base bar, documents / value → ContextBar.
+`function BottomSheet({ type = 'base', ...props })`
+
+### CooperFloat
+**Tier:** Component
+4-E2 (owner Dec 9): on a page with no entity the orb and prompts float at the bottom end (PromptButton M + FtaButton), no bar.
+AppShell renders it from its `cooper` prop and gives the content bottom padding so nothing hides under it.
+`function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, cooperIndicator = false, className })`
 
 ## surfaces
 
@@ -2963,26 +3134,38 @@ time (IFS.isTruncated for a cut-off value). Default side: under the anchor (type
 beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
 side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
 host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
+FB-6 (Figma refresh Dec 9): while shown, the anchored bubble adds its id to the anchor's aria-describedby (removed when it hides), except
+when its text is the anchor's accessible name already; describe={false} turns this off (IconButton: the tooltip is its label).
 `function Tooltip(props)`
+
+### InlineNotification
+**Tier:** Component
+Figma: alert-organism (1440:5440); renamed InlineNotification (A17, owner Dec 9: "Alert" wasn't clear). IFS.Alert is a deprecated alias until 3.0.
+A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
+Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
+showIcon (Figma show-icon, default off), action = button label (Primary S; absent = show-button off), onAction, onClose (shows the close
+icon-button; Figma show-close-icon), closable=false to hide it. Its look (E / F / D) is still open; the classes stay .ifs-alert* until then.
+`function InlineNotification({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest })`
 
 ### Alert
 **Tier:** Component
 **In handovers:** placed 6× (Explore, Value) · usual: Type success 83%
-Figma: alert-organism (1440:5440)
-Props: type error|warning (success = Figma variant only: screens never use a success Alert, rule 14.12), title, children = Body text, showIcon (Figma show-icon, default off),
-action = button label (Primary S; absent = show-button off), onAction, onClose (shows the close
-icon-button; Figma show-close-icon), closable=false to hide it.
-`function Alert({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest })`
+Alert: the old name of InlineNotification (owner Dec 9, A17), deprecated until 3.0 (warns once): use InlineNotification.
+`function Alert(props)`
 
 ### Snackbar
 **Tier:** Component
 **In handovers:** placed 59× (Build, Value, Command, Explore) · usual: Property 1=primary (69%)
 Figma: snackbar-organism (3795:29459)
-Props: title, children = description (Content slot), secondaryAction / primaryAction = { label, onClick }
-(Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'), onClose (close icon-button; showClose=false hides it).
+The snackbar notification (A17, owner Dec 9): the result of your own action (title only, e.g. "Optimization completed", an optional action
+such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
+Props: title (Label/M/medium; the title only: no details, place or time), avatar = Avatar props (someone else's event; size m, 32),
+status warning|error (the status icon before the title; default none, no bar or glow: option A, muted),
+secondaryAction / primaryAction = { label, onClick } (Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'),
+onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = a description line: still supported, but the snackbar shows the title only.
 Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the
 message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
-`function Snackbar({ title, children, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })`
+`function Snackbar({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })`
 
 ### toast
 **Tier:** Component
@@ -3000,13 +3183,14 @@ Hook form: const show = useSnackbar(); show({ title: 'Saved' })
 **Tier:** Component
 The one snackbar timing (rule 14.12), for IFS.toast and any pattern that shows its own Snackbar (Documents feedback):
 useSnackbarTiming({ action, duration, onClose }) → handlers to spread on the snackbar's wrapper (hover / focus hold it).
-`function useSnackbarTiming({ action, duration, onClose, order })`
+restart (FB-12): a changing value starts the timer again from the full time (IFS.toast with the same title and text as one showing).
+`function useSnackbarTiming({ action, duration, onClose, order, restart })`
 
 ### Overlay
 **Tier:** Component
 **In handovers:** placed 197× (Value, Build, Plan, Explore, Command) · usual: Type base 98%
 Figma: overlay-background (338:21403)
-Props: type strong (--color-overlay-screen-strong + --blur-40) | base (no blur), onClick, inline (absolute, not fixed).
+One overlay (SF-7, owner Dec 9): --color-overlay-screen, no blur. Props: type strong | base (kept until 3.0; both draw the same), onClick, inline (absolute, not fixed).
 `function Overlay({ type = 'strong', inline, className, ...rest })`
 
 ### Modal
@@ -3014,10 +3198,12 @@ Props: type strong (--color-overlay-screen-strong + --blur-40) | base (no blur),
 **In handovers:** placed 93× (Build, Explore, Plan) · usual: Color modal 100%
 Figma: modal-organism (4169:208596)
 Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),
-secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Tertiary L + Primary L, split footer),
+secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
 footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,
-overlay strong|base|none, width, inline (renders the card in place without overlay — gallery).
-`function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryAction, primaryAction, footer, dismissible = true, overlay = 'strong', width, inline, className, style })`
+overlay strong|base (the one overlay; both draw the same) | none, size s|m|l (5-B, owner Dec 9, by task; rule 3.17): s 400 (default; a confirmation or one decision, at most 1–2 fields),
+m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin.
+width: deprecated until 3.0 (warns once; use size). inline (renders the card in place without overlay — gallery).
+`function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryAction, primaryAction, footer, dismissible = true, overlay = 'strong', size = 's', width, inline, className, style })`
 
 ### Drawer
 **Tier:** Component
@@ -3028,7 +3214,12 @@ Props: open / defaultOpen / onOpenChange, title (Header slot), expanded / defaul
 showClose (show-button-close), tabs (node, show-tabs), subtitle + segmented (node, show-subtitle /
 show-segmented-control), children (Content slot), side right|left, overlay none|strong|base,
 height, inline (renders in place — gallery). Esc closes.
-`function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style })`
+dismissible (default true; SF-5, rule 14.14 "blocking"): false hides ✕ and collapse, and Esc and the overlay click do nothing, until the
+screen closes it (open=false) when the task is done.
+Three states (SF-U1, owner Dec 9; the same logic as the Cooper chat, orb → small → large): folded (expanded=false: header only), small
+(today's width, --layout-region-panel 380) and large (the large panel width, --layout-region-panel-l 600). size / defaultSize small|large /
+onSizeChange; resizable (default true) shows the second header button that switches small ↔ large.
+`function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, dismissible = true, size, defaultSize = 'small', onSizeChange, resizable = true, tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style })`
 
 ### Panel
 **Tier:** Component
@@ -3040,6 +3231,7 @@ red = errors / open questions, orange = warnings only), showEvidence (show-evide
 onEvidence, onClose (shows ✕ instead of the collapse toggle; the panel then never collapses), collapsible (default true: every panel can fold;
 false only when a screen is specifically asked to stay open: no toggle, always open; rule 3.18, Nov 20), full (fills the content area),
 children (Content slot). Lives in the page layout: no scrim, no focus trap.
+Name (SF-3): the open panel's region is named by its title (aria-labelledby on the h2), a string or a node; the rail by aria-label.
 `function Panel({ title, actions, expanded, defaultExpanded = true, onExpandedChange, dot, showEvidence = true, onEvidence, onClose, collapsible = true, full, children, className, style })`
 
 ### Popover
@@ -3049,11 +3241,13 @@ Figma: popover-organism (4394:56471)
 Props: trigger (element; click toggles), open / defaultOpen / onOpenChange, align start|end,
 title (Title slot; absent = show-title off), count (counter-atom), showClose,
 search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),
-the field shows ✕ to clear once it has text, onFilter (show-filter: Secondary M icon-button),
+the field is the kit Search (5-P1, Dec 9: ✕ once it has text, Esc clears), onFilter (show-filter: the in-field FilterButton; filtersApplied = its dot),
 children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.
+Name (SF-4): role="dialog" is named by the title (aria-labelledby, a string or a node); with no title, by the trigger. An inline popover
+with no title takes aria-label / aria-labelledby from the screen.
 size m (default) | s: the compact popover for small pick lists (3-B compact popover, owner Dec 8): 280 wide, a compact header (title Label/M in
 text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's "+N" uses it.
-`function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, children, width, inline, className, style })`
+`function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, className, style })`
 
 ### FloatingBar
 **Tier:** Component
@@ -3061,7 +3255,10 @@ text soft, a 16 counter, no divider) and tighter content; the title stays option
 Figma: floating-bar-organism (7405:22521)
 Props: category (type label, e.g. "Folder"), categoryIcon (default "chat-folder"), item (name or "3 items selected"),
 badge (node next to the item, e.g. an indicator), secondaryAction / primaryAction = { label, onClick }
-(Tertiary M + Primary M) or actions (node), onClose (✕ and Escape — clears the selection),
+(Secondary M + Primary M, SF-U3) or actions (node), onClose (✕ and Escape — clears the selection),
 open (default true), inline (in place instead of fixed top-centre — gallery).
+Keyboard (SF-2, the ARIA toolbar pattern, as ToolGroup): one tab stop; ← / → (mirrored in RTL) and Home / End move across its buttons and ✕.
+Announced (SF-1, rule 9.19): when the bar appears, or its item text changes while it is open, the item text is said once, politely
+(IFS.announce); other re-renders say nothing. An inline bar (gallery) is not announced.
 `function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, secondaryAction, primaryAction, actions, onClose, open = true, inline, className, style })`
 

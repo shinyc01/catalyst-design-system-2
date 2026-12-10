@@ -114,9 +114,9 @@
 
   /* Tokens */
   const USE = {
-    '--focus-ring': 'The focus ring on every control: 2px gap + 2px blue, outside.', '--focus-ring-inset': 'Focus inside clipped lists and scroll areas.',
-    '--focus-ring-offset': 'Focus outside a 4px ring (Cooper field and composer).', '--focus-ring-offset-s': 'Focus outside a 2px ring.',
-    '--color-focus-inner': 'The page-coloured gap (#0f0f0f) of the focus ring.', '--color-focus-outer': 'The blue ring of focus.', '--color-ring-gap': 'The page-coloured gap (#0f0f0f) of rings that aren’t focus.',
+    '--focus-ring': 'The focus ring on every control: 2px blue on the edge (1px out, 1px in), no gap.', '--focus-ring-inset': 'Focus inside clipped lists and scroll areas.',
+    '--focus-ring-offset': 'Focus right outside a 4px ring (Cooper field and composer), no gap.', '--focus-ring-offset-s': 'Focus right outside a 2px ring, no gap.',
+    '--color-focus-inner': 'No longer drawn since 2.0.12 (the ring has no gap); kept until 3.0.', '--color-focus-outer': 'The blue ring of focus.', '--color-ring-gap': 'The page-coloured gap (#0f0f0f) of rings that aren’t focus.',
     '--size-target-min': 'The smallest clickable box: 24 × 24, every density.',
     '--color-surface-elevation-1-solid': 'Floating glass with reduced transparency.', '--color-surface-elevation-2-solid': 'Level 2 glass with reduced transparency, and glass over light content.',
     '--color-surface-secondary-solid': 'The modal and a lifted chart card with reduced transparency.',

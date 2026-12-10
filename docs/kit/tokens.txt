@@ -66,6 +66,7 @@
 --color-border-soft: var(--palette-core-200)
 --color-border: var(--palette-core-300)
 --color-border-strong: var(--palette-core-450)
+--color-scroll-thumb: var(--palette-core-450)
 --color-border-floating: var(--palette-core-200)
 --color-border-soft-inverse: var(--palette-black-alpha-10)
 --color-border-inverse: var(--palette-black-alpha-20)
@@ -103,10 +104,10 @@
 --color-focus-inner: var(--palette-core-60)
 --color-focus-outer: var(--palette-info-400)
 --color-ring-gap: var(--palette-core-60)
---focus-ring: 0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer)
+--focus-ring: 0 0 0 var(--border-width-100) var(--color-focus-outer),inset 0 0 0 var(--border-width-100) var(--color-focus-outer)
 --focus-ring-inset: inset 0 0 0 var(--border-width-200) var(--color-focus-outer)
---focus-ring-offset: 0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer)
---focus-ring-offset-s: 0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-200) + var(--border-width-400)) var(--color-focus-outer)
+--focus-ring-offset: 0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-outer)
+--focus-ring-offset-s: 0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-outer)
 --color-background-neutral-soft: var(--palette-white-alpha-10)
 --color-background-neutral: var(--palette-white-alpha-15)
 --color-background-accent-black-strong: var(--palette-core-0)
@@ -142,6 +143,9 @@
 --color-state-selected: var(--palette-white-alpha-5)
 --color-state-control-hover: var(--palette-white-alpha-15)
 --color-state-control-pressed: var(--palette-white-alpha-10)
+--color-state-nav-hover: var(--palette-white-alpha-30)
+--color-state-nav-pressed: var(--palette-white-alpha-20)
+--color-state-nav-current: var(--palette-white-alpha-20)
 --color-state-control-open: var(--palette-white-alpha-20)
 --color-background-button-secondary: var(--palette-white-alpha-20)
 --color-background-button-secondary-hover: var(--palette-white-alpha-30)
@@ -173,7 +177,7 @@
 --color-background-accent-dark-amber-strong: var(--palette-warning-700)
 --color-background-comment-pin: var(--palette-info-600)
 --color-overlay-element: var(--palette-white-alpha-20)
---color-overlay-screen: var(--palette-black-alpha-30)
+--color-overlay-screen: var(--palette-black-alpha-60)
 --color-overlay-screen-strong: var(--palette-black-alpha-60)
 --color-shadow-elevation-1: var(--palette-black-alpha-25)
 --color-shadow-elevation-2: var(--palette-black-alpha-25)
@@ -511,6 +515,9 @@
 --layout-popover-width: 20rem
 --layout-modal-width-m: 27.5rem
 --layout-modal-width-l: 37.5rem
+--layout-modal-size-s: 25rem
+--layout-modal-size-m: 37.5rem
+--layout-modal-size-l: 55rem
 --layout-popover-width-s: 17.5rem
 --layout-menu-width-s: 12.5rem
 --layout-menu-width-l: var(--layout-popover-width)

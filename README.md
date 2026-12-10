@@ -226,9 +226,14 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - **Changed**
     - Focus ring (7-F E): one 2 px ring drawn first, offsets redrawn; `--color-focus-inner` no longer drawn.
     - Search and SmartSearch: a full 1 px edge, no fill, 16 magnifier, Tertiary S buttons, in-field FilterButton with the dot; SmartSearch opens on click or typing, never on Tab. Every search on a popover, panel, drawer or list menu is `Search` (5-P1).
-    - Nav rows (side nav, tree, nav bar): rest text-soft, control hover / pressed fills, current = pressed fill + full text; no start-edge line. NavBar hamburger is ghost S.
-    - Containers: Dark over panel takes the floating glass; StatCard has no edge; FloatingBar alternative is Secondary; Modal footer Secondary + Primary at the end, hugging (5-A); Modal `size` s 400 / m 600 / l 880 by task, default s, `width` deprecated (5-B); new role `--color-scroll-thumb` (Dark core 450, Light core 550, DD-U2).
+    - Nav rows (side nav, tree, nav bar): rest text-soft, current = a fill + full text; no start-edge line. The nav bar and side nav share one background (`--color-surface-overlay`) and their rows use the new nav roles `--color-state-nav-hover | pressed | current` (A15); a Tree in a panel or picker keeps the control roles. NavBar hamburger is ghost S.
+    - Containers: Dark over panel takes the floating glass; every card draws the thin `--color-border-soft` edge at rest (A16); FloatingBar alternative is Secondary; Modal footer Secondary + Primary at the end, hugging (5-A); Modal `size` s 400 / m 600 / l 880 by task, default s, `width` deprecated (5-B); new role `--color-scroll-thumb` (Dark core 450, Light core 550, DD-U2).
     - Docs: Overlay is documented on Modal; ScrollArea / ScrollBar and Stack / Inline are layout helpers (Foundations), not components.
+    - One overlay for every dim layer (Modal, modal Drawer, Cooper search): `--color-overlay-screen`, Dark black 60, Light black 40, no blur; `strong` / `base` draw the same until 3.0 (SF-7).
+    - Notifications are two components: `Snackbar` (your own action: title only, optional Undo; someone else's event: avatar + title, then into the tray as a `NotificationCard`; default, warning, error) and `InlineNotification` (was `Alert`, an alias until 3.0; info, warning, error). Every warning uses the triangle icon; new `status-info-filled`; the mark on a status fill is `--color-icon-inverse` (A17, A18).
+    - Accessibility gaps in panels, popovers, cards and bars (A14): named regions and dialogs, FloatingBar as a toolbar, HomeRowCard and ContentCard keyboard reorder, ContentCard stretched target (5-C).
+    - Figma alignment (A20): the Dec 9 Figma refresh list for actions, icons, navigation, feedback, surfaces, cards, data display and data visualisation.
+    - Demo: Settings › Display settings › Theme (Dark / Light).
 
 - **2.0.11** (Dec 8): the Figma interaction specs for the fields, choices and pickers (the Dec 8 spec check: SC-, SO-, IF- gaps).
   - **Added**

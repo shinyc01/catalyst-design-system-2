@@ -7,12 +7,12 @@
 <title>Accessibility – Foundations – Catalyst Design System</title>
 <meta name="description" content="Accessibility in the Catalyst Design System 2.0: the WCAG 2.2 AA targets, how the kit meets them, rules for screens and tokens.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/a11y.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/a11y.css?v=202612092352">
 </head>
 <body data-root="../" data-page="a11y">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -82,7 +82,7 @@
 
     <div class="a-feature">
       <h3 id="focus-ring">Focus ring</h3>
-      <p class="d-soft">One ring for every control at every size: a 2px gap in the page colour (#0f0f0f) and a 2px blue ring, outside the control. It appears at once and is never animated, because a fading ring is briefly invisible. Inside clipped lists and scroll areas, the ring is drawn inset. Press Tab to move through these controls.</p>
+      <p class="d-soft">One ring for every control at every size (2.0.12): a 2px blue ring on the control's edge, 1px outside and 1px inside, with no gap, drawn above the control's own edge. A control that already has a ring of its own (the Cooper field) takes the 2px ring right outside it. It appears at once and is never animated, because a fading ring is briefly invisible. Inside clipped lists and scroll areas, the ring is drawn inset. Press Tab to move through these controls.</p>
       <div class="a-stage" data-sample="focus"></div>
       <div class="d-rule__tokens"><code>--focus-ring</code><code>--focus-ring-inset</code><code>--focus-ring-offset</code><code>--color-focus-inner</code><code>--color-focus-outer</code></div>
       <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-7-3" target="_blank" rel="noopener">7.3</a> and 9.4.</p>
@@ -296,12 +296,12 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/a11y.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/a11y.js?v=202612092352"></script>
 </body>
 </html>

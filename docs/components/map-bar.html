@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MapBar – Components – Catalyst Design System</title>
+<meta name="description" content="MapBar: The bar at the bottom of the Explore map: the Cooper button and prompts.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+</head>
+<body data-root="../" data-page="map-bar" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
+    <h1>MapBar</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.MapBar</code></span><span>Figma: explore-bottom-sheet; its own part MapBar (was BottomSheet / ContextBar type=&quot;explore&quot;).</span></div>
+    <p class="d-lead">The bar at the bottom of the Explore map: the Cooper button and prompts.</p>
+    <div id="review-slot" data-component="MapBar"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="states.jsx" data-index="8" data-name="MapBar"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/content-states-cooper-mapbar--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The Explore / Study map bar: map fields, zoom, last sync, map tools, the orb. It reuses the bar shell. <code>ContextBar type=&quot;explore&quot;</code> and <code>BottomSheet type=&quot;explore&quot;</code> are deprecated aliases until 3.0.</li></ul></div></div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>MapBar</h3></div>
+      <div class="d-stage" data-sample data-gallery="states.jsx" data-index="8" data-name="MapBar" role="region" aria-label="MapBar examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="context-bar.html">ContextBar</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-18">14.18</a> The context bar (<code>ContextBar</code>, was <code>BottomSheet</code>, 4-E and 4-E2) by page</li></ul></div></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>MapBar</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'MapBar', figma: 'explore-bottom-sheet (72:4676); was BottomSheet type=&quot;explore&quot; (B2, owner Dec 9)', render: () =&gt; &lt;IFS.Stack gap=&quot;600&quot; style={{ width: 1141 }}&gt;
+  &lt;Labeled label=&quot;default&quot;&gt;&lt;MapBar prompts={['What’s this signal?', 'Open overnight log']} /&gt;&lt;/Labeled&gt;
+  &lt;Labeled label=&quot;600px wide: the map fields scroll sideways, then the prompts hide&quot;&gt;&lt;div style={{ width: 600 }}&gt;&lt;MapBar prompts={['What’s this signal?', 'Open overnight log']} /&gt;&lt;/div&gt;&lt;/Labeled&gt;
+&lt;/IFS.Stack&gt; });
+}</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>fields</code></td><td><code>DEFAULT_MAP_FIELDS</code></td><td>[{ key, label, options, value, zoom }]</td></tr><tr><td><code>values</code></td><td><span class="d-softer">—</span></td><td>/ onFieldChange(key, value), zoom / defaultZoom / onZoomChange, lastSync, tools [{ icon, label, onClick }] (ghost S icon buttons)</td></tr><tr><td><code>onFieldChange</code></td><td><span class="d-softer">—</span></td><td>(key, value), zoom / defaultZoom / onZoomChange, lastSync, tools [{ icon, label, onClick }] (ghost S icon buttons)</td></tr><tr><td><code>zoom</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultZoom</code></td><td><code>20</code></td><td>/ onZoomChange, lastSync, tools [{ icon, label, onClick }] (ghost S icon buttons)</td></tr><tr><td><code>onZoomChange</code></td><td><span class="d-softer">—</span></td><td>, lastSync, tools [{ icon, label, onClick }] (ghost S icon buttons)</td></tr><tr><td><code>lastSync</code></td><td><span class="d-softer">—</span></td><td>, tools [{ icon, label, onClick }] (ghost S icon buttons)</td></tr><tr><td><code>tools</code></td><td><code>DEFAULT_MAP_TOOLS</code></td><td>[{ icon, label, onClick }] (ghost S icon buttons)</td></tr><tr><td><code>prompts</code></td><td><code>[]</code></td><td>/ onPrompt / showPrompts / showCooper / onCooper / cooperIndicator as ContextBar.</td></tr><tr><td><code>onPrompt</code></td><td><span class="d-softer">—</span></td><td>/ showPrompts / showCooper / onCooper / cooperIndicator as ContextBar.</td></tr><tr><td><code>showPrompts</code></td><td><code>true</code></td><td>/ showCooper / onCooper / cooperIndicator as ContextBar.</td></tr><tr><td><code>showCooper</code></td><td><code>true</code></td><td>/ onCooper / cooperIndicator as ContextBar.</td></tr><tr><td><code>onCooper</code></td><td><span class="d-softer">—</span></td><td>/ cooperIndicator as ContextBar.</td></tr><tr><td><code>cooperIndicator</code></td><td><code>false</code></td><td>as ContextBar.</td></tr><tr><td><code>left</code></td><td><span class="d-softer">—</span></td><td>(replaces the whole left side), prompts / onPrompt / showPrompts / showCooper / onCooper / cooperIndicator as ContextBar.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.MapBar</code></summary><div class="d-kitnotes"><p>Figma: explore-bottom-sheet (72:4676); its own part MapBar (was BottomSheet / ContextBar type=&quot;explore&quot;).</p><p>The Explore / Study map bar: map fields, zoom, last sync, map tools, and the orb. It reuses the bar shell.</p><p>Props: fields [{ key, label, options, value, zoom }], values / onFieldChange(key, value), zoom / defaultZoom / onZoomChange, lastSync,</p><p>tools [{ icon, label, onClick }] (ghost S icon buttons), left (replaces the whole left side), prompts / onPrompt / showPrompts / showCooper /</p><p>onCooper / cooperIndicator as ContextBar. Narrow: the map fields scroll sideways, then the prompts hide; the FAB and map tools never get cut.</p><pre class="d-code"><code>function MapBar({ fields = DEFAULT_MAP_FIELDS, values, onFieldChange, zoom, defaultZoom = 20, onZoomChange, lastSync, tools = DEFAULT_MAP_TOOLS, prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, left, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="MapBar"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
+</body>
+</html>

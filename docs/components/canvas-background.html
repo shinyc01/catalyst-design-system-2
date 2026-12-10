@@ -7,13 +7,14 @@
 <title>CanvasBackground – Components – Catalyst Design System</title>
 <meta name="description" content="CanvasBackground: The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
 </head>
 <body data-root="../" data-page="canvas-background" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -26,50 +27,42 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">9 · Canvas and map</a></div>
     <h1>CanvasBackground</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.CanvasBackground</code></span><span>Figma: canvas-background</span></div>
     <p class="d-lead">The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).</p>
-    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.CanvasBackground</code></span><span>Figma: canvas-background</span><a href="#rules">1 rule</a></div>
     <div id="review-slot" data-component="CanvasBackground"></div>
   </header>
 
-  <section class="d-section" aria-labelledby="preview">
-    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
-    <div class="d-stage d-stage--preview" data-gallery="canvas.jsx" data-index="13" data-preview="1" role="region" aria-label="CanvasBackground preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="canvas.jsx" data-index="13" data-name="CanvasBackground"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/map-canvas-canvasbackground--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
   <div class="d-tabset">
   <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
   <div class="d-tabpanels">
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
-  <section class="d-section" aria-labelledby="examples">
-    <h2 id="examples">Examples</h2>
-    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
-    
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Document-flow pages — those use the 12-column grid.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>baseMap</code> dark | light | imagery: what the map image is, so map glass picks black 40 (matches the theme) or black 85 (doesn't); an <code>image</code> with no <code>baseMap</code> is undeclared and takes the safe black 85 (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li><li><code>summary</code>: a short text of what the canvas shows (&quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (WCAG 1.1.1).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
     <div class="d-example" id="ex-0">
       <div class="d-example__head"><h3>CanvasBackground</h3></div>
-      <div class="d-stage" data-gallery="canvas.jsx" data-index="13" data-name="CanvasBackground" role="region" aria-label="CanvasBackground examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-gallery="canvas.jsx" data-index="13" data-name="CanvasBackground" role="region" aria-label="CanvasBackground examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
   </section>
-
-  <section class="d-section" aria-labelledby="usage">
-    <h2 id="usage">Guidelines</h2>
-    <h3>When to use</h3><ul class="d-list d-soft"><li>The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).</li></ul>
-    <h3>When not to use</h3><ul class="d-list d-soft"><li>Document-flow pages — those use the 12-column grid.</li></ul>
-    
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li><code>baseMap</code> dark | light | imagery: what the map image is, so map glass picks black 40 (matches the theme) or black 85 (doesn't); an <code>image</code> with no <code>baseMap</code> is undeclared and takes the safe black 85 (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li></ul>
-    
-  </section>
-
   <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Content</h2>
-    
-    
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
 
-
-  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-3-21">Rule 3.21</a> Map and canvas views</li></ul></section>
-
-  
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-3-21">3.21</a> Map and canvas views</li></ul></div></div>
+  </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
@@ -83,42 +76,40 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>image</code></td><td><span class="d-softer">—</span></td><td>(url, Figma State=Image — a map), view {x, y, zoom} / defaultView / onViewChange (drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom</td></tr><tr><td><code>baseMap</code></td><td><span class="d-softer">—</span></td><td>dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85).</td></tr><tr><td><code>view</code></td><td><span class="d-softer">—</span></td><td>{x, y, zoom} / defaultView / onViewChange (drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom</td></tr><tr><td><code>defaultView</code></td><td><code>{ x: 0, y: 0, zoom: 1 }</code></td><td>/ onViewChange (drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom</td></tr><tr><td><code>onViewChange</code></td><td><span class="d-softer">—</span></td><td>(drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom</td></tr><tr><td><code>minZoom</code></td><td><code>0.25</code></td><td>, maxZoom</td></tr><tr><td><code>maxZoom</code></td><td><code>2</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>world content (absolute-positioned in world px)</td></tr><tr><td><code>overlay</code></td><td><span class="d-softer">—</span></td><td>fixed UI on top (toolbars, mini-map), apiRef receives { setView, fit(bounds) }. baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85).</td></tr><tr><td><code>apiRef</code></td><td><span class="d-softer">—</span></td><td>receives { setView, fit(bounds) }. baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CanvasBackground</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: canvas-background (1395:196712), Surfaces.</p><p>&quot;The infinite, pannable, zoomable ground plane for map-first and node-graph views&quot; — not for document-flow pages.</p><p>Props: image (url, Figma State=Image — a map), view {x, y, zoom} / defaultView / onViewChange (drag to pan,</p><p>ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom, children = world content (absolute-positioned</p><p>in world px), overlay = fixed UI on top (toolbars, mini-map), apiRef receives { setView, fit(bounds) }.</p><p>baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css):</p><p>matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85). With an image and no</p><p>baseMap the map is &quot;undeclared&quot; and takes the safe black 85 (user decision). Without an image (a node canvas) no attribute. Put the same attribute on the map container that holds the slots.</p><pre class="d-code"><code>function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2, children, overlay, apiRef, className, style, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>image</code></td><td><span class="d-softer">—</span></td><td>(url, Figma State=Image — a map), view {x, y, zoom} / defaultView / onViewChange (drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom</td></tr><tr><td><code>baseMap</code></td><td><span class="d-softer">—</span></td><td>dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85).</td></tr><tr><td><code>view</code></td><td><span class="d-softer">—</span></td><td>{x, y, zoom} / defaultView / onViewChange (drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom</td></tr><tr><td><code>defaultView</code></td><td><code>{ x: 0, y: 0, zoom: 1 }</code></td><td>/ onViewChange (drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom</td></tr><tr><td><code>onViewChange</code></td><td><span class="d-softer">—</span></td><td>(drag to pan, ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom</td></tr><tr><td><code>minZoom</code></td><td><code>0.25</code></td><td>, maxZoom</td></tr><tr><td><code>maxZoom</code></td><td><code>2</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>world content (absolute-positioned in world px)</td></tr><tr><td><code>overlay</code></td><td><span class="d-softer">—</span></td><td>fixed UI on top (toolbars, mini-map), apiRef receives { setView, fit(bounds) }. summary (Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map; foundat</td></tr><tr><td><code>apiRef</code></td><td><span class="d-softer">—</span></td><td>receives { setView, fit(bounds) }. summary (Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-s</td></tr><tr><td><code>summary</code></td><td><span class="d-softer">—</span></td><td>(Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;), visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1). baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css): matching the theme → --color-surface-map-glass (black 40), not matching</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.CanvasBackground</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: canvas-background (1395:196712), Surfaces.</p><p>&quot;The infinite, pannable, zoomable ground plane for map-first and node-graph views&quot; — not for document-flow pages.</p><p>Props: image (url, Figma State=Image — a map), view {x, y, zoom} / defaultView / onViewChange (drag to pan,</p><p>ctrl/⌘ + wheel or pinch to zoom, plain wheel pans), minZoom, maxZoom, children = world content (absolute-positioned</p><p>in world px), overlay = fixed UI on top (toolbars, mini-map), apiRef receives { setView, fit(bounds) }.</p><p>summary (Figma refresh): a text summary of what the canvas shows (text or node, e.g. &quot;12 nodes in 3 columns, 2 with errors&quot;),</p><p>visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1).</p><p>baseMap dark|light|imagery: what the map image is, so map glass picks its fill (data-base-map, foundations/layout.css):</p><p>matching the theme → --color-surface-map-glass (black 40), not matching → --color-surface-overlay (black 85). With an image and no</p><p>baseMap the map is &quot;undeclared&quot; and takes the safe black 85 (user decision). Without an image (a node canvas) no attribute. Put the same attribute on the map container that holds the slots.</p><pre class="d-code"><code>function CanvasBackground({ image, baseMap, view, defaultView = { x: 0, y: 0, zoom: 1 }, onViewChange, minZoom = 0.25, maxZoom = 2, children, overlay, apiRef, summary, className, style, ...rest })</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
-    <div class="d-token-chips" data-tokens-for="CanvasBackground"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+    <div class="d-token-chips" data-tokens-for="CanvasBackground"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-    
-    
-    
-    <p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft"><li>visually hidden and the canvas's description (aria-describedby, WCAG 1.1.1).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/curated.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
 </body>
 </html>

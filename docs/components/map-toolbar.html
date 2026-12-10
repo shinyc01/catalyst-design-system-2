@@ -7,13 +7,14 @@
 <title>MapToolbar – Components – Catalyst Design System</title>
 <meta name="description" content="MapToolbar: The Explore map's floating tool bar.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
 </head>
 <body data-root="../" data-page="map-toolbar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -26,71 +27,63 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">9 · Canvas and map</a></div>
     <h1>MapToolbar</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.MapToolbar</code></span><span>Figma: explore-map-button = map-tool-bar-organism</span></div>
     <p class="d-lead">The Explore map's floating tool bar.</p>
-    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.MapToolbar</code></span><span>Figma: explore-map-button = map-tool-bar-organism</span></div>
     <div id="review-slot" data-component="MapToolbar"></div>
   </header>
 
-  <section class="d-section" aria-labelledby="preview">
-    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
-    <div class="d-stage d-stage--preview" data-gallery="canvas.jsx" data-index="1" data-preview="1" role="region" aria-label="MapToolbar preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="canvas.jsx" data-index="1" data-name="MapToolbar"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/map-canvas-maptoolbar--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
   <div class="d-tabset">
   <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
   <div class="d-tabpanels">
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
-  <section class="d-section" aria-labelledby="examples">
-    <h2 id="examples">Examples</h2>
-    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
-    
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The Explore map's floating tool bar.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <a href="tool-group.html">ToolGroup</a> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li><li>Keyboard: one tab stop for the whole stack; ↑ / ↓ move across every cluster, Home / End (WAI-ARIA toolbar, <a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>). <code>zoomInDisabled</code> / <code>zoomOutDisabled</code> at the zoom limit (AC-14: <code>true</code> or a reason, the button stays focusable and its tooltip says why). <code>openPanel</code> (&quot;layers&quot; | &quot;settings&quot;): Layers and Map settings carry <code>aria-haspopup=&quot;dialog&quot;</code> + <code>aria-expanded</code> and take the open look while their panel is open (AC-A2); <a href="map-toolbar.html#map-tool-button">MapToolButton</a> takes <code>haspopup</code> + <code>expanded</code> for custom tools.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
     <div class="d-example" id="ex-0">
       <div class="d-example__head"><h3>MapToolbar</h3></div>
-      <div class="d-stage" data-gallery="canvas.jsx" data-index="1" data-name="MapToolbar" role="region" aria-label="MapToolbar examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-gallery="canvas.jsx" data-index="1" data-name="MapToolbar" role="region" aria-label="MapToolbar examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
   </section>
-
-  <section class="d-section" aria-labelledby="usage">
-    <h2 id="usage">Guidelines</h2>
-    <h3>When to use</h3><ul class="d-list d-soft"><li>The Explore map's floating tool bar.</li></ul>
-    
-    
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <code>ToolGroup</code> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li></ul>
-    
-  </section>
-
   <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Content</h2>
-    
-    
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
 
   <section class="d-section" aria-labelledby="map-tool-cluster">
     <h2 id="map-tool-cluster">MapToolCluster</h2>
     <p class="d-soft">A group of map tool buttons in the map tool bar. In the kit as <code>IFS.MapToolCluster</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="canvas.jsx" data-index="1" data-name="MapToolbar" role="region" aria-label="MapToolCluster example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <code>ToolGroup</code> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li></ul>
+    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <a href="tool-group.html">ToolGroup</a> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li><li>Keyboard: one tab stop for the whole stack; ↑ / ↓ move across every cluster, Home / End (WAI-ARIA toolbar, <a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>). <code>zoomInDisabled</code> / <code>zoomOutDisabled</code> at the zoom limit (AC-14: <code>true</code> or a reason, the button stays focusable and its tooltip says why). <code>openPanel</code> (&quot;layers&quot; | &quot;settings&quot;): Layers and Map settings carry <code>aria-haspopup=&quot;dialog&quot;</code> + <code>aria-expanded</code> and take the open look while their panel is open (AC-A2); <a href="map-toolbar.html#map-tool-button">MapToolButton</a> takes <code>haspopup</code> + <code>expanded</code> for custom tools.</li></ul>
     <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>MapToolCluster elements; with no children it renders the Figma default (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(accessible name + tooltip)</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="map-tool-button">
     <h2 id="map-tool-button">MapToolButton</h2>
     <p class="d-soft">One button in the map tool bar. In the kit as <code>IFS.MapToolButton</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="canvas.jsx" data-index="1" data-name="MapToolbar" role="region" aria-label="MapToolButton example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <code>ToolGroup</code> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li></ul>
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(accessible name + tooltip)</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>(pressed state, aria-pressed), onClick.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <a href="tool-group.html">ToolGroup</a> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li><li>Keyboard: one tab stop for the whole stack; ↑ / ↓ move across every cluster, Home / End (WAI-ARIA toolbar, <a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>). <code>zoomInDisabled</code> / <code>zoomOutDisabled</code> at the zoom limit (AC-14: <code>true</code> or a reason, the button stays focusable and its tooltip says why). <code>openPanel</code> (&quot;layers&quot; | &quot;settings&quot;): Layers and Map settings carry <code>aria-haspopup=&quot;dialog&quot;</code> + <code>aria-expanded</code> and take the open look while their panel is open (AC-A2); <a href="map-toolbar.html#map-tool-button">MapToolButton</a> takes <code>haspopup</code> + <code>expanded</code> for custom tools.</li></ul>
+    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(accessible name + tooltip)</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>(pressed state, aria-pressed), onClick</td></tr><tr><td><code>haspopup</code></td><td><span class="d-softer">—</span></td><td>(&quot;dialog&quot; | &quot;menu&quot;) + expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason.</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="map-tool-divider">
     <h2 id="map-tool-divider">MapToolDivider</h2>
     <p class="d-soft">The divider between groups in the map tool bar. In the kit as <code>IFS.MapToolDivider</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="canvas.jsx" data-index="1" data-name="MapToolbar" role="region" aria-label="MapToolDivider example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <code>ToolGroup</code> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li></ul>
+    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Its clusters keep their hairline dividers; a new group of tools is a <a href="tool-group.html">ToolGroup</a> (entry <code>tool group</code>). On a map the clusters take map glass (<a href="../kit/guide/rules.html#r-4-2">rule 4.2</a>).</li><li>Keyboard: one tab stop for the whole stack; ↑ / ↓ move across every cluster, Home / End (WAI-ARIA toolbar, <a href="../kit/guide/rules.html#r-9-15">rule 9.15</a>). <code>zoomInDisabled</code> / <code>zoomOutDisabled</code> at the zoom limit (AC-14: <code>true</code> or a reason, the button stays focusable and its tooltip says why). <code>openPanel</code> (&quot;layers&quot; | &quot;settings&quot;): Layers and Map settings carry <code>aria-haspopup=&quot;dialog&quot;</code> + <code>aria-expanded</code> and take the open look while their panel is open (AC-A2); <a href="map-toolbar.html#map-tool-button">MapToolButton</a> takes <code>haspopup</code> + <code>expanded</code> for custom tools.</li></ul>
     
   </section>
-
-  
-
-  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="tool-group.html"><b>ToolGroup</b><span>A group of tools on a map or canvas: ghost icon buttons in one box, to pick one tool or run actions.</span></a></div></section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="tool-group.html">ToolGroup</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+  </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
@@ -104,42 +97,40 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>MapToolCluster elements; with no children it renders the Figma default (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).</td></tr><tr><td><code>tool</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultTool</code></td><td><code>null</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onToolChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onAction</code></td><td><span class="d-softer">—</span></td><td>(id).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.MapToolbar</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: explore-map-button (7404:34866) = map-tool-bar-organism, a stack of</p><p>explore-map-button-base (7404:34867) clusters. Canvas note: &quot;Floating vertical overlay on the map canvas.</p><p>A stack of clusters (rounded surfaces with border + shadow); hairline dividers separate action families</p><p>inside a cluster, gaps separate clusters.&quot;</p><p>MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default</p><p>(zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).</p><p>MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.</p><p>MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.</p><pre class="d-code"><code>function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>MapToolCluster elements; with no children it renders the Figma default (zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).</td></tr><tr><td><code>tool</code></td><td><span class="d-softer">—</span></td><td>that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason.</td></tr><tr><td><code>defaultTool</code></td><td><code>null</code></td><td>/ onToolChange (lasso | area)</td></tr><tr><td><code>onToolChange</code></td><td><span class="d-softer">—</span></td><td>(lasso | area)</td></tr><tr><td><code>onAction</code></td><td><span class="d-softer">—</span></td><td>(id).</td></tr><tr><td><code>zoomInDisabled</code></td><td><span class="d-softer">—</span></td><td>/ zoomOutDisabled (AC-14: at the zoom limit, true or a reason string: the button stays focusable and its tooltip says why, default reason &quot;Zoomed in all the way&quot; / &quot;Zoomed out all the way&quot;)</td></tr><tr><td><code>zoomOutDisabled</code></td><td><span class="d-softer">—</span></td><td>(AC-14: at the zoom limit, true or a reason string: the button stays focusable and its tooltip says why, default reason &quot;Zoomed in all the way&quot; / &quot;Zoomed out all the way&quot;)</td></tr><tr><td><code>openPanel</code></td><td><code>null</code></td><td>(&quot;layers&quot; | &quot;settings&quot; | null: the tool whose panel is open, AC-A2).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onFocus</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.MapToolbar</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: explore-map-button (7404:34866) = map-tool-bar-organism, a stack of</p><p>explore-map-button-base (7404:34867) clusters. Canvas note: &quot;Floating vertical overlay on the map canvas.</p><p>A stack of clusters (rounded surfaces with border + shadow); hairline dividers separate action families</p><p>inside a cluster, gaps separate clusters.&quot;</p><p>MapToolbar: children = MapToolCluster elements; with no children it renders the Figma default</p><p>(zoom in/out · lasso, select area | layers, map settings) and calls onAction(id).</p><p>MapToolCluster: children = MapToolButton / MapToolDivider. MapToolDivider: hairline between action families.</p><p>MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup (&quot;dialog&quot; | &quot;menu&quot;) +</p><p>expanded for a tool that opens a panel or menu (AC-A2: the Dec 7 open look shows while it is open); disabled + disabledReason.</p><p>MapToolbar keyboard (Figma refresh, WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across</p><p>every cluster, Home / End jump to the first / last tool. Custom children get the same keys.</p><p>MapToolbar props: tool / defaultTool / onToolChange (lasso | area), onAction(id), zoomInDisabled / zoomOutDisabled (AC-14: at the zoom</p><p>limit; true or a reason string: the button stays focusable and its tooltip says why; default reason &quot;Zoomed in all the way&quot; /</p><p>&quot;Zoomed out all the way&quot;), openPanel (&quot;layers&quot; | &quot;settings&quot; | null: the tool whose panel is open, AC-A2).</p><pre class="d-code"><code>function MapToolbar({ children, tool, defaultTool = null, onToolChange, onAction, zoomInDisabled, zoomOutDisabled, openPanel = null, className, onKeyDown, onFocus, ...rest })</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
-    <div class="d-token-chips" data-tokens-for="MapToolbar"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+    <div class="d-token-chips" data-tokens-for="MapToolbar"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-    
-    <ul class="d-list d-soft"><li>MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick.</li></ul>
-    
-    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>MapToolButton: icon, label (accessible name + tooltip), active (pressed state, aria-pressed), onClick; haspopup (&quot;dialog&quot; | &quot;menu&quot;) +</li><li>MapToolbar keyboard (Figma refresh, WAI-ARIA toolbar, as ToolGroup): one tab stop for the whole stack; ↑ / ↓ move across</li><li>limit; true or a reason string: the button stays focusable and its tooltip says why; default reason &quot;Zoomed in all the way&quot; /</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/curated.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
 </body>
 </html>

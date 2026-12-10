@@ -12,11 +12,12 @@ Decided Nov 25, 2026 (G7). One page: what each kind of release may change, how l
 | 2.0.9 | Dec 8 | Every owner decision since 2.0.8: the Dec 3 dark theme (solid greys, #0f0f0f page, hover 8, the new loader), the Light theme (L01, Dec 4; solid Light lines Dec 7), and the Dec 7–8 component review (buttons, LinkButton, SplitButton, tool toggles, fields, NumberField, labels, menus, ToolGroup, ChipRow; full list: README › 2.0.9) |
 | 2.0.10 | Dec 8 | Three Nov 30 decisions 2.0.9 missed: `StageProgress` (was `Stepper`; no highlight fill, Spacious 38, header labels fit), the open look on popover and panel triggers, the Cooper history button open without its line (full list: README › 2.0.10) |
 | 2.0.11 | Dec 8 | The Figma interaction specs for the fields, choices and pickers: tooltips in place of native titles, announcements, Undo after clearing, typeable dates, the month and year views, instant filters, suggestion chips, Switch loading, form helpers, `FilterPanel` and `TimePicker` (full list: README › 2.0.11) |
+| 2.0.12 | Dec 9 | Launch prep: `PageHeader` now means the broad-page header (was `PageTop`) and the thin header is `EntityHeader`; Tree and SideNav on it, ContextBar / MapBar, the focus ring, Search everywhere, links, Tabs More, breadcrumb fold, containers (full list: README › 2.0.12) |
 | 2.1.0 | Dec 4 | Phase 1 done; the first release judged by this policy (SemVer from here; KP2, decided Nov 30) |
 
 ## Semantic versioning, from 2.1.0
 
-Releases before 2.1.0 (2.0.0–2.0.6, 2.0.7, 2.0.8, 2.0.9, 2.0.10 and 2.0.11) are foundation-building and are not judged by this policy: they changed values and removed things in patch numbers.
+Releases before 2.1.0 (2.0.0–2.0.6, 2.0.7, 2.0.8, 2.0.9, 2.0.10, 2.0.11 and 2.0.12) are foundation-building and are not judged by this policy: they changed values and removed things in patch numbers.
 
 | Kind | Example | May change |
 |---|---|---|
@@ -36,7 +37,7 @@ Every release in the README "Versions" list uses these headings, in this order, 
 
 ## Starting (another product)
 
-- Pin a version: the `dist/` of tag `v2.0.11` (for example `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.11/dist/ifs-ds.js` and `.css`), never the GitHub Pages build on `main`.
+- Pin a version: the `dist/` of tag `v2.0.12` (for example `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.12/dist/ifs-ds.js` and `.css`), never the GitHub Pages build on `main`.
 - Start from `template.html` with the pinned URLs.
 - Read `guide/rules.md`, then `guide/components.md`, `dist/api.md` (props) and `guide/words.md` (words).
 

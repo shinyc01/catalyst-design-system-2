@@ -7,13 +7,13 @@
 <title>Components – Catalyst Design System</title>
 <meta name="description" content="Every Catalyst Design System 2.0 component, grouped by purpose, each drawn live by the kit.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
 </head>
 <body data-root="../" data-page="components" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,18 +27,18 @@
     <div class="d-eyebrow">Components</div>
     <h1>Components</h1>
     <p class="d-lead">The building blocks of every Catalyst screen. Each one is drawn live by the kit, with all its variants, sizes and states.</p>
-    <div class="d-meta"><span>161 components in 13 groups</span><span>Plus 55 pattern parts and 6 legacy</span></div>
+    <div class="d-meta"><span>159 components in 13 groups</span><span>Plus 54 pattern parts and 4 legacy</span></div>
   </header>
 
   <section class="d-section" aria-labelledby="by-task">
     <h2 id="by-task">Find by task</h2>
     <p class="d-soft">Common jobs and the component for each, from the kit’s “pick the right component” guidance. Each component page says more about when to use it and when to use something else.</p>
-    <ul class="d-tasks"><li class="d-task"><span class="d-task__need">An action on this screen</span><span class="d-task__use"><a href="button.html"><code>Button</code></a> (types: <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>)</span><span class="d-task__not">Not a link</span></li><li class="d-task"><span class="d-task__need">A move to another page (open an object, go to a screen, an action done on another page)</span><span class="d-task__use"><a href="link-button.html"><code>LinkButton</code></a> (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>, 1-L1)</span><span class="d-task__not">Not <a href="button.html"><code>Button</code></a>, <code>Button href</code> (deprecated)</span></li><li class="d-task"><span class="d-task__need">An action where a label won't fit</span><span class="d-task__use"><a href="icon-button.html"><code>IconButton</code></a> + tooltip</span><span class="d-task__not">Not <a href="button.html"><code>Button</code></a> without label</span></li><li class="d-task"><span class="d-task__need">Single-line / multi-line text</span><span class="d-task__use"><a href="text-field.html"><code>TextField</code></a> / <a href="text-area.html"><code>TextArea</code></a></span><span class="d-task__not"></span></li><li class="d-task"><span class="d-task__need">Search (default: tables, libraries, pages)</span><span class="d-task__use"><a href="smart-search.html"><code>SmartSearch</code></a> (AI search: keywords or natural language)</span><span class="d-task__not"></span></li><li class="d-task"><span class="d-task__need">A form on a page (sign-in too)</span><span class="d-task__use">a title and fields on a <a href="content-card.html"><code>ContentCard</code></a> (FormCard retired, 2-F)</span><span class="d-task__not">Not <a href="modal.html"><code>Modal</code></a> (blocking task)</span></li><li class="d-task"><span class="d-task__need">One of 2–5 options, all visible</span><span class="d-task__use"><a href="segmented-control.html"><code>SegmentedControl</code></a></span><span class="d-task__not">Not <a href="tabs.html"><code>Tabs</code></a> (peer views of a page)</span></li><li class="d-task"><span class="d-task__need">One of many options</span><span class="d-task__use"><a href="select.html"><code>Select</code></a>; typeable or long → <a href="combobox.html"><code>Combobox</code></a></span><span class="d-task__not">Not <a href="segmented-control.html"><code>SegmentedControl</code></a></span></li><li class="d-task"><span class="d-task__need">Several options</span><span class="d-task__use"><a href="multi-select.html"><code>MultiSelect</code></a>; typeable or long → multiple combobox</span><span class="d-task__not">Not a <a href="checkbox.html"><code>Checkbox</code></a> list</span></li><li class="d-task"><span class="d-task__need">Immediate on/off setting</span><span class="d-task__use"><a href="switch.html"><code>Switch</code></a></span><span class="d-task__not">Not <a href="checkbox.html"><code>Checkbox</code></a> (selecting items)</span></li><li class="d-task"><span class="d-task__need">Date or range</span><span class="d-task__use"><a href="date-picker.html"><code>DatePicker</code></a> / <a href="calendar.html"><code>Calendar</code></a></span><span class="d-task__not">Not <a href="text-field.html"><code>TextField</code></a></span></li><li class="d-task"><span class="d-task__need">Applied filter value or suggestion, clickable</span><span class="d-task__use"><a href="chip.html"><code>Chip</code></a></span><span class="d-task__not">Not <a href="badge.html"><code>Badge</code></a> (read-only)</span></li><li class="d-task"><span class="d-task__need">Read-only status or category</span><span class="d-task__use"><a href="badge.html"><code>Badge</code></a>, <a href="indicator.html"><code>Indicator</code></a></span><span class="d-task__not">Not <a href="chip.html"><code>Chip</code></a></span></li><li class="d-task"><span class="d-task__need">Peer views in a page; table filter on a library page</span><span class="d-task__use"><a href="tabs.html"><code>Tabs</code></a></span><span class="d-task__not">Not <a href="segmented-control.html"><code>SegmentedControl</code></a></span></li><li class="d-task"><span class="d-task__need">Where an item is in its lifecycle</span><span class="d-task__use"><a href="stage-progress.html"><code>StageProgress</code></a> (non-interactive, was <a href="stage-progress.html#stepper"><code>Stepper</code></a>)</span><span class="d-task__not">Not <a href="tabs.html"><code>Tabs</code></a>, <a href="progress-bar.html"><code>ProgressBar</code></a></span></li><li class="d-task"><span class="d-task__need">Short hint on hover / focus</span><span class="d-task__use"><a href="tooltip.html"><code>Tooltip</code></a></span><span class="d-task__not">Not <a href="popover.html"><code>Popover</code></a> (interactive)</span></li><li class="d-task"><span class="d-task__need">Error / warning</span><span class="d-task__use"><a href="alert.html"><code>Alert</code></a></span><span class="d-task__not">Not <a href="snackbar.html"><code>Snackbar</code></a> (the result of the user's own action, Undo)</span></li><li class="d-task"><span class="d-task__need">Blocking task</span><span class="d-task__use"><a href="modal.html"><code>Modal</code></a></span><span class="d-task__not">Not <a href="drawer.html"><code>Drawer</code></a></span></li><li class="d-task"><span class="d-task__need">Larger on-demand task, same view</span><span class="d-task__use"><a href="drawer.html"><code>Drawer</code></a></span><span class="d-task__not">Not <a href="panel.html"><code>Panel</code></a> (always on)</span></li><li class="d-task"><span class="d-task__need">Small anchored list, picker or mini-form</span><span class="d-task__use"><a href="popover.html"><code>Popover</code></a> (small pick lists: <code>size=&quot;s&quot;</code>); commands <a href="menu.html"><code>Menu</code></a></span><span class="d-task__not">Not <a href="tooltip.html"><code>Tooltip</code></a>, <a href="drawer.html"><code>Drawer</code></a></span></li><li class="d-task"><span class="d-task__need">One key metric</span><span class="d-task__use"><a href="stat-card.html"><code>StatCard</code></a> (<a href="stat-cards-row.html"><code>StatCardsRow</code></a> for a row)</span><span class="d-task__not">Not <a href="content-card.html"><code>ContentCard</code></a></span></li><li class="d-task"><span class="d-task__need">Records</span><span class="d-task__use"><a href="data-table.html"><code>DataTable</code></a> (static: <a href="table.html"><code>Table</code></a>)</span><span class="d-task__not">Not card lists</span></li><li class="d-task"><span class="d-task__need">Nothing to show</span><span class="d-task__use"><a href="empty-state.html"><code>EmptyState</code></a></span><span class="d-task__not">Not a blank region, an alert</span></li><li class="d-task"><span class="d-task__need">Chart on a dashboard</span><span class="d-task__use"><a href="data-viz-card.html"><code>DataVizCard</code></a> + a core chart</span><span class="d-task__not">Not legacy named charts</span></li><li class="d-task"><span class="d-task__need">Layout spacing in a screen</span><span class="d-task__use"><a href="stack.html"><code>Stack</code></a>, <a href="inline.html"><code>Inline</code></a></span><span class="d-task__not">Not hand-written flex + gap</span></li></ul>
+    <ul class="d-tasks"><li class="d-task"><span class="d-task__need">An action on this screen</span><span class="d-task__use"><a href="button.html"><code>Button</code></a> (types: <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>)</span><span class="d-task__not">Not a link</span></li><li class="d-task"><span class="d-task__need">A move to another page (open an object, go to a screen, an action done on another page)</span><span class="d-task__use"><a href="link-button.html"><code>LinkButton</code></a> (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>, 1-L1)</span><span class="d-task__not">Not <a href="button.html"><code>Button</code></a>, <code>Button href</code> (deprecated)</span></li><li class="d-task"><span class="d-task__need">An action where a label won't fit</span><span class="d-task__use"><a href="icon-button.html"><code>IconButton</code></a> + tooltip</span><span class="d-task__not">Not <a href="button.html"><code>Button</code></a> without label</span></li><li class="d-task"><span class="d-task__need">Single-line / multi-line text</span><span class="d-task__use"><a href="text-field.html"><code>TextField</code></a> / <a href="text-area.html"><code>TextArea</code></a></span><span class="d-task__not"></span></li><li class="d-task"><span class="d-task__need">Search (default: tables, libraries, pages)</span><span class="d-task__use"><a href="smart-search.html"><code>SmartSearch</code></a> (AI search: keywords or natural language)</span><span class="d-task__not"></span></li><li class="d-task"><span class="d-task__need">A form on a page (sign-in too)</span><span class="d-task__use">a title and fields on a <a href="content-card.html"><code>ContentCard</code></a> (FormCard retired, 2-F)</span><span class="d-task__not">Not <a href="modal.html"><code>Modal</code></a> (blocking task)</span></li><li class="d-task"><span class="d-task__need">One of 2–5 options, all visible</span><span class="d-task__use"><a href="segmented-control.html"><code>SegmentedControl</code></a></span><span class="d-task__not">Not <a href="tabs.html"><code>Tabs</code></a> (peer views of a page)</span></li><li class="d-task"><span class="d-task__need">One of many options</span><span class="d-task__use"><a href="select.html"><code>Select</code></a>; typeable or long → <a href="combobox.html"><code>Combobox</code></a></span><span class="d-task__not">Not <a href="segmented-control.html"><code>SegmentedControl</code></a></span></li><li class="d-task"><span class="d-task__need">Several options</span><span class="d-task__use"><a href="multi-select.html"><code>MultiSelect</code></a>; typeable or long → multiple combobox</span><span class="d-task__not">Not a <a href="checkbox.html"><code>Checkbox</code></a> list</span></li><li class="d-task"><span class="d-task__need">Immediate on/off setting</span><span class="d-task__use"><a href="switch.html"><code>Switch</code></a></span><span class="d-task__not">Not <a href="checkbox.html"><code>Checkbox</code></a> (selecting items)</span></li><li class="d-task"><span class="d-task__need">Date or range</span><span class="d-task__use"><a href="date-picker.html"><code>DatePicker</code></a> / <a href="calendar.html"><code>Calendar</code></a></span><span class="d-task__not">Not <a href="text-field.html"><code>TextField</code></a></span></li><li class="d-task"><span class="d-task__need">Applied filter value or suggestion, clickable</span><span class="d-task__use"><a href="chip.html"><code>Chip</code></a></span><span class="d-task__not">Not <a href="badge.html"><code>Badge</code></a> (read-only)</span></li><li class="d-task"><span class="d-task__need">Read-only status or category</span><span class="d-task__use"><a href="badge.html"><code>Badge</code></a>, <a href="indicator.html"><code>Indicator</code></a></span><span class="d-task__not">Not <a href="chip.html"><code>Chip</code></a></span></li><li class="d-task"><span class="d-task__need">Peer views in a page; table filter on a library page</span><span class="d-task__use"><a href="tabs.html"><code>Tabs</code></a></span><span class="d-task__not">Not <a href="segmented-control.html"><code>SegmentedControl</code></a></span></li><li class="d-task"><span class="d-task__need">Where an item is in its lifecycle</span><span class="d-task__use"><a href="stage-progress.html"><code>StageProgress</code></a> (non-interactive, was <a href="stage-progress.html#stepper"><code>Stepper</code></a>)</span><span class="d-task__not">Not <a href="tabs.html"><code>Tabs</code></a>, <a href="progress-bar.html"><code>ProgressBar</code></a></span></li><li class="d-task"><span class="d-task__need">Short hint on hover / focus</span><span class="d-task__use"><a href="tooltip.html"><code>Tooltip</code></a></span><span class="d-task__not">Not <a href="popover.html"><code>Popover</code></a> (interactive)</span></li><li class="d-task"><span class="d-task__need">Info / warning / error about this region, while you view it</span><span class="d-task__use"><a href="inline-notification.html"><code>InlineNotification</code></a> (was <a href="inline-notification.html"><code>Alert</code></a>)</span><span class="d-task__not">Not <a href="snackbar.html"><code>Snackbar</code></a> (the result of the user's own action, Undo)</span></li><li class="d-task"><span class="d-task__need">Blocking task</span><span class="d-task__use"><a href="modal.html"><code>Modal</code></a></span><span class="d-task__not">Not <a href="drawer.html"><code>Drawer</code></a></span></li><li class="d-task"><span class="d-task__need">Larger on-demand task, same view</span><span class="d-task__use"><a href="drawer.html"><code>Drawer</code></a></span><span class="d-task__not">Not <a href="panel.html"><code>Panel</code></a> (always on)</span></li><li class="d-task"><span class="d-task__need">Small anchored list, picker or mini-form</span><span class="d-task__use"><a href="popover.html"><code>Popover</code></a> (small pick lists: <code>size=&quot;s&quot;</code>); commands <a href="menu.html"><code>Menu</code></a></span><span class="d-task__not">Not <a href="tooltip.html"><code>Tooltip</code></a>, <a href="drawer.html"><code>Drawer</code></a></span></li><li class="d-task"><span class="d-task__need">One key metric</span><span class="d-task__use"><a href="stat-card.html"><code>StatCard</code></a> (<code>cards</code> for a row of them)</span><span class="d-task__not">Not <a href="content-card.html"><code>ContentCard</code></a></span></li><li class="d-task"><span class="d-task__need">Records</span><span class="d-task__use"><a href="data-table.html"><code>DataTable</code></a> (static: <a href="table.html"><code>Table</code></a>)</span><span class="d-task__not">Not card lists</span></li><li class="d-task"><span class="d-task__need">Nothing to show</span><span class="d-task__use"><a href="empty-state.html"><code>EmptyState</code></a></span><span class="d-task__not">Not a blank region, an inline notification</span></li><li class="d-task"><span class="d-task__need">Chart on a dashboard</span><span class="d-task__use"><a href="data-viz-card.html"><code>DataVizCard</code></a> + a core chart</span><span class="d-task__not">Not legacy named charts</span></li><li class="d-task"><span class="d-task__need">Layout spacing in a screen</span><span class="d-task__use"><a href="../foundations/layout.html#layout-helpers"><code>Stack</code></a>, <a href="../foundations/layout.html#layout-helpers"><code>Inline</code></a></span><span class="d-task__not">Not hand-written flex + gap</span></li></ul>
   </section>
 
   <section class="d-section" aria-labelledby="all">
     <h2 id="all">All components</h2>
-    <div class="d-filter" id="comp-filter" data-core="161"></div>
+    <div class="d-filter" id="comp-filter" data-core="159"></div>
     
     <section class="d-group" aria-labelledby="actions" data-group="1">
       <div class="d-group__head"><h3 id="actions"><span class="d-group__n">1</span>Actions</h3><span class="d-softer">6</span></div>
@@ -168,31 +168,31 @@
       </ul>
     </section>
     <section class="d-group" aria-labelledby="navigation" data-group="4">
-      <div class="d-group__head"><h3 id="navigation"><span class="d-group__n">4</span>Navigation</h3><span class="d-softer">13</span></div>
+      <div class="d-group__head"><h3 id="navigation"><span class="d-group__n">4</span>Navigation</h3><span class="d-softer">12</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="NavBar"><a class="d-comp__link" href="nav-bar.html">
         <span class="d-comp__text"><b class="d-comp__name">NavBar</b><span class="d-comp__purpose">Level 1 navigation between product stages; one on every screen (Nav bar pattern).</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="NavBar"></span></span>
       </a></li>
       <li class="d-comp" data-name="PageHeader"><a class="d-comp__link" href="page-header.html">
-        <span class="d-comp__text"><b class="d-comp__name">PageHeader</b><span class="d-comp__purpose">The thin header inside one entity: back, title, ID, status, progress and actions.</span></span>
+        <span class="d-comp__text"><b class="d-comp__name">PageHeader</b><span class="d-comp__purpose">The header of a broad page: title, description, the create action, tabs with counts and search. Was PageTop before 2.0.12.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="PageHeader"></span></span>
       </a></li>
-      <li class="d-comp" data-name="PageTop"><a class="d-comp__link" href="page-top.html">
-        <span class="d-comp__text"><b class="d-comp__name">PageTop</b><span class="d-comp__purpose">The header of a broad page: title, description, the create action, tabs with counts and search.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="PageTop"></span></span>
+      <li class="d-comp" data-name="EntityHeader"><a class="d-comp__link" href="entity-header.html">
+        <span class="d-comp__text"><b class="d-comp__name">EntityHeader</b><span class="d-comp__purpose">The thin header inside one entity: back, title, ID, status, progress and actions; variant=&quot;map&quot; is the Explore map bar.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="EntityHeader"></span></span>
       </a></li>
-      <li class="d-comp" data-name="ExploreHeader"><a class="d-comp__link" href="explore-header.html">
-        <span class="d-comp__text"><b class="d-comp__name">ExploreHeader</b><span class="d-comp__purpose">The Explore and Study map bar (rules 12.1, 12.6).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ExploreHeader"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="CanvasHeader"><a class="d-comp__link" href="canvas-header.html">
-        <span class="d-comp__text"><b class="d-comp__name">CanvasHeader</b><span class="d-comp__purpose">Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the page header on map views.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CanvasHeader"></span></span>
+      <li class="d-comp" data-name="CanvasColumns"><a class="d-comp__link" href="canvas-columns.html">
+        <span class="d-comp__text"><b class="d-comp__name">CanvasColumns</b><span class="d-comp__purpose">The column labels above a canvas board, one per column.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CanvasColumns"></span></span>
       </a></li>
       <li class="d-comp" data-name="SideNav"><a class="d-comp__link" href="side-nav.html">
         <span class="d-comp__text"><b class="d-comp__name">SideNav</b><span class="d-comp__purpose">Level 2 navigation (what it lists and when it shows: rule 14.19).</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="SideNav"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="Tree"><a class="d-comp__link" href="tree.html">
+        <span class="d-comp__text"><b class="d-comp__name">Tree</b><span class="d-comp__purpose">Nested rows that open and close: the side nav pages and the Plan folder tree.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Tree"></span></span>
       </a></li>
       <li class="d-comp" data-name="Tabs"><a class="d-comp__link" href="tabs.html">
         <span class="d-comp__text"><b class="d-comp__name">Tabs</b><span class="d-comp__purpose">Switches between peer views of one page, or filters a library with counts.</span></span>
@@ -202,42 +202,34 @@
         <span class="d-comp__text"><b class="d-comp__name">Breadcrumb</b><span class="d-comp__purpose">The trail of levels above this page, only where a screen needs the whole trail.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Breadcrumb"></span></span>
       </a></li>
-      <li class="d-comp" data-name="StageProgress"><a class="d-comp__link" href="stage-progress.html">
-        <span class="d-comp__text"><b class="d-comp__name">StageProgress</b><span class="d-comp__purpose">Shows the stages of a lifecycle: done, current and still ahead. Not interactive.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StageProgress"></span></span>
-      </a></li>
       <li class="d-comp" data-name="Pager"><a class="d-comp__link" href="pager.html">
         <span class="d-comp__text"><b class="d-comp__name">Pager</b><span class="d-comp__purpose">A record pager for item-by-item content (Trace report).</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Pager"></span></span>
       </a></li>
-      <li class="d-comp" data-name="BottomSheet"><a class="d-comp__link" href="bottom-sheet.html">
-        <span class="d-comp__text"><b class="d-comp__name">BottomSheet</b><span class="d-comp__purpose">The bar at the bottom of a page: the Cooper button, prompts and, inside an entity, its documents.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="BottomSheet"></span></span>
+      <li class="d-comp" data-name="ContextBar"><a class="d-comp__link" href="context-bar.html">
+        <span class="d-comp__text"><b class="d-comp__name">ContextBar</b><span class="d-comp__purpose">The bar at the bottom of an entity: its documents, the Cooper button and prompts.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ContextBar"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="MapBar"><a class="d-comp__link" href="map-bar.html">
+        <span class="d-comp__text"><b class="d-comp__name">MapBar</b><span class="d-comp__purpose">The bar at the bottom of the Explore map: the Cooper button and prompts.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="MapBar"></span></span>
       </a></li>
       <li class="d-comp" data-name="AppShell"><a class="d-comp__link" href="app-shell.html">
-        <span class="d-comp__text"><b class="d-comp__name">AppShell</b><span class="d-comp__purpose">The product shell: nav bar, side nav, page header, content, optional panel, bottom sheet (rule 3.20).</span></span>
+        <span class="d-comp__text"><b class="d-comp__name">AppShell</b><span class="d-comp__purpose">The product shell: nav bar, side nav, page header, content, optional panel, bottom (the ContextBar inside an entity, or the MapBar) or cooper (the floating orb on a page with no entity, 4-E2) (rule 3.20).</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="AppShell"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="Logo"><a class="d-comp__link" href="logo.html">
-        <span class="d-comp__text"><b class="d-comp__name">Logo</b><span class="d-comp__purpose">IFS Copperleaf logo in the nav bar and log-in screen.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Logo"></span></span>
       </a></li>
       </ul>
     </section>
     <section class="d-group" aria-labelledby="containers" data-group="5">
-      <div class="d-group__head"><h3 id="containers"><span class="d-group__n">5</span>Containers and overlays</h3><span class="d-softer">15</span></div>
+      <div class="d-group__head"><h3 id="containers"><span class="d-group__n">5</span>Containers and overlays</h3><span class="d-softer">9</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="ContentCard"><a class="d-comp__link" href="content-card.html">
         <span class="d-comp__text"><b class="d-comp__name">ContentCard</b><span class="d-comp__purpose">Every content card (content, selectable, settings, link, media, rule 14.8); vary it with props.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ContentCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="StatCard"><a class="d-comp__link" href="stat-card.html">
-        <span class="d-comp__text"><b class="d-comp__name">StatCard</b><span class="d-comp__purpose">One key metric: title + value + optional trend or badge; compare for from → to.</span></span>
+        <span class="d-comp__text"><b class="d-comp__name">StatCard</b><span class="d-comp__purpose">One key metric, or a row of them: title + value + optional trend or badge; compare for from → to.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StatCard"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="StatCardsRow"><a class="d-comp__link" href="stat-cards-row.html">
-        <span class="d-comp__text"><b class="d-comp__name">StatCardsRow</b><span class="d-comp__purpose">A row of stat cards with the key figures at the top of a page.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StatCardsRow"></span></span>
       </a></li>
       <li class="d-comp" data-name="HomeRowCard"><a class="d-comp__link" href="home-row-card.html">
         <span class="d-comp__text"><b class="d-comp__name">HomeRowCard</b><span class="d-comp__purpose">A ranked row on the Command home page: a decision or work item with its metrics.</span></span>
@@ -264,40 +256,24 @@
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Menu"></span></span>
       </a></li>
       <li class="d-comp" data-name="FloatingBar"><a class="d-comp__link" href="floating-bar.html">
-        <span class="d-comp__text"><b class="d-comp__name">FloatingBar</b><span class="d-comp__purpose">Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (secondary buttons, then one primary) + ✕ to clear.</span></span>
+        <span class="d-comp__text"><b class="d-comp__name">FloatingBar</b><span class="d-comp__purpose">Contextual action bar, top-centre, shown while something is selected on the map: what is selected + actions (the alternative is Secondary M, then one Primary M, SF-U3, rule 14.2) + ✕ to clear.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FloatingBar"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="Overlay"><a class="d-comp__link" href="overlay.html">
-        <span class="d-comp__text"><b class="d-comp__name">Overlay</b><span class="d-comp__purpose">The dimming layer behind a blocking modal.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Overlay"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="ScrollArea"><a class="d-comp__link" href="scroll-area.html">
-        <span class="d-comp__text"><b class="d-comp__name">ScrollArea</b><span class="d-comp__purpose">A scrolling area with the kit’s scrollbar.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ScrollArea"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="ScrollBar"><a class="d-comp__link" href="scroll-bar.html">
-        <span class="d-comp__text"><b class="d-comp__name">ScrollBar</b><span class="d-comp__purpose">The kit’s scrollbar, drawn inside scrolling surfaces.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ScrollBar"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="Stack"><a class="d-comp__link" href="stack.html">
-        <span class="d-comp__text"><b class="d-comp__name">Stack</b><span class="d-comp__purpose">Spaces things one above another with the spacing tokens.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Layout helper</span><span class="d-review-badge" data-review-badge="Stack"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="Inline"><a class="d-comp__link" href="inline.html">
-        <span class="d-comp__text"><b class="d-comp__name">Inline</b><span class="d-comp__purpose">Spaces things side by side with the spacing tokens.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Layout helper</span><span class="d-review-badge" data-review-badge="Inline"></span></span>
       </a></li>
       </ul>
     </section>
     <section class="d-group" aria-labelledby="feedback" data-group="6">
-      <div class="d-group__head"><h3 id="feedback"><span class="d-group__n">6</span>Feedback and status</h3><span class="d-softer">17</span></div>
+      <div class="d-group__head"><h3 id="feedback"><span class="d-group__n">6</span>Feedback and status</h3><span class="d-softer">18</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
-      <li class="d-comp" data-name="Alert"><a class="d-comp__link" href="alert.html">
-        <span class="d-comp__text"><b class="d-comp__name">Alert</b><span class="d-comp__purpose">An error or a warning that stays on the page until it is resolved.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Alert"></span></span>
+      <li class="d-comp" data-name="StageProgress"><a class="d-comp__link" href="stage-progress.html">
+        <span class="d-comp__text"><b class="d-comp__name">StageProgress</b><span class="d-comp__purpose">Shows the stages of a lifecycle: done, current and still ahead. Not interactive.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StageProgress"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="InlineNotification"><a class="d-comp__link" href="inline-notification.html">
+        <span class="d-comp__text"><b class="d-comp__name">InlineNotification</b><span class="d-comp__purpose">A message about this region that really needs your attention while you view it: info, a warning or an error. It sits inline at the full width of its region.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="InlineNotification"></span></span>
       </a></li>
       <li class="d-comp" data-name="Snackbar"><a class="d-comp__link" href="snackbar.html">
-        <span class="d-comp__text"><b class="d-comp__name">Snackbar</b><span class="d-comp__purpose">A short message about the result of the person’s own action, often with Undo.</span></span>
+        <span class="d-comp__text"><b class="d-comp__name">Snackbar</b><span class="d-comp__purpose">The snackbar notification: the result of the person’s own action, or something done elsewhere or by someone else.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Snackbar"></span></span>
       </a></li>
       <li class="d-comp" data-name="Tooltip"><a class="d-comp__link" href="tooltip.html">
@@ -363,7 +339,7 @@
       </ul>
     </section>
     <section class="d-group" aria-labelledby="data-display" data-group="7">
-      <div class="d-group__head"><h3 id="data-display"><span class="d-group__n">7</span>Data display</h3><span class="d-softer">4</span></div>
+      <div class="d-group__head"><h3 id="data-display"><span class="d-group__n">7</span>Data display</h3><span class="d-softer">5</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="Table"><a class="d-comp__link" href="table.html">
         <span class="d-comp__text"><b class="d-comp__name">Table</b><span class="d-comp__purpose">Shows records in rows and columns, with groups, sorting and filters built in.</span></span>
@@ -376,6 +352,10 @@
       <li class="d-comp" data-name="Timeline"><a class="d-comp__link" href="timeline.html">
         <span class="d-comp__text"><b class="d-comp__name">Timeline</b><span class="d-comp__purpose">A list of activity entries joined by a line.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Timeline"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="UserCard"><a class="d-comp__link" href="user-card.html">
+        <span class="d-comp__text"><b class="d-comp__name">UserCard</b><span class="d-comp__purpose">A person on a record, such as an owner or an assignee.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="UserCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="NotificationCard"><a class="d-comp__link" href="notification-card.html">
         <span class="d-comp__text"><b class="d-comp__name">NotificationCard</b><span class="d-comp__purpose">One notification in the notification tray.</span></span>
@@ -574,7 +554,7 @@
       </ul>
     </section>
     <section class="d-group" aria-labelledby="cooper" data-group="10">
-      <div class="d-group__head"><h3 id="cooper"><span class="d-group__n">10</span>Cooper (AI)</h3><span class="d-softer">23</span></div>
+      <div class="d-group__head"><h3 id="cooper"><span class="d-group__n">10</span>Cooper (AI)</h3><span class="d-softer">24</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="CooperChip"><a class="d-comp__link" href="cooper-chip.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperChip</b><span class="d-comp__purpose">Marks something Cooper has a recommendation for, and opens it.</span></span>
@@ -587,6 +567,10 @@
       <li class="d-comp" data-name="FtaButton"><a class="d-comp__link" href="fta-button.html">
         <span class="d-comp__text"><b class="d-comp__name">FtaButton</b><span class="d-comp__purpose">The Cooper button: opens Cooper from the bottom of every screen.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FtaButton"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="CooperFloat"><a class="d-comp__link" href="cooper-float.html">
+        <span class="d-comp__text"><b class="d-comp__name">CooperFloat</b><span class="d-comp__purpose">The floating Cooper button and prompts on a page with no bottom bar.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CooperFloat"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatHeader"><a class="d-comp__link" href="chat-header.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatHeader</b><span class="d-comp__purpose">The header of the Cooper chat: title, size and history controls.</span></span>
@@ -671,7 +655,7 @@
       </ul>
     </section>
     <section class="d-group" aria-labelledby="collaboration" data-group="11">
-      <div class="d-group__head"><h3 id="collaboration"><span class="d-group__n">11</span>Collaboration and comments</h3><span class="d-softer">4</span></div>
+      <div class="d-group__head"><h3 id="collaboration"><span class="d-group__n">11</span>Collaboration and comments</h3><span class="d-softer">5</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="CommentComposer"><a class="d-comp__link" href="comment-composer.html">
         <span class="d-comp__text"><b class="d-comp__name">CommentComposer</b><span class="d-comp__purpose">Molecule + stacked thread indicators; used at anchored threads with history.</span></span>
@@ -688,6 +672,10 @@
       <li class="d-comp" data-name="CommentDrawerCard"><a class="d-comp__link" href="comment-drawer-card.html">
         <span class="d-comp__text"><b class="d-comp__name">CommentDrawerCard</b><span class="d-comp__purpose">A thread entry in the Comments panel/drawer list.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CommentDrawerCard"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="Collaborator"><a class="d-comp__link" href="collaborator.html">
+        <span class="d-comp__text"><b class="d-comp__name">Collaborator</b><span class="d-comp__purpose">A collaborator row (legacy; use CollaboratorRow).</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Collaborator"></span></span>
       </a></li>
       </ul>
     </section>
@@ -740,12 +728,16 @@
       </a></li>
       </ul>
     </section>
-    <section class="d-group" aria-labelledby="other" data-group="13">
-      <div class="d-group__head"><h3 id="other">Other</h3><span class="d-softer">2</span></div>
+    <section class="d-group" aria-labelledby="icons-imagery" data-group="13">
+      <div class="d-group__head"><h3 id="icons-imagery">Icons and imagery</h3><span class="d-softer">3</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="Icon"><a class="d-comp__link" href="icon.html">
         <span class="d-comp__text"><b class="d-comp__name">Icon</b><span class="d-comp__purpose">Draws any icon from the Figma icon set, at 12, 16 or 24.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Icon"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="Logo"><a class="d-comp__link" href="logo.html">
+        <span class="d-comp__text"><b class="d-comp__name">Logo</b><span class="d-comp__purpose">IFS Copperleaf logo in the nav bar and log-in screen.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Logo"></span></span>
       </a></li>
       <li class="d-comp" data-name="Liquid metal"><a class="d-comp__link" href="liquid-metal.html">
         <span class="d-comp__text"><b class="d-comp__name">Liquid metal</b><span class="d-comp__purpose">Moving metal backgrounds for heroes, banners and covers, in steel, purple and copper.</span></span>
@@ -758,11 +750,7 @@
   <section class="d-section" aria-labelledby="more">
     <h2 id="more">Pattern parts and legacy</h2>
     <p class="d-soft">Pattern parts are working parts of a pattern, used inside it rather than on their own. Legacy components stay for older screens; new screens use what their page names instead.</p>
-    <details class="d-more-list" id="pattern-parts"><summary>Pattern parts <span class="d-softer">55</span></summary><ul class="d-comp-grid d-comp-grid--compact">
-      <li class="d-comp" data-name="SideNavTree"><a class="d-comp__link" href="side-nav-tree.html">
-        <span class="d-comp__text"><b class="d-comp__name">SideNavTree</b><span class="d-comp__purpose">The Plan side nav: a folder tree of plans with the side nav’s shell.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="SideNavTree"></span></span>
-      </a></li>
+    <details class="d-more-list" id="pattern-parts"><summary>Pattern parts <span class="d-softer">54</span></summary><ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="DataTable"><a class="d-comp__link" href="data-table.html">
         <span class="d-comp__text"><b class="d-comp__name">DataTable</b><span class="d-comp__purpose">The table with the Table pattern built in: filters, search, sort, ranking and preview.</span></span>
         <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="DataTable"></span></span>
@@ -979,7 +967,7 @@
         <span class="d-comp__text"><b class="d-comp__name">WidgetsDrawer</b><span class="d-comp__purpose">The drawer of widgets that can be added to a board.</span></span>
         <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="WidgetsDrawer"></span></span>
       </a></li></ul></details>
-    <details class="d-more-list" id="legacy"><summary>Legacy <span class="d-softer">6</span></summary><ul class="d-comp-grid d-comp-grid--compact">
+    <details class="d-more-list" id="legacy"><summary>Legacy <span class="d-softer">4</span></summary><ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="VersionHistory"><a class="d-comp__link" href="version-history.html">
         <span class="d-comp__text"><b class="d-comp__name">VersionHistory</b><span class="d-comp__purpose">The versions of a record, each with its changes.</span></span>
         <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="VersionHistory"></span></span>
@@ -988,10 +976,6 @@
         <span class="d-comp__text"><b class="d-comp__name">ApprovalChain</b><span class="d-comp__purpose">The approval history of a record: who approved what, in order.</span></span>
         <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="ApprovalChain"></span></span>
       </a></li>
-      <li class="d-comp" data-name="UserCard"><a class="d-comp__link" href="user-card.html">
-        <span class="d-comp__text"><b class="d-comp__name">UserCard</b><span class="d-comp__purpose">A person on a record, such as an owner or an assignee.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="UserCard"></span></span>
-      </a></li>
       <li class="d-comp" data-name="FileCard"><a class="d-comp__link" href="file-card.html">
         <span class="d-comp__text"><b class="d-comp__name">FileCard</b><span class="d-comp__purpose">An uploaded document.</span></span>
         <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="FileCard"></span></span>
@@ -999,25 +983,21 @@
       <li class="d-comp" data-name="VersionCard"><a class="d-comp__link" href="version-card.html">
         <span class="d-comp__text"><b class="d-comp__name">VersionCard</b><span class="d-comp__purpose">A version entry with change list.</span></span>
         <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="VersionCard"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="Collaborator"><a class="d-comp__link" href="collaborator.html">
-        <span class="d-comp__text"><b class="d-comp__name">Collaborator</b><span class="d-comp__purpose">A collaborator row (legacy; use CollaboratorRow).</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="Collaborator"></span></span>
       </a></li></ul></details>
   </section>
-  <footer class="d-foot"><div>Generated from the kit 2.0.11 (<code>dist/api.md</code>, <code>guide/components.md</code>, the gallery). Groups follow the component review.</div></footer>
+  <footer class="d-foot"><div>Generated from the kit 2.0.12 (<code>dist/api.md</code>, <code>guide/components.md</code>, the gallery). Groups follow the component review.</div></footer>
 </div>
 
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
 </body>
 </html>

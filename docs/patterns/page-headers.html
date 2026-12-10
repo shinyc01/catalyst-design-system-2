@@ -5,15 +5,15 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page headers – Patterns – Catalyst Design System</title>
-<meta name="description" content="The three headers and which page gets which: PageTop on broad pages, the thin PageHeader inside one entity, ExploreHeader on the map.">
+<meta name="description" content="Which page gets which header: PageHeader on broad pages, EntityHeader inside one entity, and its map variant on the map.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
 </head>
 <body data-root="../" data-page="page-headers" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,55 +22,56 @@
 <nav class="d-nav" id="d-nav" data-density="spacious"></nav>
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
-<header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a></div><h1>Page headers</h1><p class="d-lead">The three headers and which page gets which: PageTop on broad pages, the thin PageHeader inside one entity, ExploreHeader on the map.</p>
+<header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a></div><h1>Page headers</h1><p class="d-lead">Which page gets which header: PageHeader on broad pages, EntityHeader inside one entity, and its map variant on the map.</p>
     <div class="d-meta"><span class="d-status d-status--success">Stable</span><a href="../kit/guide/rules.html#12-page-headers">Rules section 12</a></div></header>
     <section class="d-section" aria-labelledby="which"><h2 id="which">Which header</h2>
       <div class="d-table-wrap"><table class="d-table d-table--stack"><thead><tr><th scope="col">Page</th><th scope="col">Header</th><th scope="col">What it holds</th></tr></thead><tbody>
-        <tr><td data-label="Page">Broad pages: tables, libraries, landing and category pages</td><td data-label="Header"><a href="../components/page-top.html"><code>PageTop</code></a></td><td data-label="Holds">H2 title, optional Cooper eyebrow, one-line description, one Create action, tabs with counts and the search</td></tr>
-        <tr><td data-label="Page">Inside one entity: an idea, investment, plan, value or strategy framework</td><td data-label="Header"><a href="../components/page-header.html"><code>PageHeader</code></a> (thin)</td><td data-label="Holds">Back, title, ID, the title menu, status, views, the stage progress and actions</td></tr>
-        <tr><td data-label="Page">The Explore and Study map</td><td data-label="Header"><a href="../components/explore-header.html"><code>ExploreHeader</code></a></td><td data-label="Holds">The thin header’s map variant, with a small search and filter</td></tr>
+        <tr><td data-label="Page">Broad pages: tables, libraries, landing and category pages</td><td data-label="Header"><a href="../components/page-header.html"><code>PageHeader</code></a></td><td data-label="Holds">H2 title, optional Cooper eyebrow, one-line description, one Create action, tabs with counts and the search</td></tr>
+        <tr><td data-label="Page">Inside one entity: an idea, investment, plan, value or strategy framework</td><td data-label="Header"><a href="../components/entity-header.html"><code>EntityHeader</code></a> (thin)</td><td data-label="Holds">Back, title, ID, the title menu, status, views, the stage progress and actions</td></tr>
+        <tr><td data-label="Page">The Explore and Study map</td><td data-label="Header"><a href="../components/entity-header.html#map-variant"><code>EntityHeader variant="map"</code></a></td><td data-label="Holds">The thin header’s map variant, with a small search and filter</td></tr>
       </tbody></table></div></section>
     <section class="d-section" aria-labelledby="live"><h2 id="live">The headers, live</h2>
+      <p class="d-soft">Name change in 2.0.12: <code>PageHeader</code> now means the broad-page header (it was <code>PageTop</code>); the thin header inside one entity is <code>EntityHeader</code> (it was <code>PageHeader</code>). The old names keep working until 3.0.</p>
       <div class="d-example" id="ex-top">
-      <div class="d-example__head"><h3>PageTop</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="navigation.jsx" data-index="11" role="region" aria-label="PageTop, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'PageTop', figma: 'page-top (244:117279, key c5e4c474…)', render: () =&gt; &lt;&gt;
+      <div class="d-example__head"><h3>PageHeader</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="navigation.jsx" data-index="11" role="region" aria-label="PageHeader, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'PageHeader', figma: 'page-top (244:117279, key c5e4c474…)', render: () =&gt; &lt;&gt;
   &lt;Frame label=&quot;Default — description, Create, tabs with counts, smart search (library page)&quot;&gt;
-    &lt;PageTop title=&quot;Strategy framework&quot; description=&quot;Published, archived, and draft strategy frameworks&quot; actions={&lt;CreateBtn /&gt;}
+    &lt;PageHeader title=&quot;Strategy framework&quot; description=&quot;Published, archived, and draft strategy frameworks&quot; actions={&lt;CreateBtn /&gt;}
       tabs={{ items: FW_TABS, defaultValue: 'all' }} search={SEARCH} /&gt;
   &lt;/Frame&gt;
   &lt;Frame label=&quot;cooper = true, Show button = false (Command home; the instance overrides the gap to 12)&quot;&gt;
-    &lt;PageTop eyebrow title=&quot;Welcome back, Jordan.&quot; description=&quot;2.8M simulations completed while you were away. Here are the items that require your input and attention right now.&quot;
+    &lt;PageHeader eyebrow title=&quot;Welcome back, Jordan.&quot; description=&quot;2.8M simulations completed while you were away. Here are the items that require your input and attention right now.&quot;
       style={{ gap: 'var(--space-300)' }} tabs={{ items: [{ value: 'w', label: 'My works', count: 3 }, { value: 'd', label: 'Decisions', count: 6 }, { value: 'c', label: 'Conversations', count: 3 }, { value: 'f', label: 'Following', count: 3 }], defaultValue: 'd' }}
       search={{ placeholder: 'Search' }} /&gt;
   &lt;/Frame&gt;
   &lt;Frame label=&quot;show search = false&quot;&gt;
-    &lt;PageTop title=&quot;Strategy framework&quot; description=&quot;Published, archived, and draft strategy frameworks&quot; actions={&lt;CreateBtn /&gt;} tabs={{ items: FW_TABS, defaultValue: 'all' }} /&gt;
+    &lt;PageHeader title=&quot;Strategy framework&quot; description=&quot;Published, archived, and draft strategy frameworks&quot; actions={&lt;CreateBtn /&gt;} tabs={{ items: FW_TABS, defaultValue: 'all' }} /&gt;
   &lt;/Frame&gt;
   &lt;Frame label=&quot;No description — title only, Tabs size L (Build / Idea Pad)&quot;&gt;
-    &lt;PageTop title=&quot;Build&quot; actions={&lt;CreateBtn /&gt;} tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], defaultValue: 'ideas' }} /&gt;
+    &lt;PageHeader title=&quot;Build&quot; actions={&lt;CreateBtn /&gt;} tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], defaultValue: 'ideas' }} /&gt;
   &lt;/Frame&gt;
   &lt;Frame label=&quot;Title + description only (no tabs, no search, no button)&quot;&gt;
-    &lt;PageTop title=&quot;Value models&quot; description=&quot;Value models used across frameworks&quot; /&gt;
+    &lt;PageHeader title=&quot;Value models&quot; description=&quot;Value models used across frameworks&quot; /&gt;
   &lt;/Frame&gt;
 &lt;/&gt; });
 </code></pre></div></details>
     </div>
       <div class="d-example" id="ex-head">
-      <div class="d-example__head"><h3>PageHeader (thin)</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="navigation.jsx" data-index="8" role="region" aria-label="PageHeader (thin), live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'PageHeader', figma: 'page-header (1588:1971)', render: () =&gt; &lt;&gt;
+      <div class="d-example__head"><h3>EntityHeader (thin)</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="navigation.jsx" data-index="8" role="region" aria-label="EntityHeader (thin), live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EntityHeader', figma: 'page-header (1588:1971)', render: () =&gt; &lt;&gt;
   &lt;div style={{ width: 1200 }}&gt;
-    &lt;PageHeader title=&quot;Q1 2026 Strategy Framework&quot; onTitleMenu={() =&gt; {}} status={&lt;Status /&gt;}
+    &lt;EntityHeader title=&quot;Q1 2026 Strategy Framework&quot; onTitleMenu={() =&gt; {}} status={&lt;Status /&gt;}
       views={&lt;span className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)' }}&gt;[views slot]&lt;/span&gt;}
       actions={&lt;IFS.Button type=&quot;ghost&quot; size=&quot;s&quot;&gt;1 Recommendation&lt;/IFS.Button&gt;} /&gt;
   &lt;/div&gt;
   &lt;div style={{ width: 1200, marginTop: 'var(--space-300)' }}&gt;
-    &lt;PageHeader title=&quot;Copy of Q1 2026 Enterprise Strategy&quot; id=&quot;1/2&quot; onBack={() =&gt; {}} backLabel=&quot;Back to Value frameworks&quot; onTitleMenu={() =&gt; {}} status={&lt;Status&gt;Draft&lt;/Status&gt;}
+    &lt;EntityHeader title=&quot;Copy of Q1 2026 Enterprise Strategy&quot; id=&quot;1/2&quot; onBack={() =&gt; {}} backLabel=&quot;Back to Value frameworks&quot; onTitleMenu={() =&gt; {}} status={&lt;Status&gt;Draft&lt;/Status&gt;}
       actions={&lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Review&lt;/IFS.Button&gt;} /&gt;
   &lt;/div&gt;
   &lt;div style={{ width: 1200, marginTop: 'var(--space-300)' }}&gt;
-    &lt;PageHeader title=&quot;Q1 2026 Strategy Framework&quot; status={&lt;Status&gt;Draft&lt;/Status&gt;}
+    &lt;EntityHeader title=&quot;Q1 2026 Strategy Framework&quot; status={&lt;Status&gt;Draft&lt;/Status&gt;}
       center={&lt;StageProgress current={1} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }]} /&gt;}
       actions={&lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Publish&lt;/IFS.Button&gt;} /&gt;
   &lt;/div&gt;
@@ -78,18 +79,18 @@
 </code></pre></div></details>
     </div>
       <div class="d-example" id="ex-explore">
-      <div class="d-example__head"><h3>ExploreHeader</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="patterns-nav-bar.jsx" data-index="1" role="region" aria-label="ExploreHeader, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'ExploreHeader', figma: 'explore-header [patterns] (12:175111)', render: () =&gt; (
+      <div class="d-example__head"><h3>EntityHeader variant=&quot;map&quot;</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-nav-bar.jsx" data-index="1" role="region" aria-label="EntityHeader variant=&quot;map&quot;, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EntityHeader: map variant', figma: 'explore-header [patterns] (12:175111); was ExploreHeader', render: () =&gt; (
   &lt;IFS.Stack gap=&quot;400&quot; style={{ width: 1100 }}&gt;
-    &lt;Row label=&quot;Default&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;ExploreHeader search={{ suggestions: ['Where are the oldest feeders?', 'Show substations over capacity'] }} onCollaborators={() =&gt; toast('Collaborators')} onComments={() =&gt; toast('Comments')} /&gt;&lt;/div&gt;&lt;/Row&gt;
-    &lt;Row label=&quot;Filters applied, new comments&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;ExploreHeader filtersApplied hasNewComments collaborators=&quot;5/5&quot; /&gt;&lt;/div&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;Default&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;EntityHeader variant=&quot;map&quot; search={{ suggestions: ['Where are the oldest feeders?', 'Show substations over capacity'] }} onCollaborators={() =&gt; toast('Collaborators')} onComments={() =&gt; toast('Comments')} /&gt;&lt;/div&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;Filters applied, new comments&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;EntityHeader variant=&quot;map&quot; filtersApplied hasNewComments collaborators=&quot;5/5&quot; /&gt;&lt;/div&gt;&lt;/Row&gt;
   &lt;/IFS.Stack&gt;
 ) });
 
 const MiniMap = () =&gt; (
   &lt;div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 60% 40%, var(--color-background-neutral), var(--color-surface-secondary) 70%)' }}&gt;
-    &lt;div style={{ position: 'absolute', left: '30%', top: 30 }}&gt;&lt;IFS.MapPinPole symbol=&quot;pin&quot; number=&quot;Recloser R-1&quot; pinIcon=&quot;asset type-substation&quot; /&gt;&lt;/div&gt;
+    &lt;div style={{ position: 'absolute', left: '30%', top: 30 }}&gt;&lt;IFS.MapPinPole symbol=&quot;pin&quot; number=&quot;Recloser R-1&quot; pinIcon=&quot;asset-type-substation&quot; /&gt;&lt;/div&gt;
     &lt;div style={{ position: 'absolute', left: '66%', top: 18 }}&gt;&lt;IFS.MapPinPole symbol=&quot;pin&quot; number=&quot;Demeter SS&quot; /&gt;&lt;/div&gt;
     &lt;div style={{ position: 'absolute', left: '62%', top: 84 }}&gt;&lt;IFS.MapPinDot size=&quot;s&quot; status=&quot;danger&quot; type=&quot;text&quot; counter=&quot;88%&quot; /&gt;&lt;/div&gt;
   &lt;/div&gt;
@@ -108,43 +109,43 @@ const card = d =&gt; ({ title: d.title, badge: d.badge, description: d.descripti
 </code></pre></div></details>
     </div>
       <div class="d-example" id="ex-narrow">
-      <div class="d-example__head"><h3>PageHeader as it narrows</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="navigation.jsx" data-index="9" role="region" aria-label="PageHeader as it narrows, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'PageHeader: narrow widths', figma: 'Nov 19 rule: StageProgress opens from the status once it no longer fits; below 720 two rows: title + id, then status, views, other actions, primary last', render: () =&gt; {
+      <div class="d-example__head"><h3>EntityHeader as it narrows</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="navigation.jsx" data-index="9" role="region" aria-label="EntityHeader as it narrows, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EntityHeader: narrow widths', figma: 'Nov 19 rule: StageProgress opens from the status once it no longer fits; below 720 two rows: title + id, then status, views, other actions, primary last', render: () =&gt; {
   const steps = &lt;IFS.StageProgress current={3} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} /&gt;;
   const acts = &lt;&gt;&lt;IFS.CommentButton size=&quot;s&quot; /&gt;&lt;IFS.Button type=&quot;secondary&quot; size=&quot;s&quot;&gt;Approval chain&lt;/IFS.Button&gt;&lt;/&gt;;
   return &lt;&gt;{[1300, 1000, 640, 360].map(w =&gt; &lt;Row key={w} label={`${w}px`} top&gt;&lt;div style={{ width: w }}&gt;
-    &lt;PageHeader title=&quot;Copy of Q1 2026 Enterprise Strategy Framework&quot; id=&quot;FW-1042&quot; onTitleMenu={() =&gt; {}} status={&lt;IFS.Indicator size=&quot;xs&quot; type=&quot;warning&quot;&gt;Pending approval&lt;/IFS.Indicator&gt;}
+    &lt;EntityHeader title=&quot;Copy of Q1 2026 Enterprise Strategy Framework&quot; id=&quot;FW-1042&quot; onTitleMenu={() =&gt; {}} status={&lt;IFS.Indicator size=&quot;xs&quot; type=&quot;warning&quot;&gt;Pending approval&lt;/IFS.Indicator&gt;}
       views={&lt;IFS.SegmentedControl size=&quot;s&quot; defaultValue=&quot;o&quot; aria-label=&quot;View&quot; options={[{ value: 'o', iconLeft: 'overview', ariaLabel: 'Overview' }, { value: 'n', iconLeft: 'node-map', ariaLabel: 'Node map' }]} /&gt;}
       center={steps} actions={acts} primaryAction={&lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Approve&lt;/IFS.Button&gt;} /&gt;&lt;/div&gt;&lt;/Row&gt;)}&lt;/&gt;;
 } });
 </code></pre></div></details>
     </div>
       <div class="d-example" id="ex-narrow-top">
-      <div class="d-example__head"><h3>PageTop as it narrows</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="navigation.jsx" data-index="10" role="region" aria-label="PageTop as it narrows, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
-      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'PageTop: narrow widths', figma: 'Nov 19 rule: below 720 the tabs and search go onto separate rows', render: () =&gt; &lt;&gt;
+      <div class="d-example__head"><h3>PageHeader as it narrows</h3></div>
+      <div class="d-stage d-pattern-live" data-gallery="navigation.jsx" data-index="10" role="region" aria-label="PageHeader as it narrows, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'PageHeader: narrow widths', figma: 'Nov 19 rule: below 720 the tabs and search go onto separate rows', render: () =&gt; &lt;&gt;
   {[1100, 600].map(w =&gt; &lt;Row key={w} label={`${w}px`} top&gt;&lt;div style={{ width: w }}&gt;
-    &lt;PageTop title=&quot;Strategy frameworks&quot; description=&quot;Frameworks set how investments are valued.&quot; actions={&lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;}
+    &lt;PageHeader title=&quot;Strategy frameworks&quot; description=&quot;Frameworks set how investments are valued.&quot; actions={&lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;}
       tabs={{ items: [{ value: 'a', label: 'Active', count: 3 }, { value: 'd', label: 'Drafts', count: 5 }, { value: 'r', label: 'Archived', count: 12 }], defaultValue: 'a' }} search={{ placeholder: 'Search frameworks' }} /&gt;&lt;/div&gt;&lt;/Row&gt;)}
 &lt;/&gt; });
 </code></pre></div></details>
     </div>
     </section>
-    <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><div class="d-rules"><div class="d-rule"><div class="d-rule__head"><h3>Three headers, chosen by the page</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-1">rule 12.1</a></span></div><ul class="d-list d-soft"><li><a href="../components/page-top.html"><code>PageTop</code></a> on broad pages: tables, libraries, landing and category pages. H2 title, optional Cooper eyebrow, one-line description, one Secondary M action (&quot;Create&quot;, &quot;Create ▾&quot; opening a <a href="../components/menu.html"><code>Menu</code></a> when the page creates more than one kind of thing, never &quot;New&quot;), then <a href="../components/tabs.html"><code>Tabs</code></a> with counts and a 360 <a href="../components/smart-search.html"><code>SmartSearch</code></a>. On a <a href="../components/data-table.html"><code>DataTable</code></a> library page pass <code>pageTop</code> so the table's tab filter and search sit in it.</li><li>The thin <a href="../components/page-header.html"><code>PageHeader</code></a> inside one entity (an idea, investment, plan, value or strategy framework): back, Label/M title, ID, menu ▾, status, views, <a href="../components/stage-progress.html"><code>StageProgress</code></a> (its stages come from the user or the pattern, never invent them), actions. The ▾ opens the entity's Activity panel (<a href="../components/activity-panel.html"><code>ActivityPanel</code></a>): always pass <code>onTitleMenu</code> (the kit warns in the console when a header with an ID has none). The header is the same on every step of the entity's flow: same title, ID and ▾. A plan's title is its portfolio and its ID the planning cycle (Electrical distribution · FY27). Narrow behaviour is decided per header type.</li><li><a href="../components/explore-header.html"><code>ExploreHeader</code></a> on the Explore and Study map: the thin header's map variant (height <a href="../kit/guide/rules.html#r-3-4">rule 3.4</a>); its small Smart Search and round filter button use the small control height.</li></ul></div><div class="d-rule"><div class="d-rule__head"><h3>Never stack <code>PageHeader</code> above <code>PageTop</code></h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-2">rule 12.2</a></span></div></div><div class="d-rule"><div class="d-rule__head"><h3>Thin <code>PageHeader</code> as it narrows</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-3">rule 12.3</a></span></div><ul class="d-list d-soft"><li>The title always stays (truncates, never hides); the main (primary) button always stays.</li><li><a href="../components/stage-progress.html"><code>StageProgress</code></a> stays in the bar from 1100 up (centred when both sides fit around it, else between the title side and the buttons); in the bar each stage takes its label's width, at least 88, so labels never cut off (4-D). When it doesn't fit, it moves under the status (with no status, under a &quot;Progress&quot; button): hover shows, click pins a popover with the stages. No separate progress row.</li><li>Header buttons sit 8 apart.</li><li>When one row doesn't fit: row 1 = back, title and its menu ▾; row 2 starts under the title with the ID and status together, then views, the other buttons, the main button last. Buttons that wrap onto row 3 start at the start edge.</li><li>The title menu ▾ stays at every size, on every entity header (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>).</li><li>Sizes come from tokens, in rem so they follow the user's text size: <a href="../components/stage-progress.html"><code>StageProgress</code></a> leaves the bar below <code>--layout-bp-header-steps</code> (1100 of the header's own width); two rows below <code>--layout-bp-header-rows</code> (720) or whenever one row doesn't fit; the title never gets narrower than <code>--layout-header-title-min</code> (160) or its own text, and counts up to <code>--layout-header-title-mid</code> (240) when checking whether one row still fits.</li></ul></div><div class="d-rule"><div class="d-rule__head"><h3>The thin header never scrolls away,</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-4">rule 12.4</a></span></div><p class="d-soft">even on short screens.</p></div><div class="d-rule"><div class="d-rule__head"><h3>PageTop below 720</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-5">rule 12.5</a></span></div><p class="d-soft">the tabs and the search go on separate rows; the search goes full width.</p></div><div class="d-rule"><div class="d-rule__head"><h3>ExploreHeader below 720</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-6">rule 12.6</a></span></div><p class="d-soft">row 1 = back / context + collaborators and comments; row 2 = the search (full width) + filter.</p></div><div class="d-rule"><div class="d-rule__head"><h3>NavBar</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-7">rule 12.7</a></span></div><p class="d-soft">collapses to the hamburger below 800 of its own width: logo + <a href="../components/icon-button.html"><code>IconButton</code></a> secondary S <code>system-hamburger-menu</code> opening a <a href="../components/menu.html"><code>Menu</code></a> of the stages, with a check on the current one. Its tabs never wrap or scroll.</p></div></div></section>
+    <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><div class="d-rules"><div class="d-rule"><div class="d-rule__head"><h3>Three headers, chosen by the page</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-1">rule 12.1</a></span></div><ul class="d-list d-soft"><li><a href="../components/page-header.html"><code>PageHeader</code></a> on broad pages: tables, libraries, landing and category pages. H2 title, optional Cooper eyebrow, one-line description, one Secondary M action (&quot;Create&quot;, &quot;Create ▾&quot; opening a <a href="../components/menu.html"><code>Menu</code></a> when the page creates more than one kind of thing, never &quot;New&quot;), then <a href="../components/tabs.html"><code>Tabs</code></a> with counts and a 360 <a href="../components/smart-search.html"><code>SmartSearch</code></a>. On a <a href="../components/data-table.html"><code>DataTable</code></a> library page pass <code>pageTop</code> so the table's tab filter and search sit in it.</li><li>The <a href="../components/entity-header.html"><code>EntityHeader</code></a> inside one entity (an idea, investment, plan, value or strategy framework): back, Label/M title, ID, menu ▾, status, views, <a href="../components/stage-progress.html"><code>StageProgress</code></a> (its stages come from the user or the pattern, never invent them), actions. The ▾ opens the entity's Activity panel (<a href="../components/activity-panel.html"><code>ActivityPanel</code></a>): always pass <code>onTitleMenu</code> (the kit warns in the console when a header with an ID has none). The header is the same on every step of the entity's flow: same title, ID and ▾. A plan's title is its portfolio and its ID the planning cycle (Electrical distribution · FY27). Narrow behaviour is decided per header type.</li><li><code>EntityHeader variant=&quot;map&quot;</code> on the Explore and Study map (was <code>ExploreHeader</code>, height <a href="../kit/guide/rules.html#r-3-4">rule 3.4</a>); its small Smart Search and round filter button use the small control height.</li></ul></div><div class="d-rule"><div class="d-rule__head"><h3>Never stack <code>EntityHeader</code> above <code>PageHeader</code></h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-2">rule 12.2</a></span></div></div><div class="d-rule"><div class="d-rule__head"><h3>Thin <code>EntityHeader</code> as it narrows</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-3">rule 12.3</a></span></div><ul class="d-list d-soft"><li>The title always stays (truncates, never hides); the main (primary) button always stays.</li><li><a href="../components/stage-progress.html"><code>StageProgress</code></a> stays in the bar from 1100 up (centred when both sides fit around it, else between the title side and the buttons); in the bar each stage is a fixed 128, as the standalone row (replaces 4-D, min 88); a cut name gets the ellipsis and the kit Tooltip (<a href="../kit/guide/rules.html#r-8-72">rule 8.72</a>). When it doesn't fit, it moves under the status (with no status, under a &quot;Progress&quot; button): hover shows, click pins a popover with the stages. No separate progress row.</li><li>Header buttons sit 8 apart.</li><li>When one row doesn't fit: row 1 = back, title and its menu ▾; row 2 starts under the title with the ID and status together, then views, the other buttons, the main button last. Buttons that wrap onto row 3 start at the start edge.</li><li>The title menu ▾ stays at every size, on every entity header (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>).</li><li>Sizes come from tokens, in rem so they follow the user's text size: <a href="../components/stage-progress.html"><code>StageProgress</code></a> leaves the bar below <code>--layout-bp-header-steps</code> (1100 of the header's own width); two rows below <code>--layout-bp-header-rows</code> (720) or whenever one row doesn't fit; the title never gets narrower than <code>--layout-header-title-min</code> (160) or its own text, and counts up to <code>--layout-header-title-mid</code> (240) when checking whether one row still fits.</li></ul></div><div class="d-rule"><div class="d-rule__head"><h3>The thin header never scrolls away,</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-4">rule 12.4</a></span></div><p class="d-soft">even on short screens.</p></div><div class="d-rule"><div class="d-rule__head"><h3>PageHeader below 720</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-5">rule 12.5</a></span></div><p class="d-soft">the tabs and the search go on separate rows; the search goes full width.</p></div><div class="d-rule"><div class="d-rule__head"><h3>The map <code>EntityHeader</code> (<code>variant=&quot;map&quot;</code>) below 720</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-6">rule 12.6</a></span></div><p class="d-soft">row 1 = back / context + collaborators and comments; row 2 = the search (full width) + filter.</p></div><div class="d-rule"><div class="d-rule__head"><h3>NavBar</h3><span class="d-rule__ref"><a href="../kit/guide/rules.html#r-12-7">rule 12.7</a></span></div><p class="d-soft">collapses to the hamburger below 800 of its own width: logo + <a href="../components/icon-button.html"><code>IconButton</code></a> ghost S <code>system-hamburger-menu</code> (was secondary, open = the menu-trigger open fill, <code>--color-state-control-open</code>) opening a <a href="../components/menu.html"><code>Menu</code></a> of the stages, with a check on the current one. Its tabs never wrap or scroll.</p></div></div></section>
     <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
 </body>
 </html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EntityHeader – Components – Catalyst Design System</title>
+<meta name="description" content="EntityHeader: The thin header inside one entity: back, title, ID, status, progress and actions; variant=&quot;map&quot; is the Explore map bar.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+</head>
+<body data-root="../" data-page="entity-header" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
+    <h1>EntityHeader</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.EntityHeader</code></span><span>Figma: explore-header (key ae9026ad…</span></div>
+    <p class="d-lead">The thin header inside one entity: back, title, ID, status, progress and actions; variant=&quot;map&quot; is the Explore map bar.</p>
+    <div id="review-slot" data-component="EntityHeader"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="navigation.jsx" data-index="8" data-name="EntityHeader"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/navigation-entityheader--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Go up a level; not Breadcrumb.</li><li>Figma's header pattern with toggles for StageProgress (Figma's show-stepper), canvas header, Cooper recommendation and collaborators; build it with <a href="entity-header.html">EntityHeader</a>.</li><li>Level 3 page header; build it with <a href="entity-header.html">EntityHeader</a>.</li><li>The thin header inside one entity (<a href="../kit/guide/rules.html#r-12-1">rules 12.1</a>, 12.3). Was the thin <a href="page-header.html">PageHeader</a> until 2.0.12. <code>variant=&quot;map&quot;</code> is the Explore and Study map bar (was <a href="entity-header.html#map-variant">ExploreHeader</a>, a deprecated alias until 3.0 that warns once): the small Smart Search + round filter button at the start, collaborators and comments at the end (<a href="../kit/guide/rules.html#r-12-1">rules 12.1</a>, 12.6).</li><li>The Explore and Study map bar (<a href="../kit/guide/rules.html#r-12-1">rules 12.1</a>, 12.6); see <a href="entity-header.html">EntityHeader</a>. <code>cooper</code> (a <a href="cooper-chip.html">CooperChip</a>) sits first on the end side, before collaborators and comments.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>onBack</code> + <code>backLabel</code> (default &quot;Back&quot;): the back button goes up one level and is named for where it goes, &quot;Back to {parent}&quot;; the name is also its tooltip (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>). An icon-only <code>views</code> switch is named by the header (group &quot;View&quot;, each option from its icon or label).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>EntityHeader</h3></div>
+      <div class="d-stage" data-sample data-gallery="navigation.jsx" data-index="8" data-name="EntityHeader" role="region" aria-label="EntityHeader examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <div class="d-example" id="ex-1">
+      <div class="d-example__head"><h3>EntityHeader: narrow widths</h3></div>
+      <div class="d-stage" data-sample data-gallery="navigation.jsx" data-index="9" data-name="EntityHeader: narrow widths" role="region" aria-label="EntityHeader: narrow widths examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <div class="d-example" id="ex-2">
+      <div class="d-example__head"><h3>EntityHeader: map variant</h3></div>
+      <div class="d-stage" data-sample data-gallery="patterns-nav-bar.jsx" data-index="1" data-name="EntityHeader: map variant" role="region" aria-label="EntityHeader: map variant examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="map-variant">
+    <h2 id="map-variant">Map variant (ExploreHeader)</h2>
+    <p class="d-soft">The Explore and Study map bar is <code>EntityHeader variant="map"</code>: the small Smart Search and round filter button at the start, collaborators and comments at the end. <code>ExploreHeader</code> is its old name, a deprecated alias until 3.0.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="patterns-nav-bar.jsx" data-index="1" data-name="EntityHeader: map variant" role="region" aria-label="ExploreHeader example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">EntityHeader has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Go up a level.</td><td data-label="Use"><b>EntityHeader onBack</b> + <code>backLabel</code> &quot;Back to {parent}&quot; (rule 14.1)</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="page-header.html">PageHeader</a></li><li><a href="cooper-chip.html">CooperChip</a></li><li><a href="breadcrumb.html">Breadcrumb</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-3-4">3.4</a> Fixed steps only where a part scales by its own height</li><li><a href="../kit/guide/rules.html#r-12-2">12.2</a> Never stack <code>EntityHeader</code> above <code>PageHeader</code></li><li><a href="../kit/guide/rules.html#r-12-3">12.3</a> Thin <code>EntityHeader</code> as it narrows</li><li><a href="../kit/guide/rules.html#r-12-6">12.6</a> The map <code>EntityHeader</code> (<code>variant=&quot;map&quot;</code>) below 720</li><li><a href="../kit/guide/rules.html#r-14-1">14.1</a> Actions are buttons; moves are LinkButtons</li><li><a href="../kit/guide/rules.html#r-14-2">14.2</a> One Primary per container</li><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li><li><a href="../kit/guide/rules.html#r-14-18">14.18</a> The context bar (<code>ContextBar</code>, was <code>BottomSheet</code>, 4-E and 4-E2) by page</li></ul></div></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>EntityHeader</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EntityHeader', figma: 'page-header (1588:1971)', render: () =&gt; &lt;&gt;
+  &lt;div style={{ width: 1200 }}&gt;
+    &lt;EntityHeader title=&quot;Q1 2026 Strategy Framework&quot; onTitleMenu={() =&gt; {}} status={&lt;Status /&gt;}
+      views={&lt;span className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)' }}&gt;[views slot]&lt;/span&gt;}
+      actions={&lt;IFS.Button type=&quot;ghost&quot; size=&quot;s&quot;&gt;1 Recommendation&lt;/IFS.Button&gt;} /&gt;
+  &lt;/div&gt;
+  &lt;div style={{ width: 1200, marginTop: 'var(--space-300)' }}&gt;
+    &lt;EntityHeader title=&quot;Copy of Q1 2026 Enterprise Strategy&quot; id=&quot;1/2&quot; onBack={() =&gt; {}} backLabel=&quot;Back to Value frameworks&quot; onTitleMenu={() =&gt; {}} status={&lt;Status&gt;Draft&lt;/Status&gt;}
+      actions={&lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Review&lt;/IFS.Button&gt;} /&gt;
+  &lt;/div&gt;
+  &lt;div style={{ width: 1200, marginTop: 'var(--space-300)' }}&gt;
+    &lt;EntityHeader title=&quot;Q1 2026 Strategy Framework&quot; status={&lt;Status&gt;Draft&lt;/Status&gt;}
+      center={&lt;StageProgress current={1} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }]} /&gt;}
+      actions={&lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Publish&lt;/IFS.Button&gt;} /&gt;
+  &lt;/div&gt;
+&lt;/&gt; });</code></pre></div></details>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore><summary>EntityHeader: narrow widths</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EntityHeader: narrow widths', figma: 'Nov 19 rule: StageProgress opens from the status once it no longer fits; below 720 two rows: title + id, then status, views, other actions, primary last', render: () =&gt; {
+  const steps = &lt;IFS.StageProgress current={3} steps={[{ label: 'Input' }, { label: 'Shape' }, { label: 'Review' }, { label: 'Approve' }]} /&gt;;
+  const acts = &lt;&gt;&lt;IFS.CommentButton size=&quot;s&quot; /&gt;&lt;IFS.Button type=&quot;secondary&quot; size=&quot;s&quot;&gt;Approval chain&lt;/IFS.Button&gt;&lt;/&gt;;
+  return &lt;&gt;{[1300, 1000, 640, 360].map(w =&gt; &lt;Row key={w} label={`${w}px`} top&gt;&lt;div style={{ width: w }}&gt;
+    &lt;EntityHeader title=&quot;Copy of Q1 2026 Enterprise Strategy Framework&quot; id=&quot;FW-1042&quot; onTitleMenu={() =&gt; {}} status={&lt;IFS.Indicator size=&quot;xs&quot; type=&quot;warning&quot;&gt;Pending approval&lt;/IFS.Indicator&gt;}
+      views={&lt;IFS.SegmentedControl size=&quot;s&quot; defaultValue=&quot;o&quot; aria-label=&quot;View&quot; options={[{ value: 'o', iconLeft: 'overview', ariaLabel: 'Overview' }, { value: 'n', iconLeft: 'node-map', ariaLabel: 'Node map' }]} /&gt;}
+      center={steps} actions={acts} primaryAction={&lt;IFS.Button type=&quot;primary&quot; size=&quot;s&quot;&gt;Approve&lt;/IFS.Button&gt;} /&gt;&lt;/div&gt;&lt;/Row&gt;)}&lt;/&gt;;
+} });</code></pre></div></details>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore><summary>EntityHeader: map variant</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EntityHeader: map variant', figma: 'explore-header [patterns] (12:175111); was ExploreHeader', render: () =&gt; (
+  &lt;IFS.Stack gap=&quot;400&quot; style={{ width: 1100 }}&gt;
+    &lt;Row label=&quot;Default&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;EntityHeader variant=&quot;map&quot; search={{ suggestions: ['Where are the oldest feeders?', 'Show substations over capacity'] }} onCollaborators={() =&gt; toast('Collaborators')} onComments={() =&gt; toast('Comments')} /&gt;&lt;/div&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;Filters applied, new comments&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;EntityHeader variant=&quot;map&quot; filtersApplied hasNewComments collaborators=&quot;5/5&quot; /&gt;&lt;/div&gt;&lt;/Row&gt;
+  &lt;/IFS.Stack&gt;
+) });
+
+const MiniMap = () =&gt; (
+  &lt;div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 60% 40%, var(--color-background-neutral), var(--color-surface-secondary) 70%)' }}&gt;
+    &lt;div style={{ position: 'absolute', left: '30%', top: 30 }}&gt;&lt;IFS.MapPinPole symbol=&quot;pin&quot; number=&quot;Recloser R-1&quot; pinIcon=&quot;asset-type-substation&quot; /&gt;&lt;/div&gt;
+    &lt;div style={{ position: 'absolute', left: '66%', top: 18 }}&gt;&lt;IFS.MapPinPole symbol=&quot;pin&quot; number=&quot;Demeter SS&quot; /&gt;&lt;/div&gt;
+    &lt;div style={{ position: 'absolute', left: '62%', top: 84 }}&gt;&lt;IFS.MapPinDot size=&quot;s&quot; status=&quot;danger&quot; type=&quot;text&quot; counter=&quot;88%&quot; /&gt;&lt;/div&gt;
+  &lt;/div&gt;
+);
+const DECISIONS = [
+  { id: 1, title: 'Northgate Cluster · 7 aging feeders replacement', badge: 'Explore', description: '7 aging feeders serve Ridgeview Village and about 9,400 customers. Reliability risk is rising, flagged before failure, with an investment idea already drafted.', cpv: '$18.1M', vc: '1,345 V/$K', priority: 'critical' },
+  { id: 2, title: 'EastZone C · Transformer Overload Risk', badge: 'Explore', description: '3 zones over safe capacity ahead of peak', cpv: '$12.4M', vc: '1,986 V/$K', priority: 'critical' },
+  { id: 3, title: 'Ridgeline Substation · Protection Relay Fault', badge: 'Build', description: 'Relay protection upgrade serving West Corridor', cpv: '8.6M', vc: '2,092 V/$K', priority: 'critical' },
+  { id: 4, title: 'Hera SS · Capacitor bank reactive support', badge: 'Plan', description: 'Voltage sagging across the South Loop at evening peak', cpv: '$7.3M', vc: '1,123 V/$K', priority: 'critical' },
+  { id: 5, title: 'Apollo SS · Tx Bank 1 end-of-life replacement', badge: 'Explore', description: 'Lead transformer past expected life with a rising DGA trend', cpv: '$22.6M', vc: '4,876 V/$K', priority: 'critical' },
+  { id: 6, title: 'Harbor feeders · Underground cable refurbishment', badge: 'Explore', description: '4 salt-exposed cable sections flagged ahead of storm season', cpv: '$9.8M', vc: '1,583 V/$K', priority: 'critical' },
+];
+const metricsOf = d =&gt; [{ value: d.cpv, label: 'CPV' }, { value: d.vc, label: 'V/C' }];
+const card = d =&gt; ({ title: d.title, badge: d.badge, description: d.description }); // only real props reach the card (audit round 4 L3: no data keys on the DOM)</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>variant</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.EntityHeader</code></summary><div class="d-kitnotes"><p>EntityHeader variant=&quot;map&quot; — Figma: explore-header (key ae9026ad…, Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</p><p>height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma &quot;Content right slot&quot;): smart-search-organism (248 wide, small</p><p>control height --size-control-s, &quot;Search&quot;) + icon-button-filter (round, same height). End (&quot;container-left&quot;): collaborators button (Button</p><p>Tertiary S, users-group, &quot;3/5&quot;) + icon-button-comment.</p><p>Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,</p><p>default &quot;3/5&quot;; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).</p><p>NV-18 (Figma refresh): cooper = a CooperChip node, placed first on the end side (before collaborators and comments).</p><pre class="d-code"><code>function EntityHeader({ variant, ...props })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="EntityHeader"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>EntityHeader variant=&quot;map&quot; — Figma: explore-header (key ae9026ad…, Patterns copy 12:175111): the bar under the nav bar on the Explore map; its</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
+</body>
+</html>

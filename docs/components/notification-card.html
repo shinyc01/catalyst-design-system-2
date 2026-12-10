@@ -7,13 +7,14 @@
 <title>NotificationCard – Components – Catalyst Design System</title>
 <meta name="description" content="NotificationCard: One notification in the notification tray.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
 </head>
 <body data-root="../" data-page="notification-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -26,50 +27,47 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">7 · Data display</a></div>
     <h1>NotificationCard</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.NotificationCard</code></span><span>Figma: notification-card</span></div>
     <p class="d-lead">One notification in the notification tray.</p>
-    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.NotificationCard</code></span><span>Figma: notification-card</span><a href="#rules">1 rule</a></div>
     <div id="review-slot" data-component="NotificationCard"></div>
   </header>
 
-  <section class="d-section" aria-labelledby="preview">
-    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
-    <div class="d-stage d-stage--preview" data-gallery="data.jsx" data-index="9" data-preview="1" role="region" aria-label="NotificationCard preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="data.jsx" data-index="9" data-name="NotificationCard"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-display-notificationcard--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
   <div class="d-tabset">
   <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
   <div class="d-tabpanels">
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
-  <section class="d-section" aria-labelledby="examples">
-    <h2 id="examples">Examples</h2>
-    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
-    
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>News the user didn't cause (approved, finished); not a success InlineNotification (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>Notification tray card. Type = what happened; Read = the unread dot and a hidden &quot;Unread&quot; (the same text colours in both, CD-U2); a card turns Read once it is opened (the screen sets <code>unread={false}</code>, CD-A1); show-critical adds the error status. The same layout as the snackbar with an avatar: title Label/M/medium (was Label/L/medium), avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Sits loose on the page, outside any documented frame.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
     <div class="d-example" id="ex-0">
       <div class="d-example__head"><h3>NotificationCard</h3></div>
-      <div class="d-stage" data-gallery="data.jsx" data-index="9" data-name="NotificationCard" role="region" aria-label="NotificationCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-gallery="data.jsx" data-index="9" data-name="NotificationCard" role="region" aria-label="NotificationCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
   </section>
-
-  <section class="d-section" aria-labelledby="usage">
-    <h2 id="usage">Guidelines</h2>
-    <h3>When to use</h3><ul class="d-list d-soft"><li>News the user didn't cause (approved, finished); not a success Alert (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>Notification tray card. Type = what happened; Read = unread dot + contrast; show-critical adds the error status.</li></ul>
-    
-    
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Sits loose on the page, outside any documented frame.</li></ul>
-    
-  </section>
-
   <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Content</h2>
-    
-    
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
 
-
-  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-12">Rule 14.12</a> Alerts have two intents</li></ul></section>
-
-  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="snackbar.html"><b>Snackbar</b><span>A short message about the result of the person’s own action, often with Undo.</span></a><a class="d-card" href="alert.html"><b>Alert</b><span>An error or a warning that stays on the page until it is resolved.</span></a></div></section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">NotificationCard has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">News the user didn't cause (approved, finished).</td><td data-label="Use">Notification (<b>NotificationCard</b> in the tray) + a live <a href="snackbar.html">Snackbar</a> with the person's avatar</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="snackbar.html">Snackbar</a></li><li><a href="inline-notification.html">InlineNotification</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-12">14.12</a> Notifications: two components</li></ul></div></div>
+  </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
@@ -92,41 +90,39 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>all</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>read</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>details</code></td><td><span class="d-softer">—</span></td><td>(show-details)</td></tr><tr><td><code>meta</code></td><td><span class="d-softer">—</span></td><td>(&quot;{item} · {area}&quot;), time</td></tr><tr><td><code>time</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>critical</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>status</code></td><td><span class="d-softer">—</span></td><td>Badge props (show-status)</td></tr><tr><td><code>actions</code></td><td><span class="d-softer">—</span></td><td>[{ label, onClick }] up to two (show-actions: Secondary + Tertiary S buttons)</td></tr><tr><td><code>actionRequired</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>actionLabel</code></td><td><code>Action required</code></td><td>(tag text, default &quot;Action required&quot;), onClick → focusable card.</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>(grouped)</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.NotificationCard</code></summary><div class="d-kitnotes"><p>Figma: notification-card (9943:5373)</p><p>Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).</p><p>Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label &quot;Critical&quot;).</p><p>actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once</p><p>Resolved / Acknowledged / Unavailable or for a successful outcome. Hidden for type=&quot;specific&quot;.</p><p>Props: title, details (show-details), meta (&quot;{item} · {area}&quot;), time, status = Badge props (show-status),</p><p>actions = [{ label, onClick }] up to two (show-actions: Secondary + Tertiary S buttons), avatar = Avatar props, count (grouped),</p><p>actionLabel (tag text, default &quot;Action required&quot;), onClick → focusable card.</p><pre class="d-code"><code>function NotificationCard({ type = 'all', read = false, title, details, meta, time, critical, status, actions, actionRequired = true, actionLabel = 'Action required', avatar, count, onClick, className, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.NotificationCard</code></summary><div class="d-kitnotes"><p>Figma: notification-card (9943:5373)</p><p>The tray card: the snackbar notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.</p><p>Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).</p><p>Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label &quot;Critical&quot;).</p><p>actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once</p><p>Resolved / Acknowledged / Unavailable or for a successful outcome. Hidden for type=&quot;specific&quot;.</p><p>Props: title, details (show-details), meta (&quot;{item} · {area}&quot;), time, status = Badge props (show-status),</p><p>actions = [{ label, onClick }] up to two (show-actions: Secondary + Tertiary S buttons), avatar = Avatar props, count (grouped),</p><p>actionLabel (tag text, default &quot;Action required&quot;), onClick → focusable card.</p><pre class="d-code"><code>function NotificationCard({ type = 'all', read = false, title, details, meta, time, critical, status, actions, actionRequired = true, actionLabel = 'Action required', avatar, count, onClick, className, ...rest })</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
-    <div class="d-token-chips" data-tokens-for="NotificationCard"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+    <div class="d-token-chips" data-tokens-for="NotificationCard"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-    
-    <ul class="d-list d-soft"><li>Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label &quot;Critical&quot;).</li><li>actionLabel (tag text, default &quot;Action required&quot;), onClick → focusable card.</li></ul>
-    
-    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label &quot;Critical&quot;).</li><li>actionLabel (tag text, default &quot;Action required&quot;), onClick → focusable card.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/curated.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
 </body>
 </html>

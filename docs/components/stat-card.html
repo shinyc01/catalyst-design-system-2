@@ -5,15 +5,16 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StatCard – Components – Catalyst Design System</title>
-<meta name="description" content="StatCard: One key metric: title + value + optional trend or badge; `compare` for from → to.">
+<meta name="description" content="StatCard: One key metric, or a row of them: title + value + optional trend or badge; `compare` for from → to.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
 </head>
 <body data-root="../" data-page="stat-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -26,50 +27,58 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">5 · Containers and overlays</a></div>
     <h1>StatCard</h1>
-    <p class="d-lead">One key metric: title + value + optional trend or badge; <code>compare</code> for from → to.</p>
-    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.StatCard</code></span><span>Figma: stat-card-organism</span><a href="#rules">3 rules</a></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.StatCard</code></span><span>Figma: stat-card-organism</span></div>
+    <p class="d-lead">One key metric, or a row of them: title + value + optional trend or badge; <code>compare</code> for from → to.</p>
     <div id="review-slot" data-component="StatCard"></div>
   </header>
 
-  <section class="d-section" aria-labelledby="preview">
-    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
-    <div class="d-stage d-stage--preview" data-gallery="data.jsx" data-index="6" data-preview="1" role="region" aria-label="StatCard preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="data.jsx" data-index="6" data-name="StatCard"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-display-statcard--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
   <div class="d-tabset">
   <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
   <div class="d-tabpanels">
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
-  <section class="d-section" aria-labelledby="examples">
-    <h2 id="examples">Examples</h2>
-    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
-    
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One key metric; not ContentCard.</li><li>One key metric, or a row of them: title + value + optional trend or badge; <code>compare</code> for from → to. Size M by default and the only size on dashboards and in the widget builder, there with the description inline; <code>size=&quot;s&quot;</code> for dense page layouts (<a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>). Read-only: no hover, focus, selected or disabled; only a loading skeleton. Type: <a href="../kit/guide/rules.html#r-2-4">rules 2.4</a>, 2.6.</li><li>Capital-flow metric.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Dashboards and the widget builder: one variant only, <code>size=&quot;m&quot; descriptionPosition=&quot;inline&quot;</code> (never mixed with below-description cards or with S). Its height comes from its content (<code>--space-inset</code> all round, title → value <code>--space-inset</code>) and is the dashboard row unit <code>--size-data-viz-row</code> (116 / 100 / 84). The description (inline or below) is <code>--color-text-soft</code>; keep inline descriptions short (they never wrap or truncate).</li><li>Edge: none, as every card (ContentCard and HomeRowCard have none either): the raised fill alone (was a 1 px <code>--color-border-soft</code> edge). It is read-only, so no hover or selected look depends on the edge.</li><li>Screen readers (WCAG 1.4.1): the trend is read &quot;Up 3 %&quot; / &quot;Down 3 %&quot; (hidden text before the value, the arrow alone shows the direction on screen) and the <code>compare</code> arrow as &quot;to&quot;.</li><li>Row of stat cards (Figma stat-cards-row 12:104002): <code>StatCard cards={[...]}</code> draws the row, equal width on the grid: <code>rows={1}</code> every card on one line, <code>rows={2}</code> two per line. StatCard and the row are one component; <a href="stat-card.html#row-of-stat-cards">StatCardsRow</a> (the old row) is a deprecated alias until 3.0 (warns once).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
     <div class="d-example" id="ex-0">
       <div class="d-example__head"><h3>StatCard</h3></div>
-      <div class="d-stage" data-gallery="data.jsx" data-index="6" data-name="StatCard" role="region" aria-label="StatCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-gallery="data.jsx" data-index="6" data-name="StatCard" role="region" aria-label="StatCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <div class="d-example" id="ex-1">
+      <div class="d-example__head"><h3>StatCard: row of stat cards</h3></div>
+      <div class="d-stage" data-sample data-gallery="patterns-widget-builder.jsx" data-index="0" data-name="StatCard: row of stat cards" role="region" aria-label="StatCard: row of stat cards examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
   </section>
-
-  <section class="d-section" aria-labelledby="usage">
-    <h2 id="usage">Guidelines</h2>
-    <h3>When to use</h3><ul class="d-list d-soft"><li>One key metric; not ContentCard.</li><li>One key metric: title + value + optional trend or badge; <code>compare</code> for from → to. Size M by default and the only size on dashboards and in the widget builder, there with the description inline; <code>size=&quot;s&quot;</code> for dense page layouts (<a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>). Read-only: no hover, focus, selected or disabled; only a loading skeleton. Type: <a href="../kit/guide/rules.html#r-2-4">rules 2.4</a>, 2.6.</li><li>Capital-flow metric.</li></ul>
-    
-    
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Dashboards and the widget builder: one variant only, <code>size=&quot;m&quot; descriptionPosition=&quot;inline&quot;</code> (never mixed with below-description cards or with S). Its height comes from its content (<code>--space-inset</code> all round, title → value <code>--space-inset</code>) and is the dashboard row unit <code>--size-data-viz-row</code> (116 / 100 / 84). The description (inline or below) is <code>--color-text-soft</code>; keep inline descriptions short (they never wrap or truncate).</li></ul>
-    
-  </section>
-
   <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Content</h2>
-    
-    
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
 
-
-  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-6-1">Rule 6.1</a> Icons</li><li><a href="../kit/guide/rules.html#r-14-8">Rule 14.8</a> Don't create new card, timeline or chart components</li><li><a href="../kit/guide/rules.html#r-14-9">Rule 14.9</a> One of each</li></ul></section>
-
-  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="stat-cards-row.html"><b>StatCardsRow</b><span>A row of stat cards with the key figures at the top of a page.</span></a><a class="d-card" href="content-card.html"><b>ContentCard</b><span>Every content card (content, selectable, settings, link, media, rule 14.8); vary it with props.</span></a></div></section>
+  <section class="d-section" aria-labelledby="row-of-stat-cards">
+    <h2 id="row-of-stat-cards">Row of stat cards</h2>
+    <p class="d-soft">A row of stat cards is <code>StatCard cards={[...]}</code>: equal width on the grid, every card on one line (<code>rows={1}</code>) or two per line (<code>rows={2}</code>). <code>StatCardsRow</code> is the old name, a deprecated alias until 3.0.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="patterns-widget-builder.jsx" data-index="0" data-name="StatCard: row of stat cards" role="region" aria-label="StatCardsRow example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">StatCard has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">One key metric.</td><td data-label="Use"><b>StatCard</b> (<code>cards</code> for a row of them)</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="content-card.html">ContentCard</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-6-1">6.1</a> Icons</li><li><a href="../kit/guide/rules.html#r-14-8">14.8</a> Don't create new card, timeline or chart components</li><li><a href="../kit/guide/rules.html#r-14-9">14.9</a> One of each</li></ul></div></div>
+  </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
@@ -89,55 +98,57 @@
     &lt;StatCard style={{ width: 286 }} descriptionPosition=&quot;inline&quot; title=&quot;Title&quot; value=&quot;Value&quot; description=&quot;Description&quot; trend=&quot;3%&quot; /&gt;
     &lt;StatCard style={{ width: 286 }} descriptionPosition=&quot;inline&quot; size=&quot;s&quot; title=&quot;Title&quot; value=&quot;Value&quot; description=&quot;Description&quot; trend=&quot;3%&quot; /&gt;
   &lt;/Row&gt;
-  &lt;Row label=&quot;compare (from → to)&quot;&gt;
+  &lt;Row label='compare (from → to; the arrow is read &quot;to&quot;, CD-5)'&gt;
     &lt;StatCard style={{ width: 286 }} title=&quot;Portfolio value&quot; trend=&quot;4.8%&quot; compare={{ from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' }} /&gt;
     &lt;StatCard style={{ width: 286 }} size=&quot;s&quot; title=&quot;Portfolio value&quot; trend=&quot;4.8%&quot; compare={{ from: '$2.14B', to: '$2.24B' }} /&gt;
     &lt;StatCard style={{ width: 286 }} title=&quot;Risk score&quot; compare={{ to: '6.4', toLabel: 'Current' }} description=&quot;No baseline selected&quot; /&gt;
   &lt;/Row&gt;
-  &lt;Row label=&quot;badge / down&quot;&gt;
+  &lt;Row label='badge / down (the trend is read &quot;Down 12%&quot;, CD-5)'&gt;
     &lt;StatCard style={{ width: 286 }} title=&quot;Budget&quot; value=&quot;$4.2M&quot; description=&quot;of $5M&quot; trend=&quot;12%&quot; trendDirection=&quot;down&quot; badge={{ children: 'Over' }} /&gt;
   &lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore><summary>StatCard: row of stat cards</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'StatCard: row of stat cards', figma: 'stat-cards-row [patterns] (12:104002); was StatCardsRow', render: () =&gt; &lt;&gt;
+  &lt;Row label=&quot;rows 1&quot; top&gt;&lt;div style={{ width: 988 }}&gt;&lt;StatCard cards={STATS_ROW} /&gt;&lt;/div&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;rows 2&quot; top&gt;&lt;div style={{ width: 796 }}&gt;&lt;StatCard rows={2} cards={STATS_ROW} /&gt;&lt;/div&gt;&lt;/Row&gt;
 &lt;/&gt; });</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>m|s (default m, <a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>, there with the description inline, s = an option for dense page layouts)</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(show-title), value, description</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>, description</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>inline</td></tr><tr><td><code>descriptionPosition</code></td><td><code>below</code></td><td>below|inline (below = value over a sentence-case Label/M/medium caption, as the Patterns file draws it, inline = the library's default slot: description beside the value)</td></tr><tr><td><code>trend</code></td><td><span class="d-softer">—</span></td><td>(e.g. &quot;3 %&quot;, show-trend)</td></tr><tr><td><code>trendDirection</code></td><td><code>up</code></td><td>up|down</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>Badge props (show-badge, Figma default Color=Red S)</td></tr><tr><td><code>compare</code></td><td><span class="d-softer">—</span></td><td>{ from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer, without <code>from</code> only the <code>to</code> column shows).</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>additional content slot, loading</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StatCard</code></summary><div class="d-kitnotes"><p>Figma: stat-card-organism (3643:35055)</p><p>Props: size m|s (default m, <a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>, there with the description inline, s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case</p><p>Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. &quot;3 %&quot;, show-trend), trendDirection up|down,</p><p>badge = Badge props (show-badge, Figma default Color=Red S), children = additional content slot, loading,</p><p>compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;</p><p>without <code>from</code> only the <code>to</code> column shows). The one stat card: it replaces QuickStatCard and CompareStatValue.</p><p>Dashboards: one variant, size=&quot;m&quot; descriptionPosition=&quot;inline&quot; — its height comes from its content (--space-inset all round,</p><p>title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.</p><pre class="d-code"><code>function StatCard({ size = 'm', title, value, description, descriptionPosition = 'below', trend, trendDirection = 'up', badge, compare, loading, children, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>cards</code></td><td><span class="d-softer">—</span></td><td>(Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with <code>cards</code> = [StatCard props] draws the row: rows 1 (every card on one line, equal width) | 2 (two per line), on the grid</td></tr><tr><td><code>rows</code></td><td><span class="d-softer">—</span></td><td>1 (every card on one line, equal width) | 2 (two per line), on the grid</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StatCard</code></summary><div class="d-kitnotes"><p>Figma: stat-card-organism (3643:35055)</p><p>Props: size m|s (default m, <a href="../kit/guide/rules.html#r-2-6">rule 2.6</a>, there with the description inline, s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case</p><p>Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. &quot;3 %&quot;, show-trend), trendDirection up|down,</p><p>badge = Badge props (show-badge, Figma default Color=Red S), children = additional content slot, loading,</p><p>compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;</p><p>without <code>from</code> only the <code>to</code> column shows). Screen readers (WCAG 1.4.1): the trend is read &quot;Up 3 %&quot; / &quot;Down 3 %&quot; and the compare</p><p>arrow as &quot;to&quot;. The one stat card: it replaces QuickStatCard and CompareStatValue.</p><p>Dashboards: one variant, size=&quot;m&quot; descriptionPosition=&quot;inline&quot; — its height comes from its content (--space-inset all round,</p><p>title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.</p><p>Row of stat cards (Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with <code>cards</code> = [StatCard props] draws the row:</p><p>rows 1 (every card on one line, equal width) | 2 (two per line), on the grid; children = extra cards/nodes. StatCardsRow stays a deprecated alias.</p><pre class="d-code"><code>function StatCard({ cards, rows, ...props })</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
-    <div class="d-token-chips" data-tokens-for="StatCard"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+    <div class="d-token-chips" data-tokens-for="StatCard"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-    
-    <ul class="d-list d-soft"><li>Dashboards: one variant, size=&quot;m&quot; descriptionPosition=&quot;inline&quot; — its height comes from its content (--space-inset all round,</li></ul>
-    
-    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>without <code>from</code> only the <code>to</code> column shows). Screen readers (WCAG 1.4.1): the trend is read &quot;Up 3 %&quot; / &quot;Down 3 %&quot; and the compare</li><li>Dashboards: one variant, size=&quot;m&quot; descriptionPosition=&quot;inline&quot; — its height comes from its content (--space-inset all round,</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/curated.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
 </body>
 </html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InlineNotification – Components – Catalyst Design System</title>
+<meta name="description" content="InlineNotification: A message about this region that really needs your attention while you view it: info, a warning or an error. It sits inline at the full width of its region.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+</head>
+<body data-root="../" data-page="inline-notification" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">6 · Feedback and status</a></div>
+    <h1>InlineNotification</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.InlineNotification</code></span><span>Figma: alert-organism; renamed InlineNotification. IFS.Alert is a deprecated alias until 3.0.</span></div>
+    <p class="d-lead">A message about this region that really needs your attention while you view it: info, a warning or an error. It sits inline at the full width of its region.</p>
+    <div id="review-slot" data-component="InlineNotification"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="surfaces.jsx" data-index="1" data-name="InlineNotification"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/surfaces-feedback-inlinenotification--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Something on the page that needs your attention while you view it (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>An error stays until it is fixed; a warning stays while its condition holds.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>The result of the person’s own action, or something done elsewhere or by someone else: use <a href="snackbar.html">Snackbar</a> (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>Success: screens never show a success inline notification.</li></ul></div></div>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>InlineNotification</h3></div>
+      <div class="d-stage" data-sample data-gallery="surfaces.jsx" data-index="1" data-name="InlineNotification" role="region" aria-label="InlineNotification examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Formatting</h2>
+<ul class="d-list d-soft"><li>Say what went wrong in the person’s terms and how to fix it, with no blame and never a code alone (<a href="../kit/guide/rules.html#r-8-18">rule 8.18</a>).</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-18">Rule 8.18</a> Errors (<code>InlineNotification type=&quot;error&quot;</code>, field errors, <code>EmptyState cause=&quot;error&quot;</code>): what went wrong in the user's terms and how to fix it; no blame (&quot;You entered…&quot;); never a code alone (a code may follow the sentence when support needs it)</li><li><a href="../kit/guide/rules.html#r-8-21">Rule 8.21</a> Information: neutral information is said only when it changes what the person does next, and where it applies: a field description (<a href="../kit/guide/rules.html#r-8-47">rule 8.47</a>), a status on the object, or, when a condition of the page you're viewing limits what you can do, an info <code>InlineNotification</code> at the top of the page content (<a href="../kit/guide/rules.html#r-8-52">rule 8.52</a>, info added, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>)</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">InlineNotification has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">News the user didn't cause (approved, finished).</td><td data-label="Use">Notification (<a href="notification-card.html">NotificationCard</a> in the tray) + a live <a href="snackbar.html">Snackbar</a> with the person's avatar</td></tr><tr><td data-label="When">Info / warning / error about this region, while you view it.</td><td data-label="Use"><b>InlineNotification</b> (was <a href="inline-notification.html">Alert</a>)</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="snackbar.html">Snackbar</a></li><li><a href="notification-card.html">NotificationCard</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-7-2">7.2</a> Loading and empty</li><li><a href="../kit/guide/rules.html#r-8-18">8.18</a> Errors (<code>InlineNotification type=&quot;error&quot;</code>, field errors, <code>EmptyState cause=&quot;error&quot;</code>): what went wrong in the user's terms and how to fix it; no blame (&quot;You entered…&quot;); never a code alone (a code may follow the sentence when support needs it)</li><li><a href="../kit/guide/rules.html#r-8-21">8.21</a> Information: neutral information is said only when it changes what the person does next, and where it applies: a field description (<a href="../kit/guide/rules.html#r-8-47">rule 8.47</a>), a status on the object, or, when a condition of the page you're viewing limits what you can do, an info <code>InlineNotification</code> at the top of the page content (<a href="../kit/guide/rules.html#r-8-52">rule 8.52</a>, info added, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>)</li><li><a href="../kit/guide/rules.html#r-9-19">9.19</a> Status messages</li><li><a href="../kit/guide/rules.html#r-14-12">14.12</a> Notifications: two components</li></ul></div></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>InlineNotification</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'InlineNotification', figma: 'alert-organism (1440:5440)', render: () =&gt; &lt;SurfDemoInline /&gt; });
+function SurfDemoInline() {
+  const [shown, setShown] = React.useState(true);
+  const Region = ({ children }) =&gt; &lt;div style={{ width: 480, display: 'flex', flexDirection: 'column', gap: 'var(--space-200)' }}&gt;{children}&lt;/div&gt;;
+  return &lt;&gt;
+    &lt;Row label=&quot;types (full width of its region)&quot; top&gt;&lt;Region&gt;
+      {['info', 'warning', 'error'].map(t =&gt; &lt;InlineNotification key={t} type={t} title=&quot;title&quot; action=&quot;{label}&quot; closable={false}&gt;text&lt;/InlineNotification&gt;)}
+    &lt;/Region&gt;&lt;/Row&gt;
+    &lt;Row label=&quot;show-icon&quot; top&gt;&lt;Region&gt;
+      &lt;InlineNotification type=&quot;info&quot; showIcon closable={false} title=&quot;You’re viewing version 12&quot; action=&quot;Restore version&quot;&gt;Changes are read-only. Restore this version to edit it.&lt;/InlineNotification&gt;
+      &lt;InlineNotification type=&quot;warning&quot; showIcon closable={false} title=&quot;This plan is out of date&quot; action=&quot;Re-run optimization&quot;&gt;Unit costs changed after the last optimization. Re-run it before you review.&lt;/InlineNotification&gt;
+      &lt;InlineNotification type=&quot;error&quot; showIcon closable={false} title=&quot;Couldn’t load the spend forecast&quot; action=&quot;Try again&quot;&gt;The chart shows last week’s numbers. Check your connection and try again.&lt;/InlineNotification&gt;
+    &lt;/Region&gt;&lt;/Row&gt;
+    &lt;Live&gt;&lt;Region&gt;{shown ? &lt;InlineNotification type=&quot;warning&quot; showIcon title=&quot;Unsaved changes&quot; onClose={() =&gt; setShown(false)}&gt;Save the draft before you leave this page.&lt;/InlineNotification&gt; : &lt;Button onClick={() =&gt; setShown(true)}&gt;Show it again&lt;/Button&gt;}&lt;/Region&gt;&lt;/Live&gt;
+  &lt;/&gt;;
+}</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>error</code></td><td>info|warning|error (info added, success = Figma variant only, screens never use it, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>), title</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Body text</td></tr><tr><td><code>showIcon</code></td><td><code>false</code></td><td>(Figma show-icon, default off)</td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>button label (Primary S, absent = show-button off), onAction</td></tr><tr><td><code>onAction</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onClose</code></td><td><span class="d-softer">—</span></td><td>(shows the close icon-button, Figma show-close-icon)</td></tr><tr><td><code>closable</code></td><td><code>true</code></td><td>false to hide it.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.InlineNotification</code></summary><div class="d-kitnotes"><p>Figma: alert-organism (1440:5440); renamed InlineNotification. IFS.Alert is a deprecated alias until 3.0.</p><p>A message about this region that needs your attention while you view it (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>); it sits inline at the full width of its region.</p><p>Props: type info|warning|error (info added, success = Figma variant only, screens never use it, <a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>), title, children = Body text,</p><p>showIcon (Figma show-icon, default off), action = button label (Primary S, absent = show-button off), onAction, onClose (shows the close</p><p>icon-button; Figma show-close-icon), closable=false to hide it. Its look (E / F / D) is still open; the classes stay.ifs-alert* until then.</p><pre class="d-code"><code>function InlineNotification({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="InlineNotification"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>An error is announced at once (assertive); a warning politely (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>).</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-19">Rule 9.19</a> Status messages</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
+</body>
+</html>

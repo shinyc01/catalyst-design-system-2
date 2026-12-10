@@ -89,6 +89,7 @@
 --color-border-soft:var(--palette-core-900); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, nearest look (Dec 3 draft: core-850) */
 --color-border:var(--palette-core-850); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, nearest look (Dec 3 draft: core-750) */
 --color-border-strong:var(--palette-core-450); /* Figma Light: solid lines, owner Dec 7 (option B): 2.68 -> 4.7 card / 3.2+ on pressed and hovered surfaces (core 500 failed there, 2.67) (Dec 3 draft: core-500) */
+--color-scroll-thumb:var(--palette-core-550); /* DD-U2 Light (owner Dec 9): core 550 */
 --color-border-floating:var(--palette-core-850); /* level 2 edge */
 --color-border-soft-inverse:var(--palette-white-alpha-10); /* reserved */
 --color-border-inverse:var(--palette-white-alpha-20); /* reserved */
@@ -159,6 +160,9 @@
 --color-state-selected:var(--palette-muted-purple-500-alpha-5); /* Figma Light: owner Dec 4: below hover (rule 7.1) (Dec 3 draft: black-alpha-3) */
 --color-state-control-hover:var(--palette-muted-purple-500-alpha-15); /* 1-B3 D (owner Dec 7): Ghost / Tertiary hover (rows and menus stay 10) */
 --color-state-control-pressed:var(--palette-muted-purple-500-alpha-20); /* 1-B3 D: Ghost / Tertiary pressed, darker than hover */
+--color-state-nav-hover:var(--palette-muted-purple-500-alpha-15); /* A15: Light nav rows keep today's look */
+--color-state-nav-pressed:var(--palette-muted-purple-500-alpha-20);
+--color-state-nav-current:var(--palette-muted-purple-500-alpha-20);
 --color-state-control-open:var(--palette-muted-purple-500-alpha-40); /* menu trigger open, Ghost / Tertiary (owner Dec 7: B, the Secondary open fill; 20 was 1.09:1 from hover) */
 --color-background-button-secondary:var(--palette-muted-purple-500-alpha-10); /* 1-B6 B: the Light Secondary fill unchanged (muted purple 10) */
 --color-background-button-secondary-hover:var(--palette-muted-purple-500-alpha-20); /* 1-B6 B: hover unchanged (20) */
@@ -196,7 +200,7 @@
 --color-background-accent-purple-glow:var(--palette-indigo-400-alpha-25);
 /* Scrims and overlays (lighter scrim: the modal card is see-through, so a black 60 scrim makes it #e3e3e3 and softer text 4.46) */
 --color-overlay-element:var(--palette-white-alpha-20); /* avatar hover */
---color-overlay-screen:var(--palette-black-alpha-20); /* Dark black 30 */
+--color-overlay-screen:var(--palette-black-alpha-40); /* SF-7 (owner Dec 9): the one overlay, Light black 40 (Dark black 60) */
 --color-overlay-screen-strong:var(--palette-black-alpha-40); /* Dark black 60 */
 /* Shadows (lighter than Dark: black on a light page reads at a lower alpha) */
 --color-shadow-elevation-1:var(--palette-black-alpha-10); /* Dark 25 */
@@ -380,10 +384,10 @@
 --color-collaboration-user-15:var(--palette-collaboration-light-user-15); /* Figma Light: @expressive/fuchsia/200 (collaboration light family) (Dec 3 draft: collaboration-user-15) */
 --color-collaboration-user-16:var(--palette-core-0);
 /* Composite tokens that read colour roles: restated verbatim so a scoped container re-resolves them (values unchanged) */
---focus-ring:0 0 0 var(--border-width-200) var(--color-focus-inner),0 0 0 var(--border-width-400) var(--color-focus-outer);
+--focus-ring:0 0 0 var(--border-width-100) var(--color-focus-outer),inset 0 0 0 var(--border-width-100) var(--color-focus-outer);
 --focus-ring-inset:inset 0 0 0 var(--border-width-200) var(--color-focus-outer);
---focus-ring-offset:0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-400) + var(--border-width-400)) var(--color-focus-outer);
---focus-ring-offset-s:0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-inner),0 0 0 calc(var(--border-width-200) + var(--border-width-400)) var(--color-focus-outer);
+--focus-ring-offset:0 0 0 calc(var(--border-width-400) + var(--border-width-200)) var(--color-focus-outer);
+--focus-ring-offset-s:0 0 0 calc(var(--border-width-200) + var(--border-width-200)) var(--color-focus-outer);
 --drop-shadow-floating:0 4px 8px 0 var(--color-shadow-floating);
 --elevation-1:0 4px 8px 0 var(--color-shadow-elevation-1);
 --elevation-2:0 8px 12px -1px var(--color-shadow-elevation-2);
@@ -423,7 +427,7 @@
 /* ---------- Light component rules (owner Dec 4). Roles only. ---------- */
 /* Page: lavender 100 (--color-surface-page). The Figma page gradient (owner Dec 4) needs colours that are not palette steps; it waits for the owner's OK. */
 /* Chrome C1: nav bar, page header, side nav and footer bar sit on the page background (no fill of their own; the page header keeps its line and blur) */
-[data-theme="light"] :is(.ifs-navbar,.ifs-sidenav,.ifs-bottom-sheet),[data-theme="light"] .ifs-page-header::before{background:transparent}
+[data-theme="light"] :is(.ifs-navbar,.ifs-sidenav,.ifs-context-bar),[data-theme="light"] .ifs-page-header::before{background:transparent}
 /* Panels: a push panel sits on the page level (page background + its edge line, like the chrome and Dark); an overlay panel floats: white 85%
    glass (--color-surface-elevation-2), blur and the floating shadow, mirroring Dark's black 85% floating drawer. Reduced transparency swaps
    elevation-2 for its solid twin (block above). On a base map the Drawer takes the map glass instead (3-C3, owner Dec 8; foundations/layout.css). */

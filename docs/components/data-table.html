@@ -7,13 +7,14 @@
 <title>DataTable – Components – Catalyst Design System</title>
 <meta name="description" content="DataTable: The table with the Table pattern built in: filters, search, sort, ranking and preview.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
 </head>
 <body data-root="../" data-page="data-table" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -26,44 +27,36 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">7 · Data display</a></div>
     <h1>DataTable</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.DataTable</code></span></div>
     <p class="d-lead">The table with the Table pattern built in: filters, search, sort, ranking and preview.</p>
-    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>In the kit as <code>IFS.DataTable</code></span><a href="#rules">2 rules</a></div>
     <div id="review-slot" data-component="DataTable"></div>
   </header>
 
-  <section class="d-section" aria-labelledby="preview">
-    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
-    <div class="d-stage d-stage--preview" data-gallery="patterns-table.jsx" data-index="11" data-preview="1" role="region" aria-label="DataTable preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <p class="d-softer">Shown inside the Idea Pad table (ranked) example.</p><div data-cp-gallery-play data-gallery="patterns-table.jsx" data-index="11" data-name="DataTable"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    
   </section>
 
   <div class="d-tabset">
   <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
   <div class="d-tabpanels">
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
-  <section class="d-section" aria-labelledby="examples">
-    <h2 id="examples">Examples</h2>
-    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
-    
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Records; not card lists.</li><li>Every data table (<a href="table.html">Table</a>, <a href="data-table.html">DataTable</a> adds the Table pattern's behaviour). Rules 3.7, 3.22, 14.6–14.7. Selected rows: a 2 outline (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Figma refresh: a column with no <code>width</code> takes its width from its type (<a href="../kit/guide/rules.html#r-3-22">rule 3.22</a>); <code>loading</code> (+ <code>loadingRows</code>, default 5) draws skeleton cells shaped by column type with <code>aria-busy</code> (DataTable passes its <code>loading</code>); a column <code>hint</code> adds a 16 question-hint button (&quot;About {title}&quot;) after the title with the text in the kit Tooltip.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
     <div class="d-example" id="ex-0">
       <div class="d-example__head"><h3>Idea Pad table (ranked)</h3><span class="d-softer">Shown inside the Idea Pad table (ranked) example</span></div>
-      <div class="d-stage" data-gallery="patterns-table.jsx" data-index="11" data-name="Pattern: Idea Pad table (ranked)" role="region" aria-label="Pattern: Idea Pad table (ranked) examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-gallery="patterns-table.jsx" data-index="11" data-name="Pattern: Idea Pad table (ranked)" role="region" aria-label="Pattern: Idea Pad table (ranked) examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
   </section>
-
-  <section class="d-section" aria-labelledby="usage">
-    <h2 id="usage">Guidelines</h2>
-    <h3>When to use</h3><ul class="d-list d-soft"><li>Records; not card lists.</li><li>Every data table (<code>Table</code>, <code>DataTable</code> adds the Table pattern's behaviour). Rules 3.7, 3.22, 14.6–14.7. Selected rows: a 2 outline (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>).</li></ul>
-    
-    
-    
-    
-  </section>
-
   <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Content</h2>
-    
-    
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
 
   <section class="d-section" aria-labelledby="table-toolbar">
@@ -87,10 +80,15 @@
     
     <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>columns</code></td><td><code>[]</code></td><td>[{ key, title, hidden }] in table order</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(columns), suggestions [{ key, title }]</td></tr><tr><td><code>suggestions</code></td><td><code>[]</code></td><td>[{ key, title }]</td></tr><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td>(suggestion)</td></tr><tr><td><code>findColumn</code></td><td><span class="d-softer">—</span></td><td>(query) → Promise|array of suggestions (default: title match).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
-
-  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-14-7">Rule 14.7</a> Collections are tables</li></ul></section>
-
-  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="table.html"><b>Table</b><span>Shows records in rows and columns, with groups, sorting and filters built in.</span></a></div></section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">DataTable has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Records.</td><td data-label="Use"><b>DataTable</b> (static: <a href="table.html">Table</a>)</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="table.html">Table</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-9-20">9.20</a> Tables, until the grid (interim keyboard rule, WCAG 2.1.1)</li><li><a href="../kit/guide/rules.html#r-14-7">14.7</a> Collections are tables</li></ul></div></div>
+  </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
@@ -107,7 +105,7 @@
     &lt;Screen&gt;
       &lt;BuildShell
         aside={preview &amp;&amp; &lt;RecordPreview id={`INV-2026-09${preview.id.slice(1).padStart(2, '0')}`} onDetails={() =&gt; open(preview)} onClose={() =&gt; setPreview(null)}&gt;{PREVIEW_BODY(preview)}&lt;/RecordPreview&gt;}&gt;
-        &lt;IFS.PageTop title=&quot;Build&quot; actions={&lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;}
+        &lt;IFS.PageHeader title=&quot;Build&quot; actions={&lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;}
           tabs={{ size: 'l', items: [{ value: 'ideas', label: 'Idea Pad' }, { value: 'inv', label: 'Investments' }], value: page,
             onChange: v =&gt; { setPage(v); setLoading(true); setTimeout(() =&gt; setLoading(false), 1200); } }} /&gt;
         &lt;DataTable variant=&quot;ranked&quot; rows={rows} onRowsChange={setRows} columns={ideaCols(r =&gt; IFS.toast({ title: `Opening ${r.collab.label.toLowerCase()} on ${r.name}` }))}
@@ -122,42 +120,40 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>columns</code></td><td><code>[]</code></td><td>: IFS.Table columns plus kind text|date|number — sorting only on date/number columns (Figma rule); text columns get chips, numbers a range. filter: 'chips' | 'presets' (date presets + custom period) | 'chips+period' | 'range' | 'search-chips' | false (default: chips for text, range for number, presets for date) filterValue(row) → value or array of values for chips</td></tr><tr><td><code>rows</code></td><td><span class="d-softer">—</span></td><td>— only values that exist are shown</td></tr><tr><td><code>defaultRows</code></td><td><code>[]</code></td><td>/ onRowsChange (pins, rank and renames write back)</td></tr><tr><td><code>onRowsChange</code></td><td><span class="d-softer">—</span></td><td>(pins, rank and renames write back)</td></tr><tr><td><code>rowKey</code></td><td><code>id</code></td><td>('id'). variant standard|ranked — standard: default order = defaultSort, sort cycles ↓/↑ with no &quot;off&quot;</td></tr><tr><td><code>variant</code></td><td><code>standard</code></td><td>standard|ranked — standard: default order = defaultSort, sort cycles ↓/↑ with no &quot;off&quot;</td></tr><tr><td><code>defaultSort</code></td><td><span class="d-softer">—</span></td><td>, sort cycles ↓/↑ with no &quot;off&quot;</td></tr><tr><td><code>filterTabs</code></td><td><span class="d-softer">—</span></td><td>{ variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue }, search { placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows</td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>{ placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows</td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td>(row) (row click)</td></tr><tr><td><code>onPreview</code></td><td><span class="d-softer">—</span></td><td>(row) + previewId (eye button on hover)</td></tr><tr><td><code>previewId</code></td><td><span class="d-softer">—</span></td><td>(eye button on hover)</td></tr><tr><td><code>rowActions</code></td><td><span class="d-softer">—</span></td><td>(row) → Menu items</td></tr><tr><td><code>follow</code></td><td><span class="d-softer">—</span></td><td>(show icon-button-following in the actions column)</td></tr><tr><td><code>onRename</code></td><td><span class="d-softer">—</span></td><td>(row, name) (double-click the name, must be unique)</td></tr><tr><td><code>configurable</code></td><td><span class="d-softer">—</span></td><td>{ suggestions: [{ key, title,...column, value(row) }] } → toolbar settings button + Columns drawer, title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables)</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>,...column</td></tr><tr><td><code>collapsible</code></td><td><span class="d-softer">—</span></td><td>/ defaultCollapsed / headerAction (section header of a table card on a page with several tables)</td></tr><tr><td><code>defaultCollapsed</code></td><td><code>false</code></td><td>/ headerAction (section header of a table card on a page with several tables)</td></tr><tr><td><code>headerAction</code></td><td><span class="d-softer">—</span></td><td>(section header of a table card on a page with several tables)</td></tr><tr><td><code>fixedHeight</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>maxHeight</code></td><td><code>600</code></td><td>(fixed-height card, default 600 when <code>fixedHeight</code>) + Show more / Show less, progressive { pageSize } (single-table pages)</td></tr><tr><td><code>progressive</code></td><td><span class="d-softer">—</span></td><td>{ pageSize } (single-table pages)</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>(skeleton rows)</td></tr><tr><td><code>toolbarOutside</code></td><td><span class="d-softer">—</span></td><td>(library pages: tabs + search sit above the card), pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageTop above the card with the table's tab filter and search in it).</td></tr><tr><td><code>pageTop</code></td><td><span class="d-softer">—</span></td><td>{ title, description, eyebrow, actions } (library pages: render IFS.PageTop above the card with the table's tab filter and search in it).</td></tr><tr><td><code>emptyText</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.DataTable</code></summary><div class="d-kitnotes"><p>Every table behaviour on the Table pattern page, composed around IFS.Table (the kit table is not modified).</p><p>Props:</p><p>columns: IFS.Table columns plus</p><p>kind text|date|number — sorting only on date/number columns (Figma rule); text columns get chips, numbers a range.</p><p>filter: 'chips' | 'presets' (date presets + custom period) | 'chips+period' | 'range' | 'search-chips' | false (default: chips for text, range for number, presets for date)</p><p>filterValue(row) → value or array of values for chips; value(row) → number/Date for range/date/sort (default row[key]).</p><p>filterOptions [{ value, label }] (default: values present in the rows — only values that exist are shown), maxChips (default 8).</p><p>name: true marks the name column (pin, drag, folder icon, truncation, rename, preview). truncate end|middle|start|wrap|segment.</p><p>rows / defaultRows / onRowsChange (pins, rank and renames write back), rowKey ('id').</p><p>variant standard|ranked — standard: default order = defaultSort, sort cycles ↓/↑ with no &quot;off&quot;; ranked: manual order + pins,</p><p>sort is a temporary override ↓ → ↑ → off, rows drag to re-rank, pinned rows stay on top.</p><p>defaultSort { key, dir }, filterTabs { variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue },</p><p>search { placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows,</p><p>onOpen(row) (row click), onPreview(row) + previewId (eye button on hover), rowActions(row) → Menu items,</p><p>follow (show icon-button-following in the actions column), onRename(row, name) (double-click the name, must be unique),</p><p>collaboration: handled by columns with render → CollaborationBadge.</p><p>configurable { suggestions: [{ key, title,...column, value(row) }] } → toolbar settings button + Columns drawer,</p><p>title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),</p><p>maxHeight (fixed-height card, default 600 when <code>fixedHeight</code>) + Show more / Show less, progressive { pageSize } (single-table pages),</p><p>loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),</p><p>pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageTop above the card with the table's tab filter and search in it).</p><pre class="d-code"><code>function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, className, style })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>columns</code></td><td><code>[]</code></td><td>: IFS.Table columns plus kind text|date|number — sorting only on date/number columns (Figma rule); text columns get chips, numbers a range. filter: 'chips' | 'presets' (date presets + custom period) | 'chips+period' | 'range' | 'search-chips' | false (default: chips for text, range for number, presets for date) filterValue(row) → value or array of values for chips</td></tr><tr><td><code>rows</code></td><td><span class="d-softer">—</span></td><td>— only values that exist are shown</td></tr><tr><td><code>defaultRows</code></td><td><code>[]</code></td><td>/ onRowsChange (pins, rank and renames write back)</td></tr><tr><td><code>onRowsChange</code></td><td><span class="d-softer">—</span></td><td>(pins, rank and renames write back)</td></tr><tr><td><code>rowKey</code></td><td><code>id</code></td><td>('id'). variant standard|ranked — standard: default order = defaultSort, sort cycles ↓/↑ with no &quot;off&quot;</td></tr><tr><td><code>variant</code></td><td><code>standard</code></td><td>standard|ranked — standard: default order = defaultSort, sort cycles ↓/↑ with no &quot;off&quot;</td></tr><tr><td><code>defaultSort</code></td><td><span class="d-softer">—</span></td><td>, sort cycles ↓/↑ with no &quot;off&quot;</td></tr><tr><td><code>filterTabs</code></td><td><span class="d-softer">—</span></td><td>{ variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue }, search { placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows</td></tr><tr><td><code>search</code></td><td><span class="d-softer">—</span></td><td>{ placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows</td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td>(row) (row click)</td></tr><tr><td><code>onPreview</code></td><td><span class="d-softer">—</span></td><td>(row) + previewId (eye button on hover)</td></tr><tr><td><code>previewId</code></td><td><span class="d-softer">—</span></td><td>(eye button on hover)</td></tr><tr><td><code>rowActions</code></td><td><span class="d-softer">—</span></td><td>(row) → Menu items</td></tr><tr><td><code>follow</code></td><td><span class="d-softer">—</span></td><td>(show icon-button-following in the actions column)</td></tr><tr><td><code>onRename</code></td><td><span class="d-softer">—</span></td><td>(row, name) (double-click the name, must be unique)</td></tr><tr><td><code>configurable</code></td><td><span class="d-softer">—</span></td><td>{ suggestions: [{ key, title,...column, value(row) }] } → toolbar settings button + Columns drawer, title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables)</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>,...column</td></tr><tr><td><code>collapsible</code></td><td><span class="d-softer">—</span></td><td>/ defaultCollapsed / headerAction (section header of a table card on a page with several tables)</td></tr><tr><td><code>defaultCollapsed</code></td><td><code>false</code></td><td>/ headerAction (section header of a table card on a page with several tables)</td></tr><tr><td><code>headerAction</code></td><td><span class="d-softer">—</span></td><td>(section header of a table card on a page with several tables)</td></tr><tr><td><code>fixedHeight</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>maxHeight</code></td><td><code>600</code></td><td>(fixed-height card, default 600 when <code>fixedHeight</code>) + Show more / Show less, progressive { pageSize } (single-table pages)</td></tr><tr><td><code>progressive</code></td><td><span class="d-softer">—</span></td><td>{ pageSize } (single-table pages)</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td>(skeleton rows)</td></tr><tr><td><code>toolbarOutside</code></td><td><span class="d-softer">—</span></td><td>(library pages: tabs + search sit above the card), pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).</td></tr><tr><td><code>pageTop</code></td><td><span class="d-softer">—</span></td><td>{ title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).</td></tr><tr><td><code>emptyText</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.DataTable</code></summary><div class="d-kitnotes"><p>Every table behaviour on the Table pattern page, composed around IFS.Table (the kit table is not modified).</p><p>Props:</p><p>columns: IFS.Table columns plus</p><p>kind text|date|number — sorting only on date/number columns (Figma rule); text columns get chips, numbers a range.</p><p>filter: 'chips' | 'presets' (date presets + custom period) | 'chips+period' | 'range' | 'search-chips' | false (default: chips for text, range for number, presets for date)</p><p>filterValue(row) → value or array of values for chips; value(row) → number/Date for range/date/sort (default row[key]).</p><p>filterOptions [{ value, label }] (default: values present in the rows — only values that exist are shown), maxChips (default 8).</p><p>name: true marks the name column (pin, drag, folder icon, truncation, rename, preview). truncate end|middle|start|wrap|segment.</p><p>rows / defaultRows / onRowsChange (pins, rank and renames write back), rowKey ('id').</p><p>variant standard|ranked — standard: default order = defaultSort, sort cycles ↓/↑ with no &quot;off&quot;; ranked: manual order + pins,</p><p>sort is a temporary override ↓ → ↑ → off, rows drag to re-rank, pinned rows stay on top.</p><p>defaultSort { key, dir }, filterTabs { variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue },</p><p>search { placeholder, suggestions, noResults (suggestion labels), match(row, query), delay } — Cooper search over the rows,</p><p>onOpen(row) (row click), onPreview(row) + previewId (eye button on hover), rowActions(row) → Menu items,</p><p>follow (show icon-button-following in the actions column), onRename(row, name) (double-click the name, must be unique),</p><p>collaboration: handled by columns with render → CollaborationBadge.</p><p>configurable { suggestions: [{ key, title,...column, value(row) }] } → toolbar settings button + Columns drawer,</p><p>title / collapsible / defaultCollapsed / headerAction (section header of a table card on a page with several tables),</p><p>maxHeight (fixed-height card, default 600 when <code>fixedHeight</code>) + Show more / Show less, progressive { pageSize } (single-table pages),</p><p>loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),</p><p>pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).</p><pre class="d-code"><code>function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, className, style })</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
-    <div class="d-token-chips" data-tokens-for="DataTable"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+    <div class="d-token-chips" data-tokens-for="DataTable"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-    
-    <ul class="d-list d-soft"><li>variant standard|ranked — standard: default order = defaultSort, sort cycles ↓/↑ with no &quot;off&quot;; ranked: manual order + pins,</li><li>defaultSort { key, dir }, filterTabs { variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue },</li><li>pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageTop above the card with the table's tab filter and search in it).</li></ul>
-    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-20">Rule 9.20</a> Tables, until the grid (interim keyboard rule, WCAG 2.1.1)</li></ul>
-    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>variant standard|ranked — standard: default order = defaultSort, sort cycles ↓/↑ with no &quot;off&quot;; ranked: manual order + pins,</li><li>defaultSort { key, dir }, filterTabs { variant: 'segmented'|'tabs', items: [{ value, label, match(row) }], defaultValue },</li><li>pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-20">Rule 9.20</a> Tables, until the grid (interim keyboard rule, WCAG 2.1.1)</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/curated.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
 </body>
 </html>

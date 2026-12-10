@@ -88,9 +88,9 @@
   const PAIRS = {
     'bad-news': [
       { kind: 'do', cap: 'Say what happened, the one reason and the next step.',
-        el: () => h(IFS.Alert, { type: 'warning', title: 'No plan fits all 14 constraints', action: 'Adjust constraints', closable: false }, 'The FY27 budget is the tightest: raising it by $2.1M finds a plan.') },
+        el: () => h(IFS.InlineNotification, { type: 'warning', title: 'No plan fits all 14 constraints', action: 'Adjust constraints', closable: false }, 'The FY27 budget is the tightest: raising it by $2.1M finds a plan.') },
       { kind: 'dont', cap: 'Don’t soften bad news or hide the reason.', why: '“Oops” and “couldn’t quite” sound unsure and give no way out.',
-        el: () => h(IFS.Alert, { type: 'warning', title: 'Oops! Something went wrong', closable: false }, 'We couldn’t quite find a plan.') },
+        el: () => h(IFS.InlineNotification, { type: 'warning', title: 'Oops! Something went wrong', closable: false }, 'We couldn’t quite find a plan.') },
     ],
     'case': [
       { kind: 'do', cap: 'Use sentence case for titles, tabs, buttons and labels.', el: () => stat('Capex by fiscal year') },

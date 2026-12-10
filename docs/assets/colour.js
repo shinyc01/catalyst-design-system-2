@@ -180,7 +180,7 @@
     '--color-border-input-strong': 'The bottom line of a field.', '--color-border-input-strong-hover': 'The field line on hover.', '--color-border-input-disabled': 'The field line when disabled.',
     '--color-border-danger': 'The error outline of a field.', '--color-border-selected': 'The edge of a selected chip, checkbox, radio or switch.',
     '--color-state-hover': 'Hover, every component.', '--color-state-strong-hover': 'Hover when the rest fill is already 10 or 15.', '--color-state-pressed': 'Pressed, always.',
-    '--color-state-selected': 'Selected or current, with a white label.', '--color-focus-inner': 'The inner gap of the focus ring.', '--color-focus-outer': 'The blue outer ring of focus.',
+    '--color-state-selected': 'Selected or current, with a white label.', '--color-focus-inner': 'No longer drawn since 2.0.12 (the focus ring has no gap); kept until 3.0.', '--color-focus-outer': 'The blue outer ring of focus.',
     '--color-ring-gap': 'The page-coloured gap (#0f0f0f) of rings that aren’t focus.', '--color-background-transparent': 'The clear end of a fade.',
     '--color-cooper-text': 'Cooper labels and attribution.', '--color-cooper-icon': 'Cooper icons.', '--color-cooper-border': 'Cooper edges.',
   };

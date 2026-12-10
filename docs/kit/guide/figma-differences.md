@@ -11,7 +11,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Gradient (kit) | Stops (roles) |
 |---|---|
 | Cooper button (`button.css`) | `--color-cooper-button-rim-center` → `-rim`; `--color-cooper-button-glow` (`-hover`, `-pressed`) → `-glow-edge`; over `--color-cooper-button-shade` |
-| Cooper glass glow (`patterns-cooper.css`, `states.css` Cooper bar) | `--color-cooper-glow-center` → `--color-cooper-glow-edge` |
+| Cooper glass glow (`patterns-cooper.css`, `states.css` ContextBar and MapBar) | `--color-cooper-glow-center` → `--color-cooper-glow-edge` |
 | Cooper text and ring (Cooper chip, Cooper titles, Cooper card and field rings) | `--color-cooper-text` → `--color-text` |
 | Cooper chat fade (`patterns-cooper.css`) | transparent → `--color-cooper-insight-strong` |
 | Cooper avatar art (`data.css`) | `--color-cooper-art-light` → `-pink` → `-copper` → `-violet` |
@@ -60,7 +60,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Disabled Cooper chip icon (Dec 3, rule 1.4; `CooperChip`) | the icon at 50% opacity | solid `--color-icon-disabled`, the same grey as its label | point the disabled icon at `icon/disabled` |
 | Sankey dimmed nodes (Dec 3, rule 10; `Sankey`) | other nodes at 40% opacity on hover | they darken like every other chart (`--color-data-viz-dim-filter`), never see-through; High Contrast keeps the 40% fade | draw dimmed nodes darkened, not faded |
 | Investment value impact gridlines (Dec 3, rule 10.4; `InvestmentValueImpact`) | dashed 3 / 5 gridlines at 50% | solid 1 px `--color-border` gridlines, the zero line `--color-border-strong`, like every chart | redraw the gridlines solid |
-| States current / on second cue (Q1, rule 7.1) | likely the 10 fill only (not checked in Figma) | a 1 px 40% start-edge line on the current nav-tree row, selected list row and Cooper history rows (an on tool toggle: the 1-I1 solid fill since Dec 7, below). The current nav item and nav bar item have no line since 4-N1 (owner Dec 4; below) | add the line to those variants |
+| States current / on second cue (Q1, rule 7.1) | likely the 10 fill only (not checked in Figma) | a 1 px 40% start-edge line on the selected list row and Cooper history rows (an on tool toggle: the 1-I1 solid fill since Dec 7, below). No nav row has the line: not the nav item and nav bar item (4-N1, owner Dec 4), and not the side nav and Tree rows (A8, owner Dec 9: the current row is its fill and full-strength label) | add the line to the list and history row variants only |
 | Field error icon (IS-6, rule 7.1) | likely the message only (not checked in Figma) | `status-error-filled` (16) before the message, on every field shell and on the quiet Select | add the icon to the error variants |
 | Focus ring offset (IP4, rule 7.3) | likely written out per component (not checked in Figma) | `--focus-ring-offset` / `-offset-s`, the ring outside a 4 or 2 px ring | add the effect styles |
 | Line chart hover points (A34, rule 10.6) | likely points on the first series only (not checked in Figma) | no points by default; every line shows its point at the hovered position | update the line chart frames |
@@ -107,7 +107,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Menu and select list options (3-E4, menu Dark-only; rule 14.9) | option text soft, white on hover; hover the normal hover fill; descriptions text softer, soft on hover | option text `--color-text` at rest, on hover and when picked; hover `--color-state-menu-hover` (Dark white 20, Light the normal hover); descriptions `--color-text-soft`, unchanged on hover | update the list atoms' text and hover fills; add the menu hover variable |
 | 2-line options and the check (3-E, 3-E5) | one option variant; the check centred | two variants, 1 line or 2 lines with a description; in a 2-line row the check sits on the first line | add the 2-line variant with the check at the top |
 | List groups (3-E, 3-E3) | a section title, no divider; the side nav has no divider between groups | a divider before every group title but the first, in menus, select lists and the side nav | add the divider to the list molecule and the navigation organism |
-| Current nav item (4-N1, owner Dec 4; rule 7.1) | the 10 fill (the kit drew a start-edge line since Nov 30) | the selected fill and the full-strength label, no start-edge line, on the nav item and the nav bar item | no line on the Active variants |
+| Current nav item (4-N1, owner Dec 4; rule 7.1) | the 10 fill (the kit drew a start-edge line since Nov 30) | the current page fill `--color-state-nav-current` (A15, owner Dec 9: Dark white 20, Light 20; the nav rows on the chrome have their own roles, `--color-state-nav-hover` / `-pressed` / `-current`) and the full-strength label, no start-edge line, on the nav item, the side nav's Tree rows and the nav bar item | no line on the Active variants; bind the fills to the nav roles |
 | Compact popover (3-B, 3-B2; rule 14.14) | one popover size (header 12 padding with a divider, title H4) | `Popover size="s"`: 280 wide, header 8 / 8 / 4 / 12 with no divider, title Label/M/medium text soft, counter 16 in Label/S, content 4 / 12 / 12; title optional | add a Size=S variant to popover-organism |
 | Chip row overflow (3-B; rule 14.5) | no chip row | `ChipRow`: one line, the rest behind a "+N" chip that opens the compact popover with each chip removable | draw the filter row with +N |
 | ToolGroup (3-C, 3-C2; rule 14.9) | no component (map tool clusters, value-map-button) | `ToolGroup`: ghost icon buttons M in the map cluster box, vertical or horizontal, pick one (the tool-on look) or actions; map glass on a map | add a tool-group component (both orientations, both modes) |
@@ -117,7 +117,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 
 | Where | Figma | Kit | Figma pass |
 |---|---|---|---|
-| StageProgress (4-D, owner Nov 30, built 2.0.10; rule 14.10) | named Stepper (`stepper-organism` / `stepper-molecule`), with Active=Yes (a highlight fill), Focus and Disabled variants; the header pattern's stepper is 4 × 88 | renamed `StageProgress` (`Stepper` / `Step` deprecated aliases until 3.0); no highlight fill (`active` does nothing); no focus, disabled or error stage (it is not a control); the stage is 38 / 38 / 34 (Spacious 38), so the thin header is 46 / 46 / 42; in the header each stage takes its label's width, at least 88 (was 4 × 88, which cut "Appr…") | rename the component to StageProgress (Figma pass); drop Active=Yes, Focus and Disabled; hug the labels in the header pattern |
+| StageProgress (4-D, owner Nov 30, built 2.0.10; rule 14.10) | named Stepper (`stepper-organism` / `stepper-molecule`), with Active=Yes (a highlight fill), Focus and Disabled variants; the header pattern's stepper is 4 × 88 | renamed `StageProgress` (`Stepper` / `Step` deprecated aliases until 3.0); no highlight fill (`active` does nothing); no focus, disabled or error stage (it is not a control); the stage is 38 / 38 / 34 (Spacious 38), so the thin header is 46 / 46 / 42; every stage is a fixed 128 wide, in the header too (A5 and B3, owner Dec 9; replaces 4-D's "hug, at least 88"); a cut name gets "…" and the kit Tooltip | rename the component to StageProgress (Figma pass); drop Active=Yes, Focus and Disabled; make every stage 128 in the header pattern |
 | Cooper history button open (10-F fix 1, owner Nov 30, built 2.0.10) | not checked in Figma | while the history panel is open: the selected fill only (the 1 px bottom line the kit drew since Nov 30 is gone) | check the chat header's history button has no on-line |
 
 ## Figma spec check built in 2.0.11 (Dec 8)
@@ -138,7 +138,22 @@ The kit followed the Figma interaction specs (reports in `prototypes/phase1-prep
 | Filter panel (SO-17, SO-18, SO-U5) | Filter composition, no component set | `FilterPanel` kinds column / simple / categories / fields on one surface, all instant with no Apply or Reset (owner Dec 8); sort groups never count (FP-2) | make it a component set if the owner wants it in Figma |
 | Combobox list opening (SC-U2, owner Dec 8; rule 14.26) | "opens on focus" (Anatomy 6, 15459:11557) | opens on click, tap, typing, ↓ or Alt+↓; never on Tab or by code | change the anatomy note to match |
 | Multiple combobox (SC-14 to SC-17) | its own component set (3375:17604) | `MultiSelect searchable`: the MultiSelect field and list with a search input | none (one list, one trigger) |
+| Panel collapsed rail (SF-U2, owner Dec 9) | two buttons: the evidence button above the expand button (4305:365420) | one button: expand, with the status dot; no evidence button on the rail | drop the evidence button from the rail |
+| Drawer sizes (SF-U1, owner Dec 9) | Expanded true / false | folded, small (380) and large (600, the large panel width), a second header button switches small ↔ large | add a Size=Large variant and the button |
+| Modal and FloatingBar alternative action (5-A part, SF-U3, owner Dec 9) | Tertiary | Secondary, then one Primary (rule 14.2) | swap the button type |
 | Filter edge shadow (SO-20) | a shadow at a cut-off edge | `--color-shadow-elevation-1`, 2 down, 8 blur | bind to an effect style |
+
+## Figma refresh built in 2.0.12 (Dec 10)
+
+The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec9/`). Rows where the kit keeps its own value, or where Figma's text is a slip.
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Node action rows (AC-U3; `NodeHoverActions`) | the Accessibility line says "Each action is 32 high" | 24 high, as every Figma variant draws them; 24 meets WCAG 2.5.8 | fix the Accessibility line to 24 (the 32 is a slip) |
+| Overlay (SF-7 and SF-9, owner Dec 9; `Overlay`) | two: Base black 30, no blur, and Strong black 60 with blur 40 (338:21418, 210:77071) | one: `--color-overlay-screen` (Dark black 60, Light black 40), no blur; `type` still takes `strong` / `base` and both draw the same | merge the two variants into one, no blur |
+| Modal sizes (5-B and SF-9, owner Dec 9; `Modal`) | 440 and 600 (15563:14163) | `size` s 400, m 600, l 880 | add the three sizes |
+| Modal footer (5-A and SF-9, owner Dec 9; `Modal`) | the drawing stretches two 194 buttons across the footer (4169:208948); its Usage text says end-aligned | Secondary + Primary L, end-aligned, hugging their labels, as the Usage text | redraw the footer hugging at the end |
+| Notification card Read / Unread (CD-U2; `NotificationCard`) | the Usage line says unread has "higher contrast"; the variants draw the same text colours | the same text colours in both; the unread dot and a hidden "Unread" carry the difference (not colour alone, WCAG 1.4.1) | reword the Usage line: the dot marks unread |
 
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 

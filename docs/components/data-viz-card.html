@@ -7,13 +7,14 @@
 <title>DataVizCard – Components – Catalyst Design System</title>
 <meta name="description" content="DataVizCard: The card that holds any chart on a dashboard; Drag for dashboard edit mode.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/components.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
 </head>
 <body data-root="../" data-page="data-viz-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -26,48 +27,40 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">8 · Data visualisation</a></div>
     <h1>DataVizCard</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.DataVizCard</code></span><span>Figma: data-viz-card-organism</span></div>
     <p class="d-lead">The card that holds any chart on a dashboard; Drag for dashboard edit mode.</p>
-    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>In the kit as <code>IFS.DataVizCard</code></span><span>Figma: data-viz-card-organism</span><a href="#rules">2 rules</a></div>
     <div id="review-slot" data-component="DataVizCard"></div>
   </header>
 
-  <section class="d-section" aria-labelledby="preview">
-    <div class="d-section__head"><h2 id="preview">Preview</h2><span class="d-preview-tools"><span class="d-density" data-density-switch></span><span data-theme-pick></span></span></div>
-    <div class="d-stage d-stage--preview" data-gallery="charts.jsx" data-index="7" data-preview="1" role="region" aria-label="DataVizCard preview, live" tabindex="0"><p class="d-softer d-stage__fallback">The live preview loads with JavaScript.</p></div>
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="charts.jsx" data-index="7" data-name="DataVizCard"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-visualisation-datavizcard--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
   <div class="d-tabset">
   <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
   <div class="d-tabpanels">
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
-  <section class="d-section" aria-labelledby="examples">
-    <h2 id="examples">Examples</h2>
-    <p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The density switch above applies here too. The code for each is in the Code tab.</p>
-    
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Chart on a dashboard; not legacy named charts.</li><li>The card that holds any chart on a dashboard; Drag for dashboard edit mode.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>With <code>onClick</code> the title is the one button, stretched over the card; the actions are its siblings.</li><li>Anatomy (<code>variant=&quot;chart&quot;</code>, drawn by every core chart, <a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>): inset on all four sides, stack gap between header · plot · legend. Header (items 9 and 11): <code>title</code> (<code>--color-text</code>) with an optional one-line <code>subtitle</code> (Body/M, <code>--color-text-soft</code>, ellipsis + full text on hover) under it · the chart's own control · [hover / focus: Edit with Cooper (its own button on cards 416 px and wider, the first ⋯ item below that), ⋯ (Move, then <code>menuItems</code>), <code>actions</code>] · Chart / Table switch (icon-only <a href="segmented-control.html">SegmentedControl</a> M, when <code>onViewChange</code> is set) · Evidence button (always visible). The 6-dot drag handle sits in the start inset on hover / keyboard focus; the title never moves. <code>description</code> is screen-reader text (<code>aria-describedby</code>, and the top of the table view), never shown on the card (with the table view it is the text alternative, WCAG 1.1.1, there is no visible setting).</li><li>Moving (<code>movable</code>, default true): drag from the whole header (grab cursor, 4 px threshold, buttons excluded, <code>onDragEnd({ dx, dy })</code>); keyboard: the card is a tab stop, Space picks it up, arrows move one grid step (<code>onMove({ col, row })</code>), Space drops, Esc cancels (<code>onMoveEnd({ col, row, cancelled })</code>); &quot;Move&quot; in ⋯ does the same; every step is announced. Where the card lands is the dashboard pattern's job.</li><li>Size (<a href="../kit/guide/rules.html#r-10-3">rule 10.3</a>): <code>size</code> default (<code>--size-data-viz-card</code>, 3 dashboard rows + 2 page gaps: 380 / 332 / 284 at a 16 gap) | large (2 default cards + the page gap); the plot fills what is left (and the subtitle line when there is none). <code>autoHeight</code> for the <code>height</code> escape hatch; <code>bare</code> fills its frame. <code>legendPlacement</code> below | beside (pie, donut). <code>hideControls</code> hides the switch and Evidence (no data, <a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>).</li><li><code>legendPosition</code> (below | beside) is the one name, as on the charts; <code>legendPlacement</code> is its deprecated alias until 3.0 (release.md).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
     <div class="d-example" id="ex-0">
       <div class="d-example__head"><h3>DataVizCard</h3></div>
-      <div class="d-stage" data-gallery="charts.jsx" data-index="7" data-name="DataVizCard" role="region" aria-label="DataVizCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-gallery="charts.jsx" data-index="7" data-name="DataVizCard" role="region" aria-label="DataVizCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
     <div class="d-example" id="ex-1">
       <div class="d-example__head"><h3>DataVizCard chart: actions / bare</h3></div>
-      <div class="d-stage" data-gallery="charts.jsx" data-index="8" data-name="DataVizCard chart: actions / bare" role="region" aria-label="DataVizCard chart: actions / bare examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-gallery="charts.jsx" data-index="8" data-name="DataVizCard chart: actions / bare" role="region" aria-label="DataVizCard chart: actions / bare examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
   </section>
-
-  <section class="d-section" aria-labelledby="usage">
-    <h2 id="usage">Guidelines</h2>
-    <h3>When to use</h3><ul class="d-list d-soft"><li>Chart on a dashboard; not legacy named charts.</li><li>The card that holds any chart on a dashboard; Drag for dashboard edit mode.</li></ul>
-    
-    
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>With <code>onClick</code> the title is the one button, stretched over the card; the actions are its siblings.</li><li>Anatomy (<code>variant=&quot;chart&quot;</code>, drawn by every core chart, <a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>): inset on all four sides, stack gap between header · plot · legend. Header (items 9 and 11): <code>title</code> (<code>--color-text</code>) with an optional one-line <code>subtitle</code> (Body/M, <code>--color-text-soft</code>, ellipsis + full text on hover) under it · the chart's own control · [hover / focus: Edit with Cooper (its own button on cards 416 px and wider, the first ⋯ item below that), ⋯ (Move, then <code>menuItems</code>), <code>actions</code>] · Chart / Table switch (icon-only <code>SegmentedControl</code> M, when <code>onViewChange</code> is set) · Evidence button (always visible). The 6-dot drag handle sits in the start inset on hover / keyboard focus; the title never moves. <code>description</code> is screen-reader text (<code>aria-describedby</code>, and the top of the table view), never shown on the card (with the table view it is the text alternative, WCAG 1.1.1, there is no visible setting).</li><li>Moving (<code>movable</code>, default true): drag from the whole header (grab cursor, 4 px threshold, buttons excluded, <code>onDragEnd({ dx, dy })</code>); keyboard: the card is a tab stop, Space picks it up, arrows move one grid step (<code>onMove({ col, row })</code>), Space drops, Esc cancels (<code>onMoveEnd({ col, row, cancelled })</code>); &quot;Move&quot; in ⋯ does the same; every step is announced. Where the card lands is the dashboard pattern's job.</li><li>Size (<a href="../kit/guide/rules.html#r-10-3">rule 10.3</a>): <code>size</code> default (<code>--size-data-viz-card</code>, 3 dashboard rows + 2 page gaps: 380 / 332 / 284 at a 16 gap) | large (2 default cards + the page gap); the plot fills what is left (and the subtitle line when there is none). <code>autoHeight</code> for the <code>height</code> escape hatch; <code>bare</code> fills its frame. <code>legendPlacement</code> below | beside (pie, donut). <code>hideControls</code> hides the switch and Evidence (no data, <a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>).</li><li><code>legendPosition</code> (below | beside) is the one name, as on the charts; <code>legendPlacement</code> is its deprecated alias until 3.0 (release.md).</li></ul>
-    
-  </section>
-
   <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Content</h2>
-    
-    
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
 
   <section class="d-section" aria-labelledby="data-viz-header">
@@ -77,10 +70,15 @@
     
     <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(--color-text, on every chart-card header: chart card and organism)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>(Body/M, ellipsis with the full text on hover)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>segments</code></td><td><span class="d-softer">—</span></td><td>SegmentedControl options (size M, <a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>) with segmentValue/defaultSegmentValue/onSegmentChange, or button = { label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>segmentValue</code></td><td><span class="d-softer">—</span></td><td>/defaultSegmentValue/onSegmentChange, or button = { label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>defaultSegmentValue</code></td><td><span class="d-softer">—</span></td><td>/onSegmentChange, or button = { label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>onSegmentChange</code></td><td><span class="d-softer">—</span></td><td>, or button = { label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>button</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>onEdit</code></td><td><span class="d-softer">—</span></td><td>/ onDelete / onMore. hoverActions = custom hover-only node</td></tr><tr><td><code>onDelete</code></td><td><span class="d-softer">—</span></td><td>/ onMore. hoverActions = custom hover-only node</td></tr><tr><td><code>onMore</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>draggable</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>hoverActions</code></td><td><span class="d-softer">—</span></td><td>custom hover-only node</td></tr><tr><td><code>viewSwitch</code></td><td><span class="d-softer">—</span></td><td>the chart card's Chart / Table switch (after the hover row)</td></tr><tr><td><code>slot</code></td><td><span class="d-softer">—</span></td><td>always-visible end node (Figma &quot;Slot&quot;, the chart card's Evidence button).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
-
-  <section class="d-section" aria-labelledby="rules"><h2 id="rules">Rules</h2><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-10-2">Rule 10.2</a> The chart card</li><li><a href="../kit/guide/rules.html#r-14-8">Rule 14.8</a> Don't create new card, timeline or chart components</li></ul></section>
-
-  <section class="d-section" aria-labelledby="related"><h2 id="related">Related</h2><div class="d-related"><a class="d-card" href="segmented-control.html"><b>SegmentedControl</b><span>Picking one of 2–5 always-visible options, usually switching a view mode in a card, drawer or chart header.</span></a></div></section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">DataVizCard has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Chart on a dashboard.</td><td data-label="Use"><b>DataVizCard</b> + a core chart</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="segmented-control.html">SegmentedControl</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-10-2">10.2</a> The chart card</li><li><a href="../kit/guide/rules.html#r-14-8">14.8</a> Don't create new card, timeline or chart components</li></ul></div></div>
+  </section>
   </div>
 
   <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
@@ -115,36 +113,34 @@
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
-    <div class="d-token-chips" data-tokens-for="DataVizCard"><span class="d-softer">Read from the kit’s styles when the preview loads.</span></div>
+    <div class="d-token-chips" data-tokens-for="DataVizCard"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
   </section>
   </div>
 
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-    
-    <ul class="d-list d-soft"><li>variant=&quot;chart&quot; is the card every core chart (chart-column … chart-funnel) is drawn in (D1 / D2): the container rule (inset on</li><li>6-dot drag handle sits in the start inset on hover / keyboard focus (the title never moves). At the end: [hover / focus: Edit with Cooper</li><li>control (header.segments, e.g. Year / Quarter) stays first. description = screen-reader text for the chart (aria-describedby; also at the</li><li>top of the table view); never shown on the card (WCAG 1.1.1 is met by it and the table view; the visible &quot;show descriptions&quot; setting was</li><li>movable (default true): drag from the header and keyboard move (Space / arrows / Space / Esc, useCardMove), with onMove, onMoveEnd,</li></ul>
-    
-    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>variant=&quot;chart&quot; is the card every core chart (chart-column … chart-funnel) is drawn in (D1 / D2): the container rule (inset on</li><li>6-dot drag handle sits in the start inset on hover / keyboard focus (the title never moves). At the end: [hover / focus: Edit with Cooper</li><li>control (header.segments, e.g. Year / Quarter) stays first. description = screen-reader text for the chart (aria-describedby; also at the</li><li>top of the table view); never shown on the card (WCAG 1.1.1 is met by it and the table view; the visible &quot;show descriptions&quot; setting was</li><li>movable (default true): drag from the header and keyboard move (Space / arrows / Space / Esc, useCardMove), with onMove, onMoveEnd,</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>Generated from the kit 2.0.11: <code>dist/api.md</code>, <code>guide/components.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
-<script src="../data/components.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/gallery.js?v=202612090059"></script>
-<script src="../assets/curated.js?v=202612090059"></script>
-<script src="../assets/components.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
 </body>
 </html>

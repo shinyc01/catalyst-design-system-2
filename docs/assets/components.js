@@ -81,6 +81,8 @@
       Object.entries(sections).map(([s, ns]) => `<div class="d-tokgroup"><span class="d-tokgroup__label">${label[s] || s}</span><div class="d-rule__tokens">${ns.map(n => `<a class="d-tokchip" href="${ROOT}tokens.html?q=${encodeURIComponent(n)}"><code>${n}</code></a>`).join('')}</div></div>`).join('');
   }
 
+  window.DOCS.showTokensFrom = showTokens; // the component page template's demo (component-page.js) reads its tokens with this
+
   /* ---------- preview theme (Dec 7): its own Dark / Light pick, next to the density switch (Carbon, Fluent 2) ----------
      It starts on the site theme and follows the site switch until someone picks here. Only the preview changes.
      Review mode shows the preview in Dark and Light side by side instead (no pick). */
@@ -114,7 +116,7 @@
 
   /* ---------- component page ---------- */
   if (preview) mount(preview, showTokens);
-  else if (document.querySelector('[data-tokens-for]')) document.querySelector('[data-tokens-for]').innerHTML = '<p class="d-soft">No live example yet, so the tokens can’t be read here. See the kit notes under Props.</p>';
+  else if (document.querySelector('[data-tokens-for]') && !document.querySelector('[data-playground], [data-cp-gallery-play]')) document.querySelector('[data-tokens-for]').innerHTML = '<p class="d-soft">No live example yet, so the tokens can’t be read here. See the kit notes under Props.</p>';
   const ds = document.querySelector('[data-density-switch]');
   if (ds) ReactDOM.createRoot(ds).render(h(DensitySwitch));
   // Examples mount as they come near the screen (some components draw a lot).

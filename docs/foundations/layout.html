@@ -7,12 +7,12 @@
 <title>Layout and space – Foundations – Catalyst Design System</title>
 <meta name="description" content="Layout and space in the Catalyst Design System 2.0: the spacing scale, roles per density, the height ladder, the page grid, rules, accessibility and tokens.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612090059">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612090059">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612090059">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612090059">
-<link rel="stylesheet" href="../assets/layout.css?v=202612090059">
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/layout.css?v=202612092352">
 </head>
 <body data-root="../" data-page="layout">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -125,6 +125,22 @@
     <div class="d-stage d-stage--grid"><div class="ifs-grid d-cols" id="grid-cols" aria-hidden="true"></div></div>
   </section>
 
+  <!-- Layout helpers (A12, owner Dec 9: Stack and Inline are not components) -->
+  <section class="d-section" aria-labelledby="layout-helpers">
+    <h2 id="layout-helpers">Layout helpers</h2>
+    <p class="d-soft">Space things on a screen with two helpers from the kit, never hand-written flex and gap (rule 3.12). They are part of the spacing system, not components.</p>
+    <ul class="d-anatomy">
+      <li><code>IFS.Stack</code><span>Things one above another. <code>gap</code> takes a spacing role (<code>stack</code>, <code>inset</code>, <code>section</code>) or a scale step.</span></li>
+      <li><code>IFS.Inline</code><span>Things side by side, with the same <code>gap</code> values; <code>wrap</code> lets them wrap to a new line.</span></li>
+    </ul>
+  </section>
+
+  <!-- Scrollbar (A12 B9 + DD-U2, owner Dec 9: ScrollArea / ScrollBar are helpers, not components) -->
+  <section class="d-section" aria-labelledby="scrollbar">
+    <h2 id="scrollbar">Scrollbar</h2>
+    <p class="d-soft">Scrolling surfaces (panels, drawers, popovers, modals) show the kit’s thin scrollbar: an 8 wide track with a 4 wide thumb, in the colour role <code>--color-scroll-thumb</code> (Dark core 450, Light core 550), so it has at least 3:1 against the surface (WCAG 1.4.11). The thumb can be dragged. <code>IFS.ScrollArea</code> draws it in a box you size; <code>IFS.ScrollBar</code> draws the bar alone for static mocks. Both are helpers in the kit, not components.</p>
+  </section>
+
   <!-- 8 · Rules -->
   <section class="d-section" aria-labelledby="rules">
     <h2 id="rules">Rules</h2>
@@ -227,7 +243,7 @@
               <tr><td>Cooper full chat</td><td data-label="Width">380, resizable by drag up to 720</td><td data-label="Token"><code>--layout-region-panel</code> … <code>--layout-chat-width-max</code></td></tr>
               <tr><td>Large panel (Study)</td><td data-label="Width">600</td><td data-label="Token"><code>--layout-region-panel-l</code></td></tr>
               <tr><td>Popover (never under 160; wider only at 440 or 600), collaborators panel, Layers popover</td><td data-label="Width">320</td><td data-label="Token"><code>--layout-popover-width</code></td></tr>
-              <tr><td>Modal, default / wide</td><td data-label="Width">440 / 600</td><td data-label="Token"><code>--layout-modal-width-m</code> / <code>-l</code></td></tr>
+              <tr><td>Modal by task (<code>size</code>): s, a confirmation or one decision (default) / m, a form with several fields / l, wide content such as a table</td><td data-label="Width">400 / 600 / 880, never wider than the window minus the page margin</td><td data-label="Token"><code>--layout-modal-size-s</code> / <code>-m</code> / <code>-l</code></td></tr>
               <tr><td>Approval chain popover</td><td data-label="Width">440</td><td data-label="Token"><code>--layout-modal-width-m</code></td></tr>
               <tr><td>Cooper history column</td><td data-label="Width">240</td><td data-label="Token">the side-nav width</td></tr>
               <tr><td>Form card</td><td data-label="Width">464–680, content slot at least 400</td><td data-label="Token">—</td></tr>
@@ -330,12 +346,12 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612090059"></script>
+<script src="../data/tokens.js?v=202612092352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612090059"></script>
-<script src="../assets/shell.js?v=202612090059"></script>
-<script src="../assets/layout.js?v=202612090059"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/layout.js?v=202612092352"></script>
 </body>
 </html>

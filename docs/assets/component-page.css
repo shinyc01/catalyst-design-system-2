@@ -1,0 +1,138 @@
+/* Component page template, draft Dec 9 (Button first, for the owner's review; not applied to other pages yet).
+   Sections: header · playground (Dark | Light) · Overview · Variants (+ sizes, states) · Anatomy · Do and don't ·
+   Placement and formatting (wireframes) · In context (real demo screens) · How to choose · Related.
+   Kit tokens only; widths in rem are layout geometry. Logical properties throughout. */
+
+/* ---------- header ---------- */
+.cp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-400); color: var(--color-text-softer); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
+.cp-meta code { color: var(--color-text-soft); }
+.cp-draft-note { display: none; padding: var(--space-300) var(--space-400); border-radius: var(--radius-card); background: var(--color-surface-raised); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-warning); color: var(--color-text-soft); max-inline-size: none; }
+:root[data-review] .cp-draft-note { display: block; }
+
+/* ---------- live stages ---------- */
+.cp-stage { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-300); min-block-size: 7rem; padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.cp-stage--start { justify-content: flex-start; }
+.cp-label { font: var(--font-label-m-medium); letter-spacing: var(--font-label-m-medium-tracking); color: var(--color-text-softer); }
+
+/* ---------- playground ---------- */
+.cp-play { display: flex; flex-direction: column; gap: var(--space-400); }
+.cp-play__controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-400) var(--space-600); }
+.cp-play__control { display: flex; flex-direction: column; gap: var(--space-150); max-inline-size: 100%; overflow-x: auto; padding: var(--space-50); margin: calc(-1 * var(--space-50)); } /* room for the focus ring inside the scroll box */
+.cp-play__switches { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-500); min-block-size: var(--size-control-m); }
+.cp-play__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); }
+.cp-play__pair--stacked { grid-template-columns: minmax(0, 1fr); }
+.cp-play__col { display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; }
+.cp-play__stage { min-block-size: 12rem; overflow-x: auto; }
+.cp-play__stage--gallery { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: center; } /* full width: kit fields set to 100% need a sized box */
+.cp-play__stage--gallery > * { inline-size: 100%; }
+.cp-play__stage--gallery .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-400); margin: 0 0 var(--space-300); } /* as the kit examples (components.css) */
+.cp-play__stage--gallery .g-row:last-child { margin-block-end: 0; }
+.cp-play__stage--gallery .g-label { inline-size: 7.5rem; flex: none; color: var(--color-text-softer); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
+.cp-play--matrix .cp-play__stage--gallery .g-row { flex-wrap: nowrap; } /* keep the columns under their headings; the stage scrolls */
+.cp-play--picked .cp-play__stage .g-row > .g-label { display: none; }
+.cp-play--picked .cp-play__stage .g-row { justify-content: center; } /* the picker above names the row */
+.cp-play__select { inline-size: 18rem; max-inline-size: 100%; } /* layout width of the row picker */
+.cp-play__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-300) var(--space-500); }
+.cp-play__code { display: flex; align-items: center; gap: var(--space-200); min-inline-size: 0; padding-block: var(--space-100); padding-inline: var(--space-400) var(--space-100); border-radius: var(--radius-control); background: var(--color-surface-raised); }
+.cp-play__code code { overflow-x: auto; white-space: nowrap; font: var(--font-code-s-regular); color: var(--color-text-soft); background: none; padding: 0; }
+.cp-play__log { min-block-size: 1lh; color: var(--color-text-softer); }
+.cp-play__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-500); }
+.cp-small-link { color: var(--color-text-soft); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
+.cp-small-link:hover { color: var(--color-text); }
+
+/* ---------- overview: when / when not, side by side ---------- */
+.cp-when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); }
+.cp-when__col { display: flex; flex-direction: column; gap: var(--space-300); padding: var(--space-500); border-radius: var(--radius-card); background: var(--color-surface-raised); }
+.cp-when__col h3 { display: flex; align-items: center; gap: var(--space-200); }
+.cp-when__col--yes h3 .ifs-icon { color: var(--color-text-success); }
+.cp-when__col--no h3 .ifs-icon { color: var(--color-text-danger); }
+.cp-when .d-list { max-inline-size: none; }
+
+/* ---------- variants, sizes, states: one row per item, the visual beside its words ---------- */
+.cp-rows { display: flex; flex-direction: column; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); overflow: hidden; }
+.cp-row { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); align-items: stretch; }
+.cp-row + .cp-row { border-block-start: var(--border-width-default) solid var(--color-border-soft); }
+.cp-row__visual { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-200); padding: var(--space-500); background: var(--color-surface-page); }
+.cp-row__text { display: flex; flex-direction: column; justify-content: center; gap: var(--space-100); padding: var(--space-400) var(--space-500); background: var(--color-surface-raised); }
+.cp-row__name { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-200) var(--space-300); font: var(--font-heading-h4-semibold); letter-spacing: var(--font-heading-h4-semibold-tracking); color: var(--color-text); }
+.cp-row__name code { font: var(--font-code-s-regular); color: var(--color-text-softer); }
+.cp-row__text p { color: var(--color-text-soft); max-inline-size: none; }
+.cp-row__spec { color: var(--color-text-softer); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
+.cp-sub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-300); }
+
+/* States: one strip of the variant picked beside the heading */
+.cp-states { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-300); }
+.cp-state { display: flex; flex-direction: column; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); overflow: hidden; }
+.cp-state__visual { display: flex; align-items: center; justify-content: center; min-block-size: 6rem; padding: var(--space-400); background: var(--color-surface-page); }
+.cp-state__text { display: flex; flex-direction: column; gap: var(--space-50); padding: var(--space-300) var(--space-400) var(--space-400); background: var(--color-surface-raised); flex: 1; }
+.cp-state__text b { font: var(--font-label-m-medium); letter-spacing: var(--font-label-m-medium-tracking); color: var(--color-text); }
+.cp-state__text span { font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); color: var(--color-text-softer); }
+
+/* ---------- anatomy: a real kit button at 2× with numbered pins measured from its parts ---------- */
+.cp-anat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-400); align-items: stretch; }
+.cp-anat__stage { position: relative; min-block-size: 15rem; }
+.cp-anat__zoom { zoom: 2; } /* the anatomy picture only: the real button drawn twice as large, so its parts can be pointed at */
+.cp-anat__pin { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0; transform: translateX(-50%); pointer-events: none; }
+[dir="rtl"] .cp-anat__pin { transform: translateX(50%); }
+.cp-anat__pin b { display: grid; place-items: center; inline-size: var(--size-control-xs); block-size: var(--size-control-xs); border-radius: var(--radius-full); background: var(--color-background-info); color: var(--color-text); font: var(--font-label-s-medium); }
+.cp-anat__pin i { display: block; inline-size: var(--border-width-default); flex: 1; background: var(--color-border-info); }
+.cp-anat__pin--below { flex-direction: column-reverse; }
+.cp-anat__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-300); counter-reset: anat; }
+.cp-anat__list li { display: grid; grid-template-columns: var(--size-control-xs) minmax(0, 1fr); gap: var(--space-300); align-items: baseline; color: var(--color-text-soft); }
+.cp-anat__list li::before { counter-increment: anat; content: counter(anat); display: grid; place-items: center; inline-size: var(--size-control-xs); block-size: var(--size-control-xs); border-radius: var(--radius-full); background: var(--color-background-info); color: var(--color-text); font: var(--font-label-s-medium); }
+.cp-anat__list b { color: var(--color-text); font-weight: inherit; font: var(--font-label-l-medium); }
+
+/* ---------- placement: very simple wireframes with real kit buttons in them ---------- */
+.cp-wfs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); }
+.cp-wf { margin: 0; display: flex; flex-direction: column; border-radius: var(--radius-card); background: var(--color-surface-raised); overflow: hidden; }
+.cp-wf--wide { grid-column: 1 / -1; }
+.cp-wf__pic { display: flex; flex-direction: column; justify-content: center; padding: var(--space-600); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); min-block-size: 12rem; }
+.cp-wf__cap { display: flex; flex-direction: column; gap: var(--space-100); padding: var(--space-300) var(--space-400) var(--space-400); }
+.cp-wf__cap b { font: var(--font-label-l-medium); letter-spacing: var(--font-label-l-medium-tracking); color: var(--color-text); }
+.cp-wf__cap span { color: var(--color-text-soft); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
+/* the wireframe parts: grey blocks for everything that is not the component */
+.cp-wf__box { display: flex; flex-direction: column; gap: var(--space-300); padding: var(--space-400); border-radius: var(--radius-card); background: var(--color-surface-raised); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.cp-wf__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200); }
+.cp-wf__row--end { justify-content: flex-end; }
+.cp-wf__row--between { justify-content: space-between; }
+.cp-wf__fill { flex: 1 1 auto; }
+.cp-wf__stack { display: flex; flex-direction: column; gap: var(--space-200); }
+.cp-wf__pic--thin { min-block-size: 0; }
+.cp-wf__line--name { inline-size: 12rem; }
+.cp-wf__line { display: block; block-size: var(--space-200); border-radius: var(--radius-pill); background: var(--color-background-neutral-soft); }
+.cp-wf__line--title { block-size: var(--space-300); inline-size: 40%; background: var(--color-background-neutral); }
+.cp-wf__line--short { inline-size: 60%; }
+.cp-wf__line--xs { inline-size: 5rem; }
+.cp-wf__dot { flex: none; inline-size: var(--space-400); block-size: var(--space-400); border-radius: var(--radius-control); background: var(--color-background-neutral-soft); }
+.cp-wf__divider { block-size: var(--border-width-default); background: var(--color-border-soft); margin-inline: calc(-1 * var(--space-400)); }
+.cp-wf__mark { display: inline-flex; align-items: center; gap: var(--space-100); padding-inline: var(--space-150); border-radius: var(--radius-control); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-info); color: var(--color-text-soft); font: var(--font-label-s-medium); white-space: nowrap; }
+.cp-format { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-300) var(--space-800); margin: 0; padding: 0; list-style: none; }
+.cp-format li { display: flex; flex-direction: column; gap: var(--space-50); padding-block: var(--space-300); box-shadow: inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft); color: var(--color-text-soft); }
+.cp-format li b { color: var(--color-text); font: var(--font-label-l-medium); letter-spacing: var(--font-label-l-medium-tracking); }
+
+/* ---------- in context: real demo screens in the placement cards, Dark or Light by the site theme ---------- */
+.cp-shot__pic { padding: 0; min-block-size: 0; overflow: hidden; } /* the screenshot fills the top of the card: no inner box */
+.cp-shot__pic img { display: block; inline-size: 100%; block-size: auto; }
+.cp-wf:has(.cp-shot__pic) { border: var(--border-width-default) solid var(--color-border-soft); } /* one edge round the picture and its caption */
+.cp-shot__pic img[data-theme-img="light"], :root[data-theme="light"] .cp-shot__pic img[data-theme-img="dark"] { display: none; }
+:root[data-theme="light"] .cp-shot__pic img[data-theme-img="light"] { display: block; }
+
+/* ---------- how to choose ---------- */
+.cp-compare td.cp-compare__visual { inline-size: 14rem; }
+.cp-compare td.cp-compare__visual > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200); }
+.cp-compare td { vertical-align: middle; color: var(--color-text-soft); }
+.cp-compare td:nth-child(2) :is(a, b) { font: var(--font-label-l-medium); letter-spacing: var(--font-label-l-medium-tracking); white-space: nowrap; }
+.cp-also { color: var(--color-text-soft); max-inline-size: none; }
+
+/* ---------- related ---------- */
+.cp-related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-600); }
+.cp-related h3 { font: var(--font-label-l-medium); letter-spacing: var(--font-label-l-medium-tracking); color: var(--color-text-softer); margin-block-end: var(--space-200); }
+.cp-related ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-200); }
+.cp-related li { color: var(--color-text-softer); }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 56rem) {
+  .cp-play__pair, .cp-when, .cp-anat, .cp-wfs, .cp-format, .cp-related { grid-template-columns: minmax(0, 1fr); }
+  .cp-row { grid-template-columns: minmax(0, 1fr); }
+  .cp-states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

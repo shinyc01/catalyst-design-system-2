@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree – Components – Catalyst Design System</title>
+<meta name="description" content="Tree: Nested rows that open and close: the side nav pages and the Plan folder tree.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612092352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+</head>
+<body data-root="../" data-page="tree" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
+    <h1>Tree</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.Tree</code></span><span>Figma: navigation-panel-atom Type=Subtitle — section heading with optional &quot;</span></div>
+    <p class="d-lead">Nested rows that open and close: the side nav pages and the Plan folder tree.</p>
+    <div id="review-slot" data-component="Tree"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="patterns-nav-bar.jsx" data-index="3" data-name="Tree"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/pattern-helpers-nav-bar-tree--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A tree anywhere: the side nav rows, the Plan folder tree, a tree in a panel or picker. Any depth; <code>icons</code> (folder icons, all or none per level: <code>true</code>, or an array by depth). Size: <code>s</code> (default, <code>--size-control-m</code> rows) everywhere; <code>m</code> (<code>--size-nav-row</code>) for a tree next to SideNav rows.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>States, caret and guide line: <a href="../kit/guide/rules.html#r-7-1">rule 7.1</a> (nav rows). The caret is its own <code>--size-control-s</code> button (<code>aria-expanded</code>, &quot;Expand {name}&quot; / &quot;Collapse {name}&quot;); the folder icon sits <code>--space-50</code> low to meet the label's visual centre. Keyboard: in navigation rows are links or buttons and carets are buttons (Tab order); <code>role=&quot;tree&quot;</code> gives the ARIA tree pattern for a data tree (one tab stop, ↑ ↓ move, → open / in, ← close / up, Home / End, Enter or Space picks).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants and states</h2>
+<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
+    <div class="d-example" id="ex-0">
+      <div class="d-example__head"><h3>Tree</h3></div>
+      <div class="d-stage" data-sample data-gallery="patterns-nav-bar.jsx" data-index="3" data-name="Tree" role="region" aria-label="Tree examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="content">
+    <h2 id="content">Formatting</h2>
+<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+
+  <section class="d-section" aria-labelledby="side-nav-tree">
+    <h2 id="side-nav-tree">SideNavTree (old name)</h2>
+    <p class="d-soft">The Plan side nav is a <code>SideNav</code> holding a <code>Tree</code> with folder icons (<code>SideNav icons size="s"</code>). <code>SideNavTree</code> is the old name, a deprecated alias until 3.0.</p>
+    
+    
+    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>tree</code></td><td><code>[]</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>sections</code></td><td><code>[]</code></td><td><span class="d-softer">See the kit notes</span></td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-16">14.16</a> Not in the DS</li></ul></div></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Tree</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Tree', figma: 'none (kit-only, A8 Dec 9): the Plan folder tree (Patterns 244:120655) and the SideNav rows', render: () =&gt; {
+  const [sel, setSel] = React.useState('el-d');
+  return &lt;IFS.Stack gap=&quot;500&quot;&gt;
+    &lt;IFS.Inline gap=&quot;600&quot; style={{ height: 640, alignItems: 'flex-start' }}&gt;
+      &lt;SideNav title=&quot;Plan&quot; icons size=&quot;s&quot; items={[...PLAN_TREE, ...PLAN_SECTIONS.map(x =&gt; ({ ...x, type: 'section' }))]} value={sel} onSelect={setSel} defaultExpanded={['wa', 'el']} /&gt;
+      &lt;SideNav title=&quot;Plan&quot; icons size=&quot;m&quot; items={PLAN_TREE} defaultValue=&quot;el-d&quot; defaultExpanded={['wa', 'el']} /&gt;
+      &lt;SideNav title=&quot;Plan&quot; icons items={PLAN_TREE} defaultCollapsed /&gt;
+    &lt;/IFS.Inline&gt;
+    &lt;IFS.Inline gap=&quot;600&quot; style={{ alignItems: 'flex-start' }}&gt;
+      &lt;div style={{ width: 280 }}&gt;&lt;span className=&quot;g-label t-body-m-regular&quot;&gt;role=&quot;tree&quot; (a data tree in a panel or picker: one tab stop, arrow keys)&lt;/span&gt;
+        &lt;Tree role=&quot;tree&quot; aria-label=&quot;Portfolios&quot; icons items={PLAN_TREE} defaultValue=&quot;dc-1&quot; defaultExpanded={['dc']} /&gt;&lt;/div&gt;
+      &lt;div style={{ width: 280 }}&gt;&lt;span className=&quot;g-label t-body-m-regular&quot;&gt;size m, icons on the first level only&lt;/span&gt;
+        &lt;Tree size=&quot;m&quot; icons={[true]} items={PLAN_TREE} defaultExpanded={['wa']} /&gt;&lt;/div&gt;
+    &lt;/IFS.Inline&gt;
+  &lt;/IFS.Stack&gt;;
+} });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>items</code></td><td><code>[]</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>defaultExpanded</code></td><td><code>[]</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>icons</code></td><td><code>false</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>size</code></td><td><code>s</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>role</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Tree</code></summary><div class="d-kitnotes"><p>Figma: navigation-panel-atom Type=Subtitle — section heading with optional &quot;+&quot; icon-button.</p><pre class="d-code"><code>function Tree({ items = [], value, defaultValue, onSelect, expanded, defaultExpanded = [], onExpandedChange, icons = false, size = 's', role, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="Tree"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/components.js?v=202612092352"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612092352"></script>
+<script src="../assets/shell.js?v=202612092352"></script>
+<script src="../assets/gallery.js?v=202612092352"></script>
+<script src="../assets/curated.js?v=202612092352"></script>
+<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/component-page.js?v=202612092352"></script>
+</body>
+</html>
