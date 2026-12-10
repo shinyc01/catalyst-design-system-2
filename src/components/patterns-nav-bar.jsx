@@ -208,7 +208,7 @@ function SideNavTree({ tree = [], sections = [], ...rest }) {
 // Content: the cards, one continuous list, newest first, no Today /
 // Yesterday labels; a grouped item is one NotificationCard with group; the end line says how far back the list goes.
 // The bell's dot (owner Dec 10) = new since the tray was last opened: the screen clears NavBar hasNotifications when the tray opens and sets
-// it again when something new arrives; each card keeps its own unread dot until it is opened, its group expanded, or marked read.
+// it again when something new arrives; each card keeps its own unread dot until it is opened, its group expanded, or Mark all as read.
 // Mark all as read (dev-note 9): no toast, no undo; it reads what is in view (the tab and filters); order, grouping and counts stay; with
 // nothing unread in view the button is disabled (hasUnread={false}); with no notifications at all it is not shown.
 // Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.

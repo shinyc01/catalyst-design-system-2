@@ -383,9 +383,6 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
   color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular; text soft (owner Dec 10: over a white screen behind the tray glass, worst case 6.9, hover 5.8) */
 .ifs-notification__meta{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* one line; the ID comes first, so it stays visible (dev-note 5-2-21) */
 .ifs-notification__time{flex:none}
-.ifs-notification__read-toggle{display:none;position:relative;z-index:1 /* above the stretched card button */;margin-block:calc((var(--size-20) - var(--size-control-s)) / 2) /* no row growth */}
-.ifs-notification:is(:hover,:focus-within) .ifs-notification__read-toggle{display:inline-flex}
-.ifs-notification:is(:hover,:focus-within):has(.ifs-notification__read-toggle) .ifs-notification__time{display:none} /* owner Dec 10: the read toggle takes the time's place, as Gmail's row actions */
 .ifs-notification__unread{display:flex;align-items:center;flex:none;width:var(--size-8);height:var(--size-20)}
 /* Unavailable (handover 2:118507; owner Dec 10): the kit's disabled look (rule 7.1 table), never opacity (rule 1.4): the disabled fill, disabled
    text and icons, the avatar in the disabled fill with disabled initials; no hover, no dot, not clickable. */

@@ -643,8 +643,6 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
 // Collapsed, the dot shows while any update is unread; expanded, each card shows its own. Expanding a group reads it (owner Dec 10,
 // replaces handover dev-note 1-4-5 "expanding never changes the dots"): onGroupRead(group) lets the screen mark every update read; without
 // it the group clears its own dots. Expanding or reading never changes the count, the order or the headline.
-// onReadChange(read) (owner Dec 10): a ghost "Mark as read" / "Mark as unread" button that takes the time's place while the card is hovered or
-// has focus (as Gmail's row actions), so one update can be cleared without opening it, or kept for later.
 let notifOldPropsWarned = false;
 function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props }) {
   if (!notifOldPropsWarned && [critical, status, actions, actionRequired, actionLabel].some(v => v !== undefined) && typeof console !== 'undefined') {
@@ -656,7 +654,7 @@ function NotificationCard({ critical, status, actions, actionRequired, actionLab
 }
 
 function NotificationCardBase({ type = 'all', read = false, unavailable = false, unavailableLabel = 'Unavailable', title, details, meta, time,
-  tag: tagText, avatar, count, onClick, onReadChange, markReadLabel = 'Mark as read', markUnreadLabel = 'Mark as unread', mainProps, className, ...rest }) {
+  tag: tagText, avatar, count, onClick, mainProps, className, ...rest }) {
   const isRead = read === true || read === 'read';
   const tag = unavailable ? unavailableLabel : tagText;
   const clickable = !!onClick && !unavailable;
@@ -678,9 +676,6 @@ function NotificationCardBase({ type = 'all', read = false, unavailable = false,
         <div className="ifs-notification__meta-row">
           <span className="ifs-notification__meta">{meta}</span>
           <span className="ifs-notification__time">{time}</span>
-          {onReadChange && !unavailable && <IFS.IconButton type="ghost" size="s" className="ifs-notification__read-toggle"
-            icon={isRead ? 'system-mail-message' : 'system-check'} label={isRead ? markUnreadLabel : markReadLabel}
-            onClick={e => { e.stopPropagation(); onReadChange(!isRead); }} />}
         </div>
       </div>
       {!isRead && !unavailable && <span className="ifs-notification__unread"><Indicator type="danger" label="Unread" /></span>}
