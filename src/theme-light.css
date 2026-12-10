@@ -26,7 +26,7 @@
 --color-surface-map-glass:var(--color-surface-overlay); /* Figma Light: @color/surface/overlay (Dec 3 draft: white-alpha-40) */
 --color-surface-primary-inverse:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
 --color-surface-overlay-inverse:var(--palette-black-alpha-85); /* Dark white 85 */
---color-surface-elevation-1:var(--palette-core-1000); /* level 2 (menus, popovers, snackbar): solid white (D3). White 90, the most opaque white step, fails hovered-row descriptions over a dark element (4.15) */
+--color-surface-elevation-1:var(--palette-core-1000); /* level 2 (menus, popovers, toast notification): solid white (D3). White 90, the most opaque white step, fails hovered-row descriptions over a dark element (4.15) */
 --color-surface-elevation-2:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: black-alpha-10) */
 --color-surface-elevation-1-solid:var(--palette-core-1000); /* reduced transparency twin */
 --color-surface-elevation-2-solid:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-850) */

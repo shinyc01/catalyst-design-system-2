@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom'; // the anchored Tooltip and the toasts portal through it (CD-3: in Storybook there is no global ReactDOM)
 import { IFS } from './registry.js';
-// Figma "Feedback" + "Surfaces" pages: tooltip, inline notification (alert-organism), snackbar, overlay, modal, drawer, panel, popover, floating bar.
+// Figma "Feedback" + "Surfaces" pages: tooltip, inline notification (alert-organism), toast notification (snackbar-organism), overlay, modal, drawer, panel, popover, floating bar.
 
 // Controlled/uncontrolled boolean state (open, expanded).
 function useSurfaceState(value, defaultValue, onChange) {
@@ -289,17 +289,17 @@ function Alert(props) {
   return <InlineNotification {...props} />;
 }
 
-// Figma: snackbar-organism (3795:29459)
-// The snackbar notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
+// Figma: snackbar-organism (3795:29459); renamed ToastNotification (owner Dec 10). IFS.Snackbar is a deprecated alias until 3.0.
+// The toast notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
 // such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
 // Props: title (Label/M/medium; no place or time), avatar = Avatar props (someone else's event; size m, 32),
 // status warning|error (the status icon, 16, before the text; default none, no bar or glow: option A, muted),
 // secondaryAction / primaryAction = { label, onClick } (both Secondary S since Dec 10: a notification never adds a Primary, rule 14.2;
 // add iconLeft, e.g. Undo → 'arrow-back-up'),
 // onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = one body line, only when it helps (owner Dec 10: e.g. why an upload was refused; was title only); it starts under the title.
-// Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the
+// Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The ToastNotification has no live role of its own (G5): the
 // message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
-function Snackbar({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest }) {
+function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest }) {
   const status = s === 'danger' ? 'error' : s; // C1 status word
   const icon = (status === 'warning' || status === 'error') && SURF_STATUS_ICON[status];
   return (
@@ -320,34 +320,40 @@ function Snackbar({ title, children, avatar, status: s, secondaryAction, primary
     </div>
   );
 }
+let snackbarWarned = false;
+// Snackbar: the old name of ToastNotification (owner Dec 10), deprecated until 3.0 (warns once): use ToastNotification.
+function Snackbar(props) {
+  if (!snackbarWarned && typeof console !== 'undefined') { snackbarWarned = true; console.warn('[IFS] Snackbar is deprecated (2.0.12, until 3.0): it is renamed ToastNotification; use IFS.ToastNotification.'); }
+  return <ToastNotification {...props} />;
+}
 
 // Toast stack: newest on top. Timing (G5, Nov 25; rule 14.12):
 // - with an action (Undo …): shown at least 10 s (TOAST_ACTION_MIN, or `duration` when longer); after that it never closes on time alone: it
 //   closes on the user's next command elsewhere (a click on a control, an edit, a navigation; IFS.toast.command() for app-level ones). While
 //   the user does nothing it stays. Moving focus, Tab, F6, scrolling and clicks on empty space are not commands.
 // - without an action: closes after `duration`, kept within 5–7 s (default 5 s; #26, decided Nov 30, was 6).
-// - hover or keyboard focus holds either kind (there is no sticky snackbar: `duration` stays within the range; final check M-14). One action snackbar at a time: a new one replaces the previous (its
+// - hover or keyboard focus holds either kind (there is no sticky toast: `duration` stays within the range; final check M-14). One action toast at a time: a new one replaces the previous (its
 //   action stays reachable through the screen's own undo, e.g. Ctrl+Z / history).
-// - Esc closes the newest snackbar, focus stays where it is (A11Y H4, Nov 30); when nothing else handled that Esc (A11Y M1, Dec 1); from inside
-//   the snackbar, focus goes back to where it was before (A11Y M2, Dec 1).
-const TOAST_ACTION_MIN = 10000; // ms, G5: the guaranteed time an action snackbar stays
-const TOAST_INFO = 5000, TOAST_INFO_MIN = 5000, TOAST_INFO_MAX = 7000; // ms, G5: a snackbar without an action (5–7 s, default 5 since Nov 30, #26)
+// - Esc closes the newest toast, focus stays where it is (A11Y H4, Nov 30); when nothing else handled that Esc (A11Y M1, Dec 1); from inside
+//   the toast, focus goes back to where it was before (A11Y M2, Dec 1).
+const TOAST_ACTION_MIN = 10000; // ms, G5: the guaranteed time an action toast stays
+const TOAST_INFO = 5000, TOAST_INFO_MIN = 5000, TOAST_INFO_MAX = 7000; // ms, G5: a toast without an action (5–7 s, default 5 since Nov 30, #26)
 const surfToasts = { list: [], subs: new Set(), seq: 0 };
 const surfToastEmit = () => surfToasts.subs.forEach(f => f(surfToasts.list));
-// M3: a dismissed snackbar fades and slides 16 out to the end side in 50 (.is-leaving), then leaves the stack.
+// M3: a dismissed toast fades and slides 16 out to the end side in 50 (.is-leaving), then leaves the stack.
 function surfDismissToast(id) {
   if (!surfToasts.list.some(t => t.id === id && !t.leaving)) return;
   surfToasts.list = surfToasts.list.map(t => (t.id === id ? { ...t, leaving: true } : t)); surfToastEmit();
   setTimeout(() => { surfToasts.list = surfToasts.list.filter(t => t.id !== id); surfToastEmit(); }, IFS.motionMs('--motion-duration-50', 50));
 }
 const hasAction = t => !!(t.primaryAction || t.secondaryAction);
-// A command elsewhere closes every action snackbar that is past its minimum and not held.
+// A command elsewhere closes every action toast that is past its minimum and not held.
 const toastCommandSubs = new Set();
 function surfToastCommand() { [...toastCommandSubs].forEach(f => f()); }
 const TOAST_COMMAND = 'button, a[href], input:not([type=text]):not([type=search]):not([type=email]):not([type=number]):not([type=password]), select, '
   + '[role=button], [role=menuitem], [role=menuitemradio], [role=menuitemcheckbox], [role=option], [role=radio], [role=tab], [role=switch], [role=checkbox]';
 let toastListening = false;
-let toastFocusBefore = null; // the last element focused outside the snackbar stack (A11Y M2, Dec 1)
+let toastFocusBefore = null; // the last element focused outside the toast stack (A11Y M2, Dec 1)
 function listenForCommands() {
   if (toastListening || typeof document === 'undefined') return;
   toastListening = true;
@@ -356,10 +362,10 @@ function listenForCommands() {
   document.addEventListener('change', e => { if (outside(e.target)) surfToastCommand(); }, true);
   window.addEventListener('popstate', surfToastCommand);
   window.addEventListener('hashchange', surfToastCommand);
-  // A11Y H4 (Nov 30; rules 9.6, 14.12): Esc closes the newest snackbar and leaves focus where it is. A surface that handles Esc itself
-  // (modal, drawer, menu, popover) stops it or calls preventDefault, so it closes that surface, not the snackbar. The check waits until
+  // A11Y H4 (Nov 30; rules 9.6, 14.12): Esc closes the newest toast and leaves focus where it is. A surface that handles Esc itself
+  // (modal, drawer, menu, popover) stops it or calls preventDefault, so it closes that surface, not the toast. The check waits until
   // every listener has seen the key (a document listener added later runs after this one; A11Y M1, Dec 1). When focus is inside the
-  // snackbar being closed, it goes back to where it was before it entered the stack, else <main>, never the page body (A11Y M2, Dec 1).
+  // toast being closed, it goes back to where it was before it entered the stack, else <main>, never the page body (A11Y M2, Dec 1).
   if (document.activeElement && document.activeElement !== document.body && outside(document.activeElement)) toastFocusBefore = document.activeElement;
   document.addEventListener('focusin', e => { if (outside(e.target)) toastFocusBefore = e.target; }, true);
   document.addEventListener('keydown', e => {
@@ -376,12 +382,12 @@ function listenForCommands() {
     }, 0);
   });
 }
-const toastEscStack = []; // the open snackbars: { order, close }; the highest order is the newest
-let toastOrder = 0; // one counter for IFS.toast and patterns' own snackbars, so "newest" holds across both
-// The one snackbar timing (rule 14.12), for IFS.toast and any pattern that shows its own Snackbar (Documents feedback):
-// useSnackbarTiming({ action, duration, onClose }) → handlers to spread on the snackbar's wrapper (hover / focus hold it).
+const toastEscStack = []; // the open toasts: { order, close }; the highest order is the newest
+let toastOrder = 0; // one counter for IFS.toast and patterns' own toasts, so "newest" holds across both
+// The one toast timing (rule 14.12), for IFS.toast and any pattern that shows its own ToastNotification (Documents feedback):
+// useToastTiming({ action, duration, onClose }) → handlers to spread on the toast's wrapper (hover / focus hold it).
 // restart (FB-12): a changing value starts the timer again from the full time (IFS.toast with the same title and text as one showing).
-function useSnackbarTiming({ action, duration, onClose, order, restart }) {
+function useToastTiming({ action, duration, onClose, order, restart }) {
   const ms = action ? Math.max(TOAST_ACTION_MIN, duration || 0)
     : Math.min(TOAST_INFO_MAX, Math.max(TOAST_INFO_MIN, duration || TOAST_INFO)); // no action: 5–7 s whatever is passed (rule 14.12)
   const [held, setHeld] = React.useState(false);
@@ -409,16 +415,16 @@ function useSnackbarTiming({ action, duration, onClose, order, restart }) {
 }
 function SurfToastItem({ t }) {
   const close = () => surfDismissToast(t.id);
-  const hold = useSnackbarTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order, restart: t.restart });
+  const hold = useToastTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order, restart: t.restart });
   const wrap = a => a && { ...a, onClick: e => { a.onClick && a.onClick(e); close(); } };
   const { id, order, duration, description, leaving, announce, restart, ...props } = t;
   return (
     <div className={leaving ? 'is-leaving' : undefined} {...hold}>
-      <Snackbar {...props} primaryAction={wrap(t.primaryAction)} secondaryAction={wrap(t.secondaryAction)} onClose={close}>{description}</Snackbar>
+      <ToastNotification {...props} primaryAction={wrap(t.primaryAction)} secondaryAction={wrap(t.secondaryAction)} onClose={close}>{description}</ToastNotification>
     </div>
   );
 }
-// C3 (Nov 23): snackbars sit top-end, below the page or Explore header (never over the nav bar or the header), one page margin
+// C3 (Nov 23): toasts sit top-end, below the page or Explore header (never over the nav bar or the header), one page margin
 // from the window edge (--layout-float-inset in CSS). floatTop() = the bottom of the lowest visible header, in px from the window top.
 const FLOAT_HEADERS = '.ifs-page-header, .ifs-explore-header, .ifs-page-top__heading, .ifs-navbar';
 function floatTop() {
@@ -468,7 +474,7 @@ function surfToast(opts) {
     surfToasts.root = ReactDOM.createRoot(host);
     surfToasts.root.render(<SurfToastStack />);
   }
-  // FB-12 (Figma refresh Dec 9): the same title and text as a snackbar still showing restarts that one's timer: no second snackbar, no
+  // FB-12 (Figma refresh Dec 9): the same title and text as a toast still showing restarts that one's timer: no second toast, no
   // second announcement.
   const same = surfToasts.list.find(t => !t.leaving && textOf(t.title) === textOf(opts.title) && textOf(t.description) === textOf(opts.description));
   if (same) {
@@ -479,7 +485,7 @@ function surfToast(opts) {
   const id = ++surfToasts.seq;
   const action = hasAction(opts);
   const duration = opts.duration;
-  if (action) surfToasts.list.filter(t => hasAction(t) && !t.leaving).forEach(t => surfDismissToast(t.id)); // one action snackbar at a time
+  if (action) surfToasts.list.filter(t => hasAction(t) && !t.leaving).forEach(t => surfDismissToast(t.id)); // one action toast at a time
   surfToasts.list = [{ ...opts, duration, id, order: ++toastOrder }, ...surfToasts.list];
   surfToastEmit();
   // Announce the text of the title and description, whatever they are (a string or JSX); `announce` overrides it (rule 9.19).
@@ -490,8 +496,12 @@ function surfToast(opts) {
 }
 surfToast.dismiss = surfDismissToast;
 surfToast.command = surfToastCommand;
-// Hook form: const show = useSnackbar(); show({ title: 'Saved' })
-function useSnackbar() { return surfToast; }
+// Hook form: const show = useToast(); show({ title: 'Saved' })
+function useToast() { return surfToast; }
+// useSnackbar: the old name of useToast, kept as an alias.
+function useSnackbar() { return useToast(); }
+// useSnackbarTiming: the old name of useToastTiming, kept as an alias.
+function useSnackbarTiming(opts) { return useToastTiming(opts); }
 
 // Figma: overlay-background (338:21403)
 // One overlay (SF-7, owner Dec 9): --color-overlay-screen, no blur. Props: type strong | base (kept until 3.0; both draw the same), onClick, inline (absolute, not fixed).
@@ -737,7 +747,7 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
   React.useEffect(() => { if (!inline && open && said && IFS.announce) IFS.announce(said); }, [open, said, inline]);
   React.useEffect(() => {
     if (inline || !open || !onClose) return;
-    const onKey = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault() /* handled: the snackbar Esc steps aside (A11Y M1, Dec 1) */; onClose(e); } };
+    const onKey = e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault() /* handled: the toast Esc steps aside (A11Y M1, Dec 1) */; onClose(e); } };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open, inline, onClose]);
@@ -763,5 +773,5 @@ function FloatingBar({ category, categoryIcon = 'chat-folder', item, badge, seco
   );
 }
 
-Object.assign(IFS, { useToolbarKeys, Tooltip, isTruncated, InlineNotification, Alert, Snackbar, toast: surfToast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
-export { Tooltip, InlineNotification, Alert, Snackbar, surfToast as toast, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };
+Object.assign(IFS, { useToolbarKeys, Tooltip, isTruncated, InlineNotification, Alert, ToastNotification, Snackbar, toast: surfToast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar });
+export { Tooltip, InlineNotification, Alert, ToastNotification, Snackbar, surfToast as toast, useToast, useToastTiming, useSnackbar, useSnackbarTiming, Overlay, Modal, Drawer, Panel, Popover, FloatingBar };

@@ -359,7 +359,7 @@
         "Revisions requested (as a status)",
         "Changes requested"
       ],
-      "notes": "The send-back pair (decided Nov 26): the asker's button \"Request revisions\", their snackbar \"Revisions requested\" (description \"Sent back to {name}.\"), the status everyone sees \"Needs revision\". A status that asks for action may start with \"Needs\" (rule 8.52). The reviewer’s own button after sending back stays disabled and reads \"Revisions requested\": the action’s past tense, like \"Approved\", not a status (audit run 2 B-14, decided Nov 26), so don’t change it to \"Needs revision\".",
+      "notes": "The send-back pair (decided Nov 26): the asker's button \"Request revisions\", their toast \"Revisions requested\" (description \"Sent back to {name}.\"), the status everyone sees \"Needs revision\". A status that asks for action may start with \"Needs\" (rule 8.52). The reviewer’s own button after sending back stays disabled and reads \"Revisions requested\": the action’s past tense, like \"Approved\", not a status (audit run 2 B-14, decided Nov 26), so don’t change it to \"Needs revision\".",
       "rule": "8.9",
       "confirmed": true
     },
@@ -661,7 +661,7 @@
         "Request more info"
       ],
       "rule": "8.9",
-      "notes": "After \"Request revisions\" the status is \"Needs revision\" and the snackbar \"Revisions requested\" (description \"Sent back to {name}.\"). The reviewer’s disabled button then reads \"Revisions requested\", the action’s past tense like \"Approved\". The ban on Accept and Decline is for approver decisions in the approval chain only; invitations (Accept, Decline) and Cooper recommendations (Decline) may use them."
+      "notes": "After \"Request revisions\" the status is \"Needs revision\" and the toast \"Revisions requested\" (description \"Sent back to {name}.\"). The reviewer’s disabled button then reads \"Revisions requested\", the action’s past tense like \"Approved\". The ban on Accept and Decline is for approver decisions in the approval chain only; invitations (Accept, Decline) and Cooper recommendations (Decline) may use them."
     },
     {
       "use": "Export / Import",
@@ -748,7 +748,7 @@
     },
     {
       "use": "Undo",
-      "for": "reversing the last action (snackbar)",
+      "for": "reversing the last action (toast notification)",
       "avoid": [
         "Revert",
         "Roll back"

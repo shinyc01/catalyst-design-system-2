@@ -82,14 +82,14 @@ function entries(file) {
     + `IFS.setDirection('ltr' | 'rtl', el?) · IFS.getDirection()    // dir; follows the product language — rule 11.4\n`
     + `IFS.setOrgGlass('full' | 'lite', el?)                       // the organisation's default; applies while the person has no choice of their own — rule 4.2\n`
     + `IFS.setGlass('full' | 'lite' | null, el?) · IFS.getGlass()   // the person's choice, wins; null = back to the organisation's. data-glass="lite": every glass blur → 10; remembered — rule 4.2\n`
-    + `IFS.setBaseMap('dark' | 'light' | 'imagery' | null, el?)     // data-base-map on <html>: map glass for the snackbar stack; an undeclared map gets black 85 — rule 4.2\n`
+    + `IFS.setBaseMap('dark' | 'light' | 'imagery' | null, el?)     // data-base-map on <html>: map glass for the toast stack; an undeclared map gets black 85 — rule 4.2\n`
     + `IFS.setShortcuts('on' | 'off') · IFS.getShortcuts()          // single-key shortcuts; remembered — rule 9.18\n`
     + `IFS.shortcutAllowed(event) → boolean                         // the check every single-key shortcut makes (not in a text field, setting on)\n`
     + `IFS.focusGlobalSearch() → boolean                         // what "/" does: focus (or click) the page's global search — rule 9.18\n`
     + `IFS.cooperHotkey · IFS.isCooperShortcut(event)              // 'Ctrl+.' or '⌘.' by platform, and the check for it — rule 9.18\n`
     + `IFS.announce(text, { assertive })                            // the two live regions — rule 9.19\n`
     + `IFS.toast({ title, description, primaryAction, secondaryAction, duration, announce }) → id · toast.dismiss(id) · toast.command()  // rule 14.12\n`
-    + `IFS.useSnackbarTiming({ action, duration, onClose }) → hold handlers  // a pattern's own snackbar, same timing\n\`\`\`\n\n`;
+    + `IFS.useToastTiming({ action, duration, onClose }) → hold handlers  // a pattern's own toast, same timing (useSnackbarTiming: old name)\n\`\`\`\n\n`;
   out += `## format\n\n\`IFS.format\` — formatting helpers (not a Figma component). Use them for every number, amount, percentage, date, time and fiscal year a screen shows, so values look the same everywhere. Rules: ${PAGES}/guide/rules.md (section 8)\n\n\`\`\`\n${head.join('\n').trim()}\n\`\`\`\n\n`;
 }
 

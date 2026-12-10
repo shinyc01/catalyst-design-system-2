@@ -4,7 +4,7 @@
    surfaces · 100 small movement, opening small surfaces, closing large ones, the tooltip's grace before it closes · 200 opening large surfaces, size and layout
    changes · 300 the tooltip's pointer wait. Closing is one step faster than opening (except push panels, 200 both ways).
    Curves by purpose: standard (on-screen changes) · enter (opening) · exit (closing) · linear (loops).
-   Distances: 2 = the small drop or rise of anything opening · 16 = arrivals (snackbars, notifications, from the end side).
+   Distances: 2 = the small drop or rise of anything opening · 16 = arrivals (toast notifications, notification cards, from the end side).
    Loops: spin 1600 (one round of the loader; it no longer rotates, Dec 3) · pulse 1600 (skeletons) · blink 1000 (the Cooper caret) · evidence 5250 (the EvidenceButton hover loop, 1-E1 L6). Never animates: the focus ring, numbers and chart data, page changes.
    ========================================================================== */
 :root{
@@ -30,7 +30,7 @@
 @keyframes ifs-fade{from{opacity:0}}
 @keyframes ifs-drop{from{opacity:0;transform:translateY(calc(-1 * var(--motion-distance-2)))}}   /* menus, select lists, popovers: a 2px drop */
 @keyframes ifs-rise{from{opacity:0;transform:translateY(var(--motion-distance-2))}}               /* modal: a 2px rise */
-@keyframes ifs-arrive{from{opacity:0;transform:translateX(calc(var(--motion-distance-16) * var(--motion-end)))}} /* snackbars, notifications */
+@keyframes ifs-arrive{from{opacity:0;transform:translateX(calc(var(--motion-distance-16) * var(--motion-end)))}} /* toast notifications, notification cards */
 @keyframes ifs-slide-in-end{from{transform:translateX(calc((100% + var(--layout-float-inset)) * var(--motion-end)))}}   /* drawers: fully from their edge */
 @keyframes ifs-slide-in-start{from{transform:translateX(calc((100% + var(--layout-float-inset)) * -1 * var(--motion-end)))}}
 
@@ -45,7 +45,7 @@
 .ifs-drawer--floating.ifs-drawer--left{animation-name:ifs-slide-in-start}
 
 /* Closing (M3): one step faster than opening (push panels: 200 both ways, below). The kit keeps a closing surface mounted with .is-leaving (IFS.useExit).
-   Small surfaces fade only in 50 (menus, select lists, popovers); snackbars fade and slide 16 back to the end side in 50;
+   Small surfaces fade only in 50 (menus, select lists, popovers); toasts fade and slide 16 back to the end side in 50;
    the modal and its scrim fade in 100; drawers and over panels slide back to their edge in 100. The tooltip closes at once. */
 @keyframes ifs-fade-out{to{opacity:0}}
 @keyframes ifs-leave-end{to{opacity:0;transform:translateX(calc(var(--motion-distance-16) * var(--motion-end)))}}

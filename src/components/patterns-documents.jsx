@@ -5,7 +5,7 @@ import { IFS } from './registry.js';
 // Patterns › Documents (Patterns file KmmVU2D0kqWr0dC1xXNzWw, page 12:101272, section 12:111195).
 // 1. IFS DS components the kit lacked: map pins (dot, pole, defect, flow) and the bar-chart items.
 // 2. Pattern composites for "Cooper's context" documents: useDocuments (state + rules), DocumentRow, DocumentsPopover,
-//    DocumentsContext (the ContextBar left side + popover + upload), DocumentsDropArea (drag & drop), DocumentsFeedback (error snackbars).
+//    DocumentsContext (the ContextBar left side + popover + upload), DocumentsDropArea (drag & drop), DocumentsFeedback (error toasts).
 
 const cx = (...a) => a.filter(Boolean).join(' ');
 function useCtl(value, defaultValue, onChange) {
@@ -242,7 +242,7 @@ function useDocuments({ documents, defaultDocuments = [], onDocumentsChange, edi
     if (idx < 0) return;
     setDocs(ds => ds.filter(d => d.id !== doc.id));
     onRemove && onRemove(doc);
-    // The one snackbar (rule 14.12): IFS.toast times it, announces it once and replaces any other action snackbar (newest wins).
+    // The one toast (rule 14.12): IFS.toast times it, announces it once and replaces any other action toast (newest wins).
     IFS.toast({ title: 'Document removed', secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up',
       onClick: () => setDocs(ds => { const n = [...ds]; n.splice(Math.min(idx, n.length), 0, doc); return n; }) } });
   }, [onRemove]);
@@ -436,12 +436,12 @@ function DocumentsDropArea({ controller: c, children, className, style, ...rest 
 }
 
 // Pattern: DocumentsFeedback — top-right stack under the page header (place it inside the screen, which must be position:relative).
-// Errors = an error Snackbar (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
+// Errors = an error ToastNotification (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
 // don't auto-dismiss and close on ✕ or on the user's next action.
 // "Several files, some rejected" adds "See details" (a modal listing each rejected file and why).
-// Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one snackbar timing (rule 14.12: at least
-// 10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action snackbar; ✕ dismisses.
-// Props: controller, top (px from the window top; default = the bottom of the page or Explore header, IFS.floatTop()). C3: one place with the snackbar stack.
+// Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one toast timing (rule 14.12: at least
+// 10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action toast; ✕ dismisses.
+// Props: controller, top (px from the window top; default = the bottom of the page or Explore header, IFS.floatTop()). C3: one place with the toast stack.
 function DocumentsFeedback({ controller: c, top }) {
   const ref = React.useRef(null);
   const [details, setDetails] = React.useState(null);
@@ -457,14 +457,14 @@ function DocumentsFeedback({ controller: c, top }) {
     document.addEventListener('pointerdown', next, true); document.addEventListener('keydown', next, true);
     return () => { clearTimeout(t); document.removeEventListener('pointerdown', next, true); document.removeEventListener('keydown', next, true); };
   }, [alerts.map(a => a.id).join()]);
-  // C3: the feedback renders into the one snackbar stack (IFS.snackbarHost), so it never overlaps a toast.
+  // C3: the feedback renders into the one toast stack (IFS.snackbarHost), so it never overlaps a toast.
   const host = IFS.snackbarHost ? IFS.snackbarHost() : null;
   React.useLayoutEffect(() => { if (host && c.feedback.length) IFS.snackbarHost.place(top != null ? top : undefined); }, [c.feedback.length, top]);
   const stack = (
     <div ref={ref} className="ifs-docs-feedback">{/* no live role: errors are role=alert themselves (rule 9.19, nothing read twice) */}
       {c.feedback.map(f => f.kind === 'alert'
-        ? <IFS.Snackbar key={f.id} role="alert" status="error" title={f.title} onClose={() => c.dismiss(f.id)}
-            primaryAction={f.details ? { label: 'See details', onClick: () => { setDetails(f.details); c.dismiss(f.id); } } : undefined}>{f.body}</IFS.Snackbar>
+        ? <IFS.ToastNotification key={f.id} role="alert" status="error" title={f.title} onClose={() => c.dismiss(f.id)}
+            primaryAction={f.details ? { label: 'See details', onClick: () => { setDetails(f.details); c.dismiss(f.id); } } : undefined}>{f.body}</IFS.ToastNotification>
         : null)}
     </div>
   );

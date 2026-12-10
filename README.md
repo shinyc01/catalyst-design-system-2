@@ -217,6 +217,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - **Breaking name change: `PageHeader` now means the broad-page header** (Command home, libraries, lists, Build; it was `PageTop`). **The thin header inside one entity is now `EntityHeader`** (it was `PageHeader`). `PageTop` keeps working as a deprecated alias until 3.0 (warns once). A screen that used the old thin `PageHeader` must switch to `EntityHeader`. The Catalyst prototype vendors 2.0.4, so it is unaffected until it upgrades.
   - **Renamed (old names are aliases until 3.0, each warns once)**
     - `ExploreHeader` → `EntityHeader variant="map"`; `CanvasHeader` → `CanvasColumns`; `BottomSheet` → `ContextBar` (an entity's context documents), and its Explore type → `MapBar`; `SideNavTree` → `SideNav icons size="s"` (rows are the new `Tree`); `StatCardsRow` → `StatCard cards={[...]}`; SideNav `type: 'submenu'` items → rows with `children`; `Crumb type="next"` deprecated.
+    - Snackbar is renamed ToastNotification (owner Dec 10); Snackbar stays an alias until 3.0 (warns once); classes keep ifs-snackbar until the class-prefix sweep.
   - **Added**
     - `Tree` (any depth, folder icons, size s / m, the caret as its own button, groups with or without a page, elbow guide, `role="tree"` mode with arrow keys); `SideNav` draws its rows with it; `hasNew` dot on the collapsed rail.
     - `MapBar`, `CooperFloat` and `AppShell cooper` (the floating orb and prompts on a page with no entity, 4-E2).

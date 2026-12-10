@@ -47,7 +47,7 @@ IFS.setDiverging = (pair, el) => {
   applyDiverging(ownDiverging() || (IFS.DIVERGING.includes(pair) ? pair : orgDiverging), el);
 };
 IFS.getDiverging = (el = document.documentElement) => (el.getAttribute('data-diverging') === 'red-green' ? 'red-green' : 'azure-rose');
-// Base map (G3): which kind of map the screen shows, for map glass on surfaces outside the map container (snackbars over a map).
+// Base map (G3): which kind of map the screen shows, for map glass on surfaces outside the map container (toasts over a map).
 // 'dark' | 'light' | 'imagery' sets data-base-map on <html>; null removes it when the map screen closes.
 IFS.setBaseMap = (kind, el = document.documentElement) => { if (kind) el.setAttribute('data-base-map', kind); else el.removeAttribute('data-base-map'); };
 // A person's own glass choice is applied when the kit loads (rule 4.2: remembered; it wins over the organisation's).

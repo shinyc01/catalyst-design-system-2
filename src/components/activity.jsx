@@ -498,7 +498,7 @@ function CommentEditor({ defaultValue, avatar, onSave, onCancel }) {
 // Unresolved: header ⋯ (Copy link) + ✓ Resolve + ✕. Resolved (Patterns 12:44840): ⋯ (Unresolve, Copy link) + ✕, every author
 // avatar Inactive; text is not dimmed and the composer stays.
 // Your own reply's ⋯ = Edit / Delete (12:46616). Edit → inline editor with Cancel / Send (12:47187). Delete → modal
-// "Delete this comment?" (12:47578) → snackbar "Comment deleted" with Undo (Patterns "Comment deleted").
+// "Delete this comment?" (12:47578) → toast "Comment deleted" with Undo (Patterns "Comment deleted").
 function CommentThread({ number = '#00', comments, defaultComments = [], onCommentsChange, currentUser = { name: 'You' },
   resolved, defaultResolved = false, onResolvedChange, onClose, onMenu, menuItems, onCopyLink, mentionables, onMention, renderMentionMenu,
   cooperSuggestion, composerProps, editingId, className, style, ...rest }) {

@@ -364,14 +364,14 @@ function SelectBase({ multi, options = [], value, defaultValue, onChange, open, 
     if (multi) { const next = isSelected(o) ? values.filter(v => v !== o.value) : [...values, o.value]; setVal(next, o); sayCount(next.length); }
     else { setVal(o.value, o); dd.setOpen(false); }
   };
-  // SC-9: ✕ or Delete clears every value at once; when that removes 2 or more, an Undo snackbar brings them back (rule 14.12)
+  // SC-9: ✕ or Delete clears every value at once; when that removes 2 or more, an Undo toast brings them back (rule 14.12)
   const clear = () => {
     const prev = values;
     setVal(multi ? [] : null);
     if (multi && prev.length >= 2 && IFS.toast) IFS.toast({ title: IFS.format.plural(prev.length, { one: '# value cleared', other: '# values cleared' }),
       secondaryAction: { label: 'Undo', iconLeft: 'arrow-back-up', onClick: () => setVal(prev) } });
   };
-  // Backspace in an empty search removes the last pick only, with the same Undo snackbar (SC-9)
+  // Backspace in an empty search removes the last pick only, with the same Undo toast (SC-9)
   const removeLast = () => {
     const prev = values;
     setVal(values.slice(0, -1)); sayCount(values.length - 1);
@@ -473,7 +473,7 @@ function Select(props) { return <SelectBase {...props} multi={false} />; }
 // searchable (2.0.11, Figma multiple-combobox-organism 3375:17604, SC-14 to SC-17; owner Dec 8): a search input in the field. The tags show
 // until you type; the query replaces them while typing and an empty query brings them back (the picks stay); ✕ clears the query first.
 // The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (rule 14.26); Space or Enter toggles the active option and the list
-// stays open; Backspace in an empty search removes the last pick (Undo snackbar); the result and picked counts are announced.
+// stays open; Backspace in an empty search removes the last pick (Undo toast); the result and picked counts are announced.
 // listTitle defaults to "Suggested", resultsTitle "Results" while typing, emptyTitle, filter(option, query).
 function MultiSelect(props) { return <SelectBase {...props} multi={true} />; }
 

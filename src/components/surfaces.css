@@ -1,4 +1,4 @@
-/* Figma: tooltip-organism (67:6151), alert-organism (1440:5440) = InlineNotification, snackbar-organism (3795:29459),
+/* Figma: tooltip-organism (67:6151), alert-organism (1440:5440) = InlineNotification, snackbar-organism (3795:29459) = ToastNotification,
    modal-organism (4169:208596), overlay-background (338:21403), drawer-organism (4394:21241),
    panel-organism (4305:365421), popover-organism (4394:56471), floating-bar-organism (7405:22521) */
 
@@ -74,10 +74,10 @@
 .ifs-alert--success .ifs-alert__icon{color:var(--color-icon-success)}
 /* Dec 10 (owner): the close's ✕ sits on the padding edge, like the status icon at the start (the button's own inset is pulled back: half of
    control S minus 12, the box the ✕ draws in), so the notification reads as one padding all round.
-   Shared by the inline notification and the snackbar. */
+   Shared by the inline notification and the toast notification. */
 .ifs-alert__close,.ifs-snackbar__close{margin-inline-end:calc((var(--size-control-s) - var(--space-300)) / -2)}
 
-/* ---------- Snackbar ---------- */
+/* ---------- Toast notification (ToastNotification) ---------- */
 .ifs-snackbar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:start;gap:var(--space-100) 0;width:25rem;max-width:100%;padding:var(--space-stack) /* Dec 10 (owner): the inline notification's padding (was --space-inset) */;
   border-radius:var(--radius-floating);background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass (was white 5) */;color:var(--color-text);
   box-shadow:var(--elevation-floating); /* C1 level 2: floating */

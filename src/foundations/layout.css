@@ -17,7 +17,7 @@
 :root{
   --layout-bp-sm:600px;--layout-bp-md:1024px;--layout-bp-lg:1440px;--layout-bp-xl:1920px; /* reserved: JS and docs tokens (CSS can't read tokens in @media) */
   --layout-columns:4;--layout-page-margin:var(--space-400);--layout-page-gap:var(--space-400);
-  --layout-float-inset:var(--layout-page-margin); /* C4: floating panels, the snackbar stack and map slots sit one page margin in, below the header, above the context bar, from the window edge */
+  --layout-float-inset:var(--layout-page-margin); /* C4: floating panels, the toast stack and map slots sit one page margin in, below the header, above the context bar, from the window edge */
   --layout-max-content-width:100rem; /* 1600: the page content cap (rule 3.15; moved here from tokens.css, audit run 2 T2-20) */
   --layout-max-content-width-wide:140rem; /* 2240: the cap of .ifs-page--wide (rule 3.15, 2.0.7) */
   /* Regions: min / default / max. Push the content at md and up; overlay below md. */
@@ -102,7 +102,7 @@
                         (.has-top-x + --slot-top-x); when it can't fit between the panels (.has-top-start) it starts at the start panel's edge
                         and the start panel moves down below it (Nov 19)
      .ifs-slot-bottom   horizon bar (.ifs-slot-fill: up to --layout-region-map-bar): same rule as the top bar, shrinks to the space between panels
-                        when it's wider; snackbars stack above it
+                        when it's wider; toasts stack above it
      .ifs-slot-popover  the Layers popover, beside the bottom tool bar (--layout-popover-width)
      .ifs-slot-fab      Cooper button, end-bottom corner
      .ifs-slot-exit     "Exit map preview" (arriving from Build), start-top corner above everything: add .has-exit
@@ -212,10 +212,10 @@
 }
 
 /* Materials (G3, Nov 25; rule 4.2). Map glass: a map container declares its base map (data-base-map="dark|light|imagery" on the element that holds the
-   map and its slots; CanvasBackground baseMap sets it on the canvas itself; IFS.setBaseMap on <html> for the snackbar stack only). The UI follows the light / dark setting, never the base map: on a map
+   map and its slots; CanvasBackground baseMap sets it on the canvas itself; IFS.setBaseMap on <html> for the toast stack only). The UI follows the light / dark setting, never the base map: on a map
    that matches the theme, map glass is --color-surface-map-glass (black 40); on one that doesn't (light street map or imagery in Dark), it is
    --color-surface-overlay (black 85). In Light (theme-light.css, rule 1.5) both are white 85. Map glass = floating bar, map tools (the map cluster and ToolGroup),
-   the Cooper panel, the Explore panel (Drawer; 3-C3, owner Dec 8), map popovers and the snackbar over a map. */
+   the Cooper panel, the Explore panel (Drawer; 3-C3, owner Dec 8), map popovers and the toast notification over a map. */
 /* --map-glass is a local custom property (like --fill or --pin), not a token. Safe default (user decision, Nov 25): a map that does not
    declare what it is ("undeclared") gets the mismatched glass, black 85; only a map that declares it matches the theme gets black 40. */
 [data-base-map]{--map-glass:var(--color-surface-overlay)}
@@ -223,7 +223,7 @@
 /* A map container (.ifs-slots) that declares nothing, itself or on a container around it, is undeclared too: black 85 (rule 4.2; audit Nov 30) */
 .ifs-slots:not([data-base-map]):not(:not(html)[data-base-map] *){--map-glass:var(--color-surface-overlay)}
 :is(:not(html)[data-base-map],.ifs-slots) :is(.ifs-floating-bar,.ifs-map-cluster,.ifs-chat-panel:not(.ifs-cooper-dock > .ifs-chat-panel),.ifs-drawer,.ifs-popover,.ifs-snackbar){background-color:var(--map-glass)} /* .ifs-drawer: 3-C2 + 3-C3 (owner Dec 8, keeps G3) */
-/* On <html> (IFS.setBaseMap) it reaches only the snackbar stack, which lives outside the map container; other popovers and menus on the
+/* On <html> (IFS.setBaseMap) it reaches only the toast stack, which lives outside the map container; other popovers and menus on the
    page keep their own glass. */
 html[data-base-map] .ifs-snackbar-stack .ifs-snackbar{background-color:var(--map-glass)}
 @media (forced-colors: active){[data-base-map]{--map-glass:Canvas}} /* glass turns solid in forced colours (rule 9.13) */

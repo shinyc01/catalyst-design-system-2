@@ -101,7 +101,7 @@ function motionMs(token, fallback = 0) {
 }
 
 // M3 exits (Nov 23): keeps a closing surface mounted for its exit time, with `leaving` true so it can take the
-// .is-leaving class (foundations/motion.css), then unmounts. ms: 50 small surfaces (menu, popover, snackbar), 100 large ones
+// .is-leaving class (foundations/motion.css), then unmounts. ms: 50 small surfaces (menu, popover, toast notification), 100 large ones
 // (modal, drawer). Reduced motion keeps the time, and motion.css makes the exit a fade.
 // ms: a number, or a motion token name ('--motion-duration-100').
 function useExit(open, ms) {

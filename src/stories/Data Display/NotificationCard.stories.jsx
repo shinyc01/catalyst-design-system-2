@@ -9,7 +9,7 @@ export default {
   component: IFS["NotificationCard"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** notification-card (9943:5373)\n\n\nUse: Notification tray card. Type = what happened; Read = the unread dot and a hidden \"Unread\" (the same text colours in both; CD-U2); a card turns Read once it is opened (the screen sets `unread={false}`; CD-A1, Dec 10); show-critical adds the error status. The same layout as the snackbar with an avatar (A17, owner Dec 9): title Label/M/medium (was Label/L/medium), avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.\n\nNotes: Sits loose on the page, outside any documented frame." } },
+    docs: { description: { component: "**Figma:** notification-card (9943:5373)\n\n\nUse: Notification tray card. Type = what happened; Read = the unread dot and a hidden \"Unread\" (the same text colours in both; CD-U2); a card turns Read once it is opened (the screen sets `unread={false}`; CD-A1, Dec 10); show-critical adds the error status. The same layout as the toast notification with an avatar (A17, owner Dec 9): title Label/M/medium (was Label/L/medium), avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.\n\nNotes: Sits loose on the page, outside any documented frame." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=9943-5373"},
     
   },

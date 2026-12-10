@@ -539,7 +539,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
 }
 
 // Figma: notification-card (9943:5373)
-// The tray card (A17, owner Dec 9): the snackbar notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
+// The tray card (A17, owner Dec 9): the toast notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
 // Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).
 // Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label "Critical").
 // actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once

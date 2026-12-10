@@ -14,14 +14,14 @@ IFS.setTheme('dark' | 'light', el?)                          // data-theme (Ligh
 IFS.setDirection('ltr' | 'rtl', el?) · IFS.getDirection()    // dir; follows the product language — rule 11.4
 IFS.setOrgGlass('full' | 'lite', el?)                       // the organisation's default; applies while the person has no choice of their own — rule 4.2
 IFS.setGlass('full' | 'lite' | null, el?) · IFS.getGlass()   // the person's choice, wins; null = back to the organisation's. data-glass="lite": every glass blur → 10; remembered — rule 4.2
-IFS.setBaseMap('dark' | 'light' | 'imagery' | null, el?)     // data-base-map on <html>: map glass for the snackbar stack; an undeclared map gets black 85 — rule 4.2
+IFS.setBaseMap('dark' | 'light' | 'imagery' | null, el?)     // data-base-map on <html>: map glass for the toast stack; an undeclared map gets black 85 — rule 4.2
 IFS.setShortcuts('on' | 'off') · IFS.getShortcuts()          // single-key shortcuts; remembered — rule 9.18
 IFS.shortcutAllowed(event) → boolean                         // the check every single-key shortcut makes (not in a text field, setting on)
 IFS.focusGlobalSearch() → boolean                         // what "/" does: focus (or click) the page's global search — rule 9.18
 IFS.cooperHotkey · IFS.isCooperShortcut(event)              // 'Ctrl+.' or '⌘.' by platform, and the check for it — rule 9.18
 IFS.announce(text, { assertive })                            // the two live regions — rule 9.19
 IFS.toast({ title, description, primaryAction, secondaryAction, duration, announce }) → id · toast.dismiss(id) · toast.command()  // rule 14.12
-IFS.useSnackbarTiming({ action, duration, onClose }) → hold handlers  // a pattern's own snackbar, same timing
+IFS.useToastTiming({ action, duration, onClose }) → hold handlers  // a pattern's own toast, same timing (useSnackbarTiming: old name)
 ```
 
 ## format
@@ -102,7 +102,7 @@ A size prop given as a number is px at the default 16px text size; it comes out 
 ### useExit
 **Tier:** Component
 M3 exits (Nov 23): keeps a closing surface mounted for its exit time, with `leaving` true so it can take the
-.is-leaving class (foundations/motion.css), then unmounts. ms: 50 small surfaces (menu, popover, snackbar), 100 large ones
+.is-leaving class (foundations/motion.css), then unmounts. ms: 50 small surfaces (menu, popover, toast notification), 100 large ones
 (modal, drawer). Reduced motion keeps the time, and motion.css makes the exit a fade.
 ms: a number, or a motion token name ('--motion-duration-100').
 `function useExit(open, ms)`
@@ -228,7 +228,7 @@ composerProps (passed to CommentComposer), editingId (gallery: opens the editor 
 Unresolved: header ⋯ (Copy link) + ✓ Resolve + ✕. Resolved (Patterns 12:44840): ⋯ (Unresolve, Copy link) + ✕, every author
 avatar Inactive; text is not dimmed and the composer stays.
 Your own reply's ⋯ = Edit / Delete (12:46616). Edit → inline editor with Cancel / Send (12:47187). Delete → modal
-"Delete this comment?" (12:47578) → snackbar "Comment deleted" with Undo (Patterns "Comment deleted").
+"Delete this comment?" (12:47578) → toast "Comment deleted" with Undo (Patterns "Comment deleted").
 `function CommentThread({ number = '#00', comments, defaultComments = [], onCommentsChange, currentUser = { name: 'You' }, resolved, defaultResolved = false, onResolvedChange, onClose, onMenu, menuItems, onCopyLink, mentionables, onMention, renderMentionMenu, cooperSuggestion, composerProps, editingId, className, style, ...rest })`
 
 ### UserCard
@@ -1070,7 +1070,7 @@ The filter button's name (audit round 4 H3): plain text only, never "[object Obj
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: notification-card (9943:5373)
-The tray card (A17, owner Dec 9): the snackbar notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
+The tray card (A17, owner Dec 9): the toast notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
 Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).
 Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label "Critical").
 actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once
@@ -2391,12 +2391,12 @@ Props: controller, children, className, style.
 ### DocumentsFeedback
 **Tier:** Pattern helper
 Pattern: DocumentsFeedback — top-right stack under the page header (place it inside the screen, which must be position:relative).
-Errors = an error Snackbar (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
+Errors = an error ToastNotification (A17, Dec 9: status="error", the icon before the title; was an error Alert floating in the stack); they keep role=alert,
 don't auto-dismiss and close on ✕ or on the user's next action.
 "Several files, some rejected" adds "See details" (a modal listing each rejected file and why).
-Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one snackbar timing (rule 14.12: at least
-10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action snackbar; ✕ dismisses.
-Props: controller, top (px from the window top; default = the bottom of the page or Explore header, IFS.floatTop()). C3: one place with the snackbar stack.
+Removal = snackbar-organism "Document removed" + Undo through IFS.toast: the one toast timing (rule 14.12: at least
+10 s, then until the next command; hover / focus hold it), announced once, and it replaces any other action toast; ✕ dismisses.
+Props: controller, top (px from the window top; default = the bottom of the page or Explore header, IFS.floatTop()). C3: one place with the toast stack.
 `function DocumentsFeedback({ controller: c, top })`
 
 ## patterns-evidence
@@ -2882,7 +2882,7 @@ Selected on top (2.0.11, SC-16, owner Dec 8): the list opens with the picks firs
 searchable (2.0.11, Figma multiple-combobox-organism 3375:17604, SC-14 to SC-17; owner Dec 8): a search input in the field. The tags show
 until you type; the query replaces them while typing and an empty query brings them back (the picks stay); ✕ clears the query first.
 The list opens on click or tap, typing, ↓ or Alt+↓, never on Tab (rule 14.26); Space or Enter toggles the active option and the list
-stays open; Backspace in an empty search removes the last pick (Undo snackbar); the result and picked counts are announced.
+stays open; Backspace in an empty search removes the last pick (Undo toast); the result and picked counts are announced.
 listTitle defaults to "Suggested", resultsTitle "Results" while typing, emptyTitle, filter(option, query).
 `function MultiSelect(props) { return <SelectBase {...props} multi={true} />; }`
 
@@ -3154,20 +3154,25 @@ looked too small). The classes stay .ifs-alert*.
 Alert: the old name of InlineNotification (owner Dec 9, A17), deprecated until 3.0 (warns once): use InlineNotification.
 `function Alert(props)`
 
-### Snackbar
+### ToastNotification
 **Tier:** Component
 **In handovers:** placed 59× (Build, Value, Command, Explore) · usual: Property 1=primary (69%)
-Figma: snackbar-organism (3795:29459)
-The snackbar notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
+Figma: snackbar-organism (3795:29459); renamed ToastNotification (owner Dec 10). IFS.Snackbar is a deprecated alias until 3.0.
+The toast notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
 such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
 Props: title (Label/M/medium; no place or time), avatar = Avatar props (someone else's event; size m, 32),
 status warning|error (the status icon, 16, before the text; default none, no bar or glow: option A, muted),
 secondaryAction / primaryAction = { label, onClick } (both Secondary S since Dec 10: a notification never adds a Primary, rule 14.2;
 add iconLeft, e.g. Undo → 'arrow-back-up'),
 onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = one body line, only when it helps (owner Dec 10: e.g. why an upload was refused; was title only); it starts under the title.
-Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the
+Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The ToastNotification has no live role of its own (G5): the
 message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
-`function Snackbar({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })`
+`function ToastNotification({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })`
+
+### Snackbar
+**Tier:** Component
+Snackbar: the old name of ToastNotification (owner Dec 10), deprecated until 3.0 (warns once): use ToastNotification.
+`function Snackbar(props)`
 
 ### toast
 **Tier:** Component
@@ -3176,17 +3181,27 @@ toast({ title, description, primaryAction, secondaryAction, duration, announce }
 made outside the DOM events the kit listens to (e.g. a client-side route change). The message is announced politely (IFS.announce).
 `function surfToast(opts)`
 
+### useToast
+**Tier:** Component
+Hook form: const show = useToast(); show({ title: 'Saved' })
+`function useToast() { return surfToast; }`
+
+### useToastTiming
+**Tier:** Component
+The one toast timing (rule 14.12), for IFS.toast and any pattern that shows its own ToastNotification (Documents feedback):
+useToastTiming({ action, duration, onClose }) → handlers to spread on the toast's wrapper (hover / focus hold it).
+restart (FB-12): a changing value starts the timer again from the full time (IFS.toast with the same title and text as one showing).
+`function useToastTiming({ action, duration, onClose, order, restart })`
+
 ### useSnackbar
 **Tier:** Component
-Hook form: const show = useSnackbar(); show({ title: 'Saved' })
-`function useSnackbar() { return surfToast; }`
+useSnackbar: the old name of useToast, kept as an alias.
+`function useSnackbar() { return useToast(); }`
 
 ### useSnackbarTiming
 **Tier:** Component
-The one snackbar timing (rule 14.12), for IFS.toast and any pattern that shows its own Snackbar (Documents feedback):
-useSnackbarTiming({ action, duration, onClose }) → handlers to spread on the snackbar's wrapper (hover / focus hold it).
-restart (FB-12): a changing value starts the timer again from the full time (IFS.toast with the same title and text as one showing).
-`function useSnackbarTiming({ action, duration, onClose, order, restart })`
+useSnackbarTiming: the old name of useToastTiming, kept as an alias.
+`function useSnackbarTiming(opts) { return useToastTiming(opts); }`
 
 ### Overlay
 **Tier:** Component

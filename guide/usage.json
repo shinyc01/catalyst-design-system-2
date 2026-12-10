@@ -2849,7 +2849,7 @@
    ],
    "inside": []
   },
-  "Snackbar": {
+  "ToastNotification": {
    "usual": [],
    "figma": [
     "snackbar-organism",
