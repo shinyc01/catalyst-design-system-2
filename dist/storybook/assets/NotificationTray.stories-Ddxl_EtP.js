@@ -1,4 +1,0 @@
-import{I as i}from"./patterns-nav-bar-K5T3qIne.js";import{I as n}from"./theme-light-C7Pg1eGN.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const s=i.find(e=>e.name==="NotificationTray"),N={title:"Pattern helpers/Nav bar/NotificationTray",component:n.NotificationTray,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** notifications-drawer (Notifications handover 2:111967)"}}}},r={name:"All variants & states",render:()=>s.render()};var t,a,o;r.parameters={...r.parameters,docs:{...(t=r.parameters)==null?void 0:t.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(o=(a=r.parameters)==null?void 0:a.docs)==null?void 0:o.source}}};const u=["AllVariants"];export{r as AllVariants,u as __namedExportsOrder,N as default};

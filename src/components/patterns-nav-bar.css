@@ -119,10 +119,10 @@
    Dark the level 2 glass, Light the page colour at 85%), the drawer's blur behind it; the popover layer (rules.md layer table). */
 .ifs-notification-tray{background:var(--color-surface-notification-tray)}
 /* Position (owner Dec 10; Figma 2:111967: 12 below the 48 nav bar, 12 from the end and the bottom, over the bottom bar): the tray opens under
-   the nav bar, so the bell that opened it stays visible, and runs to the window's bottom; 12 (--space-300) on each side, as Figma (owner Dec 10; other
-   floating surfaces use the page margin). Not --float-top / --float-bottom: those sit under the page header and above the context bar. */
+   the nav bar, so the bell that opened it stays visible, and runs to the window's bottom; the floating inset on each side, as every
+   floating surface. Not --float-top / --float-bottom: those sit under the page header and above the context bar. */
 .ifs-notification-tray.ifs-drawer--floating{z-index:var(--z-index-popover);
-  top:calc(var(--layout-global-header-height) + var(--space-300));bottom:var(--space-300);inset-inline-end:var(--space-300)} /* owner Dec 10: 12 from the nav bar, the end edge and the window bottom, as Figma */
+  top:calc(var(--layout-global-header-height) + var(--layout-float-inset));bottom:var(--layout-float-inset)}
 .ifs-notification-tray .ifs-drawer__content{gap:var(--space-stack)}
 /* The category tabs (owner Dec 10): one line that scrolls sideways when the tabs don't fit, as the quick-filter ChipRow (.ifs-chip-row--scroll:
    no scrollbar, the fade on the side that has more); never wrapped or squeezed. When they fit, they share the width. */
