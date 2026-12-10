@@ -119,12 +119,12 @@
    Dark the level 2 glass, Light the page colour at 85%), the drawer's blur behind it; the popover layer (rules.md layer table). */
 .ifs-notification-tray{background:var(--color-surface-notification-tray)}
 .ifs-notification-tray.ifs-drawer{width:var(--layout-region-panel-m);max-width:100%} /* owner Dec 10: the medium panel step, 440 */
-/* Position (owner Dec 10): a panel, not a popover (tried and dropped the same day): it slides in from the end like every floating drawer,
-   under the nav bar so the bell that opened it stays visible, one floating inset (the page margin) from the nav bar, the end edge and the
-   window bottom. Not --float-top / --float-bottom: those sit under the page header and above the context bar. Outside click or Esc closes
-   it, as every over panel (rule 9.6); the bell toggles it. */
-.ifs-notification-tray.ifs-drawer--floating{z-index:var(--z-index-popover);
-  top:calc(var(--layout-global-header-height) + var(--layout-float-inset));bottom:var(--layout-float-inset)}
+/* Position (owner Dec 10: docked; floating at the page margin or 16 in was tried and looked unanchored): the tray is docked to the nav bar
+   and the window's end edge: flush under the nav bar (the bell that opened it stays visible), full height to the window bottom, no radius,
+   its edge line on the start side only, the level 2 shadow. It slides in from the end edge. Outside click or Esc closes it, as every over
+   panel (rule 9.6); the bell toggles it. */
+.ifs-notification-tray.ifs-drawer--floating{z-index:var(--z-index-popover);top:var(--layout-global-header-height);bottom:0;inset-inline-end:0;
+  border-radius:0;border-inline-start:var(--border-width-default) solid var(--color-border-floating);box-shadow:var(--elevation-floating-shadow)}
 .ifs-notification-tray .ifs-drawer__content{gap:var(--space-stack)}
 /* The category tabs (owner Dec 10): one line that scrolls sideways when the tabs don't fit, as the quick-filter ChipRow (.ifs-chip-row--scroll:
    no scrollbar, the fade on the side that has more); never wrapped or squeezed. When they fit, they share the width. */

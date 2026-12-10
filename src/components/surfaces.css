@@ -132,7 +132,7 @@
 .ifs-drawer__tabs{flex:none;padding:var(--space-250) var(--space-inset) 0 /* a tab row: the tabs sit on the divider below */;box-shadow:inset 0 var(--border-width-default) 0 var(--color-border-soft)}
 .ifs-drawer__sub{display:flex;flex-direction:column;gap:var(--space-stack);flex:none;padding:var(--space-inset);box-shadow:inset 0 var(--border-width-default) 0 var(--color-border-soft)}
 .ifs-drawer__subtitle{font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking);color:var(--color-text);margin:0} /* Heading/H4 */
-.ifs-drawer__content{display:flex;flex-direction:column;gap:var(--space-stack);flex:1 1 auto;min-height:0;overflow:auto;padding:var(--space-inset) /* inset on all sides, like every container */;box-shadow:inset 0 var(--border-width-default) 0 var(--color-border-soft)}
+.ifs-drawer__content{display:flex;flex-direction:column;gap:var(--space-stack);flex:1 1 auto;min-height:0;overflow:auto;padding:var(--space-inset) /* inset on all sides, like every container */;border-block-start:var(--border-width-default) solid var(--color-border-soft)} /* owner Dec 10: a border, not an inset shadow, so cards scrolling under it never cover the line */
 .ifs-drawer--collapsed .ifs-drawer__tabs,.ifs-drawer--collapsed .ifs-drawer__sub,.ifs-drawer--collapsed .ifs-drawer__content{display:none}
 .ifs-drawer--collapsed{height:auto!important}
 .ifs-drawer--large{width:var(--layout-region-panel-l)} /* SF-U1 (owner Dec 9): the large panel width, 600; still no wider than half the content area (max-width) */
