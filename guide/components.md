@@ -493,8 +493,8 @@ With `onClick` (2.0.7, final audit M4) the open action is one button stretched o
 ### stat-capital-flow-card · `StatCard compare`
 Use: Capital-flow metric.
 
-### collaborator · `CollaboratorRow`
-Use: A collaborator row with invite status. A specific component (Figma lists it under Specific; CD-19, Dec 10), not a legacy card.
+### collaborator · `Collaborator`
+Use: A collaborator row with invite status (the collaboration panel's own row is `CollaboratorRow`, a pattern part). A specific component (Figma lists it under Specific; CD-19, Dec 10), not a legacy card.
 The row is a group named by the person, not a tab stop; its role select and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus (CD-13).
 Not clickable (owner Dec 10, CD-U3): the row has no Pressed state; Figma's Pressed variant is dropped (Figma clean-up list).
 

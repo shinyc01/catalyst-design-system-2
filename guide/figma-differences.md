@@ -209,7 +209,7 @@ Hidden or leftover layers and variants the kit doesn't build. They are not parts
 | Node card, User type (`NodeCard`) | hidden second badge, error icon and capex-card layers | CD-U1, owner Dec 10: leftovers, not built |
 | Source card (`SourceCard`) | hidden "Label" layer | CD-U4, owner Dec 10: never shown and not a variant, not built |
 | table-sort-atom (`Table`) | the Disabled variant | DD-U5, owner Dec 10: not built |
-| collaborator (`CollaboratorRow`) | the Pressed variant | CD-U3, owner Dec 10: the row is not clickable, no Pressed state; not built |
+| collaborator (`Collaborator`) | the Pressed variant | CD-U3, owner Dec 10: the row is not clickable, no Pressed state; not built |
 
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 

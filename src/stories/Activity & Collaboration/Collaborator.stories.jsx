@@ -9,7 +9,7 @@ export default {
   component: IFS["Collaborator"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** collaborator (1440:6097) (legacy)\n\n\nUse: A collaborator row with invite status. A specific component (Figma lists it under Specific; CD-19, Dec 10), not a legacy card.\n\nThe row is a group named by the person, not a tab stop; its role select and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus (CD-13).\n\nNot clickable (owner Dec 10, CD-U3): the row has no Pressed state; Figma's Pressed variant is dropped (Figma clean-up list)." } },
+    docs: { description: { component: "**Figma:** collaborator (1440:6097) (legacy)\n\n\nUse: A collaborator row with invite status (the collaboration panel's own row is `CollaboratorRow`, a pattern part). A specific component (Figma lists it under Specific; CD-19, Dec 10), not a legacy card.\n\nThe row is a group named by the person, not a tab stop; its role select and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus (CD-13).\n\nNot clickable (owner Dec 10, CD-U3): the row has no Pressed state; Figma's Pressed variant is dropped (Figma clean-up list)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=1440-6097"},
     
   },
