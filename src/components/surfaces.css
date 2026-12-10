@@ -73,17 +73,20 @@
 .ifs-alert--success .ifs-alert__icon{color:var(--color-icon-success)}
 
 /* ---------- Snackbar ---------- */
-.ifs-snackbar{display:flex;align-items:center;gap:var(--space-stack);width:25rem;max-width:100%;padding:var(--space-inset);
+.ifs-snackbar{display:flex;align-items:flex-start;gap:var(--space-stack);width:25rem;max-width:100%;padding:var(--space-inset);
   border-radius:var(--radius-floating);background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass (was white 5) */;color:var(--color-text);
   box-shadow:var(--elevation-floating); /* C1 level 2: floating */
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
-.ifs-snackbar__text{display:flex;flex-direction:column;gap:var(--space-100);flex:none;max-width:60%}
-.ifs-snackbar__lead{display:flex;flex:none} /* A17: someone else's event, Avatar M (32) */
+/* Dec 10 (owner): the text takes all the room the actions leave (was capped at 60 %, so short lines wrapped); the title and the body start at
+   the same place (the status icon sits before the text, not inside the title); the avatar, the status icon and the actions centre on the
+   title's first line (a box one title line high: 1lh in Label/M, so it follows density) */
+.ifs-snackbar__body{display:flex;align-items:flex-start;gap:var(--space-100);flex:1 1 auto;min-width:0}
+.ifs-snackbar__text{display:flex;flex-direction:column;gap:var(--space-100);flex:1 1 auto;min-width:0}
+.ifs-snackbar__lead,.ifs-snackbar__status{display:flex;align-items:center;flex:none;font:var(--font-label-m-medium);height:1lh} /* lead: A17, someone else's event, Avatar M (32) */
 .ifs-snackbar__title{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text)} /* Label/M/medium */
-/* A17 warning / error (option A, muted): the status icon before the title only, no bar or glow */
-.ifs-snackbar--warning .ifs-snackbar__title,.ifs-snackbar--error .ifs-snackbar__title{display:flex;align-items:center;gap:var(--space-100)}
+/* A17 warning / error (option A, muted): the status icon before the text only, no bar or glow */
 .ifs-snackbar__desc{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)} /* Body/M/regular */
-.ifs-snackbar__actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-200);flex:1 1 auto;min-width:0}
+.ifs-snackbar__actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-200);flex:none;font:var(--font-label-m-medium);height:1lh}
 /* C3: top-end, below the page or Explore header (--float-top, measured), one page margin from the window edge; newest on top */
 .ifs-snackbar-stack{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-toast);display:flex;flex-direction:column;gap:var(--space-200)}
 .ifs-snackbar-stack > *{animation:ifs-arrive var(--motion-duration-100) var(--motion-ease-enter)} /* M3: arrivals slide 16 from the end side */

@@ -3321,7 +3321,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### Snackbar
 ```jsx
   IFS_GALLERY.push({ name: 'Snackbar', figma: 'snackbar-organism (3795:29459)', render: () => <>
-    <Row label="your own action (title only)"><Snackbar title="Optimization completed" primaryAction={{ label: 'View results' }} /></Row>
+    <Row label="your own action (title)"><Snackbar title="Optimization completed" primaryAction={{ label: 'View results' }} /></Row>
     <Row label="action iconLeft"><Snackbar title="3 investments deferred" secondaryAction={{ label: 'Undo', iconLeft: 'arrow-back-up' }} /></Row>
     <Row label="someone else’s event (avatar)"><Snackbar avatar={{ initials: 'MC', name: 'Mia Chen' }} title="Mia Chen approved Substation 12 rebuild" /></Row>
     <Row label="status warning"><Snackbar status="warning" title="Item can’t be added here" /></Row>

@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.12, generated 2026-12-09. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.12, generated 2026-12-10. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -3157,12 +3157,12 @@ Alert: the old name of InlineNotification (owner Dec 9, A17), deprecated until 3
 **Tier:** Component
 **In handovers:** placed 59× (Build, Value, Command, Explore) · usual: Property 1=primary (69%)
 Figma: snackbar-organism (3795:29459)
-The snackbar notification (A17, owner Dec 9): the result of your own action (title only, e.g. "Optimization completed", an optional action
+The snackbar notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
 such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
-Props: title (Label/M/medium; the title only: no details, place or time), avatar = Avatar props (someone else's event; size m, 32),
+Props: title (Label/M/medium; no place or time), avatar = Avatar props (someone else's event; size m, 32),
 status warning|error (the status icon before the title; default none, no bar or glow: option A, muted),
 secondaryAction / primaryAction = { label, onClick } (Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'),
-onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = a description line: still supported, but the snackbar shows the title only.
+onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = one body line, only when it helps (owner Dec 10: e.g. why an upload was refused; was title only); it starts under the title.
 Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the
 message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
 `function Snackbar({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest })`

@@ -289,12 +289,12 @@ function Alert(props) {
 }
 
 // Figma: snackbar-organism (3795:29459)
-// The snackbar notification (A17, owner Dec 9): the result of your own action (title only, e.g. "Optimization completed", an optional action
+// The snackbar notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
 // such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
-// Props: title (Label/M/medium; the title only: no details, place or time), avatar = Avatar props (someone else's event; size m, 32),
+// Props: title (Label/M/medium; no place or time), avatar = Avatar props (someone else's event; size m, 32),
 // status warning|error (the status icon before the title; default none, no bar or glow: option A, muted),
 // secondaryAction / primaryAction = { label, onClick } (Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'),
-// onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = a description line: still supported, but the snackbar shows the title only.
+// onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = one body line, only when it helps (owner Dec 10: e.g. why an upload was refused; was title only); it starts under the title.
 // Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the
 // message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
 function Snackbar({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest }) {
@@ -304,9 +304,12 @@ function Snackbar({ title, children, avatar, status: s, secondaryAction, primary
   return (
     <div className={IFS.cx('ifs-snackbar', icon && `ifs-snackbar--${status}`, className)} {...rest}>
       {avatar && <span className="ifs-snackbar__lead"><IFS.Avatar size="m" {...avatar} /></span>}
-      <div className="ifs-snackbar__text">
-        {title != null && <div className="ifs-snackbar__title">{icon && <IFS.Icon name={icon} size={16} className="ifs-snackbar__icon" />}{title}</div>}
-        {children != null && <div className="ifs-snackbar__desc">{children}</div>}
+      <div className="ifs-snackbar__body">
+        {icon && <span className="ifs-snackbar__status"><IFS.Icon name={icon} size={16} className="ifs-snackbar__icon" /></span>}
+        <div className="ifs-snackbar__text">
+          {title != null && <div className="ifs-snackbar__title">{title}</div>}
+          {children != null && <div className="ifs-snackbar__desc">{children}</div>}
+        </div>
       </div>
       {hasActions && <div className="ifs-snackbar__actions">
         {secondaryAction && <IFS.Button type="secondary" size="s" iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
