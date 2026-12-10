@@ -13,11 +13,12 @@ Decided Nov 25, 2026 (G7). One page: what each kind of release may change, how l
 | 2.0.10 | Dec 8 | Three Nov 30 decisions 2.0.9 missed: `StageProgress` (was `Stepper`; no highlight fill, Spacious 38, header labels fit), the open look on popover and panel triggers, the Cooper history button open without its line (full list: README › 2.0.10) |
 | 2.0.11 | Dec 8 | The Figma interaction specs for the fields, choices and pickers: tooltips in place of native titles, announcements, Undo after clearing, typeable dates, the month and year views, instant filters, suggestion chips, Switch loading, form helpers, `FilterPanel` and `TimePicker` (full list: README › 2.0.11) |
 | 2.0.12 | Dec 9 | Launch prep: `PageHeader` now means the broad-page header (was `PageTop`) and the thin header is `EntityHeader`; Tree and SideNav on it, ContextBar / MapBar, the focus ring, Search everywhere, links, Tabs More, breadcrumb fold, containers (full list: README › 2.0.12) |
+| 2.0.13 | Dec 10 | The Dec 10 decisions: Light lines one step darker and Light cards white 40, Dark lines one step lighter, the segmented control's selected fill, the 440 medium panel step; the docked notification tray; group 6 (RegionState, InlineLoading, Skeleton, Indicator, Status, ToastNotification, badge, counter, progress); AvatarGroup, DataTable row selection, the smooth LineChart curve, beta BoxPlotChart and TreemapChart; "Ask Cooper" and the Home stage (full list: README › 2.0.13) |
 | 2.1.0 | Dec 4 | Phase 1 done; the first release judged by this policy (SemVer from here; KP2, decided Nov 30) |
 
 ## Semantic versioning, from 2.1.0
 
-Releases before 2.1.0 (2.0.0–2.0.6, 2.0.7, 2.0.8, 2.0.9, 2.0.10, 2.0.11 and 2.0.12) are foundation-building and are not judged by this policy: they changed values and removed things in patch numbers.
+Releases before 2.1.0 (2.0.0–2.0.6, 2.0.7, 2.0.8, 2.0.9, 2.0.10, 2.0.11, 2.0.12 and 2.0.13) are foundation-building and are not judged by this policy: they changed values and removed things in patch numbers.
 
 | Kind | Example | May change |
 |---|---|---|

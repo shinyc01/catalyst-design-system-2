@@ -7,14 +7,14 @@
 <title>HomeRowCard – Components – Catalyst Design System</title>
 <meta name="description" content="HomeRowCard: A ranked row on the Command home page: a decision or work item with its metrics.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="home-row-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">5 · Containers and overlays</a></div>
     <h1>HomeRowCard</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.HomeRowCard</code></span><span>Figma: home-row-card-organism (key c497ce96…</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.HomeRowCard</code></span><span>Figma: home-row-card-organism (key c497ce96…</span></div>
     <p class="d-lead">A ranked row on the Command home page: a decision or work item with its metrics.</p>
     <div id="review-slot" data-component="HomeRowCard"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="patterns-nav-bar.jsx" data-index="2" data-name="HomeRowCard"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-cp-gallery-play data-gallery="patterns-nav-bar.jsx" data-index="3" data-name="HomeRowCard"><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/more-components-nav-bar-homerowcard--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -47,18 +47,54 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Ready-made Home and Review screen sections.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><a href="home-row-card.html">HomeRowCard</a> hover tools (Figma Hover variant): on hover and on keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with <code>onMove</code>) and a ⋯ <a href="menu.html">Menu</a> (ghost IconButton S, &quot;More actions&quot;) before the open button (<code>menu</code> = Menu items, Move up / Move down come first with <code>onMove</code>). Both sit beside the stretched open button; hidden with opacity, so Tab reaches them.</li><li><a href="home-row-card.html">HomeRowCard</a> reorder (WCAG 2.1.1 / 2.5.7, the move model of <a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>): <code>onMove(from, to)</code> with 0-based positions; the queue owns the order and re-renders (key rows by id). Drag the handle (a <a href="drop-indicator.html">DropIndicator</a> marks the gap); or on the focused handle Space picks the row up, ↑ / ↓ move it one place (<code>onMove</code> at every step), Space drops it and Esc puts it back; or Move up / Move down in ⋯. Every step is announced (&quot;… moved to position 2 of 4&quot;). <code>index</code> / <code>count</code> give the position; without them the card counts its sibling cards.</li><li><a href="investment-value-impact.html">InvestmentValueImpact</a> below 320 px of card width shows its distribution as horizontal bars (<a href="bar-chart.html">BarChart</a>), label and value always showing, in the loss / no change / gain colours; at 320 and wider, the seven columns.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>HomeRowCard</h3></div>
-      <div class="d-stage" data-sample data-gallery="patterns-nav-bar.jsx" data-index="2" data-name="HomeRowCard" role="region" aria-label="HomeRowCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of HomeRowCard the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="patterns-nav-bar.jsx" data-index="3" data-name="HomeRowCard" role="region" aria-label="HomeRowCard variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
-  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
 
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="patterns-nav-bar.jsx" data-index="3" data-name="HomeRowCard" role="region" aria-label="HomeRowCard sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: HomeRowCard has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="patterns-nav-bar.jsx" data-index="3" data-name="HomeRowCard" role="region" aria-label="HomeRowCard states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for HomeRowCard yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for HomeRowCard yet. The Overview says when to use it.</p>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
 <div class="cp-related"><div><h3>Components</h3><ul><li><a href="menu.html">Menu</a></li><li><a href="drop-indicator.html">DropIndicator</a></li><li><a href="investment-value-impact.html">InvestmentValueImpact</a></li><li><a href="bar-chart.html">BarChart</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
@@ -94,8 +130,9 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>secondary</code></td><td>primary|secondary</td></tr><tr><td><code>rank</code></td><td><span class="d-softer">—</span></td><td>(counter-atom S), title</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>(label → badge-atom White S), description, metrics [{ value, label }] (show-metric, Figma shows two: CPV and V/C)</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>, metrics [{ value, label }] (show-metric, Figma shows two: CPV and V/C)</td></tr><tr><td><code>metrics</code></td><td><code>[]</code></td><td>[{ value, label }] (show-metric, Figma shows two: CPV and V/C)</td></tr><tr><td><code>liveAlert</code></td><td><span class="d-softer">—</span></td><td>MapPinDefect props (show-live-alert)</td></tr><tr><td><code>collaboration</code></td><td><span class="d-softer">—</span></td><td>Avatar props (show-collaboration)</td></tr><tr><td><code>media</code></td><td><span class="d-softer">—</span></td><td>(node: primary right side, e.g. a map)</td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td>(card + arrow button)</td></tr><tr><td><code>openLabel</code></td><td><code>Open</code></td><td>(arrow name, default &quot;Open&quot;), loading</td></tr><tr><td><code>loading</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onMove</code></td><td><span class="d-softer">—</span></td><td>(from, to) with 0-based positions; the queue owns the order and re-renders the list (key the rows by id).</td></tr><tr><td><code>menu</code></td><td><span class="d-softer">—</span></td><td>(ghost IconButton S, the kit Menu) before the open button (with menu = Menu items, or onMove).</td></tr><tr><td><code>index</code></td><td><span class="d-softer">—</span></td><td>/ count give the position and the list length; without them the card counts its sibling HomeRowCards in the page.</td></tr><tr><td><code>count</code></td><td><span class="d-softer">—</span></td><td>give the position and the list length; without them the card counts its sibling HomeRowCards in the page.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.HomeRowCard</code></summary><div class="d-kitnotes"><p>Figma: home-row-card-organism (key c497ce96…, Patterns copy 244:117301). One ranked item on the Command (home) list.</p><p>Type=Primary (132 tall at every density: the top item, copper→white gradient stroke, metrics under the text, media on the right) |</p><p>Secondary (80 tall at every density: metrics in their own columns). State Default | Hover | Loading | Focus.</p><p>Props: type primary|secondary, rank (counter-atom S), title, badge (label → badge-atom White S), description,</p><p>metrics [{ value, label }] (show-metric, Figma shows two: CPV and V/C), liveAlert = MapPinDefect props (show-live-alert),</p><p>collaboration = Avatar props (show-collaboration), media (node: primary right side, e.g. a map), onOpen (card + arrow button),</p><p>openLabel (arrow name, default &quot;Open&quot;), loading, state hover|focus (forced, gallery).</p><p>Hover tools (Figma Hover variant): on hover and keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with</p><p>onMove) and a ⋯ menu (ghost IconButton S, the kit Menu) before the open button (with menu = Menu items, or onMove). Both sit beside the</p><p>stretched open button, never inside it.</p><p>Reorder (WCAG 2.1.1 / 2.5.7, the move model of <a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>): onMove(from, to) with 0-based positions; the queue owns the order and</p><p>re-renders the list (key the rows by id). Drag the handle (a drop line marks the gap); or focus the handle: Space picks the row up, ↑ / ↓</p><p>move it one place (onMove at every step), Space drops it, Esc puts it back (onMove to where it started); or Move up / Move down in ⋯.</p><p>Every step is announced (IFS.announce, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>). index / count give the position and the list length; without them the card counts its</p><p>sibling HomeRowCards in the page.</p><pre class="d-code"><code>function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, onMove, menu, index, count, className, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.HomeRowCard</code></summary><div class="d-kitnotes"><p>Figma: home-row-card-organism (key c497ce96…, Patterns copy 244:117301). One ranked item on the Home list.</p><p>Type=Primary (132 tall at every density: the top item, copper→white gradient stroke, metrics under the text, media on the right) |</p><p>Secondary (80 tall at every density: metrics in their own columns). State Default | Hover | Loading | Focus.</p><p>Props: type primary|secondary, rank (counter-atom S), title, badge (label → badge-atom White S), description,</p><p>metrics [{ value, label }] (show-metric, Figma shows two: CPV and V/C), liveAlert = MapPinDefect props (show-live-alert),</p><p>collaboration = Avatar props (show-collaboration), media (node: primary right side, e.g. a map), onOpen (card + arrow button),</p><p>openLabel (arrow name, default &quot;Open&quot;), loading, state hover|focus (forced, gallery).</p><p>Hover tools (Figma Hover variant): on hover and keyboard focus inside the card, the 6-dot drag handle appears beside the rank (with</p><p>onMove) and a ⋯ menu (ghost IconButton S, the kit Menu) before the open button (with menu = Menu items, or onMove). Both sit beside the</p><p>stretched open button, never inside it.</p><p>Reorder (WCAG 2.1.1 / 2.5.7, the move model of <a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>): onMove(from, to) with 0-based positions; the queue owns the order and</p><p>re-renders the list (key the rows by id). Drag the handle (a drop line marks the gap); or focus the handle: Space picks the row up, ↑ / ↓</p><p>move it one place (onMove at every step), Space drops it, Esc puts it back (onMove to where it started); or Move up / Move down in ⋯.</p><p>Every step is announced (IFS.announce, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>). index / count give the position and the list length; without them the card counts its</p><p>sibling HomeRowCards in the page.</p><pre class="d-code"><code>function HomeRowCard({ type = 'secondary', rank, title, badge, description, metrics = [], liveAlert, collaboration, media, onOpen, openLabel = 'Open', loading, state, onMove, menu, index, count, className, ...rest })</code></pre></div></details>
   </section>
+
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
@@ -112,21 +149,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

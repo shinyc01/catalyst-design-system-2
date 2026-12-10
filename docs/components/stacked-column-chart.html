@@ -7,14 +7,14 @@
 <title>StackedColumnChart – Components – Catalyst Design System</title>
 <meta name="description" content="StackedColumnChart: Composition of a total per category; the one stacked-column component (rule 10.9).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="stacked-column-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">8 · Data visualisation</a></div>
     <h1>StackedColumnChart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.StackedColumnChart</code></span><span>Figma: chart-stacked-column — composition of a total per category; the one stacked-column component.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.StackedColumnChart</code></span><span>Figma: chart-stacked-column — composition of a total per category; the one stacked-column component.</span></div>
     <p class="d-lead">Composition of a total per category; the one stacked-column component (<a href="../kit/guide/rules.html#r-10-9">rule 10.9</a>).</p>
     <div id="review-slot" data-component="StackedColumnChart"></div>
   </header>
@@ -47,18 +47,61 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Composition of a total per category; the one stacked-column component (<a href="../kit/guide/rules.html#r-10-9">rule 10.9</a>). Up to 8 named segments + one grey &quot;Other&quot; (5 or fewer read best), most important on the baseline, a 1 card-colour gap, only the outer end rounded; legend below in stack order; the tooltip lists the named segments top to bottom, then &quot;Other&quot; with its total and each folded series under it. <code>levels</code> (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>): each column is a group with levels inside: the group's dark slot on the baseline and its family's ramp upwards (every other step up to 4 levels, every step up to 8, then Other); the legend shows the levels in the hovered column's ramp. <code>forecastFrom</code> adds the Actual zone and the Today line, as on <a href="column-chart.html">ColumnChart</a> (DV-N1, off unless the screen sets it, <a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>StackedColumnChart</h3></div>
-      <div class="d-stage" data-sample data-gallery="charts.jsx" data-index="13" data-name="StackedColumnChart" role="region" aria-label="StackedColumnChart examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of StackedColumnChart the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="charts.jsx" data-index="13" data-name="StackedColumnChart" role="region" aria-label="StackedColumnChart variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: StackedColumnChart has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
 
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="charts.jsx" data-index="13" data-name="StackedColumnChart" role="region" aria-label="StackedColumnChart states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for StackedColumnChart yet. The parts inside it keep their own states.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+
+    <div class="cp-anat cp-anat--kit">
+      <div class="cp-anat__pics" data-kit-anatomy="{&quot;root&quot;:&quot;.ifs-dv-card&quot;,&quot;parts&quot;:[{&quot;name&quot;:&quot;Title&quot;,&quot;sel&quot;:&quot;.ifs-dv-header__title&quot;,&quot;text&quot;:&quot;The chart’s name in the card header. Its controls sit at the end of the header.&quot;},{&quot;name&quot;:&quot;Plot area&quot;,&quot;sel&quot;:&quot;.ifs-chart__plot&quot;,&quot;text&quot;:&quot;Where the data is drawn: the marks, gridlines and baseline.&quot;},{&quot;name&quot;:&quot;Axes&quot;,&quot;sel&quot;:&quot;.ifs-chart__axis&quot;,&quot;text&quot;:&quot;The category and value labels along the plot.&quot;},{&quot;name&quot;:&quot;Legend&quot;,&quot;sel&quot;:&quot;.ifs-dv-legend&quot;,&quot;text&quot;:&quot;Names each series with its data-viz colour.&quot;},{&quot;name&quot;:&quot;Tooltip&quot;,&quot;sel&quot;:&quot;.ifs-dv-tooltip&quot;,&quot;text&quot;:&quot;The values at the pointer or keyboard focus.&quot;},{&quot;name&quot;:&quot;Loading and empty state&quot;,&quot;sel&quot;:&quot;.ifs-chart--loading, .ifs-chart--empty&quot;,&quot;own&quot;:true,&quot;text&quot;:&quot;While the data loads, a skeleton in the plot’s place; with no data, an empty state.&quot;}]}" data-gallery="charts.jsx" data-index="13" aria-hidden="true"><p class="d-softer">The drawing loads with JavaScript.</p></div>
+      <ol class="cp-anat__list">
+        <li data-part="0"><span><b>Title</b><br>The chart’s name in the card header. Its controls sit at the end of the header.</span></li>
+        <li data-part="1"><span><b>Plot area</b><br>Where the data is drawn: the marks, gridlines and baseline.</span></li>
+        <li data-part="2"><span><b>Axes</b><br>The category and value labels along the plot.</span></li>
+        <li data-part="3"><span><b>Legend</b><br>Names each series with its data-viz colour.</span></li>
+        <li data-part="4"><span><b>Tooltip</b><br>The values at the pointer or keyboard focus.</span></li>
+        <li data-part="5"><span><b>Loading and empty state</b><br>While the data loads, a skeleton in the plot’s place; with no data, an empty state.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">Drawn by the kit. A part this chart doesn’t have is left out.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for StackedColumnChart yet. The Overview says when to use it.</p>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
 <div class="cp-related"><div><h3>Components</h3><ul><li><a href="column-chart.html">ColumnChart</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-10-7">10.7</a> Categorical palette</li><li><a href="../kit/guide/rules.html#r-10-9">10.9</a> Stacks and bars</li><li><a href="../kit/guide/rules.html#r-10-13">10.13</a> Reference lines, actual, plan and forecast</li></ul></div></div>
@@ -84,6 +127,7 @@ const plan = months.map((m, i) =&gt; ({ label: m, ty: ty[i], plan: 126 - i * 2 }
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.StackedColumnChart</code></summary><div class="d-kitnotes"><p>Figma: chart-stacked-column (9863:11139) — composition of a total per category; the one stacked-column component.</p><p>Series stack bottom → top in series order (most important first, on the baseline); up to 8 segments, the rest fold into &quot;Other&quot;</p><p>(fewer read better: 5 or fewer recommended). 1 px card-colour gap between segments (--border-width-default, WCAG 1.4.11); only the outer end of the whole column is rounded.</p><p>Props: data = [{ label, [series.key]: number, color?, delta?, details? }], series = [{ key, label, color? }], format, tooltip, valueTicks,</p><p>references = [{ value, label }] (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). + shell props.</p><p>DV-N1 (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>, off unless the screen sets it): forecastFrom = the last actual point (an index or a label), as ColumnChart: a</p><p>&quot;Today&quot; line after that column and a faint &quot;Actual&quot; zone behind the past columns (only with columns on both sides); the tooltip says</p><p>&quot;Actual&quot; and the table marks those rows &quot;(actual)&quot; (actualLabel, todayLabel, actualSuffix).</p><p>levels (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a> &quot;groups with levels inside&quot;): each column is a group and the series are its levels (baseline first). The group</p><p>takes a dark slot (data[i].color: 1 · 3 · 5 · 7 · 9 · 11 or a family name, default the i-th dark slot) and its levels take that family's</p><p>sequential ramp from step 2 (= the slot) upwards: up to 4 levels every other step (2 · 4 · 6 · 8), 5–8 every step (2 … 9), past 8 the</p><p>rest fold into &quot;Other&quot;. Up to 6 groups. The legend names the levels in the ramp of the hovered column (the first column at rest); the</p><p>tooltip and table name each level.</p><pre class="d-code"><code>function StackedColumnChart(props)</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="StackedColumnChart"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -99,21 +143,21 @@ const plan = months.map((m, i) =&gt; ({ label: m, ty: ty[i], plan: 126 - i * 2 }
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

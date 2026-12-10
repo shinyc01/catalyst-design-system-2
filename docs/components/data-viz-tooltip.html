@@ -7,14 +7,14 @@
 <title>DataVizTooltip – Components – Catalyst Design System</title>
 <meta name="description" content="DataVizTooltip: The chart tooltip with exact values.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="data-viz-tooltip" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">8 · Data visualisation</a></div>
     <h1>DataVizTooltip</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.DataVizTooltip</code></span><span>Figma: data-viz-modal-organism and the chart-info-modal tooltip used by every core chart.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.DataVizTooltip</code></span><span>Figma: data-viz-modal-organism and the chart-info-modal tooltip used by every core chart.</span></div>
     <p class="d-lead">The chart tooltip with exact values.</p>
     <div id="review-slot" data-component="DataVizTooltip"></div>
   </header>
@@ -47,18 +47,44 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Chart tooltip / info pop-up showing exact values on hover.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>variant=&quot;chart&quot;</code> is content-sized (12–20rem); charts place it beside the mark, 8 away, end side first, or above it when neither side has room (<a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>); it follows the pointer across the data, swaps to the next point, stays while the pointer is over the plot, Esc closes it (<a href="../kit/guide/rules.html#r-14-11">rule 14.11</a>, chart version). Rows: <code>items</code> = [{ label, value, color, shape }], <code>shape</code> square | line | dashed | dot = the legend swatch of that series. Swatches show only when more than one row has a colour. Spacing: <code>--space-inset</code> start and end, <code>--space-300</code> top and bottom, <code>--space-150</code> title → rows, <code>--space-100</code> between rows.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>DataVizTooltip</h3></div>
-      <div class="d-stage" data-sample data-gallery="charts.jsx" data-index="9" data-name="DataVizTooltip" role="region" aria-label="DataVizTooltip examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of DataVizTooltip the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="charts.jsx" data-index="9" data-name="DataVizTooltip" role="region" aria-label="DataVizTooltip variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: DataVizTooltip has no <code>size</code> prop.</p>
   </section>
-
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">No interactive states: it only shows content.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for DataVizTooltip yet. The Overview says when to use it.</p>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
 <div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
@@ -91,6 +117,7 @@ const spendPlan = spend.map((d, i) =&gt; ({ label: d.label, value: d.value, plan
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.DataVizTooltip</code></summary><div class="d-kitnotes"><p>Figma: data-viz-modal-organism (4440:32681) and the chart-info-modal tooltip used by every core chart.</p><p>Props: title, subtitle (Category line above the title → organism layout, value right of the title),</p><p>value (chart layout: second line), delta = { text, direction up|down, tone positive|negative }, items = [{ label, value, color, shape }]</p><p>(shape square | line | dashed | dot: the same swatch as the legend; no shape = dot; swatches show only when more than one item has a colour,</p><p>so a single-series tooltip has none; sub: true = a row under the one above, indented, no swatch, e.g. the series folded into &quot;Other&quot;),</p><p>showValue (Figma show-value),</p><p>variant chart (content-sized, 12–20rem) | modal (256). children are appended under the items.</p><pre class="d-code"><code>function DataVizTooltip({ title, subtitle, value, delta, items = [], showValue = true, variant = 'modal', children, className, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="DataVizTooltip"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -106,21 +133,21 @@ const spendPlan = spend.map((d, i) =&gt; ({ label: d.label, value: d.value, plan
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   // "rule x.y" links open the synced copy of the kit's rules (tools/sync-kit.mjs → kit/guide/), one anchor per rule (#r-7-3).
   const RULES_URL = ROOT + 'kit/guide/rules.html';
   // The release status every page shows. One place: flip it at each release.
-  const STATUS = { label: 'Stable · 2.0.12', type: 'success' };
+  const STATUS = { label: 'Stable · 2.0.13', type: 'success' };
   // Kept for the foundation pages that read it. The site's own links say "Figma library: link at launch" until the
   // library's company-wide address is set (no internal links on the public site).
   const FIGMA_URL = 'https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB';
@@ -175,7 +175,7 @@
   // The IFS mark: the kit logo (IFS.Logo, Figma logo 788:52389) at the Catalyst nav-bar size (30 high), clipped by CSS to its
   // round mark (the first 30 of its 156 units). Icon colour, so it follows the theme.
   ReactDOM.createRoot(document.getElementById('d-brand-logo')).render(h(IFS.Logo, { height: 30, label: 'IFS' }));
-  ReactDOM.createRoot(document.getElementById('d-version')).render(h(IFS.Badge, { color: 'black', size: 's' }, '2.0.12'));
+  ReactDOM.createRoot(document.getElementById('d-version')).render(h(IFS.Badge, { color: 'white', size: 's' }, '2.0.13'));
   function MenuButton() {
     const [open, setOpen] = React.useState(false);
     React.useEffect(() => { nav.classList.toggle('is-open', open); document.body.classList.toggle('d-menu-open', open); if (open) window.scrollTo(0, 0); }, [open]);

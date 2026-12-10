@@ -7,14 +7,14 @@
 <title>Breadcrumb – Components – Catalyst Design System</title>
 <meta name="description" content="Breadcrumb: The trail of levels above this page, only where a screen needs the whole trail.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="breadcrumb" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
     <h1>Breadcrumb</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.Breadcrumb</code></span><span>Figma: breadcrumb-organism.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.Breadcrumb</code></span><span>Figma: breadcrumb-organism.</span></div>
     <p class="d-lead">The trail of levels above this page, only where a screen needs the whole trail.</p>
     <div id="review-slot" data-component="Breadcrumb"></div>
   </header>
@@ -47,24 +47,49 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A whole trail, only where a screen truly needs it.</li><li>The whole trail, only where a screen truly needs it; going up one level is the page header's back button (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>). Keyboard: <a href="../kit/guide/rules.html#r-9-8">rule 9.8</a>. Items take <code>href</code> (links, Ctrl / ⌘-click opens a new tab). The trail ends at the current page (items after <code>current</code> are not shown). From 5 levels the middle folds (4-C): first, &quot;…&quot; (ghost S, &quot;Show hidden levels&quot;, opening the kit <a href="menu.html">Menu</a> with each hidden level as a link, in order), parent, current.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Go up a level: use <code>EntityHeader onBack</code> + <code>backLabel</code> &quot;Back to {parent}&quot; (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>Breadcrumb</h3></div>
-      <div class="d-stage" data-sample data-gallery="navigation.jsx" data-index="3" data-name="Breadcrumb" role="region" aria-label="Breadcrumb examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of Breadcrumb the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="navigation.jsx" data-index="3" data-name="Breadcrumb" role="region" aria-label="Breadcrumb variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: Breadcrumb has no <code>size</code> prop.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="crumb">
-    <h2 id="crumb">Crumb</h2>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="navigation.jsx" data-index="3" data-name="Breadcrumb" role="region" aria-label="Breadcrumb states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Breadcrumb yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft">Breadcrumb is built from these parts. Each is part of it and is never placed on its own.</p>
+    <h3 id="crumb">Crumb</h3>
     <p class="d-soft">One level in a breadcrumb trail. In the kit as <code>IFS.Crumb</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="navigation.jsx" data-index="3" data-name="Breadcrumb" role="region" aria-label="Crumb example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>previous</code></td><td>previous|current (next: deprecated until 3.0, warns once, the trail ends at the current page, NV-U6)</td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>(Figma show-icon-left, previous only)</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>(4-A, a button only for an in-page action), disabled, state.</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>, state.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>previous</code></td><td>previous|current (next: deprecated until 3.0, warns once, the trail ends at the current page, NV-U6)</td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>(Figma show-icon-left, previous only)</td></tr><tr><td><code>href</code></td><td><span class="d-softer">—</span></td><td>(4-A, a button only for an in-page action), disabled, state.</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>, state.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -101,6 +126,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Breadcrumb</code></summary><div class="d-kitnotes"><p>Figma: breadcrumb-organism (67:4698).</p><p>Props: items [{ label, href, onClick, disabled }], current (index of the current crumb, default last), onSelect(index, item),</p><p>back (default true: the first previous crumb carries the ‹ chevron, Figma show-icon-left).</p><p>NV-U6: the trail ends at the current page; items after <code>current</code> are not shown (they used to render as Type=Next).</p><p>4-C: from 5 levels the middle folds: first, &quot;…&quot; (ghost S IconButton &quot;Show hidden levels&quot;, opening the kit Menu with each hidden</p><p>level as a link, in order), parent, current.</p><pre class="d-code"><code>function Breadcrumb({ items = [], current, onSelect, back = true, className, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="Breadcrumb"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -116,21 +142,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

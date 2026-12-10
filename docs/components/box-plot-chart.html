@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoxPlotChart – Components – Catalyst Design System</title>
+<meta name="description" content="BoxPlotChart: Comparing distributions side by side.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+</head>
+<body data-root="../" data-page="box-plot-chart" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
+    <h1>BoxPlotChart</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info">Beta · not reviewed</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.BoxPlotChart</code></span><span>Figma: chart-box-plot — compare distributions side by side: per category a box from Q1 to Q3 with the median line</span></div>
+    <p class="d-lead">Comparing distributions side by side.</p>
+    <div id="review-slot" data-component="BoxPlotChart"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="charts.jsx" data-index="25" data-name="BoxPlotChart"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-visualisation-boxplotchart--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Comparing distributions side by side. Per category a box from Q1 to Q3 in slot 1 with the median line (<code>--color-data-viz-reference</code>), whiskers from min to max (outliers excluded) and outlier rings; an optional peer box beside it (<code>peer = { q1, median, q3 }</code>, the white reference colour, legend &quot;Peer Q1–Q3 · median&quot;). Zero-based value axis; hover or focus a category and the others darken (<a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>); the tooltip gives the median (with <code>delta</code>), Q1 to Q3, the outlier count and the peer median; the table view lists min, median, max, outliers and peer median. States as every chart (empty: pass <code>emptyTitle</code> &quot;Insufficient data&quot; / <code>emptyText</code>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><b>Beta, not reviewed:</b> may change (built from the Figma shots, not yet through the data-viz review).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of BoxPlotChart the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="charts.jsx" data-index="25" data-name="BoxPlotChart" role="region" aria-label="BoxPlotChart variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: BoxPlotChart has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="charts.jsx" data-index="25" data-name="BoxPlotChart" role="region" aria-label="BoxPlotChart states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for BoxPlotChart yet. The parts inside it keep their own states.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for BoxPlotChart yet. The Overview says when to use it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>BoxPlotChart</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Beta · not reviewed', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
+  tooltipFormat: v =&gt; IFS.format.money(v, { unit: 'K' }), valueLabel: 'Cost per km', emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
+
+const programSpend = [
+  { label: 'Substations', value: 48.2e6, group: 'net' }, { label: 'Overhead lines', value: 31.5e6, group: 'net' }, { label: 'Transformers', value: 14.8e6, group: 'net' },
+  { label: 'Underground cable', value: 22.4e6, group: 'field', delta: { text: '+3.1% vs plan', direction: 'up', tone: 'negative' },
+    details: [{ label: 'Cable replacement', value: 12.1e6 }, { label: 'New connections', value: 6.8e6 }, { label: 'Fault repair', value: 3.5e6 }] },
+  { label: 'Metering', value: 11.6e6, group: 'corp' }, { label: 'Vehicles', value: 7.9e6, group: 'corp' }, { label: 'IT', value: 4.2e6, group: 'corp' },
+];</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <p class="d-soft">No props: use it as it is.</p>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.BoxPlotChart</code></summary><div class="d-kitnotes"><p>BETA, not reviewed: may change after the data-viz review.</p><p>Figma: chart-box-plot (9866:14997) — compare distributions side by side: per category a box from Q1 to Q3 with the median line, whiskers</p><p>from min to max (outliers excluded) and outlier dots; an optional peer box beside it (Q1–Q3 + median, the white reference colour, as the</p><p>peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others darken (<a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>)</p><p>and the tooltip gives the median (and delta), Q1 to Q3, the outliers and the peer median.</p><p>Props: data = [{ label, min, q1, median, q3, max, outliers?: number[], peer?: { q1, median, q3 }, delta?, details? }],</p><p>valueLabel (legend + table, default &quot;Value&quot;, the legend reads &quot;{valueLabel} · Q1 to Q3&quot;), peerLabel (default &quot;Peer&quot;; legend</p><p>&quot;{peerLabel} Q1–Q3 · median&quot;), color (categorical slot or data-viz token, default 1), format, tooltip(datum, i), valueTicks. + shell props.</p><pre class="d-code"><code>function BoxPlotChart(props)</code></pre></div></details>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="BoxPlotChart"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others darken (<a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>)</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
+</body>
+</html>

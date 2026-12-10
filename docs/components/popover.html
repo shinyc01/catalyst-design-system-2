@@ -7,14 +7,14 @@
 <title>Popover – Components – Catalyst Design System</title>
 <meta name="description" content="Popover: Small content anchored to a control: a list, a picker or a short form.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="popover" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#containers">5 · Containers and overlays</a></div>
     <h1>Popover</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.Popover</code></span><span>Figma: popover-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.Popover</code></span><span>Figma: popover-organism</span></div>
     <p class="d-lead">Small content anchored to a control: a list, a picker or a short form.</p>
     <div id="review-slot" data-component="Popover"></div>
   </header>
@@ -47,18 +47,45 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Small anchored list, picker or mini-form; not Tooltip, Drawer.</li><li>Rule 14.14 (width <a href="../kit/guide/rules.html#r-3-17">rule 3.17</a>). Trigger: gets <code>aria-haspopup=&quot;dialog&quot;</code> and <code>aria-expanded</code>; while the popover shows, a <a href="button.html">Button</a> or <a href="icon-button.html">IconButton</a> trigger takes the open look (as menu triggers, 11-F). Examples: detail preview, small picker, quick action list, view switcher, display settings, searchable list behind a count (&quot;16 documents&quot;).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Short hint on hover / focus: use <a href="tooltip.html">Tooltip</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><code>size=&quot;s&quot;</code> (3-B compact popover): for small pick lists such as the chip row's &quot;+N&quot;: 280 wide (<code>--layout-popover-width-s</code>), a compact header (8 / 8 / 4 / 12, no divider, the title Label/M/medium in <code>--color-text-soft</code>, a 16 counter in Label/S/medium, ✕), content 4 / 12 / 12; the title stays optional.</li><li>Motion: drops 2 over 100, 4 from its trigger; fades out in 50 (<a href="../kit/guide/rules.html#r-5-1">rules 5.1</a>, 3.8).</li><li>Name: <code>role=&quot;dialog&quot;</code> is named by its title (<code>aria-labelledby</code>, a string or a node); with no title, by its trigger (the trigger keeps its own <code>id</code>, else gets one). An <code>inline</code> popover with no title takes <code>aria-label</code> or <code>aria-labelledby</code>. Focus moves to its first field, else to its title (<a href="../kit/guide/rules.html#r-9-17">rules 9.17</a>–9.18), never to the trigger that names it.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>Popover</h3></div>
-      <div class="d-stage" data-sample data-gallery="surfaces.jsx" data-index="6" data-name="Popover" role="region" aria-label="Popover examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of Popover the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="surfaces.jsx" data-index="6" data-name="Popover" role="region" aria-label="Popover variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft"><code>size="m"</code> M (default) · <code>size="s"</code> S.</p>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="surfaces.jsx" data-index="6" data-name="Popover" role="region" aria-label="Popover sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for Popover yet; the sizes are listed above.</p>
   </section>
-
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">The kit gallery has no separate state row for Popover yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">Popover has close neighbours. Find the line that fits.</p>
@@ -102,6 +129,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Popover</code></summary><div class="d-kitnotes"><p>Figma: popover-organism (4394:56471)</p><p>Props: trigger (element, click toggles), open / defaultOpen / onOpenChange, align start|end,</p><p>title (Title slot, absent = show-title off), count (counter-atom), showClose,</p><p>search (show-search: true or placeholder string), searchValue / onSearchChange(value) to control it (onSearch = alias),</p><p>the field is the kit Search (5-P1, Esc clears), onFilter (show-filter: the in-field FilterButton, filtersApplied = its dot),</p><p>children (Content slot), width, inline (renders the card alone — gallery). Esc / outside click / ✕ close.</p><p>Name: role=&quot;dialog&quot; is named by the title (aria-labelledby, a string or a node); with no title, by the trigger. An inline popover</p><p>with no title takes aria-label / aria-labelledby from the screen.</p><p>size m (default) | s: the compact popover for small pick lists (3-B compact popover): 280 wide, a compact header (title Label/M in</p><p>text soft, a 16 counter, no divider) and tighter content; the title stays optional. ChipRow's &quot;+N&quot; uses it.</p><pre class="d-code"><code>function Popover({ trigger, open, defaultOpen, onOpenChange, align = 'start', size = 'm', title, count, showClose = true, search, searchValue, onSearchChange, onSearch, onFilter, filtersApplied, children, width, inline, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, className, style })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="Popover"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -117,21 +145,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

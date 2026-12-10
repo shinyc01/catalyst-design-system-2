@@ -7,14 +7,14 @@
 <title>CollaboratorsButton – Components – Catalyst Design System</title>
 <meta name="description" content="CollaboratorsButton: The collaborators button in a header: faces and a count.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="collaborators-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">11 · Collaboration and comments</a></div>
     <h1>CollaboratorsButton</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.CollaboratorsButton</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.CollaboratorsButton</code></span></div>
     <p class="d-lead">The collaborators button in a header: faces and a count.</p>
     <div id="review-slot" data-component="CollaboratorsButton"></div>
   </header>
@@ -47,18 +47,61 @@
 <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules under Related.</p>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>CollaboratorsButton</h3></div>
-      <div class="d-stage" data-sample data-gallery="patterns-collaboration.jsx" data-index="2" data-name="CollaboratorsButton" role="region" aria-label="CollaboratorsButton examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of CollaboratorsButton the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="patterns-collaboration.jsx" data-index="2" data-name="CollaboratorsButton" role="region" aria-label="CollaboratorsButton variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: CollaboratorsButton has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<p class="d-soft">It is a Tertiary S <a href="button.html">Button</a>, so rest, hover, pressed and focus are the Button’s (<a href="../kit/guide/rules.html#r-7-1">rule 7.1</a>). While its Collaborators panel is open it sets <code>aria-haspopup="dialog"</code> and <code>aria-expanded</code> and takes the open look of a <a href="menu-button.html#states">MenuButton</a>: one step above hover, the label in its rest colour.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a working part of a pattern. See the pattern for how it is built.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
 
+    <p class="d-soft">Every button type, by what it is for. This page is the marked row; most actions are a <a href="button.html">Button</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th><th scope="col">Looks like</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">An action on this screen: save, send, approve, open a dialog (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="button.html">Button</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-button" data-sample></div></td></tr>
+        <tr><td data-label="When">It goes to another page or object, or the action happens on another page (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="link-button.html">LinkButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-link-button" data-sample></div></td></tr>
+        <tr><td data-label="When">There is little room, and a familiar icon says what it does. Always with a tooltip.</td><td data-label="Use"><a href="icon-button.html">IconButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-icon-button" data-sample></div></td></tr>
+        <tr><td data-label="When">The page’s main action, with a few related actions in a menu on its caret.</td><td data-label="Use"><a href="split-button.html">SplitButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-split-button" data-sample></div></td></tr>
+        <tr><td data-label="When">One button that opens several different actions or choices, such as several things to create.</td><td data-label="Use"><a href="menu-button.html">MenuButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-menu-button" data-sample></div></td></tr>
+        <tr><td data-label="When">A quick question for Cooper, next to the Cooper button.</td><td data-label="Use"><a href="prompt-button.html">PromptButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-prompt-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Opening Cooper: the Cooper button, one per screen.</td><td data-label="Use"><a href="fta-button.html">FtaButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-fta-button" data-sample></div></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">Who is in: opens the collaborators of this item from its header.</td><td data-label="Use"><b>CollaboratorsButton</b> <span class="cp-compare__here">This page</span></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-collaborators-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Adding a subnode on the framework canvas.</td><td data-label="Use"><a href="add-node-button.html">AddNodeButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-add-node-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Fit, expand all or collapse all on the Value Framework canvas.</td><td data-label="Use"><a href="value-map-button.html">ValueMapButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-value-map-button" data-sample></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cp-also">Also in the family: <a href="circular-menu.html">CircularMenu</a> for 2–4 actions on a canvas node, and the <a href="icon-button.html#icon-button-presets">icon button presets</a> (comments, notifications, filters, follow, evidence).</p>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
 <div class="cp-related"><div><h3>Components</h3><ul><li><a href="collaborator.html">Collaborator</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
@@ -81,6 +124,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.CollaboratorsButton</code></summary><div class="d-kitnotes"><p>───────────────────────────── CollaboratorsButton ─────────────────────────────</p><p>Pattern component: the &quot;who's in&quot; indicator in the page header — button Tertiary S, users-group icon, &quot;accepted/invited&quot;.</p><p>Props: accepted, invited (both include owner only = 1/1), plus Button props (onClick…).</p><pre class="d-code"><code>function CollaboratorsButton({ accepted = 1, invited = 1, className, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="CollaboratorsButton"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -96,21 +140,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/button-family.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

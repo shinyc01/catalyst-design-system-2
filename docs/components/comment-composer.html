@@ -7,14 +7,14 @@
 <title>CommentComposer – Components – Catalyst Design System</title>
 <meta name="description" content="CommentComposer: Molecule + stacked thread indicators; used at anchored threads with history.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="comment-composer" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#collaboration">11 · Collaboration and comments</a></div>
     <h1>CommentComposer</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.CommentComposer</code></span><span>Figma: comment-input-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.CommentComposer</code></span><span>Figma: comment-input-atom</span></div>
     <p class="d-lead">Molecule + stacked thread indicators; used at anchored threads with history.</p>
     <div id="review-slot" data-component="CommentComposer"></div>
   </header>
@@ -47,24 +47,53 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Molecule + stacked thread indicators; used at anchored threads with history.</li><li>Input + current-user avatar; used inline on the canvas next to an anchor.</li><li>The comment input pill; modes switch without clearing the draft; Cooper mode has an orange border (attribution).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>CommentComposer</h3></div>
-      <div class="d-stage" data-sample data-gallery="activity.jsx" data-index="4" data-name="CommentComposer" role="region" aria-label="CommentComposer examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of CommentComposer the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="activity.jsx" data-index="4" data-name="CommentComposer" role="region" aria-label="CommentComposer variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: CommentComposer has no <code>size</code> prop.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="comment-mention-menu">
-    <h2 id="comment-mention-menu">CommentMentionMenu</h2>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="activity.jsx" data-index="4" data-name="CommentComposer" role="region" aria-label="CommentComposer states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for CommentComposer yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft">CommentComposer is built from these parts. Each is part of it and is never placed on its own.</p>
+    <h3 id="comment-mention-menu">CommentMentionMenu</h3>
     <p class="d-soft">The list of people that opens when you type @ in a comment. In the kit as <code>IFS.CommentMentionMenu</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="patterns-comments.jsx" data-index="2" data-name="CommentMentionMenu" role="region" aria-label="CommentMentionMenu example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>people</code></td><td><code>[]</code></td><td>[{ name, role, avatar }]</td></tr><tr><td><code>query</code></td><td><span class="d-softer">—</span></td><td>(text after &quot;@&quot;, filters by name), activeIndex</td></tr><tr><td><code>activeIndex</code></td><td><code>0</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onPick</code></td><td><span class="d-softer">—</span></td><td>(person)</td></tr><tr><td><code>onActiveChange</code></td><td><span class="d-softer">—</span></td><td>(i).</td></tr><tr><td><code>listId</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>people</code></td><td><code>[]</code></td><td>[{ name, role, avatar }]</td></tr><tr><td><code>query</code></td><td><span class="d-softer">—</span></td><td>(text after &quot;@&quot;, filters by name), activeIndex</td></tr><tr><td><code>activeIndex</code></td><td><code>0</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onPick</code></td><td><span class="d-softer">—</span></td><td>(person)</td></tr><tr><td><code>onActiveChange</code></td><td><span class="d-softer">—</span></td><td>(i).</td></tr><tr><td><code>listId</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for CommentComposer yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -104,6 +133,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.CommentComposer</code></summary><div class="d-kitnotes"><p>Figma: comment-input-atom (2290:15642) + comment-input-molecule (1660:10933, when <code>avatar</code> is passed).</p><p>Props: mode text|voice|cooper (value/defaultMode/onModeChange — switching never clears the draft), value / defaultValue /</p><p>onChange(text), onSubmit(text) (Enter or send, clears the draft), placeholder (defaults per mode: &quot;Add a comment&quot; /</p><p>&quot;Say a comment&quot; / &quot;Drafting your comment…&quot; while generating), generating (Cooper drafting → send becomes stop),</p><p>onStop, avatar = Avatar props of the current user (molecule), disabled, autoFocus, state (gallery: multi).</p><p>@-mentions: mentionables = [{ name, role, avatar }] turns on the picker — typing &quot;@&quot; + letters lists the matching people</p><p>below the field (↑/↓ move, Enter/Tab pick, Esc drops the &quot;@…&quot;); picking inserts &quot;@Name &quot; and calls onMention(person).</p><p>renderMentionMenu({ people, query, activeIndex, onPick, onActiveChange }) replaces the default list (e.g. IFS.CommentMentionMenu).</p><p>Single line = pill (--radius-pill); grows to Multi line (--radius-control 4, buttons below) when the text wraps. It returns to one line only when the</p><p>text fits the single-line width with an 8px margin (measured off-layout), so a draft right at the wrap width can't flip-flop.</p><pre class="d-code"><code>function CommentComposer({ mode, defaultMode = 'text', onModeChange, value, defaultValue = '', onChange, onSubmit, placeholder, generating, onStop, avatar, disabled, autoFocus, state, mentionables, onMention, renderMentionMenu, className, style, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="CommentComposer"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -119,21 +149,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

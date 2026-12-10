@@ -58,7 +58,7 @@
 .cp-row__name code { font: var(--font-code-s-regular); color: var(--color-text-softer); }
 .cp-row__text p { color: var(--color-text-soft); max-inline-size: none; }
 .cp-row__spec { color: var(--color-text-softer); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
-.cp-sub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-300); }
+.cp-sub-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--space-300); margin-block-end: var(--space-400); }
 
 /* States: one strip of the variant picked beside the heading */
 .cp-states { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-300); }
@@ -136,3 +136,14 @@
   .cp-row { grid-template-columns: minmax(0, 1fr); }
   .cp-states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Dec 10 page format ---------- */
+/* A section that doesn't apply: one quiet line */
+.cp-na { color: var(--color-text-softer); }
+/* The button family table: this page's row */
+.cp-compare tr.cp-compare__self td { background: var(--color-state-selected); }
+.cp-compare__here { display: inline-block; margin-inline-start: var(--space-200); color: var(--color-text-softer); font: var(--font-label-s-medium); letter-spacing: var(--font-label-s-medium-tracking); white-space: nowrap; }
+/* Anatomy on the kit's own render (charts, chat panels): pictures stacked above the list, room above each for the pins */
+.cp-anat--kit { grid-template-columns: minmax(0, 1fr); }
+.cp-anat__pics { display: flex; flex-direction: column; gap: var(--space-400); }
+.cp-anat__kit { position: relative; display: block; padding-block-start: calc(var(--size-control-xs) + 2.5rem); overflow: hidden; } /* 2.5rem: the pin line plus a little air (picture geometry) */

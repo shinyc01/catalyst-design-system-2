@@ -54,7 +54,7 @@
     h(Measured, { label: 'Button M' }, h(IFS.Button, { type: 'secondary', size: 'm', iconLeft: 'system-download' }, 'Export')),
     h(Measured, { label: 'Button L' }, h(IFS.Button, { type: 'secondary', size: 'l', iconLeft: 'system-download' }, 'Export')),
     h(Measured, { label: 'IconButton' }, h(IFS.IconButton, { icon: 'system-filter', label: 'Filter investments' })),
-    h(Measured, { label: 'Badge' }, h(IFS.Badge, { color: 'black', iconLeft: 'lock' }, 'Locked for review')),
+    h(Measured, { label: 'Badge' }, h(IFS.Badge, { color: 'white', iconLeft: 'lock' }, 'Locked for review')),
     h(Measured, { label: 'Chip' }, h(IFS.Chip, { iconLeft: 'system-calendar-date' }, 'FY27'))));
 
   /* Rule 11.4: directional icons flip; the kit does it from dir */
@@ -78,7 +78,7 @@
 
   /* Rule 9.22: a status icon alone carries its status as text; next to the word it's hidden */
   mount($('#ic-status'), h(React.Fragment, null,
-    h('div', { className: 'd-ic-cell' }, h(IFS.RiskStatus, { type: 'warning' }, 'At risk'), h('span', null, 'Next to the word: the icon is hidden')),
+    h('div', { className: 'd-ic-cell' }, h(IFS.Status, { kind: 'risk', type: 'warning' }, 'At risk'), h('span', null, 'Next to the word: the icon is hidden')),
     h('div', { className: 'd-ic-cell' }, h('span', { className: 'd-ic-mark d-ic-mark--warning' }, h(IFS.Icon, { name: 'status-warning-filled', size: 16, title: 'At risk' })), h('span', null, 'On its own: named “At risk”'))));
 
   /* Do / Don't pairs */

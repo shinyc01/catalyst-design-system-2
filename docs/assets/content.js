@@ -112,9 +112,9 @@
     ],
     'success': [
       { kind: 'do', cap: 'Write success in 2–5 words, object first, past tense.',
-        el: () => h('div', { className: 'd-ct-snack' }, h(IFS.Snackbar, { title: 'Investment saved' })) },
+        el: () => h('div', { className: 'd-ct-snack' }, h(IFS.ToastNotification, { title: 'Investment saved' })) },
       { kind: 'dont', cap: 'Don’t celebrate success or add a “Success!” prefix.', why: 'The icon and title already say it; extra words slow people down.',
-        el: () => h('div', { className: 'd-ct-snack' }, h(IFS.Snackbar, { title: 'Success! Your investment has been saved successfully.' })) },
+        el: () => h('div', { className: 'd-ct-snack' }, h(IFS.ToastNotification, { title: 'Success! Your investment has been saved successfully.' })) },
     ],
     'confirm': [
       { kind: 'do', cap: 'Ask a question that names the action and its consequence.',
@@ -124,9 +124,9 @@
     ],
     'empty': [
       { kind: 'do', cap: 'Name the filters and give the way out.',
-        el: () => h(IFS.EmptyState, { cause: 'no-results', size: 'section', heading: 'No matches for these filters', body: 'Try a different term, or clear filters to see all frameworks.', primaryAction: { label: 'Clear filters' } }) },
+        el: () => h(IFS.RegionState, { cause: 'no-results', size: 'section', heading: 'No matches for these filters', body: 'Try a different term, or clear filters to see all frameworks.', primaryAction: { label: 'Clear filters' } }) },
       { kind: 'dont', cap: 'Don’t say “No data found” with no next step.', why: 'It sounds like a fault and leaves people stuck.',
-        el: () => h(IFS.EmptyState, { cause: 'no-results', size: 'section', heading: 'Oops! No data found' }) },
+        el: () => h(IFS.RegionState, { cause: 'no-results', size: 'section', heading: 'Oops! No data found' }) },
     ],
     'placeholder': [
       { kind: 'do', cap: 'Use a visible label and an example value as the placeholder.',

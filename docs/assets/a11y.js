@@ -82,7 +82,7 @@
       { kind: 'do', cap: 'Give a disabled action its reason, as a tooltip and nearby text.',
         el: () => h('div', { className: 'a-ex-action' }, h(IFS.Button, { type: 'primary', disabled: true, disabledReason: 'Only portfolio owners can publish' }, 'Publish'), h('span', { className: 'a-ex-action__note' }, 'Only portfolio owners can publish.')) },
       { kind: 'dont', cap: 'Don’t grey out an action without saying what unlocks it.', why: 'Keyboard and screen-reader users can’t reach it or find out why.',
-        el: () => h('div', { className: 'a-ex-action' }, h(IFS.Button, { type: 'primary', disabled: true }, 'Publish')) },
+        el: () => h('div', { className: 'a-ex-action' }, h(IFS.Button, { type: 'primary', disabled: true, disabledReason: false }, 'Publish')) },
     ],
     announce: [
       { kind: 'do', cap: 'Announce the visible words, politely, once the result is ready.',

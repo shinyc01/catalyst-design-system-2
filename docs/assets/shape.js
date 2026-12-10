@@ -40,7 +40,7 @@
     fig('Control, 4: Button L', h(IFS.Button, { type: 'secondary', size: 'l' }, 'Compare')),
     fig('Card, 4: ContentCard', h(IFS.ContentCard, { size: 's', title: 'Substation 12 rebuild', description: 'Capital · FY27' })),
     fig('Floating, 8: Menu', h(IFS.Menu, { inline: true, label: 'Actions', items: menuItems })),
-    fig('Pill: Chip, Badge, Avatar', h(IFS.Inline, { gap: '200', align: 'center' }, h(IFS.Chip, { defaultSelected: true }, 'Capital'), h(IFS.Badge, { color: 'black' }, 'Shape'), h(IFS.Avatar, { name: 'Dana Ortiz', type: 'auto', size: 'm' })))));
+    fig('Pill: Chip, Badge, Avatar', h(IFS.Inline, { gap: '200', align: 'center' }, h(IFS.Chip, { defaultSelected: true }, 'Capital'), h(IFS.Badge, { color: 'white' }, 'Shape'), h(IFS.Avatar, { name: 'Dana Ortiz', type: 'auto', size: 'm' })))));
   mount($('#stroke-kit'), h('div', { className: 'd-kits' },
     fig('Default, 1: the field line', h('div', { className: 'd-kit__field' }, h(IFS.TextField, { size: 'm', label: 'Investment name', defaultValue: 'Substation 12 rebuild' }))),
     fig('Selected, 2: a selected card', h(IFS.ContentCard, { size: 's', selected: true, title: 'Alternative B', description: 'Lowest risk at the same cost' })),
@@ -57,7 +57,7 @@
   const HOLDS = {
     base: 'The page.', sticky: 'Sticky headers and bars.', panels: 'Panels.', floating: 'Cooper chat and button, the floating drawer, over panels, the floating bar, other people’s cursors.',
     popover: 'Popovers, menus, select lists, date pickers, the notification tray.', 'selection-overlay': 'Selection overlays.', 'modal-overlay': 'The scrim.', modal: 'Modals, Cooper search.',
-    toast: 'Snackbars, Documents feedback.', tooltip: 'Tooltips.', max: 'Cooper’s cursor, the drag ghost and every dragged or keyboard-picked item (a lifted chart card), global loading.',
+    toast: 'Toast notifications, Documents feedback.', tooltip: 'Tooltips.', max: 'Cooper’s cursor, the drag ghost and every dragged or keyboard-picked item (a lifted chart card), global loading.',
   };
   $('#bands').innerHTML = T.tokens.filter(t => t.name.startsWith('--z-index-')).map(t => { const b = t.name.replace('--z-index-', '');
     return `<tr><td><span class="d-namecell"><code>${t.name}</code><span data-copy="${t.name}"></span></span></td><td data-label="Value" class="d-num">${esc(t.values.comfortable)}</td><td data-label="Holds">${esc(HOLDS[b] || '')}</td></tr>`; }).join('');
@@ -65,7 +65,7 @@
   /* 8 · Glass sample */
   mount($('#glass-sample'), h('div', { className: 'd-kits' },
     fig('Menu: dark glass', h(IFS.Menu, { inline: true, label: 'Actions', items: menuItems })),
-    fig('Snackbar: dark glass', h(IFS.Snackbar, { title: 'Alternative saved', onClose: () => {} }, 'Cooper will update the comparison.')),
+    fig('ToastNotification: dark glass', h(IFS.ToastNotification, { title: 'Alternative saved', onClose: () => {} }, 'Cooper will update the comparison.')),
     fig('Tooltip: solid page colour', h(IFS.Tooltip, { inline: true, content: 'Open the evidence chain' }))));
 
   /* Do / Don't pairs */

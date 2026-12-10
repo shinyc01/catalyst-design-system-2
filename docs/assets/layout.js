@@ -106,7 +106,7 @@
     h(IFS.Button, { type: 'secondary', size: 'm', iconRight: 'arrow-chevron-down' }, 'Actions'),
     h(IFS.Menu, { inline: true, label: 'Actions', items: [{ label: 'Edit', icon: 'system-edit-rename' }, { label: 'Duplicate', icon: 'copy' }, { label: 'Move to portfolio' }, { divider: true }, { label: 'Delete', danger: true }] })));
   mount($('#empty-sample'), h('div', { className: 'd-lp-card' },
-    h(IFS.EmptyState, { cause: 'empty-container', size: 'section', heading: 'No alternatives for this investment', body: 'Add an alternative to compare its cost, risk and value.', primaryAction: { label: 'Add alternative' } })));
+    h(IFS.RegionState, { cause: 'empty-container', size: 'section', heading: 'No alternatives for this investment', body: 'Add an alternative to compare its cost, risk and value.', primaryAction: { label: 'Add alternative' } })));
 
   /* Do / Don't pairs */
   const card = extra => h(IFS.ContentCard, Object.assign({ title: 'Southern Feeder replacement', description: 'Replace 14 km of overhead line with underground cable to cut outage minutes.' }, extra));

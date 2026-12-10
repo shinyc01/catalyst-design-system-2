@@ -7,14 +7,14 @@
 <title>TimePicker – Components – Catalyst Design System</title>
 <meta name="description" content="TimePicker: A time of day in a form or filter: type a time, or pick a round time from the list.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="time-picker" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>TimePicker</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.TimePicker</code></span><span>Figma: Time picker (Composition 15497:12972</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.TimePicker</code></span><span>Figma: Time picker (Composition 15497:12972</span></div>
     <p class="d-lead">A time of day in a form or filter: type a time, or pick a round time from the list.</p>
     <div id="review-slot" data-component="TimePicker"></div>
   </header>
@@ -47,18 +47,40 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Time of day; not NumberField with a unit (durations).</li><li>A time of day in a form or filter (Figma Time picker composition 15497:12972). Not for durations: use <a href="number-field.html">NumberField</a> with a unit.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Behaviour: typeable (any valid time, a pick is never forced); the list suggests round times (<code>step</code>, default 15) narrowed by what is typed, with a ✓ on the applied time; in 12-hour locales an AM / PM <a href="segmented-control.html">SegmentedControl</a> sits on top of the list (a / p also switch it). The time shows as the locale writes it (<a href="../kit/guide/rules.html#r-8-30">rule 8.30</a>); <code>value</code> is &quot;HH:mm&quot;. The accessible name adds the format; a time that cannot be read is explained under the field.</li><li>Esc closes the list and keeps the typed time, applying it when it reads, as <a href="date-picker.html">DatePicker</a> does.</li><li>Props: <code>value</code> / <code>defaultValue</code> / <code>onChange</code>, <code>label</code> (&quot;Time&quot;), <code>size</code> m | l | xl, <code>step</code>, <code>min</code> / <code>max</code>, <code>hour12</code>, <code>format</code>, plus the field props.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>TimePicker</h3></div>
-      <div class="d-stage" data-sample data-gallery="selection.jsx" data-index="8" data-name="TimePicker" role="region" aria-label="TimePicker examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of TimePicker the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="selection.jsx" data-index="8" data-name="TimePicker" role="region" aria-label="TimePicker variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft"><code>size="m"</code> M (default) · <code>size="l"</code> L · <code>size="xl"</code> XL.</p>    <p class="d-soft cp-na">The kit gallery has no size row for TimePicker yet; the sizes are listed above.</p>
   </section>
-
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">The kit gallery has no separate state row for TimePicker yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">TimePicker has close neighbours. Find the line that fits.</p>
@@ -90,6 +112,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.TimePicker</code></summary><div class="d-kitnotes"><p>Figma: Time picker (Composition 15497:12972, anatomy 15497:13020, Usage 15497:13040), 2.0.11.</p><p>A typeable field (the select-family field shell, clock icon) whose list suggests round times; any valid time can be typed, a pick is never forced.</p><p>Props: value &quot;HH:mm&quot; (24-hour, or null) / defaultValue / onChange(value), label (&quot;Time&quot;), placeholder, size m (default) | l | xl,</p><p>step (minutes between suggestions, default 15::00:15:30:45), min / max (&quot;HH:mm&quot;), hour12 (default: as the locale writes times, <a href="../kit/guide/rules.html#r-8-30">rule 8.30</a>),</p><p>format(value) (default IFS.format.time, with hour12 set, the locale's time in that clock), clearable, error, warning, disabled, required, description, listPosition, aria-label.</p><p>The list: an AM / PM SegmentedControl on top (12-hour locales only, the 24-hour list has no switch), then the suggestions narrowed by what is</p><p>typed, with a check on the applied time. Keys: ↓ / ↑ move through the suggestions, Enter picks (or reads the typed time), Esc closes and keeps the typed time, a / p switch the period.</p><p>The accessible name adds the format (&quot;, hh:mm&quot; or &quot;, hh:mm AM or PM&quot;); a time that cannot be read is explained under the field. Not for durations:</p><p>use a NumberField with a unit.</p><pre class="d-code"><code>function TimePicker({ value, defaultValue = null, onChange, label = 'Time', placeholder, size = 'm', step = 15, min, max, hour12: hour12Prop, format: formatProp, clearable = true, error, warning, disabled, required, description, listPosition = 'down', state, className, style, id, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="TimePicker"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -105,21 +128,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

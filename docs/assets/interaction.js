@@ -11,9 +11,9 @@
   /* 3 · The state ladder: rest · hover · pressed · selected · disabled. Each cell is the kit component in that state. */
   const none = () => h('span', { className: 'd-ix-ladder__none' }, '—');
   const LADDER = [
-    ['Ghost button', '0 → 8 → 5', s => h(IFS.Button, { type: 'ghost', iconLeft: 'chat-share', state: s, tabIndex: -1 }, 'Share'), null, () => h(IFS.Button, { type: 'ghost', iconLeft: 'chat-share', disabled: true }, 'Share')],
-    ['Secondary button', '10 → 20 → 5', s => h(IFS.Button, { type: 'secondary', state: s, tabIndex: -1 }, 'Edit'), null, () => h(IFS.Button, { type: 'secondary', disabled: true }, 'Edit')],
-    ['Primary button', 'white 100 → 75 → 60', s => h(IFS.Button, { type: 'primary', state: s, tabIndex: -1 }, 'Save'), null, () => h(IFS.Button, { type: 'primary', disabled: true }, 'Save')],
+    ['Ghost button', '0 → 8 → 5', s => h(IFS.Button, { type: 'ghost', iconLeft: 'chat-share', state: s, tabIndex: -1 }, 'Share'), null, () => h(IFS.Button, { type: 'ghost', iconLeft: 'chat-share', disabled: true, disabledReason: false }, 'Share')],
+    ['Secondary button', '10 → 20 → 5', s => h(IFS.Button, { type: 'secondary', state: s, tabIndex: -1 }, 'Edit'), null, () => h(IFS.Button, { type: 'secondary', disabled: true, disabledReason: false }, 'Edit')],
+    ['Primary button', 'white 100 → 75 → 60', s => h(IFS.Button, { type: 'primary', state: s, tabIndex: -1 }, 'Save'), null, () => h(IFS.Button, { type: 'primary', disabled: true, disabledReason: false }, 'Save')],
     ['Chip', '0 → 8 → 5; on is white', s => h(IFS.Chip, { state: s, tabIndex: -1 }, 'Capital'), () => h(IFS.Chip, { selected: true, tabIndex: -1 }, 'Capital'), () => h(IFS.Chip, { disabled: true }, 'Capital')],
     ['Nav item', '0 → 8 → 5; current 5', s => h(IFS.NavItem, { state: s, tabIndex: -1 }, 'Models'), () => h(IFS.NavItem, { active: true, tabIndex: -1 }, 'Models'), () => h(IFS.NavItem, { disabled: true }, 'Models')],
   ];
@@ -61,7 +61,7 @@
     const reload = () => { setLoading(true); setTimeout(() => setLoading(false), 1600); };
     return h('div', { className: 'd-ix-panel d-ix-card' },
       h('div', { className: 'd-ix-card__head' }, h('b', null, 'Spend forecast'), h(IFS.Button, { type: 'ghost', size: 's', iconLeft: 'arrow-refresh', onClick: reload }, 'Reload')),
-      h(IFS.LoadingRegion, { loading, label: 'spend forecast', skeleton: h(IFS.StatCard, { loading: true, title: 'Capex FY27', value: '' }) },
+      h(IFS.Skeleton, { loading, label: 'spend forecast', skeleton: h(IFS.StatCard, { loading: true, title: 'Capex FY27', value: '' }) },
         h(IFS.StatCard, { title: 'Capex FY27', value: IFS.format.money(19400000), description: '6 investments' })));
   }
   mount($('#ix-skeleton'), h(SkeletonCard));
@@ -74,7 +74,7 @@
   /* Do / Don't pairs */
   const Panel = (title, body) => h('div', { className: 'd-ix-panel' }, h('b', null, title), body);
   const stat = () => h(IFS.StatCard, { title: 'Capex FY27', value: IFS.format.money(19400000), description: '6 investments' });
-  const loadError = size => h(IFS.EmptyState, { cause: 'error', size, heading: 'Couldn’t load spend forecast', body: 'The server didn’t respond. Try again in a minute.', primaryAction: { label: 'Try again' } });
+  const loadError = size => h(IFS.RegionState, { cause: 'error', size, heading: 'Couldn’t load spend forecast', body: 'The server didn’t respond. Try again in a minute.', primaryAction: { label: 'Try again' } });
   const PAIRS = {
     'tokens': [
       { kind: 'do', cap: 'Use the state tokens for hover and pressed fills.',
@@ -95,7 +95,7 @@
           h('span', { className: 'd-ix-reason' }, 'Only portfolio owners can publish.'))) },
       { kind: 'dont', cap: 'Don’t disable Save to show that a form isn’t finished.', why: 'A grey button doesn’t say what is missing or where.',
         el: () => h('div', { className: 'd-ix-form' }, h(IFS.TextField, { label: 'Scenario name', required: true, size: 'm' }),
-          h('div', { className: 'd-ix-form__actions' }, h(IFS.Button, { type: 'primary', disabled: true }, 'Save'))) },
+          h('div', { className: 'd-ix-form__actions' }, h(IFS.Button, { type: 'primary', disabled: true, disabledReason: false }, 'Save'))) },
     ],
     'failure': [
       { kind: 'do', cap: 'Show the error inside the card that couldn’t load.', why: 'The rest of the page keeps working.',

@@ -7,14 +7,14 @@
 <title>Sankey – Components – Catalyst Design System</title>
 <meta name="description" content="Sankey: Flows between stages, drawn as bands between nodes.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="sankey" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">9 · Canvas and map</a></div>
     <h1>Sankey</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.Sankey</code></span><span>Figma: sankey-organism = column strip</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.Sankey</code></span><span>Figma: sankey-organism = column strip</span></div>
     <p class="d-lead">Flows between stages, drawn as bands between nodes.</p>
     <div id="review-slot" data-component="Sankey"></div>
   </header>
@@ -47,31 +47,53 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Flow: how a total splits through stages (budget allocation, value decomposition, goal → objective → model lineage); band width = value.</li><li>Column header for the Sankey canvas view.</li><li>Sankey canvas body; building block of <code>sankey-organism</code>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Figma refresh: <code>compact</code> (the 24-high strip, Figma Expanded=False) and the zoom ruler under the strip (<code>ruler</code>); column names in <code>--color-text-soft</code> (NV-15: at least 4.5:1 on page, card and card in card, Dark and Light); focus highlights a path as hover does and a source block is a tab stop; with <code>onNodeClick</code> nodes are buttons, Enter / Space; with more than one source block a period legend under the strip (each source's colour and <code>period</code>); the body scrolls when the content is taller than <code>height</code>, strip and Fit stay put; <code>node.disabled</code> is passed on.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>Sankey</h3></div>
-      <div class="d-stage" data-sample data-gallery="canvas.jsx" data-index="10" data-name="Sankey" role="region" aria-label="Sankey examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of Sankey the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="canvas.jsx" data-index="10" data-name="Sankey" role="region" aria-label="Sankey variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: Sankey has no <code>size</code> prop.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="sankey-node">
-    <h2 id="sankey-node">SankeyNode</h2>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">The kit gallery has no separate state row for Sankey yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft">Sankey is built from these parts. Each is part of it and is never placed on its own.</p>
+    <h3 id="sankey-node">SankeyNode</h3>
     <p class="d-soft">One Sankey node; building block. In the kit as <code>IFS.SankeyNode</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="canvas.jsx" data-index="9" data-name="SankeyNode" role="region" aria-label="SankeyNode example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>default</code></td><td>default|measure, label, from</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>, from</td></tr><tr><td><code>from</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>to</code></td><td><span class="d-softer">—</span></td><td>(values, e.g. &quot;$1.24B&quot; → &quot;$1.27B&quot;, leave <code>to</code> out for a single value)</td></tr><tr><td><code>change</code></td><td><span class="d-softer">—</span></td><td>(e.g. &quot;4.5%&quot;, Figma compare-data, shown on hover)</td></tr><tr><td><code>changeDirection</code></td><td><code>down</code></td><td>down|up, disabled, state hover (gallery)</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>, state hover (gallery)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>accent</code></td><td><span class="d-softer">—</span></td><td>colour of the left accent bar used by the organism (css colour / var).</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>the node is a button (role=&quot;button&quot;, Enter / Space run it); without it no role.</td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-  </section>
-  <section class="d-section" aria-labelledby="sankey-header">
-    <h2 id="sankey-header">SankeyHeader</h2>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>default</code></td><td>default|measure, label, from</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>, from</td></tr><tr><td><code>from</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>to</code></td><td><span class="d-softer">—</span></td><td>(values, e.g. &quot;$1.24B&quot; → &quot;$1.27B&quot;, leave <code>to</code> out for a single value)</td></tr><tr><td><code>change</code></td><td><span class="d-softer">—</span></td><td>(e.g. &quot;4.5%&quot;, Figma compare-data, shown on hover)</td></tr><tr><td><code>changeDirection</code></td><td><code>down</code></td><td>down|up, disabled, state hover (gallery)</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td>, state hover (gallery)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>accent</code></td><td><span class="d-softer">—</span></td><td>colour of the left accent bar used by the organism (css colour / var).</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>the node is a button (role=&quot;button&quot;, Enter / Space run it); without it no role.</td></tr><tr><td><code>onKeyDown</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h3 id="sankey-header">SankeyHeader</h3>
     <p class="d-soft">Column header of a Sankey chart; building block. In the kit as <code>IFS.SankeyHeader</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="canvas.jsx" data-index="9" data-name="SankeyNode" role="region" aria-label="SankeyHeader example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>abbr</code></td><td><span class="d-softer">—</span></td><td>(&quot;MEAS.&quot;), fromLabel, toLabel, from, to.</td></tr><tr><td><code>fromLabel</code></td><td><span class="d-softer">—</span></td><td>, toLabel, from, to.</td></tr><tr><td><code>toLabel</code></td><td><span class="d-softer">—</span></td><td>, from, to.</td></tr><tr><td><code>from</code></td><td><span class="d-softer">—</span></td><td>, to.</td></tr><tr><td><code>to</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>abbr</code></td><td><span class="d-softer">—</span></td><td>(&quot;MEAS.&quot;), fromLabel, toLabel, from, to.</td></tr><tr><td><code>fromLabel</code></td><td><span class="d-softer">—</span></td><td>, toLabel, from, to.</td></tr><tr><td><code>toLabel</code></td><td><span class="d-softer">—</span></td><td>, from, to.</td></tr><tr><td><code>from</code></td><td><span class="d-softer">—</span></td><td>, to.</td></tr><tr><td><code>to</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for Sankey yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -103,6 +125,7 @@ const phases = [
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Sankey</code></summary><div class="d-kitnotes"><p>Figma: sankey-organism (4457:53304) = column strip + sankey-chart (1853:12398) built from sankey-atom/-header.</p><p>&quot;Flow: how a total splits through stages (budget allocation, value decomposition, goal → objective → model lineage);</p><p>band width = value.&quot;</p><p>Props:</p><p>columns = [{ id, label, header?: SankeyHeader props }] (left → right)</p><p>nodes = [{ id, column, label, from, to, change, type: default|measure|source, count?, color?: violet|green }]</p><p>type=source draws the tall coloured source block (first column, e.g. &quot;6 Goals&quot;).</p><p>links = [{ source, target, value }] — band colour follows the source block it descends from.</p><p>height (chart body px, default 575), onNodeClick(node), showFit + onFit (value-map-button Input in the corner).</p><p>Figma refresh</p><p>NV-14 compact (Figma Expanded=False: the 24-high strip) and the zoom ruler under the strip (ruler, default true), as CanvasColumns.</p><p>DV-10 focus highlights a node's path as hover does; a source block is a tab stop. DV-11 nodes are buttons with onNodeClick.</p><p>DV-13 with more than one source block, a period legend under the strip: each source's colour and its <code>period</code> (default its label).</p><p>DV-14 the body scrolls when the laid-out content is taller than <code>height</code>; the strip and Fit stay put. DV-15 node.disabled is passed on</p><p>(no click).</p><pre class="d-code"><code>function Sankey({ columns = [], nodes = [], links = [], height = 575, onNodeClick, showFit = true, onFit, compact, ruler = true, className, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="Sankey"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -118,21 +141,21 @@ const phases = [
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

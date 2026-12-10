@@ -7,14 +7,14 @@
 <title>Timeline – Components – Catalyst Design System</title>
 <meta name="description" content="Timeline: A list of activity entries joined by a line.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="timeline" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">7 · Data display</a></div>
     <h1>Timeline</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.Timeline</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.Timeline</code></span></div>
     <p class="d-lead">A list of activity entries joined by a line.</p>
     <div id="review-slot" data-component="Timeline"></div>
   </header>
@@ -44,45 +44,70 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Activity feed entry.</li><li>The timeline base: build any activity/timeline entry type from slots (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Legacy cards (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>). Legacy sets with no kit component: question-card, portfolio-card, submodel-card, impact-usage-card, photo-item, photo-gallery, capex-card, create-card, duplicate-framework-card. Kit-built legacy cards follow.</li><li>Recipes for the legacy sets: build them from kit parts, no new component.</li><li>- portfolio-card (1440:5847): <a href="content-card.html">ContentCard</a> with the portfolio name as the title (link to the portfolio), one cut-off line of key figures as the description (&quot;$2.14B · 87 investments · …&quot;), and a <a href="badge.html">Badge</a> at the end for its mode (&quot;Auto-action&quot;); loading = the ContentCard skeleton.</li><li>- create-card (1557:2849): <a href="content-card.html">ContentCard</a> with <code>onClick</code>, the title saying what it does (&quot;Upload a document&quot;) and a description of what happens next; the arrow shows on hover; disabled gives the reason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</li><li>- duplicate-framework-card (2479:26951): <a href="content-card.html">ContentCard</a> with a <a href="checkbox.html">Checkbox</a> in <code>control</code> (named by the title) for picking one or several frameworks; disabled gives the reason.</li><li>- capex-card (2095:9245): a folding <a href="content-card.html">ContentCard</a> (caret + title + <a href="checkbox.html">Checkbox</a> in the head, open: description, a <a href="badge.html">Badge</a> for the goal it aligns with, then sections of <a href="stat-card.html">StatCard</a> S values and label / value rows).</li><li>- impact-usage-card (1440:5297): <a href="readiness-status.html">ReadinessStatus</a> for the state plus a <a href="progress-bar.html">ProgressBar</a> (with its value) under a title; no card of its own.</li><li>- submodel-card (2670:6376): the <a href="node-card.html">NodeCard</a> family on the canvas; in a side list, <a href="sidebar-node-card.html">SidebarNodeCard</a>.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Activity feed entry.</li><li>The timeline base: build any activity/timeline entry type from slots (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Legacy cards (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>). Legacy sets with no kit component: question-card, portfolio-card, submodel-card, impact-usage-card, photo-item, photo-gallery, capex-card, create-card, duplicate-framework-card. Kit-built legacy cards follow.</li><li>Recipes for the legacy sets: build them from kit parts, no new component.</li><li>- portfolio-card (1440:5847): <code>ContentCard</code> with the portfolio name as the title (link to the portfolio), one cut-off line of key figures as the description (&quot;$2.14B · 87 investments · …&quot;), and a <code>Badge</code> at the end for its mode (&quot;Auto-action&quot;); loading = the ContentCard skeleton.</li><li>- create-card (1557:2849): <code>ContentCard</code> with <code>onClick</code>, the title saying what it does (&quot;Upload a document&quot;) and a description of what happens next; the arrow shows on hover; disabled gives the reason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</li><li>- duplicate-framework-card (2479:26951): <code>ContentCard</code> with a <a href="checkbox.html">Checkbox</a> in <code>control</code> (named by the title) for picking one or several frameworks; disabled gives the reason.</li><li>- capex-card (2095:9245): a folding <code>ContentCard</code> (caret + title + <a href="checkbox.html">Checkbox</a> in the head, open: description, a <code>Badge</code> for the goal it aligns with, then sections of <code>StatCard</code> S values and label / value rows).</li><li>- impact-usage-card (1440:5297): <code>Status kind=&quot;readiness&quot;</code> for the state plus a <code>ProgressBar</code> (with its value) under a title; no card of its own.</li><li>- submodel-card (2670:6376): the <a href="node-card.html">NodeCard</a> family on the canvas; in a side list, <a href="sidebar-node-card.html">SidebarNodeCard</a>.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>Timeline</h3></div>
-      <div class="d-stage" data-sample data-gallery="activity.jsx" data-index="0" data-name="Timeline" role="region" aria-label="Timeline examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of Timeline the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="activity.jsx" data-index="0" data-name="Timeline" role="region" aria-label="Timeline variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
-  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
 
-  <section class="d-section" aria-labelledby="timeline-item">
-    <h2 id="timeline-item">TimelineItem</h2>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="activity.jsx" data-index="0" data-name="Timeline" role="region" aria-label="Timeline sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: Timeline has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">No interactive states: it only shows content.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft">Timeline is built from these parts. Each is part of it and is never placed on its own.</p>
+    <h3 id="timeline-item">TimelineItem</h3>
     <p class="d-soft">The timeline base: build any activity/timeline entry type from slots (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>). In the kit as <code>IFS.TimelineItem</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="activity.jsx" data-index="0" data-name="Timeline" role="region" aria-label="TimelineItem example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Legacy cards (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>). Legacy sets with no kit component: question-card, portfolio-card, submodel-card, impact-usage-card, photo-item, photo-gallery, capex-card, create-card, duplicate-framework-card. Kit-built legacy cards follow.</li><li>Recipes for the legacy sets: build them from kit parts, no new component.</li><li>- portfolio-card (1440:5847): <a href="content-card.html">ContentCard</a> with the portfolio name as the title (link to the portfolio), one cut-off line of key figures as the description (&quot;$2.14B · 87 investments · …&quot;), and a <a href="badge.html">Badge</a> at the end for its mode (&quot;Auto-action&quot;); loading = the ContentCard skeleton.</li><li>- create-card (1557:2849): <a href="content-card.html">ContentCard</a> with <code>onClick</code>, the title saying what it does (&quot;Upload a document&quot;) and a description of what happens next; the arrow shows on hover; disabled gives the reason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</li><li>- duplicate-framework-card (2479:26951): <a href="content-card.html">ContentCard</a> with a <a href="checkbox.html">Checkbox</a> in <code>control</code> (named by the title) for picking one or several frameworks; disabled gives the reason.</li><li>- capex-card (2095:9245): a folding <a href="content-card.html">ContentCard</a> (caret + title + <a href="checkbox.html">Checkbox</a> in the head, open: description, a <a href="badge.html">Badge</a> for the goal it aligns with, then sections of <a href="stat-card.html">StatCard</a> S values and label / value rows).</li><li>- impact-usage-card (1440:5297): <a href="readiness-status.html">ReadinessStatus</a> for the state plus a <a href="progress-bar.html">ProgressBar</a> (with its value) under a title; no card of its own.</li><li>- submodel-card (2670:6376): the <a href="node-card.html">NodeCard</a> family on the canvas; in a side list, <a href="sidebar-node-card.html">SidebarNodeCard</a>.</li></ul>
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>marker</code></td><td><span class="d-softer">—</span></td><td>node for the marker slot (overrides avatar/icon)</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>/icon</td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>icon name in the marker</td></tr><tr><td><code>markerSize</code></td><td><code>s</code></td><td>s|m</td></tr><tr><td><code>connector</code></td><td><code>solid</code></td><td>solid|dash|none (none = last entry)</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(name, Heading/H3)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>label text or Badge props (badge-atom White M)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>(role line)</td></tr><tr><td><code>time</code></td><td><span class="d-softer">—</span></td><td>(right column)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>body text (Body/M regular, secondary)</td></tr><tr><td><code>content</code></td><td><span class="d-softer">—</span></td><td>node that replaces the whole default content (the Figma &quot;Content slot&quot;)</td></tr><tr><td><code>aside</code></td><td><span class="d-softer">—</span></td><td>node replacing the right column.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-  </section>
-  <section class="d-section" aria-labelledby="timeline-marker">
-    <h2 id="timeline-marker">TimelineMarker</h2>
+    <h4>How it behaves</h4><ul class="d-list d-soft"><li>Legacy cards (<a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>). Legacy sets with no kit component: question-card, portfolio-card, submodel-card, impact-usage-card, photo-item, photo-gallery, capex-card, create-card, duplicate-framework-card. Kit-built legacy cards follow.</li><li>Recipes for the legacy sets: build them from kit parts, no new component.</li><li>- portfolio-card (1440:5847): <code>ContentCard</code> with the portfolio name as the title (link to the portfolio), one cut-off line of key figures as the description (&quot;$2.14B · 87 investments · …&quot;), and a <code>Badge</code> at the end for its mode (&quot;Auto-action&quot;); loading = the ContentCard skeleton.</li><li>- create-card (1557:2849): <code>ContentCard</code> with <code>onClick</code>, the title saying what it does (&quot;Upload a document&quot;) and a description of what happens next; the arrow shows on hover; disabled gives the reason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</li><li>- duplicate-framework-card (2479:26951): <code>ContentCard</code> with a <a href="checkbox.html">Checkbox</a> in <code>control</code> (named by the title) for picking one or several frameworks; disabled gives the reason.</li><li>- capex-card (2095:9245): a folding <code>ContentCard</code> (caret + title + <a href="checkbox.html">Checkbox</a> in the head, open: description, a <code>Badge</code> for the goal it aligns with, then sections of <code>StatCard</code> S values and label / value rows).</li><li>- impact-usage-card (1440:5297): <code>Status kind=&quot;readiness&quot;</code> for the state plus a <code>ProgressBar</code> (with its value) under a title; no card of its own.</li><li>- submodel-card (2670:6376): the <a href="node-card.html">NodeCard</a> family on the canvas; in a side list, <a href="sidebar-node-card.html">SidebarNodeCard</a>.</li></ul>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>marker</code></td><td><span class="d-softer">—</span></td><td>node for the marker slot (overrides avatar/icon)</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>/icon</td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>icon name in the marker</td></tr><tr><td><code>markerSize</code></td><td><code>s</code></td><td>s|m</td></tr><tr><td><code>connector</code></td><td><code>solid</code></td><td>solid|dash|none (none = last entry)</td></tr><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(name, Heading/H3)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>label text or Badge props (badge-atom White M)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>(role line)</td></tr><tr><td><code>time</code></td><td><span class="d-softer">—</span></td><td>(right column)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>body text (Body/M regular, secondary)</td></tr><tr><td><code>content</code></td><td><span class="d-softer">—</span></td><td>node that replaces the whole default content (the Figma &quot;Content slot&quot;)</td></tr><tr><td><code>aside</code></td><td><span class="d-softer">—</span></td><td>node replacing the right column.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h3 id="timeline-marker">TimelineMarker</h3>
     <p class="d-soft">Timeline marker (icon/avatar circle); building block of <code>activity-organism</code>. In the kit as <code>IFS.TimelineMarker</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="activity.jsx" data-index="0" data-name="Timeline" role="region" aria-label="TimelineMarker example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>s</code></td><td>s (24) | m (32)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>slot content (an icon, an Avatar, a status icon).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-  </section>
-  <section class="d-section" aria-labelledby="timeline-connector">
-    <h2 id="timeline-connector">TimelineConnector</h2>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>s</code></td><td>s (24) | m (32)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>slot content (an icon, an Avatar, a status icon).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h3 id="timeline-connector">TimelineConnector</h3>
     <p class="d-soft">Line between timeline markers; building block. In the kit as <code>IFS.TimelineConnector</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="activity.jsx" data-index="0" data-name="Timeline" role="region" aria-label="TimelineConnector example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>solid</code></td><td>solid|dash.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>solid</code></td><td>solid|dash.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for Timeline yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="content-card.html">ContentCard</a></li><li><a href="badge.html">Badge</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="stat-card.html">StatCard</a></li><li><a href="readiness-status.html">ReadinessStatus</a></li><li><a href="progress-bar.html">ProgressBar</a></li><li><a href="node-card.html">NodeCard</a></li><li><a href="sidebar-node-card.html">SidebarNodeCard</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="checkbox.html">Checkbox</a></li><li><a href="node-card.html">NodeCard</a></li><li><a href="sidebar-node-card.html">SidebarNodeCard</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
   </section>
   </div>
 
@@ -112,6 +137,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Timeline</code></summary><div class="d-kitnotes"><p>Timeline = a list of activity-organism entries (Figma &quot;in use example&quot;). The last entry drops its connector.</p><p>Props: items = TimelineItem props[] (each may carry <code>key</code>), or children = &lt;TimelineItem&gt;s; connector solid|dash for all entries.</p><pre class="d-code"><code>function Timeline({ items, connector = 'solid', children, className, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="Timeline"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -127,21 +153,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

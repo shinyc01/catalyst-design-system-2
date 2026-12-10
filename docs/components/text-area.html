@@ -7,14 +7,14 @@
 <title>TextArea – Components – Catalyst Design System</title>
 <meta name="description" content="TextArea: Several lines of text, such as a business case or a reason.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="text-area" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>TextArea</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.TextArea</code></span><span>Figma: text-area-organism</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.TextArea</code></span><span>Figma: text-area-organism</span></div>
     <p class="d-lead">Several lines of text, such as a business case or a reason.</p>
     <div id="review-slot" data-component="TextArea"></div>
   </header>
@@ -47,23 +47,48 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Single-line / multi-line text.</li><li>Multi-line text. L full page (starts 140 tall), M compact (starts 100). Width 140–400px. Grows with the text up to <code>maxHeight</code>, then scrolls inside; it never grows without end (2-D). No edit icon (IF-U2). Set <code>maxHeight</code> per use: a page form larger (default 400 at L), a dialog or chat input smaller (default 160 at M). <code>maxLength</code> shows the count &quot;n / max&quot; at the end of the description line, only when there is a limit; past it the count turns red and the field shows &quot;Shorten it to {max} characters&quot; (the limit isn't enforced while typing, so pasted text can be shortened).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>TextArea</h3></div>
-      <div class="d-stage" data-sample data-gallery="forms.jsx" data-index="1" data-name="TextArea" role="region" aria-label="TextArea examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of TextArea the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="forms.jsx" data-index="1" data-name="TextArea" role="region" aria-label="TextArea variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft"><code>size="l"</code> L (default) · <code>size="m"</code> M.</p>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="forms.jsx" data-index="1" data-name="TextArea" role="region" aria-label="TextArea sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for TextArea yet; the sizes are listed above.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="read-only">
-    <h2 id="read-only">Read-only</h2>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">The kit gallery has no separate state row for TextArea yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <h3 id="read-only">Read-only</h3>
     <p class="d-soft">Decided Dec 7 (2-A). For a value people may read and copy but not change, such as an approved or locked investment: a quiet box with no fill, no bottom line and a soft outline. The text stays full contrast, and Tab still reaches it. Disabled is for a field that does not apply right now; its text is faint on purpose.</p>
     <div class="d-stage" id="read-only-text-area" data-readonly-for="TextArea" role="region" aria-label="Read-only, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     <ul class="d-list d-soft"><li>Set <code>readOnly</code> on the field (rule 14.23).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -99,6 +124,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.TextArea</code></summary><div class="d-kitnotes"><p>Figma: text-area-organism (3024:9383)</p><p>Props: size l (starts 140 tall) | m (starts 100), label, hint, placeholder, description, error, warning, readOnly, disabled, iconLeft,</p><p>cooper, cooperWriting (IF-U3, as TextField), required (the * marker + native <code>required</code>, as TextField), value / defaultValue / onChange(value, event), state hover|focus|typing (gallery only).</p><p>2-D: the box grows with the text up to <code>maxHeight</code>, then scrolls inside; it never grows without end. Set it per use: a page</p><p>form larger, a dialog or chat input smaller (a number in px, or a CSS length, default 400 at l, 160 at m, the sizes the owner saw).</p><p>maxLength: the count &quot;n / max&quot; shows at the end of the description line, only when there is a limit; past the limit it turns red and</p><p>the field shows the error &quot;Shorten it to {max} characters&quot; (or your <code>error</code>). The limit is not enforced while typing, so pasted text can be shortened.</p><p>suffix (Figma show-right-text): a code or unit at the top end of the box. cooper + onCooperChange: the mark stays until the</p><p>first edit. Read-only inside IFS.Form busy.</p><pre class="d-code"><code>function TextArea({ size = 'l', label, hint, description, error, warning, disabled, readOnly: readOnlyProp, iconLeft, suffix, cooper, onCooperChange, cooperWriting, cooperDoneLabel, generating, required, maxHeight, maxLength, value, defaultValue = '', onChange, state, className, style, id, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="TextArea"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -114,22 +140,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/forms-decided.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/forms-decided.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

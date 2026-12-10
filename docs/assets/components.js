@@ -23,6 +23,37 @@
     mounted.set(el, root);
     root.render(h(Boundary, null, h(e.render)));
     if (onDone) requestAnimationFrame(() => setTimeout(() => onDone(el), 60));
+    if (el.dataset.rows) requestAnimationFrame(() => setTimeout(() => keepRows(el), 60));
+  }
+
+  /* ---------- Variants / Sizes / States (Dec 10 page format): one kit example, only the rows of that section ----------
+     A row goes by its label: "sizes …" or "size=…" is a size row; a state word (hover, pressed, focus, disabled, loading,
+     states …) a state row; every other row is a variant. A column-header row (labels only) always shows. An example with
+     no row for the section hides; when none of the section's examples has one, its one-line note shows instead. */
+  const rowKind = label => /\bsizes?\b|\bsize\s*[=:]/i.test(label) ? 'sizes'
+    : /\bstates?\b|\b(rest|hover|pressed|focus|focused|disabled|loading|typing|read-?only|open)\b/i.test(label) ? 'states' : 'variants';
+  function keepRows(el) {
+    const kind = el.dataset.rows;
+    const rows = [...el.querySelectorAll('.g-row')].filter(r => !r.parentElement.closest('.g-row'));
+    const isHead = r => r.children.length && [...r.children].every(k => k.classList.contains('g-label'));
+    let kept = 0;
+    if (!rows.length) kept = kind === 'variants' ? 1 : 0; // an example without labelled rows is one look: a variant
+    rows.forEach(r => {
+      if (isHead(r)) return;
+      const lab = (r.querySelector(':scope > .g-label') || {}).textContent || '';
+      const keep = rowKind(lab) === kind;
+      r.style.display = keep ? '' : 'none';
+      if (keep) kept++;
+    });
+    if (!kept) rows.forEach(r => { r.style.display = 'none'; });
+    const ex = el.closest('.d-example');
+    if (ex) { ex.dataset.kept = kept ? 'yes' : 'no'; if (!kept) ex.hidden = true; }
+    const sec = el.closest('.d-section');
+    if (sec) {
+      const all = [...sec.querySelectorAll(`.d-example[data-rows-of="${kind}"]`)];
+      const none = sec.querySelector(`[data-rows-none="${kind}"]`);
+      if (none && all.every(x => x.dataset.kept === 'no')) none.hidden = false;
+    }
   }
 
   /* ---------- lists the kit opens at the end of <body> (open Select, DatePicker…) ----------

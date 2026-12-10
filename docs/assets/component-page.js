@@ -100,8 +100,10 @@
   if (pg && S.playground) draw(pg, h(Playground));
 
   /* ---------- live visuals ---------- */
+  // fam-* keys: the button family table every button page shares (assets/button-family.js, Dec 10).
+  const LIVE = Object.assign({}, window.CATALYST_FAMILY_LIVE || {}, S.live || {});
   document.querySelectorAll('[data-live]').forEach(el => {
-    const f = S.live && S.live[el.dataset.live];
+    const f = LIVE[el.dataset.live];
     if (f) { el.innerHTML = ''; draw(el, f()); }
   });
 
@@ -112,10 +114,11 @@
   function States() {
     const st = S.states;
     const [t, setT] = React.useState(st.default);
+    // Dec 10: States is its own section (its h2 is in the page); the strip keeps its own variant pick.
     return h(React.Fragment, null,
-      h('div', { className: 'cp-sub-head' },
-        h('h3', { id: 'states' }, 'States'),
-        h(IFS.SegmentedControl, { size: 's', value: t, onChange: setT, 'aria-label': 'Show the states of', options: st.variants })),
+      st.variants && st.variants.length > 1 ? h('div', { className: 'cp-sub-head' },
+        h('span', { className: 'cp-label', id: 'states-of' }, 'Show the states of'),
+        h(IFS.SegmentedControl, { size: 's', value: t, onChange: setT, 'aria-labelledby': 'states-of', options: st.variants })) : null,
       h('div', { className: 'cp-states', 'data-sample': '' }, st.items.map(s => h('div', { key: s.name, className: 'cp-state' },
         h('div', { className: 'cp-state__visual', inert: '' }, h(Boundary, null, s.render(t))),
         h('div', { className: 'cp-state__text' }, h('b', null, s.name), h('span', null, s.text))))));
@@ -154,6 +157,88 @@
     requestAnimationFrame(() => setTimeout(place, 80));
     new ResizeObserver(() => place()).observe(an);
     window.addEventListener('docs-density', () => setTimeout(place, 80));
+  }
+
+  /* ---------- kit anatomy (Dec 10): charts and chat panels, pinned on the kit's own render ----------
+     data-kit-anatomy = { root, parts: [{ name, sel, own }] } (gen-components.mjs KIT_ANATOMY). The main picture is the root (card or
+     panel) of the gallery example with the most parts; each part found elsewhere (own: the loading and empty states) gets its own
+     picture. Parts the component doesn't have leave the list, and the rest are numbered in order. */
+  const ka = document.querySelector('[data-kit-anatomy]');
+  const kaEntry = ka && ((window.CATALYST_GALLERY || {})[ka.dataset.gallery] || [])[+ka.dataset.index];
+  if (kaEntry) {
+    const spec = JSON.parse(ka.dataset.kitAnatomy);
+    const list = ka.parentElement.querySelector('.cp-anat__list');
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    // Keep one element of the render: hide its siblings at every level up to the picture.
+    const isolate = (pic, keep) => { for (let n = keep; n && n !== pic && n.parentElement; n = n.parentElement) [...n.parentElement.children].forEach(x => { if (x !== n) x.style.display = 'none'; }); };
+    const picture = async () => {
+      const pic = document.createElement('div');
+      pic.className = 'cp-stage cp-anat__kit';
+      pic.setAttribute('data-sample', '');
+      pic.inert = true;
+      ka.appendChild(pic);
+      const host = document.createElement('div');
+      pic.appendChild(host);
+      draw(host, h(kaEntry.render));
+      await wait(300);
+      return pic;
+    };
+    const pinIn = (pic, root, items) => { // items: [{ el, n }]
+      pic.querySelectorAll(':scope > .cp-anat__pin').forEach(p => p.remove());
+      const box = pic.getBoundingClientRect(), rtl = getComputedStyle(pic).direction === 'rtl';
+      const gap = 32, apart = 28; // pin line length and the least distance between two pins: picture geometry, not tokens
+      const top = root.getBoundingClientRect().top - gap;
+      const xs = [];
+      items.forEach(({ el, n }) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width && !r.height) return;
+        let x = r.left + r.width / 2; // the middle of the part; pins that would touch move apart
+        while (xs.some(v => Math.abs(v - x) < apart)) x += apart;
+        xs.push(x);
+        const pin = document.createElement('span');
+        pin.className = 'cp-anat__pin';
+        pin.innerHTML = `<b aria-hidden="true">${n}</b><i></i>`;
+        pin.style.insetInlineStart = (rtl ? box.right - x : x - box.left) + 'px';
+        pin.style.insetBlockStart = (top - box.top) + 'px';
+        pin.style.blockSize = Math.max(gap, r.top - top) + 'px';
+        pic.appendChild(pin);
+      });
+    };
+    (async () => {
+      ka.innerHTML = '';
+      const shots = []; // { pic, root, parts: [index] }
+      const found = new Set();
+      const main = await picture();
+      const roots = [...main.querySelectorAll(spec.root)];
+      const score = r => spec.parts.filter(p => !p.own && r.querySelector(p.sel)).length;
+      const best = roots.reduce((a, r) => (!a || score(r) > score(a) ? r : a), null);
+      if (best && score(best)) {
+        isolate(main, best);
+        const ps = spec.parts.map((p, i) => i).filter(i => !spec.parts[i].own && best.querySelector(spec.parts[i].sel));
+        ps.forEach(i => found.add(i));
+        shots.push({ pic: main, root: best, parts: ps.map(i => [i, best.querySelector(spec.parts[i].sel)]) });
+      } else main.remove();
+      for (const [i, p] of spec.parts.entries()) {
+        if (found.has(i)) continue;
+        for (const sel of p.sel.split(',').map(x => x.trim())) {
+          const pic = await picture();
+          const el = pic.querySelector(sel);
+          if (!el) { pic.remove(); continue; }
+          const root = el.closest(spec.root) || el;
+          isolate(pic, root);
+          found.add(i);
+          shots.push({ pic, root, parts: [[i, el]] });
+        }
+      }
+      // Number the parts that are there, in list order; drop the rest from the list.
+      const num = new Map();
+      spec.parts.forEach((p, i) => { const li = list && list.querySelector(`[data-part="${i}"]`); if (!found.has(i)) { if (li) li.remove(); } else num.set(i, num.size + 1); });
+      const place = () => shots.forEach(s => pinIn(s.pic, s.root, s.parts.map(([i, el]) => ({ el, n: num.get(i) }))));
+      requestAnimationFrame(() => setTimeout(place, 80));
+      const ro = new ResizeObserver(() => place());
+      shots.forEach(s => ro.observe(s.pic));
+      window.addEventListener('docs-density', () => setTimeout(place, 80));
+    })();
   }
 
   /* ---------- Do / Don't ---------- */

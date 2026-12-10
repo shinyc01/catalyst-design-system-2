@@ -1,4 +1,4 @@
-# Catalyst Design System 2.0.11 — components and patterns
+# Catalyst Design System 2.0.13 — components and patterns
 
 The catalogue: which component to use for what, then how the patterns work. Rules live in [rules.md](rules.md) and are referenced by number, not repeated. Full props: [`dist/api.md`](../dist/api.md). Figma keys, node ids, variant axes and review items: [figma.json](figma.json).
 
@@ -30,9 +30,9 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Time of day | `TimePicker` (2.0.11) | `NumberField` with a unit (durations) |
 | Applied filter value or suggestion, clickable | `Chip` | `Badge` (read-only) |
 | A row of quick-filter chips (only where a table or map needs filters beyond its column filters, rule 14.5) | `ChipRow` (one line: quick filters scroll with a fade; removable set values `fold` into "+N", B5) | chips that wrap and push the content down; a row of applied-filter chips (they live behind the filter button, SR-4) |
-| Read-only status or category | `Badge`, `Indicator` | `Chip` |
-| Status that matters (risk, health) | `RiskStatus` | `StatusIndicator` (dot only) |
-| Readiness / completion gate | `ReadinessStatus` | `RiskStatus` |
+| Read-only category (Badge) or status (Indicator, Status) | `Badge`, `Indicator` | `Chip` |
+| Status that matters (risk, health) | `Status kind="risk"` | `Indicator` with no text (dot only) |
+| Readiness / completion gate | `Status kind="readiness"` | `Status kind="risk"` |
 | Stages (L1) / a stage's sections or one entity's own pages (L2, rule 14.19) | `NavBar` / `SideNav` | `Tabs` |
 | Peer views in a page; table filter on a library page | `Tabs` | `SegmentedControl` |
 | Where an item is in its lifecycle | `StageProgress` (non-interactive; was `Stepper`) | `Tabs`, `ProgressBar` |
@@ -40,8 +40,8 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | A whole trail, only where a screen truly needs it | `Breadcrumb` | — |
 | Step through items one at a time | `Pager` | table pagination |
 | Short hint on hover / focus | `Tooltip` | `Popover` (interactive) |
-| Info / warning / error about this region, while you view it | `InlineNotification` (was `Alert`) | `Snackbar` (the result of the user's own action, Undo) |
-| News the user didn't cause (approved, finished) | Notification (`NotificationCard` in the tray) + a live `Snackbar` with the person's avatar | a success `InlineNotification` (rule 14.12) |
+| Info / warning / error about this region, while you view it | `InlineNotification` (was `Alert`) | `ToastNotification` (the result of the user's own action, Undo) |
+| News the user didn't cause (approved, finished) | Notification (`NotificationCard` in the tray) + a live `ToastNotification` with the person's avatar | a success `InlineNotification` (rule 14.12) |
 | Blocking task | `Modal` | `Drawer` |
 | Larger on-demand task, same view | `Drawer` | `Panel` (always on) |
 | Always-on side context | `Panel` | `Drawer` |
@@ -51,8 +51,8 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Any content card | `ContentCard` (M main, S nested) | legacy card sets |
 | One key metric | `StatCard` (`cards` for a row of them) | `ContentCard` |
 | Records | `DataTable` (static: `Table`) | card lists |
-| Nothing to show | `EmptyState` | a blank region, an inline notification |
-| Loading | skeleton in the owning component; `Spinner` for unknown shape | — |
+| Nothing to show | `RegionState` | a blank region, an inline notification |
+| Loading | `Skeleton loading` in the owning component; `RegionState cause="loading"` for an unknown shape; `InlineLoading` at the end of a list or for saving | — |
 | Chart on a dashboard | `DataVizCard` + a core chart | legacy named charts |
 | Layout spacing in a screen | `Stack`, `Inline` | hand-written flex + gap |
 | Comment on a canvas object | `CommentPin` → `CommentThread` | `Tooltip` |
@@ -64,7 +64,7 @@ Family note: `button` and `icon-button` have no atom/molecule split. `circular-b
 Looks (owner Dec 7; rule 7.1): Ghost and Tertiary hover and press with the control set (`--color-state-control-hover` / `-pressed`: Dark white 15 / 10, Light muted purple 500 at 15 / 20; 1-B3 D). Secondary has its own fill and edge (`--color-background-button-secondary*`, `--color-border-button*`: Dark white 20 + core 600 edge, hover white 30 + core 750, pressed white 5; Light muted purple 10 / 20 / 40 with a muted purple 200 / 300 edge; 1-B7 I, 1-B6 B). Tertiary has its own edge roles, so Light shows an edge too (`--color-border-button-tertiary*`: Light core 850, hover 750, pressed 900; 1-B1 B3). While pressed, Secondary, Tertiary and Ghost labels turn `--color-text-soft` (Light Secondary core 200; 1-B4 D), and their icon buttons' icons turn `--color-icon-soft` (AC-7, Dec 10). The Ghost icon is `--color-icon-soft` at rest and while pressed and `--color-icon` on hover (AC-6); tool toggles keep their own colours. **Opens a menu, popover or panel:** a trigger with `aria-haspopup="menu"` + `aria-expanded="true"` (`Menu` sets both) takes the open fill while the menu shows; so does a trigger with `aria-haspopup="dialog"` + `aria-expanded="true"` while its popover or panel shows (2.0.10, 11-F; owner Nov 30: fill only, no line): `Popover` sets both on its `trigger`, and `CollaboratorsButton`, the `DocumentsContext` documents button and the approval table's filter funnel get them. The look is one step above its hover: Ghost / Tertiary Dark white 20, Light muted purple 500 at 40 (`--color-state-control-open`); Secondary Dark white 40, Light 40 (`--color-background-button-secondary-open`); Primary Light muted purple 400, Dark keeps pressed (`--color-background-button-primary-open`); the label keeps its rest colour; a down caret at the end (`iconRight` `arrow-caret-down-filled` or `arrow-chevron-down`) turns up while open (200 ms, none with reduced motion).
 
 ### button · `Button`
-Use: Every action on this screen (rule 14.1; 1-L1, owner Dec 7). A move to another page is a `LinkButton` (below). Types and sizes: rule 14.2; icon sizes: rule 6.1. `loading` while its action runs: the loader replaces the left icon, `iconRight` hides, `aria-busy`, not clickable, label stays (rule 7.1); "{label}, loading" is announced once, politely, when it turns on (AC-1, AC-2). `disabled` + `disabledReason`: focusable, the reason in a tooltip and always as the button's screen-reader description; a permanent reason (a permission) also as visible text near the button (rule 9.10). Cooper type at rest (1-B2 D, owner Dec 7): the glow sits 120% down, Dark in cooper 600, Light 110% across; hover and press unchanged.
+Use: Every action on this screen (rule 14.1; 1-L1, owner Dec 7). A move to another page is a `LinkButton` (below). Types and sizes: rule 14.2; icon sizes: rule 6.1. `loading` while its action runs: the loader replaces the left icon, `iconRight` hides, `aria-busy`, not clickable, label stays (rule 7.1); "{label}, loading" is announced once, politely, when it turns on (AC-1, AC-2). `disabled` + `disabledReason`: focusable, the reason in a tooltip and always as the button's screen-reader description; a permanent reason (a permission) also as visible text near the button (rule 9.10). `disabled` with no `disabledReason` warns once per page in the console (AC-U6, owner Dec 10; `LinkButton`, `IconButton` and `AddNodeButton` too, one shared warning); `disabledReason={false}` marks a plain use rule 9.10 allows (an empty send box) and keeps it quiet. Cooper type at rest (1-B2 D, owner Dec 7): the glow sits 120% down, Dark in cooper 600, Light 110% across; hover and press unchanged.
 Deprecated: `href` (2.0.9, until 3.0; warns once): use `LinkButton`. It still renders `<a href>` with the Ghost look.
 Don't: Links inside user-authored content or to external resources — those stay links.
 
@@ -104,10 +104,10 @@ Use: An arrow icon button with indicator dot.
 Use: Opening a filter surface; dot = filters applied.
 
 ### FTA button · `FtaButton`
-Use: The Cooper FAB. Stroke/no-stroke depends on the surface: on a non-black surface (Explore) vs. on a black footer (Value). Hides while the chat is open (Cooper rule 3). With `indicator` its name adds ", new insight" (AC-10); on a black bar its tooltip is grey (`tooltipColor`, FB-8).
+Use: The Cooper FAB. Stroke/no-stroke depends on the surface: on a non-black surface (Explore) vs. on a black footer (Value). Hides while the chat is open (Cooper rule 3). Its label is "Ask Cooper" (owner Dec 10, W-1; was "Cooper"): the accessible name, and the tooltip "Ask Cooper" with the shortcut (Ctrl+. / ⌘.); the assistant itself stays "Cooper". With `indicator` its name adds ", new insight" (AC-10); on a black bar its tooltip is grey (`tooltipColor`, FB-8).
 
 ### prompt-button · `PromptButton`
-Use: Quick prompt placed near the Cooper FAB for fast interaction. A row of prompts is a group named "Suggested questions" (AC-12: the context bar, the floating corner and the empty chat panel).
+Use: Quick prompt placed near the Cooper FAB for fast interaction. A row of prompts is a group named "Suggested questions" (AC-12: the context bar, the floating corner and the empty chat panel). The label behaves as Button's (AC-A1, owner Dec 10; 1-B4): it keeps `--color-text` on hover and turns `--color-text-soft` while pressed.
 Don't: General actions — use `button`.
 
 ### value-map-button · `ValueMapButton`
@@ -133,6 +133,7 @@ Don't: Global toolbar actions.
 
 ### add-node-button · `AddNodeButton`
 Use: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button (AC-17). `disabled` + `disabledReason`: focusable, the reason in a tooltip and as its description (AC-18, rule 9.10).
+Edge (owner Dec 10, AC-U5; WCAG 1.4.11): the dashed edge at rest is `--color-border-input-strong` (4.04 Dark, 3.54 Light on the page; was `--color-border`, 2.04 / 1.26); hover `--color-border-input-strong-hover`, at least as strong; disabled keeps `--color-border`.
 
 ## Inputs
 
@@ -189,7 +190,7 @@ Use: The multi-select option popup.
 Use: Choosing several options.
 Notes: Editing happens in the popup (keyboard: rule 9.7). ✕ / Delete clears all, recoverable via an Undo toast. The tags stay inside the field; as many as fit (at most `maxTags`), then "+N" with the hidden names as its tooltip (3-F, Dec 8). The quiet variant shows "N selected".
 Selected on top (2.0.11, SC-16, owner Dec 8): the list opens with the picks first under "Selected" with the count, then the rest; the order is a snapshot taken on open, so nothing moves while it is open, and it re-sorts on the next open.
-2.0.11: "+N" and the quiet "N selected" show the hidden names in a Tooltip on hover and keyboard focus (SC-7, SC-8); the picked count is said once picking pauses (SC-10); clearing two or more values shows an Undo snackbar (SC-9); `optionsLoading` draws skeleton rows (SC-5).
+2.0.11: "+N" and the quiet "N selected" show the hidden names in a Tooltip on hover and keyboard focus (SC-7, SC-8); the picked count is said once picking pauses (SC-10); clearing two or more values shows an Undo toast (SC-9); `optionsLoading` draws skeleton rows (SC-5).
 
 ### signle-combobox-organism · `Combobox`
 Use: Single choice where the user types to filter the list.
@@ -199,7 +200,7 @@ Opening (owner Dec 8, rule 14.26; SC-U2): the list opens on a click or tap on th
 
 ### multiple-combobox-organism · `MultiSelect searchable`
 Use: Several choices with type-to-filter (long lists).
-Code (2.0.11, owner Dec 8; SC-14 to SC-17): `MultiSelect searchable`: one field and one list with MultiSelect (the tags, "+N" and its tooltip, Clear all with Undo, Selected on top). While typing the field shows the query, not the tags; an empty query brings them back and the picks stay; ✕ clears the query first. Space or Enter toggles and the list stays open; Backspace in an empty search removes the last pick (Undo snackbar); the result and picked counts are announced. Groups: "Selected" with the count, then "Suggested" (`listTitle`), "Results" while typing (`resultsTitle`).
+Code (2.0.11, owner Dec 8; SC-14 to SC-17): `MultiSelect searchable`: one field and one list with MultiSelect (the tags, "+N" and its tooltip, Clear all with Undo, Selected on top). While typing the field shows the query, not the tags; an empty query brings them back and the picks stay; ✕ clears the query first. Space or Enter toggles and the list stays open; Backspace in an empty search removes the last pick (Undo toast); the result and picked counts are announced. Groups: "Selected" with the count, then "Suggested" (`listTitle`), "Results" while typing (`resultsTitle`).
 Opening: rule 14.26.
 ### checkbox-atom · `Checkbox`
 Use: Bare checkbox inside tables, list rows and cards; supports indeterminate for parent rows.
@@ -251,7 +252,7 @@ In a row (B5, owner Dec 9): selection chips (preset quick filters) scroll sidewa
 2.0.11: `kind="suggestion"` (a one-shot pick: no pressed state, no ✕; SO-4); the ✕ is named "Remove {label}" (SO-5).
 
 ### chip row · `ChipRow`
-Use: A row of chips that stays on one line (kit-only), by use (B5, owner Dec 9; rule 14.5). **Quick filters people click** (the default; Command, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch, or Tab to a chip) with a fade on the side that has more, never "+N". **Removable set values** (`fold`; input chips): the chips that fit show, the rest go behind a "+N" chip that opens the compact popover (`Popover size="s"`, `moreTitle`, the count and ✕) listing them, each still removable (never a tooltip: it cannot hold buttons; 3-B, owner Dec 8). Never a row of applied filters (SR-4, owner Dec 9): applied filters live behind the filter button, which shows the dot while any is on. The +N sits outside the clipped row. Children are `Chip`s with keys; `label` names the group.
+Use: A row of chips that stays on one line (kit-only), by use (B5, owner Dec 9; rule 14.5). **Quick filters people click** (the default; Home, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch, or Tab to a chip) with a fade on the side that has more, never "+N". **Removable set values** (`fold`; input chips): the chips that fit show, the rest go behind a "+N" chip that opens the compact popover (`Popover size="s"`, `moreTitle`, the count and ✕) listing them, each still removable (never a tooltip: it cannot hold buttons; 3-B, owner Dec 8). Never a row of applied filters (SR-4, owner Dec 9): applied filters live behind the filter button, which shows the dot while any is on. The +N sits outside the clipped row. Children are `Chip`s with keys; `label` names the group.
 Don't: Filter a table that its column filters already cover: tables filter with their column filters by default; a chip row is only for a special table or a map that needs filters beyond its columns (rule 14.5).
 
 ### cooper-chip-atom · `CooperChip`
@@ -275,7 +276,7 @@ Use: One day cell in the calendar.
 
 ### date-picker-molecule · `Calendar`, `DatePicker`
 Use: Single date: clicking a day commits and closes, no Apply. Range: the second click commits the range, no Apply (owner Dec 8; `showApply` opts in). The field is typeable and stays in sync with the grid; the header opens a month/year view.
-Header (owner Dec 8; Fluent 2 / SAP / Ant pattern, research in figma-spec-check/CALENDAR-HEADER-RESEARCH.md): the title is the kit ghost `Button` S in Heading/H4 (owner Dec 8: one step below H3), the arrows the kit ghost `IconButton` S (`arrow-chevron-left` / `-right`, named in the kit Tooltip); no caret in any view and no custom header buttons. The title's label lines up with the day grid's start edge and the arrow icon with its end edge: the buttons are pulled out by their own padding, so the hover fill reaches outward (owner Dec 8). Title: "December 2026" in the day view (named "…, choose month and year", `aria-expanded` false), "2026" in the month view ("…, choose a year"), "2016 – 2027" in the year grid ("…, back to days"; a click returns to the day view). Arrows: "Previous / Next month" in the day view, "Previous / Next year" in the month view, "Previous / Next 12 years" in the year grid. A polite live region says the visible title when it changes. Keys: PageUp / PageDown a month, Shift+PageUp / PageDown a year (APG). `fill` takes the full card width (Command calendar): date cells keep 32 and spread.
+Header (owner Dec 8; Fluent 2 / SAP / Ant pattern, research in figma-spec-check/CALENDAR-HEADER-RESEARCH.md): the title is the kit ghost `Button` S in Heading/H4 (owner Dec 8: one step below H3), the arrows the kit ghost `IconButton` S (`arrow-chevron-left` / `-right`, named in the kit Tooltip); no caret in any view and no custom header buttons. The title's label lines up with the day grid's start edge and the arrow icon with its end edge: the buttons are pulled out by their own padding, so the hover fill reaches outward (owner Dec 8). Title: "December 2026" in the day view (named "…, choose month and year", `aria-expanded` false), "2026" in the month view ("…, choose a year"), "2016 – 2027" in the year grid ("…, back to days"; a click returns to the day view). Arrows: "Previous / Next month" in the day view, "Previous / Next year" in the month view, "Previous / Next 12 years" in the year grid. A polite live region says the visible title when it changes. Keys: PageUp / PageDown a month, Shift+PageUp / PageDown a year (APG). `fill` takes the full card width (Home calendar): date cells keep 32 and spread.
 2.0.11 code: `typeable` (default on, off for quiet; Enter or leaving the field reads it; `parse` for other formats; SO-8), `showApply` (opt-in, off by default: SO-10 reverted, owner Dec 8), the title steps through the views in the same popover, never a popover on a popover (SO-9): days → months → a 12-year grid; picking a year goes to its months, picking a month to its days (year, then month, then day). The ‹ › arrows stay (by month, by year, by 12 years); in the grids the arrow keys move across rows, PageUp / PageDown by year (months) or 12 years (years), Esc goes back one view. The picked fill fits its cell.
 `disabledDates` (SO-U1): an array of dates (`Date` or "YYYY-MM-DD") or a function `date => true`. The kit blocks no dates itself: which days are unavailable depends on the screen and the user, so the screen passes them in. Those days look disabled, stay reachable by the arrow keys, are read "…, unavailable" and cannot be picked; a typed one shows "{date} is not available. Choose another date". `min` / `max` work the same way.
 
@@ -291,7 +292,7 @@ Its own group (owner Dec 8): `Search` and `SmartSearch`.
 
 ### search-regular-organism · `Search`
 Use: Simple keyword/name search where the use case needs no AI (column filters, small lists). The default search is `SmartSearch`; which one is the screen's call by use case (Nov 20).
-Every surface (5-P1, owner Dec 9): a search in a popover, panel, drawer, modal or a list menu (the PhoneField country list, Cooper's chat search) is this `Search`, full width there, never a hand-made field; it shows the in-field `FilterButton` (`filter`, `filtersApplied` for the dot) only when that list has filters, none in a pick list. `Popover search` and `onFilter` draw it. `inputRef` and `onKeyDown` let a list search keep its own keys (↑ ↓ Enter run first).
+Every surface (5-P1, owner Dec 9): a search in a popover, panel, drawer, modal or a list menu (the PhoneField country list, Cooper's chat search) is this `Search`, full width there, never a hand-made field; it shows the in-field `FilterButton` (`filter`, `filtersApplied` for the dot) only when that list has filters, none in a pick list. `Popover search` and `onFilter` draw it. `inputRef` and `onKeyDown` let a list search keep its own keys (↑ ↓ Enter run first). 5-P1 covers `Search` only (owner Dec 10, NV-19): `SmartSearch` (the 248 pill in the map bar, with voice and clear) keeps the filter button beside it, as Figma draws it.
 Scope filter (2-E, owner Dec 8; SR-4, owner Dec 9: Global Search only): `scope` is the Global Search type pill at the start of the field (only "Assets", set by a type chip, Tab or a prefix), drawn as the kit's removable `Chip`; its ✕, Delete on the chip or Backspace in the empty field call `onScopeRemove`. Part of Search, not its own component; no other search shows a chip in the field.
 Filter button (SR-1, SR-9, owner Dec 9): `filter` draws the kit `FilterButton` (Tertiary S, 16 icon); `filtersApplied` shows its dot while any filter is on, popover open or closed (SR-4: applied filters live behind the button, never as chips). The magnifier is 16 (SR-7).
 Width (SR-6, owner Dec 9; rule 3.17): 360 by default and in a page or table toolbar, 248 in the map bar, full width inside a panel, drawer, popover or column filter. The same for `SmartSearch`.
@@ -300,6 +301,7 @@ Boundary (SR-8, owner Dec 9): a full 1 px inside edge in the field line colours 
 ### smart-search-organism · `SmartSearch`
 Use: The default search (AI search): keywords or natural-language queries, where the system interprets intent instead of only matching names.
 Dec 9 (owner): the focus ring on any focus, a click included (SR-5, rule 7.3); suggestions open on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code (SR-3, rule 14.26); the voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9); width and boundary as `Search` (SR-6, SR-8).
+Filter (owner Dec 10, NV-19): the filter button sits beside `SmartSearch`, never in the field (the pill already holds voice and clear); the in-field `FilterButton` of 5-P1 is `Search` only.
 Notes: Keep it visually distinct from column filters.
 2.0.11: "Listening" and "Stopped listening" are said (IF-10); `recording` keeps the listening look with a trailing "…" while words arrive (IF-11). `Search` takes `resultCount` (said politely, IF-9).
 
@@ -320,7 +322,7 @@ Use: A tree anywhere: the side nav rows, the Plan folder tree, a tree in a panel
 Notes: States, caret and guide line: rule 7.1 (nav rows). The caret is its own `--size-control-s` button (`aria-expanded`, "Expand {name}" / "Collapse {name}"); the folder icon sits `--space-50` low to meet the label's visual centre. Keyboard: in navigation rows are links or buttons and carets are buttons (Tab order); `role="tree"` gives the ARIA tree pattern for a data tree (one tab stop, ↑ ↓ move, → open / in, ← close / up, Home / End, Enter or Space picks).
 
 ### tab · `Tabs`
-Use: One tab; use `show-counter` for table filter tabs.
+Use: One tab; use `show-counter` for table filter tabs. A tab with 0 items stays enabled and shows "0" (NV-U3, owner Dec 10; rule 14.6); Figma's disabled "0" tab is not used.
 
 ### tab-organism · `Tabs`
 Use: Switching between peer views of one page; also the library table filter with counts (rule 14.6).
@@ -358,18 +360,19 @@ Notes (2.0.7): `item` (default "issue") names what it pages: buttons "Previous {
 Use: A short non-interactive label on hover and focus (text, status, date, avatar, metadata), 4 from its trigger, `--z-index-tooltip` above toasts. Rules 14.11, 9.2.
 Motion: fades in over 100 after the 300 pointer wait; at once on keyboard focus; closes at once (rule 5.1) after a 100 grace once the pointer has left the trigger and the bubble.
 Behaviour (2.0.7, WCAG 1.4.13): hoverable (the pointer can rest on the bubble), Esc closes it from anywhere while shown (rule 14.11, UI version).
-Text (rule 8.48): 1–2 short sentences, about 150 characters at most; it wraps inside the 20rem bubble (2.0.7, was one line); a disabled reason says why and what unlocks it ("Only portfolio owners can publish").
+Text (rule 8.48): 1–2 short sentences, about 150 characters at most; it wraps inside the 20rem bubble (2.0.7, was one line); a disabled reason says why and what unlocks it ("Only portfolio owners can publish"). Body/M/regular (owner Dec 10, FB-1): Figma uses Label/M/medium; the kit keeps regular because tooltips are sentences.
+Side (owner Dec 10, FB-U1): one default, above the trigger, in both modes (wrapped and anchored); it flips below when there is no room above. A screen may pick another side (`type`) when the bubble would cover what people need to read there (it depends on what is around). The option tooltip of a list keeps its own place (beside the list, rule 14.11).
 Don't: Essential content, headings, links, buttons or forms (→ popover).
-Anchored mode (2.0.11): `anchor` (an element, ref or function) shows the bubble for that element without wrapping it, in a portal that flips above when there is no room; `when(el)` (e.g. `IFS.isTruncated`) and `active` (keyboard focus) decide when. Used for cut-off values, "+N" tags and icon-only segments.
+Anchored mode (2.0.11): `anchor` (an element, ref or function) shows the bubble for that element without wrapping it, in a portal; above by default (FB-U1, owner Dec 10; was below), below when there is no room; `when(el)` (e.g. `IFS.isTruncated`) and `active` (keyboard focus) decide when. Used for cut-off values, "+N" tags and icon-only segments.
 Figma refresh (Dec 10): bubble padding `--space-100` `--space-200` (28 high, FB-2), `--space-150` before the hotkey (FB-3), hotkey Body/S/regular (FB-4), no blur on the bubble or arrow (FB-9). A top / bottom wrapped tooltip flips and keeps 8 from the window edge like the anchored one (FB-5); it shows at once only on keyboard focus, a click waits like hover (FB-7). An anchored tooltip adds itself to its trigger's description unless it repeats the name (FB-6). On black surfaces (ContextBar, MapBar, the bar's Cooper orb) the tooltip is `grey` (FB-8).
 
 ### alert-organism · `InlineNotification`
-Use: Rule 14.12. Only when something on the page really needs your attention while you view it (A17, owner Dec 9). Types: `info`, `warning`, `error` (info added Dec 9). It sits inline at the full width of the region it is about, at its top, not a floating box. Status icons (`showIcon`): warning is the triangle `status-warning-triangle-filled`, info is `status-info-filled`. Its look (E, F or D) is still open; today's look is kept, each type glowing in its own status colour. Padding `--space-stack` with room for ✕ on the end side (FB-10, Dec 10).
+Use: Rule 14.12. Only for something about the page you are viewing that blocks what you are trying to do, or is too important to miss (A17, Dec 9; reworded Dec 10). Something from another page or the background, such as an upload that fails after you moved on, is a toast. Types: `info`, `warning`, `error` (info added Dec 9). It sits inline at the full width of the region it is about, at its top, not a floating box. The status icon always shows (owner Dec 10, 6-A): error and warning must not differ by colour alone (WCAG 1.4.1). Warning is the triangle `status-warning-triangle-filled`, info is `status-info-filled`. `showIcon` is deprecated until 3.0: it is accepted and ignored. Look K (owner Dec 10): the status tint (`--color-background-*-soft`), a faint status line (`--color-border-*-soft`) and a soft glow just outside (`--shadow-notification-*`). Layout (Dec 10): `--space-stack` padding on every side; the 16 status icon, then the title, body and action all starting where the title starts; the ✕ on the title's first line, its icon on the padding edge. The status icon is as far from the title as from the edge. The action is a Secondary S button, never Primary (rule 14.2; Dec 10).
 Renamed from `Alert` (Dec 9; the old name wasn't clear): `IFS.Alert` still works, deprecated until 3.0 (warns once). Classes stay `.ifs-alert*` until the look is decided.
 
-### snackbar-organism · `Snackbar`
-Use: Rule 14.12; show one with `IFS.toast`. The snackbar notification (A17, owner Dec 9) covers two cases: the result of your own action (title only, no avatar, e.g. "Optimization completed"; an optional action such as Undo) and something done elsewhere or by someone else (`avatar`, Avatar M 32, + title; when it closes by itself it stays in the tray as a `NotificationCard`). The title only (Label/M/medium): no details, place or time (`children` still renders a line for older screens; don't use it in new ones). `status="warning"|"error"` adds that status icon before the title (option A, muted: no bar or glow); default none. The close is a ghost icon button, "Dismiss". Width 25rem (400), at most 100%. Placement: the one top-end stack, rule 4.2 (one page margin in, below the header, 8 apart, newest on top).
-Timing (rule 14.12, G5): with an action at least 10 s, then until the user's next command elsewhere (a click on a control, an edit, a navigation); without one 5 s by default (5–7 s); hover and focus hold it; Esc closes the newest one without moving focus (rule 9.6); one action snackbar at a time; `IFS.toast` with the same title and text as one still showing restarts that one's timer instead of adding a second (FB-12, Dec 10). A pattern that renders its own Snackbar uses `IFS.useSnackbarTiming({ action, duration, onClose })`. No live role of its own: `IFS.toast` announces it (rule 9.19).
+### snackbar-organism · `ToastNotification`
+Use: Rule 14.12; show one with `IFS.toast`. The toast notification (A17, owner Dec 9) covers two cases: the result of your own action (a title, no avatar, e.g. "Optimization completed"; an optional action such as Undo) and something done elsewhere or by someone else (`avatar`, Avatar M 32, + title; when it closes by itself it stays in the tray as a `NotificationCard`). The title (Label/M/medium): no place or time. `children` is one body line, only when it helps, such as why an upload was refused (owner Dec 10; it was title only); it starts under the title, not under the icon. `status="warning"|"error"` adds that status icon before the text (option A, muted: no bar or glow); default none. The icon, the avatar and the actions centre on the title's first line; the text takes all the room the actions leave (Dec 10). Its buttons are Secondary S, never Primary (rule 14.2), and sit below the text where the title starts; padding `--space-stack`, as the inline notification (Dec 10). The close is a ghost icon button, "Dismiss". Width 25rem (400), at most 100%. Placement: the one top-end stack, rule 4.2 (one page margin in, below the header, 8 apart, newest on top).
+Timing (rule 14.12, G5): with an action at least 10 s, then until the user's next command elsewhere (a click on a control, an edit, a navigation); without one 5 s by default (5–7 s); hover and focus hold it; Esc closes the newest one without moving focus (rule 9.6); one action toast at a time; `IFS.toast` with the same title and text as one still showing restarts that one's timer instead of adding a second (FB-12, Dec 10). A pattern that renders its own `ToastNotification` uses `IFS.useToastTiming({ action, duration, onClose })`. No live role of its own: `IFS.toast` announces it (rule 9.19).
 Motion: slides in 16 from the end side over 100; closes with a fade and 16 back to the end side in 50 (rule 5.1).
 
 ## Surfaces
@@ -406,11 +409,13 @@ Use: The one shared list (owner Dec 8): the items, groups, dividers, checks and 
 Options (3-E, 3-E4, 3-E5): 1 line, or 2 lines with a `description` (pick by content; size `l` for descriptions); text in `--color-text` at rest, on hover and when picked; only the row fill marks hover (`--color-state-menu-hover`: Dark white 20, Light the normal hover) and only the check marks the pick, on the first line of a 2-line row; descriptions `--color-text-soft`, unchanged on hover.
 Groups (3-E, 3-E2): `{ title }` draws a list group title (12 bold capitals, tracking +0.3, `--color-text-group-title`: Dark #999, Light core 450; extra space above, not hoverable) and the list adds a divider before every group title but the first.
 Trigger: gets `aria-haspopup="menu"` and `aria-expanded`; its open look is the menu trigger open look (buttons).
+Overflow icon (owner Dec 10, DD-U6): `more` draws the horizontal ⋯ (`system-dots-horizont`), as every kit overflow; Figma's vertical ⋮ swaps to ⋯ in the Figma pass.
 
 ### drawer-organism · `Drawer`
 Use: Rule 14.14. Example: node details on the map. Three states (SF-U1, owner Dec 9; the Cooper chat's logic, orb → small → large): folded (header only), small (380, `--layout-region-panel`) and large (600, the large panel width `--layout-region-panel-l`); a second header button switches small ↔ large (`size` / `defaultSize` / `onSizeChange`, `resizable`). It never fills the content area. `floating` sits one `--layout-float-inset` in, below the header and above the context bar (rule 3.18).
 Blocking (SF-5, rule 14.14): `dismissible={false}` hides ✕ and collapse, and Esc and the overlay click do nothing; the screen closes it (`open={false}`) when the task is done. Informative: `collapsible={false}` (close only); actionable: the default (collapse + close).
 Motion: slides in from its edge over 200; slides back out in 100; reduced motion fades (rules 5.1, 9.11).
+`actions` (node, Dec 10): header controls before the drawer's own buttons, as on `Panel` (the notification tray's "Mark all as read" + filter).
 
 ### canvas-background · `CanvasBackground`
 Use: The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).
@@ -427,14 +432,18 @@ Place `content-card-organism`, `stat-card-organism` and `table-card-organism`. S
 
 ### badge-atom · `Badge`
 No fill (DD-1, Dec 10): `color="ghost"` (Figma Color=Ghost, S only); `"false"` / `false` still work until 3.0.
-Use: A small read-only marker of status or category attached to another object (Passed / At risk / Failed; Active / Draft / Archived; Critical / Recommended). Status words and colours: rule 1.1. Heights S / M / L = ladder xs / s / m (rule 3.5); S is the code default since 2.0.7 (was M). Rules 2.10, 1.1.
-Don't: The primary content (→ text). Don't badge everything.
+Use: A small read-only marker of a category attached to another object (Critical / Recommended; a goal, a type, a tag); for status use `Indicator` (or `Status` for risk, readiness, approval) (owner Dec 10, Badge-1). Badge colours are category colours, rule 1.1; the colour props (status words included) keep working. Heights S / M / L = ladder xs / s / m (rule 3.5); S is the code default since 2.0.7 (was M). Rules 2.10, 1.1.
+Width (owner Dec 10, 6-C): at most 12.5rem (200); a longer label ends in an ellipsis and the full text shows as a tooltip (the native `title`, string labels, only while cut: a badge is not focusable, so the kit Tooltip can't be used). The DOM text stays whole, so screen readers read the full label.
+One neutral badge, the white look with no edge (owner Dec 10, Badge-2; supersedes 6-D): its fill is `--color-background-badge-neutral` (Dark `--color-background-neutral`, Light `--color-background-neutral-soft`). `color="black"` is a deprecated alias of white until 3.0 (draws the white look, warns once); `borderless` has nothing left to drop.
+Badge = category, `Indicator` = status (owner Dec 10, 6-H): `indicator` (the badge's own status dot) is deprecated until 3.0 (still drawn, warns once). Put an `Indicator` (dot + label) next to the badge instead.
+Don't: The primary content (→ text). Don't badge everything. Don't put a status dot in a badge (→ an `Indicator` next to it).
 
 ### avatar-atom · `Avatar`
 Use: The avatar face (initials colour, image, Cooper); building block.
 
 ### avatar-organism · `Avatar`
 Use: A person or Cooper anywhere in the UI (header user menu, cards, comments).
+`AvatarGroup` (owner Dec 10, DD-U1 + DD-A2; part of Avatar, Figma's Usage text): several people in a fixed width. At most `max` avatars (default 4), overlapping slightly, each with a ring of the surface colour (`--avatar-group-ring`, default `--color-surface-primary`), then a "+N" chip the size of the avatars (Label medium, `--color-background-neutral-soft`) named "and N more". "+N" is a button that opens the compact `Popover` listing the hidden people (avatar + name). Props: `people` (Avatar props: `name`, `initials`, `type`, `src`), `size` (as Avatar), `max`, `onPersonClick(person, index)` (optional: the avatars and listed people become buttons), `label` (the group's name, default "People"; also the popover title). The group is `role="group"`; each visible avatar keeps its name for screen readers.
 
 ### cursor-atom · `CollaboratorCursor`, `LiveCursors`
 Use: Live multiplayer cursor with name label; one stable colour per user (rule 10.1). Real positions (`positions`, or `x` / `y`) follow each update in 100 ms; `simulate` (made-up movement) glides 1.4 s, for demos only (rule 5.1).
@@ -469,7 +478,7 @@ Recipes for the legacy sets (K13, owner Dec 8; CD-20, Dec 10): build them from k
 - create-card (1557:2849): `ContentCard` with `onClick`, the title saying what it does ("Upload a document") and a description of what happens next; the arrow shows on hover; disabled gives the reason (rule 9.10).
 - duplicate-framework-card (2479:26951): `ContentCard` with a `Checkbox` in `control` (named by the title) for picking one or several frameworks; disabled gives the reason.
 - capex-card (2095:9245): a folding `ContentCard` (caret + title + `Checkbox` in the head; open: description, a `Badge` for the goal it aligns with, then sections of `StatCard` S values and label / value rows).
-- impact-usage-card (1440:5297): `ReadinessStatus` for the state plus a `ProgressBar` (with its value) under a title; no card of its own.
+- impact-usage-card (1440:5297): `Status kind="readiness"` for the state plus a `ProgressBar` (with its value) under a title; no card of its own.
 - submodel-card (2670:6376): the `NodeCard` family on the canvas; in a side list, `SidebarNodeCard`.
 
 ### version-card · `VersionCard`
@@ -484,9 +493,10 @@ With `onClick` (2.0.7, final audit M4) the open action is one button stretched o
 ### stat-capital-flow-card · `StatCard compare`
 Use: Capital-flow metric.
 
-### collaborator · `CollaboratorRow`
-Use: A collaborator row with invite status. A specific component (Figma lists it under Specific; CD-19, Dec 10), not a legacy card.
+### collaborator · `Collaborator`
+Use: A collaborator row with invite status (the collaboration panel's own row is `CollaboratorRow`, a pattern part). A specific component (Figma lists it under Specific; CD-19, Dec 10), not a legacy card.
 The row is a group named by the person, not a tab stop; its role select and buttons are the actions, and the row shows the focus ring while one of them has keyboard focus (CD-13).
+Not clickable (owner Dec 10, CD-U3): the row has no Pressed state; Figma's Pressed variant is dropped (Figma clean-up list).
 
 ### user-card · `UserCard`
 Use: An assigned person / owner. The badge follows `type` by default: "Assigned" / "Owner" (CD-12). With `onClick` the open action is one button stretched over the card, Edit its sibling (CD-11). `draggable` and / or `onMove` / `onMoveEnd` make the handle a "Move {name}" button with the keyboard move (Space, arrows, Space, Esc; announced; CD-10).
@@ -512,25 +522,29 @@ Use: A version-history entry.
 ### activity-timeline · `Timeline`
 Use: Activity feed entry.
 
-### status-indicator-atom · `StatusIndicator`
-Use: Colour-only dot for category/identity (legend, series marker, online dot); rule 1.1. `neutral` is the readable grey (`--color-icon-softer`).
+### status-indicator-atom · `Indicator` (no text)
+Use: Colour-only dot for category/identity (legend, series marker, online dot); rule 1.1. `neutral` is the readable grey (`--color-icon-softer`). It is `Indicator` with no children (G6-6, owner Dec 10; was `StatusIndicator`, an alias until 3.0 that keeps `state`, `stroke`, `label`): give it a `label` for screen readers, or `aria-hidden` when a word next to it carries the meaning (rule 9.3).
 
-### status-risk-atom · `RiskStatus`
+### status-risk-atom · `Status kind="risk"`
 Use: Icon + colour status for risk, health or process state; the default for meaningful status.
 
-### status-readiness-atom · `ReadinessStatus`
+### status-readiness-atom · `Status kind="readiness"`
 Use: Readiness/completion gates: ready, passed, waiting, not begun (StageProgress stages, checklists, approval gates).
 
 ### indicator-molecule · `Indicator`
-Use: Dot + text status label (e.g. "● Active" next to a page title). Types: the status words (rule 1.1; hue words still work); `archive` = neutral dot + `--color-text-softer`.
-`announce` (opt-in, DD-4, Dec 10; also on `ReadinessStatus` and `RiskStatus`): when the status changes or leaves loading after the first render, the new label is announced once, politely (WCAG 4.1.3). Use it where the change matters while the user is on the page.
+Use: Dot + text status label (e.g. "● Active" next to a page title), or the dot alone with no text (above). Types: the status words (rule 1.1; hue words still work); `archive` = neutral dot + `--color-text-softer`.
+`announce` (opt-in, DD-4, Dec 10; also on `Status`): when the status changes or leaves loading after the first render, the new label is announced once, politely (WCAG 4.1.3). Use it where the change matters while the user is on the page.
 
-### status-readiness-molecule · `ReadinessStatus`
+### status-readiness-molecule · `Status kind="readiness"` (layout row)
 Use: Labelled readiness row (label + readiness icon/text).
 Notes: the text at the row's end is `end` (2.0.7; `right` still works, deprecated until 3.0, rule 11.4); or `indicators` for XS status indicators.
 
-### status-risk-molecule · `RiskStatus`
+### status-risk-molecule · `Status kind="risk"` (layout chip)
 Use: Interactive risk status chip on cards, rows, assets.
+
+### status (Patterns 12:210060) · `Status kind="approval"` (layout mark)
+Use: The 32 state mark in the approval chain's first column: approved, needs revision (rejected), awaiting (time to notify), not acted yet (empty).
+Notes: One `Status` for all three (G6-7, owner Dec 10): `kind` risk | readiness | approval sets the words and marks, `layout` chip | row | mark where it sits (default per kind: chip, row, mark). `RiskStatus`, `ReadinessStatus` and `ApprovalStatus` are aliases until 3.0. One icon table, each mark one meaning (rule 1.1): `status-success-filled` done / approved · `status-warning-triangle-filled` at risk · `status-error-filled` failed / blocked / rejected · `clock-filled` waiting on a person · dashed ring in progress · dotted ring + dot the current step · `status-neutral-filled` no state yet (not acted, not begun) · a skeleton circle while loading. The approval timeline marker (`ApprovalChain`) reads the same table.
 
 ### hotkey-atom · `Hotkey`
 Folded into the Interaction foundation (owner Dec 7): see Interaction → Keyboard shortcuts (where each shortcut shows, how to write it, rule 8.41; the rules, 9.18). The kit keeps `IFS.Hotkey`, the key label inside the CircularMenu direction buttons.
@@ -538,9 +552,11 @@ Folded into the Interaction foundation (owner Dec 7): see Interaction → Keyboa
 ### counter-atom · `Counter`
 Use: Numeric count on tabs, chips, segmented controls.
 With `indicator` the dot is also said in words after the number, `indicatorLabel` (default "new": "12, new"; DD-19, Dec 10).
+Size (owner Dec 10, 6-E): the counter hugs its text, no fixed 18 / 24 box. S = Label/S/medium (`--font-label-s-medium`), M = Label/M/medium (`--font-label-m-medium`); the height is the line height, `--space-150` at the sides, never narrower than tall. Both follow density. Every counter in the kit (DataCounter, the tab, select, popover and node-card counters) shares this one shape.
+Maximum (owner Dec 10, 6-F): exact up to 999; from 1,000 compact in the user's language (1.2K, 12K, 120K, 1.2M), with the exact number ("1,548") in the accessible name and a tooltip. Not "99+" (99 is too low). `exact` shows the full number where it must. Tables keep exact numbers (they don't use Counter).
 
 ### table-sort-atom · `Table`
-Use: Per-column sort control; one active sort at a time, active column shows ↑/↓.
+Use: Per-column sort control; one active sort at a time, active column shows ↑/↓. No disabled state (DD-U5, owner Dec 10): a column that can't sort has no sort control; Figma's Disabled variant is dropped.
 
 ### table-filter-atom · `Table`
 Use: Per-column funnel filter, composable with tab filters.
@@ -564,11 +580,12 @@ Use: Collapsible group row in a grouped table (`groupBy`). Three states: open (c
 Use: A table row (header or content) holding cells.
 
 ### table-card-organism · `Table`, `DataTable`
-Use: Every data table (`Table`; `DataTable` adds the Table pattern's behaviour). Rules 3.7, 3.22, 14.6–14.7. Selected rows: a 2 outline (rule 1.1).
+Use: Every data table (`Table`; `DataTable` adds the Table pattern's behaviour). Rules 3.7, 3.22, 14.6–14.7. Selected rows: a 2 outline (rule 1.1; the row open in the preview, `selectedId`). Ticked rows (DataTable `selectable`, DD-A5, owner Dec 10): a checkbox column, the selected fill and a batch bar in the toolbar's place (Table pattern rule 18).
 Figma refresh (Dec 10): a column with no `width` takes its width from its type (rule 3.22; DD-10); `loading` (+ `loadingRows`, default 5) draws skeleton cells shaped by column type with `aria-busy` (DataTable passes its `loading`; DD-13); a column `hint` adds a 16 question-hint button ("About {title}") after the title with the text in the kit Tooltip (DD-14).
 
 ### notification-card · `NotificationCard`
-Use: Notification tray card. Type = what happened; Read = the unread dot and a hidden "Unread" (the same text colours in both; CD-U2); a card turns Read once it is opened (the screen sets `unread={false}`; CD-A1, Dec 10); show-critical adds the error status. The same layout as the snackbar with an avatar (A17, owner Dec 9): title Label/M/medium (was Label/L/medium), avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.
+Use: Notification tray card, updates only (owner Dec 10: no "Action required", no critical mark, no buttons; to-dos live on Home; the old props `critical`, `status`, `actions`, `actionRequired`, `actionLabel` do nothing and warn once). Type = what happened (`grouped` gives the Cooper avatar); Read = the unread dot and a hidden "Unread" (the same text colours in both; CD-U2); a card turns Read once it is opened (the screen sets `read`; CD-A1, Dec 10). The same layout as the toast notification with an avatar (A17, owner Dec 9): title Label/M/medium, avatar 32, standard inset. No close; it keeps details, place, time and the unread dot.
+Notifications handover (acAfLbn5qy49dNNMouadUR, Dec 10): fill `--color-surface-notification` (hover `-hover`, pressed `-pressed`; owner Dec 10: Dark white 10 → 15 → 10, Light white 40 → 75 → 60), one step lighter than a raised card, wherever the card shows (the tray, Home's activity list). Place and time `--color-text-soft`. `tag` shows the category ("My work", "Mentions", "Collaboration", "Follows") in the title row; leave it out inside a category tab. Title 2 lines at most, details and place one line each, then … (the ID comes first, so it stays visible). **Unavailable** (`unavailable`: the item was deleted; handover 2:118507, e.g. "L. Nguyen deleted INV-2025-0733" · "Removed from the plan"): the kit's disabled look (rule 7.1 table), never opacity (rule 1.4): the disabled fill, `--color-text-disabled` / `--color-icon-disabled`, the "Unavailable" tag, no dot, no hover, not clickable. **Grouped** (`group`): several updates on one item are one card with a stack of two layers behind it (`--color-surface-notification-layer`: Dark white 15, one step above the card; Light white 20, below the white 40 card, closer to the tray (owner Dec 10); the counter on the avatar is solid, `--color-background-notification-count`, Dark core 150 / Light white. Dark white 15 reads as clearly as Light; Light the card fill), each 12 (`--space-300`) lower and narrower on each side; always two layers, however many updates; the counter on the avatar (`count`) gives the number. Clicking the collapsed card expands it (its title is the expand button, `aria-expanded`; `expanded` / `defaultExpanded` / `onExpandedChange`); a Tertiary S "Show less" with the chevron up, at the end of the group's top line (owner Dec 10: never at the bottom, so nobody scrolls to close a group), collapses it and returns focus to the card; cards inside an open group drop the item code from their place line. Two layouts, picked by `summary` (owner Dec 10): **plain stack** (no `summary`): the card is the newest update as written, `group` = the others (`count` defaults to N); expanded, a small heading with the item name (`heading`, default the first part of `meta`, e.g. "INV-2025-0842"; Label/S/medium, no capitals) with "Show less" at the end of that line, then every update as its own full-width card (own hover and click), 8 apart. **Cooper summary** (`summary` = its title, or an object of card props; the old `type="grouped"` also means this): `group` = all N updates; expanded, one panel in the card fill with no hover of its own: the summary on top as a row (the nested rows' shape, padding and hover; its `onClick` opens the item), "Show less" right under it at the end (the only way to collapse it), then the updates nested inside (a card in a card), 8 in and apart. Collapsed, the dot shows while any update is unread; expanded, each card shows its own. Reading (owner Dec 10): expanding a group reads it (`onGroupRead(group)`; it replaces the handover note that expanding never changed the dots); no per-card read button (owner Dec 10: not in Figma, not wanted); opening an item reads it; Mark all as read reads everything in view. Expanding or reading never changes the count, order or headline; reading an update removes only its dot.
 Notes: Sits loose on the page, outside any documented frame.
 
 ## Data Visualisation
@@ -618,10 +635,14 @@ Use: Building block of `DonutChart` (share of a whole); legend and labels: rule 
 Use: Comparing 3–6 options across 5–8 criteria; hover darkens the other polygons, never transparent (rule 10.6).
 
 ### progress-bar-molecule · `ProgressBar`
-Use: Linear progress for measurable work (uploads, steps).
+Use: Linear progress for measurable work (uploads, steps). `value` takes the real value, any number 0–100 (DV-U7, owner Dec 10): Figma's fixed steps (0, 10, 20, 40, 50, 60, 80, 100) are drawing variants only; never round a value to them.
+Long tasks (owner Dec 10, 6-B; rule 8.23: over 10 s, say what and how far): `title` (Label/M/medium, `--color-text`, above the bar at the start; it names the progressbar, else `label`), `valueText` (at the end of the same row, `--color-text-soft`, tabular, e.g. "520 of 1,240"; absent with `showValue`, the % shows there), `helper` (Body/S/regular below, `--color-text-soft`), `indeterminate` (unknown length: a ~30% segment slides from start to end, looping; with reduced motion a still partial bar; no `aria-valuenow`), `status="error"` (the bar keeps its value, the fill `--color-icon-danger`, the helper `--color-text-danger`). No success state: a toast says it finished. With none of these it is the plain bar as before.
+Track (owner Dec 10, 6-R1 E): bar and ring share one track, `--color-border` (the line role) in both themes (Light 1.61, Dark 2.04 on cards; tertiary was 1.17 / 1.59, too faint). The gauge track is group 8 (8-G1) and may follow later.
+`announce` (opt-in, DV-1, Dec 10): a polite live region says the label and the milestone once each at 25, 50, 75 and 100 %; nothing while indeterminate.
 
 ### progress-ring-molecule · `ProgressRing`
 Use: Circular progress in tight spaces (cards, KPI tiles).
+`showValue` (DV-2, owner Dec 10; off by default): the rounded % beside the ring at the inline end (`--space-100` gap, Label/M/medium, `--color-text-soft`, tabular), hidden from screen readers (the ring has `aria-valuenow`). `announce` as on ProgressBar (DV-1). The track is `--color-border`, shared with the bar (6-R1 E).
 
 ### evidence-strength-bar-molecule · `EvidenceStrength`
 Use: Strength of evidence behind a Cooper recommendation, mapped to Reject/Review/Approve.
@@ -646,6 +667,7 @@ Use: One phase row of the Gantt; building block.
 Use: Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.
 Notes: A phase row expands and collapses with a caret `IconButton` S; the phase name is plain text, not a button (rule 6.2).
 Figma refresh (Dec 10): the phase header can take `sort` + `onSort`, `filter` ({ applied, onClick }) and `hint`, all off by default (DV-16); a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus, the other bars darken (DV-17); rows take the hover fill (DV-18); each phase and task row says its dates in hidden text, "Q1 2027 to Q2 2027", from the axis or `startLabel` / `endLabel` (DV-19).
+The DS timeline / Gantt (owner Dec 10, DV-A1): Catalyst needs it for investments, so it is in the DS (rule 14.16 no longer lists it). Editing in the chart (dragging or resizing bars) is not built yet: open: editable timeline (owner Dec 10), to design in group 9.
 
 Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (rule 10.10; `state`, `onRetry`, `onClearFilters`), and the props `title`, `subtitle`, `description` (screen-reader only), `size` (default | large), `valueTicks` (2–8 value-axis intervals, default 4), `view` / `onViewChange`, `onCooper`, `onEditWithCooper`, `actions`, `menuItems`, `movable` / `onMove` / `onMoveEnd` / `onDragEnd`, `bare`, `height` (escape hatch), `legendPosition` (2.0.7: `below` | `beside`; unset = the type's default, rule 10.5). Column, bar, grouped, stacked, line and area charts take `references = [{ value, label }]`: dashed `--color-border-strong` lines labelled at the end, in the legend and the table (rule 10.13). Give the same entity the same `color` on every chart of a screen (rule 10.12). Series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other", rule 10.7). Types with no kit component: box plot, radar, treemap.
 
@@ -663,19 +685,19 @@ Use: A few series side by side per category; every series and group is drawn (4 
 Use: Composition of a total per category; the one stacked-column component (rule 10.9). Up to 8 named segments + one grey "Other" (5 or fewer read best), most important on the baseline, a 1 card-colour gap, only the outer end rounded; legend below in stack order; the tooltip lists the named segments top to bottom, then "Other" with its total and each folded series under it. `levels` (2.0.7, rule 10.7): each column is a group with levels inside: the group's dark slot on the baseline and its family's ramp upwards (every other step up to 4 levels, every step up to 8, then Other); the legend shows the levels in the hovered column's ramp. `forecastFrom` adds the Actual zone and the Today line, as on `ColumnChart` (DV-N1, Nov 30; off unless the screen sets it; rule 10.13).
 
 ### chart-line · `LineChart`
-Use: Change over time — spend/burn tracking, actual vs forecast (every line solid; forecast is unmarked, rule 10.13), trend and rate of change. `endLabels` (default on) names each line at its end; when the names collide or don't fit, a vertical legend sits on the end side of the plot (line / dashed swatches), in the order the lines end (top line first), or below when that would leave the plot under half the card (DV-N2); no points by default (`series.points`), and on hover every line shows its point at the hovered position (A34); the tooltip lists the series by value at the hovered point, highest first. Every line up to 12 has its own colour (keep it to 8: guidance); the 13th and later grey with one "Other" entry. Missing values (2.0.7): the line breaks at a gap, a lone value is a dot, the tooltip says "No data"; `connectGaps` joins across with a dotted bridge (rule 10.10). `forecastFrom` (the last actual point, index or label) draws a "Today" line there and a faint "Actual" zone behind the past points; the tooltip says "Actual" and the table marks those rows "(actual)" (rule 10.13; `actualLabel`, `todayLabel`, `actualSuffix` change the words). `plan: true` on a series draws it as a thin 1 px line in the strong neutral (`--color-text`), with a line key; `dashed` draws a dashed line: the person's choice, solid by default; the kit never assigns a dash or a meaning to it (A33, rule 10.13).
+Use: Change over time — spend/burn tracking, actual vs forecast (every line solid; forecast is unmarked, rule 10.13), trend and rate of change. `endLabels` (default on) names each line at its end; when the names collide or don't fit, a vertical legend sits on the end side of the plot (line / dashed swatches), in the order the lines end (top line first), or below when that would leave the plot under half the card (DV-N2); no points by default (`series.points`), and on hover every line shows its point at the hovered position (A34); the tooltip lists the series by value at the hovered point, highest first. Every line up to 12 has its own colour (keep it to 8: guidance); the 13th and later grey with one "Other" entry. Missing values (2.0.7): the line breaks at a gap, a lone value is a dot, the tooltip says "No data"; `connectGaps` joins across with a dotted bridge (rule 10.10). `forecastFrom` (the last actual point, index or label) draws a "Today" line there and a faint "Actual" zone behind the past points; the tooltip says "Actual" and the table marks those rows "(actual)" (rule 10.13; `actualLabel`, `todayLabel`, `actualSuffix` change the words). `plan: true` on a series draws it as a thin 1 px line in the strong neutral (`--color-text`), with a line key; `dashed` draws a dashed line: the person's choice, solid by default; the kit never assigns a dash or a meaning to it (A33, rule 10.13). `curve` (DV-U3, owner Dec 10): `"straight"` (default; period data, a straight segment never invents values) or `"smooth"` (a monotone curve along x that never overshoots a point; only for a continuous trend, never period totals; rule 10.13); the dotted `connectGaps` bridge stays straight. A KPI headline (Figma draws a big number above the plot) is screen content: the chart `subtitle` or a `StatCard` beside it, not a chart part (DV-U2, owner Dec 10).
 
 ### chart-area · `AreaChart`
-Use: Cumulative volume over time; zero-based; names at the line ends, or a vertical legend on the end side when they collide (square swatches). Gaps, `connectGaps`, `forecastFrom`, `plan` series (a line, no fill) and `references` as `LineChart` (the fill breaks at a gap).
+Use: Cumulative volume over time; zero-based; names at the line ends, or a vertical legend on the end side when they collide (square swatches). Gaps, `connectGaps`, `forecastFrom`, `plan` series (a line, no fill), `references` and `curve` (straight by default, `smooth` for a continuous trend, DV-U3) as `LineChart` (the fill breaks at a gap).
 
 ### chart-histogram · `HistogramChart`
 Use: Distribution of one measure across bins.
 
 ### chart-pie · `PieChart`
-Use: Parts of one whole with few slices. Prefer `chart-donut` (documented). Legend: a list beside the chart with values; share labels on the bigger slices, in white or black by contrast; up to 7 slices + "Other"; colours follow the displayed order.
+Use: Parts of one whole with few slices. Prefer `chart-donut` (documented). Legend: a list beside the chart, names only (DV-U4b, owner Dec 10; rule 10.5): a slice too small for its ring label shows its % at the end of its row, and an amount (not a share) shows in every row; `legendValue` auto (default) | none | value; share labels on the bigger slices, in white or black by contrast; up to 7 slices + "Other"; colours follow the displayed order.
 
 ### chart-donut · `DonutChart`
-Use: Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart with each slice's value (rule 10.5); up to 7 slices + "Other"; colours follow the displayed order (slot 1 = largest).
+Use: Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart, names only, plus the % of a slice too small for its ring label, or the amount when the value is an amount (DV-U4b, owner Dec 10; `legendValue`; rule 10.5); up to 7 slices + "Other"; colours follow the displayed order (slot 1 = largest). One layout for every donut, whatever its slice count: the list, never names and values on the ring (DV-U4, owner Dec 10; Figma's 2–3 slice layout is not used). Hover: the hovered slice stays in place and the others darken, no pop-out (DV-U5, rule 10.6).
 
 ### chart-scatter · `ScatterChart`
 Use: Relationship between two measures; clusters and outliers. Legend below (dot swatches); every point has a 24 hit area (rule 3.9).
@@ -686,8 +708,9 @@ Use: Scatter with a third measure as size; the legend carries a size key (smalle
 ### chart-heatmap · `HeatmapChart`
 Use: Ordered magnitude across a matrix, using a sequential ramp (`ramp` violet default | indigo | azure | teal | terracotta | rose, the ramp of the entity the chart shows; `classes` 5 or 9; rule 10.8). The legend is a scale bar below. Often the large card.
 
-### chart-box-plot
-Use: Comparing distributions side by side.
+### chart-box-plot · `BoxPlotChart`
+**Beta, not reviewed (owner Dec 10):** may change (DV-7; built from the Figma shots, not yet through the data-viz review).
+Use: Comparing distributions side by side. Per category a box from Q1 to Q3 in slot 1 with the median line (`--color-data-viz-reference`), whiskers from min to max (outliers excluded) and outlier rings; an optional peer box beside it (`peer = { q1, median, q3 }`, the white reference colour, legend "Peer Q1–Q3 · median"). Zero-based value axis; hover or focus a category and the others darken (rule 10.6); the tooltip gives the median (with `delta`), Q1 to Q3, the outlier count and the peer median; the table view lists min, Q1, median, Q3, max, outliers and peer median. States as every chart (empty: pass `emptyTitle` "Insufficient data" / `emptyText`).
 
 ### chart-radar
 Use: Profile of 3–6 options across 5–8 criteria.
@@ -695,8 +718,9 @@ Use: Profile of 3–6 options across 5–8 criteria.
 ### chart-waterfall · `WaterfallChart`
 Use: Bridge from a start value to an end value through increments. Totals neutral; increases and decreases on the diverging pair: the better side azure, the worse side rose (`better` = `increase` default, for value bridges · `decrease` for cost or risk bridges · `none` when there is no good or bad: increases rose, decreases azure); always signed + / − (rule 10.8).
 
-### chart-treemap
-Use: Hierarchical part-to-whole by area.
+### chart-treemap · `TreemapChart`
+**Beta, not reviewed (owner Dec 10):** may change (DV-8; built from the Figma shots, not yet through the data-viz review).
+Use: Hierarchical part-to-whole by area. Squarified tiles, grouped by `group` (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (`groups[].color`, as `StackedColumnChart levels`); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in `--color-text` or `--color-text-inverse` by contrast (rule 10.11); hover or focus a tile and the others darken; the tooltip gives the value (with `delta`) and its `details` breakdown; arrow keys move between tiles. The table view lists item, group, value and share.
 
 ### chart-gauge · `GaugeChart`
 Use: One KPI against one reference value; the arc in slot 1, as thick as the donut ring, `--radius-mark` ends; the centre metric is the StatCard S value (rule 10.11).
@@ -734,7 +758,7 @@ Use: The thin header inside one entity (rules 12.1, 12.3). Was the thin `PageHea
 Notes: `onBack` + `backLabel` (2.0.7, default "Back"): the back button goes up one level and is named for where it goes, "Back to {parent}"; the name is also its tooltip (rule 14.1). An icon-only `views` switch is named by the header (group "View", each option from its icon or label).
 
 ### page-top · `PageHeader`
-Use: The intro of a broad page (rule 12.1). **Name change in 2.0.12 (B1, owner Dec 9):** `PageHeader` now means this broad-page header (it was `PageTop`, a deprecated alias until 3.0 that warns once); the thin header inside one entity is `EntityHeader`. The CSS classes keep `ifs-page-top` / `ifs-page-header` until the prefix rename. DataTable's `pageTop` prop keeps its name and renders a `PageHeader`. Also the Command home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and "Create ▾", no search). The description is Label/M/medium in `--color-text-soft` (NV-20).
+Use: The intro of a broad page (rule 12.1). **Name change in 2.0.12 (B1, owner Dec 9):** `PageHeader` now means this broad-page header (it was `PageTop`, a deprecated alias until 3.0 that warns once); the thin header inside one entity is `EntityHeader`. The CSS classes keep `ifs-page-top` / `ifs-page-header` until the prefix rename. DataTable's `pageTop` prop keeps its name and renders a `PageHeader`. Also the Home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and "Create ▾", no search). The description is Label/M/medium in `--color-text-soft` (NV-20).
 Don't: A single object's page (→ `EntityHeader`).
 
 ### explore-header-pattern · `EntityHeader variant="map"`
@@ -742,27 +766,29 @@ Use: The Explore and Study map bar (rules 12.1, 12.6); see `EntityHeader`. `coop
 
 ### value-bottom-sheet-organism · `ContextBar`
 Use: One entity's context documents at the bottom of the content area: Cooper's context, N Documents, upload (where: rule 14.18); read-only (no upload) once a framework is Active. The orb and prompts sit in it only so the two don't clash. Renamed from `BottomSheet` (4-E, owner Dec 9); `BottomSheet` is a deprecated alias until 3.0 (warns once). `type="documents"` is the default (`"value"` still works); `type="base"` is deprecated until 3.0: a page with no entity has no bar (4-E2), and passes AppShell `cooper={{ prompts, onPrompt, onCooper }}` so the orb and prompts (`PromptButton` M + `FtaButton`) float at the bottom end and the content gets bottom padding (`CooperFloat`).
-Don't: Pages with no entity (PageHeader pages: Command, libraries, lists); the map bar (→ `MapBar`).
+Don't: Pages with no entity (PageHeader pages: Home, libraries, lists); the map bar (→ `MapBar`).
 
 ### explore-bottom-sheet · `MapBar`
 Use: The Explore / Study map bar: map fields, zoom, last sync, map tools, the orb (B2, owner Dec 9). It reuses the bar shell. `ContextBar type="explore"` and `BottomSheet type="explore"` are deprecated aliases until 3.0.
 
 ## Content States (pattern page)
 
-### empty-state-organism · `EmptyState`
-Use: A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: rule 7.2; copy: rule 8.22. Errors (L3): a load failure shows `cause="error"` (section) in the frame of the region that failed, `size="full"` only when the whole page has nothing; partial data keeps its content with a warning `InlineNotification` above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (NQ1, rules section 15); 2.0.8 keeps today's look.
+### empty-state-organism · `RegionState`
+Use: Every state a region can be in when it has no content to show (G6-4, owner Dec 10; was `EmptyState`, an alias until 3.0): first run, empty, all done, error, no access, no results, loading. With content to show: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: rule 7.2; copy: rule 8.22. Errors (L3): a load failure shows `cause="error"` (section) in the frame of the region that failed, `size="full"` only when the whole page has nothing; partial data keeps its content with a warning `InlineNotification` above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (NQ1, rules section 15); 2.0.8 keeps today's look.
+The icon sits on a soft neutral radial disc (`--color-background-neutral` to transparent, both themes; G6-3, owner Dec 10).
 
-### Skeleton · `Skeleton`, `LoadingRegion`
-Use: One skeleton look for every loading variant (L1, Nov 24): static shapes on `--color-background-skeleton` (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on `--motion-loop-pulse` (1.6 s, linear); no shimmer. The class is `.ifs-sk`; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. `Skeleton` only for an owning component without a Loading variant; `LoadingRegion` around the component that owns the async data. Which indicator, when: rule 8.23.
+### Skeleton · `Skeleton`
+Use: One skeleton look for every loading variant (L1, Nov 24): static shapes on `--color-background-skeleton` (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on `--motion-loop-pulse` (1.6 s, linear); no shimmer. The class is `.ifs-sk`; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. `Skeleton` alone draws a shape, only for an owning component without a Loading variant; `Skeleton loading` wraps the component that owns the async data: it waits 300 ms, keeps the skeleton at least 300 ms, announces, then swaps in the content (G6-5, owner Dec 10; `LoadingRegion` is an alias until 3.0). The fill `--color-background-skeleton` reads `--color-background-neutral-soft` in both themes (G6-5). Which indicator, when: rule 8.23.
 
-### empty-state-spinner-molecule · `Spinner`
-Use: Indeterminate or shapeless waits where no layout can be previewed. `announce={false}` drops its live role inside a region that already announces (`LoadingRegion` does this, rule 9.9).
+### empty-state-spinner-molecule · `RegionState cause="loading"`
+Use: Indeterminate or shapeless waits where no layout can be previewed: the disc with the loader ring and the text below (default "Loading…"), no buttons, announced politely (G6-4, owner Dec 10). `announce={false}` drops its live role inside a region that already announces (`Skeleton loading` does this, rule 9.9).
+Notes: `Spinner ring` is the bare loader ring, the building block. `Spinner` with no options keeps its old output (disc + text, polite) for the callers that use it; new screens use `RegionState cause="loading"`.
 
-### empty-state-loading-more-molecule · `LoadingMore`
-Use: Appending items to an already visible list.
+### empty-state-loading-more-molecule · `InlineLoading`
+Use: A small loader and text in a line: the end of a list that is appending items ("Loading more…"), a panel row, saving ("Saving…"). Was `LoadingMore` (G6-4, owner Dec 10), an alias until 3.0.
 
 ### progress-bar-loading · `ProgressBar showValue`
-Use: Measurable work (uploads, steps, known duration).
+Use: Measurable work (uploads, steps, known duration). For long tasks add `title`, `valueText`, `helper`, `indeterminate` or `status="error"` (6-B, see ProgressBar).
 
 ## Comments (pattern page)
 
@@ -878,7 +904,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 
 | Pattern | Use when the screen involves… | Main parts |
 |---|---|---|
-| Nav bar | the app shell: stages, sidebars per stage, collapsed nav | NavBar, SideNav, Tree, EntityHeader variant="map" |
+| Nav bar | the app shell: stages, sidebars per stage, collapsed nav, the notification tray | NavBar, SideNav, Tree, EntityHeader variant="map", NotificationTray |
 | Table | any list of records: filters with counts, search, sort, ranking, rename, preview, columns | DataTable, ColumnFilter, TableToolbar, SmartSearch |
 | Cooper | the AI assistant: chat sizes, answers, history and folders, recommendations | CooperChat, ChatCompactPanel, ChatFullPanel, CooperMessage, HistoryPanel, CooperRecommendations |
 | Documents | Cooper's document context in the ContextBar: upload, remove, read-only, errors | DocumentsContext, DocumentsPopover, DocumentRow, ContextBar |
@@ -893,23 +919,24 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Nav bar
 
 **For:** the Level 1 bar that switches between stages, and what each stage brings: its own sidebar (or none), header, content and context bar (or the floating orb). On every product screen.
-**Parts:** `NavBar` (logo, stage tabs `NavBarItem`, search / settings / notifications, avatar; collapse: rule 12.7) · per stage: Command and the Build library no sidebar; Value `SideNav`; Plan `SideNav icons size="s"` (a folder `Tree` + "Ad hoc plans" with ＋); Explore no sidebar, `EntityHeader variant="map"` under the bar; Build and Plan entity steps also dock the System confidence panel on the right, open at the start (rule 3.18); Explore a 48 right-panel rail. Content: Command = `PageHeader` (Cooper eyebrow, H2 greeting, Tabs with counts, SmartSearch), "Decisions to review" + `SegmentedControl` M, the ranked `HomeRowCard` list, a right column with Cooper's results, milestone `ProgressBar` and `Calendar` (rule 3.14); Value = `PageHeader` + the standard `DataTable` (tabs and search in `PageHeader`, outside the card); Build = `PageHeader` with `Tabs` L (Idea Pad / Investments) + the ranked `DataTable` with the segmented filter; Explore = map with `MapPinDot` clusters, `MapToolbar` (views top start, default view bottom start), `FtaButton`; Plan = title, description and owner, planning-cycle cards, `StatCard cards`, affected-area map. Bottom: `ContextBar` by rule 14.18 (Explore: `MapBar`); a stage page with no entity: the floating Cooper orb with two screen-specific prompts (`AppShell cooper`).
+**Parts:** `NavBar` (logo, stage tabs `NavBarItem`, search / settings / notifications, avatar; collapse: rule 12.7) · the bell's `NotificationTray` (`Drawer` + `SegmentedControl` + `NotificationCard`) · per stage: Home and the Build library no sidebar; Value `SideNav`; Plan `SideNav icons size="s"` (a folder `Tree` + "Ad hoc plans" with ＋); Explore no sidebar, `EntityHeader variant="map"` under the bar; Build and Plan entity steps also dock the System confidence panel on the right, open at the start (rule 3.18); Explore a 48 right-panel rail. Content: Home = `PageHeader` (Cooper eyebrow, H2 greeting, Tabs with counts, SmartSearch), "Decisions to review" + `SegmentedControl` M, the ranked `HomeRowCard` list, a right column with Cooper's results, milestone `ProgressBar` and `Calendar` (rule 3.14); Value = `PageHeader` + the standard `DataTable` (tabs and search in `PageHeader`, outside the card); Build = `PageHeader` with `Tabs` L (Idea Pad / Investments) + the ranked `DataTable` with the segmented filter; Explore = map with `MapPinDot` clusters, `MapToolbar` (views top start, default view bottom start), `FtaButton`; Plan = title, description and owner, planning-cycle cards, `StatCard cards`, affected-area map. Bottom: `ContextBar` by rule 14.18 (Explore: `MapBar`); a stage page with no entity: the floating Cooper orb with two screen-specific prompts (`AppShell cooper`).
 **Rules:**
 1. One bar on every screen (rule 3.20): logo at the start, actions at the end, exactly one stage active.
-2. Stage order is fixed: Command, Value, Explore, Build, Plan, Results.
+2. Stage order is fixed: Home, Value, Explore, Build, Plan, Results (the first stage is "Home", value `home`; owner Dec 10, W-3: was "Command", and `command` stays accepted as an alias).
 3. Sidebar: rule 14.19; without one the content takes the full width.
 4. Switching a stage changes the whole shell below the bar. The current tab: the selected fill and the 1 px start line (rule 7.1).
 5. Sidebar rows: Value picks a section (title and table change). Plan: a row selects that plan and expands its folder; the caret toggles a folder without selecting; the open path is outlined, the current folder gets the selected fill and the 1 px start line (rule 7.1). `arrow-bar-left` / `-right` collapse and expand the sidebar.
 6. The hamburger list (rule 12.7) opens 4 under the button; picking a stage closes it.
-7. Command list: `HomeRowCard` is the one card on all four tabs (My works / Decisions / Conversations / Following); the tabs change the list. Only the top card is Primary (gradient stroke, media); the rest Secondary. Metrics CPV and V/C; titles and descriptions truncate to one line. States: default, hover (`--color-surface-raised-hover` fill; with `onMove` / `menu` the drag handle and ⋯ show on hover and focus, HR-1), pressed (`--color-surface-raised-pressed`), focus (focus ring); below 600 it stacks (rank and text, the title on up to 2 lines, the metrics beneath, the media art hidden, the arrow last), loading (skeleton bars, no media, arrow disabled). The priority segmented control filters the list; nothing at a priority shows the all-done empty state. Opening a decision goes to the stage on its badge.
+7. Home list: `HomeRowCard` is the one card on all four tabs (My works / Decisions / Conversations / Following); the tabs change the list. Only the top card is Primary (gradient stroke, media); the rest Secondary. Metrics CPV and V/C; titles and descriptions truncate to one line. States: default, hover (`--color-surface-raised-hover` fill; with `onMove` / `menu` the drag handle and ⋯ show on hover and focus, HR-1), pressed (`--color-surface-raised-pressed`), focus (focus ring); below 600 it stacks (rank and text, the title on up to 2 lines, the metrics beneath, the media art hidden, the arrow last), loading (skeleton bars, no media, arrow disabled). The priority segmented control filters the list; nothing at a priority shows the all-done empty state. Opening a decision goes to the stage on its badge.
+8. Notifications (handover acAfLbn5qy49dNNMouadUR, Dec 10): the bell opens `NotificationTray`, one drawer on every stage; the bell's dot (`NavBar hasNotifications`) means "new since the tray was last opened": opening the tray clears it, new arrivals light it again, the cards keep their own unread dots (owner Dec 10, as Salesforce, LinkedIn); while it is open the bell has the open look (`NavBar notificationsOpen`: `--color-state-control-open`, aria-expanded) (`--layout-region-panel-m`, 440, the medium panel step, owner Dec 10; fill `--color-surface-notification-tray`: Dark the level 2 glass, Light the page colour at 85% with blur; the popover layer; a panel, not a popover (owner Dec 10, a popover was tried and dropped): it is docked (owner Dec 10: floating at the page margin or 16 in looked unanchored): flush under the nav bar and against the window's end edge, full height, no radius, its edge line on the start side, the level 2 shadow; it slides in from the end edge, and the bell stays visible; outside click or Esc closes it, the bell toggles it (`anchor`)): title, "Mark all as read" (Tertiary S) and the filter in the header; the category tabs (`SegmentedControl`, full width: All, My work, Mentions, Collaboration, Follows; when they don’t fit they scroll sideways like the quick-filter `ChipRow`, never wrap or squeeze, and the selected tab scrolls into view); one continuous list of `NotificationCard`s, newest first, no Today / Yesterday labels; the end line "That’s everything from the last 30 days." (`--color-text-soft`) The bell has two states only, no dot or a red dot (something arrived since the tray was last opened; opening the tray clears it, even if no card is read). A card's dot = the item isn't opened yet; it clears when the item is opened from anywhere (tray, toast notification, email, Home). Owned items surface every meaningful event; collaborations and follows only milestone outcomes (one notification when an approval moves forward, not one per approver). Updates on one item group into one card (`group`, see `NotificationCard`); a group counts only the updates in the selected period. Back in the list nothing moves. Mark all as read: no toast, no undo; it reads what is in view (tab and filters), keeps order, grouping and counts, and is disabled when nothing in view is unread. Empty: one line and a link to settings, and each category has its own message.
 
 ### Pattern: Table
 
 **For:** any list of records (libraries such as Idea Pad, Strategy Framework, Value Framework, Value Models; relationship tables on detail pages). Use `DataTable`; bare `Table` only for a static table.
-**Parts:** `DataTable` card around `Table` · `TableToolbar` (40): the row filter at the start (`SegmentedControl` M in the card, or `Tabs` in `PageHeader` on library pages, rule 14.6), at the end `SmartSearch`, a divider and a Tertiary S `IconButton` (`system-filter-settings`) for the Columns drawer · `ColumnFilter` (list + `Chip`s; `DatePicker`, `Search` or From/To fields by column) · cells: `Indicator`, `Badge`, `CollaborationBadge`, `TruncatedText`, `Avatar`, `ProgressBar` · row controls: pin `IconButton` and drag handle (ranked), preview `IconButton` (eye), `Menu more`, `FollowButton`, `DropIndicator` while dragging · `RecordPreview` (`over` panel) · Columns drawer (`Drawer` + `ColumnSettings` with `ContentCard` S rows) · `EmptyState`, `Skeleton` cells, `LoadingMore`, `toast`.
+**Parts:** `DataTable` card around `Table` · `TableToolbar` (40): the row filter at the start (`SegmentedControl` M in the card, or `Tabs` in `PageHeader` on library pages, rule 14.6), at the end `SmartSearch`, a divider and a Tertiary S `IconButton` (`system-filter-settings`) for the Columns drawer · `ColumnFilter` (list + `Chip`s; `DatePicker`, `Search` or From/To fields by column) · cells: `Indicator`, `Badge`, `CollaborationBadge`, `TruncatedText`, `Avatar`, `ProgressBar` · row controls: pin `IconButton` and drag handle (ranked), preview `IconButton` (eye), `Menu more`, `FollowButton`, `DropIndicator` while dragging · row selection (optional, `selectable`): a leading `Checkbox` column and the batch bar ("{n} selected", `Button` S batch actions, Cancel) in the toolbar's place · `RecordPreview` (`over` panel) · Columns drawer (`Drawer` + `ColumnSettings` with `ContentCard` S rows) · `RegionState`, `Skeleton` cells, `InlineLoading`, `toast`.
 **Rules:**
 1. Display: a table that is the only or last block loads more rows as you scroll (`progressive`); with several tables or blocks, each sits in a 600 card with Show more / Show less (`fixedHeight`). Loading = skeleton rows in the card; toolbar, tabs and header stay live.
-2. Tab and segment counts follow the search; tabs with zero results hide while a search has results.
+2. Tab and segment counts follow the search. Every tab stays visible and clickable with its count, 0 included, during a search too (NV-U3b, owner Dec 10; rule 14.6): no tab hides or disables at 0; a 0 tab opens the table's "No results" state.
 3. Only date and number columns sort. Text columns are narrowed with the column filter. Headers show only the controls a column supports. Empty dates and numbers sort last in both directions.
 4. Two table types on one component. **Standard:** default order Last modified, newest first; sort toggles ↓ ↔ ↑, no "off"; no pin, rank or drag. **Ranked** (Build library): the user's manual order with pinned rows on top; sort is a temporary override ↓ → ↑ → off. Turn ranking on only where users set priorities.
 5. Pins: the pin shows on every row, never hover-only (owner Dec 7): off = the outline `chat-pin` in `--color-icon-toggle-off`, never darker on row hover or focus; pinned = `chat-pin-filled` (hover: Unpin); no limit; a new pin joins the bottom of the pinned group; while sorted, pinned and unpinned groups sort separately. Dragging within a zone reorders; across zones pins or unpins; a thin drop line marks the spot. Drag is off while a sort, search or filter is active.
@@ -917,7 +944,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 7. Chips + period (Horizon, Modified) combine with AND. A horizon matches when it overlaps the period. Modified presets: Last 7 / 30 / 90 days and This year, from today in the user's time zone, one at a time. Custom periods include both ends and apply on Apply.
 8. Ranges: bounds optional and inclusive ("from X up", "up to X"); arrows step one unit (1, 0.1 for ratios, $0.1M for currency) and repeat while held; a value applies live and commits on blur.
 9. Clear filters resets every column filter, not the search or the tab. Filters also clear one column at a time.
-10. Search: suggested questions on a click or typing (never on Tab, SR-3) → type → Enter → "Searching…" row → results. No match: "No results for “{term}”" with suggestion chips, tabs disabled at 0, header hidden. Filters with no match keep the header and show `EmptyState` "No matches for these filters / Try a different term, or clear filters to see everything." + Clear filters; tab counts show 0 (rule 8.51).
+10. Search: suggested questions on a click or typing (never on Tab, SR-3) → type → Enter → "Searching…" row → results. No match: "No results for “{term}”" with suggestion chips, every tab still clickable showing 0 (NV-U3b), header hidden. Filters with no match keep the header and show `RegionState` "No matches for these filters / Try a different term, or clear filters to see everything." + Clear filters; tab counts show 0 (rule 8.51).
 11. Collaboration badge: opens the record where the request came from; the label names what's expected ("View reply"); its tooltip is read-only (who, what, when) and follows the badge; several requests show a count and open the newest.
 12. Name truncation is a per-tenant setting: end, middle (≈50/50), start, wrap to 2 lines, or segment (whole words removed from the middle). Display-only; every mode has the full-name tooltip; the INV code under the name never truncates.
 13. Row: hover highlights; click opens the record; double-click the name renames inline (the name must be unique, or the save is blocked with an error; confirm with a toast + Undo, rule 14.12); ⋯ opens more actions; the eye opens the preview.
@@ -925,6 +952,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 15. Preview: the eye on hover opens a side panel with ID, details and ✕; the table stays usable; a new preview replaces the open one; row click still opens the record page.
 16. Columns drawer: Cooper search ("Search columns"); shown columns drag to reorder and hide with the eye (both apply at once; hidden columns stay in the list); "Suggested by Cooper" + adds a column, whose cells load before values appear.
 17. Don't put interactive content in the collaboration tooltip.
+18. Row selection and batch actions (DD-A5, owner Dec 10; Carbon, Cloudscape, Polaris): an available variant of `DataTable`, off by default; use it when people act on many records at once (archive, export, move, delete several). `selectable` adds a leading checkbox column: each row's box is named "Select {name}"; the header box selects every row shown and is indeterminate while only some are. `selected` (row ids) + `onSelectionChange`, or `defaultSelected`. While one or more rows are selected, the batch bar takes the toolbar's place at the top of the card: "{n} selected" (announced politely when it changes), the `batchActions` as Secondary S buttons (at most one `primary`, rule 14.2; `danger` actions last, rule 14.9) and Cancel, which clears the selection, as does Esc in the bar (focus goes to the header box). Selected rows take the selected fill (`--color-state-selected`, rule 7.1); the row still opens on click and the checkbox never opens it. Per-row actions (⋯) stay. No Figma art yet.
 
 ### Pattern: Cooper
 
@@ -952,14 +980,14 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Documents
 
 **For:** the files attached to a record (investment, value framework) that build Cooper's context. They live in the ContextBar, never on their own page; not a general file manager.
-**Parts:** `ContextBar` with `DocumentsContext` ("Cooper’s context", optional coverage `ProgressBar`, documents Tertiary M `Button`, Upload Tertiary M `IconButton`) · `DocumentsPopover` (`Popover` "Documents" + `Counter`, search, ✕) of `DocumentRow`s (`FileCard` row: name, upload date; hover ⋯ Download / Remove when editable, Download when read-only; error rows Remove + Try again; uploading rows skeleton) · `DocumentsDropArea` (`DropZone` + `NodeCard type="document"` ghosts while dragging) · `DocumentsFeedback` (error `Snackbar`s, `status="error"`, newest on top, in the one top-end snackbar stack below the page header, rule 4.2; the removal snackbar with Undo goes through `IFS.toast`, rule 14.12) · state `useDocuments({ defaultDocuments, editable, required })`.
+**Parts:** `ContextBar` with `DocumentsContext` ("Cooper’s context", optional coverage `ProgressBar`, documents Tertiary M `Button`, Upload Tertiary M `IconButton`) · `DocumentsPopover` (`Popover` "Documents" + `Counter`, search, ✕) of `DocumentRow`s (`FileCard` row: name, upload date; hover ⋯ Download / Remove when editable, Download when read-only; error rows Remove + Try again; uploading rows skeleton) · `DocumentsDropArea` (`DropZone` + `NodeCard type="document"` ghosts while dragging) · `DocumentsFeedback` (error `ToastNotification`s, `status="error"`, newest on top, in the one top-end toast stack below the page header, rule 4.2; the removal toast with Undo goes through `IFS.toast`, rule 14.12) · state `useDocuments({ defaultDocuments, editable, required })`.
 **Rules:**
 1. The button reads "1 document" / "N documents" (an ICU plural) and is hidden at 0. The popover opens 4 above the context bar, clear of canvas tools, at most 360 tall: 1–7 documents no scroll, 8–9 scroll, 10+ search appears. Newest upload first. Search filters by name; no match "No results for “{query}”" with no counter.
 2. A row opens a preview in a separate window; Download downloads; ✕, Esc or outside click closes the popover.
 3. Attach by Upload (multiple files) or by dropping files on the content (purple dashed overlay while dragging). Each file is checked first; a rejected file never enters the list or the count. Accepted files show as loading rows and the button icon spins; on success the count goes up and the list opens with the new file on top.
-4. Rejection messages (error `Snackbar`, `role="alert"`; nothing is left to fix, so it closes on the next action or ✕, rule 14.12): title «Can’t add “{file}”» + body «Supported formats are {list}.» (PDF, DOCX, XLSX, PPTX, TXT, CSV) or «The file is {size}, the limit is {limit}.» (25 MB, no Retry); several: title «{n} of {total} files added» + body «{m} files were skipped: unsupported format or too large.» (an ICU plural) + See details.
+4. Rejection messages (error `ToastNotification`, `role="alert"`; nothing is left to fix, so it closes on the next action or ✕, rule 14.12): title «Can’t add “{file}”» + body «Supported formats are {list}.» (PDF, DOCX, XLSX, PPTX, TXT, CSV) or «The file is {size}, the limit is {limit}.» (25 MB, no Retry); several: title «{n} of {total} files added» + body «{m} files were skipped: unsupported format or too large.» (an ICU plural) + See details.
 5. Network failure: the row stays with "Didn’t upload" + Try again, uncounted and outside Cooper's context until it uploads; retry resends that file, one row at a time; completed files stay; the row goes only when removed.
-6. Remove (editable): the row goes, the count drops, snackbar "Document removed" + Undo (rule 14.12).
+6. Remove (editable): the row goes, the count drops, toast "Document removed" + Undo (rule 14.12).
 7. Empty: depends on whether Cooper's context is required to leave the stage. Required: coverage bar + Upload (the bar fills as documents are processed; 25% per usable document). Optional: Upload only. The counter appears with the first document and the list replaces the empty state; at 100% coverage the empty state gives way to the normal state.
 8. Editable up to publication; read-only once Active, Scheduled or Archived: no Upload, drop or ⋯ (rule 9.10); rows keep Download; search and counter still work; the list never disappears. To change documents, create a new version.
 9. Long names truncate in the middle, never wrap; rows keep one height; the date never truncates; the tooltip anchors to the row.
@@ -992,13 +1020,13 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 6. Remove: role select → Remove → "Remove this collaborator?" (revokes the invite) → gone, count −1. Always confirmed.
 7. Push: an awaiting row shows the bell 24h after the last notification (sending the invite counts). Push sends an in-app notification and email (both deep-link to the invitation's Accept / Decline), attributed to the owner, reusing the invite and brief (no new invite, no count change); toast "Reminder sent" + "You can send another in 24 hours."; the row then shows a disabled "Notified". At most 1 per invitee per 24h.
 8. Auto-reminders: system-sent after N days (§15 Open), impersonal, repeat at intervals then stop; manual and auto reminders are never merged. All reminders stop (queued ones are cancelled) when the invitee accepts or declines, is removed or replaced, or the record is archived; every reminder is logged in Activity ("A. Singh resent the invitation to …"); notification preferences apply (email off → in-app only).
-9. Collaboration events reach Command as notifications and cards that open the record at the anchor.
+9. Collaboration events reach Home as notifications and cards that open the record at the anchor.
 10. Live cursors show only other online, joined people, in their avatar's colour (rule 10.1); nobody sees their own.
 
 ### Pattern: Comments
 
 **For:** threaded comments anchored to elements of a canvas (framework map): pins, a thread callout opened in place, and a Comments drawer listing every thread. Not for Cooper chat or activity history.
-**Parts:** `CommentPin`, `CommentDrawerCard`, `CommentThread`, `Comment`, `CommentComposer`, `Drawer`, `SegmentedControl`, `SmartSearch`, `EmptyState`, `Menu`, `Badge`, `NodeCard`, `NodeHoverActions` · helpers: `CommentsPanel` (drawer list, filter, search, empty states), `CommentCallout` (thread + ⋯ + @-mention picker + resolved look), `CommentMentionMenu`, `useCommentThreads`, `searchComments`.
+**Parts:** `CommentPin`, `CommentDrawerCard`, `CommentThread`, `Comment`, `CommentComposer`, `Drawer`, `SegmentedControl`, `SmartSearch`, `RegionState`, `Menu`, `Badge`, `NodeCard`, `NodeHoverActions` · helpers: `CommentsPanel` (drawer list, filter, search, empty states), `CommentCallout` (thread + ⋯ + @-mention picker + resolved look), `CommentMentionMenu`, `useCommentThreads`, `searchComments`.
 **Rules:**
 1. Comments mode: the header comment button or C opens the drawer; comment cursor over the canvas, default cursor over the drawer. The mode stays on after sending; closing the drawer (✕) turns it off.
 2. Place: click the canvas → composer at the click, anchored to the nearest node → Enter sends (new pin, new row on top with a blue dot); Esc cancels.
@@ -1015,7 +1043,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Approval chain
 
 **For:** the Approve stage of a framework or investment (Input → Shape → Review → Approve). Reviewers see the impact and a readiness evaluation and approve or request revisions; the owner follows each reviewer, nudges late ones, and publishes once all approve or sends back for review.
-**Parts:** `EntityHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCard cards` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `ReadinessStatus`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `ApprovalStatus` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
+**Parts:** `EntityHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCard cards` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `Status kind="readiness"`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `Status kind="approval"` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
 **Rules:**
 1. The readiness panel lists only the gates, checks and metrics that exist for this case.
 2. Approve and Request revisions always go through a confirm modal. Approve: "Approve this framework?" → toast "Framework approved" + Undo, the button becomes **Approved** (disabled), the row turns success; the Approval chain button stays. Request revisions (caret menu, G9 R26: was "Request more information") takes a note → status Needs revision, toast "Revisions requested" (description "Sent back to {author}.") + Undo, button **Revisions requested** (disabled) until the author sends it for approval again; the Approval chain button hides; the row turns rejected, the note becomes its comment and the author sees it in the activity log.
@@ -1031,7 +1059,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Confidence, trace & readiness
 
 **For:** three right-hand panels with the system's verdict on a framework. **System confidence**: for the author on the work steps inside an entity (where, and open at the start: rule 3.18): readiness by gate + open questions and warnings. **Trace report**: a reaction to a user change the system considers incorrect (errors, warnings, notes, one at a time). **Readiness evaluation**: for a stakeholder reviewing someone else's framework (see Approval chain).
-**Parts:** `useIssueReport({ issues, kinds, gates, onResolvedAll })` with `CONFIDENCE_KINDS` (Open questions, Warnings) or `TRACE_KINDS` (Errors, Warnings, Notes) · `SystemConfidence` = `Panel` + `ContentCard` with `ConfidenceGates` (`ProgressRing`, a `ReadinessStatus` per gate with XS `Indicator`s and tooltips), `IssueKindSwitch` (`SegmentedControl` M with counters), `IssueNavigator` · `TraceReport` `type="drawer"` (floating over the canvas, collapse only) or `type="sidebar"` (`Panel`), footer Undo (Tertiary L) · `IssueNavigator`: `Pager progress="resolved"`, issue title (H3) and description, then solutions (`IssueSolution`), Upload file / My answer (`IssueAnswerField`), a single **Mark as reviewed**, or the Applied / Answered card; "All" lists `IssueListItem`s · collapsed rail `Panel expanded={false}` with `dot`.
+**Parts:** `useIssueReport({ issues, kinds, gates, onResolvedAll })` with `CONFIDENCE_KINDS` (Open questions, Warnings) or `TRACE_KINDS` (Errors, Warnings, Notes) · `SystemConfidence` = `Panel` + `ContentCard` with `ConfidenceGates` (`ProgressRing`, a `Status kind="readiness"` per gate with XS `Indicator`s and tooltips), `IssueKindSwitch` (`SegmentedControl` M with counters), `IssueNavigator` · `TraceReport` `type="drawer"` (floating over the canvas, collapse only) or `type="sidebar"` (`Panel`), footer Undo (Tertiary L) · `IssueNavigator`: `Pager progress="resolved"`, issue title (H3) and description, then solutions (`IssueSolution`), Upload file / My answer (`IssueAnswerField`), a single **Mark as reviewed**, or the Applied / Answered card; "All" lists `IssueListItem`s · collapsed rail `Panel expanded={false}` with `dot`.
 **Rules:**
 1. Danger (red) = open questions or errors; warning (orange) = warnings. The rail dot follows (none when all is OK). The Approval readiness total matches the segmented counters.
 2. A kind with no items hides from the segmented control; Trace report hides the control once one kind is left.
@@ -1046,7 +1074,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Evidence chain
 
 **For:** Cooper's glass box: the sources and reasoning behind one value Cooper filled in, and how sure Cooper is. On every field, block or card Cooper wrote; not for human content or as a document viewer.
-**Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16, loops while hovered or focused: 1-E1 L6; in a card header via `DataVizCard header.slot` or `ContentCard iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` M full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `EmptyState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph; optional info `Badge`) · `evidenceZone(value)`.
+**Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16, loops while hovered or focused: 1-E1 L6; in a card header via `DataVizCard header.slot` or `ContentCard iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` M full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `RegionState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph; optional info `Badge`) · `evidenceZone(value)`.
 **Rules:**
 1. The trigger shows wherever Cooper-written content exists, at every confidence level (never hidden because confidence is high).
 2. From a card: the drawer floats over the content area top-end, one `--layout-float-inset` (the page margin, rule 3.18) in from the page header, the end edge and the context bar; the screen places it (`Drawer floating` uses the same inset). Another card's button switches the chain; the same button, ✕ or Esc closes it and focus returns. From System confidence: it opens in the panel's place, below the nav bar, over the page header, ending one `--layout-float-inset` above the bottom sheet. One chain at a time; its trigger shows as expanded.
@@ -1059,7 +1087,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Activity & versions
 
 **For:** a record's history: the activity log, saved versions, the approval chain, and comparing two versions or benchmarks. `ActivityPanel` wherever a record offers "Activity"; `CompareView` for a framework's Compare view.
-**Parts:** `ActivityPanel` (`over` panel, 380, "Activity", ✕): `SegmentedControl` M Version history | Approval chain, `SmartSearch` with suggested questions, `VersionHistory` (version cards on the timeline base: title, "Current" `Badge`, description, last-activity author `Avatar` XS and time, ⋯ `Menu`; expanded: nested `Timeline` of entries with type `Badge` Comment / Action / Auto-action, Cooper `Avatar type="cooper"`), `ApprovalChain` (display only), `EmptyState`, `Modal`, `toast` · `CompareView`: `CompareHeader` + `CompareDropdown` (`CompareDropdownList`), four `StatCard`s with `compare`, `Sankey` with current and baseline sources.
+**Parts:** `ActivityPanel` (`over` panel, 380, "Activity", ✕): `SegmentedControl` M Version history | Approval chain, `SmartSearch` with suggested questions, `VersionHistory` (version cards on the timeline base: title, "Current" `Badge`, description, last-activity author `Avatar` XS and time, ⋯ `Menu`; expanded: nested `Timeline` of entries with type `Badge` Comment / Action / Auto-action, Cooper `Avatar type="cooper"`), `ApprovalChain` (display only), `RegionState`, `Modal`, `toast` · `CompareView`: `CompareHeader` + `CompareDropdown` (`CompareDropdownList`), four `StatCard`s with `compare`, `Sankey` with current and baseline sources.
 **Rules:**
 1. Open from a library row ⋯ › Activity, or the entity header's title menu ▾ (after the ID; rule 12.1).
 2. The segmented control exists only when both views have content. A record with no approval process (e.g. a study) opens on Version history with no control (`approvals={undefined}`). A record with a process but no chain yet keeps it and shows "No approval chain yet / Approvers appear here after you send this framework for approval.".

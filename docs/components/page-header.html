@@ -7,14 +7,14 @@
 <title>PageHeader – Components – Catalyst Design System</title>
 <meta name="description" content="PageHeader: The header of a broad page: title, description, the create action, tabs with counts and search. Was PageTop before 2.0.12.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="page-header" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
     <h1>PageHeader</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.PageHeader</code></span><span>Figma: page-top (244:117279</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.PageHeader</code></span><span>Figma: page-top (244:117279</span></div>
     <p class="d-lead">The header of a broad page: title, description, the create action, tabs with counts and search. Was PageTop before 2.0.12.</p>
     <div id="review-slot" data-component="PageHeader"></div>
   </header>
@@ -44,31 +44,59 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The intro of a broad page (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>). <b>Name change in 2.0.12:</b> <a href="page-header.html">PageHeader</a> now means this broad-page header (it was <a href="page-header.html#page-top">PageTop</a>, a deprecated alias until 3.0 that warns once); the thin header inside one entity is <a href="entity-header.html">EntityHeader</a>. The CSS classes keep <code>ifs-page-top</code> / <code>ifs-page-header</code> until the prefix rename. DataTable's <code>pageTop</code> prop keeps its name and renders a <a href="page-header.html">PageHeader</a>. Also the Command home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and &quot;Create ▾&quot;, no search). The description is Label/M/medium in <code>--color-text-soft</code>.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A single object's page (→ <a href="entity-header.html">EntityHeader</a>).</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The intro of a broad page (<a href="../kit/guide/rules.html#r-12-1">rule 12.1</a>). <b>Name change in 2.0.12:</b> <a href="page-header.html">PageHeader</a> now means this broad-page header (it was <a href="page-header.html#page-top">PageTop</a>, a deprecated alias until 3.0 that warns once); the thin header inside one entity is <a href="entity-header.html">EntityHeader</a>. The CSS classes keep <code>ifs-page-top</code> / <code>ifs-page-header</code> until the prefix rename. DataTable's <code>pageTop</code> prop keeps its name and renders a <a href="page-header.html">PageHeader</a>. Also the Home intro (Cooper eyebrow, no button) and the Build page (title, Tabs L and &quot;Create ▾&quot;, no search). The description is Label/M/medium in <code>--color-text-soft</code>.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A single object's page (→ <a href="entity-header.html">EntityHeader</a>).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of PageHeader the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
       <div class="d-example__head"><h3>PageHeader: narrow widths</h3></div>
-      <div class="d-stage" data-sample data-gallery="navigation.jsx" data-index="10" data-name="PageHeader: narrow widths" role="region" aria-label="PageHeader: narrow widths examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="navigation.jsx" data-index="10" data-name="PageHeader: narrow widths" role="region" aria-label="PageHeader: narrow widths variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
-    <div class="d-example" id="ex-1">
+    <div class="d-example" data-rows-of="variants">
       <div class="d-example__head"><h3>PageHeader</h3></div>
-      <div class="d-stage" data-sample data-gallery="navigation.jsx" data-index="11" data-name="PageHeader" role="region" aria-label="PageHeader examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="navigation.jsx" data-index="11" data-name="PageHeader" role="region" aria-label="PageHeader variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
-  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
 
-  <section class="d-section" aria-labelledby="page-top">
-    <h2 id="page-top">PageTop (old name)</h2>
-    <p class="d-soft"><code>PageTop</code> is the old name of <code>PageHeader</code> (2.0.12): it still works until 3.0 and warns once. Before 2.0.12, <code>PageHeader</code> meant the thin header inside one entity, which is now <code>EntityHeader</code>.</p>
-    
-    
-    
+    <div class="d-example" data-rows-of="sizes">
+      <div class="d-example__head"><h3>PageHeader: narrow widths</h3></div>
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="navigation.jsx" data-index="10" data-name="PageHeader: narrow widths" role="region" aria-label="PageHeader: narrow widths sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <div class="d-example" data-rows-of="sizes">
+      <div class="d-example__head"><h3>PageHeader</h3></div>
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="navigation.jsx" data-index="11" data-name="PageHeader" role="region" aria-label="PageHeader sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: PageHeader has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">No interactive states: it only shows content.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not drawn yet: PageHeader has several named parts, and its numbered drawing is still to come.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for PageHeader yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -90,7 +118,7 @@
     &lt;PageHeader title=&quot;Strategy framework&quot; description=&quot;Published, archived, and draft strategy frameworks&quot; actions={&lt;CreateBtn /&gt;}
       tabs={{ items: FW_TABS, defaultValue: 'all' }} search={SEARCH} /&gt;
   &lt;/Frame&gt;
-  &lt;Frame label=&quot;cooper = true, Show button = false (Command home; the instance overrides the gap to 12)&quot;&gt;
+  &lt;Frame label=&quot;cooper = true, Show button = false (Home; the instance overrides the gap to 12)&quot;&gt;
     &lt;PageHeader eyebrow title=&quot;Welcome back, Jordan.&quot; description=&quot;2.8M simulations completed while you were away. Here are the items that require your input and attention right now.&quot;
       style={{ gap: 'var(--space-300)' }} tabs={{ items: [{ value: 'w', label: 'My works', count: 3 }, { value: 'd', label: 'Decisions', count: 6 }, { value: 'c', label: 'Conversations', count: 3 }, { value: 'f', label: 'Following', count: 3 }], defaultValue: 'd' }}
       search={{ placeholder: 'Search' }} /&gt;
@@ -113,6 +141,16 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.PageHeader</code></summary><div class="d-kitnotes"><p>Figma: page-top (244:117279, key c5e4c474…) — component set in IFS Design System Patterns (KmmVU2D0kqWr0dC1xXNzWw); variant</p><p>Type=Default 244:117280 and the older standalone copy 95:18889 both carry key 771d8425…. Not found in the published IFS Design System library.</p><p>PageHeader (B1, owner; was PageTop until 2.0.12, which stays a deprecated alias until 3.0 and warns once; before 2.0.12 the name</p><p>PageHeader meant the thin header, now EntityHeader). The page intro on a library / list page (a single object's page uses EntityHeader instead). Column, gap 20:</p><p>title row (gap 8, bottom-aligned): text column (gap 8) = eyebrow + title (Heading/H2/medium) + description (Label/M/medium),</p><p>then the actions on the right (Figma &quot;Show button&quot;: button Secondary M &quot;Create&quot; with system-pencil-plus (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>, &quot;Create ▾&quot; with a Menu when the page creates more than one kind of thing));</p><p>tabs row (40 tall, space-between, bottom-aligned, gap 32): tab-organism (tabs with counts) + smart-search-organism (360) (&quot;show search&quot;).</p><p>Props: title, description (one line, omit for a title-only page-top), eyebrow (Figma &quot;cooper&quot;: true → &quot;Cooper&quot;, or a string)</p><p>with the Cooper Insight mark, actions (node, e.g. &lt;IFS.Button type=&quot;secondary&quot; size=&quot;m&quot; iconLeft=&quot;system-pencil-plus&quot;&gt;Create&lt;/IFS.Button&gt;),</p><p>tabs (IFS.Tabs props, or a node), search (IFS.SmartSearch props, or a node), headingLevel (default 1).</p><p>With neither description nor eyebrow the title row is 32 tall and centred (the Build / Idea Pad page-top).</p><pre class="d-code"><code>function PageHeader({ title, description, eyebrow, actions, tabs, search, headingLevel = 1, className, ...rest })</code></pre></div></details>
   </section>
 
+  <section class="d-section" aria-labelledby="old-names">
+    <h2 id="old-names">Old names</h2>
+
+    <h3 id="page-top">PageTop (old name)</h3>
+    <p class="d-soft"><code>PageTop</code> is the old name of <code>PageHeader</code> (2.0.12): it still works until 3.0 and warns once. Before 2.0.12, <code>PageHeader</code> meant the thin header inside one entity, which is now <code>EntityHeader</code>.</p>
+    
+    
+    
+  </section>
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="PageHeader"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -128,21 +166,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

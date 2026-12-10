@@ -11,7 +11,7 @@ window.CATALYST_PAGE = (function () {
     secondary: { label: 'Save draft', icon: 'system-download' },
     tertiary: { label: 'Export', icon: 'system-download' },
     ghost: { label: 'Cancel', icon: 'system-close' },
-    cooper: { label: 'Let’s do it with Cooper', icon: null, iconRight: 'arrow-right' },
+    cooper: { label: 'Let’s do it with Cooper', icon: null }, // no arrow: the arrow at the end is LinkButton's (Dec 10)
   };
   const VARIANTS = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }, { value: 'cooper', label: 'Cooper' }];
 
@@ -29,7 +29,7 @@ window.CATALYST_PAGE = (function () {
         const v = V[p.type];
         return h(I.Button, {
           type: p.type, size: p.size, loading: p.loading,
-          iconLeft: p.icon && v.icon ? v.icon : undefined, iconRight: p.icon && v.iconRight ? v.iconRight : undefined,
+          iconLeft: p.icon && v.icon ? v.icon : undefined,
           disabled: p.disabled, disabledReason: p.disabled ? 'Only portfolio owners can send for approval' : undefined,
           onClick: () => act(`Pressed “${v.label}”`),
         }, v.label);
@@ -39,7 +39,6 @@ window.CATALYST_PAGE = (function () {
         const a = [`type="${p.type}"`];
         if (p.size !== 'm') a.push(`size="${p.size}"`);
         if (p.icon && v.icon) a.push(`iconLeft="${v.icon}"`);
-        if (p.icon && v.iconRight) a.push(`iconRight="${v.iconRight}"`);
         if (p.loading) a.push('loading');
         if (p.disabled) a.push('disabled disabledReason="Only portfolio owners can send for approval"');
         return `<IFS.Button ${a.join(' ')} onClick={…}>${v.label}</IFS.Button>`;
@@ -51,7 +50,7 @@ window.CATALYST_PAGE = (function () {
       'v-secondary': () => h(I.Button, { type: 'secondary' }, V.secondary.label),
       'v-tertiary': () => h(I.Button, { type: 'tertiary', iconLeft: 'system-download' }, V.tertiary.label),
       'v-ghost': () => h(I.Button, { type: 'ghost' }, V.ghost.label),
-      'v-cooper': () => h(I.Button, { type: 'cooper', iconRight: 'arrow-right' }, V.cooper.label),
+      'v-cooper': () => h(I.Button, { type: 'cooper' }, V.cooper.label),
       's-l': () => h(I.Button, { type: 'secondary', size: 'l', iconLeft: 'system-plus' }, 'Create'),
       's-m': () => h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus' }, 'Create'),
       's-s': () => h(I.Button, { type: 'secondary', size: 's', iconLeft: 'system-plus' }, 'Create'),
@@ -61,16 +60,7 @@ window.CATALYST_PAGE = (function () {
       'wf-page': () => h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus' }, 'Create'),
       'wf-entity': () => row(h(I.Button, { type: 'secondary', size: 's' }, 'Edit details'), h(I.Button, { type: 'primary', size: 's' }, 'Submit')),
       'dd-group': () => row(h(I.Button, { type: 'tertiary' }, 'Export'), h(I.Button, { type: 'secondary' }, 'Save draft'), h(I.Button, { type: 'primary' }, 'Submit')),
-      'wf-menu': () => h(I.Menu, { label: 'Create', trigger: h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus', iconRight: 'arrow-caret-down-filled' }, 'Create'),
-        items: [{ label: 'Investment' }, { label: 'Scenario' }, { label: 'Value framework' }] }),
 
-      // How to choose: each family member at rest
-      'c-button': () => h(I.Button, { type: 'secondary', size: 's' }, 'Save draft'),
-      'c-link': () => h(I.LinkButton, { href: '#how-to-choose', size: 's' }, 'Open scenario'),
-      'c-icon': () => row(h(I.IconButton, { icon: 'system-filter-settings', label: 'Filter' }), h(I.IconButton, { icon: 'system-dots-horizont', label: 'More actions' })),
-      'c-split': () => h(I.SplitButton, { items: [{ label: 'Request revisions' }, { label: 'Reject' }], onClick: () => {} }, 'Approve'),
-      'c-menu': () => h(I.Menu, { label: 'Create', trigger: h(I.Button, { type: 'secondary', size: 's', iconRight: 'arrow-caret-down-filled' }, 'Create'),
-        items: [{ label: 'Investment' }, { label: 'Scenario' }, { label: 'Value framework' }] }),
     },
 
     states: {
@@ -83,17 +73,15 @@ window.CATALYST_PAGE = (function () {
         { name: 'Focus', text: 'One 2 px ring on the edge, keyboard only (rule 7.3).', render: t => h(I.Button, { type: t, state: 'focus' }, 'Save draft') },
         { name: 'Disabled', text: 'Only with a reason in a tooltip (rule 9.10).', render: t => h(I.Button, { type: t, disabled: true, disabledReason: 'Only portfolio owners can save' }, 'Save draft') },
         { name: 'Loading', text: 'The loader takes the icon’s place.', render: t => h(I.Button, { type: t, loading: true }, 'Saving') },
-        { name: 'Open', text: 'Its menu is open; the caret turns up.', render: t => h(I.Button, { type: t, iconRight: 'arrow-caret-down-filled', 'aria-haspopup': 'menu', 'aria-expanded': true, state: 'pressed' }, 'Create') },
       ],
     },
 
     anatomy: {
-      render: () => h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus', iconRight: 'arrow-caret-down-filled', tabIndex: -1, 'aria-hidden': true }, 'Create'),
+      render: () => h(I.Button, { type: 'secondary', size: 'm', iconLeft: 'system-plus', tabIndex: -1, 'aria-hidden': true }, 'Create'),
       parts: [
         { selector: '.ifs-button', below: true, at: 'start' },
         { selector: '.ifs-button > :first-child' },
         { selector: '.ifs-button__label' },
-        { selector: '.ifs-button__caret' },
       ],
     },
 
@@ -106,10 +94,6 @@ window.CATALYST_PAGE = (function () {
         render: () => row(h(I.Button, { type: 'secondary', iconLeft: 'system-plus' }, 'Create scenario')) },
       { kind: 'dont', cap: 'A label that doesn’t name the action', why: '“OK” or “Yes” makes people read the whole screen to know what happens.',
         render: () => row(h(I.Button, { type: 'secondary' }, 'OK')) },
-      { kind: 'do', cap: 'A LinkButton for a move to another page', why: 'A real link with the arrow: it opens in a new tab and reads as a link (rule 14.1).',
-        render: () => row(h(I.LinkButton, { href: '#do-and-dont' }, 'Open scenario')) },
-      { kind: 'dont', cap: 'A Button that goes to another page', why: 'It can’t open in a new tab, and screen readers say “button”.',
-        render: () => row(h(I.Button, { type: 'ghost' }, 'Open scenario')) },
     ],
   };
 })();

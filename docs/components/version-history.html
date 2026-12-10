@@ -7,14 +7,14 @@
 <title>VersionHistory – Components – Catalyst Design System</title>
 <meta name="description" content="VersionHistory: The versions of a record, each with its changes.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="version-history" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">7 · Data display</a></div>
     <h1>VersionHistory</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning">Legacy</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.VersionHistory</code></span><span>Figma: version-history-timeline — legacy; rebuilt as a configuration of the timeline base.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning">Legacy</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.VersionHistory</code></span><span>Figma: version-history-timeline — legacy; rebuilt as a configuration of the timeline base.</span></div>
     <p class="d-lead">The versions of a record, each with its changes.</p>
     <div id="review-slot" data-component="VersionHistory"></div>
   </header>
@@ -47,24 +47,53 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A version-history entry.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>VersionHistory</h3></div>
-      <div class="d-stage" data-sample data-gallery="activity.jsx" data-index="2" data-name="VersionHistory" role="region" aria-label="VersionHistory examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of VersionHistory the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="activity.jsx" data-index="2" data-name="VersionHistory" role="region" aria-label="VersionHistory variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: VersionHistory has no <code>size</code> prop.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="version-entry">
-    <h2 id="version-entry">VersionEntry</h2>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="activity.jsx" data-index="2" data-name="VersionHistory" role="region" aria-label="VersionHistory states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for VersionHistory yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft">VersionHistory is built from these parts. Each is part of it and is never placed on its own.</p>
+    <h3 id="version-entry">VersionEntry</h3>
     <p class="d-soft">One version in the version history, which can be renamed. In the kit as <code>IFS.VersionEntry</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="activity.jsx" data-index="2" data-name="VersionHistory" role="region" aria-label="VersionEntry example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(e.g. &quot;Version 3&quot;)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>(show-badge, label or Badge props, e.g. &quot;Current&quot;), description</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>author</code></td><td><span class="d-softer">—</span></td><td>{ name, avatar }, time</td></tr><tr><td><code>time</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>activity</code></td><td><span class="d-softer">—</span></td><td>TimelineItem props[] (shown when expanded), expanded / defaultExpanded / onExpandedChange</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>/ defaultExpanded / onExpandedChange</td></tr><tr><td><code>defaultExpanded</code></td><td><code>false</code></td><td>/ onExpandedChange</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td>(click the card or the name: open that version)</td></tr><tr><td><code>menu</code></td><td><span class="d-softer">—</span></td><td>(node in the top-right slot, e.g. a Menu with more, default ⋯ = onMenu, or Rename when absent).</td></tr><tr><td><code>onMenu</code></td><td><span class="d-softer">—</span></td><td>, or Rename when absent</td></tr><tr><td><code>renaming</code></td><td><span class="d-softer">—</span></td><td>/ defaultRenaming / onRenamingChange (controlled or not, double-click on the title also starts it)</td></tr><tr><td><code>defaultRenaming</code></td><td><code>false</code></td><td>/ onRenamingChange (controlled or not, double-click on the title also starts it)</td></tr><tr><td><code>onRenamingChange</code></td><td><span class="d-softer">—</span></td><td>(controlled or not, double-click on the title also starts it)</td></tr><tr><td><code>renameValue</code></td><td><span class="d-softer">—</span></td><td>/ onRenameChange(value) (the draft, resets to the title when renaming starts)</td></tr><tr><td><code>onRenameChange</code></td><td><span class="d-softer">—</span></td><td>(value) (the draft, resets to the title when renaming starts)</td></tr><tr><td><code>onRenameSubmit</code></td><td><span class="d-softer">—</span></td><td>(value) (Enter / ✓, return false to stay in rename, e.g. a duplicate name)</td></tr><tr><td><code>renameError</code></td><td><span class="d-softer">—</span></td><td>(message: red field, ✓ disabled with the message as tooltip)</td></tr><tr><td><code>onRenameCancel</code></td><td><span class="d-softer">—</span></td><td>(Esc / ✕)</td></tr><tr><td><code>onRename</code></td><td><span class="d-softer">—</span></td><td>(value) (fires after a successful submit). state hover|rename (gallery).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>last</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(e.g. &quot;Version 3&quot;)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>(show-badge, label or Badge props, e.g. &quot;Current&quot;), description</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>author</code></td><td><span class="d-softer">—</span></td><td>{ name, avatar }, time</td></tr><tr><td><code>time</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>activity</code></td><td><span class="d-softer">—</span></td><td>TimelineItem props[] (shown when expanded), expanded / defaultExpanded / onExpandedChange</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>/ defaultExpanded / onExpandedChange</td></tr><tr><td><code>defaultExpanded</code></td><td><code>false</code></td><td>/ onExpandedChange</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onOpen</code></td><td><span class="d-softer">—</span></td><td>(click the card or the name: open that version)</td></tr><tr><td><code>menu</code></td><td><span class="d-softer">—</span></td><td>(node in the top-right slot, e.g. a Menu with more, default ⋯ = onMenu, or Rename when absent).</td></tr><tr><td><code>onMenu</code></td><td><span class="d-softer">—</span></td><td>, or Rename when absent</td></tr><tr><td><code>renaming</code></td><td><span class="d-softer">—</span></td><td>/ defaultRenaming / onRenamingChange (controlled or not, double-click on the title also starts it)</td></tr><tr><td><code>defaultRenaming</code></td><td><code>false</code></td><td>/ onRenamingChange (controlled or not, double-click on the title also starts it)</td></tr><tr><td><code>onRenamingChange</code></td><td><span class="d-softer">—</span></td><td>(controlled or not, double-click on the title also starts it)</td></tr><tr><td><code>renameValue</code></td><td><span class="d-softer">—</span></td><td>/ onRenameChange(value) (the draft, resets to the title when renaming starts)</td></tr><tr><td><code>onRenameChange</code></td><td><span class="d-softer">—</span></td><td>(value) (the draft, resets to the title when renaming starts)</td></tr><tr><td><code>onRenameSubmit</code></td><td><span class="d-softer">—</span></td><td>(value) (Enter / ✓, return false to stay in rename, e.g. a duplicate name)</td></tr><tr><td><code>renameError</code></td><td><span class="d-softer">—</span></td><td>(message: red field, ✓ disabled with the message as tooltip)</td></tr><tr><td><code>onRenameCancel</code></td><td><span class="d-softer">—</span></td><td>(Esc / ✕)</td></tr><tr><td><code>onRename</code></td><td><span class="d-softer">—</span></td><td>(value) (fires after a successful submit). state hover|rename (gallery).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>last</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for VersionHistory yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -103,6 +132,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.VersionHistory</code></summary><div class="d-kitnotes"><p>Figma: version-history-timeline (2277:5299) — legacy; rebuilt as a configuration of the timeline base.</p><p>The standalone version list. Bigger components build on it (the Activity panel passes its own menu, rename rules and search).</p><p>Props: versions = VersionEntry props[] (each may carry <code>key</code>); onRename(index, title). Titles of entries that don't control</p><p>their own rename (no onRenameSubmit) update locally on rename, keyed by <code>key</code> so reordering can't mix them up.</p><pre class="d-code"><code>function VersionHistory({ versions = [], onRename, className, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="VersionHistory"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -118,21 +148,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

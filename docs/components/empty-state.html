@@ -5,16 +5,16 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EmptyState – Components – Catalyst Design System</title>
-<meta name="description" content="EmptyState: A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action.">
+<meta name="description" content="EmptyState: EmptyState: the old name of RegionState (G6-4), deprecated until 3.0 (warns once): use RegionState.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="empty-state" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,17 +25,17 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">6 · Feedback and status</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">6 · Feedback and status</a></div>
     <h1>EmptyState</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.EmptyState</code></span><span>Figma: empty-state-organism</span></div>
-    <p class="d-lead">A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning">Legacy</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.EmptyState</code></span></div>
+    <p class="d-lead">EmptyState: the old name of RegionState (G6-4), deprecated until 3.0 (warns once): use RegionState.</p>
     <div id="review-slot" data-component="EmptyState"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="states.jsx" data-index="0" data-name="EmptyState"><p class="d-softer">The live demo loads with JavaScript.</p></div>
-    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/content-states-cooper-emptystate--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+    <p class="d-softer">Shown inside the RegionState example.</p><div data-cp-gallery-play data-gallery="states.jsx" data-index="0" data-name="EmptyState"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    
   </section>
 
   <div class="d-tabset">
@@ -44,29 +44,60 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Nothing to show; not a blank region, an inline notification.</li><li>A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: <a href="../kit/guide/rules.html#r-7-2">rule 7.2</a>; copy: <a href="../kit/guide/rules.html#r-8-22">rule 8.22</a>. Errors: a load failure shows <code>cause=&quot;error&quot;</code> (section) in the frame of the region that failed, <code>size=&quot;full&quot;</code> only when the whole page has nothing; partial data keeps its content with a warning <a href="inline-notification.html">InlineNotification</a> above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (rules section 15); 2.0.8 keeps today's look.</li></ul></div></div>
+<p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules under Related.</p>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>EmptyState</h3></div>
-      <div class="d-stage" data-sample data-gallery="states.jsx" data-index="0" data-name="EmptyState" role="region" aria-label="EmptyState examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of EmptyState the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      <div class="d-example__head"><h3>RegionState</h3><span class="d-softer">Shown inside the RegionState example</span></div>
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-18">Rule 8.18</a> Errors (<code>InlineNotification type=&quot;error&quot;</code>, field errors, <code>EmptyState cause=&quot;error&quot;</code>): what went wrong in the user's terms and how to fix it; no blame (&quot;You entered…&quot;); never a code alone (a code may follow the sentence when support needs it)</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
-  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
 
+    <div class="d-example" data-rows-of="sizes">
+      <div class="d-example__head"><h3>RegionState</h3><span class="d-softer">Shown inside the RegionState example</span></div>
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: EmptyState has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+
+    <div class="d-example" data-rows-of="states">
+      <div class="d-example__head"><h3>RegionState</h3><span class="d-softer">Shown inside the RegionState example</span></div>
+      <div class="d-stage" data-sample data-rows="states" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for EmptyState yet. The parts inside it keep their own states.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">EmptyState has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Nothing to show.</td><td data-label="Use"><b>EmptyState</b></td></tr></tbody></table></div>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for EmptyState yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="inline-notification.html">InlineNotification</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-7-2">7.2</a> Loading and empty</li><li><a href="../kit/guide/rules.html#r-8-18">8.18</a> Errors (<code>InlineNotification type=&quot;error&quot;</code>, field errors, <code>EmptyState cause=&quot;error&quot;</code>): what went wrong in the user's terms and how to fix it; no blame (&quot;You entered…&quot;); never a code alone (a code may follow the sentence when support needs it)</li><li><a href="../kit/guide/rules.html#r-10-10">10.10</a> States</li></ul></div></div>
+<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-7-2">7.2</a> Loading and empty</li></ul></div></div>
   </section>
   </div>
 
@@ -74,20 +105,21 @@
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
     <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>EmptyState</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EmptyState', figma: 'empty-state-organism (3782:18464)', render: () =&gt; &lt;&gt;
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>RegionState</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'RegionState', figma: 'empty-state-organism (3782:18464) + empty-state-spinner-molecule (3782:24081); was EmptyState (G6-4, owner Dec 10)', render: () =&gt; &lt;&gt;
   &lt;IFS.Inline gap=&quot;600&quot; wrap style={grid}&gt;
-    &lt;Cell title=&quot;cause=first-run&quot; h={180}&gt;&lt;EmptyState cause=&quot;first-run&quot; heading=&quot;No value frameworks yet&quot; body=&quot;Create your first framework to start planning.&quot; primaryAction={{ label: 'Create framework' }} /&gt;&lt;/Cell&gt;
-    &lt;Cell title=&quot;cause=empty-container&quot; h={180}&gt;&lt;EmptyState cause=&quot;empty-container&quot; heading=&quot;No models in this framework&quot; body=&quot;Add a model to start scoring investments.&quot; primaryAction={{ label: 'Add model' }} /&gt;&lt;/Cell&gt;
-    &lt;Cell title=&quot;cause=all-done&quot; h={180}&gt;&lt;EmptyState cause=&quot;all-done&quot; heading=&quot;All caught up&quot; body=&quot;No frameworks are pending approval right now.&quot; /&gt;&lt;/Cell&gt;
-    &lt;Cell title=&quot;cause=error&quot; h={180}&gt;&lt;EmptyState cause=&quot;error&quot; heading=&quot;Couldn’t load frameworks&quot; body=&quot;The server didn’t respond. Try again in a minute.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
-    &lt;Cell title=&quot;cause=no-access&quot; h={180}&gt;&lt;EmptyState cause=&quot;no-access&quot; heading=&quot;You don’t have access to this framework&quot; body=&quot;Ask the framework owner to share it with you.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
-    &lt;Cell title=&quot;cause=no-results-similar&quot; h={180}&gt;&lt;EmptyState cause=&quot;no-results-similar&quot; heading=&quot;No results for “WDRM-2”&quot; body=&quot;You might be looking for&quot; suggestions={['WDRM-1', 'WDRM-5', 'WDRM-6']} /&gt;&lt;/Cell&gt;
-    &lt;Cell title=&quot;cause=no-results&quot; h={180}&gt;&lt;EmptyState cause=&quot;no-results&quot; heading=&quot;No frameworks match your filters&quot; body=&quot;Try a different term, or clear filters to see all frameworks.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
-    &lt;Cell title=&quot;all parts (anatomy)&quot; h={180}&gt;&lt;EmptyState heading=&quot;Heading&quot; body=&quot;One or two sentences: why it’s empty and what to do.&quot; suggestions={['{label}', '{label} ', '{label}  ']} secondaryAction={{ label: '{label}', icon: 'system-star-favourite' }} primaryAction={{ label: '{label}', icon: 'system-star-favourite' }} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=first-run&quot; h={180}&gt;&lt;RegionState cause=&quot;first-run&quot; heading=&quot;No value frameworks yet&quot; body=&quot;Create your first framework to start planning.&quot; primaryAction={{ label: 'Create framework' }} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=empty-container&quot; h={180}&gt;&lt;RegionState cause=&quot;empty-container&quot; heading=&quot;No models in this framework&quot; body=&quot;Add a model to start scoring investments.&quot; primaryAction={{ label: 'Add model' }} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=all-done&quot; h={180}&gt;&lt;RegionState cause=&quot;all-done&quot; heading=&quot;All caught up&quot; body=&quot;No frameworks are pending approval right now.&quot; /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=error&quot; h={180}&gt;&lt;RegionState cause=&quot;error&quot; heading=&quot;Couldn’t load frameworks&quot; body=&quot;The server didn’t respond. Try again in a minute.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=no-access&quot; h={180}&gt;&lt;RegionState cause=&quot;no-access&quot; heading=&quot;You don’t have access to this framework&quot; body=&quot;Ask the framework owner to share it with you.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=no-results-similar&quot; h={180}&gt;&lt;RegionState cause=&quot;no-results-similar&quot; heading=&quot;No results for “WDRM-2”&quot; body=&quot;You might be looking for&quot; suggestions={['WDRM-1', 'WDRM-5', 'WDRM-6']} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=no-results&quot; h={180}&gt;&lt;RegionState cause=&quot;no-results&quot; heading=&quot;No frameworks match your filters&quot; body=&quot;Try a different term, or clear filters to see all frameworks.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=loading&quot; h={180}&gt;&lt;RegionState cause=&quot;loading&quot; heading=&quot;Loading frameworks…&quot; /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;all parts (anatomy)&quot; h={180}&gt;&lt;RegionState heading=&quot;Heading&quot; body=&quot;One or two sentences: why it’s empty and what to do.&quot; suggestions={['{label}', '{label} ', '{label}  ']} secondaryAction={{ label: '{label}', icon: 'system-star-favourite' }} primaryAction={{ label: '{label}', icon: 'system-star-favourite' }} /&gt;&lt;/Cell&gt;
   &lt;/IFS.Inline&gt;
   &lt;Row label=&quot;size=full&quot;&gt;
     &lt;div style={{ width: 640, height: 300, display: 'flex', background: 'var(--color-background-neutral-soft)', borderRadius: 'var(--radius-floating)' }}&gt;
-      &lt;EmptyState size=&quot;full&quot; cause=&quot;empty-container&quot; heading=&quot;No models in this framework&quot; body=&quot;Add a model to start scoring investments.&quot; primaryAction={{ label: 'Add model' }} /&gt;
+      &lt;RegionState size=&quot;full&quot; cause=&quot;empty-container&quot; heading=&quot;No models in this framework&quot; body=&quot;Add a model to start scoring investments.&quot; primaryAction={{ label: 'Add model' }} /&gt;
     &lt;/div&gt;
   &lt;/Row&gt;
 &lt;/&gt; });</code></pre></div></details>
@@ -95,9 +127,10 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>cause</code></td><td><code>first-run</code></td><td>first-run|empty-container|all-done|error|no-access|no-results-similar|no-results (notes' &quot;When&quot; column)</td></tr><tr><td><code>size</code></td><td><code>section</code></td><td>section|full (Section = inside a card/panel, hugs, Full = page/main region, fills and centres)</td></tr><tr><td><code>heading</code></td><td><span class="d-softer">—</span></td><td>(required), body</td></tr><tr><td><code>body</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>(media icon name, null hides media = show-media-icon)</td></tr><tr><td><code>tone</code></td><td><span class="d-softer">—</span></td><td>neutral|success|warning</td></tr><tr><td><code>suggestions</code></td><td><span class="d-softer">—</span></td><td>(array of labels → chips = show-suggestion-chips)</td></tr><tr><td><code>onSuggestion</code></td><td><span class="d-softer">—</span></td><td>(label)</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>/ secondaryAction = { label, icon, onClick, type } (show-primary-button / show-tertiary-button, secondary is Tertiary).</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, icon, onClick, type } (show-primary-button / show-tertiary-button, secondary is Tertiary).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.EmptyState</code></summary><div class="d-kitnotes"><p>Figma: empty-state-organism (3782:18464)</p><p>Figma has no cause/size variants (one placeholder axis &quot;Size=Frame 2147228119&quot; + six booleans); the canvas notes define</p><p>the causes and two sizes, so they are props here. Each cause sets the defaults Figma draws for it; any part can be overridden.</p><p>Props: cause first-run|empty-container|all-done|error|no-access|no-results-similar|no-results (notes' &quot;When&quot; column),</p><p>size section|full (Section = inside a card/panel, hugs, Full = page/main region, fills and centres),</p><p>heading (required), body, icon (media icon name, null hides media = show-media-icon), tone neutral|success|warning,</p><p>suggestions (array of labels → chips = show-suggestion-chips), onSuggestion(label),</p><p>primaryAction / secondaryAction = { label, icon, onClick, type } (show-primary-button / show-tertiary-button, secondary is Tertiary).</p><pre class="d-code"><code>function EmptyState({ cause = 'first-run', size = 'section', heading, body, icon, tone, suggestions, onSuggestion, primaryAction, secondaryAction, className, ...rest })</code></pre></div></details>
+    <p class="d-soft">No props: use it as it is.</p>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.EmptyState</code></summary><div class="d-kitnotes"><p>EmptyState: the old name of RegionState (G6-4), deprecated until 3.0 (warns once): use RegionState.</p><pre class="d-code"><code>function EmptyState(props)</code></pre></div></details>
   </section>
+
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
@@ -108,27 +141,27 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>Figma has no cause/size variants (one placeholder axis &quot;Size=Frame 2147228119&quot; + six booleans); the canvas notes define</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

@@ -7,14 +7,14 @@
 <title>DatePicker – Components – Catalyst Design System</title>
 <meta name="description" content="DatePicker: A date field that opens a calendar; a single date or a range.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="date-picker" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>DatePicker</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.DatePicker</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.DatePicker</code></span></div>
     <p class="d-lead">A date field that opens a calendar; a single date or a range.</p>
     <div id="review-slot" data-component="DatePicker"></div>
   </header>
@@ -44,21 +44,53 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Date or range; not TextField.</li><li>Single date: clicking a day commits and closes, no Apply. Range: the second click commits the range, no Apply (<code>showApply</code> opts in). The field is typeable and stays in sync with the grid; the header opens a month/year view.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Header (Fluent 2 / SAP / Ant pattern, research in figma-spec-check/CALENDAR-HEADER-RESEARCH.md): the title is the kit ghost <a href="button.html">Button</a> S in Heading/H4, the arrows the kit ghost <a href="icon-button.html">IconButton</a> S (<code>arrow-chevron-left</code> / <code>-right</code>, named in the kit Tooltip); no caret in any view and no custom header buttons. The title's label lines up with the day grid's start edge and the arrow icon with its end edge: the buttons are pulled out by their own padding, so the hover fill reaches outward. Title: &quot;December 2026&quot; in the day view (named &quot;…, choose month and year&quot;, <code>aria-expanded</code> false), &quot;2026&quot; in the month view (&quot;…, choose a year&quot;), &quot;2016 – 2027&quot; in the year grid (&quot;…, back to days&quot;, a click returns to the day view). Arrows: &quot;Previous / Next month&quot; in the day view, &quot;Previous / Next year&quot; in the month view, &quot;Previous / Next 12 years&quot; in the year grid. A polite live region says the visible title when it changes. Keys: PageUp / PageDown a month, Shift+PageUp / PageDown a year (APG). <code>fill</code> takes the full card width (Command calendar): date cells keep 32 and spread.</li><li>2.0.11 code: <code>typeable</code> (default on, off for quiet, Enter or leaving the field reads it, <code>parse</code> for other formats), <code>showApply</code> (opt-in, off by default: SO-10 reverted), the title steps through the views in the same popover, never a popover on a popover: days → months → a 12-year grid; picking a year goes to its months, picking a month to its days (year, then month, then day). The ‹ › arrows stay (by month, by year, by 12 years); in the grids the arrow keys move across rows, PageUp / PageDown by year (months) or 12 years (years), Esc goes back one view. The picked fill fits its cell.</li><li><code>disabledDates</code> (SO-U1): an array of dates (<code>Date</code> or &quot;YYYY-MM-DD&quot;) or a function <code>date =&gt; true</code>. The kit blocks no dates itself: which days are unavailable depends on the screen and the user, so the screen passes them in. Those days look disabled, stay reachable by the arrow keys, are read &quot;…, unavailable&quot; and cannot be picked; a typed one shows &quot;{date} is not available. Choose another date&quot;. <code>min</code> / <code>max</code> work the same way.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Date or range; not TextField.</li><li>Single date: clicking a day commits and closes, no Apply. Range: the second click commits the range, no Apply (<code>showApply</code> opts in). The field is typeable and stays in sync with the grid; the header opens a month/year view.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Header (Fluent 2 / SAP / Ant pattern, research in figma-spec-check/CALENDAR-HEADER-RESEARCH.md): the title is the kit ghost <a href="button.html">Button</a> S in Heading/H4, the arrows the kit ghost <a href="icon-button.html">IconButton</a> S (<code>arrow-chevron-left</code> / <code>-right</code>, named in the kit Tooltip); no caret in any view and no custom header buttons. The title's label lines up with the day grid's start edge and the arrow icon with its end edge: the buttons are pulled out by their own padding, so the hover fill reaches outward. Title: &quot;December 2026&quot; in the day view (named &quot;…, choose month and year&quot;, <code>aria-expanded</code> false), &quot;2026&quot; in the month view (&quot;…, choose a year&quot;), &quot;2016 – 2027&quot; in the year grid (&quot;…, back to days&quot;, a click returns to the day view). Arrows: &quot;Previous / Next month&quot; in the day view, &quot;Previous / Next year&quot; in the month view, &quot;Previous / Next 12 years&quot; in the year grid. A polite live region says the visible title when it changes. Keys: PageUp / PageDown a month, Shift+PageUp / PageDown a year (APG). <code>fill</code> takes the full card width (Home calendar): date cells keep 32 and spread.</li><li>2.0.11 code: <code>typeable</code> (default on, off for quiet, Enter or leaving the field reads it, <code>parse</code> for other formats), <code>showApply</code> (opt-in, off by default: SO-10 reverted), the title steps through the views in the same popover, never a popover on a popover: days → months → a 12-year grid; picking a year goes to its months, picking a month to its days (year, then month, then day). The ‹ › arrows stay (by month, by year, by 12 years); in the grids the arrow keys move across rows, PageUp / PageDown by year (months) or 12 years (years), Esc goes back one view. The picked fill fits its cell.</li><li><code>disabledDates</code> (SO-U1): an array of dates (<code>Date</code> or &quot;YYYY-MM-DD&quot;) or a function <code>date =&gt; true</code>. The kit blocks no dates itself: which days are unavailable depends on the screen and the user, so the screen passes them in. Those days look disabled, stay reachable by the arrow keys, are read &quot;…, unavailable&quot; and cannot be picked; a typed one shows &quot;{date} is not available. Choose another date&quot;. <code>min</code> / <code>max</code> work the same way.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>DatePicker</h3></div>
-      <div class="d-stage" data-sample data-gallery="selection.jsx" data-index="7" data-name="DatePicker" role="region" aria-label="DatePicker examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of DatePicker the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="selection.jsx" data-index="7" data-name="DatePicker" role="region" aria-label="DatePicker variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-10">Rule 8.10</a> Start with a verb (&quot;Add model&quot;)</li><li><a href="../kit/guide/rules.html#r-8-46">Rule 8.46</a> Placeholders</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft"><code>size="m"</code> M · <code>size="l"</code> L · <code>size="xl"</code> XL.</p>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="selection.jsx" data-index="7" data-name="DatePicker" role="region" aria-label="DatePicker sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for DatePicker yet; the sizes are listed above.</p>
   </section>
-
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="selection.jsx" data-index="7" data-name="DatePicker" role="region" aria-label="DatePicker states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for DatePicker yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not drawn yet: DatePicker has several named parts, and its numbered drawing is still to come.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-10">Rule 8.10</a> Start with a verb (&quot;Add model&quot;)</li><li><a href="../kit/guide/rules.html#r-8-46">Rule 8.46</a> Placeholders</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">DatePicker has close neighbours. Find the line that fits.</p>
@@ -101,6 +133,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.DatePicker</code></summary><div class="d-kitnotes"><p>DatePicker = select trigger (single-select-atom look) + Calendar popup (date-picker-molecule 3406:9510).</p><p>Props: value/defaultValue/onChange (Date or {start,end} with range), open/defaultOpen/onOpenChange, size m|l|xl, variant default|quiet (as Select, size=&quot;s&quot; a deprecated alias), label (above at m / l, as Select), description, warning (as Select),</p><p>placeholder (none by default: an empty DatePicker shows nothing, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>), required (* after the visible label + aria-required, <a href="../kit/guide/rules.html#r-14-4">rule 14.4</a>),</p><p>format(date) → string, range, clearable, iconLeft (default system-calendar-date, null hides it), showApply (Figma show-apply-button:</p><p>picks stay a draft until the full-width Apply button commits them; off by default: a range commits on its second click, owner,</p><p>SO-10 reverted; opt in where a screen needs it), applyLabel, error, disabled, listPosition down|up, state,</p><p>plus Calendar props (today, events, min, max).</p><p>typeable (Figma &quot;the date can always be typed&quot;, default true, false on the quiet variant): the field is a text input; a typed</p><p>date is read on Enter or when leaving the field (parse(text) → Date | null, default: the locale's numeric order, ISO, or a month name), the</p><p>calendar moves to it while typing, and a date it can't read, or one outside min / max, shows the field error. A range is typed as two dates</p><p>with &quot;–&quot; between them. Click or type: the calendar opens and focus stays in the field; ↓ (or Alt+↓) moves focus into the calendar.</p><pre class="d-code"><code>function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = false, onOpenChange, size: sizeProp = 'm', variant, label, placeholder, format = d =&gt; IFS.format.date(d), parse = dpParse, range = false, clearable = true, typeable: typeableProp, iconLeft = 'system-calendar-date', showApply: showApplyProp, applyLabel = 'Apply', error, warning, disabled, required, listPosition = 'down', state, today, events, min, max, disabledDates, className, style, id, description, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, onFocus, onBlur, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="DatePicker"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -116,21 +149,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

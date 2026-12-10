@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreemapChart – Components – Catalyst Design System</title>
+<meta name="description" content="TreemapChart: Hierarchical part-to-whole by area.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+</head>
+<body data-root="../" data-page="treemap-chart" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
+    <h1>TreemapChart</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info">Beta · not reviewed</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.TreemapChart</code></span><span>Figma: chart-treemap — hierarchical part-to-whole by area: tiles grouped by `group` (the groups laid out first</span></div>
+    <p class="d-lead">Hierarchical part-to-whole by area.</p>
+    <div id="review-slot" data-component="TreemapChart"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="charts.jsx" data-index="26" data-name="TreemapChart"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-visualisation-treemapchart--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Hierarchical part-to-whole by area. Squarified tiles, grouped by <code>group</code> (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (<code>groups[].color</code>, as <code>StackedColumnChart levels</code>); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in <code>--color-text</code> or <code>--color-text-inverse</code> by contrast (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>); hover or focus a tile and the others darken; the tooltip gives the value (with <code>delta</code>) and its <code>details</code> breakdown; arrow keys move between tiles. The table view lists item, group, value and share.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><b>Beta, not reviewed:</b> may change (built from the Figma shots, not yet through the data-viz review).</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of TreemapChart the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="charts.jsx" data-index="26" data-name="TreemapChart" role="region" aria-label="TreemapChart variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: TreemapChart has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="charts.jsx" data-index="26" data-name="TreemapChart" role="region" aria-label="TreemapChart states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for TreemapChart yet. The parts inside it keep their own states.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for TreemapChart yet. The Overview says when to use it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="stacked-column-chart.html">StackedColumnChart</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>TreemapChart</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Beta · not reviewed', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
+  groups: [{ key: 'net', label: 'Network assets' }, { key: 'field', label: 'Field operations', color: 'rose' }, { key: 'corp', label: 'Corporate', color: 'indigo' }],
+  emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
+
+/* ---------------- small molecules ---------------- */</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <p class="d-soft">No props: use it as it is.</p>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.TreemapChart</code></summary><div class="d-kitnotes"><p>BETA, not reviewed: may change after the data-viz review.</p><p>Figma: chart-treemap (9867:132) — hierarchical part-to-whole by area: tiles grouped by <code>group</code> (the groups laid out first, then the</p><p>items inside each, both squarified, so a group stays together), 1 px card-colour gap between tiles (<a href="../kit/guide/rules.html#r-10-9">rule 10.9</a>). Each group takes a</p><p>family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels, default the i-th family);</p><p>its biggest item takes the family's dark colour (sequential step 2, = the legend swatch) and the next ones step up its ramp (3, 4 …),</p><p>so neighbours in a group stay apart. The legend names the groups (hovering one dims the others). Name + value sit inside a tile when</p><p>they fit (the label in --color-text or --color-text-inverse by contrast, <a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>), otherwise the tile is unlabelled (tooltip and</p><p>table still give it). Hover or focus a tile: the others darken; the tooltip gives the value (and delta) and the item's breakdown</p><p>(details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.</p><p>Props: data = [{ label, value, group?, delta?, details?: [{ label, value }] }], groups = [{ key, label, color? }] (no groups = one</p><p>group, no legend), valueLabel (table, default &quot;Value&quot;), format, tooltip(datum, i). + shell props.</p><pre class="d-code"><code>function TreemapChart(props)</code></pre></div></details>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="TreemapChart"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>they fit (the label in --color-text or --color-text-inverse by contrast, <a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>), otherwise the tile is unlabelled (tooltip and</li><li>table still give it). Hover or focus a tile: the others darken; the tooltip gives the value (and delta) and the item's breakdown</li><li>(details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
+</body>
+</html>

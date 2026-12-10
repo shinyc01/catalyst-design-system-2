@@ -7,14 +7,14 @@
 <title>Checkbox – Components – Catalyst Design System</title>
 <meta name="description" content="Checkbox: Selects any number of items, or turns one option on as part of a form.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="checkbox" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#inputs">2 · Inputs</a></div>
     <h1>Checkbox</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.Checkbox</code></span><span>Figma: checkbox-molecule</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.Checkbox</code></span><span>Figma: checkbox-molecule</span></div>
     <p class="d-lead">Selects any number of items, or turns one option on as part of a form.</p>
     <div id="review-slot" data-component="Checkbox"></div>
   </header>
@@ -47,31 +47,54 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Picking several items in a list, a table or a form.</li><li>The bare box (no label) in table rows and card headers; the indeterminate state for a parent row with some children picked.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>An on/off setting that applies at once: use <a href="switch.html">Switch</a>.</li><li>One choice from a few: use <a href="radio.html">Radio</a>.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>Checkbox</h3></div>
-      <div class="d-stage" data-sample data-gallery="forms.jsx" data-index="4" data-name="Checkbox" role="region" aria-label="Checkbox examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of Checkbox the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="forms.jsx" data-index="4" data-name="Checkbox" role="region" aria-label="Checkbox variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<ul class="d-list d-soft"><li>Labels are positive: “Send me updates”, never “Don’t send me updates” (<a href="../kit/guide/rules.html#r-8-68">rule 8.68</a>).</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: Checkbox has no <code>size</code> prop.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="grouping">
-    <h2 id="grouping">Grouping</h2>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="forms.jsx" data-index="4" data-name="Checkbox" role="region" aria-label="Checkbox states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Checkbox yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="grouping">Grouping</h3>
     <p class="d-soft">How to group checkboxes, and how a group looks.</p>
     <ul class="d-list d-soft"><li>Use a group when people pick any number of options that answer one question (“Which categories?”). A single checkbox on its own is for one yes or no, such as “Include deferred investments”.</li><li>The group has a visible label above it that asks the question: the control label, Label/M/medium in the text colour, with * when required (rules 14.20, 14.25). Each box keeps its own label, in Body/M regular (rule 14.20).</li><li>Stack the boxes, one per row, in a clear order (most used first, or the order people expect). The rows sit straight under each other: each row brings its own padding, so no extra gap.</li><li>Side by side only for two or three short labels that fit on one line; they wrap rather than shrink.</li><li>More than about seven options, or a list people search: use <a href="multi-select.html">MultiSelect</a> instead.</li><li>A parent box that selects all its children shows the mixed (indeterminate) state when only some are on.</li><li>A hint for the whole group sits under its label, in Body/M. An error replaces the hint in place (icon and text), and the boxes take the danger edge (rule 14.25). A single checkbox can carry its own error under the box.</li></ul>
-    <h3>In the kit</h3>
+    <h4>In the kit</h4>
     <p class="d-soft"><code>CheckboxGroup</code> draws the group as a fieldset: <code>options</code> (or <code>&lt;Checkbox value&gt;</code> children), <code>value</code> / <code>onChange</code> (an array), <code>label</code> (the visible group label), <code>description</code> (the hint under it), <code>error</code> (replaces the hint; the boxes take the danger edge), <code>required</code> (the *), <code>disabled</code> and <code>direction</code> vertical (default) or horizontal.</p>
-  </section>
-  <section class="d-section" aria-labelledby="checkbox-group">
-    <h2 id="checkbox-group">CheckboxGroup</h2>
+    <h3 id="checkbox-group">CheckboxGroup</h3>
     <p class="d-soft">Checkboxes that answer one question go in a <code>CheckboxGroup</code>: a fieldset with the group label, the hint and the error (rule 14.25). See <a href="#grouping">Grouping</a> for how a group looks.</p>
     <div class="d-example"><div class="d-stage" data-gallery="forms.jsx" data-index="4" data-name="Checkbox" role="region" aria-label="CheckboxGroup example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    <h3>How it behaves</h3><ul class="d-list d-soft"><li>Group (3-A): <a href="checkbox.html#checkbox-group">CheckboxGroup</a> is a fieldset: <code>label</code> (the field label, 3-J), * when <code>required</code>, <code>description</code> = the hint under it in Body/M (the field description style); an <code>error</code> replaces the hint in place (icon + text) and the boxes take the danger edge. <code>options</code> or <code>&lt;Checkbox value&gt;</code> children; <code>value</code> is an array.</li><li>2.0.11: <code>description</code> (hint under the label, Body/M text soft, an error replaces it). Option labels are Body/M/regular in <code>--color-text</code>; the <a href="switch.html">Switch</a> label too (<a href="../kit/guide/rules.html#r-14-20">rule 14.20</a>). <a href="radio.html">Radio</a> and <a href="radio.html#radio-group">RadioGroup</a> options take <code>description</code> too.</li></ul>
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>options</code></td><td><span class="d-softer">—</span></td><td>[{ value, label, disabled }] or &lt;Checkbox value&gt; children</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>, label, disabled</td></tr><tr><td><code>defaultValue</code></td><td><code>[]</code></td><td>(array) / onChange(values, event)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(values, event)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>, disabled</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>(the hint under it)</td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>(replaces the hint, the boxes take the danger edge)</td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td>(the *), disabled</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>direction</code></td><td><code>vertical</code></td><td>vertical|horizontal.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>How it behaves</h4><ul class="d-list d-soft"><li>Group (3-A): <a href="checkbox.html#checkbox-group">CheckboxGroup</a> is a fieldset: <code>label</code> (the field label, 3-J), * when <code>required</code>, <code>description</code> = the hint under it in Body/M (the field description style); an <code>error</code> replaces the hint in place (icon + text) and the boxes take the danger edge. <code>options</code> or <code>&lt;Checkbox value&gt;</code> children; <code>value</code> is an array.</li><li>2.0.11: <code>description</code> (hint under the label, Body/M text soft, an error replaces it). Option labels are Body/M/regular in <code>--color-text</code>; the <a href="switch.html">Switch</a> label too (<a href="../kit/guide/rules.html#r-14-20">rule 14.20</a>). <a href="radio.html">Radio</a> and <a href="radio.html#radio-group">RadioGroup</a> options take <code>description</code> too.</li></ul>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>options</code></td><td><span class="d-softer">—</span></td><td>[{ value, label, disabled }] or &lt;Checkbox value&gt; children</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>, label, disabled</td></tr><tr><td><code>defaultValue</code></td><td><code>[]</code></td><td>(array) / onChange(values, event)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(values, event)</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>, disabled</td></tr><tr><td><code>description</code></td><td><span class="d-softer">—</span></td><td>(the hint under it)</td></tr><tr><td><code>error</code></td><td><span class="d-softer">—</span></td><td>(replaces the hint, the boxes take the danger edge)</td></tr><tr><td><code>required</code></td><td><span class="d-softer">—</span></td><td>(the *), disabled</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>direction</code></td><td><code>vertical</code></td><td>vertical|horizontal.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h3 id="formatting">Formatting</h3>
+    <ul class="d-list d-soft"><li>Labels are positive: “Send me updates”, never “Don’t send me updates” (<a href="../kit/guide/rules.html#r-8-68">rule 8.68</a>).</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -118,6 +141,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Checkbox</code></summary><div class="d-kitnotes"><p>Figma: checkbox-molecule (153:61241), using checkbox-atom (153:60798)</p><p>Props: children = label (omit for the bare 16px atom), checked / defaultChecked / onChange(checked, event),</p><p>indeterminate (Figma Type=Indeterminate), disabled, error (3-A, a single checkbox's own message under the box in Body/M, with the</p><p>icon, and the danger edge on the box), value (inside a CheckboxGroup), state hover|pressed|focus (gallery only), plus &lt;input&gt; attributes (name…).</p><p>description (Figma show-text-hint): a hint under the label in Body/M, text soft, linked with aria-describedby; an error replaces it.</p><p>The option label is Body/M/regular in --color-text (<a href="../kit/guide/rules.html#r-14-20">rule 14.20</a>). Inside IFS.Form busy it ignores changes.</p><pre class="d-code"><code>function Checkbox({ checked, defaultChecked = false, onChange, indeterminate, disabled, error, description, children, state, className, style, value, onClick, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="Checkbox"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -133,21 +157,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

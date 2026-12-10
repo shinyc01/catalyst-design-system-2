@@ -7,14 +7,14 @@
 <title>SmartSearch – Components – Catalyst Design System</title>
 <meta name="description" content="SmartSearch: The default search: keywords or a question in plain words, with suggestions and voice.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="smart-search" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#search">3 · Search</a></div>
     <h1>SmartSearch</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.SmartSearch</code></span><span>Figma: smart-search-organism — the Cooper search bar (Figma placeholder &quot;Ask anything…&quot;</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.SmartSearch</code></span><span>Figma: smart-search-organism — the Cooper search bar (Figma placeholder &quot;Ask anything…&quot;</span></div>
     <p class="d-lead">The default search: keywords or a question in plain words, with suggestions and voice.</p>
     <div id="review-slot" data-component="SmartSearch"></div>
   </header>
@@ -44,34 +44,62 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Search (default: tables, libraries, pages).</li><li>The default search (AI search): keywords or natural-language queries, where the system interprets intent instead of only matching names.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>the focus ring on any focus, a click included (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>); suggestions open on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code (<a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>); the voice / keyboard button is the kit Tertiary S, round, 16 icon; width and boundary as <a href="search.html">Search</a>.</li><li>Keep it visually distinct from column filters.</li><li>2.0.11: &quot;Listening&quot; and &quot;Stopped listening&quot; are said; <code>recording</code> keeps the listening look with a trailing &quot;…&quot; while words arrive. <a href="search.html">Search</a> takes <code>resultCount</code> (said politely).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Search (default: tables, libraries, pages).</li><li>The default search (AI search): keywords or natural-language queries, where the system interprets intent instead of only matching names.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>the focus ring on any focus, a click included (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>); suggestions open on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code (<a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>); the voice / keyboard button is the kit Tertiary S, round, 16 icon; width and boundary as <a href="search.html">Search</a>.</li><li>Filter: the filter button sits beside <a href="smart-search.html">SmartSearch</a>, never in the field (the pill already holds voice and clear); the in-field <a href="icon-button.html#filter-button">FilterButton</a> of 5-P1 is <a href="search.html">Search</a> only.</li><li>Keep it visually distinct from column filters.</li><li>2.0.11: &quot;Listening&quot; and &quot;Stopped listening&quot; are said; <code>recording</code> keeps the listening look with a trailing &quot;…&quot; while words arrive. <a href="search.html">Search</a> takes <code>resultCount</code> (said politely).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>SmartSearch</h3></div>
-      <div class="d-stage" data-sample data-gallery="patterns-table.jsx" data-index="0" data-name="SmartSearch" role="region" aria-label="SmartSearch examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of SmartSearch the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="patterns-table.jsx" data-index="0" data-name="SmartSearch" role="region" aria-label="SmartSearch variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft"><code>size="l"</code> L (default) · <code>size="s"</code> S.</p>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="patterns-table.jsx" data-index="0" data-name="SmartSearch" role="region" aria-label="SmartSearch sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for SmartSearch yet; the sizes are listed above.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="search-modal">
-    <h2 id="search-modal">SearchModal</h2>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="patterns-table.jsx" data-index="0" data-name="SmartSearch" role="region" aria-label="SmartSearch states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for SmartSearch yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft">SmartSearch is built from these parts. Each is part of it and is never placed on its own.</p>
+    <h3 id="search-modal">SearchModal</h3>
     <p class="d-soft">Search results shown over the page. In the kit as <code>IFS.SearchModal</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="patterns-table.jsx" data-index="1" data-name="SearchModal" role="region" aria-label="SearchModal example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>Suggested questions</code></td><td>(default &quot;Suggested questions&quot;)</td></tr><tr><td><code>items</code></td><td><code>[]</code></td><td>strings or { label, type, query }, activeIndex</td></tr><tr><td><code>activeIndex</code></td><td><code>-1</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>(label, index)</td></tr><tr><td><code>maxHeight</code></td><td><code>248</code></td><td>(Figma scroll bar 248)</td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>(static position — gallery)</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td>(listbox id for aria-controls).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-  </section>
-  <section class="d-section" aria-labelledby="search-card">
-    <h2 id="search-card">SearchCard</h2>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><code>Suggested questions</code></td><td>(default &quot;Suggested questions&quot;)</td></tr><tr><td><code>items</code></td><td><code>[]</code></td><td>strings or { label, type, query }, activeIndex</td></tr><tr><td><code>activeIndex</code></td><td><code>-1</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onSelect</code></td><td><span class="d-softer">—</span></td><td>(label, index)</td></tr><tr><td><code>maxHeight</code></td><td><code>248</code></td><td>(Figma scroll bar 248)</td></tr><tr><td><code>inline</code></td><td><span class="d-softer">—</span></td><td>(static position — gallery)</td></tr><tr><td><code>id</code></td><td><span class="d-softer">—</span></td><td>(listbox id for aria-controls).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h3 id="search-card">SearchCard</h3>
     <p class="d-soft">One result in the search results. In the kit as <code>IFS.SearchCard</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="patterns-table.jsx" data-index="2" data-name="SearchCard" role="region" aria-label="SearchCard example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>suggest</code></td><td>suggest|user-query (user-query = the typed text in primary + the suggested completion in tertiary)</td></tr><tr><td><code>query</code></td><td><span class="d-softer">—</span></td><td>(user-query: the typed part)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>suggestion text</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>(keyboard highlight = Figma hover), state hover (gallery), onClick.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>suggest</code></td><td>suggest|user-query (user-query = the typed text in primary + the suggested completion in tertiary)</td></tr><tr><td><code>query</code></td><td><span class="d-softer">—</span></td><td>(user-query: the typed part)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>suggestion text</td></tr><tr><td><code>active</code></td><td><span class="d-softer">—</span></td><td>(keyboard highlight = Figma hover), state hover (gallery), onClick.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -116,8 +144,9 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><span class="d-softer">—</span></td><td>text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens), placeholder, value / defaultValue / onChange(value)</td></tr><tr><td><code>defaultType</code></td><td><code>text</code></td><td>/ onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens), placeholder, value / defaultValue / onChange(value)</td></tr><tr><td><code>onTypeChange</code></td><td><span class="d-softer">—</span></td><td>(Text shows the mic button, Voice shows the keyboard button and listens), placeholder, value / defaultValue / onChange(value)</td></tr><tr><td><code>placeholder</code></td><td><code>Search</code></td><td>, value / defaultValue / onChange(value)</td></tr><tr><td><code>value</code></td><td><span class="d-softer">—</span></td><td>/ defaultValue / onChange(value)</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td>/ onChange(value)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(value)</td></tr><tr><td><code>onSubmit</code></td><td><span class="d-softer">—</span></td><td>(value) on Enter or suggestion pick, onClear</td></tr><tr><td><code>onClear</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>suggestions</code></td><td><span class="d-softer">—</span></td><td>(strings or {label,type,query}, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code, <a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>), suggestionsTitle</td></tr><tr><td><code>suggestionsTitle</code></td><td><code>Suggested questions</code></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>listening</code></td><td><span class="d-softer">—</span></td><td>(voice: &quot;…&quot; state)</td></tr><tr><td><code>recording</code></td><td><span class="d-softer">—</span></td><td>(IF-11: the mic is on and words are arriving: keeps the listening look and a trailing &quot;…&quot; after the text, clear stays available, Figma 2145:4545), disabled</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>width</code></td><td><code>360</code></td><td>(default 360, Figma, 248 in the map bar, &quot;100%&quot; inside a panel, drawer or popover), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance), The focus ring shows on any focus, a click included (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>).</td></tr><tr><td><code>size</code></td><td><code>l</code></td><td>l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance), The focus ring shows on any focus, a click included (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>'aria-label'</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>keyshortcut</code></td><td><span class="d-softer">—</span></td><td>(aria-keyshortcuts on the input, PageHeader and EntityHeader variant=&quot;map&quot; pass &quot;/&quot;, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.SmartSearch</code></summary><div class="d-kitnotes"><p>───────────────────────────── smart-search-organism ─────────────────────────────</p><p>Figma: smart-search-organism (2145:3758) — the Cooper search bar (Figma placeholder &quot;Ask anything…&quot;, the kit default is &quot;Search&quot;, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>) (shown in older screens as &quot;ai smart search&quot;).</p><p>Props: type text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens),</p><p>placeholder, value / defaultValue / onChange(value), onSubmit(value) on Enter or suggestion pick, onClear,</p><p>suggestions (strings or {label,type,query}; SR-3, the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code,</p><p><a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>), suggestionsTitle, listening (voice: &quot;…&quot; state),</p><p>recording (IF-11: the mic is on and words are arriving: keeps the listening look and a trailing &quot;…&quot; after the text, clear stays available, Figma 2145:4545),</p><p>disabled, width (default 360, Figma, 248 in the map bar, &quot;100%&quot; inside a panel, drawer or popover), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),</p><p>The focus ring shows on any focus, a click included (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>). The voice / keyboard button is the kit Tertiary S, round, 16 icon.</p><p>state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input, PageHeader and EntityHeader variant=&quot;map&quot; pass &quot;/&quot;, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</p><p>The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.</p><pre class="d-code"><code>function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.SmartSearch</code></summary><div class="d-kitnotes"><p>───────────────────────────── smart-search-organism ─────────────────────────────</p><p>Figma: smart-search-organism (2145:3758) — the Cooper search bar (Figma placeholder &quot;Ask anything…&quot;, the kit default is &quot;Search&quot;, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>) (shown in older screens as &quot;ai smart search&quot;).</p><p>Props: type text|voice / defaultType / onTypeChange (Text shows the mic button, Voice shows the keyboard button and listens),</p><p>placeholder, value / defaultValue / onChange(value), onSubmit(value) on Enter or suggestion pick, onClear,</p><p>suggestions (strings or {label,type,query}; SR-3, the list opens on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code,</p><p><a href="../kit/guide/rules.html#r-14-26">rule 14.26</a>), suggestionsTitle, listening (voice: &quot;…&quot; state),</p><p>recording (IF-11: the mic is on and words are arriving: keeps the listening look and a trailing &quot;…&quot; after the text, clear stays available, Figma 2145:4545),</p><p>disabled, width (default 360, Figma, 248 in the map bar, &quot;100%&quot; inside a panel, drawer or popover), size l (default: --size-control-m, 36 / 32 / 28) | s (--size-control-s, 28 / 24 / 24, padding 8/0/8/8: the explore-header instance),</p><p>The focus ring shows on any focus, a click included (<a href="../kit/guide/rules.html#r-7-3">rule 7.3</a>). The voice / keyboard button is the kit Tertiary S, round, 16 icon.</p><p>state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input, PageHeader and EntityHeader variant=&quot;map&quot; pass &quot;/&quot;, <a href="../kit/guide/rules.html#r-9-18">rule 9.18</a>).</p><p>The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.</p><p>No in-field filter: the filter button sits beside SmartSearch (the pill holds voice and clear); 5-P1's in-field FilterButton is IFS.Search only.</p><pre class="d-code"><code>function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })</code></pre></div></details>
   </section>
+
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
@@ -134,21 +163,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

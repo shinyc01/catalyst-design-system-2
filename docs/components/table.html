@@ -7,14 +7,14 @@
 <title>Table – Components – Catalyst Design System</title>
 <meta name="description" content="Table: Shows records in rows and columns, with groups, sorting and filters built in.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="table" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -47,18 +47,45 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Any collection of records: collections are tables, not card grids (<a href="../kit/guide/rules.html#r-14-7">rule 14.7</a>).</li><li>A static table; for any list with behaviour (search, filters, ranking, preview) use <a href="data-table.html">DataTable</a>.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Comparing 2–4 alternatives side by side: use <a href="content-card.html">ContentCard</a> columns (<a href="../kit/guide/rules.html#r-14-7">rule 14.7</a>).</li><li>Pagination: tables show every row and narrow with filters that show counts (<a href="../kit/guide/rules.html#r-14-6">rule 14.6</a>).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>Table</h3></div>
-      <div class="d-stage" data-sample data-gallery="data.jsx" data-index="8" data-name="Table" role="region" aria-label="Table examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of Table the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="data.jsx" data-index="8" data-name="Table" role="region" aria-label="Table variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<ul class="d-list d-soft"><li>Column titles are short nouns in sentence case. Numbers and money are end-aligned and formatted with <code>IFS.format</code>.</li><li>A missing value shows “—” and is read as “No value”; zero is never a dash.</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-25">Rule 8.25</a> Money: under $10,000 in full, no cents unless present ($8,450 · $12.50); from $10,000 K / M / B / T with 3 significant digits ($860K · $19.4M · $3.04B) [<code>money</code>]</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
-  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
 
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="data.jsx" data-index="8" data-name="Table" role="region" aria-label="Table sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: Table has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">The kit gallery has no separate state row for Table yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not drawn yet: Table has several named parts, and its numbered drawing is still to come.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <ul class="d-list d-soft"><li>Column titles are short nouns in sentence case. Numbers and money are end-aligned and formatted with <code>IFS.format</code>.</li><li>A missing value shows “—” and is read as “No value”; zero is never a dash.</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-25">Rule 8.25</a> Money: under $10,000 in full, no cents unless present ($8,450 · $12.50); from $10,000 K / M / B / T with 3 significant digits ($860K · $19.4M · $3.04B) [<code>money</code>]</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">Table has close neighbours. Find the line that fits.</p>
@@ -95,6 +122,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.Table</code></summary><div class="d-kitnotes"><p>Figma: table-card-organism (4835:4031) with table-header-molecule (1440:5904), table-cell-atom (1440:5941),</p><p>table-sort-atom (1440:5921), table-filter-atom (1440:5932), group-row-molecule (4833:19072), content-row-molecule (4835:3501).</p><p>Figma rule: tables show every row (no pagination). Filter with the <code>tabs</code> slot: the Figma table card puts a</p><p>SegmentedControl there (prop &quot;show-segmanted-control&quot;); the canvas notes call it &quot;tabs with counts&quot;.</p><p>Props:</p><p>columns = [{ key, title, width ('1fr' | 240 | 'auto'), align start|center|end (Figma Align=Left|Right, left|right still work as aliases, the header follows its column), sortable, sortValue(row), primary (medium-weight name column, default the first text column),</p><p>type text|number|description|counter|badge|status|check|user|user-description|custom, render(row), filter: { applied, onClick },</p><p>filterLabel (plain text for the filter button's name &quot;Filter {filterLabel}&quot; when title isn't a string, a console warning otherwise) }]</p><p>cell values by type: text → row[key]; number → row[key] (Figma Type=Number, right-aligned unless align is set); description → { text, description }; counter → { text, value, direction };</p><p>badge → Badge props; status → { type, label, description }; check → label; user → { name, initials, type, description }.</p><p>rows = [{ id,...data }], groupBy = key or fn(row) → group title (group-row-molecule, expand/collapse), defaultCollapsed = [titles],</p><p>groups: collapsed / onCollapsedChange(titles) to control which are folded; groupOrder = [titles] (fixed order, groups with no</p><p>rows still show); groupInfo(title, rows) → { locked, note, end }: locked = a lock instead of the caret, can't open, rows hidden;</p><p>note = short text after the title (&quot;Opens when Executive is approved&quot;); end = node at the row's end (default: the row count);</p><p>headerPerGroup = the column header sits under each open group instead of once at the top (sectioned table, e.g. approval stages),</p><p>sort / defaultSort = { key, dir: 'asc'|'desc' }, onSortChange, selectedId / onRowClick (row hover + selected),</p><p>title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.</p><p>rowHeight = content-row min height in px (default 60, Figma content-row-molecule),</p><p>rowProps(row) → { className, style,...attributes } merged onto that content row (drag states, data-* hooks).</p><p>Figma refresh</p><p>DD-10 a column with no <code>width</code> takes its width from its type (<a href="../kit/guide/rules.html#r-3-22">rule 3.22</a>, the --layout-table-col-* tokens): number 96–160, user /</p><p>user-description 160–240, date (type or kind &quot;date&quot;) 136, badge / status / check 120–200; the primary (name) column fills the rest,</p><p>at least 240; other text columns stay flexible.</p><p>DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).</p><p>DD-14 column <code>hint</code> (text): a 16 system-question-hint after the title, a button named &quot;About {title}&quot;, the text in the kit Tooltip.</p><p>The filter button's name: plain text only, never &quot;[object Object]&quot; from an element title.</p><pre class="d-code"><code>function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, className, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="Table"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -115,16 +143,16 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

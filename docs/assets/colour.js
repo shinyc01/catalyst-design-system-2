@@ -86,7 +86,7 @@
     const cell = tb.querySelector(`[data-word="${i}"]`);
     mount(cell, h(IFS.Inline, { gap: '200', align: 'center' },
       h(IFS.Indicator, { type: w, size: 's' }, w[0].toUpperCase() + w.slice(1)),
-      icon ? h('span', { style: { color: `var(--color-icon-${w})`, display: 'inline-flex' } }, h(IFS.Icon, { name: icon, size: 16, title: w })) : w === 'neutral' ? h(IFS.StatusIndicator, { state: 'neutral', label: 'Neutral' }) : null));
+      icon ? h('span', { style: { color: `var(--color-icon-${w})`, display: 'inline-flex' } }, h(IFS.Icon, { name: icon, size: 16, title: w })) : w === 'neutral' ? h(IFS.Indicator, { type: 'neutral', label: 'Neutral' }) : null));
   });
 
   /* 6 · Do / Don't pairs: real kit components in their natural state */
@@ -94,9 +94,9 @@
   const PAIRS = {
     'status-alone': [
       { kind: 'do', cap: 'Use an icon and a label to show a risk level.', why: 'The word and icon still work for people who can’t see the colour.',
-        el: () => Row('Substation 12 rebuild', 'Capital · FY27', h(IFS.RiskStatus, { type: 'danger' }, 'Critical risk')) },
+        el: () => Row('Substation 12 rebuild', 'Capital · FY27', h(IFS.Status, { kind: 'risk', type: 'danger' }, 'Critical risk')) },
       { kind: 'dont', cap: 'Don’t show a risk level with a coloured dot alone.', why: 'Red and green dots look the same to many people.',
-        el: () => Row('Substation 12 rebuild', 'Capital · FY27', h(IFS.StatusIndicator, { state: 'danger' })) },
+        el: () => Row('Substation 12 rebuild', 'Capital · FY27', h(IFS.Indicator, { type: 'danger', label: 'Critical risk' })) },
     ],
     'blue': [
       { kind: 'do', cap: 'Use blue to show information, such as an evaluated item.',
@@ -114,7 +114,7 @@
       { kind: 'do', cap: 'Use chips for values people can select or remove.',
         el: () => h('div', { className: 'd-ex-filters' }, h('span', null, 'Show'), h(IFS.Chip, { defaultSelected: true }, 'Capital'), h(IFS.Chip, null, 'Operating'), h(IFS.Chip, null, 'Deferred')) },
       { kind: 'dont', cap: 'Don’t use badges as filters; badges are read-only.', why: 'A badge doesn’t look clickable, and it isn’t a control.',
-        el: () => h('div', { className: 'd-ex-filters' }, h('span', null, 'Show'), h(IFS.Badge, { color: 'white', size: 'm' }, 'Capital'), h(IFS.Badge, { color: 'black', size: 'm' }, 'Operating'), h(IFS.Badge, { color: 'black', size: 'm' }, 'Deferred')) },
+        el: () => h('div', { className: 'd-ex-filters' }, h('span', null, 'Show'), h(IFS.Badge, { color: 'white', size: 'm' }, 'Capital'), h(IFS.Badge, { color: 'white', size: 'm' }, 'Operating'), h(IFS.Badge, { color: 'white', size: 'm' }, 'Deferred')) },
     ],
     'roles': [
       { kind: 'do', cap: 'Use the colour role that names the job.',

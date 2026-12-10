@@ -7,14 +7,14 @@
 <title>AddNodeButton – Components – Catalyst Design System</title>
 <meta name="description" content="AddNodeButton: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="add-node-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">9 · Canvas and map</a></div>
     <h1>AddNodeButton</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.AddNodeButton</code></span><span>Figma: add-node-button</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.AddNodeButton</code></span><span>Figma: add-node-button</span></div>
     <p class="d-lead">Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.</p>
     <div id="review-slot" data-component="AddNodeButton"></div>
   </header>
@@ -44,24 +44,72 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button. <code>disabled</code> + <code>disabledReason</code>: focusable, the reason in a tooltip and as its description (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button. <code>disabled</code> + <code>disabledReason</code>: focusable, the reason in a tooltip and as its description (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Edge (AC-U5, WCAG 1.4.11): the dashed edge at rest is <code>--color-border-input-strong</code> (4.04 Dark, 3.54 Light on the page, was <code>--color-border</code>, 2.04 / 1.26); hover <code>--color-border-input-strong-hover</code>, at least as strong; disabled keeps <code>--color-border</code>.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>AddNodeButton</h3></div>
-      <div class="d-stage" data-sample data-gallery="canvas.jsx" data-index="4" data-name="AddNodeButton" role="region" aria-label="AddNodeButton examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of AddNodeButton the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="canvas.jsx" data-index="4" data-name="AddNodeButton" role="region" aria-label="AddNodeButton variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: AddNodeButton has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="canvas.jsx" data-index="4" data-name="AddNodeButton" role="region" aria-label="AddNodeButton states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for AddNodeButton yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
 
+    <p class="d-soft">Every button type, by what it is for. This page is the marked row; most actions are a <a href="button.html">Button</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th><th scope="col">Looks like</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">An action on this screen: save, send, approve, open a dialog (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="button.html">Button</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-button" data-sample></div></td></tr>
+        <tr><td data-label="When">It goes to another page or object, or the action happens on another page (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="link-button.html">LinkButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-link-button" data-sample></div></td></tr>
+        <tr><td data-label="When">There is little room, and a familiar icon says what it does. Always with a tooltip.</td><td data-label="Use"><a href="icon-button.html">IconButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-icon-button" data-sample></div></td></tr>
+        <tr><td data-label="When">The page’s main action, with a few related actions in a menu on its caret.</td><td data-label="Use"><a href="split-button.html">SplitButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-split-button" data-sample></div></td></tr>
+        <tr><td data-label="When">One button that opens several different actions or choices, such as several things to create.</td><td data-label="Use"><a href="menu-button.html">MenuButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-menu-button" data-sample></div></td></tr>
+        <tr><td data-label="When">A quick question for Cooper, next to the Cooper button.</td><td data-label="Use"><a href="prompt-button.html">PromptButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-prompt-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Opening Cooper: the Cooper button, one per screen.</td><td data-label="Use"><a href="fta-button.html">FtaButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-fta-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Who is in: opens the collaborators of this item from its header.</td><td data-label="Use"><a href="collaborators-button.html">CollaboratorsButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-collaborators-button" data-sample></div></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">Adding a subnode on the framework canvas.</td><td data-label="Use"><b>AddNodeButton</b> <span class="cp-compare__here">This page</span></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-add-node-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Fit, expand all or collapse all on the Value Framework canvas.</td><td data-label="Use"><a href="value-map-button.html">ValueMapButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-value-map-button" data-sample></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cp-also">Also in the family: <a href="circular-menu.html">CircularMenu</a> for 2–4 actions on a canvas node, and the <a href="icon-button.html#icon-button-presets">icon button presets</a> (comments, notifications, filters, follow, evidence).</p>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-9-10">9.10</a> Disable an action only when the person can't fix the reason from this screen: a permission (&quot;Only portfolio owners can publish&quot;), something in progress (&quot;Waiting for 2 files to finish uploading&quot;), or a send button for a single empty text box (chat, comment)</li></ul></div></div>
   </section>
   </div>
 
@@ -82,9 +130,10 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td>(name), onCancel</td></tr><tr><td><code>onCancel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>placeholder</code></td><td><span class="d-softer">—</span></td><td>(none by default, an example name only, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>), disabled</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>: with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description), editing / defaultEditing / onEditingChange</td></tr><tr><td><code>editing</code></td><td><span class="d-softer">—</span></td><td>/ defaultEditing / onEditingChange</td></tr><tr><td><code>defaultEditing</code></td><td><code>false</code></td><td>/ onEditingChange</td></tr><tr><td><code>onEditingChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>label</code></td><td><code>Add node</code></td><td>(accessible name, default &quot;Add node&quot;).</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.AddNodeButton</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: add-node-button (2879:7311)</p><p>Creates a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.</p><p>Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.</p><p>Props: onAdd(name), onCancel, placeholder (none by default, an example name only, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>), disabled, disabledReason (AC-18, <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>:</p><p>with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description), editing / defaultEditing /</p><p>onEditingChange, state hover|pressed|typing (forced, gallery), label (accessible name, default &quot;Add node&quot;).</p><p>AC-17 (Figma refresh): after confirm or cancel, focus goes back to the Add node button when it was in the field.</p><pre class="d-code"><code>function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason, editing, defaultEditing = false, onEditingChange, state, label = 'Add node', defaultValue = '', className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td>(name), onCancel</td></tr><tr><td><code>onCancel</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>placeholder</code></td><td><span class="d-softer">—</span></td><td>(none by default, an example name only, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>), disabled</td></tr><tr><td><code>disabled</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>disabledReason</code></td><td><span class="d-softer">—</span></td><td>(<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>: with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description, with no disabledReason it warns once per page, AC-U6, as Button), editing / defaultEditing / onEditingChange</td></tr><tr><td><code>editing</code></td><td><span class="d-softer">—</span></td><td>/ defaultEditing / onEditingChange</td></tr><tr><td><code>defaultEditing</code></td><td><code>false</code></td><td>/ onEditingChange</td></tr><tr><td><code>onEditingChange</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>label</code></td><td><code>Add node</code></td><td>(accessible name, default &quot;Add node&quot;).</td></tr><tr><td><code>defaultValue</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.AddNodeButton</code></summary><div class="d-kitnotes"><p>------------------------------------------------------------------------------------------</p><p>Figma: add-node-button (2879:7311)</p><p>Creates a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.</p><p>Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.</p><p>Props: onAdd(name), onCancel, placeholder (none by default, an example name only, <a href="../kit/guide/rules.html#r-8-46">rule 8.46</a>), disabled, disabledReason (AC-18, <a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>:</p><p>with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description; with no disabledReason it</p><p>warns once per page, AC-U6, owner, as Button), editing / defaultEditing /</p><p>onEditingChange, state hover|pressed|typing (forced, gallery), label (accessible name, default &quot;Add node&quot;).</p><p>AC-17 (Figma refresh): after confirm or cancel, focus goes back to the Add node button when it was in the field.</p><pre class="d-code"><code>function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason, editing, defaultEditing = false, onEditingChange, state, label = 'Add node', defaultValue = '', className, ...rest })</code></pre></div></details>
   </section>
+
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
@@ -95,27 +144,28 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.</li><li>with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description), editing / defaultEditing /</li><li>AC-17 (Figma refresh): after confirm or cancel, focus goes back to the Add node button when it was in the field.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.</li><li>with <code>disabled</code> it stays focusable, aria-disabled, the tooltip says why and the reason is its description; with no disabledReason it</li><li>AC-17 (Figma refresh): after confirm or cancel, focus goes back to the Add node button when it was in the field.</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-10">Rule 9.10</a> Disable an action only when the person can't fix the reason from this screen: a permission (&quot;Only portfolio owners can publish&quot;), something in progress (&quot;Waiting for 2 files to finish uploading&quot;), or a send button for a single empty text box (chat, comment)</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/button-family.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

@@ -7,14 +7,14 @@
 <title>ContextBar – Components – Catalyst Design System</title>
 <meta name="description" content="ContextBar: The bar at the bottom of an entity: its documents, the Cooper button and prompts.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="context-bar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
     <h1>ContextBar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.ContextBar</code></span><span>Figma: value-bottom-sheet-organism; renamed ContextBar (4-E</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.ContextBar</code></span><span>Figma: value-bottom-sheet-organism; renamed ContextBar (4-E</span></div>
     <p class="d-lead">The bar at the bottom of an entity: its documents, the Cooper button and prompts.</p>
     <div id="review-slot" data-component="ContextBar"></div>
   </header>
@@ -44,27 +44,46 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One entity's context documents at the bottom of the content area: Cooper's context, N Documents, upload (where: <a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>); read-only (no upload) once a framework is Active. The orb and prompts sit in it only so the two don't clash. Renamed from <a href="context-bar.html#bottom-sheet">BottomSheet</a> (4-E); <a href="context-bar.html#bottom-sheet">BottomSheet</a> is a deprecated alias until 3.0 (warns once). <code>type=&quot;documents&quot;</code> is the default (<code>&quot;value&quot;</code> still works); <code>type=&quot;base&quot;</code> is deprecated until 3.0: a page with no entity has no bar (4-E2), and passes AppShell <code>cooper={{ prompts, onPrompt, onCooper }}</code> so the orb and prompts (<a href="prompt-button.html">PromptButton</a> M + <a href="fta-button.html">FtaButton</a>) float at the bottom end and the content gets bottom padding (<a href="cooper-float.html">CooperFloat</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Pages with no entity (PageHeader pages: Command, libraries, lists); the map bar (→ <a href="map-bar.html">MapBar</a>).</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>One entity's context documents at the bottom of the content area: Cooper's context, N Documents, upload (where: <a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>); read-only (no upload) once a framework is Active. The orb and prompts sit in it only so the two don't clash. Renamed from <a href="context-bar.html#bottom-sheet">BottomSheet</a> (4-E); <a href="context-bar.html#bottom-sheet">BottomSheet</a> is a deprecated alias until 3.0 (warns once). <code>type=&quot;documents&quot;</code> is the default (<code>&quot;value&quot;</code> still works); <code>type=&quot;base&quot;</code> is deprecated until 3.0: a page with no entity has no bar (4-E2), and passes AppShell <code>cooper={{ prompts, onPrompt, onCooper }}</code> so the orb and prompts (<a href="prompt-button.html">PromptButton</a> M + <a href="fta-button.html">FtaButton</a>) float at the bottom end and the content gets bottom padding (<a href="cooper-float.html">CooperFloat</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Pages with no entity (PageHeader pages: Home, libraries, lists); the map bar (→ <a href="map-bar.html">MapBar</a>).</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>ContextBar</h3></div>
-      <div class="d-stage" data-sample data-gallery="states.jsx" data-index="7" data-name="ContextBar" role="region" aria-label="ContextBar examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of ContextBar the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="states.jsx" data-index="7" data-name="ContextBar" role="region" aria-label="ContextBar variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: ContextBar has no <code>size</code> prop.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="bottom-sheet">
-    <h2 id="bottom-sheet">BottomSheet (old name)</h2>
-    <p class="d-soft"><code>BottomSheet</code> is the old name of <code>ContextBar</code>; its Explore type is <code>MapBar</code>. Deprecated aliases until 3.0.</p>
-    <div class="d-example"><div class="d-stage" data-gallery="states.jsx" data-index="7" data-name="ContextBar" role="region" aria-label="BottomSheet example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
-    
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>base</code></td><td>explore → MapBar, base → the deprecated base bar, documents / value → ContextBar.</td></tr></tbody></table></div>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">The kit gallery has no separate state row for ContextBar yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for ContextBar yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -92,7 +111,17 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>documents</code></td><td>: &quot;documents&quot; (default, &quot;value&quot; is the old name and still works); &quot;base&quot; is deprecated until 3.0 (warns once: pages with no entity float the orb instead); &quot;explore&quot; is deprecated until 3.0 (warns once: use MapBar).</td></tr><tr><td><code>prompts</code></td><td><code>[]</code></td><td>(labels → PromptButton M)</td></tr><tr><td><code>onPrompt</code></td><td><span class="d-softer">—</span></td><td>(label)</td></tr><tr><td><code>showPrompts</code></td><td><code>true</code></td><td>(default true)</td></tr><tr><td><code>showCooper</code></td><td><code>true</code></td><td>(default true)</td></tr><tr><td><code>onCooper</code></td><td><span class="d-softer">—</span></td><td>(FAB click)</td></tr><tr><td><code>cooperIndicator</code></td><td><code>false</code></td><td>(FAB Show indicator, Figma bars turn it off)</td></tr><tr><td><code>inProgress</code></td><td><code>false</code></td><td>(shows the coverage bar), coverage 0–100</td></tr><tr><td><code>coverage</code></td><td><code>0</code></td><td>bar</td></tr><tr><td><code>cooperContext</code></td><td><code>true</code></td><td>(default true)</td></tr><tr><td><code>documents</code></td><td><span class="d-softer">—</span></td><td>{ label, icon, onClick } (tertiary M)</td></tr><tr><td><code>onUpload</code></td><td><span class="d-softer">—</span></td><td>(omit on an Active framework = read-only)</td></tr><tr><td><code>left</code></td><td><span class="d-softer">—</span></td><td>(replaces the whole left side, e.g. DocumentsContext). type: &quot;documents&quot; (default, &quot;value&quot; is the old name and still works); &quot;base&quot; is deprecated until 3.0 (warns once: pages with no entity float the orb instead); &quot;explore&quot; is deprecated until 3.0 (warns once: use MapBar).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ContextBar</code></summary><div class="d-kitnotes"><p>Figma: value-bottom-sheet-organism (789:37502); renamed ContextBar (4-E, was BottomSheet).</p><p>One entity's context documents at the bottom of the content area (Cooper's context, N Documents, upload), 40 tall, full width,</p><p>in AppShell's <code>bottom</code> slot, on every page inside one entity (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>). The orb and prompts sit in it only so the two don't clash.</p><p>Pages with no entity (PageHeader pages: Command, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell <code>cooper</code>, 4-E2).</p><p>Props: prompts (labels → PromptButton M), onPrompt(label), showPrompts (default true), showCooper (default true), onCooper (FAB click),</p><p>cooperIndicator (FAB Show indicator, Figma bars turn it off), inProgress (shows the coverage bar), coverage 0–100, cooperContext (default true),</p><p>documents = { label, icon, onClick } (tertiary M), onUpload (omit on an Active framework = read-only), left (replaces the whole left side,</p><p>e.g. DocumentsContext). type: &quot;documents&quot; (default, &quot;value&quot; is the old name and still works); &quot;base&quot; is deprecated until 3.0 (warns once:</p><p>pages with no entity float the orb instead); &quot;explore&quot; is deprecated until 3.0 (warns once: use MapBar).</p><p>Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then the prompts hide; the FAB and buttons never get cut.</p><pre class="d-code"><code>function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, left, className, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ContextBar</code></summary><div class="d-kitnotes"><p>Figma: value-bottom-sheet-organism (789:37502); renamed ContextBar (4-E, was BottomSheet).</p><p>One entity's context documents at the bottom of the content area (Cooper's context, N Documents, upload), 40 tall, full width,</p><p>in AppShell's <code>bottom</code> slot, on every page inside one entity (<a href="../kit/guide/rules.html#r-14-18">rule 14.18</a>). The orb and prompts sit in it only so the two don't clash.</p><p>Pages with no entity (PageHeader pages: Home, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell <code>cooper</code>, 4-E2).</p><p>Props: prompts (labels → PromptButton M), onPrompt(label), showPrompts (default true), showCooper (default true), onCooper (FAB click),</p><p>cooperIndicator (FAB Show indicator, Figma bars turn it off), inProgress (shows the coverage bar), coverage 0–100, cooperContext (default true),</p><p>documents = { label, icon, onClick } (tertiary M), onUpload (omit on an Active framework = read-only), left (replaces the whole left side,</p><p>e.g. DocumentsContext). type: &quot;documents&quot; (default, &quot;value&quot; is the old name and still works); &quot;base&quot; is deprecated until 3.0 (warns once:</p><p>pages with no entity float the orb instead); &quot;explore&quot; is deprecated until 3.0 (warns once: use MapBar).</p><p>Narrow widths (e.g. 600px): the left side shrinks first (the coverage bar), then the prompts hide; the FAB and buttons never get cut.</p><pre class="d-code"><code>function ContextBar({ type = 'documents', prompts = [], onPrompt, showPrompts = true, showCooper = true, onCooper, cooperIndicator = false, inProgress = false, coverage = 0, cooperContext = true, documents, onUpload, left, className, ...rest })</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="old-names">
+    <h2 id="old-names">Old names</h2>
+
+    <h3 id="bottom-sheet">BottomSheet (old name)</h3>
+    <p class="d-soft"><code>BottomSheet</code> is the old name of <code>ContextBar</code>; its Explore type is <code>MapBar</code>. Deprecated aliases until 3.0.</p>
+    <div class="d-example"><div class="d-stage" data-gallery="states.jsx" data-index="7" data-name="ContextBar" role="region" aria-label="BottomSheet example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
+    
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>base</code></td><td>explore → MapBar, base → the deprecated base bar, documents / value → ContextBar.</td></tr></tbody></table></div>
   </section>
 
   <section class="d-section" aria-labelledby="tokens">
@@ -110,21 +139,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

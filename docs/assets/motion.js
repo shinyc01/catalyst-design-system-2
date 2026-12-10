@@ -75,7 +75,7 @@
       h('div', { className: 'd-mo-dist' }, h(Replay, null, h(IFS.Menu, { inline: true, label: 'Scenario actions', items: [
         { label: 'Rename…', icon: 'system-edit-rename' }, { label: 'Duplicate', icon: 'duplicate' }, { divider: true }, { label: 'Delete', icon: 'system-trash-delete', danger: true }] })))),
     box(`${val('--motion-distance-16')} · arriving`, 'A snackbar slides 16 px in from the end side, in 100 ms.',
-      h(Replay, null, h('div', { className: 'd-mo-arrive' }, h(IFS.Snackbar, { title: '3 investments deferred', primaryAction: { label: 'Undo', iconLeft: 'arrow-back-up' }, showClose: false }))), true),
+      h(Replay, null, h('div', { className: 'd-mo-arrive' }, h(IFS.ToastNotification, { title: '3 investments deferred', primaryAction: { label: 'Undo', iconLeft: 'arrow-back-up' }, showClose: false }))), true),
   ));
 
   /* Loops: the kit's own loader, skeleton and Cooper caret */

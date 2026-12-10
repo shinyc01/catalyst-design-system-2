@@ -7,14 +7,14 @@
 <title>PromptButton – Components – Catalyst Design System</title>
 <meta name="description" content="PromptButton: Quick prompt placed near the Cooper FAB for fast interaction.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="prompt-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#cooper">10 · Cooper (AI)</a></div>
     <h1>PromptButton</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.PromptButton</code></span><span>Figma: prompt-button — quick Cooper prompt next to the FAB.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.PromptButton</code></span><span>Figma: prompt-button — quick Cooper prompt next to the FAB.</span></div>
     <p class="d-lead">Quick prompt placed near the Cooper FAB for fast interaction.</p>
     <div id="review-slot" data-component="PromptButton"></div>
   </header>
@@ -44,25 +44,73 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Open Cooper.</li><li>Quick prompt placed near the Cooper FAB for fast interaction. A row of prompts is a group named &quot;Suggested questions&quot; (AC-12: the context bar, the floating corner and the empty chat panel).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>General actions — use <code>button</code>.</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Open Cooper.</li><li>Quick prompt placed near the Cooper FAB for fast interaction. A row of prompts is a group named &quot;Suggested questions&quot; (AC-12: the context bar, the floating corner and the empty chat panel). The label behaves as Button's (AC-A1, 1-B4): it keeps <code>--color-text</code> on hover and turns <code>--color-text-soft</code> while pressed.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>General actions — use <code>button</code>.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>PromptButton</h3></div>
-      <div class="d-stage" data-sample data-gallery="states.jsx" data-index="5" data-name="PromptButton" role="region" aria-label="PromptButton examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of PromptButton the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="states.jsx" data-index="5" data-name="PromptButton" role="region" aria-label="PromptButton variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft"><code>size="l"</code> L · <code>size="m"</code> M (default).</p>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="states.jsx" data-index="5" data-name="PromptButton" role="region" aria-label="PromptButton sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for PromptButton yet; the sizes are listed above.</p>
   </section>
-
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="states.jsx" data-index="5" data-name="PromptButton" role="region" aria-label="PromptButton states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for PromptButton yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">PromptButton has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Open Cooper.</td><td data-label="Use"><a href="fta-button.html">FtaButton</a>; quick prompts <b>PromptButton</b></td></tr></tbody></table></div>
+
+    <p class="d-soft">Every button type, by what it is for. This page is the marked row; most actions are a <a href="button.html">Button</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th><th scope="col">Looks like</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">An action on this screen: save, send, approve, open a dialog (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="button.html">Button</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-button" data-sample></div></td></tr>
+        <tr><td data-label="When">It goes to another page or object, or the action happens on another page (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="link-button.html">LinkButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-link-button" data-sample></div></td></tr>
+        <tr><td data-label="When">There is little room, and a familiar icon says what it does. Always with a tooltip.</td><td data-label="Use"><a href="icon-button.html">IconButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-icon-button" data-sample></div></td></tr>
+        <tr><td data-label="When">The page’s main action, with a few related actions in a menu on its caret.</td><td data-label="Use"><a href="split-button.html">SplitButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-split-button" data-sample></div></td></tr>
+        <tr><td data-label="When">One button that opens several different actions or choices, such as several things to create.</td><td data-label="Use"><a href="menu-button.html">MenuButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-menu-button" data-sample></div></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">A quick question for Cooper, next to the Cooper button.</td><td data-label="Use"><b>PromptButton</b> <span class="cp-compare__here">This page</span></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-prompt-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Opening Cooper: the Cooper button, one per screen.</td><td data-label="Use"><a href="fta-button.html">FtaButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-fta-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Who is in: opens the collaborators of this item from its header.</td><td data-label="Use"><a href="collaborators-button.html">CollaboratorsButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-collaborators-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Adding a subnode on the framework canvas.</td><td data-label="Use"><a href="add-node-button.html">AddNodeButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-add-node-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Fit, expand all or collapse all on the Value Framework canvas.</td><td data-label="Use"><a href="value-map-button.html">ValueMapButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-value-map-button" data-sample></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cp-also">Also in the family: <a href="circular-menu.html">CircularMenu</a> for 2–4 actions on a canvas node, and the <a href="icon-button.html#icon-button-presets">icon button presets</a> (comments, notifications, filters, follow, evidence).</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -87,8 +135,9 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>size</code></td><td><code>m</code></td><td>l|m</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>Prompt label</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.PromptButton</code></summary><div class="d-kitnotes"><p>Figma: prompt-button (67:2937) — quick Cooper prompt next to the FAB.</p><p>Props: size l|m, children = Prompt label, state hover|pressed|focus (gallery), disabled, onClick.</p><pre class="d-code"><code>function PromptButton({ size = 'm', state, children, className, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.PromptButton</code></summary><div class="d-kitnotes"><p>Figma: prompt-button (67:2937) — quick Cooper prompt next to the FAB.</p><p>Props: size l|m, children = Prompt label, state hover|pressed|focus (gallery), disabled, onClick.</p><p>AC-A1 (10-C A): the label behaves as Button's (1-B4): the rest colour on hover, --color-text-soft while pressed (states.css).</p><pre class="d-code"><code>function PromptButton({ size = 'm', state, children, className, ...rest })</code></pre></div></details>
   </section>
+
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
@@ -105,21 +154,22 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/button-family.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

@@ -7,14 +7,14 @@
 <title>CanvasColumns – Components – Catalyst Design System</title>
 <meta name="description" content="CanvasColumns: The column labels above a canvas board, one per column.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="canvas-columns" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#navigation">4 · Navigation</a></div>
     <h1>CanvasColumns</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.CanvasColumns</code></span><span>Figma: canvas-header — column strip under the entity header on map views</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.CanvasColumns</code></span><span>Figma: canvas-header — column strip under the entity header on map views</span></div>
     <p class="d-lead">The column labels above a canvas board, one per column.</p>
     <div id="review-slot" data-component="CanvasColumns"></div>
   </header>
@@ -47,31 +47,48 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Column header strip across a framework canvas (Enterprise goals · Value framework · …), placed under the <a href="entity-header.html">EntityHeader</a> on map views. Renamed from <a href="canvas-columns.html#canvas-header">CanvasHeader</a>; <a href="canvas-columns.html#canvas-header">CanvasHeader</a> is an alias until 3.0 (warns once). Each column label is a heading (<code>headingLevel</code>, default 2); a cut name gets the kit Tooltip and is focusable while cut; the strip sticks to the top of its scrolling area.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>CanvasColumns</h3></div>
-      <div class="d-stage" data-sample data-gallery="navigation.jsx" data-index="6" data-name="CanvasColumns" role="region" aria-label="CanvasColumns examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of CanvasColumns the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="navigation.jsx" data-index="6" data-name="CanvasColumns" role="region" aria-label="CanvasColumns variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: CanvasColumns has no <code>size</code> prop.</p>
   </section>
-
-  <section class="d-section" aria-labelledby="canvas-column">
-    <h2 id="canvas-column">CanvasColumn</h2>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">No interactive states: it only shows content.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft">CanvasColumns is built from these parts. Each is part of it and is never placed on its own.</p>
+    <h3 id="canvas-column">CanvasColumn</h3>
     <p class="d-soft">One column label in the canvas header. In the kit as <code>IFS.CanvasColumn</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="navigation.jsx" data-index="6" data-name="CanvasColumns" role="region" aria-label="CanvasColumn example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick }.</td></tr><tr><td><code>level</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>action</code></td><td><span class="d-softer">—</span></td><td>{ icon, label, onClick }.</td></tr><tr><td><code>level</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
-  <section class="d-section" aria-labelledby="canvas-header">
-    <h2 id="canvas-header">CanvasHeader (old name)</h2>
-    <p class="d-soft"><code>CanvasHeader</code> is the old name of <code>CanvasColumns</code> (2.0.12): an alias until 3.0.</p>
-    
-    
-    
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for CanvasColumns yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -95,6 +112,16 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.CanvasColumns</code></summary><div class="d-kitnotes"><p>Figma: canvas-header (1440:5321) — column strip under the entity header on map views, plus the zoom ruler.</p><p>CanvasColumns (was CanvasHeader, which stays an alias until 3.0 and warns once: it is not a page header).</p><p>Props: columns (array of labels) or children (CanvasColumn elements, Figma &quot;columns&quot; slot), ruler (default true), headingLevel (default 2).</p><p>NV-13 (Figma refresh): the strip sticks to the top of its scrolling area (it has its own surface).</p><pre class="d-code"><code>function CanvasColumns({ columns, children, ruler = true, headingLevel = 2, className, ...rest })</code></pre></div></details>
   </section>
 
+  <section class="d-section" aria-labelledby="old-names">
+    <h2 id="old-names">Old names</h2>
+
+    <h3 id="canvas-header">CanvasHeader (old name)</h3>
+    <p class="d-soft"><code>CanvasHeader</code> is the old name of <code>CanvasColumns</code> (2.0.12): an alias until 3.0.</p>
+    
+    
+    
+  </section>
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="CanvasColumns"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -110,21 +137,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

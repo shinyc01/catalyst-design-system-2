@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegionState – Components – Catalyst Design System</title>
+<meta name="description" content="RegionState: Every state a region can be in when it has no content to show (G6-4, was `EmptyState`, an alias until 3.0): first run, empty, all done, error, no access, no results, loading.">
+<link rel="stylesheet" href="../kit/ifs-ds.css">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+</head>
+<body data-root="../" data-page="region-state" data-section="components">
+<a class="d-skip" href="#main">Skip to content</a>
+<header class="d-top" id="d-top" data-density="spacious"></header>
+<div class="d-frame">
+<nav class="d-nav" id="d-nav" data-density="spacious"></nav>
+<main class="d-main" id="main" tabindex="-1" data-density="spacious">
+<div class="d-content">
+
+  <header class="d-head">
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
+    <h1>RegionState</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.RegionState</code></span><span>Figma: empty-state-organism; renamed RegionState (G6-4</span></div>
+    <p class="d-lead">Every state a region can be in when it has no content to show (G6-4, was <code>EmptyState</code>, an alias until 3.0): first run, empty, all done, error, no access, no results, loading.</p>
+    <div id="review-slot" data-component="RegionState"></div>
+  </header>
+
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-cp-gallery-play data-gallery="states.jsx" data-index="0" data-name="RegionState"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/content-states-cooper-regionstate--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+  </section>
+
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Nothing to show; not a blank region, an inline notification.</li><li>Loading.</li><li>Every state a region can be in when it has no content to show (G6-4, was <a href="empty-state.html">EmptyState</a>, an alias until 3.0): first run, empty, all done, error, no access, no results, loading. With content to show: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: <a href="../kit/guide/rules.html#r-7-2">rule 7.2</a>; copy: <a href="../kit/guide/rules.html#r-8-22">rule 8.22</a>. Errors: a load failure shows <code>cause=&quot;error&quot;</code> (section) in the frame of the region that failed, <code>size=&quot;full&quot;</code> only when the whole page has nothing; partial data keeps its content with a warning <a href="inline-notification.html">InlineNotification</a> above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (rules section 15); 2.0.8 keeps today's look.</li><li>Indeterminate or shapeless waits where no layout can be previewed: the disc with the loader ring and the text below (default &quot;Loading…&quot;), no buttons, announced politely (G6-4). <code>announce={false}</code> drops its live role inside a region that already announces (<code>Skeleton loading</code> does this, <a href="../kit/guide/rules.html#r-9-9">rule 9.9</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>The icon sits on a soft neutral radial disc (<code>--color-background-neutral</code> to transparent, both themes, G6-3).</li><li><code>Spinner ring</code> is the bare loader ring, the building block. <a href="spinner.html">Spinner</a> with no options keeps its old output (disc + text, polite) for the callers that use it; new screens use <code>RegionState cause=&quot;loading&quot;</code>.</li></ul>
+  </section>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of RegionState the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
+  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft">RegionState has a <code>size</code> prop; its values are under Props in the Code tab.</p>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for RegionState yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for RegionState yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-8-18">Rule 8.18</a> Errors (<code>InlineNotification type=&quot;error&quot;</code>, field errors, <code>RegionState cause=&quot;error&quot;</code>): what went wrong in the user's terms and how to fix it; no blame (&quot;You entered…&quot;); never a code alone (a code may follow the sentence when support needs it)</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+<p class="d-soft">RegionState has close neighbours. Find the line that fits.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Nothing to show.</td><td data-label="Use"><b>RegionState</b></td></tr><tr><td data-label="When">Loading.</td><td data-label="Use"><a href="skeleton.html">Skeleton loading</a> in the owning component; <b>RegionState cause=&quot;loading&quot;</b> for an unknown shape; <a href="inline-loading.html">InlineLoading</a> at the end of a list or for saving</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="empty-state.html">EmptyState</a></li><li><a href="inline-notification.html">InlineNotification</a></li><li><a href="skeleton.html">Skeleton</a></li><li><a href="spinner.html">Spinner</a></li><li><a href="inline-loading.html">InlineLoading</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-7-2">7.2</a> Loading and empty</li><li><a href="../kit/guide/rules.html#r-8-18">8.18</a> Errors (<code>InlineNotification type=&quot;error&quot;</code>, field errors, <code>RegionState cause=&quot;error&quot;</code>): what went wrong in the user's terms and how to fix it; no blame (&quot;You entered…&quot;); never a code alone (a code may follow the sentence when support needs it)</li><li><a href="../kit/guide/rules.html#r-9-9">9.9</a> <code>Skeleton loading</code> (wrapped around content, was <code>LoadingRegion</code>) announces &quot;Loading &lt;label&gt;&quot; and &quot;Loaded&quot;; the <code>RegionState cause=&quot;loading&quot;</code> it shows for an unknown shape has no live role of its own (<code>announce={false}</code>), so nothing is read twice (a standalone <code>RegionState cause=&quot;loading&quot;</code> keeps its polite role)</li><li><a href="../kit/guide/rules.html#r-10-10">10.10</a> States</li></ul></div></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>RegionState</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'RegionState', figma: 'empty-state-organism (3782:18464) + empty-state-spinner-molecule (3782:24081); was EmptyState (G6-4, owner Dec 10)', render: () =&gt; &lt;&gt;
+  &lt;IFS.Inline gap=&quot;600&quot; wrap style={grid}&gt;
+    &lt;Cell title=&quot;cause=first-run&quot; h={180}&gt;&lt;RegionState cause=&quot;first-run&quot; heading=&quot;No value frameworks yet&quot; body=&quot;Create your first framework to start planning.&quot; primaryAction={{ label: 'Create framework' }} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=empty-container&quot; h={180}&gt;&lt;RegionState cause=&quot;empty-container&quot; heading=&quot;No models in this framework&quot; body=&quot;Add a model to start scoring investments.&quot; primaryAction={{ label: 'Add model' }} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=all-done&quot; h={180}&gt;&lt;RegionState cause=&quot;all-done&quot; heading=&quot;All caught up&quot; body=&quot;No frameworks are pending approval right now.&quot; /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=error&quot; h={180}&gt;&lt;RegionState cause=&quot;error&quot; heading=&quot;Couldn’t load frameworks&quot; body=&quot;The server didn’t respond. Try again in a minute.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=no-access&quot; h={180}&gt;&lt;RegionState cause=&quot;no-access&quot; heading=&quot;You don’t have access to this framework&quot; body=&quot;Ask the framework owner to share it with you.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=no-results-similar&quot; h={180}&gt;&lt;RegionState cause=&quot;no-results-similar&quot; heading=&quot;No results for “WDRM-2”&quot; body=&quot;You might be looking for&quot; suggestions={['WDRM-1', 'WDRM-5', 'WDRM-6']} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=no-results&quot; h={180}&gt;&lt;RegionState cause=&quot;no-results&quot; heading=&quot;No frameworks match your filters&quot; body=&quot;Try a different term, or clear filters to see all frameworks.&quot; primaryAction={{}} /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;cause=loading&quot; h={180}&gt;&lt;RegionState cause=&quot;loading&quot; heading=&quot;Loading frameworks…&quot; /&gt;&lt;/Cell&gt;
+    &lt;Cell title=&quot;all parts (anatomy)&quot; h={180}&gt;&lt;RegionState heading=&quot;Heading&quot; body=&quot;One or two sentences: why it’s empty and what to do.&quot; suggestions={['{label}', '{label} ', '{label}  ']} secondaryAction={{ label: '{label}', icon: 'system-star-favourite' }} primaryAction={{ label: '{label}', icon: 'system-star-favourite' }} /&gt;&lt;/Cell&gt;
+  &lt;/IFS.Inline&gt;
+  &lt;Row label=&quot;size=full&quot;&gt;
+    &lt;div style={{ width: 640, height: 300, display: 'flex', background: 'var(--color-background-neutral-soft)', borderRadius: 'var(--radius-floating)' }}&gt;
+      &lt;RegionState size=&quot;full&quot; cause=&quot;empty-container&quot; heading=&quot;No models in this framework&quot; body=&quot;Add a model to start scoring investments.&quot; primaryAction={{ label: 'Add model' }} /&gt;
+    &lt;/div&gt;
+  &lt;/Row&gt;
+&lt;/&gt; });</code></pre></div></details>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>cause</code></td><td><code>first-run</code></td><td>first-run|empty-container|all-done|error|no-access|no-results-similar|no-results|loading (notes' &quot;When&quot; column)</td></tr><tr><td><code>size</code></td><td><code>section</code></td><td>section|full (Section = inside a card/panel, hugs, Full = page/main region, fills and centres)</td></tr><tr><td><code>heading</code></td><td><span class="d-softer">—</span></td><td>(required, with cause=&quot;loading&quot; it is the loading text, default &quot;Loading…&quot;), body</td></tr><tr><td><code>body</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>icon</code></td><td><span class="d-softer">—</span></td><td>(media icon name, null hides media = show-media-icon)</td></tr><tr><td><code>tone</code></td><td><span class="d-softer">—</span></td><td>neutral|success|warning</td></tr><tr><td><code>suggestions</code></td><td><span class="d-softer">—</span></td><td>(array of labels → chips = show-suggestion-chips)</td></tr><tr><td><code>onSuggestion</code></td><td><span class="d-softer">—</span></td><td>(label)</td></tr><tr><td><code>primaryAction</code></td><td><span class="d-softer">—</span></td><td>/ secondaryAction = { label, icon, onClick, type } (show-primary-button / show-tertiary-button, secondary is Tertiary). cause=&quot;loading&quot; (G6-4, was the stacked Spinner, empty-state-spinner-molecule 3782:24081): the disc with the loader ring and the text below, no buttons, announced politely</td></tr><tr><td><code>secondaryAction</code></td><td><span class="d-softer">—</span></td><td>{ label, icon, onClick, type } (show-primary-button / show-tertiary-button, secondary is Tertiary). cause=&quot;loading&quot; (G6-4, was the stacked Spinner, empty-state-spinner-molecule 3782:24081): the disc with the loader ring and the text below, no buttons, announced politely</td></tr><tr><td><code>announce</code></td><td><code>true</code></td><td>{false} drops the live role inside a region that already announces (Skeleton loading).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.RegionState</code></summary><div class="d-kitnotes"><p>Figma: empty-state-organism (3782:18464); renamed RegionState (G6-4, owner it covers every state a region can be in, not only</p><p>empty). IFS.EmptyState is a deprecated alias until 3.0. Classes keep ifs-empty until the class-prefix sweep.</p><p>Figma has no cause/size variants (one placeholder axis &quot;Size=Frame 2147228119&quot; + six booleans); the canvas notes define</p><p>the causes and two sizes, so they are props here. Each cause sets the defaults Figma draws for it; any part can be overridden.</p><p>Props: cause first-run|empty-container|all-done|error|no-access|no-results-similar|no-results|loading (notes' &quot;When&quot; column),</p><p>size section|full (Section = inside a card/panel, hugs, Full = page/main region, fills and centres),</p><p>heading (required, with cause=&quot;loading&quot; it is the loading text, default &quot;Loading…&quot;), body, icon (media icon name, null hides media = show-media-icon), tone neutral|success|warning,</p><p>suggestions (array of labels → chips = show-suggestion-chips), onSuggestion(label),</p><p>primaryAction / secondaryAction = { label, icon, onClick, type } (show-primary-button / show-tertiary-button, secondary is Tertiary).</p><p>cause=&quot;loading&quot; (G6-4, was the stacked Spinner, empty-state-spinner-molecule 3782:24081): the disc with the loader ring and</p><p>the text below, no buttons, announced politely; announce={false} drops the live role inside a region that already announces (Skeleton loading).</p><pre class="d-code"><code>function RegionState({ cause = 'first-run', size = 'section', heading, body, icon, tone, suggestions, onSuggestion, primaryAction, secondaryAction, announce = true, className, ...rest })</code></pre></div></details>
+  </section>
+
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="RegionState"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="accessibility">
+    <h2 id="accessibility">Accessibility</h2>
+<ul class="d-list d-soft"><li>Figma has no cause/size variants (one placeholder axis &quot;Size=Frame 2147228119&quot; + six booleans); the canvas notes define</li><li>the text below, no buttons, announced politely; announce={false} drops the live role inside a region that already announces (Skeleton loading).</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-9">Rule 9.9</a> <code>Skeleton loading</code> (wrapped around content, was <code>LoadingRegion</code>) announces &quot;Loading &lt;label&gt;&quot; and &quot;Loaded&quot;; the <code>RegionState cause=&quot;loading&quot;</code> it shows for an unknown shape has no live role of its own (<code>announce={false}</code>), so nothing is read twice (a standalone <code>RegionState cause=&quot;loading&quot;</code> keeps its polite role)</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+  </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+</div>
+<aside class="d-toc" id="d-toc"></aside>
+</main>
+</div>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
+<script src="../kit/vendor/react.production.min.js"></script>
+<script src="../kit/vendor/react-dom.production.min.js"></script>
+<script src="../kit/ifs-ds.js"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
+</body>
+</html>

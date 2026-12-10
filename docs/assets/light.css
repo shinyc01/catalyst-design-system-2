@@ -22,25 +22,34 @@
 /* Surfaces. Model: grey page, white see-through cards (D1). Raised = lighter, as in Dark; a white card cannot get lighter, so hover and nesting step down with black state fills (rule 7.1: hover dims a white fill). */
 --color-surface-primary:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
 --color-surface-page:var(--palette-lavender-100); /* Figma Light: @neutral/lavender/100 (Dec 3 draft: core-900) */
---color-surface-secondary:var(--palette-core-1000); /* Figma Light: spec "surface/card: solid white" (the Figma variable surface/secondary = muted purple 5% is the in-card tint) (Dec 3 draft: white-alpha-90) */
+--color-surface-secondary:var(--palette-white-alpha-40); /* owner Dec 10: Light cards white 40 (tried 50 and 30) on the page, one soft level above it like Dark (was solid white) */
 --color-surface-tertiary:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-surface-overlay:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: white-alpha-90) */
 --color-surface-map-glass:var(--color-surface-overlay); /* Figma Light: @color/surface/overlay (Dec 3 draft: white-alpha-40) */
 --color-surface-primary-inverse:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
 --color-surface-overlay-inverse:var(--palette-black-alpha-85); /* Dark white 85 */
---color-surface-elevation-1:var(--palette-core-1000); /* level 2 (menus, popovers, snackbar): solid white (D3). White 90, the most opaque white step, fails hovered-row descriptions over a dark element (4.15) */
+--color-surface-elevation-1:var(--palette-core-1000); /* level 2 (menus, popovers, toast notification): solid white (D3). White 90, the most opaque white step, fails hovered-row descriptions over a dark element (4.15) */
 --color-surface-elevation-2:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: black-alpha-10) */
 --color-surface-elevation-1-solid:var(--palette-core-1000); /* reduced transparency twin */
 --color-surface-elevation-2-solid:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-850) */
 --color-surface-secondary-solid:var(--palette-core-1000); /* white 90 on the page = #fefefe, nearest step white */
 --color-surface-elevation-3:var(--palette-black-alpha-10); /* Figma Light: @black/alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-surface-canvas:var(--palette-black-alpha-5); /* Figma Light: @black/alpha-5 (Dec 3 draft: white-alpha-90) */
---color-surface-raised:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: white-alpha-90) */
+--color-surface-raised:var(--palette-white-alpha-40); /* owner Dec 10: Light cards white 40 (tried 50 and 30) on the page, one soft level above it like Dark (was solid white) */
 --color-surface-raised-hover:var(--palette-muted-purple-500-alpha-10); /* Figma Light: owner Dec 4: row hover = a see-through ink tint (the table card shows under it) (Dec 3 draft: black-alpha-3) */
 --color-surface-raised-pressed:var(--palette-muted-purple-500-alpha-15);
 --color-surface-table-card:var(--palette-white-alpha-50); /* owner Dec 4, levels B: the table card is white 50%, its rows white (--color-surface-nested) */
+--color-background-badge-neutral:var(--color-background-neutral-soft); /* owner Dec 10 (Badge-2): Light keeps the neutral badge where it was */
 --color-background-counter:var(--palette-muted-purple-500-alpha-10); /* owner Dec 4: badges and counters muted purple 10% everywhere (were solid white) */ /* Figma Light: owner Dec 4, levels B: pressed darker than hover (Dec 3 draft: white-alpha-90) */
 --color-surface-row:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: white-alpha-90) */
+/* Notification tray (owner Dec 10): the page colour at 85% with blur (the screen shows through, tinted like the page); cards white 50 (as
+   --color-surface-table-card), hover one step stronger on the white ladder (75), pressed one step under hover (60) */
+--color-surface-notification-tray:color-mix(in srgb,var(--color-surface-page) 85%,var(--color-background-transparent));
+--color-surface-notification:var(--palette-white-alpha-40); /* owner Dec 10: as the Light page cards (white 40) */
+--color-surface-notification-hover:var(--palette-white-alpha-75);
+--color-surface-notification-pressed:var(--palette-white-alpha-60);
+--color-surface-notification-layer:var(--palette-white-alpha-20); /* owner Dec 10: the layers behind a collapsed group sit lower than the white 40 card, closer to the tray */
+--color-background-notification-count:var(--palette-core-1000); /* owner Dec 10: the group counter is solid white, no see-through */
 /* Text (ladder: the Dark page and text swap ends; soft and softer mirror #cccccc -> #333333, #999999 -> #666666) */
 --color-text:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
 --color-text-soft:var(--palette-core-300); /* Figma Light: owner Dec 4: core grey, not lavender (Figma lavender 700) (Dec 3 draft: core-200) */
@@ -70,6 +79,7 @@
 --color-icon-soft:var(--palette-core-300); /* Figma Light: owner Dec 4: core grey like the text (Figma lavender 700) (Dec 3 draft: core-200) */
 --color-icon-softer:var(--palette-core-400);
 --color-icon-disabled:var(--palette-core-550); /* Figma Light: @core/550 (Dec 3 draft: core-600) */
+--color-icon-status-neutral:var(--palette-core-400); /* 1f E (owner Dec 10): one step softer than Dark; white mark 5.74:1, disc 5.74:1 on white */
 --color-icon-focus:var(--palette-info-600);
 --color-icon-accent-purple:var(--palette-purple-600); /* Figma Light: @brand/purple/600 (Dec 3 draft: purple-500) */
 --color-icon-inverse:var(--palette-core-1000); /* the icon on dark fills (primary, checked boxes, switch knob). Kit fix needed: the warning / success map pins and the approval "awaiting" glyph read this role for a dark glyph on a light fill */
@@ -86,11 +96,11 @@
 --color-icon-map-pin-danger:var(--palette-danger-550);
 --color-icon-completed:var(--color-icon-soft); /* Figma Light: @color/icon/soft (Dec 3 draft: core-200) */
 /* Borders. Decorative edges = the Dark look of black 10 / 20 on a white card; 3:1 lines = the lightest grey that passes on every Light surface */
---color-border-soft:var(--palette-core-900); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, nearest look (Dec 3 draft: core-850) */
---color-border:var(--palette-core-850); /* Figma Light: solid lines, owner Dec 7 (option B): decorative, nearest look (Dec 3 draft: core-750) */
+--color-border-soft:var(--palette-core-850); /* owner Dec 10: Light lines one step darker (was core-900; too faint on the lavender page) */
+--color-border:var(--palette-core-750); /* owner Dec 10: Light lines one step darker (was core-850; too faint on the lavender page) */
 --color-border-strong:var(--palette-core-450); /* Figma Light: solid lines, owner Dec 7 (option B): 2.68 -> 4.7 card / 3.2+ on pressed and hovered surfaces (core 500 failed there, 2.67) (Dec 3 draft: core-500) */
 --color-scroll-thumb:var(--palette-core-550); /* DD-U2 Light (owner Dec 9): core 550 */
---color-border-floating:var(--palette-core-850); /* level 2 edge */
+--color-border-floating:var(--palette-core-750); /* owner Dec 10: Light lines one step darker (was core-850; too faint on the lavender page) */
 --color-border-soft-inverse:var(--palette-white-alpha-10); /* reserved */
 --color-border-inverse:var(--palette-white-alpha-20); /* reserved */
 --color-border-strong-inverse:var(--palette-white-alpha-40); /* reserved */
@@ -121,7 +131,7 @@
 --color-border-completed:var(--color-border-strong); /* Figma Light: @color/border/strong (Dec 3 draft: core-200) */
 --color-border-chart-gap:var(--palette-core-1000); /* slice gap = the white chart card */
 --color-border-on-overlay:var(--palette-core-850);
---color-border-soft-hover:var(--palette-core-850);
+--color-border-soft-hover:var(--palette-core-750); /* owner Dec 10: Light lines one step darker (was core-850; too faint on the lavender page) */
 --color-border-pin-label:var(--palette-slate-700); /* map label outline */
 /* Focus and rings */
 --color-focus-inner:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
@@ -163,6 +173,7 @@
 --color-state-nav-hover:var(--palette-muted-purple-500-alpha-15); /* A15: Light nav rows keep today's look */
 --color-state-nav-pressed:var(--palette-muted-purple-500-alpha-20);
 --color-state-nav-current:var(--palette-muted-purple-500-alpha-20);
+--color-state-segmented-selected:var(--palette-muted-purple-500-alpha-20); /* owner Dec 10: as the Light current nav item */
 --color-state-control-open:var(--palette-muted-purple-500-alpha-40); /* menu trigger open, Ghost / Tertiary (owner Dec 7: B, the Secondary open fill; 20 was 1.09:1 from hover) */
 --color-background-button-secondary:var(--palette-muted-purple-500-alpha-10); /* 1-B6 B: the Light Secondary fill unchanged (muted purple 10) */
 --color-background-button-secondary-hover:var(--palette-muted-purple-500-alpha-20); /* 1-B6 B: hover unchanged (20) */
@@ -193,7 +204,7 @@
 --color-background-accent-grey-strong:var(--palette-grey-1000);
 --color-background-accent-dark-amber-strong:var(--palette-warning-700);
 --color-background-comment-pin:var(--palette-info-400); /* Figma Light: @system/info/400 (Dec 3 draft: info-600) */
---color-background-skeleton:var(--palette-white-alpha-10); /* Figma Light: @white/alpha-10 (Dec 3 draft: var(--color-background-neutral-soft) */
+--color-background-skeleton:var(--color-background-neutral-soft); /* G6-5 B (owner Dec 10): both themes read --color-background-neutral-soft (Figma Light @white/alpha-10 was invisible on a white card, 1.00:1); restated so it re-resolves inside a Light container */
 --color-background-sheen:var(--palette-white-alpha-40); /* avatar rim */
 --color-background-sheen-from:var(--palette-black-alpha-20);
 --color-background-sheen-to:var(--palette-core-400-alpha-20);
@@ -421,7 +432,7 @@
 /* Reduced transparency: the solid twins (the kit's :root block would lose to the Light block above) */
 @media (prefers-reduced-transparency: reduce){
   [data-theme="light"]{--color-surface-elevation-1:var(--color-surface-elevation-1-solid);--color-surface-elevation-2:var(--color-surface-elevation-2-solid);
-    --color-surface-map-glass:var(--color-surface-primary);--color-surface-overlay:var(--color-surface-primary)}
+    --color-surface-map-glass:var(--color-surface-primary);--color-surface-overlay:var(--color-surface-primary);--color-surface-notification-tray:var(--color-surface-page)}
 }
 
 /* ---------- Light component rules (owner Dec 4). Roles only. ---------- */
@@ -438,3 +449,6 @@
 /* Cooper button at rest (1-B2 D, owner Dec 7): the Light glow keeps its colour and rests further toward the end, 110% across (was 99%), so the
    copper starts later as in Dark; RTL mirrors it (button.css). A position, not a colour, so a component rule rather than a role. */
 [data-theme="light"] .ifs-button--cooper{--cg-rest-x:110%}
+/* Notification tray (owner Dec 10): over the Light drawer glass the tray takes its own role, the page colour at 85% (blur from .ifs-drawer);
+   the cards and the stack layers read --color-surface-notification (data.css), so they need no Light rule. */
+[data-theme="light"] .ifs-notification-tray{background:var(--color-surface-notification-tray)}

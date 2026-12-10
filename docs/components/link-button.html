@@ -7,14 +7,14 @@
 <title>LinkButton – Components – Catalyst Design System</title>
 <meta name="description" content="LinkButton: Moves to another screen or page. A button-shaped link with an arrow at the end and a label that says what happens.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="link-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
     <h1>LinkButton</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.LinkButton</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.LinkButton</code></span></div>
     <p class="d-lead">Moves to another screen or page. A button-shaped link with an arrow at the end and a label that says what happens.</p>
     <div id="review-slot" data-component="LinkButton"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="button.jsx" data-index="1" data-name="LinkButton"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/action-linkbutton--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -47,26 +47,90 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A move to another screen or object inside Catalyst: open an investment, go to the scenarios.</li><li>An action you do on another page: “Edit budget”, with the arrow saying it happens there.</li><li>A page outside Catalyst: the external-link icon in place of the arrow, and “(opens in a new tab)” for screen readers (<a href="../kit/guide/rules.html#r-8-10">rules 8.10</a>, 14.1).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Anything that changes data or opens a surface on this screen (a dialog, drawer or menu): use <a href="button.html">Button</a>.</li><li>A link inside a sentence people read: use a text link.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>It is a real link (<code>&lt;a href&gt;</code>): it opens in a new tab with Ctrl or ⌘ click and shows its address.</li><li>The Ghost look by default, with the same hover, press and focus as a Ghost button; Primary for the main call to action of a page.</li><li>Disabled stays a link without an address (<code>aria-disabled</code>), with the reason in a tooltip, as Button does.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>LinkButton</h3></div>
-      <div class="d-stage" data-sample data-gallery="button.jsx" data-index="1" data-name="LinkButton" role="region" aria-label="LinkButton examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+<p class="d-soft">Any Button type on a real link. The type says how important the move is; most are Ghost.</p>
+    <div class="cp-rows">
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-ghost" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Ghost <code>type="ghost"</code> · default</span><p>Most moves: the quietest look, the same hover, press and focus as a Ghost button.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-secondary" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Secondary <code>type="secondary"</code></span><p>A move that needs more weight than Ghost, with the Secondary fill and edge.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-tertiary" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Tertiary <code>type="tertiary"</code></span><p>Dense areas: toolbars, rows and cards.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-primary" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Primary <code>type="primary"</code></span><p>The main call to action of a page, when that is a move. Still one Primary per container (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-action" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">An action on another page</span><p>The label names the action and the arrow says it happens there (<a href="../kit/guide/rules.html#r-8-10">rule 8.10</a>).</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-external" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Outside page <code>external</code></span><p>A page outside Catalyst opens in a new tab: the external icon replaces the arrow, and screen readers hear “(opens in a new tab)”.</p></div></div>
     </div>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<ul class="d-list d-soft"><li>The label always says what happens: “Open …”, “Go to …”, or the action itself when it is done on another page (“Edit budget”).</li><li>The words say what happens; the arrow says it happens on another page. Never an arrow alone, never “Click here”.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+<div class="cp-rows">
+      <div class="cp-row"><div class="cp-row__visual" data-live="s-l" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">L <code>size="l"</code></span><p>Beside L buttons, as in footers.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="s-m" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">M <code>size="m"</code> · default</span><p>Beside M buttons, in content areas.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="s-s" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">S <code>size="s"</code></span><p>Beside S buttons: the EntityHeader, toolbars and dense rows.</p></div></div>
+    </div>
+    <p class="d-softer">The same sizes and heights as a <a href="button.html#sizes">Button</a>, so it lines up with the buttons beside it. Heights follow the density picked at the top of the page.</p>
   </section>
-
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<div data-states></div>
+    <p class="d-softer">No loading state: the move happens when the next page opens.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The look of its type, on a real link (<code>&lt;a href&gt;</code>); the focus ring sits on its edge.</span></li>
+        <li><span><b>Label</b><br>Where it goes (“Open scenario”, “Go to budgets”) or the action that happens there (“Edit budget”).</span></li>
+        <li><span><b>Arrow</b><br><code>arrow-right</code> at the end: it happens on another page. It flips in right-to-left languages. An outside page shows the external icon instead.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">A start icon is possible (<code>iconLeft</code>); the end is always the arrow or the external icon.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <ul class="d-list d-soft"><li>The label always says what happens: “Open …”, “Go to …”, or the action itself when it is done on another page (“Edit budget”).</li><li>The words say what happens; the arrow says it happens on another page. Never an arrow alone, never “Click here”.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">LinkButton has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">A move to another page (open an object, go to a screen, an action done on another page).</td><td data-label="Use"><b>LinkButton</b> (rule 14.1, 1-L1)</td></tr></tbody></table></div>
+
+    <p class="d-soft">Every button type, by what it is for. This page is the marked row; most actions are a <a href="button.html">Button</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th><th scope="col">Looks like</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">An action on this screen: save, send, approve, open a dialog (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="button.html">Button</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-button" data-sample></div></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">It goes to another page or object, or the action happens on another page (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><b>LinkButton</b> <span class="cp-compare__here">This page</span></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-link-button" data-sample></div></td></tr>
+        <tr><td data-label="When">There is little room, and a familiar icon says what it does. Always with a tooltip.</td><td data-label="Use"><a href="icon-button.html">IconButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-icon-button" data-sample></div></td></tr>
+        <tr><td data-label="When">The page’s main action, with a few related actions in a menu on its caret.</td><td data-label="Use"><a href="split-button.html">SplitButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-split-button" data-sample></div></td></tr>
+        <tr><td data-label="When">One button that opens several different actions or choices, such as several things to create.</td><td data-label="Use"><a href="menu-button.html">MenuButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-menu-button" data-sample></div></td></tr>
+        <tr><td data-label="When">A quick question for Cooper, next to the Cooper button.</td><td data-label="Use"><a href="prompt-button.html">PromptButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-prompt-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Opening Cooper: the Cooper button, one per screen.</td><td data-label="Use"><a href="fta-button.html">FtaButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-fta-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Who is in: opens the collaborators of this item from its header.</td><td data-label="Use"><a href="collaborators-button.html">CollaboratorsButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-collaborators-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Adding a subnode on the framework canvas.</td><td data-label="Use"><a href="add-node-button.html">AddNodeButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-add-node-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Fit, expand all or collapse all on the Value Framework canvas.</td><td data-label="Use"><a href="value-map-button.html">ValueMapButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-value-map-button" data-sample></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cp-also">Also in the family: <a href="circular-menu.html">CircularMenu</a> for 2–4 actions on a canvas node, and the <a href="icon-button.html#icon-button-presets">icon button presets</a> (comments, notifications, filters, follow, evidence).</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="button.html">Button</a></li><li><a href="entity-header.html">EntityHeader</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-1">14.1</a> Actions are buttons; moves are LinkButtons</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="button.html">Button</a></li><li><a href="entity-header.html">EntityHeader</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-9-10">9.10</a> Disable an action only when the person can't fix the reason from this screen: a permission (&quot;Only portfolio owners can publish&quot;), something in progress (&quot;Waiting for 2 files to finish uploading&quot;), or a send button for a single empty text box (chat, comment)</li><li><a href="../kit/guide/rules.html#r-14-1">14.1</a> Actions are buttons; moves are LinkButtons</li></ul></div></div>
   </section>
   </div>
 
@@ -94,6 +158,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.LinkButton</code></summary><div class="d-kitnotes"><p>LinkButton (1-L1, <a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>): a move to another page with the Button look, rendered as a real link (&lt;a href&gt;), so it opens</p><p>in a new tab, shows its address and is read as a link. Button stays for actions on this screen.</p><p>The label says where it goes (&quot;Open scenario&quot;, &quot;Go to budgets&quot;) or names the action when it happens on another page (&quot;Edit budget&quot;);</p><p>arrow-right at the end says it happens on another page (it flips in RTL). external (or target=&quot;_blank&quot;): a page that opens in a new</p><p>tab shows chat-external-link instead, adds visually hidden &quot;(opens in a new tab)&quot; and rel=&quot;noopener noreferrer&quot;.</p><p>Props: href (required), children = label, type primary|secondary|tertiary|ghost (default ghost, as Button href was), size l|m|s</p><p>(default m), iconLeft, external, disabled (stays a link: &lt;a aria-disabled&gt;, no href), disabledReason (<a href="../kit/guide/rules.html#r-9-10">rule 9.10</a>), state (gallery),</p><p>plus any &lt;a&gt; attribute.</p><pre class="d-code"><code>function LinkButton({ href, type = 'ghost', size = 'm', iconLeft, external, children, state, className, onClick, disabled, disabledReason, target, rel, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="LinkButton"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -103,27 +168,29 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>Screen readers say “link”, so people know it moves them (WCAG 2.4.4, link purpose).</li><li>The arrow and the external icon are decoration; the label carries the meaning. An outside page adds “(opens in a new tab)” to the name.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>Screen readers say “link”, so people know it moves them (WCAG 2.4.4, link purpose).</li><li>The arrow and the external icon are decoration; the label carries the meaning. An outside page adds “(opens in a new tab)” to the name.</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-10">Rule 9.10</a> Disable an action only when the person can't fix the reason from this screen: a permission (&quot;Only portfolio owners can publish&quot;), something in progress (&quot;Waiting for 2 files to finish uploading&quot;), or a send button for a single empty text box (chat, comment)</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/../data/pages/link-button.js"></script>
+<script src="../assets/button-family.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

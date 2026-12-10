@@ -5,15 +5,16 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MenuButton – Components – Catalyst Design System</title>
-<meta name="description" content="A button that opens a menu of actions or choices. It has one more state than a button: open, while its menu stays open.">
+<meta name="description" content="MenuButton: A button that opens a menu of actions or choices. It has one more state than a button: open, while its menu stays open.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="menu-button" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -26,62 +27,208 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#actions">1 · Actions</a></div>
     <h1>MenuButton</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span>Made with <code>IFS.Menu trigger</code></span></div>
     <p class="d-lead">A button that opens a menu of actions or choices. It has one more state than a button: open, while its menu stays open.</p>
-    <div class="d-meta" data-pagefind-ignore><span class="d-status d-status--warning">Preview: the open state is decided (Dec 7); not its own kit name</span><span>Made with <code>IFS.Menu</code> and its <code>trigger</code></span></div>
+    <div id="review-slot" data-component="MenuButton"></div>
   </header>
 
-  <section class="d-section" aria-labelledby="button">
-    <h2 id="button">With a label</h2>
-    <p class="d-soft">Any <a href="button.html">Button</a> passed as the Menu’s <code>trigger</code>, with a caret at its end (<code>iconRight="arrow-caret-down-filled"</code>), as in “Create ▾”. The open state is one step above hover, the same look as the open half of a <a href="split-button.html">SplitButton</a>. Rest, hover, focus and pressed stay the button’s own.</p>
-    <div class="d-stage" id="opens-menu-button" role="region" aria-label="MenuButton with a label, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+  <section class="d-section" aria-labelledby="try-it">
+    <h2 id="try-it">Try it</h2>
+    <div data-playground><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    
   </section>
 
-  <section class="d-section" aria-labelledby="icon">
-    <h2 id="icon">Icon only</h2>
-    <p class="d-soft"><code>Menu more</code> draws the standard one, a Ghost S <a href="icon-button.html">IconButton</a> with ⋯ (“More actions”); any IconButton can be the Menu’s <code>trigger</code>.</p>
-    <div class="d-stage" id="opens-menu-iconbutton" role="region" aria-label="MenuButton, icon only, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+  <div class="d-tabset">
+  <div class="d-tabs" id="d-tabs" data-pagefind-ignore></div>
+  <div class="d-tabpanels">
+  <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+<div class="cp-when">
+      <div class="cp-when__col cp-when__col--yes">
+        <h3><span data-live-icon="yes"></span>When to use</h3>
+        <ul class="d-list">
+          <li>One button leads to several related actions or choices: “Create ▾” with investment, scenario, value framework (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</li>
+          <li>The overflow ⋯ “More actions” of a row, card or header: one <a href="menu.html">Menu</a> for every overflow (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</li>
+        </ul>
+      </div>
+      <div class="cp-when__col cp-when__col--no">
+        <h3><span data-live-icon="no"></span>When not to use</h3>
+        <ul class="d-list">
+          <li>One main action plus a few related ones: use a <a href="split-button.html">SplitButton</a>, so the main action is one click.</li>
+          <li>Picking a value that then shows on the control: use a <a href="select.html">Select</a>. A menu button runs actions, and its label never changes (<a href="../kit/guide/rules.html#r-14-3">rule 14.3</a>).</li>
+          <li>Moving to another page: use a <a href="link-button.html">LinkButton</a>.</li>
+        </ul>
+      </div>
+    </div>
   </section>
-
-  <section class="d-section" aria-labelledby="open-look">
-    <h2 id="open-look">The open look</h2>
-    <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Type</th><th scope="col">Open fill, Dark</th><th scope="col">Open fill, Light</th></tr></thead><tbody>
-      <tr><td>Ghost, Tertiary</td><td>White 20</td><td>Muted purple 500 at 40</td></tr>
-      <tr><td>Secondary</td><td>White 40</td><td>Muted purple 500 at 40</td></tr>
-      <tr><td>Primary</td><td>Its pressed fill</td><td>Muted purple 400</td></tr>
+  <section class="d-section" aria-labelledby="variants">
+    <h2 id="variants">Variants</h2>
+<p class="d-soft">Any button can open a menu. Pick the type as for any button; most are Secondary, and the overflow is a Ghost icon button.</p>
+    <div class="cp-rows">
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-label" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">With a label <code>trigger={&lt;IFS.Button iconRight="arrow-caret-down-filled"&gt;}</code></span><p>A Button with a caret at its end, as in “Create ▾”. Secondary, Primary, Tertiary or Ghost, by how important it is. Open one to see its menu.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="v-icon" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">Icon only <code>&lt;IFS.Menu more&gt;</code></span><p>The overflow: a Ghost S <a href="icon-button.html">IconButton</a> with ⋯, named “More actions”. Any IconButton can be the trigger; it has no caret.</p></div></div>
+    </div>
+  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+<div class="cp-rows">
+      <div class="cp-row"><div class="cp-row__visual" data-live="s-l" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">L <code>size="l"</code></span><p>Footers of modals, form cards and panels.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="s-m" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">M <code>size="m"</code> · default</span><p>Content areas and the PageHeader, where “Create ▾” sits.</p></div></div>
+      <div class="cp-row"><div class="cp-row__visual" data-live="s-s" data-sample></div>
+        <div class="cp-row__text"><span class="cp-row__name">S <code>size="s"</code></span><p>The EntityHeader, toolbars and dense rows.</p></div></div>
+    </div>
+    <p class="d-softer">The trigger’s own sizes: a <a href="button.html#sizes">Button</a>’s (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>), or an <a href="icon-button.html#sizes">IconButton</a>’s for the icon-only one.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+<div data-states></div>
+    <h3 id="open-look">The open look</h3>
+    <p class="d-soft">One step above hover, while the menu shows. <code>Menu</code> sets <code>aria-haspopup="menu"</code> and <code>aria-expanded</code> on its trigger, and the kit draws the look from them.</p>
+    <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Type</th><th scope="col">Open fill</th></tr></thead><tbody>
+      <tr><td>Ghost, Tertiary</td><td><code>--color-state-control-open</code></td></tr>
+      <tr><td>Secondary</td><td><code>--color-background-button-secondary-open</code></td></tr>
+      <tr><td>Primary</td><td><code>--color-background-button-primary-open</code> (Dark keeps its pressed fill)</td></tr>
     </tbody></table></div>
     <ul class="d-list d-soft">
-      <li>While open, the label and icon keep their rest colour (the soft pressed label would fail text contrast on the open fill).</li>
-      <li>A caret at its end turns to point up while open (200 ms, none with reduced motion), on a Button as on the SplitButton.</li>
+      <li>The label and icon keep their rest colour while open.</li>
+      <li>The caret turns to point up while open (200 ms, none with reduced motion), as on the <a href="split-button.html">SplitButton</a>.</li>
     </ul>
   </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+<div class="cp-anat">
+      <div class="cp-stage cp-anat__stage" data-anatomy data-sample aria-hidden="true"></div>
+      <ol class="cp-anat__list">
+        <li><span><b>Container</b><br>The trigger: a Button of any type. It takes the open fill while its menu shows.</span></li>
+        <li><span><b>Label</b><br>Names what the menu holds (“Create”). It never changes to the picked item.</span></li>
+        <li><span><b>Caret</b><br><code>arrow-caret-down-filled</code> at the end. It turns up while the menu is open.</span></li>
+      </ol>
+    </div>
+    <p class="d-softer">The menu itself is the shared <a href="menu.html">Menu</a> list: items, groups, dividers, destructive items last (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+<div class="d-pairs" data-cp-dd></div>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+<div class="cp-wfs">
+      <figure class="cp-wf">
+        <div class="cp-wf__pic"><div class="cp-wf__box">
+          <div class="cp-wf__row cp-wf__row--between"><span class="cp-wf__line cp-wf__line--title"></span><span data-live="wf-menu" data-sample></span></div>
+          <span class="cp-wf__line"></span><span class="cp-wf__line cp-wf__line--short"></span>
+        </div></div>
+        <figcaption class="cp-wf__cap"><b>Several things to create</b><span>One “Create ▾” at the end of the page header that opens a <a href="menu.html">Menu</a>, not a row of Create buttons (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</span></figcaption>
+      </figure>
+    </div>
 
-  <section class="d-section" aria-labelledby="usage">
-    <h2 id="usage">Guidelines</h2>
-    <ul class="d-list d-soft">
-      <li>Use it when one button leads to several related actions or choices (“Create ▾”: investment, scenario, portfolio).</li>
-      <li>One main action plus a few related ones: use <a href="split-button.html">SplitButton</a>, so the main action is one click.</li>
-      <li>Moving to another page: use <a href="link-button.html">LinkButton</a>.</li>
+    <h3 id="formatting">Formatting</h3>
+    <ul class="cp-format">
+      <li><b>Name what it holds</b><span>“Create”, “Export”, “More actions”. The label never changes to the picked item (<a href="../kit/guide/rules.html#r-14-3">rule 14.3</a>).</span></li>
+      <li><b>Say Create, not New</b><span>From the word list (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>).</span></li>
+      <li><b>Menu items start with a verb or name the thing</b><span>Sentence case, no full stop; destructive items last, after a divider (<a href="../kit/guide/rules.html#r-14-9">rule 14.9</a>).</span></li>
     </ul>
   </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
 
+    <p class="d-soft">Every button type, by what it is for. This page is the marked row; most actions are a <a href="button.html">Button</a>.</p>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare">
+      <thead><tr><th scope="col">When</th><th scope="col">Use</th><th scope="col">Looks like</th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">An action on this screen: save, send, approve, open a dialog (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="button.html">Button</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-button" data-sample></div></td></tr>
+        <tr><td data-label="When">It goes to another page or object, or the action happens on another page (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>).</td><td data-label="Use"><a href="link-button.html">LinkButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-link-button" data-sample></div></td></tr>
+        <tr><td data-label="When">There is little room, and a familiar icon says what it does. Always with a tooltip.</td><td data-label="Use"><a href="icon-button.html">IconButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-icon-button" data-sample></div></td></tr>
+        <tr><td data-label="When">The page’s main action, with a few related actions in a menu on its caret.</td><td data-label="Use"><a href="split-button.html">SplitButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-split-button" data-sample></div></td></tr>
+        <tr class="cp-compare__self" aria-current="page"><td data-label="When">One button that opens several different actions or choices, such as several things to create.</td><td data-label="Use"><b>MenuButton</b> <span class="cp-compare__here">This page</span></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-menu-button" data-sample></div></td></tr>
+        <tr><td data-label="When">A quick question for Cooper, next to the Cooper button.</td><td data-label="Use"><a href="prompt-button.html">PromptButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-prompt-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Opening Cooper: the Cooper button, one per screen.</td><td data-label="Use"><a href="fta-button.html">FtaButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-fta-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Who is in: opens the collaborators of this item from its header.</td><td data-label="Use"><a href="collaborators-button.html">CollaboratorsButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-collaborators-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Adding a subnode on the framework canvas.</td><td data-label="Use"><a href="add-node-button.html">AddNodeButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-add-node-button" data-sample></div></td></tr>
+        <tr><td data-label="When">Fit, expand all or collapse all on the Value Framework canvas.</td><td data-label="Use"><a href="value-map-button.html">ValueMapButton</a></td><td data-label="Looks like" class="cp-compare__visual"><div data-live="fam-value-map-button" data-sample></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="cp-also">Also in the family: <a href="circular-menu.html">CircularMenu</a> for 2–4 actions on a canvas node, and the <a href="icon-button.html#icon-button-presets">icon button presets</a> (comments, notifications, filters, follow, evidence).</p>
+  </section>
+  <section class="d-section" aria-labelledby="related">
+    <h2 id="related">Related</h2>
+<div class="cp-related">
+      <div><h3>Components</h3><ul>
+        <li><a href="menu.html">Menu</a> (the list it opens)</li><li><a href="button.html">Button</a></li><li><a href="icon-button.html">IconButton</a></li><li><a href="split-button.html">SplitButton</a></li><li><a href="select.html">Select</a></li>
+      </ul></div>
+      <div><h3>Foundations</h3><ul>
+        <li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/content.html">Content</a>: labels</li><li><a href="../foundations/a11y.html">Accessibility</a></li>
+      </ul></div>
+      <div><h3>Rules</h3><ul>
+        <li><a href="../kit/guide/rules.html#r-14-2">14.2</a> One Primary per container; “Create ▾”</li><li><a href="../kit/guide/rules.html#r-14-3">14.3</a> Select picks a value; a menu button runs actions</li><li><a href="../kit/guide/rules.html#r-14-9">14.9</a> One Menu</li><li><a href="../kit/guide/rules.html#r-9-7">9.7</a> Menu keys</li>
+      </ul></div>
+    </div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-code" data-tab="code" data-label="Code" role="tabpanel" tabindex="-1">
+  <section class="d-section" aria-labelledby="code">
+    <h2 id="code">Example code</h2>
+    <p class="d-soft">Copy the line under the playground, or start from these:</p>
+    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>&lt;IFS.Menu label="Create" items={[{ label: 'Investment' }, { label: 'Scenario' }, { label: 'Value framework' }]}
+  trigger={&lt;IFS.Button type="secondary" iconRight="arrow-caret-down-filled"&gt;Create&lt;/IFS.Button&gt;} /&gt;
+
+&lt;IFS.Menu more="More actions" items={[{ label: 'Rename' }, { label: 'Duplicate' }, { divider: true }, { label: 'Delete', danger: true }]} /&gt;</code></pre></div>
+  </section>
+
+  <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
+    <h2 id="props">Props</h2>
+    <p class="d-soft">MenuButton is a <code>IFS.Menu</code> with a <code>trigger</code>. The props are the Menu’s: <code>trigger</code> (the Button or IconButton), <code>items</code>, <code>label</code>, <code>more</code> (the standard ⋯ trigger), <code>onSelect</code>, <code>align</code> and <code>position</code>. See all of them on the <a href="menu.html#props">Menu page</a>.</p>
+    
+  </section>
+
+
+  <section class="d-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens it uses</h2>
+    <div class="d-token-chips" data-tokens-for="MenuButton"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
+  </section>
+  </div>
+
+  <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-    <ul class="d-list d-soft">
+<ul class="d-list d-soft">
       <li>The Menu marks its trigger <code>aria-haspopup="menu"</code> and <code>aria-expanded</code>, so screen readers hear that it opens a menu and whether it is open.</li>
+      <li>In the menu, arrow keys, Home and End move; Enter picks; Esc or a click outside closes it (<a href="../kit/guide/rules.html#r-9-7">rule 9.7</a>).</li>
       <li>An icon-only one always has a name (<code>label</code>), such as “More actions”.</li>
     </ul>
+    <p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
+  </div>
+  </div>
+  </div>
+
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/menu-open.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/../data/pages/menu-button.js"></script>
+<script src="../assets/button-family.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

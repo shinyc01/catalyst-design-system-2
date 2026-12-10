@@ -7,13 +7,13 @@
 <title>Page headers – Patterns – Catalyst Design System</title>
 <meta name="description" content="Which page gets which header: PageHeader on broad pages, EntityHeader inside one entity, and its map variant on the map.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
 </head>
 <body data-root="../" data-page="page-headers" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -40,7 +40,7 @@
     &lt;PageHeader title=&quot;Strategy framework&quot; description=&quot;Published, archived, and draft strategy frameworks&quot; actions={&lt;CreateBtn /&gt;}
       tabs={{ items: FW_TABS, defaultValue: 'all' }} search={SEARCH} /&gt;
   &lt;/Frame&gt;
-  &lt;Frame label=&quot;cooper = true, Show button = false (Command home; the instance overrides the gap to 12)&quot;&gt;
+  &lt;Frame label=&quot;cooper = true, Show button = false (Home; the instance overrides the gap to 12)&quot;&gt;
     &lt;PageHeader eyebrow title=&quot;Welcome back, Jordan.&quot; description=&quot;2.8M simulations completed while you were away. Here are the items that require your input and attention right now.&quot;
       style={{ gap: 'var(--space-300)' }} tabs={{ items: [{ value: 'w', label: 'My works', count: 3 }, { value: 'd', label: 'Decisions', count: 6 }, { value: 'c', label: 'Conversations', count: 3 }, { value: 'f', label: 'Following', count: 3 }], defaultValue: 'd' }}
       search={{ placeholder: 'Search' }} /&gt;
@@ -80,7 +80,7 @@
     </div>
       <div class="d-example" id="ex-explore">
       <div class="d-example__head"><h3>EntityHeader variant=&quot;map&quot;</h3></div>
-      <div class="d-stage d-pattern-live" data-gallery="patterns-nav-bar.jsx" data-index="1" role="region" aria-label="EntityHeader variant=&quot;map&quot;, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
+      <div class="d-stage d-pattern-live" data-gallery="patterns-nav-bar.jsx" data-index="2" role="region" aria-label="EntityHeader variant=&quot;map&quot;, live" tabindex="0"><p class="d-softer d-stage__fallback">The live example loads with JavaScript.</p></div>
       <details class="d-code-more" data-pagefind-ignore><summary>Example code from the kit gallery</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'EntityHeader: map variant', figma: 'explore-header [patterns] (12:175111); was ExploreHeader', render: () =&gt; (
   &lt;IFS.Stack gap=&quot;400&quot; style={{ width: 1100 }}&gt;
     &lt;Row label=&quot;Default&quot;&gt;&lt;div style={{ flex: 1 }}&gt;&lt;EntityHeader variant=&quot;map&quot; search={{ suggestions: ['Where are the oldest feeders?', 'Show substations over capacity'] }} onCollaborators={() =&gt; toast('Collaborators')} onComments={() =&gt; toast('Comments')} /&gt;&lt;/div&gt;&lt;/Row&gt;
@@ -138,14 +138,14 @@ const card = d =&gt; ({ title: d.title, badge: d.badge, description: d.descripti
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
 </body>
 </html>

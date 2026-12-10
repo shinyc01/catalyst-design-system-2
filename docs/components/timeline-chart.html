@@ -7,14 +7,14 @@
 <title>TimelineChart – Components – Catalyst Design System</title>
 <meta name="description" content="TimelineChart: A Gantt chart: phases and tasks on a time axis.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="timeline-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">9 · Canvas and map</a></div>
     <h1>TimelineChart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.TimelineChart</code></span><span>Figma: timeline-chart-organism — &quot;use this&quot;. Gantt: phases on a time axis (e.g. investment phases</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.TimelineChart</code></span><span>Figma: timeline-chart-organism — &quot;use this&quot;. Gantt: phases on a time axis (e.g. investment phases</span></div>
     <p class="d-lead">A Gantt chart: phases and tasks on a time axis.</p>
     <div id="review-slot" data-component="TimelineChart"></div>
   </header>
@@ -44,31 +44,65 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>A phase row expands and collapses with a caret <a href="icon-button.html">IconButton</a> S; the phase name is plain text, not a button (<a href="../kit/guide/rules.html#r-6-2">rule 6.2</a>).</li><li>Figma refresh: the phase header can take <code>sort</code> + <code>onSort</code>, <code>filter</code> ({ applied, onClick }) and <code>hint</code>, all off by default; a bar is focusable and shows the kit Tooltip with its name and &quot;start – end&quot; on hover and focus, the other bars darken; rows take the hover fill; each phase and task row says its dates in hidden text, &quot;Q1 2027 to Q2 2027&quot;, from the axis or <code>startLabel</code> / <code>endLabel</code>.</li><li>Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (<a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>, <code>state</code>, <code>onRetry</code>, <code>onClearFilters</code>), and the props <code>title</code>, <code>subtitle</code>, <code>description</code> (screen-reader only), <code>size</code> (default | large), <code>valueTicks</code> (2–8 value-axis intervals, default 4), <code>view</code> / <code>onViewChange</code>, <code>onCooper</code>, <code>onEditWithCooper</code>, <code>actions</code>, <code>menuItems</code>, <code>movable</code> / <code>onMove</code> / <code>onMoveEnd</code> / <code>onDragEnd</code>, <code>bare</code>, <code>height</code> (escape hatch), <code>legendPosition</code> (unset = the type's default, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>). Column, bar, grouped, stacked, line and area charts take <code>references = [{ value, label }]</code>: dashed <code>--color-border-strong</code> lines labelled at the end, in the legend and the table (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). Give the same entity the same <code>color</code> on every chart of a screen (<a href="../kit/guide/rules.html#r-10-12">rule 10.12</a>). Series take the categorical slots in order (keep it to 8: guidance, lines colour up to 12, stacks and slices fold into &quot;Other&quot;, <a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>). Types with no kit component: box plot, radar, treemap.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>A phase row expands and collapses with a caret <a href="icon-button.html">IconButton</a> S; the phase name is plain text, not a button (<a href="../kit/guide/rules.html#r-6-2">rule 6.2</a>).</li><li>Figma refresh: the phase header can take <code>sort</code> + <code>onSort</code>, <code>filter</code> ({ applied, onClick }) and <code>hint</code>, all off by default; a bar is focusable and shows the kit Tooltip with its name and &quot;start – end&quot; on hover and focus, the other bars darken; rows take the hover fill; each phase and task row says its dates in hidden text, &quot;Q1 2027 to Q2 2027&quot;, from the axis or <code>startLabel</code> / <code>endLabel</code>.</li><li>The DS timeline / Gantt (DV-A1): Catalyst needs it for investments, so it is in the DS (<a href="../kit/guide/rules.html#r-14-16">rule 14.16</a> no longer lists it). Editing in the chart (dragging or resizing bars) is not built yet: open: editable timeline, to design in group 9.</li><li>Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (<a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>, <code>state</code>, <code>onRetry</code>, <code>onClearFilters</code>), and the props <code>title</code>, <code>subtitle</code>, <code>description</code> (screen-reader only), <code>size</code> (default | large), <code>valueTicks</code> (2–8 value-axis intervals, default 4), <code>view</code> / <code>onViewChange</code>, <code>onCooper</code>, <code>onEditWithCooper</code>, <code>actions</code>, <code>menuItems</code>, <code>movable</code> / <code>onMove</code> / <code>onMoveEnd</code> / <code>onDragEnd</code>, <code>bare</code>, <code>height</code> (escape hatch), <code>legendPosition</code> (unset = the type's default, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>). Column, bar, grouped, stacked, line and area charts take <code>references = [{ value, label }]</code>: dashed <code>--color-border-strong</code> lines labelled at the end, in the legend and the table (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). Give the same entity the same <code>color</code> on every chart of a screen (<a href="../kit/guide/rules.html#r-10-12">rule 10.12</a>). Series take the categorical slots in order (keep it to 8: guidance, lines colour up to 12, stacks and slices fold into &quot;Other&quot;, <a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>). Types with no kit component: box plot, radar, treemap.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>TimelineChart</h3></div>
-      <div class="d-stage" data-sample data-gallery="canvas.jsx" data-index="11" data-name="TimelineChart" role="region" aria-label="TimelineChart examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of TimelineChart the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="canvas.jsx" data-index="11" data-name="TimelineChart" role="region" aria-label="TimelineChart variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
-  </section>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
 
-  <section class="d-section" aria-labelledby="timeline-phase">
-    <h2 id="timeline-phase">TimelinePhase</h2>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="canvas.jsx" data-index="11" data-name="TimelineChart" role="region" aria-label="TimelineChart sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: TimelineChart has no <code>size</code> prop.</p>
+  </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="canvas.jsx" data-index="11" data-name="TimelineChart" role="region" aria-label="TimelineChart states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for TimelineChart yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft">TimelineChart is built from these parts. Each is part of it and is never placed on its own.</p>
+    <h3 id="timeline-phase">TimelinePhase</h3>
     <p class="d-soft">One phase row of the Gantt; building block. In the kit as <code>IFS.TimelinePhase</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="canvas.jsx" data-index="11" data-name="TimelineChart" role="region" aria-label="TimelinePhase example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
     
-    <h3>Props</h3><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(Figma Title)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>(&quot;Internal&quot;)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>red badge text (Figma Badge=True, e.g. &quot;6 weeks behind&quot;)</td></tr><tr><td><code>color</code></td><td><code>1</code></td><td>a categorical slot 1–12 (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>, default 1); the pre-2.0.6 family names (teal, muted-purple, steel-blue, rose …) still work and draw the current role their data-4 step became (deprecated, until 3.0)</td></tr><tr><td><code>start</code></td><td><code>0</code></td><td>/ end (fractional slot indexes on the axis)</td></tr><tr><td><code>end</code></td><td><code>1</code></td><td>(fractional slot indexes on the axis)</td></tr><tr><td><code>tasks</code></td><td><code>[]</code></td><td>[{ title, label (&quot;Q1 2027&quot;), start, end }], expanded / defaultExpanded / onExpandedChange, onAdd</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>/ defaultExpanded / onExpandedChange, onAdd</td></tr><tr><td><code>defaultExpanded</code></td><td><code>false</code></td><td>/ onExpandedChange, onAdd</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>, onAdd</td></tr><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onMore</code></td><td><span class="d-softer">—</span></td><td>(hover actions)</td></tr><tr><td><code>slots</code></td><td><code>20</code></td><td>(number of axis slots, set by the chart), state hover (gallery).</td></tr><tr><td><code>groups</code></td><td><code>5</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>slotLabels</code></td><td><span class="d-softer">—</span></td><td>, set by TimelineChart</td></tr><tr><td><code>startLabel</code></td><td><span class="d-softer">—</span></td><td>/ endLabel on the phase or task.</td></tr><tr><td><code>endLabel</code></td><td><span class="d-softer">—</span></td><td>on the phase or task.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(Figma Title)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>(&quot;Internal&quot;)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>red badge text (Figma Badge=True, e.g. &quot;6 weeks behind&quot;)</td></tr><tr><td><code>color</code></td><td><code>1</code></td><td>a categorical slot 1–12 (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>, default 1); the pre-2.0.6 family names (teal, muted-purple, steel-blue, rose …) still work and draw the current role their data-4 step became (deprecated, until 3.0)</td></tr><tr><td><code>start</code></td><td><code>0</code></td><td>/ end (fractional slot indexes on the axis)</td></tr><tr><td><code>end</code></td><td><code>1</code></td><td>(fractional slot indexes on the axis)</td></tr><tr><td><code>tasks</code></td><td><code>[]</code></td><td>[{ title, label (&quot;Q1 2027&quot;), start, end }], expanded / defaultExpanded / onExpandedChange, onAdd</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>/ defaultExpanded / onExpandedChange, onAdd</td></tr><tr><td><code>defaultExpanded</code></td><td><code>false</code></td><td>/ onExpandedChange, onAdd</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>, onAdd</td></tr><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onMore</code></td><td><span class="d-softer">—</span></td><td>(hover actions)</td></tr><tr><td><code>slots</code></td><td><code>20</code></td><td>(number of axis slots, set by the chart), state hover (gallery).</td></tr><tr><td><code>groups</code></td><td><code>5</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>slotLabels</code></td><td><span class="d-softer">—</span></td><td>, set by TimelineChart</td></tr><tr><td><code>startLabel</code></td><td><span class="d-softer">—</span></td><td>/ endLabel on the phase or task.</td></tr><tr><td><code>endLabel</code></td><td><span class="d-softer">—</span></td><td>on the phase or task.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for TimelineChart yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="icon-button.html">IconButton</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="icon-button.html">IconButton</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-16">14.16</a> Not in the DS</li></ul></div></div>
   </section>
   </div>
 
@@ -161,8 +195,9 @@ function CanvasDemo() {
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>groups</code></td><td><code>[]</code></td><td>[{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis)</td></tr><tr><td><code>phases</code></td><td><code>[]</code></td><td>TimelinePhase props[] (+ id)</td></tr><tr><td><code>title</code></td><td><code>Phase</code></td><td>(&quot;Phase&quot;)</td></tr><tr><td><code>onAddPhase</code></td><td><span class="d-softer">—</span></td><td>(shows the header + on hover, Figma State=Hover), slot positions are global indexes across all groups (…).</td></tr><tr><td><code>sort</code></td><td><span class="d-softer">—</span></td><td>('asc' | 'desc' | null) + onSort(next)</td></tr><tr><td><code>onSort</code></td><td><span class="d-softer">—</span></td><td>(next)</td></tr><tr><td><code>filter</code></td><td><span class="d-softer">—</span></td><td>({ applied, onClick }: the column filter button, open IFS.ColumnFilter from onClick)</td></tr><tr><td><code>hint</code></td><td><span class="d-softer">—</span></td><td>(text: FieldHint).</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.TimelineChart</code></summary><div class="d-kitnotes"><p>Figma: timeline-chart-organism (3967:38286) — &quot;use this&quot;. Gantt: phases on a time axis (e.g. investment phases</p><p>across a 5-year plan); shows sequential vs parallel work.</p><p>Props: groups = [{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis), phases = TimelinePhase props[] (+ id),</p><p>title (&quot;Phase&quot;), onAddPhase (shows the header + on hover, Figma State=Hover), slot positions are global indexes</p><p>across all groups (…).</p><p>DV-16 (Figma refresh): the phase header can carry the table header parts, all off by default: sort ('asc' | 'desc' | null) +</p><p>onSort(next), filter ({ applied, onClick }: the column filter button, open IFS.ColumnFilter from onClick), hint (text: FieldHint).</p><pre class="d-code"><code>function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, sort, onSort, filter, hint, state, className, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.TimelineChart</code></summary><div class="d-kitnotes"><p>Figma: timeline-chart-organism (3967:38286) — &quot;use this&quot;. Gantt: phases on a time axis (e.g. investment phases</p><p>across a 5-year plan); shows sequential vs parallel work. In the DS (owner, DV-A1: Catalyst needs a timeline / Gantt for</p><p>investments; <a href="../kit/guide/rules.html#r-14-16">rule 14.16</a> no longer lists it). Editing in the chart (dragging or resizing bars) is not built: open, to design in group 9.</p><p>Props: groups = [{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis), phases = TimelinePhase props[] (+ id),</p><p>title (&quot;Phase&quot;), onAddPhase (shows the header + on hover, Figma State=Hover), slot positions are global indexes</p><p>across all groups (…).</p><p>DV-16 (Figma refresh): the phase header can carry the table header parts, all off by default: sort ('asc' | 'desc' | null) +</p><p>onSort(next), filter ({ applied, onClick }: the column filter button, open IFS.ColumnFilter from onClick), hint (text: FieldHint).</p><pre class="d-code"><code>function TimelineChart({ groups = [], phases = [], title = 'Phase', onAddPhase, sort, onSort, filter, hint, state, className, ...rest })</code></pre></div></details>
   </section>
+
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
@@ -179,21 +214,21 @@ function CanvasDemo() {
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

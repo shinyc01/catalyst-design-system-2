@@ -5,16 +5,16 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ApprovalChainTable – Components – Catalyst Design System</title>
-<meta name="description" content="ApprovalChainTable: Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with ApprovalStatus, Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, EmptyState.">
+<meta name="description" content="ApprovalChainTable: Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip,…">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="approval-chain-table" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">12 · Workflow patterns</a></div>
     <h1>ApprovalChainTable</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.ApprovalChainTable</code></span></div>
-    <p class="d-lead">Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with ApprovalStatus, Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, EmptyState.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.ApprovalChainTable</code></span></div>
+    <p class="d-lead">Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip,…</p>
     <div id="review-slot" data-component="ApprovalChainTable"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="patterns-approval.jsx" data-index="5" data-name="ApprovalChainTable"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-cp-gallery-play data-gallery="patterns-approval.jsx" data-index="4" data-name="ApprovalChainTable"><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/pattern-helpers-approval-chain-approvalchaintable--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -47,18 +47,44 @@
 <p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules under Related.</p>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>ApprovalChainTable</h3></div>
-      <div class="d-stage" data-sample data-gallery="patterns-approval.jsx" data-index="5" data-name="ApprovalChainTable" role="region" aria-label="ApprovalChainTable examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of ApprovalChainTable the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="patterns-approval.jsx" data-index="4" data-name="ApprovalChainTable" role="region" aria-label="ApprovalChainTable variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: ApprovalChainTable has no <code>size</code> prop.</p>
   </section>
-
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft cp-na">The kit gallery has no separate state row for ApprovalChainTable yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a working part of a pattern. See the pattern for how it is built.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for ApprovalChainTable yet. The Overview says when to use it.</p>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
 <div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-9">14.9</a> One of each</li></ul></div></div>
@@ -92,8 +118,9 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>approvers</code></td><td><span class="d-softer">—</span></td><td>/ defaultApprovers / onChange(approvers) — [{ id, name, role, avatar (Avatar props), status success|awaiting|empty|rejected|revisions, note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }] currentUserId (adds &quot;(You)&quot;, decides note rights)</td></tr><tr><td><code>defaultApprovers</code></td><td><code>[]</code></td><td>/ onChange(approvers) — [{ id, name, role, avatar (Avatar props), status success|awaiting|empty|rejected|revisions, note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }] currentUserId (adds &quot;(You)&quot;, decides note rights)</td></tr><tr><td><code>onChange</code></td><td><span class="d-softer">—</span></td><td>(approvers) — [{ id, name, role, avatar (Avatar props), status success|awaiting|empty|rejected|revisions, note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }] currentUserId (adds &quot;(You)&quot;, decides note rights)</td></tr><tr><td><code>stages</code></td><td><span class="d-softer">—</span></td><td>(several approval stages on one page): [{ id, label, approvers, locked, note, collapsed }] instead of approvers</td></tr><tr><td><code>onStagesChange</code></td><td><span class="d-softer">—</span></td><td>(stages).</td></tr><tr><td><code>currentUserId</code></td><td><span class="d-softer">—</span></td><td>(adds &quot;(You)&quot;, decides note rights)</td></tr><tr><td><code>ownerId</code></td><td><span class="d-softer">—</span></td><td>, view compact | full</td></tr><tr><td><code>view</code></td><td><code>compact</code></td><td>compact | full</td></tr><tr><td><code>details</code></td><td><span class="d-softer">—</span></td><td>(full view: force the COMMENT / LAST NOTIFIED / action columns, default = when any row has that data)</td></tr><tr><td><code>filterable</code></td><td><span class="d-softer">—</span></td><td>(default: more than 3 approvers)</td></tr><tr><td><code>onPush</code></td><td><span class="d-softer">—</span></td><td>(approver) (stamps Last notified, then &quot;Notified&quot; + live countdown tooltip for pushCooldownHours, default 24)</td></tr><tr><td><code>onNoteChange</code></td><td><span class="d-softer">—</span></td><td>(approver, note|null, previous). stages (several approval stages on one page): [{ id, label, approvers, locked, note, collapsed }] instead of approvers</td></tr><tr><td><code>pushCooldownHours</code></td><td><code>24</code></td><td>, default 24</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ApprovalChainTable</code></summary><div class="d-kitnotes"><p>Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with</p><p>ApprovalStatus, Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, EmptyState. Figma draws it on this page — a table</p><p>with a status rail (status + dashed connector), USER (filter when &gt; 3 approvers), NOTE, and in the full view COMMENT,</p><p>LAST NOTIFIED and an action column. Rows, header, cells, spacing and sideways scroll are the kit Table's; the only</p><p>difference is the NOTE cell: a TextArea editor, so a row grows with its note (the row height token stays the minimum).</p><p>Props:</p><p>approvers / defaultApprovers / onChange(approvers) — [{ id, name, role, avatar (Avatar props), status success|awaiting|empty|rejected|revisions,</p><p>note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }]</p><p>currentUserId (adds &quot;(You)&quot;, decides note rights), ownerId,</p><p>view compact | full, details (full view: force the COMMENT / LAST NOTIFIED / action columns, default = when any row has that data), filterable (default: more than 3 approvers), onPush(approver) (owner's manual reminder on an awaiting row:</p><p>shows the &quot;Reminder sent&quot; toast, stamps Last notified, then &quot;Notified&quot; + live countdown tooltip for pushCooldownHours, default 24),</p><p>onNoteChange(approver, note|null, previous).</p><p>stages (several approval stages on one page): [{ id, label, approvers, locked, note, collapsed }] instead of approvers;</p><p>onStagesChange(stages). Built on the Table's groups: one group row per stage (caret, name, status + done/total at the end),</p><p>the column header under each open stage; locked = a lock, can't open, <code>note</code> says when it opens. Which stage is open, folded or</p><p>locked is the screen's call (stages don't have to run one after another). A fully approved stage starts folded.</p><p>Rules built in (Figma notes): approvers add a note to their own row; the owner adds a note to any approver's row; only a</p><p>note's author can edit or delete it; the filter applies live (state chips + name/role search, Clear all, &quot;No matches for these filters&quot;).</p><pre class="d-code"><code>function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages, onStagesChange, currentUserId, ownerId, view = 'compact', details, filterable, onPush, onNoteChange, pushCooldownHours = 24, className, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.ApprovalChainTable</code></summary><div class="d-kitnotes"><p>Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with</p><p>Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, RegionState. Figma draws it on this page — a table</p><p>with a status rail (status + dashed connector), USER (filter when &gt; 3 approvers), NOTE, and in the full view COMMENT,</p><p>LAST NOTIFIED and an action column. Rows, header, cells, spacing and sideways scroll are the kit Table's; the only</p><p>difference is the NOTE cell: a TextArea editor, so a row grows with its note (the row height token stays the minimum).</p><p>Props:</p><p>approvers / defaultApprovers / onChange(approvers) — [{ id, name, role, avatar (Avatar props), status success|awaiting|empty|rejected|revisions,</p><p>note: { text, authorId } | null, comment, lastNotified, pushedAt (ms), replaced: { name, avatar } (previous reviewer), action: { label, icon, onClick } }]</p><p>currentUserId (adds &quot;(You)&quot;, decides note rights), ownerId,</p><p>view compact | full, details (full view: force the COMMENT / LAST NOTIFIED / action columns, default = when any row has that data), filterable (default: more than 3 approvers), onPush(approver) (owner's manual reminder on an awaiting row:</p><p>shows the &quot;Reminder sent&quot; toast, stamps Last notified, then &quot;Notified&quot; + live countdown tooltip for pushCooldownHours, default 24),</p><p>onNoteChange(approver, note|null, previous).</p><p>stages (several approval stages on one page): [{ id, label, approvers, locked, note, collapsed }] instead of approvers;</p><p>onStagesChange(stages). Built on the Table's groups: one group row per stage (caret, name, status + done/total at the end),</p><p>the column header under each open stage; locked = a lock, can't open, <code>note</code> says when it opens. Which stage is open, folded or</p><p>locked is the screen's call (stages don't have to run one after another). A fully approved stage starts folded.</p><p>Rules built in (Figma notes): approvers add a note to their own row; the owner adds a note to any approver's row; only a</p><p>note's author can edit or delete it; the filter applies live (state chips + name/role search, Clear all, &quot;No matches for these filters&quot;).</p><pre class="d-code"><code>function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages, onStagesChange, currentUserId, ownerId, view = 'compact', details, filterable, onPush, onNoteChange, pushCooldownHours = 24, className, ...rest })</code></pre></div></details>
   </section>
+
 
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
@@ -110,21 +137,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

@@ -7,12 +7,12 @@
 <title>What’s new – Catalyst Design System</title>
 <meta name="description" content="Catalyst Design System release notes, newest first.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
 
 </head>
 <body data-root="../" data-page="whats-new" data-section="resources">
@@ -27,9 +27,13 @@
     <div class="d-eyebrow">Resources</div>
     <h1>What’s new</h1>
     <p class="d-lead">What changed in Catalyst, newest first, written for the people who use it. The full technical change log is in the kit’s README on GitHub.</p>
-    <div class="d-meta"><span>Kit 2.0.12</span></div>
+    <div class="d-meta"><span>Kit 2.0.13</span></div>
   </header>
   <div class="d-notes">
+    <section class="d-section d-release" aria-labelledby="v-2013">
+      <div class="d-release__head"><h2 id="v-2013">2.0.13</h2><span class="d-softer">Dec 10, 2026 · Notifications and feedback</span></div>
+      <h3>Foundations</h3><ul class="d-list d-soft"><li>Light: lines are one step darker, and cards are white at 40% so they sit softer on the page.</li><li>Dark: lines are one step stronger, so card edges, gridlines and dividers are easier to see.</li><li>The selected item in a segmented control has a clear fill, like the current item in the nav bar.</li><li>A new medium panel width, 440, between the small and the large panel.</li></ul><h3>Components</h3><ul class="d-list d-soft"><li>The notification tray is docked under the nav bar at the medium width. It shows updates only. The bell’s dot means “new since you last opened it”, and opening a group marks it as read.</li><li>An inline notification always shows its status icon, so warning and error never differ by colour alone.</li><li>Snackbar is now ToastNotification. EmptyState is RegionState, LoadingMore is InlineLoading, and the status pieces are Indicator and Status. The old names keep working until 3.0.</li><li>A progress bar can show a long task: a title, the value, a helper line, an unknown length or an error. Progress bars and rings share one track, and can announce 25, 50, 75 and 100%.</li><li>A progress ring can show its value in the middle.</li><li>A badge is a category, not a status, and stops at a set width with the full text in a tooltip. There is one neutral badge; black now draws it.</li><li>Counters hug their number and show 1.2K or 1.2M from 1,000, with the exact number in a tooltip.</li><li>A new AvatarGroup shows up to four people and “+N” for the rest.</li><li>Tables can select rows, with a bar for the actions on the selected rows.</li><li>Line and area charts can draw a smooth curve.</li><li>Pie and donut legends show names only; a slice too small for its own label shows its % in the legend.</li><li>Tooltips open above the item by default, and below when there is no room.</li><li>New and still in beta, not reviewed: BoxPlotChart and TreemapChart. They may change.</li></ul><h3>Words</h3><ul class="d-list d-soft"><li>Cooper’s button says “Ask Cooper”.</li><li>The first stage is called Home (it was Command).</li></ul>
+    </section>
     <section class="d-section d-release" aria-labelledby="v-2012">
       <div class="d-release__head"><h2 id="v-2012">2.0.12</h2><span class="d-softer">Dec 9, 2026 · Launch prep</span></div>
       <h3>Foundations</h3><ul class="d-list d-soft"><li>One focus ring on every control: 2 px, drawn on the control’s edge with no gap.</li><li>The nav bar and the side nav share one background, and their rows have their own hover, pressed and current fills.</li><li>Every card has the same thin edge.</li><li>Every dialog dims the page behind it the same way: darker than before, with no blur.</li><li>The scrollbar is easier to see in Dark and Light.</li><li>The mark inside a filled status icon is black in Dark and white in Light, so it stands out on every status colour.</li><li>Stack, Inline and the scrollbar are now in Foundations › Layout and space, not in the component list.</li></ul><h3>Components</h3><ul class="d-list d-soft"><li>Name change: PageHeader now means the header of a broad page (it was PageTop). The thin header inside one entity is EntityHeader (it was PageHeader). The old names keep working until 3.0.</li><li>The map header is EntityHeader variant=&quot;map&quot; (was ExploreHeader), and CanvasHeader is CanvasColumns.</li><li>The bottom bar is ContextBar inside an entity and MapBar on the map. Pages without an entity have no bar: Cooper floats at the bottom.</li><li>A new Tree for the side nav and for trees in panels and pickers, with the caret as its own button.</li><li>Side nav, nav bar and breadcrumb items are real links, so Ctrl or ⌘-click opens them in a new tab.</li><li>Search looks the same everywhere, with the filter button inside the field and a dot while filters are on.</li><li>Tabs that don’t fit go into a More menu. Long breadcrumbs fold into a menu. Cut stage names show a tooltip.</li><li>Menus and lists jump to an item when you type its first letter.</li><li>Drawers have a small and a large size. Modals come in three sizes by task, with the buttons at the end of the footer.</li><li>Quick filter chips scroll sideways; chips you can only remove fold into “+N”.</li><li>A row of stat cards is now part of StatCard, and Overlay is part of Modal.</li><li>Panels and popovers are named for screen readers, and cards can be moved with the keyboard.</li></ul><h3>Notifications</h3><ul class="d-list d-soft"><li>Two kinds: the snackbar and the inline notification (it was Alert; the old name keeps working until 3.0).</li><li>A snackbar about your own action shows a title only, closes by itself, and can offer Undo.</li><li>A snackbar about someone else’s action shows their avatar; when it closes it goes into the notification tray.</li><li>Snackbars come in default, warning and error. Warning and error show their icon before the title.</li><li>Use an inline notification only when something on the page needs your attention: info, warning or error.</li><li>Every warning uses the triangle icon, and info has a filled icon like the other statuses.</li></ul><h3>Figma alignment</h3><ul class="d-list d-soft"><li>The kit now matches the Dec 9 Figma refresh for actions, icons, navigation, feedback, surfaces, cards, data display and charts.</li><li>New 12 and 16 icon art, with the Figma icon names. The old names keep working until 3.0.</li><li>Icon buttons explain why they’re disabled in a tooltip, and buttons say when they’re loading.</li><li>Tooltips have no blur, and charts like Sankey and the timeline chart gained the Figma details.</li></ul>
@@ -71,13 +75,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
 
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/frame.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/frame.js?v=202612102114"></script>
 </body>
 </html>

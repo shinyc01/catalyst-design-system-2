@@ -7,14 +7,14 @@
 <title>FilterPanel – Components – Catalyst Design System</title>
 <meta name="description" content="FilterPanel: The filter surface for a map or a special table that needs filters beyond its columns (rule 14.5, tables filter with their column filters).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="filter-panel" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#pattern-parts">7 · Data display</a></div>
     <h1>FilterPanel</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.FilterPanel</code></span><span>Figma: Filter (Composition 15494:12716</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--neutral">Pattern part</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.FilterPanel</code></span><span>Figma: Filter (Composition 15494:12716</span></div>
     <p class="d-lead">The filter surface for a map or a special table that needs filters beyond its columns (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>, tables filter with their column filters).</p>
     <div id="review-slot" data-component="FilterPanel"></div>
   </header>
@@ -47,18 +47,49 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>The filter surface for a map or a special table that needs filters beyond its columns (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>, tables filter with their column filters). Same list surface as <a href="data-table.html#column-filter">ColumnFilter</a> (Figma Filter 15494:12716).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Kinds: <code>column</code> (the column filter, same props as <a href="data-table.html#column-filter">ColumnFilter</a>, SO-U5) · <code>simple</code> (chips, instant, &quot;All&quot; first) · <code>categories</code> (labelled chip groups, instant: groups combine as AND, multi groups as OR, a single group returns to its <code>defaultValue</code> such as Sort by &quot;Newest&quot;, an active group has its own ✕, a group with <code>kind: 'sort'</code> is a sort, not a filter: it never adds to the count) · <code>fields</code> (instant, was deferred, SO-18: <code>children(values, set, errors)</code> draws the fields, a pick applies at once, a typed value on Enter or leaving the field, <code>validate</code> errors show and keep an invalid value from applying, Enter moves focus to the first, <a href="../kit/guide/rules.html#r-14-4">rule 14.4</a>, no Apply or Reset).</li><li>Common: header with the count (filter values only, sorts never count) and Clear all, a scrolling body under the fixed header with edge shadows (<code>maxHeight</code>), the count and <code>resultCount</code> said politely.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>FilterPanel</h3></div>
-      <div class="d-stage" data-sample data-gallery="patterns-table.jsx" data-index="5" data-name="FilterPanel" role="region" aria-label="FilterPanel examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of FilterPanel the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="patterns-table.jsx" data-index="5" data-name="FilterPanel" role="region" aria-label="FilterPanel variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft cp-na">One size: FilterPanel has no <code>size</code> prop.</p>
   </section>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
 
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="patterns-table.jsx" data-index="5" data-name="FilterPanel" role="region" aria-label="FilterPanel states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for FilterPanel yet. The parts inside it keep their own states.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a working part of a pattern. See the pattern for how it is built.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
+  <section class="d-section" aria-labelledby="how-to-choose">
+    <h2 id="how-to-choose">How to choose</h2>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for FilterPanel yet. The Overview says when to use it.</p>
+  </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
 <div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-5">14.5</a> Filters apply at once, everywhere</li></ul></div></div>
@@ -98,6 +129,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.FilterPanel</code></summary><div class="d-kitnotes"><p>───────────────────────────── Filter panel ─────────────────────────────</p><p>Figma: Filter (Composition 15494:12716, anatomy 15494:12764, Usage 15494:12784): the filter surface for a</p><p>map or a special table that needs filters beyond its columns (<a href="../kit/guide/rules.html#r-14-5">rule 14.5</a>: tables filter with their column filters). Same list surface as ColumnFilter.</p><p>kind &quot;simple&quot; (instant): options [{ value, label }], value [] / defaultValue / onChange(values), multiple (default true); &quot;All&quot; first, as ColumnFilter.</p><p>kind &quot;categories&quot; (instant): groups [{ id, label, options, multiple (default true: OR inside the group), defaultValue (single groups,</p><p>e.g. Sort by &quot;Newest&quot;: the value the group returns to) }], value { [id]: values[] } / defaultValue / onChange(value). Groups combine as AND;</p><p>an active group (not at its default) gets its own ✕ (&quot;Clear {label}&quot;). The count adds the values picked in multi groups and 1 per changed single group; sort groups never count.</p><p>kind &quot;fields&quot; (instant, was deferred): value (the applied filters, an object) / defaultValue / onChange(applied);</p><p>children(values, set(id, value), errors) draws the fields. A pick (select, date, chip) applies at once; a typed value applies on Enter or</p><p>when you leave the field, not on every key. validate(values) → { [id]: message }: an invalid value shows its error and is not applied</p><p>(Enter also moves focus to the first error, <a href="../kit/guide/rules.html#r-14-4">rule 14.4</a>). No Apply and no Reset (onReset is no longer called); Clear all is the only reset.</p><p>The count is the number of applied fields that hold a value.</p><p>kind &quot;column&quot; (SO-U5): the column filter (chips, custom period, search, From / To range): every ColumnFilter prop; IFS.ColumnFilter is this kind.</p><p>A group with kind &quot;sort&quot; (e.g. Sort by) orders the results and never counts as a filter: the count adds filter values only.</p><p>Common: title (&quot;Filter&quot;), resultCount (said with the filter count), onClearAll, maxHeight (default 400), width (default 280), inline.</p><pre class="d-code"><code>function FilterPanel(props) { return props.kind === 'column' ? &lt;ColumnFilter {...props} /&gt; : &lt;FilterPanelBase {...props} /&gt;; }</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="FilterPanel"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -113,21 +145,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

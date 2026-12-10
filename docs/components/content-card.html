@@ -7,14 +7,14 @@
 <title>ContentCard – Components – Catalyst Design System</title>
 <meta name="description" content="ContentCard: Every content card (content, selectable, settings, link, media, rule 14.8); vary it with props.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612092352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612092352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612092352">
+<link rel="stylesheet" href="../assets/light.css?v=202612102114">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612092352">
-<link rel="stylesheet" href="../assets/components.css?v=202612092352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612092352">
+<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
 </head>
 <body data-root="../" data-page="content-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -47,18 +47,50 @@
 <div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A form on a page (sign-in too); not Modal (blocking task).</li><li>Any content card; not legacy card sets.</li><li>Every content card (content, selectable, settings, link, media, <a href="../kit/guide/rules.html#r-14-8">rule 14.8</a>); vary it with props. A form is a title and fields on a ContentCard, sign-in too (FormCard retired, 2-F): <code>title</code>, the fields in <code>bottom</code>, the actions after them (Cancel tertiary, the primary last, <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>). A slot's children can shrink (<code>min-width:0</code>), so a form column never grows past the card. M in primary areas, dashboards and full-width lists; S nested in drawers, side panels, popovers and dense lists. Short info beside the title (&quot;9d left&quot;, a count, a date) goes in <code>meta</code>, not the description (<a href="../kit/guide/rules.html#r-14-17">rule 14.17</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>One key metric: use <a href="stat-card.html">StatCard</a> (<code>cards</code> for a row of them).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Clickable (5-C): with <code>onClick</code> or <code>href</code> and buttons (or slots, a control, the icon button), the card uses the stretched-target pattern, as NodeCard, FileCard and NotificationCard: the title is one real link (<code>href</code>) or button (<code>onClick</code>) stretched over the card, and the other buttons sit beside it as their own tab stops; never a button inside a button. No visual change. One main action per card; the title says where it goes; 1–2 extra buttons at most; no second link to the same place.</li><li>Title (<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>): a string title stays on one line with &quot;…&quot;; when it is cut, the kit <a href="tooltip.html">Tooltip</a> shows the full title on hover and on keyboard focus (the open button, the card, or, on a card that does nothing, the cut title itself, which then takes focus). A node title keeps its own layout.</li><li>Control: a <a href="checkbox.html">Checkbox</a>, <a href="radio.html">Radio</a> or <a href="switch.html">Switch</a> in <code>control</code> with no label of its own is named by the card title (<code>aria-labelledby</code>); give it children or <code>aria-label</code> only when its name is not the title.</li><li>Drag: <code>draggable</code> makes the card a real drag source (HTML drag, <code>onDragStart</code> / <code>onDragEnd</code>) with the drag look while it is dragged, and a keyboard move as the chart card's (<a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>): the card is a tab stop, Space picks it up, the arrow keys move it one grid step (<code>onMove({ col, row })</code>), Space drops it, Esc cancels (<code>onMoveEnd({ col, row, cancelled })</code>), every step announced. Where it lands is the screen's job (Figma draws the Drag state only). A draggable card with <code>onClick</code> always uses the stretched target.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
-    <h2 id="variants">Variants and states</h2>
-<p class="d-soft">Every variant, size and state the kit has, drawn live by the kit. The code for each is in the Code tab.</p>
-    <div class="d-example" id="ex-0">
-      <div class="d-example__head"><h3>ContentCard</h3></div>
-      <div class="d-stage" data-sample data-gallery="data.jsx" data-index="7" data-name="ContentCard" role="region" aria-label="ContentCard examples, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    <h2 id="variants">Variants</h2>
+    <p class="d-soft">The kinds of ContentCard the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <div class="d-example" data-rows-of="variants">
+      
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="data.jsx" data-index="7" data-name="ContentCard" role="region" aria-label="ContentCard variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
+    <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
-  <section class="d-section" aria-labelledby="content">
-    <h2 id="content">Formatting</h2>
-<p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  <section class="d-section" aria-labelledby="sizes">
+    <h2 id="sizes">Sizes</h2>
+    <p class="d-soft"><code>size="m"</code> M (default) · <code>size="s"</code> S.</p>
+    <div class="d-example" data-rows-of="sizes">
+      
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="data.jsx" data-index="7" data-name="ContentCard" role="region" aria-label="ContentCard sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for ContentCard yet; the sizes are listed above.</p>
   </section>
-
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">States</h2>
+    <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <div class="d-example" data-rows-of="states">
+      
+      <div class="d-stage" data-sample data-rows="states" data-gallery="data.jsx" data-index="7" data-name="ContentCard" role="region" aria-label="ContentCard states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for ContentCard yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+  </section>
+  <section class="d-section" aria-labelledby="anatomy">
+    <h2 id="anatomy">Anatomy</h2>
+    <p class="d-soft cp-na">Not needed: a simple component with one main part. Anatomy is drawn for components with several named parts.</p>
+  </section>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
+  </section>
+  <section class="d-section" aria-labelledby="placement">
+    <h2 id="placement">Placement and alignment</h2>
+    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
+    <h3 id="formatting">Formatting</h3>
+    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+  </section>
+  <section class="d-section" aria-labelledby="in-context">
+    <h2 id="in-context">In context</h2>
+    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
+  </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">ContentCard has close neighbours. Find the line that fits.</p>
@@ -120,6 +152,7 @@
     <details class="d-code-more"><summary>Full kit notes for <code>IFS.ContentCard</code></summary><div class="d-kitnotes"><p>Figma: content-card-organism (3643:32067)</p><p>Props: size m|s, title, description (show-description), avatar = Avatar props (show-avatar, L 40),</p><p>control = node (show-checkbox / show-radio-button / show-switch → pass IFS.Checkbox etc.), iconRight = icon name (Figma arrow-right),</p><p>iconLeft = icon name before the title (show-icon-left, Figma default arrow-caret-right-filled),</p><p>meta = short read-only info at the end of the title row (a count, a date, time left, a value, Body/M secondary, truncates first, <a href="../kit/guide/rules.html#r-14-17">rule 14.17</a>),</p><p>iconButton = { icon, label, onClick } (show-icon-button), top / bottom = slot nodes (with no title/description/avatar/control/icons</p><p>the title block is skipped, so a slots-only card holds just its slots),</p><p>tertiaryAction / primaryAction = Button props incl. children (show-buttons, show-tertiary-button, show-primary-button),</p><p>selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button,</p><p>href → the card opens that page. 5-C: with onClick / href and buttons, slots or a control (or any href), the card uses the</p><p>stretched-target pattern (as NodeCard, FileCard, NotificationCard): one real button / link on the title stretched over the card, the other</p><p>buttons beside it as their own tab stops; no button inside a button. No visual change.</p><p>Title (<a href="../kit/guide/rules.html#r-2-12">rule 2.12</a>): a string title stays on one line with &quot;…&quot;; when it is cut, the kit Tooltip shows the full title on hover and on</p><p>keyboard focus (the card's open button, the card, or the cut title itself, which then becomes focusable). A node title keeps its own layout.</p><p>Control: a checkbox, radio or switch passed as <code>control</code> with no label of its own is named by the card title (aria-labelledby).</p><p>Move: draggable makes the card a real drag source (HTML5 drag, onDragStart / onDragEnd), with the drag look while it is dragged, and</p><p>a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it</p><p>(onMoveEnd({ col, row })), Esc cancels (onMoveEnd({..., cancelled: true })); every step is announced (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>; the chart card's move,</p><p><a href="../kit/guide/rules.html#r-10-2">rule 10.2</a>). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.</p><pre class="d-code"><code>function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest })</code></pre></div></details>
   </section>
 
+
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens it uses</h2>
     <div class="d-token-chips" data-tokens-for="ContentCard"><span class="d-softer">Read from the kit’s styles when the demo loads.</span></div>
@@ -140,16 +173,16 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612092352"></script>
-<script src="../data/components.js?v=202612092352"></script>
+<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/components.js?v=202612102114"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612092352"></script>
-<script src="../assets/shell.js?v=202612092352"></script>
-<script src="../assets/gallery.js?v=202612092352"></script>
-<script src="../assets/curated.js?v=202612092352"></script>
-<script src="../assets/components.js?v=202612092352"></script>
-<script src="../assets/component-page.js?v=202612092352"></script>
+<script src="../assets/decided-icons.js?v=202612102114"></script>
+<script src="../assets/shell.js?v=202612102114"></script>
+<script src="../assets/gallery.js?v=202612102114"></script>
+<script src="../assets/curated.js?v=202612102114"></script>
+<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/component-page.js?v=202612102114"></script>
 </body>
 </html>

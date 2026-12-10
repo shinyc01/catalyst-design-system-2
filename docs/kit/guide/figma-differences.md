@@ -19,7 +19,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Avatar rim | `--color-background-sheen` → `--color-background-transparent` |
 | Avatar loading | `--color-background-neutral-strong` → `--color-background-neutral-stronger` |
 | File tile art (`activity.css`) | `--color-background-accent-purple-glow` → transparent, over `--color-background-neutral` |
-| Command list primary card stroke (`HomeRowCard`) | `--color-border-on-solid` → `--color-cooper-border` |
+| Home list primary card stroke (`HomeRowCard`) | `--color-border-on-solid` → `--color-cooper-border` |
 | Empty and status state media (`states.css`) | `--color-background-accent-grey-strong` → `--color-background-transparent`; success / warning: transparent → `--color-background-accent-dark-green-strong` / `-dark-amber-strong` |
 | Circular menu sector (`extras.css`) | `--color-background-accent-purple-strong` → `--color-background-accent-purple` |
 | Cooper progress text shimmer | `--color-text-softer` → `--color-text` → `--color-text-softer` |
@@ -38,8 +38,8 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Shape `border/width/emphasis` description (SP1, rule 4.1) | "drag outline and comment-pin focus" | the drag outline, the Cooper ring and the selected ring | rewrite the description |
 | Shape avatar rim (SP4) | 1.5 (`border-width/150`) | 1 | snap the avatar rim to 1; mark `border-width/150` and `radius/150` deprecated until 3.0 |
 | Shape lifted chart card (SP3, rule 4.2) | level 3 shadow, no blur | level 3 shadow, white 5 fill + glass blur 80, top layer | add the blur to the card's drag state |
-| Shape level 2 fill (SP6, rule 4.2) | menus and select lists on `surface/elevation-2` (grey 600); popover on `elevation-1`; `surface/elevation-1` is black 60; the compare list on `surface/secondary` (white 5), the table search modal on black 5 | every level 2 surface on `surface/elevation-1` (black 85, Q1 Dec 1; was 80 from H1 Nov 30) + blur 80, the snackbar and drawer too, and the compare list and table search modal (A11Y H3, Dec 1) | set `surface/elevation-1` to `black/alpha-85` (Q1, decided Dec 1); rebind menus, select lists, date picker, snackbar, drawer, compare list and search modal fills to `surface/elevation-1` |
-| Level 2 edge (Q2, decided Dec 1; rule 4.2) | level 2 surfaces draw a white 10 (see-through) stroke or none | role `--color-border-floating` (`core/200`, #333333): a solid 1 px edge outside every level 2 glass surface, inside `--elevation-floating`, also on the Cooper chat, the agent window, history search and over panels (owner, Dec 1) | add the variable `color/border/floating` (→ `core/200`) and set it as the 1 px outside stroke of menus, popovers, select lists, date picker, snackbar, floating drawer and bar, compare list, search modal, Cooper chat, agent window, Cooper history search and over panels |
+| Shape level 2 fill (SP6, rule 4.2) | menus and select lists on `surface/elevation-2` (grey 600); popover on `elevation-1`; `surface/elevation-1` is black 60; the compare list on `surface/secondary` (white 5), the table search modal on black 5 | every level 2 surface on `surface/elevation-1` (black 85, Q1 Dec 1; was 80 from H1 Nov 30) + blur 80, the toast notification and drawer too, and the compare list and table search modal (A11Y H3, Dec 1) | set `surface/elevation-1` to `black/alpha-85` (Q1, decided Dec 1); rebind menus, select lists, date picker, snackbar, drawer, compare list and search modal fills to `surface/elevation-1` |
+| Level 2 edge (Q2, decided Dec 1; rule 4.2) | level 2 surfaces draw a white 10 (see-through) stroke or none | role `--color-border-floating` (`core/300`; was `core/200` until owner Dec 10, DD-U3): a solid 1 px edge outside every level 2 glass surface, inside `--elevation-floating`, also on the Cooper chat, the agent window, history search and over panels (owner, Dec 1) | add the variable `color/border/floating` (→ `core/300`) and set it as the 1 px outside stroke of menus, popovers, select lists, date picker, snackbar, floating drawer and bar, compare list, search modal, Cooper chat, agent window, Cooper history search and over panels |
 | Text links (Q3, decided Dec 1; rules 1.1, 8.14) | links drawn in blue | `--color-text-link` is `currentColor` (the colour of the text around it), underline always on | draw text links in the surrounding text colour with an underline; keep blue for info only |
 | Canvas view tools (Q4, decided Dec 1; `ValueMapButton`) | value-map-button has a Selected variant (the last action shows pressed) | plain buttons in a box, no selected or pressed state | stop using the Selected variant (retire it at 3.0); the map's selection tools keep their on state |
 | Cooper highlight names (Q8, decided Dec 1) | `cooper/highlight/purple-strong` is 24%, `purple-base` 60% (backwards) | names swapped, values kept: `--color-cooper-highlight-purple-strong` 60%, `--color-cooper-highlight-purple` 24%; the old `--element-cooper-highlight-*` aliases keep their original colour | swap the two variable names (bound layers keep their look) |
@@ -53,7 +53,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Page background and state fills (Dec 3; rule 4.2, 7.1) | page `surface/primary` black; hover white 15, selected 10, card hover 15, card pressed 10 | page #0f0f0f (core 60); hover white 8 (`--color-state-hover`, `--color-surface-raised-hover`), selected and card pressed white 5, rest-10 parts hover 20 (`--color-state-strong-hover`); ring and focus gaps #0f0f0f; reduced-transparency twins #1a1a1a (core 100) and #333333 (core 200) | Figma: set the page and every frame background to core 60 #0f0f0f, point hover at white 8 and selected at white 5 (existing variables) |
 | Purple text (Dec 3; `--color-text-accent-purple`, rule 9.14) | `text/accent-purple` #8366f7 | purple 400 #9c85f9: 4.66 or more on every surface, including a hovered card in a card (never on hover or 10 / 15 fills, rule 9.12) | Figma: point the text role at purple 400 |
 | Field line solid (Dec 3; rule 1.4, 9.14; every field family) | bottom line white 30, hover 40, active 55, disabled 5 | solid #737373 (core 450), hover #8c8c8c (core 550), active #999999 (core 600), disabled #262626 (core 150) | Figma: point `border/input-strong`, `-strong-hover`, `-focus` and `-disabled` at the solid greys |
-| Outlines solid (Dec 3; rule 1.4) | border roles in white alpha (soft 10, base 20, strong 40, control 60 / 85, selected 50 / 60 / 75, input 10 / 40, softer 5, soft hover 8, control pressed 15) and data-viz baseline 30 / target 90 | solid existing steps: 3:1 lines keep their page look (strong and input hover core 450, selected soft 550, control and selected pressed 600, selected hover 750, control hover and target 850); decorative edges keep their look on a card (soft core 200, base 300, softer 200 (Dec 4: the same as soft; 150 was too faint), control pressed 200); the input edge and the data-viz baseline take the base step, core 300 #4d4d4d, so the edge shows on the field's own fill (5c69492); soft hover takes the soft step, core 200 #333333; the secondary button edge reads `--color-border` (base) | Figma: point each border variable at its grey step |
+| Outlines solid (Dec 3; rule 1.4) | border roles in white alpha (soft 10, base 20, strong 40, control 60 / 85, selected 50 / 60 / 75, input 10 / 40, softer 5, soft hover 8, control pressed 15) and data-viz baseline 30 / target 90 | solid existing steps: 3:1 lines keep their page look (strong and input hover core 450, selected soft 550, control and selected pressed 600, selected hover 750, control hover and target 850); decorative edges keep their look on a card (Dec 3: soft core 200, base 300), then one step lighter in Dark (owner Dec 10, DD-U3 option C: soft core 300, base core 400, floating edge core 300, soft hover core 400 = base); softer core 200 (Dec 4; 150 was too faint; now one step below soft), control pressed 200; the input edge and the data-viz baseline take core 300 #4d4d4d, so the edge shows on the field's own fill (5c69492); the secondary button edge reads `--color-border` (base) | Figma: point each border variable at its grey step |
 | Disabled text and icons (Dec 4) | core 300 #4d4d4d | core 400 #666666 (owner Dec 4: too faint) |
 | Fields while a form saves (Dec 3; every field, `Select`; FormCard retired Dec 8) | fields dimmed while submitting | the fields lock read-only (since Dec 7 the read-only quiet box, row below) and are never dimmed; the primary button's loader is the saving signal; `Select` has `readOnly` | draw the submitting state with normal fields and the loading button |
 | Chip remove ✕ hover (Dec 3, rule 1.4; `Chip`) | the ✕ at 70% opacity on hover | solid `--color-icon-soft` (#cccccc) on hover | point the hover ✕ at `icon/soft` |
@@ -65,7 +65,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 | Focus ring offset (IP4, rule 7.3) | likely written out per component (not checked in Figma) | `--focus-ring-offset` / `-offset-s`, the ring outside a 4 or 2 px ring | add the effect styles |
 | Line chart hover points (A34, rule 10.6) | likely points on the first series only (not checked in Figma) | no points by default; every line shows its point at the hovered position | update the line chart frames |
 | Narrow chart card fallbacks (DV-N2, rules 10.5, 10.6, 10.13) | likely not drawn (not checked in Figma) | legend below, tooltip above the mark (it may rise past the card), "Actual" dropped in a card about 240 wide | add a narrow card frame |
-| Snackbar timing (#26, rule 14.12) | likely 6 s in the notes (not checked in Figma) | 5 s by default without an action (5–7 s); Esc closes the newest | update the snackbar notes |
+| Toast notification timing (#26, rule 14.12) | likely 6 s in the notes (not checked in Figma) | 5 s by default without an action (5–7 s); Esc closes the newest | update the snackbar notes |
 | Reduced-transparency twin of the modal and lifted chart card (A11Y H2, Nov 30; rule 4.2) | no reduced-transparency mode | code-only role `--color-surface-secondary-solid` (#0d0d0d, white 5 on black) | none (Figma has no such mode); keep it code-only |
 | Widget builder size bars (TK-9, Nov 30; renamed Dec 1, TD-4) | likely a raw grey (not checked in Figma) | code-only role `--color-background-size-option-selected` (#999; the old `-on` name is an alias until 3.0) | bind the bars to the role if it is added as a variable, or keep it code-only |
 | Live cursors (`LiveCursors`, Collaboration pattern; closed Nov 30, rules section 15) | no component | a decided code-only component: cursors show on framework canvases | add a cursor-layer component, or note it as code-only |
@@ -85,7 +85,7 @@ Every gradient in the kit reads colour roles. Figma's gradient paint styles read
 
 | Where | Figma | Kit | Figma pass |
 |---|---|---|---|
-| Tertiary edge in Light (1-B1 B3; `button.css`) | Light tertiary without an edge | `--color-border-button-tertiary` (`-hover`, `-pressed`): Light core 850, hover core 750, pressed core 900; Dark unchanged (core 300 / 450 / 200) | add the edge to the Light tertiary button and icon button; bind the new roles |
+| Tertiary edge in Light (1-B1 B3; `button.css`) | Light tertiary without an edge | `--color-border-button-tertiary` (`-hover`, `-pressed`): Light core 850, hover core 750, pressed core 900; Dark core 400 / 450 / 300 (they read `--color-border`, `-strong`, `-soft`; one step lighter since owner Dec 10, DD-U3) | add the edge to the Light tertiary button and icon button; bind the new roles |
 | Ghost and Tertiary hover and press, the control set (1-B3 D; rule 7.1) | hover white 8 / pressed 5 (Light muted purple 10 / 15) | `--color-state-control-hover` / `-pressed`: Dark white 15 / 10, Light muted purple 500 at 15 / 20 (rows and menus keep the rule 7.1 tokens) | add the two roles; point Ghost and Tertiary button / icon-button hover and pressed at them |
 | Soft pressed label (1-B4 D) | soft label on the Secondary pressed (Nov 30) | Secondary, Tertiary and Ghost labels `--color-text-soft` while pressed; Light Secondary core 200 (`--color-text-button-secondary-pressed`) | add the soft label to Tertiary and Ghost pressed; Light Secondary pressed label core 200 |
 | Secondary looks (1-B5 F + 1-B7 I, 1-B6 B; owner Dec 4 pressed) | Dark rest white 10 with the base edge, hover 20; Light no edge, pressed muted purple 15 | `--color-background-button-secondary*`, `--color-border-button*`: Dark rest white 20 + core 600 edge, hover white 30 + core 750, pressed white 5; Light muted purple 10 / 20 / 40 with a muted purple 200 / 300 edge | update the Secondary variants and bind the roles |
@@ -154,6 +154,62 @@ The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec
 | Modal sizes (5-B and SF-9, owner Dec 9; `Modal`) | 440 and 600 (15563:14163) | `size` s 400, m 600, l 880 | add the three sizes |
 | Modal footer (5-A and SF-9, owner Dec 9; `Modal`) | the drawing stretches two 194 buttons across the footer (4169:208948); its Usage text says end-aligned | Secondary + Primary L, end-aligned, hugging their labels, as the Usage text | redraw the footer hugging at the end |
 | Notification card Read / Unread (CD-U2; `NotificationCard`) | the Usage line says unread has "higher contrast"; the variants draw the same text colours | the same text colours in both; the unread dot and a hidden "Unread" carry the difference (not colour alone, WCAG 1.4.1) | reword the Usage line: the dot marks unread |
+
+## Group 6 decisions built in 2.0.12 (owner Dec 10)
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Region state and spinner disc (G6-3 B; `RegionState`, `Spinner`) | the "avatarBase" disc: a grey radial darkest in the centre (grey 1000), the same in both modes | a soft neutral radial, `--color-background-neutral` to transparent, both themes (success and warning tones unchanged) | redraw the disc's radial on `background/neutral` |
+| Component names (G6-4 to G6-7) | empty-state-organism, empty-state-spinner-molecule, empty-state-loading-more-molecule, status-indicator-atom, status-risk-molecule, status-readiness-molecule, status | `RegionState` (the spinner molecule is its `cause="loading"`), `InlineLoading`, `Indicator` with no text, one `Status` (`kind` risk / readiness / approval, `layout` chip / row / mark); `Skeleton` also wraps content | rename the sets to match; the spinner molecule becomes a RegionState variant |
+| Skeleton fill in Light (G6-5 B; `--color-background-skeleton`) | Light `@white/alpha-10` | `--color-background-neutral-soft` in both themes | point the Light skeleton variable at `background/neutral-soft` |
+| Approval "not acted yet" (G6-7; `Status kind="approval" type="empty"`) | a dashed ring (the same ring means "in progress" in the readiness molecule) | `status-neutral-filled` (rule 1.1 neutral: no state yet); the dashed ring means "in progress" only | swap the empty variant's ring for the neutral status icon |
+| Approval timeline rejected (G6-7; `ApprovalChain` marker) | `status-close-filled` (the old "Frame" icon) | `status-error-filled`, as the approval mark and rule 1.1 (failed, blocked, rejected) | swap the icon in the rejected marker |
+| Readiness loading (G6-7; `Status kind="readiness" type="loading"`) | the dashed ring beside the skeleton label | a skeleton circle | draw the loading icon as a skeleton circle |
+
+## Figma flags answered Dec 10 (owner, built in 2.0.12)
+
+Flags from `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Tooltip text (FB-1; `Tooltip`) | Label/M/medium | Body/M/regular: tooltips are sentences | set the tooltip text to Body/M/regular |
+| Tooltip side (FB-U1; `Tooltip`) | the Usage text says below; the default variant is above | above by default in both modes, below when there is no room; a screen may pick another side | change the Usage text to "above, below when there is no room" |
+| Overflow icon (DD-U6; `Menu more`, every ⋯) | vertical ⋮ | horizontal ⋯ (`system-dots-horizont`) | swap ⋮ for ⋯ |
+| Avatar group (DD-U1 + DD-A2; `AvatarGroup`) | the Usage text describes a group; the drawing is one avatar | at most 4 overlapping avatars with a surface ring, then "+N" ("and N more") opening the rest in the compact popover | draw the group with "+N" |
+| Add node edge (AC-U5; `AddNodeButton`) | asks for 3:1 | the dashed edge at rest is `--color-border-input-strong` (3:1), hover `--color-border-input-strong-hover` | bind the dashed strokes to border/input-strong (and -hover) |
+
+## Smaller Figma flags answered Dec 10 (owner, built in 2.0.13)
+
+The "Others" flags in `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Disabled with no reason (AC-U6; `Button`, `LinkButton`, `IconButton`, `AddNodeButton`) | "always say why in a tooltip" | `disabledReason` shows why; with no reason the kit warns once per page in the console; the plain uses rule 9.10 allows stay (`disabledReason={false}`) | none |
+| Prompt label (AC-A1, 10-C A; `PromptButton`) | white label on Hover and on Pressed | white on hover; `--color-text-soft` while pressed, the buttons' press cue (1-B4), for consistency. Pressed differs from Figma | set the Pressed label to text/soft |
+| Filter tab with 0 items (NV-U3; `Tabs`, `SegmentedControl` counts) | a disabled "0" tab | enabled and clickable, shows "0" (rule 14.6) | drop the disabled "0" tab from the filter examples |
+| Table row selection (DD-A5; `DataTable selectable`) | none | an optional variant: a checkbox column, the selected fill, a batch bar ("{n} selected", batch actions, Cancel) in the toolbar's place | draw it from the kit when the table page is next updated |
+| Sort disabled (DD-U5; `Table` sort) | a Disabled variant of table-sort-atom | none: a column that can't sort has no sort control | drop the Disabled variant (clean-up list below) |
+| Line chart headline (DV-U2; `LineChart`) | a KPI headline above the plot | not a chart part: the screen says it in the chart subtitle or a `StatCard` | move the headline out of the chart example |
+| Line shape (DV-U3; `LineChart`, `AreaChart`) | smooth lines | straight by default (period data never invents values); `curve="smooth"` (monotone, never overshoots) for continuous trends | redraw the examples straight; a smooth variant may stay for trends |
+| Donut layout (DV-U4; `DonutChart`) | labels on the ring for 2–3 slices | one layout for every donut: the list beside it (rule 10.5) | drop the ring-label layout |
+| Donut hover (DV-U5; `DonutChart`) | the hovered slice pops out (hidden ring) | the others darken, the slice stays in place (rule 10.6) | drop the pop-out ring |
+| Progress values (DV-U7; `ProgressBar`) | fixed steps 0 / 10 / 20 / 40 / 50 / 60 / 80 / 100 | any real value 0–100 | keep the steps as examples only; note that any value works |
+| Dark lines (DD-U3, option C; `--color-border-soft`, `--color-border`, `--color-border-floating`) | soft `core/200`, base `core/300`, floating edge `core/200` | one step lighter: soft and floating `core/300`, base `core/400`, soft hover `core/400` (Light got the same move the same day) | point the Dark border variables at the new steps |
+| Neutral badge (Badge-2; `Badge`) | White and Black variants; Black with a hidden stroke | one neutral badge, the white look with no edge; Dark fill `--color-background-neutral` (white 15), Light unchanged; `color="black"` is an alias of white until 3.0 | drop the Black variant; set the Dark White fill to background/neutral |
+| Cooper entry label (W-1; `FtaButton`) | tooltip "{label}" = "Cooper" | "Ask Cooper" with the shortcut (Ctrl+. / ⌘.); the assistant itself stays "Cooper" | rename the button label and tooltip |
+| Pie and donut legend (DV-U4b; `PieChart`, `DonutChart`) | the list beside the chart with each slice's value | names only (the % sits on the slice); a slice too small for its label shows its % in its row; an amount (not a share) shows in every row | drop the values from the legend rows of share donuts |
+| Table tabs during a search (NV-U3b; `DataTable`) | tabs at 0 disabled when a search finds nothing; 0 tabs hidden | every tab visible and clickable with its count, 0 included; a 0 tab opens the "No results" state | show 0 tabs enabled in the search examples |
+
+## Figma clean-up list (archive at the Figma clean-up)
+
+Hidden or leftover layers and variants the kit doesn't build. They are not parts of the component; archive them at the Figma clean-up (BUILD-2.0.12 A13, owner Dec 9).
+
+| Component (Figma) | Leftover | Decision |
+|---|---|---|
+| Node card, User type (`NodeCard`) | hidden second badge, error icon and capex-card layers | CD-U1, owner Dec 10: leftovers, not built |
+| Source card (`SourceCard`) | hidden "Label" layer | CD-U4, owner Dec 10: never shown and not a variant, not built |
+| table-sort-atom (`Table`) | the Disabled variant | DD-U5, owner Dec 10: not built |
+| collaborator (`Collaborator`) | the Pressed variant | CD-U3, owner Dec 10: the row is not clickable, no Pressed state; not built |
 
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 
