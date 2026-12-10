@@ -748,7 +748,7 @@ function sankeyLayout(columns, nodes, links, W, H) {
 // tasks = [{ title, label ("Q1 2027"), start, end }], expanded / defaultExpanded / onExpandedChange,
 // onAdd, onMore (hover actions), slots (number of axis slots, set by the chart), state hover (gallery).
 // Figma refresh Dec 9: DV-17 a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus (the other bars
-// darken, rule 10.6); DV-19 each phase and task row says its dates in hidden text ("Q1 2027 to Q2 2027"). The labels come from the chart's
+// dim, rule 10.6); DV-19 each phase and task row says its dates in hidden text ("Q1 2027 to Q2 2027"). The labels come from the chart's
 // axis (slotLabels, set by TimelineChart) or startLabel / endLabel on the phase or task. DV-18 rows take the hover fill.
 // old group names → the same step-3 targets charts use (audit run 2 T2-14), so one old name draws one colour everywhere
 const PHASE_LEGACY = { 'muted-purple': 'sequential-violet-4', 'steel-blue': 'sequential-indigo-3', 'deep-green': 'sequential-green-5', alert: 'sequential-red-6', cyan: 'sequential-teal-7',

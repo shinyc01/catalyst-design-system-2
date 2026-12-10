@@ -64,6 +64,10 @@
 --color-text-link:currentColor; /* Q3 (owner, Dec 1): a text link takes the colour of the text around it (grey in grey help text, white in body text); the underline, always on, is what marks it (rule 8.14). Was --color-text-info (C1, Nov 23). Reserved: no kit component draws a text link yet */
 --color-text-success:var(--palette-success-500);
 --color-text-danger:var(--palette-danger-350); /* G2 (Nov 25): red 350 #ff6b51 (was red 400; C4 Nov 23 was #ee3c3b); passes 4.5:1 on menus and on map glass (rule 9.14) */
+/* 7-B1 B (owner Dec 10): red and info Badge text, one step stronger than the shared text role, so the label keeps 4.5:1 where its see-through
+   tint stacks on a hovered or pressed table row. Badge only: --color-text-danger and --color-text-info stay as they are everywhere else */
+--color-text-badge-danger:var(--palette-danger-300); /* one step lighter than --color-text-danger (danger 350) */
+--color-text-badge-info:var(--palette-info-300); /* = --color-text-info: Dark info already passes on every row state */
 --color-text-warning:var(--palette-warning-500);
 --color-text-on-solid:var(--palette-core-1000);
 --color-text-on-solid-soft:var(--palette-core-850); /* Dec 3: solid (was white 85%; rule 1.4). 4.24 on the green solid node card (white 85 was 4.80): decision F2, Dec 3 audit */
@@ -315,9 +319,13 @@
 --color-data-viz-reference:var(--palette-core-1000);--color-data-viz-target:var(--palette-core-850); /* Dec 3: solid (was white 90) */--color-data-viz-band:var(--palette-white-alpha-16);
 --color-data-viz-baseline:var(--palette-core-300); /* Dec 3 (owner): solid, the base edge step #4d4d4d (was white 30) */
 --color-data-viz-actual-zone:var(--palette-white-alpha-5); /* 2.0.8, rule 10.13 (Nov 27): the faint zone behind the past periods, labelled "Actual", ending at the Today line */
-/* D5: on hover the other marks dim, darkened toward the card and never made transparent, so gridlines never show through (Nov 24).
-   Mirrored in patterns-documents.css (MapPinDot dimmed: color-mix 45% toward black, brightness only); change both together (T4-15). */
+/* D5: on hover the other marks dim, solid and never made transparent, so gridlines never show through (Nov 24). Dark darkens them
+   (the filter); Light mixes them with the card (theme-light.css, owner Dec 10, F2 C). The filter dims SVG marks, legend swatches, Sankey
+   nodes, timeline bars and map pins; DataVizBar and MapPinDot mix their own fill instead (color-mix of the amount and the mix colour below,
+   brightness only, so their text stays readable). Change the three together (T4-15). */
 --color-data-viz-dim-filter:brightness(0.45) saturate(0.7);
+--color-data-viz-dim-amount:45%; /* the share of its own colour a dimmed DataVizBar or MapPinDot fill keeps (= the brightness above) */
+--color-data-viz-dim-mix:var(--palette-core-0); /* what the rest of it is: black (as --color-background-accent-black-strong) */
 /* Item 7 (Nov 25): the smallest a grouped bar and the gap between groups may get before the plot scrolls sideways (chart geometry, px, rule 11.3) */
 --size-data-viz-bar-min:4px;--size-data-viz-group-gap-min:8px;
 /* Purpose roles added Nov 23 night (C3 P1: no raw colours in components). Same Dark values as the raw ones they replace. */
@@ -327,7 +335,7 @@
 --color-background-accent-purple-glow:var(--palette-indigo-400-alpha-25); /* file preview tile art */
 --color-icon-handle:var(--color-icon-soft); /* drag handle on chart cards: the soft icon grey, like every other drag handle (owner Dec 4; was lavender 350) */
 --color-border-chart-gap:var(--palette-core-60); /* the gap stroke between pie and donut slices */
---color-border-on-overlay:var(--palette-core-120); /* field edge on an overlay surface (compare dropdown) */
+--color-border-on-overlay:var(--palette-core-300); /* field edge on an overlay surface (compare dropdown). Owner Dec 10: core 300 so the edge shows at rest (was core 120; rule 1.4: no Dark line below core 300 at rest) */
 --color-border-soft-hover:var(--palette-core-400); /* owner Dec 10 (DD-U3, option C): one step above the soft line at rest, = --color-border, as in Light (was core-200, which would now sit below its rest) */
 --color-border-pin-label:var(--palette-slate-700);--color-shadow-label:var(--palette-black-alpha-70); /* text outline and glow on map pin labels */
 --color-text-on-solid-softer:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* tertiary text on a solid fill */

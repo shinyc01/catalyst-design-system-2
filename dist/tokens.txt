@@ -47,6 +47,8 @@
 --color-text-link: currentColor
 --color-text-success: var(--palette-success-500)
 --color-text-danger: var(--palette-danger-350)
+--color-text-badge-danger: var(--palette-danger-300)
+--color-text-badge-info: var(--palette-info-300)
 --color-text-warning: var(--palette-warning-500)
 --color-text-on-solid: var(--palette-core-1000)
 --color-text-on-solid-soft: var(--palette-core-850)
@@ -360,6 +362,8 @@
 --color-data-viz-baseline: var(--palette-core-300)
 --color-data-viz-actual-zone: var(--palette-white-alpha-5)
 --color-data-viz-dim-filter: brightness(0.45) saturate(0.7)
+--color-data-viz-dim-amount: 45%
+--color-data-viz-dim-mix: var(--palette-core-0)
 --size-data-viz-bar-min: 4px
 --size-data-viz-group-gap-min: 8px
 --color-background-skeleton: var(--color-background-neutral-soft)
@@ -369,7 +373,7 @@
 --color-background-accent-purple-glow: var(--palette-indigo-400-alpha-25)
 --color-icon-handle: var(--color-icon-soft)
 --color-border-chart-gap: var(--palette-core-60)
---color-border-on-overlay: var(--palette-core-120)
+--color-border-on-overlay: var(--palette-core-300)
 --color-border-soft-hover: var(--palette-core-400)
 --color-border-pin-label: var(--palette-slate-700)
 --color-shadow-label: var(--palette-black-alpha-70)

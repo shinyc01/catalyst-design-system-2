@@ -435,6 +435,7 @@ No fill (DD-1, Dec 10): `color="ghost"` (Figma Color=Ghost, S only); `"false"` /
 Use: A small read-only marker of a category attached to another object (Critical / Recommended; a goal, a type, a tag); for status use `Indicator` (or `Status` for risk, readiness, approval) (owner Dec 10, Badge-1). Badge colours are category colours, rule 1.1; the colour props (status words included) keep working. Heights S / M / L = ladder xs / s / m (rule 3.5); S is the code default since 2.0.7 (was M). Rules 2.10, 1.1.
 Width (owner Dec 10, 6-C): at most 12.5rem (200); a longer label ends in an ellipsis and the full text shows as a tooltip (the native `title`, string labels, only while cut: a badge is not focusable, so the kit Tooltip can't be used). The DOM text stays whole, so screen readers read the full label.
 One neutral badge, the white look with no edge (owner Dec 10, Badge-2; supersedes 6-D): its fill is `--color-background-badge-neutral` (Dark `--color-background-neutral`, Light `--color-background-neutral-soft`). `color="black"` is a deprecated alias of white until 3.0 (draws the white look, warns once); `borderless` has nothing left to drop.
+Red and info badge text read their own roles, `--color-text-badge-danger` and `--color-text-badge-info` (owner Dec 10, 7-B1 B): one palette step stronger than the shared text role (Dark red danger 300; Light red danger 700, info info 800; Dark info = `--color-text-info`), so a badge keeps 4.5:1 on a hovered or pressed table row, where its see-through tint stacks on the row fill.
 Badge = category, `Indicator` = status (owner Dec 10, 6-H): `indicator` (the badge's own status dot) is deprecated until 3.0 (still drawn, warns once). Put an `Indicator` (dot + label) next to the badge instead.
 Don't: The primary content (→ text). Don't badge everything. Don't put a status dot in a badge (→ an `Indicator` next to it).
 
@@ -623,7 +624,7 @@ Use: One legend entry (`LegendSwatch`; `Legend` for a whole legend). Rules 10.1,
 Notes: `shape` (2.0.6) matches the mark: square (bars, areas, slices, cells, default) · line · dashed (lines) · dot (scatter). `color` = a categorical slot (1–12), `'other'`, `'neutral'` or a data-viz token. Hover only; a hovered entry dims the other series.
 
 ### bar-atom · `DataVizBar`
-Use: One bar; Background = the meter track. `color` = a categorical slot (default 1); hover keeps the colour, Out of focus darkens it (never transparent, rule 10.6).
+Use: One bar; Background = the meter track. `color` = a categorical slot (default 1); hover keeps the colour, Out of focus dims it (Dark darkens, Light mixes with the card; never transparent, rule 10.6).
 
 ### grouped-bar-molecule · `DataVizGroupedBar`
 Use: Grouped bars: compare series across the same categories (4 or fewer read best, rule 10.9); Progress=True = meter bar against a max. Segments take the categorical slots 1, 2, 3 … in order.
@@ -632,7 +633,7 @@ Use: Grouped bars: compare series across the same categories (4 or fewer read be
 Use: Building block of `DonutChart` (share of a whole); legend and labels: rule 10.5.
 
 ### radar-chart-atom
-Use: Comparing 3–6 options across 5–8 criteria; hover darkens the other polygons, never transparent (rule 10.6).
+Use: Comparing 3–6 options across 5–8 criteria; hover dims the other polygons, never transparent (rule 10.6).
 
 ### progress-bar-molecule · `ProgressBar`
 Use: Linear progress for measurable work (uploads, steps). `value` takes the real value, any number 0–100 (DV-U7, owner Dec 10): Figma's fixed steps (0, 10, 20, 40, 50, 60, 80, 100) are drawing variants only; never round a value to them.
@@ -666,7 +667,7 @@ Use: One phase row of the Gantt; building block.
 ### timeline-chart-organism · `TimelineChart`
 Use: Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.
 Notes: A phase row expands and collapses with a caret `IconButton` S; the phase name is plain text, not a button (rule 6.2).
-Figma refresh (Dec 10): the phase header can take `sort` + `onSort`, `filter` ({ applied, onClick }) and `hint`, all off by default (DV-16); a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus, the other bars darken (DV-17); rows take the hover fill (DV-18); each phase and task row says its dates in hidden text, "Q1 2027 to Q2 2027", from the axis or `startLabel` / `endLabel` (DV-19).
+Figma refresh (Dec 10): the phase header can take `sort` + `onSort`, `filter` ({ applied, onClick }) and `hint`, all off by default (DV-16); a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus, the other bars dim (DV-17); rows take the hover fill (DV-18); each phase and task row says its dates in hidden text, "Q1 2027 to Q2 2027", from the axis or `startLabel` / `endLabel` (DV-19).
 The DS timeline / Gantt (owner Dec 10, DV-A1): Catalyst needs it for investments, so it is in the DS (rule 14.16 no longer lists it). Editing in the chart (dragging or resizing bars) is not built yet: open: editable timeline (owner Dec 10), to design in group 9.
 
 Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (rule 10.10; `state`, `onRetry`, `onClearFilters`), and the props `title`, `subtitle`, `description` (screen-reader only), `size` (default | large), `valueTicks` (2–8 value-axis intervals, default 4), `view` / `onViewChange`, `onCooper`, `onEditWithCooper`, `actions`, `menuItems`, `movable` / `onMove` / `onMoveEnd` / `onDragEnd`, `bare`, `height` (escape hatch), `legendPosition` (2.0.7: `below` | `beside`; unset = the type's default, rule 10.5). Column, bar, grouped, stacked, line and area charts take `references = [{ value, label }]`: dashed `--color-border-strong` lines labelled at the end, in the legend and the table (rule 10.13). Give the same entity the same `color` on every chart of a screen (rule 10.12). Series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other", rule 10.7). Types with no kit component: box plot, radar, treemap.
@@ -697,7 +698,7 @@ Use: Distribution of one measure across bins.
 Use: Parts of one whole with few slices. Prefer `chart-donut` (documented). Legend: a list beside the chart, names only (DV-U4b, owner Dec 10; rule 10.5): a slice too small for its ring label shows its % at the end of its row, and an amount (not a share) shows in every row; `legendValue` auto (default) | none | value; share labels on the bigger slices, in white or black by contrast; up to 7 slices + "Other"; colours follow the displayed order.
 
 ### chart-donut · `DonutChart`
-Use: Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart, names only, plus the % of a slice too small for its ring label, or the amount when the value is an amount (DV-U4b, owner Dec 10; `legendValue`; rule 10.5); up to 7 slices + "Other"; colours follow the displayed order (slot 1 = largest). One layout for every donut, whatever its slice count: the list, never names and values on the ring (DV-U4, owner Dec 10; Figma's 2–3 slice layout is not used). Hover: the hovered slice stays in place and the others darken, no pop-out (DV-U5, rule 10.6).
+Use: Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart, names only, plus the % of a slice too small for its ring label, or the amount when the value is an amount (DV-U4b, owner Dec 10; `legendValue`; rule 10.5); up to 7 slices + "Other"; colours follow the displayed order (slot 1 = largest). One layout for every donut, whatever its slice count: the list, never names and values on the ring (DV-U4, owner Dec 10; Figma's 2–3 slice layout is not used). Hover: the hovered slice stays in place and the others dim, no pop-out (DV-U5, rule 10.6).
 
 ### chart-scatter · `ScatterChart`
 Use: Relationship between two measures; clusters and outliers. Legend below (dot swatches); every point has a 24 hit area (rule 3.9).
@@ -710,7 +711,7 @@ Use: Ordered magnitude across a matrix, using a sequential ramp (`ramp` violet d
 
 ### chart-box-plot · `BoxPlotChart`
 **Beta, not reviewed (owner Dec 10):** may change (DV-7; built from the Figma shots, not yet through the data-viz review).
-Use: Comparing distributions side by side. Per category a box from Q1 to Q3 in slot 1 with the median line (`--color-data-viz-reference`), whiskers from min to max (outliers excluded) and outlier rings; an optional peer box beside it (`peer = { q1, median, q3 }`, the white reference colour, legend "Peer Q1–Q3 · median"). Zero-based value axis; hover or focus a category and the others darken (rule 10.6); the tooltip gives the median (with `delta`), Q1 to Q3, the outlier count and the peer median; the table view lists min, Q1, median, Q3, max, outliers and peer median. States as every chart (empty: pass `emptyTitle` "Insufficient data" / `emptyText`).
+Use: Comparing distributions side by side. Per category a box from Q1 to Q3 in slot 1 with the median line (`--color-data-viz-reference`), whiskers from min to max (outliers excluded) and outlier rings; an optional peer box beside it (`peer = { q1, median, q3 }`, the white reference colour, legend "Peer Q1–Q3 · median"). Zero-based value axis; hover or focus a category and the others dim (rule 10.6); the tooltip gives the median (with `delta`), Q1 to Q3, the outlier count and the peer median; the table view lists min, Q1, median, Q3, max, outliers and peer median. States as every chart (empty: pass `emptyTitle` "Insufficient data" / `emptyText`).
 
 ### chart-radar
 Use: Profile of 3–6 options across 5–8 criteria.
@@ -720,7 +721,7 @@ Use: Bridge from a start value to an end value through increments. Totals neutra
 
 ### chart-treemap · `TreemapChart`
 **Beta, not reviewed (owner Dec 10):** may change (DV-8; built from the Figma shots, not yet through the data-viz review).
-Use: Hierarchical part-to-whole by area. Squarified tiles, grouped by `group` (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (`groups[].color`, as `StackedColumnChart levels`); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in `--color-text` or `--color-text-inverse` by contrast (rule 10.11); hover or focus a tile and the others darken; the tooltip gives the value (with `delta`) and its `details` breakdown; arrow keys move between tiles. The table view lists item, group, value and share.
+Use: Hierarchical part-to-whole by area. Squarified tiles, grouped by `group` (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (`groups[].color`, as `StackedColumnChart levels`); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in `--color-text` or `--color-text-inverse` by contrast (rule 10.11); hover or focus a tile and the others dim; the tooltip gives the value (with `delta`) and its `details` breakdown; arrow keys move between tiles. The table view lists item, group, value and share.
 
 ### chart-gauge · `GaugeChart`
 Use: One KPI against one reference value; the arc in slot 1, as thick as the donut ring, `--radius-mark` ends; the centre metric is the StatCard S value (rule 10.11).

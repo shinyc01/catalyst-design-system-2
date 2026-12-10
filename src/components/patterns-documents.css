@@ -26,7 +26,7 @@
 .ifs-pin-dot--xs.ifs-pin-dot--selected{box-shadow:0 0 0 var(--border-width-default) var(--color-border-selected-soft),var(--shadow-pin-xs)}
 .ifs-pin-dot--dimmed{background:var(--color-background-accent-white-soft);backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft)) /* H1: Figma 40 */;
   box-shadow:0 0 0 var(--border-width-default) var(--color-border-soft),var(--shadow-pin)}
-.ifs-pin-dot--dimmed .ifs-pin-dot__fill{background:color-mix(in srgb,var(--pd-fill) 45%,var(--color-background-accent-black-strong))} /* A11Y M1: the fill darkens like --color-data-viz-dim-filter (brightness .45), the count stays white and readable */
+.ifs-pin-dot--dimmed .ifs-pin-dot__fill{background:color-mix(in srgb,var(--pd-fill) var(--color-data-viz-dim-amount),var(--color-data-viz-dim-mix))} /* A11Y M1: the fill dims like --color-data-viz-dim-filter (Dark darkens, Light mixes with the card: F2 C), the count stays readable */
 /* higlight=yes: a ring twice the pin's size behind it (overlay fill + status hairline, 40 %) with the map-highlight glow. */
 .ifs-pin-dot--highlight::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--pd-size) * 2);height:calc(var(--pd-size) * 2); /* ltr: centred on the pin */
   transform:translate(-50%,-50%);border-radius:50%;box-sizing:border-box;z-index:-1;opacity:.4;
@@ -144,4 +144,4 @@ button.ifs-vbar{cursor:pointer}
 /* G2 map pins and clusters, option B (Nov 25): neutral core 450 and danger 550 fills (above; white counts ≥ 4.5:1, pin ≥ 3:1 on the dark
    map); warning keeps its fill with a black count */
 .ifs-pin-dot--warning :is(.ifs-pin-dot__fill,.ifs-pin-dot__text){color:var(--color-icon-inverse)}
-.ifs-pin-dot--dimmed.ifs-pin-dot--warning :is(.ifs-pin-dot__fill,.ifs-pin-dot__text){color:var(--color-text)} /* A11Y M1: the darkened warning fill takes a white count (black was 1.6:1) */
+.ifs-pin-dot--dimmed.ifs-pin-dot--warning :is(.ifs-pin-dot__fill,.ifs-pin-dot__text){color:var(--color-text)} /* A11Y M1: the dimmed warning fill takes the text role (Dark: white on the darkened fill, black was 1.6:1; Light: dark on the faded fill) */

@@ -87,14 +87,14 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'SplitButton', figma: 'header-pattern main action [patterns] (138:291660)', render: () => (<>
     <Row label="states">
       <SplitButton onClick={() => IFS.toast({ title: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => IFS.toast({ title: 'Revisions requested', description: 'Sent back to Jordan Price.' }) }]}>Approve</SplitButton>
-      <SplitButton disabled iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
-      <SplitButton disabled iconLeft="system-check">Revisions requested</SplitButton>
+      <SplitButton disabled disabledReason={false} iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
+      <SplitButton disabled disabledReason={false} iconLeft="system-check">Revisions requested</SplitButton>
       <SplitButton type="secondary" onClick={() => {}}>Publish</SplitButton>
     </Row>
     {/* 1-S1 (owner Dec 7): Secondary = one outline and a full divider; open = the Stronger fill and the caret turned up (click the caret) */}
     <Row label="secondary with a menu · disabled">
       <SplitButton type="secondary" onClick={() => {}} items={[{ label: 'Publish and notify' }, { label: 'Schedule' }]}>Publish</SplitButton>
-      <SplitButton type="secondary" disabled items={[{ label: 'Schedule' }]}>Publish</SplitButton>
+      <SplitButton type="secondary" disabled disabledReason={false} items={[{ label: 'Schedule' }]}>Publish</SplitButton>
     </Row>
   </>) });
 

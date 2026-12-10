@@ -47,7 +47,7 @@ export default IFS_GALLERY;
       <AddNodeButton state="hover" />
       <AddNodeButton state="pressed" />
       <AddNodeButton state="typing" />
-      <AddNodeButton disabled />
+      <AddNodeButton disabled disabledReason={false} />
     </Col></Row>
   </> });
 

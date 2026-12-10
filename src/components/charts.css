@@ -4,11 +4,11 @@
 .ifs-dv-bar{--dv-c:var(--color-data-viz-categorical-1);display:flex;align-items:center;justify-content:center;gap:var(--space-250);box-sizing:border-box;
   min-width:0;min-height:var(--size-32);padding:var(--space-200);border-radius:var(--radius-control);
   background:var(--dv-c);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
-.ifs-dv-bar--out-of-focus{filter:var(--color-data-viz-dim-filter)} /* D5: hover keeps the full colour, the others darken (never transparent) */
+.ifs-dv-bar--out-of-focus{filter:var(--color-data-viz-dim-filter)} /* D5: hover keeps the full colour, the others dim (never transparent) */
 .ifs-dv-bar--background{background:var(--color-background-neutral-soft)}
 .ifs-dv-bar .ifs-dv-value--primary{color:var(--dv-ink,var(--color-text))} /* G2 #18: white or black by contrast with the bar (DataVizBar) */
-.ifs-dv-bar--out-of-focus{filter:none;background:color-mix(in srgb,var(--dv-c) 45%,var(--color-background-accent-black-strong))} /* A11Y M1: only the fill darkens (as --color-data-viz-dim-filter, brightness .45), not its text */
-.ifs-dv-bar--out-of-focus .ifs-dv-value{color:var(--color-text)} /* white on the darkened fill (4.5:1 or more) */
+.ifs-dv-bar--out-of-focus{filter:none;background:color-mix(in srgb,var(--dv-c) var(--color-data-viz-dim-amount),var(--color-data-viz-dim-mix))} /* A11Y M1: only the fill dims (Dark darkens, Light mixes with the card: F2 C), not its text */
+.ifs-dv-bar--out-of-focus .ifs-dv-value{color:var(--color-text)} /* the text role on the dimmed fill (Dark white on the darkened fill, Light dark on the faded one; 4.5:1 or more) */
 
 /* ================= grouped-bar-molecule (4457:37362) ================= */
 .ifs-dv-grouped{display:flex;box-sizing:border-box;gap:var(--space-50);padding:var(--space-50);border-radius:var(--radius-control);min-width:0}
@@ -208,7 +208,7 @@
 /* Rule 10.13 (decided Nov 27): bars and lines always solid; the past periods sit on a faint "Actual" zone that ends at the Today line;
    plan = a line across the bar in the strong neutral with a 1 px card-colour edge (strokes set in charts.jsx) */
 .ifs-chart__actual-zone{fill:var(--color-data-viz-actual-zone)}
-.ifs-chart__mark--dim{filter:var(--color-data-viz-dim-filter)} /* the other marks darken, never transparent, so gridlines never show through */
+.ifs-chart__mark--dim{filter:var(--color-data-viz-dim-filter)} /* the other marks dim (Dark darkens, Light mixes 55% with the card), solid, never transparent, so gridlines never show through */
 .ifs-chart__end-label{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);fill:var(--color-text-soft)} /* D4: line names at the line ends */
 .ifs-chart__point--on{stroke:var(--color-surface-page);stroke-width:2}
 .ifs-chart__cell--on{stroke:var(--color-data-viz-reference);stroke-width:1.5}

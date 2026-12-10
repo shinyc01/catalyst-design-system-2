@@ -182,7 +182,7 @@ function arcPath(cx, cy, r0, r1, a0, a1) { // angles in radians, 0 = 12 o'clock,
 // Figma: bar-atom (4457:32996)
 // Props: state default|hover|out-of-focus|background|loading, color = categorical slot (default 1) or a data-viz token (old group names
 // with step still work), children = the value label (show-value; absent = hidden). Fills its parent. Hover keeps the full colour;
-// out-of-focus is darkened (never transparent, D5).
+// out-of-focus is dimmed (Dark darkens, Light mixes with the card; never transparent, D5).
 // The value inside the bar takes --color-text or --color-text-inverse, whichever contrasts more with the bar's colour (G2 #18, Nov 25; as
 // the slice labels, rule 10.11): white on the dark slots, black on the light ones.
 function DataVizBar({ state = 'default', color = 1, step = 4, children, className, style, ...rest }) {
@@ -851,7 +851,7 @@ function usePlot(props) {
   const scRef = React.useRef(null);
   return { ref, W: box.w, H: box.h, px: box.px, barMin: box.barMin, groupGap: box.groupGap, fixed, active, setActive, show, leave, clear, series, setSeries, measure, sl, setSl, scRef };
 }
-// Hovered mark full colour, the others darkened (never transparent, D5); a hovered legend entry dims the other series the same way.
+// Hovered mark full colour, the others dimmed (Dark darkens, Light mixes 55% with the card; never transparent, D5); a hovered legend entry dims the other series the same way.
 const markCls = (p, on, seriesKey) => IFS.cx('ifs-chart__mark',
   ((p.active != null && !on) || (p.series != null && seriesKey !== undefined && p.series !== seriesKey)) && 'ifs-chart__mark--dim');
 
@@ -1565,7 +1565,7 @@ function PieChart(props) { return <RoundChart {...props} donut={false} />; }
 
 // Figma: chart-donut (9866:12774) — share of a whole; one legend beside it; the hole carries the total.
 // One layout for every donut, whatever the slice count: the list beside it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5).
-// Hover: the others darken, the hovered slice stays in place (no pop-out; DV-U5, owner Dec 10; rule 10.6).
+// Hover: the others dim, the hovered slice stays in place (no pop-out; DV-U5, owner Dec 10; rule 10.6).
 // Props: as PieChart + centerValue (big number) + centerLabel (caption under it).
 function DonutChart(props) { return <RoundChart {...props} donut />; }
 
@@ -1871,7 +1871,7 @@ function HeatmapChart(props) {
 // BETA, not reviewed (owner Dec 10, DV-7): may change after the data-viz review.
 // Figma: chart-box-plot (9866:14997) — compare distributions side by side: per category a box from Q1 to Q3 with the median line, whiskers
 // from min to max (outliers excluded) and outlier dots; an optional peer box beside it (Q1–Q3 + median, the white reference colour, as the
-// peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others darken (rule 10.6)
+// peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others dim (rule 10.6)
 // and the tooltip gives the median (and delta), Q1 to Q3, the outliers and the peer median.
 // Props: data = [{ label, min, q1, median, q3, max, outliers?: number[], peer?: { q1, median, q3 }, delta?, details? }],
 // valueLabel (legend + table, default "Value"; the legend reads "{valueLabel} · Q1 to Q3"), peerLabel (default "Peer"; legend
@@ -1970,7 +1970,7 @@ function squarify(values, rect) {
 // its biggest item takes the family's dark colour (sequential step 2, = the legend swatch) and the next ones step up its ramp (3, 4 …),
 // so neighbours in a group stay apart. The legend names the groups (hovering one dims the others). Name + value sit inside a tile when
 // they fit (the label in --color-text or --color-text-inverse by contrast, rule 10.11), otherwise the tile is unlabelled (tooltip and
-// table still give it). Hover or focus a tile: the others darken; the tooltip gives the value (and delta) and the item's breakdown
+// table still give it). Hover or focus a tile: the others dim; the tooltip gives the value (and delta) and the item's breakdown
 // (details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.
 // Props: data = [{ label, value, group?, delta?, details?: [{ label, value }] }], groups = [{ key, label, color? }] (no groups = one
 // group, no legend), valueLabel (table, default "Value"), format, tooltip(datum, i). + shell props.

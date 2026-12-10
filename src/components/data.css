@@ -16,11 +16,11 @@
 .ifs-badge--m{height:var(--size-badge-m);padding:var(--space-100) var(--space-200)}
 .ifs-badge--s{height:var(--size-badge-s);padding:0 var(--space-150)}
 .ifs-badge--white,.ifs-badge--black{background:var(--color-background-badge-neutral)} /* owner Dec 10 (Badge-2, supersedes 6-D): one neutral badge, the white look, no edge; the --black class is a deprecated alias until 3.0 */
-.ifs-badge--red{background:var(--color-background-danger-soft);color:var(--color-text-danger)}
+.ifs-badge--red{background:var(--color-background-danger-soft);color:var(--color-text-badge-danger)} /* 7-B1 B: the badge's own text role, 4.5:1 on hovered and pressed rows */
 .ifs-badge--green{background:var(--color-background-success-soft);color:var(--color-text-success)}
 .ifs-badge--borderless{box-shadow:none}
 /* info: Color=Black with label + icon recoloured to --color-text-info + --color-icon-info and no border (Patterns source-card 31:76682) */
-.ifs-badge--info{background:var(--color-background-accent-black);color:var(--color-text-info)}
+.ifs-badge--info{background:var(--color-background-accent-black);color:var(--color-text-badge-info)} /* 7-B1 B */
 .ifs-badge--info .ifs-icon{color:var(--color-icon-info)}
 .ifs-badge--orange{background:var(--color-background-warning-soft);color:var(--color-text-warning)}
 /* Color=False: no fill, caption in --color-text-soft, 12px icons */

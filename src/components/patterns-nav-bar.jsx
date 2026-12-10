@@ -154,7 +154,8 @@ function HomeRowCard({ type = 'secondary', rank, title, badge, description, metr
     </div>
   ));
   // audit round 4 L2: no arrow without onOpen; with it, the arrow is pointer-only and hidden from screen readers (the stretched button is the action)
-  const arrowBtn = (onOpen || loading) ? <IFS.IconButton icon="arrow-right" type="secondary" size="s" label={openLabel} disabled={loading}
+  // F5 (owner Dec 10): a plain disable (disabledReason={false}): the arrow is off only while the whole card is loading, and the loading state says why
+  const arrowBtn = (onOpen || loading) ? <IFS.IconButton icon="arrow-right" type="secondary" size="s" label={openLabel} disabled={loading} disabledReason={false}
     onClick={e => { e.stopPropagation(); onOpen && onOpen(); }} tabIndex={interactive ? -1 : undefined} aria-hidden={interactive ? 'true' : undefined} /> : null;
   const arrow = more ? <>{more}{arrowBtn}</> : arrowBtn; // HR-1: ⋯ before the open button
 

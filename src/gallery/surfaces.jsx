@@ -60,7 +60,7 @@ export default IFS_GALLERY;
       <Row label="size s (400, default): a confirmation or one decision" top>
         <Modal inline size="s" title="Delete this comment?" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Delete' }}>
           <span className="t-body-m-regular">The comment and its replies are removed for everyone.</span></Modal>
-        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true, disabledReason: false }}><div style={{ height: 60 }} /></Modal>
       </Row>
       <Row label="size m (600): a form with several fields" top>
         <Modal inline size="m" title="Invite collaborator" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Invite' }}>
@@ -175,7 +175,7 @@ export default IFS_GALLERY;
       <Row label="default"><FloatingBar inline category="Folder" item="Item" badge={badge} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => {}} /></Row>
       <Live>
         <Button type="primary" onClick={() => { setN(675); setOpen(true); }}>Select 675 assets</Button>
-        <Button disabled={!open} onClick={() => setN(v => v + 1)}>Add one more</Button>
+        <Button disabled={!open} disabledReason={false} onClick={() => setN(v => v + 1)}>Add one more</Button>
         <span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>Announced once when it appears and when the item changes (SF-1). Tab reaches it once; ← / → and Home / End move across its buttons (SF-2).</span>
         <FloatingBar open={open} category="Selected" item={`${n} assets`} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => setOpen(false)} />
       </Live>

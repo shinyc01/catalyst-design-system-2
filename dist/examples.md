@@ -401,7 +401,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <AddNodeButton state="hover" />
       <AddNodeButton state="pressed" />
       <AddNodeButton state="typing" />
-      <AddNodeButton disabled />
+      <AddNodeButton disabled disabledReason={false} />
     </Col></Row>
   </> });
 ```
@@ -1722,14 +1722,14 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'SplitButton', figma: 'header-pattern main action [patterns] (138:291660)', render: () => (<>
     <Row label="states">
       <SplitButton onClick={() => IFS.toast({ title: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => IFS.toast({ title: 'Revisions requested', description: 'Sent back to Jordan Price.' }) }]}>Approve</SplitButton>
-      <SplitButton disabled iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
-      <SplitButton disabled iconLeft="system-check">Revisions requested</SplitButton>
+      <SplitButton disabled disabledReason={false} iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
+      <SplitButton disabled disabledReason={false} iconLeft="system-check">Revisions requested</SplitButton>
       <SplitButton type="secondary" onClick={() => {}}>Publish</SplitButton>
     </Row>
     {/* 1-S1 (owner Dec 7): Secondary = one outline and a full divider; open = the Stronger fill and the caret turned up (click the caret) */}
     <Row label="secondary with a menu · disabled">
       <SplitButton type="secondary" onClick={() => {}} items={[{ label: 'Publish and notify' }, { label: 'Schedule' }]}>Publish</SplitButton>
-      <SplitButton type="secondary" disabled items={[{ label: 'Schedule' }]}>Publish</SplitButton>
+      <SplitButton type="secondary" disabled disabledReason={false} items={[{ label: 'Schedule' }]}>Publish</SplitButton>
     </Row>
   </>) });
 ```
@@ -3188,7 +3188,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Row label="size s (400, default): a confirmation or one decision" top>
         <Modal inline size="s" title="Delete this comment?" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Delete' }}>
           <span className="t-body-m-regular">The comment and its replies are removed for everyone.</span></Modal>
-        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true, disabledReason: false }}><div style={{ height: 60 }} /></Modal>
       </Row>
       <Row label="size m (600): a form with several fields" top>
         <Modal inline size="m" title="Invite collaborator" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Invite' }}>
@@ -3228,7 +3228,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Row label="size s (400, default): a confirmation or one decision" top>
         <Modal inline size="s" title="Delete this comment?" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Delete' }}>
           <span className="t-body-m-regular">The comment and its replies are removed for everyone.</span></Modal>
-        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true, disabledReason: false }}><div style={{ height: 60 }} /></Modal>
       </Row>
       <Row label="size m (600): a form with several fields" top>
         <Modal inline size="m" title="Invite collaborator" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Invite' }}>
@@ -3348,7 +3348,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Row label="default"><FloatingBar inline category="Folder" item="Item" badge={badge} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => {}} /></Row>
       <Live>
         <Button type="primary" onClick={() => { setN(675); setOpen(true); }}>Select 675 assets</Button>
-        <Button disabled={!open} onClick={() => setN(v => v + 1)}>Add one more</Button>
+        <Button disabled={!open} disabledReason={false} onClick={() => setN(v => v + 1)}>Add one more</Button>
         <span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>Announced once when it appears and when the item changes (SF-1). Tab reaches it once; ← / → and Home / End move across its buttons (SF-2).</span>
         <FloatingBar open={open} category="Selected" item={`${n} assets`} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => setOpen(false)} />
       </Live>

@@ -223,7 +223,8 @@ function CollaboratorRow({ person, control, onOpen, onAdd, onRoleChange, onRemov
         </span>)}
       {push === 'available' && <IFS.IconButton type="tertiary" size="s" icon="system-notification" label="Send a reminder"
         onClick={e => { e.stopPropagation(); onPush && onPush(p); }} />}
-      {push === 'notified' && <IFS.Button type="tertiary" size="s" iconLeft="system-notification" disabled onClick={e => e.stopPropagation()}>Notified</IFS.Button>}
+      {/* F5 (owner Dec 10): a plain disable (disabledReason={false}): the button's own label, Notified, says why */}
+      {push === 'notified' && <IFS.Button type="tertiary" size="s" iconLeft="system-notification" disabled disabledReason={false} onClick={e => e.stopPropagation()}>Notified</IFS.Button>}
       {ctl === 'owner' && <IFS.Badge color="white" size="m">Owner</IFS.Badge>}
       {ctl === 'role' && <RoleSelect value={p.access || 'editor'} onChange={r => onRoleChange && onRoleChange(p, r)} onRemove={onRemove ? () => onRemove(p) : undefined}
         label={`${p.name} access`} />}
