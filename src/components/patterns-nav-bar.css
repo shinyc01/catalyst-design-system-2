@@ -113,3 +113,10 @@
 /* HR-2: the row being moved takes the drag look (as ContentCard's drag look); the drop line marks the gap it would land in */
 .ifs-home-row-card.is-dragging{z-index:var(--z-index-max);background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong);cursor:grabbing;user-select:none}
 .ifs-home-row-card__drop{position:absolute;z-index:var(--z-index-max);inset-inline:0;transform:translateY(-50%)}
+
+/* ---------- NotificationTray (Notifications handover 2:111967): the floating drawer the bell opens ---------- */
+/* The cards (--color-surface-raised) sit on the drawer's glass, lighter than it and see-through (handover "drawer open"). */
+.ifs-notification-tray{width:var(--layout-modal-width-m)} /* Figma 440: no tray width token; the medium modal width is the same 27.5rem */
+.ifs-notification-tray .ifs-drawer__content{gap:var(--space-stack)}
+.ifs-notification-tray__end{margin:0;padding:var(--space-300) 0 var(--space-100);text-align:center;color:var(--color-text-softer);
+  font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular, text tertiary in Figma */

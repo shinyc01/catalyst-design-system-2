@@ -366,14 +366,35 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-notification__content{display:flex;flex-direction:column;gap:var(--space-100);flex:1;min-width:0}
 .ifs-notification__title-row{display:flex;align-items:flex-start;gap:var(--space-200)}
 .ifs-notification--has-tag .ifs-notification__title-row{min-height:var(--size-20)}
-.ifs-notification__title{flex:1;min-width:0;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium (A17, owner Dec 9; was Label/L/medium): the same title as the snackbar */
-.ifs-notification__details{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
+.ifs-notification__title{flex:1;min-width:0;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden} /* Label/M/medium (A17, owner Dec 9; was Label/L/medium): the same title as the snackbar. Handover dev-note 5-2-21: 2 lines at most, then … */
+.ifs-notification__details{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* Body/M/regular; one line, then … (handover notification-card v2) */
 .ifs-notification__meta-row{display:flex;align-items:center;gap:var(--space-150);padding-top:var(--space-50);
   color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
-.ifs-notification__meta{flex:1;min-width:0}
+.ifs-notification__meta{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* one line; the ID comes first, so it stays visible (dev-note 5-2-21) */
 .ifs-notification__time{flex:none}
 .ifs-notification__actions{display:flex;gap:var(--space-200);padding-top:var(--space-200)}
 .ifs-notification__unread{display:flex;align-items:center;flex:none;width:var(--size-8);height:var(--size-20)}
+/* Grouped card (handover 2:118507 "Grouped", dev-note "grouping"): a stack of three, the card + two layers behind it, each layer one --space-300
+   lower and one --space-300 narrower on each side (Figma 12). The stack never grows past two layers; the counter on the avatar gives the number.
+   The layers are the card fill again, so where they overlap the card reads a step lighter (the translucent look of the handover). */
+.ifs-notification-group{position:relative;display:flex;flex-direction:column;flex:none /* never squeezed by a scrolling list */}
+.ifs-notification-group--collapsed{padding-bottom:calc(2 * var(--space-300))}
+.ifs-notification-group--collapsed::before,.ifs-notification-group--collapsed::after{content:"";position:absolute;border-radius:var(--radius-control);
+  background:var(--color-surface-raised);backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft));pointer-events:none}
+.ifs-notification-group--collapsed::before{inset:var(--space-300) calc(2 * var(--space-300)) 0} /* the back layer: 24 in on each side, 24 below the card */
+.ifs-notification-group--collapsed::after{inset:var(--space-300) var(--space-300)} /* the middle layer: 12 in, 12 below the card */
+.ifs-notification-group > .ifs-notification{z-index:1;backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft))}
+/* Expanded (2:116661, dev-note 4-0-b): one card-filled box; the group card on top (no fill of its own), then the updates as cards inside,
+   --space-200 in and apart (Figma 8), and a full-width Tertiary "Show less" with the chevron up. */
+.ifs-notification-group--expanded{border-radius:var(--radius-control);background:var(--color-surface-raised);overflow:hidden}
+.ifs-notification-group--expanded > .ifs-notification:not(:hover):not([data-state]){--fill:var(--color-background-transparent)}
+.ifs-notification-group__list{display:flex;flex-direction:column;gap:var(--space-200);padding:0 var(--space-200) var(--space-200)}
+.ifs-notification-group__list > .ifs-notification{--fill:var(--color-surface-nested)}
+.ifs-notification-group__list > .ifs-notification--clickable:hover{--fill:var(--color-surface-raised-hover)}
+.ifs-notification-group__less{width:100%}
+.ifs-notification-group--expanded > .ifs-notification .ifs-notification__count{display:none} /* expanded, the header drops the counter (2:113309, 2:116661) */
 
 /* ================= ProgressBar — progress-bar-molecule (1674:1902) ================= */
 .ifs-progress{display:block;width:100%;height:var(--size-4);border-radius:var(--radius-control);background:var(--color-surface-tertiary);overflow:hidden}

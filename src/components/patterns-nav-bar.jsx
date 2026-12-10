@@ -199,5 +199,35 @@ function SideNavTree({ tree = [], sections = [], ...rest }) {
   return <IFS.SideNav icons size="s" items={[...tree, ...sections.map(sec => ({ ...sec, type: 'section' }))]} {...rest} />;
 }
 
-Object.assign(IFS, { ExploreHeader, HomeRowCard, SideNavTree });
-export { ExploreHeader, HomeRowCard, SideNavTree };
+// Pattern helper: the notification tray — built from Drawer + SegmentedControl + NotificationCard (+ EmptyState when empty).
+// Notifications handover (acAfLbn5qy49dNNMouadUR, "Drawer open" 2:111967, dev-notes 1-x, 5-x, 9): the bell in NavBar opens it; one floating
+// drawer on every stage, so it is one helper, not a per-screen build. Header: the title, "Mark all as read" (Tertiary S) and the filter
+// (FilterButton). Below: the category tabs (SegmentedControl, full width). Content: the cards, one continuous list, newest first, no Today /
+// Yesterday labels; a grouped item is one NotificationCard with group; the end line says how far back the list goes.
+// Mark all as read (dev-note 9): no toast, no undo; it reads what is in view (the tab and filters); order, grouping and counts stay; with
+// nothing unread in view the button is disabled (hasUnread={false}); with no notifications at all it is not shown.
+// Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.
+// Props: open / defaultOpen / onOpenChange (Esc closes; the bell toggles it), title, tabs ([{ value, label }]), tab / defaultTab / onTabChange,
+// onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style.
+function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true,
+  markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline,
+  className, style }) {
+  const items = React.Children.toArray(children);
+  const actions = <>
+    {onMarkAllRead && items.length > 0 && <IFS.Button type="tertiary" size="s" disabled={!hasUnread} onClick={onMarkAllRead}>{markAllLabel}</IFS.Button>}
+    {onFilter && <IFS.FilterButton hasNew={filtersApplied} onClick={onFilter} />}
+  </>;
+  return (
+    <IFS.Drawer open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} inline={inline} height={height} title={title}
+      collapsible={false} resizable={false} showClose={false} actions={actions} className={IFS.cx('ifs-notification-tray', className)} style={style}
+      segmented={tabs && <IFS.SegmentedControl fullWidth options={tabs} value={tab} defaultValue={defaultTab} onChange={onTabChange} aria-label="Notification categories" />}>
+      {items.length > 0 ? <>
+        {items}
+        {endText && <p className="ifs-notification-tray__end">{endText}</p>}
+      </> : empty}
+    </IFS.Drawer>
+  );
+}
+
+Object.assign(IFS, { ExploreHeader, HomeRowCard, SideNavTree, NotificationTray });
+export { ExploreHeader, HomeRowCard, SideNavTree, NotificationTray };

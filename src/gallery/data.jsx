@@ -197,7 +197,22 @@ export default IFS_GALLERY;
       <NotificationCard style={{ width: 380 }} critical title="Approval needed" details="Substation upgrade is waiting for you" meta="INV-2041 · North"
         time="2m" status={{ children: 'Pending' }} actions={[{ label: 'Review' }, { label: 'Dismiss' }]} onClick={() => {}} />
     </Row>
+    <Row label="tag (category)" style={{ alignItems: 'flex-start' }}>
+      <NotificationCard style={{ width: 380 }} tag="My work" avatar={{ type: 'cooper' }} title="Cooper finished your draft" details="Business case is ready for your review"
+        meta="INV-2025-2210 · Grid Resilience 2027" time="10:52" onClick={() => {}} />
+    </Row>
+    <Row label="group: collapsed · expanded" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
+      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><NotificationCard {...NOTIF_GROUP} defaultExpanded={e} /></div>)}
+    </Row>
   </> });
+
+  // The grouped card from the Notifications handover (2:118507 "Grouped · with Cooper summary"; expanded 2:116661)
+  const NOTIF_GROUP = { type: 'grouped', tag: 'My work', title: 'Your summary', details: 'Cost, schedule and scope changed',
+    meta: 'INV-2025-0842 · Southern Feeder Replacement', time: '11:20', group: [
+      { id: 1, tag: 'My work', avatar: { initials: 'JC' }, title: 'J. Carter changed estimated cost', details: '$2M → $4M (+100%)', meta: 'INV-2025-0842 · Recommended alternative · Cost range', time: '11:20', onClick: () => {} },
+      { id: 2, tag: 'My work', avatar: { initials: 'AK' }, title: 'A. Kim updated scope', details: '4 feeders → 6 feeders', meta: 'INV-2025-0842 · Idea overview · Scope', time: '10:43', onClick: () => {} },
+      { id: 3, tag: 'My work', avatar: { type: 'cooper' }, title: 'Cooper updated energization date', details: 'Mar 2027 → Jun 2027 (+3 months)', meta: 'INV-2025-0842 · Recommended alternative · Timing', time: '8:45', read: true, onClick: () => {} },
+    ] };
 
   IFS_GALLERY.push({ name: 'ProgressBar', figma: 'progress-bar-molecule (1674:1902)', render: () => <>
     {[100, 80, 60, 50, 40, 20, 10, 0].map(v => <Row key={v} label={`${v}%`}><div style={{ width: 251 }}><ProgressBar value={v} /></div></Row>)}

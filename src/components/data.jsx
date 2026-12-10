@@ -538,31 +538,49 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
   );
 }
 
-// Figma: notification-card (9943:5373)
+// Figma: notification-card (9943:5373); grouped card + expanded group: Notifications handover (acAfLbn5qy49dNNMouadUR, 2:118507, 2:113309, 2:116661).
 // The tray card (A17, owner Dec 9): the snackbar notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
 // Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).
 // Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label "Critical").
 // actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once
 // Resolved / Acknowledged / Unavailable or for a successful outcome. Hidden for type="specific".
+// tag (handover v2): the tag text in the title row, e.g. the category ("My work", "Mentions", "Collaboration", "Follows"); shown whatever
+// the type; the tray leaves it out inside a category tab (the tab already says it).
 // Props: title, details (show-details), meta ("{item} · {area}"), time, status = Badge props (show-status),
 // actions = [{ label, onClick }] up to two (show-actions: Secondary + Tertiary S buttons), avatar = Avatar props, count (grouped),
 // actionLabel (tag text, default "Action required"), onClick → focusable card.
-function NotificationCard({ type = 'all', read = false, title, details, meta, time, critical, status, actions, actionRequired = true,
-  actionLabel = 'Action required', avatar, count, onClick, className, ...rest }) {
+// Grouping (handover dev-notes "grouping", 4-0-15, 4-0-b, 4-0-c, 1-4-5): group = [NotificationCard props], newest first, makes the card a
+// group of updates about one item. Collapsed: the card with a stack of two layers behind it (always two, however many updates) and the
+// counter on the avatar (count, default group.length; the details line says the same number). With the Cooper summary (type="grouped",
+// Cooper avatar) the card is Cooper's one-line summary and group holds all N updates; without it the card is the latest update as
+// written (pass the author's avatar and its onClick) and group holds the other N−1 (pass count={N}). Clicking the card expands it in place:
+// the card stays on top and the updates follow as cards in the group, then "Show less" (aria-expanded, aria-controls the list), which
+// collapses it and returns focus to the card. expanded / defaultExpanded / onExpandedChange. Collapsed, the card's title is the expand button
+// (aria-expanded; Enter / Space); expanded, it opens the latest update (onClick) or, with no onClick (the Cooper summary), collapses.
+// Collapsed, the dot shows while any update is unread; expanded, each card shows its own (dev-note 1-4-5). Expanding or reading never
+// changes the count, the order or the headline.
+function NotificationCard(props) {
+  if (props.group) return <NotificationGroup {...props} />;
+  return <NotificationCardBase {...props} />;
+}
+
+function NotificationCardBase({ type = 'all', read = false, title, details, meta, time, critical, status, actions, actionRequired = true,
+  actionLabel = 'Action required', tag: tagText, avatar, count, onClick, mainProps, className, ...rest }) {
   const isRead = read === true || read === 'read';
-  const tag = actionRequired && type !== 'specific';
+  const tag = tagText != null ? tagText : actionRequired && type !== 'specific' ? actionLabel : null;
+  const showCount = (type === 'grouped' || mainProps) && count != null;
   return (
     // A11Y M4 (final audit): the card's main action is one real button (the title, stretched over the card), the action buttons are its siblings
-    <div className={IFS.cx('ifs-notification', onClick && 'ifs-notification--clickable', `ifs-notification--${type}`, isRead ? 'ifs-notification--read' : 'ifs-notification--unread', tag && 'ifs-notification--has-tag', className)} {...rest}>
+    <div className={IFS.cx('ifs-notification', onClick && 'ifs-notification--clickable', `ifs-notification--${type}`, isRead ? 'ifs-notification--read' : 'ifs-notification--unread', tag != null && 'ifs-notification--has-tag', className)} {...rest}>
       <div className="ifs-notification__lead">
         <Avatar size="m" type={type === 'grouped' ? 'cooper' : 'black'} initials="UN" {...avatar} />
         {critical && <span className="ifs-notification__critical" role="img" aria-label="Critical"><IFS.Icon name="status-error-filled" size={12} /></span>}
-        {type === 'grouped' && count != null && <DataCounter className="ifs-notification__count">{count}</DataCounter>}
+        {showCount && <DataCounter className="ifs-notification__count">{count}</DataCounter>}
       </div>
       <div className="ifs-notification__content">
         <div className="ifs-notification__title-row">
-          <span className="ifs-notification__title">{onClick ? <button type="button" className="ifs-notification__main" onClick={onClick}>{title}</button> : title}</span>
-          {tag && <Badge color="white" size="s">{actionLabel}</Badge>}
+          <span className="ifs-notification__title">{onClick ? <button type="button" className="ifs-notification__main" onClick={onClick} {...mainProps}>{title}</button> : title}</span>
+          {tag != null && <Badge color="white" size="s">{tag}</Badge>}
         </div>
         {details != null && <div className="ifs-notification__details">{details}</div>}
         <div className="ifs-notification__meta-row">
@@ -578,6 +596,34 @@ function NotificationCard({ type = 'all', read = false, title, details, meta, ti
         )}
       </div>
       {!isRead && <span className="ifs-notification__unread"><StatusIndicator state="error" label="Unread" /></span>}
+    </div>
+  );
+}
+
+let notifGroupUid = 0;
+function NotificationGroup({ group = [], expanded, defaultExpanded = false, onExpandedChange, count, read = false, showLessLabel = 'Show less',
+  onClick, className, style, ...card }) {
+  const [inner, setInner] = React.useState(defaultExpanded);
+  const isExp = expanded !== undefined ? !!expanded : inner;
+  const setExp = v => { if (expanded === undefined) setInner(v); onExpandedChange && onExpandedChange(v); };
+  const listId = React.useMemo(() => `ifs-notification-group-${++notifGroupUid}`, []);
+  const headRef = React.useRef();
+  const n = count != null ? count : group.length;
+  const ownRead = read === true || read === 'read';
+  const allRead = ownRead && group.every(g => g.read === true || g.read === 'read');
+  const collapse = () => { setExp(false); requestAnimationFrame(() => headRef.current && headRef.current.focus()); };
+  return (
+    <div className={IFS.cx('ifs-notification-group', isExp ? 'ifs-notification-group--expanded' : 'ifs-notification-group--collapsed', className)} style={style}>
+      <NotificationCardBase {...card} count={n} read={isExp ? ownRead : allRead}
+        onClick={!isExp ? () => setExp(true) : onClick || collapse}
+        mainProps={!isExp || !onClick ? { ref: headRef, 'aria-expanded': isExp, 'aria-controls': isExp ? listId : undefined } : { ref: headRef }} />
+      {isExp && (
+        <div id={listId} className="ifs-notification-group__list">
+          {group.map((g, i) => <NotificationCardBase key={g.id != null ? g.id : i} {...g} />)}
+          <IFS.Button type="tertiary" size="m" iconRight="arrow-chevron-up" className="ifs-notification-group__less" aria-expanded="true" aria-controls={listId}
+            onClick={collapse}>{showLessLabel}</IFS.Button>
+        </div>
+      )}
     </div>
   );
 }

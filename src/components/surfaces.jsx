@@ -550,9 +550,10 @@ function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryActi
 // Three states (SF-U1, owner Dec 9; the same logic as the Cooper chat, orb → small → large): folded (expanded=false: header only), small
 // (today's width, --layout-region-panel 380) and large (the large panel width, --layout-region-panel-l 600). size / defaultSize small|large /
 // onSizeChange; resizable (default true) shows the second header button that switches small ↔ large.
+// actions (node): header controls before the drawer's own buttons, as on Panel (e.g. the notification tray's "Mark all as read" + filter).
 function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, dismissible = true,
   size, defaultSize = 'small', onSizeChange, resizable = true,
-  tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style }) {
+  tabs, subtitle, segmented, actions, children, side = 'right', overlay = 'none', height, inline, className, style }) {
   const [isOpen, setOpen] = useSurfaceState(open, defaultOpen, onOpenChange);
   const [isExp, setExp] = useSurfaceState(expanded, expanded === undefined ? defaultExpanded : undefined, onExpandedChange);
   const [sz, setSz] = useSurfaceState(size, size === undefined ? defaultSize : undefined, onSizeChange);
@@ -570,6 +571,7 @@ function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpan
       <div className="ifs-drawer__header">
         <h2 id={titleId} className="ifs-surface__title">{title}</h2>
         <div className="ifs-surface__actions">
+          {actions}
           {resizable && isExp && <IFS.IconButton icon={large ? 'arrow-horizontal-collapse' : 'arrow-horizontal-expand'} label={large ? 'Make smaller' : 'Make larger'}
             aria-pressed={large} type="ghost" size="s" onClick={() => setSz(large ? 'small' : 'large')} />}
           {collapsible && dismissible && <IFS.IconButton icon={isExp ? 'arrow-diagonal-collapse' : 'arrow-diagonal-expand'} label={isExp ? 'Collapse' : 'Expand'}

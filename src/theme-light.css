@@ -436,3 +436,9 @@
 /* Cooper button at rest (1-B2 D, owner Dec 7): the Light glow keeps its colour and rests further toward the end, 110% across (was 99%), so the
    copper starts later as in Dark; RTL mirrors it (button.css). A position, not a colour, so a component rule rather than a role. */
 [data-theme="light"] .ifs-button--cooper{--cg-rest-x:110%}
+/* Notification tray (Notifications handover; the handover has Dark only). Dark: white 5 cards on the black 85 drawer glass, lighter and
+   see-through. Light mirrors the Light page: the tray takes the page fill so the white cards read as cards (on the white 85 drawer glass they
+   vanished); the stack layers and the expanded group's box are the table card's white 50 with white cards in it (levels B, owner Dec 4). */
+[data-theme="light"] .ifs-notification-tray{background:var(--color-surface-page)}
+[data-theme="light"] .ifs-notification-group--collapsed::before,[data-theme="light"] .ifs-notification-group--collapsed::after,
+[data-theme="light"] .ifs-notification-group--expanded{background:var(--color-surface-table-card)}
