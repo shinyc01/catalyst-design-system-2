@@ -871,5 +871,4 @@ function ProgressBar({ value = 0, label = 'Progress', showValue, title, valueTex
 }
 
 Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, StatCard, ContentCard, Table, NotificationCard, ProgressBar });
-export { counterParts, useProgressAnnounce };
-export { Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, StatCard, ContentCard, Table, NotificationCard, ProgressBar };
+export { counterParts, useProgressAnnounce, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, StatCard, ContentCard, Table, NotificationCard, ProgressBar };

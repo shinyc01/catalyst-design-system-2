@@ -38,8 +38,9 @@ read the family's examples file (linked per family). **In handovers** = how ofte
 
 function entries(file) {
   const lines = readFileSync(join(comp, file), 'utf8').split('\n');
-  const m = readFileSync(join(comp, file), 'utf8').match(/^export \{([^}]*)\};?\s*$/m);
-  const exported = m ? m[1].split(',').map(s => s.trim().split(/\s+as\s+/)) : [];
+  // every `export { … }` line counts (a second one once hid 14 components from api.md, Dec 10)
+  const ms = [...readFileSync(join(comp, file), 'utf8').matchAll(/^export \{([^}]*)\};?\s*$/gm)];
+  const exported = ms.flatMap(m => m[1].split(',').map(s => s.trim()).filter(Boolean).map(s => s.split(/\s+as\s+/)));
   return exported.map(([local, name = local]) => {
     const i = lines.findIndex(l => new RegExp(`^(export\\s+)?(function\\s+${local}\\b|const\\s+${local}\\s*=)`).test(l));
     const isComment = l => /^\s*(\/\/|\*|\/\*)/.test(l);
