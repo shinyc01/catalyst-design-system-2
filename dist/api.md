@@ -951,13 +951,57 @@ the library's Black variant has that stroke hidden), size l|m|s (default s since
 indicator = status-indicator state (show-indicator), avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
 `function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, indicator, avatar, flag, children, className, ...rest })`
 
+### Indicator
+**Tier:** Component
+**In handovers:** placed 138× (Value, Plan, Build) · usual: Size s 63% · Type blue 67%
+Figma: indicator-molecule (1074:180251) + status-indicator-atom (789:39211); one Indicator (G6-6 B, owner Dec 10): the dot alone, or
+the dot plus a label (children). IFS.StatusIndicator is a deprecated alias until 3.0.
+Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
+orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
+buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
+With no children (and not loading) it is the dot alone (8, the old StatusIndicator): give it `label` (read by screen readers, role img) unless a word next
+to it carries the meaning, then pass aria-hidden (rule 9.3: colour alone never carries meaning). stroke (Figma Stroke=True: a 1px
+--color-surface-primary ring, for a dot on top of something; B1: Figma 1.5 snaps to 1).
+`function Indicator({ type = 'orange', size = 's', children, label, stroke, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest })`
+
 ### StatusIndicator
 **Tier:** Component
 **In handovers:** placed 864× (Plan, Value, Build, Explore) · usual: Stroke false 92%
-Figma: status-indicator-atom (789:39211)
-Props: state info|success|warning|danger|neutral (the status words, rule 1.1; the old words blue|error|default still work as aliases) or cooper, stroke (Figma Stroke=True: a 1px --color-surface-primary ring; B1: Figma 1.5 snaps to 1).
-C1 (Nov 23): the five status words info · success · warning · danger · neutral; the old words stay as aliases.
-`function StatusIndicator({ state = 'default', stroke, label, className, ...rest })`
+StatusIndicator: the old name of Indicator with no text (owner Dec 10, G6-6), deprecated until 3.0 (warns once). Its props map:
+state → type (default → neutral, the old words error / blue still work), stroke, label (no label = decorative, aria-hidden, as before).
+`function StatusIndicator({ state = 'default', label, ...props })`
+
+### Status
+**Tier:** Component
+Props: kind risk|readiness|approval, type (risk: success|warning|danger; readiness: success|warning|danger|in-progress|active|loading,
+done = success; approval: success|rejected|awaiting|empty), layout chip|row|mark (default: risk chip, readiness row, approval mark),
+children = label (defaults per kind and type: risk "Auto-resolved" / "Moderate risk" / "Critical risk"; approval "Approved" /
+"Needs revision" / "Awaiting, time to notify" / "Not acted yet"), announce (DD-4).
+chip (the risk look: a pill you can click): state hover|focus (forced, gallery), disabled, loading, onClick → button.
+row (the readiness look: label, text at the end): end = text at the end of the row (`right` still works, deprecated until 3.0, rule 11.4)
+OR indicators = [{ type, label }] (XS Indicators).
+mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).
+`function Status({ kind = 'risk', type, layout, children, label, end: endIn, right, indicators, state, disabled, loading, onClick, announce, className, ...rest })`
+
+### RiskStatus
+**Tier:** Component
+**In handovers:** only inside other components (378×); don't place on its own
+RiskStatus: the old name of Status kind="risk" (chip) (owner Dec 10, G6-7), deprecated until 3.0 (warns once).
+`function RiskStatus(props)`
+
+### ReadinessStatus
+**Tier:** Component
+**In handovers:** placed 66× (Plan, Value) · usual: Type done 48% / in progress 45% · Right-section text 56% / status 38%
+ReadinessStatus: the old name of Status kind="readiness" (row) (owner Dec 10, G6-7), deprecated until 3.0 (warns once). type done = success.
+`function ReadinessStatus({ type = 'done', ...props })`
+
+### ApprovalStatus
+**Tier:** Component
+**In handovers:** placed 398× (Value, Build, Plan) · usual: type empty 32% / success 27% · Size s 63%
+ApprovalStatus: the old name of Status kind="approval" (mark) (owner Dec 10, G6-7), deprecated until 3.0 (warns once). Was in the
+approval chain pattern (Patterns "status" 12:210060). Note: type="empty" now draws status-neutral-filled (was the dashed ring, which
+means "in progress" in the one icon table).
+`function ApprovalStatus({ type = 'empty', ...props })`
 
 ### Avatar
 **Tier:** Component
@@ -968,32 +1012,6 @@ type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|l
   or "auto" (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status; absent = hidden),
 onClick makes it a button with Figma Hover/Pressed/Focus states.
 `function Avatar({ initials, name, type = 'black', src, size = 'm', status, state, onClick, label, className, ...rest })`
-
-### RiskStatus
-**Tier:** Component
-**In handovers:** only inside other components (378×); don't place on its own
-DD-4 (Figma refresh Dec 9; WCAG 4.1.3): announce (opt-in) says the new label once, politely, when the status changes or leaves loading
-after the first render (the same prop on ReadinessStatus and Indicator). Use it where the change matters while the user is on the page.
-`function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, announce, className, ...rest })`
-
-### ReadinessStatus
-**Tier:** Component
-**In handovers:** placed 66× (Plan, Value) · usual: Type done 48% / in progress 45% · Right-section text 56% / status 38%
-Figma: status-readiness-molecule (1440:5273)
-Props: type success|warning|danger (the status words, rule 1.1; danger = red, e.g. "Exceeded" in the Patterns file) or in-progress|active|loading;
-the old words done|error still work as aliases, children = label (Figma Label),
-end = text at the end of the row (Right-section=Text; renamed from `right` in 2.0.7, rule 11.4: `right` still works, deprecated until 3.0)
-OR indicators = [{ type, label }] (Right-section=Status, XS indicators).
-`function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, announce, className, ...rest })`
-
-### Indicator
-**Tier:** Component
-**In handovers:** placed 138× (Value, Plan, Build) · usual: Size s 63% · Type blue 67%
-Figma: indicator-molecule (1074:180251)
-Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
-orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
-buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
-`function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest })`
 
 ### StatCard
 **Tier:** Component
@@ -1103,7 +1121,7 @@ Props: children = hotkey text (Figma "hotkey", default "⌘/").
 **Tier:** Component
 **In handovers:** placed 1,548× (Build, Value, Command, Explore, Plan) · usual: Size s (18) 65%
 Figma: counter-atom (88:24147)
-Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a StatusIndicator state), children = number,
+Props: size s (18) | m (24), indicator (show-indicator: true = info, or an Indicator type; drawn as the Indicator dot), children = number,
 indicatorLabel (DD-19, Figma refresh Dec 9; WCAG 1.4.1): the dot said in words after the number, default "new" ("12, new").
 `function Counter({ size = 's', indicator, indicatorLabel = 'new', children, className, ...rest })`
 
@@ -1721,15 +1739,6 @@ expand those versions; other queries match the version's title, description, aut
 
 Examples (read before using any component below — shows the data shapes props expect): https://shinyc01.github.io/catalyst-design-system-2/src/gallery/patterns-approval.jsx
 
-### ApprovalStatus
-**Tier:** Component
-**In handovers:** placed 398× (Value, Build, Plan) · usual: type empty 32% / success 27% · Size s 63%
-===================================================== status ===================================================== 
-Figma: status (12:210060 in the Patterns file; IFS DS set "status", key 84df17a7, library b0bad471) — the 32px state mark
-in the approval chain's first column. Props: type success|rejected|awaiting|empty, label (accessible name; defaults per type).
-awaiting = the reviewer is overdue ("it's time to notify the user", Figma note); empty = not acted yet.
-`function ApprovalStatus({ type = 'empty', label, className, ...rest })`
-
 ### InvestmentValueImpact
 **Tier:** Component
 **In handovers:** placed 36× (Value) · usual: Investment-value-impact (92%)
@@ -1779,10 +1788,10 @@ count (counter instead of a badge), open / defaultOpen / onOpenChange, children 
 
 ### ReadinessEvaluation
 **Tier:** Pattern helper
-Pattern helper: Readiness Evaluation sidebar content — built from ProgressRing, ReadinessStatus, ReadinessSection (place it in IFS.Panel). Figma: a content card (summary title + text, then
+Pattern helper: Readiness Evaluation sidebar content — built from ProgressRing, Status (kind readiness), ReadinessSection (place it in IFS.Panel). Figma: a content card (summary title + text, then
 "Approval readiness" with a 16px progress ring and status-readiness rows) followed by ReadinessSections.
 Props: summary = { title, text }, readiness (0–100; omit to hide the head), readinessLabel (default "Approval readiness"),
-checks = [{ label, type done|warning, end }] (ReadinessStatus rows; `right` still works, deprecated until 3.0), sections = [{ id, title, badge, count, content }],
+checks = [{ label, type done|warning, end }] (Status kind="readiness" rows; `right` still works, deprecated until 3.0), sections = [{ id, title, badge, count, content }],
 openSections / defaultOpenSections / onOpenSectionsChange (array of ids).
 `function ReadinessEvaluation({ summary, readiness, readinessLabel = 'Approval readiness', checks = [], sections = [], openSections, defaultOpenSections = [], onOpenSectionsChange, className, ...rest })`
 
@@ -1799,7 +1808,7 @@ style (position the popover), children.
 ### ApprovalChainTable
 **Tier:** Pattern helper
 Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with
-ApprovalStatus, Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, EmptyState. Figma draws it on this page — a table
+Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, RegionState. Figma draws it on this page — a table
 with a status rail (status + dashed connector), USER (filter when > 3 approvers), NOTE, and in the full view COMMENT,
 LAST NOTIFIED and an action column. Rows, header, cells, spacing and sideways scroll are the kit Table's (Nov 19); the only
 difference is the NOTE cell: a TextArea editor, so a row grows with its note (the row height token stays the minimum).
@@ -1972,14 +1981,14 @@ unresolved = ⋯ (Copy link) + ✓ + ✕; own reply ⋯ = Edit / Delete; the com
 
 ### CommentsPanel
 **Tier:** Pattern helper
-Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + SmartSearch + CommentDrawerCard + EmptyState.
+Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + SmartSearch + CommentDrawerCard + RegionState.
 The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): kit Drawer titled "Comments" with an
 Unresolved | Resolved SegmentedControl, the SmartSearch "Search comments", and one CommentDrawerCard per thread,
 newest first. Rows never expand: a click opens the thread's callout on the canvas (onOpen).
 Props: threads [{ id, number, place, type: action|question|info, unread, resolved, comments }], filter / defaultFilter /
 onFilterChange ('unresolved' | 'resolved'), selectedId, onOpen(thread), onResolve(thread), onUnresolve(thread),
 onCopyLink(thread), onClose, currentUser (marks "(you)"), search(threads, query) (default searchComments), style, className.
-Empty states (EmptyState, section): all resolved → "All comments have been resolved / Ready to proceed to review.";
+Empty states (RegionState, section): all resolved → "All comments have been resolved / Ready to proceed to review.";
 search without match → No results for “<query>” + "You might be looking for" chip; nothing resolved yet → inferred copy.
 `function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onFilterChange, selectedId, onOpen, onResolve, onUnresolve, onCopyLink, onClose, currentUser = { name: 'You' }, search = searchComments, className, style })`
 
@@ -2693,7 +2702,7 @@ Props: controller (useIssueReport), solutionsLabel / appliedLabel / answeredLabe
 ### ConfidenceGates
 **Tier:** Pattern helper
 ------------------------------------------------------------------------------------------ 
-Pattern helper: approval-readiness gates — built from ProgressRing, ReadinessStatus, Indicator, Tooltip. "Approval readiness" + one status-readiness-molecule per gate (Figma: content-card top slot, 30:73048). Passed gates read
+Pattern helper: approval-readiness gates — built from ProgressRing, Status (kind readiness), Indicator, Tooltip. "Approval readiness" + one status-readiness-molecule per gate (Figma: content-card top slot, 30:73048). Passed gates read
 "Passed"; open ones show an XS indicator per kind, "resolved/total", with the kind as tooltip ("The tooltip appears on hover").
 `function ConfidenceGates({ controller: c, label = 'Approval readiness', className })`
 
@@ -2992,55 +3001,76 @@ use a NumberField with a unit.
 
 Examples (read before using any component below — shows the data shapes props expect): https://shinyc01.github.io/catalyst-design-system-2/src/gallery/states.jsx
 
-### EmptyState
+### RegionState
 **Tier:** Component
 **In handovers:** placed 2× (Build) · usual: Size frame 2147228119 100%
-Figma: empty-state-organism (3782:18464)
+Figma: empty-state-organism (3782:18464); renamed RegionState (G6-4, owner Dec 10: it covers every state a region can be in, not only
+empty). IFS.EmptyState is a deprecated alias until 3.0. Classes keep ifs-empty until the class-prefix sweep.
 Figma has no cause/size variants (one placeholder axis "Size=Frame 2147228119" + six booleans); the canvas notes define
 the causes and two sizes, so they are props here. Each cause sets the defaults Figma draws for it; any part can be overridden.
-Props: cause first-run|empty-container|all-done|error|no-access|no-results-similar|no-results (notes' "When" column),
+Props: cause first-run|empty-container|all-done|error|no-access|no-results-similar|no-results|loading (notes' "When" column),
 size section|full (Section = inside a card/panel, hugs; Full = page/main region, fills and centres),
-heading (required), body, icon (media icon name; null hides media = show-media-icon), tone neutral|success|warning,
+heading (required; with cause="loading" it is the loading text, default "Loading…"), body, icon (media icon name; null hides media = show-media-icon), tone neutral|success|warning,
 suggestions (array of labels → chips = show-suggestion-chips), onSuggestion(label),
 primaryAction / secondaryAction = { label, icon, onClick, type } (show-primary-button / show-tertiary-button; secondary is Tertiary).
-`function EmptyState({ cause = 'first-run', size = 'section', heading, body, icon, tone, suggestions, onSuggestion, primaryAction, secondaryAction, className, ...rest })`
+cause="loading" (G6-4, Dec 10; was the stacked Spinner, empty-state-spinner-molecule 3782:24081): the disc with the loader ring and
+the text below, no buttons, announced politely; announce={false} drops the live role inside a region that already announces (Skeleton loading).
+`function RegionState({ cause = 'first-run', size = 'section', heading, body, icon, tone, suggestions, onSuggestion, primaryAction, secondaryAction, announce = true, className, ...rest })`
+
+### EmptyState
+**Tier:** Component
+EmptyState: the old name of RegionState (owner Dec 10, G6-4), deprecated until 3.0 (warns once): use RegionState.
+`function EmptyState(props)`
 
 ### Spinner
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: empty-state-spinner-molecule (3782:24081)
-Indeterminate or shapeless wait where no layout can be previewed. Props: text (Figma "Loading..."; the kit uses the
-ellipsis character, guide/rules.md 8.23), showText (show-text).
-announce=false: no live role of its own, for a Spinner inside a region that already announces (LoadingRegion; G5, rule 9.19).
-`function Spinner({ text = 'Loading…', showText = true, announce = true, className, ...rest })`
+The loader ring (system-loader): eight still lines, one at a time grows outward (rule 7.2). The building block of InlineLoading,
+RegionState cause="loading" and Button loading.
+Props: ring (G6-4, Dec 10: the bare ring only, aria-hidden; size 12 | 16 | 24, default 16).
+Without ring, Spinner keeps its old output for the callers that use it (the 40 disc + ring + text below, polite): that stacked look is
+RegionState cause="loading" now; use that in new screens. text (default "Loading…", the ellipsis character, rule 8.23), showText,
+announce=false (no live role of its own inside a region that already announces; rule 9.9).
+`function Spinner({ ring, size = 16, text = 'Loading…', showText = true, announce = true, className, ...rest })`
+
+### InlineLoading
+**Tier:** Component
+**In handovers:** no handover screen uses it yet (may be newer than the handovers)
+Figma: empty-state-loading-more-molecule (3782:24082); renamed InlineLoading (G6-4, owner Dec 10). A small loader and text in a line:
+the end of a list that is appending items ("Loading more…"), a panel row, saving ("Saving…"). Polite.
+Props: children = the text (default "Loading…"). IFS.LoadingMore is a deprecated alias until 3.0 (its default text stays "Loading more…").
+`function InlineLoading({ children = 'Loading…', className, ...rest })`
 
 ### LoadingMore
 **Tier:** Component
-**In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: empty-state-loading-more-molecule (3782:24082) — appending items to a list that is already visible.
-`function LoadingMore({ children = 'Loading more…', className, ...rest })`
+LoadingMore: the old name of InlineLoading (owner Dec 10, G6-4), deprecated until 3.0 (warns once): use InlineLoading.
+`function LoadingMore({ children = 'Loading more…', ...props })`
 
 ### Skeleton
 **Tier:** Component
-Skeleton block — not a Figma component. Content States › Skeleton defines skeletons as blank shapes built inside the
-component that owns the async data (stat card, content card, table cells already have Figma Loading variants: use those).
-Use this only to compose a skeleton for an owning component that has no Loading variant.
-One skeleton look (L1, Nov 24): static shapes on the skeleton fill with a slow pulse (.ifs-sk); every Loading variant uses the same.
-Props: width, height, shape bar|circle|block|field. Always aria-hidden, never focusable, never contains text.
+Skeleton (G6-5, owner Dec 10: one component; LoadingRegion folded in). Not a Figma component. Content States › Skeleton defines
+skeletons as blank shapes built inside the component that owns the async data (stat card, content card, table cells already have
+Figma Loading variants: use those).
+One skeleton look (L1, Nov 24): static shapes on the skeleton fill (--color-background-skeleton, which reads --color-background-neutral-soft
+in both themes, G6-5) with a slow pulse (.ifs-sk); every Loading variant uses the same.
+Alone: a shape. Props: width, height, shape bar|circle|block|field. Always aria-hidden, never focusable, never contains text.
 shape="field" (2.0.11, IF-19; Figma Form card "loading shows skeletons in place of the fields"): a label bar over a box at the field
 height; size l (default) | m picks the box height (--size-control-l / -m); width = the field width.
-`function Skeleton({ width = '100%', height = 16, shape = 'bar', size = 'l', className, style })`
+Wrapped around content (rule 7.2: skeletons only in the component that owns the data; rule 8.23): pass `loading` and the loaded content
+as children. Props: loading, skeleton (node shown while loading — a Loading variant or Skeleton shapes; omit for an unknown shape →
+RegionState cause="loading"), delay (ms before the skeleton shows; fast loads never flash, default 300), minDuration (ms it stays once
+shown, default 300), label (announced "Loading <label>" / "Loaded"), children = loaded content (or the region state — decided by the
+caller after loading).
+Which indicator, when (L2, rule 8.23): under 300 ms nothing · 300 ms–10 s with a known layout → skeleton, kept at least 300 ms ·
+unknown shape → RegionState cause="loading" (an action → Button loading) · over 10 s → determinate progress saying what and how far,
+Cancel where possible, the page stays usable · appending to a list → InlineLoading.
+`function Skeleton({ loading, children, width = '100%', height = 16, shape = 'bar', size = 'l', className, style, ...rest })`
 
 ### LoadingRegion
 **Tier:** Component
-Loading wrapper for the component that owns async data (rule 7.2: skeletons only in the component that owns the data; rule 8.23).
-Props: loading, skeleton (node shown while loading — a Loading variant or Skeleton blocks; omit for an unknown shape → Spinner),
-delay (ms before the skeleton shows; fast loads never flash, default 300), minDuration (ms it stays once shown, default 300),
-label (announced "Loading <label>" / "Loaded"), children = loaded content (or the empty state — decided by the caller after loading).
-Which indicator, when (L2, rule 8.23): under 300 ms nothing · 300 ms–10 s with a known layout → skeleton, kept at least 300 ms ·
-unknown shape → Spinner (an action → Button loading) · over 10 s → determinate progress saying what and how far, Cancel where possible,
-the page stays usable · appending to a list → LoadingMore.
-`function LoadingRegion({ loading, skeleton, delay = 300, minDuration = 300, label = '', children, className, ...rest })`
+LoadingRegion: the old name of Skeleton wrapped around content (owner Dec 10, G6-5), deprecated until 3.0 (warns once): use
+<Skeleton loading={…} skeleton={…}>content</Skeleton>.
+`function LoadingRegion({ loading, ...props })`
 
 ### FtaButton
 **Tier:** Component

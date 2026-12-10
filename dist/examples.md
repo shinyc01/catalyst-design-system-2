@@ -878,14 +878,43 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### StatusIndicator
+### Indicator
 ```jsx
-  IFS_GALLERY.push({ name: 'StatusIndicator', figma: 'status-indicator-atom (789:39211)', render: () => <>
-    {[false, true].map(s => (
-      <Row key={String(s)} label={s ? 'stroke' : 'no stroke'}>
-        {['default', 'error', 'success', 'warning', 'cooper', 'blue'].map(st => <StatusIndicator key={st} state={st} stroke={s} />)}
+  IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251) + status-indicator-atom (789:39211); the dot alone was StatusIndicator (G6-6, owner Dec 10)', render: () => <>
+    {['s', 'xs'].map(z => (
+      <Row key={z} label={z} style={{ gap: 'var(--space-600)' }}>
+        {['warning', 'success', 'danger', 'info', 'accent', 'neutral', 'cooper', 'archive', 'loading'].map(t => <Indicator key={t} size={z} type={t}>text</Indicator>)}
       </Row>
     ))}
+    {[false, true].map(st => (
+      <Row key={String(st)} label={st ? 'no text, stroke' : 'no text (label for screen readers)'}>
+        {['neutral', 'danger', 'success', 'warning', 'cooper', 'info'].map(t => <Indicator key={t} type={t} stroke={st} label={t} />)}
+      </Row>
+    ))}
+    <Row label="button right"><Indicator type="info" buttonRight="system-close" buttonLabel="Remove">text</Indicator></Row>
+  </> });
+```
+
+### Status
+```jsx
+  IFS_GALLERY.push({ name: 'Status', figma: 'status-risk-molecule (69:1729), status-readiness-molecule (1440:5273), Patterns status (12:210060); was RiskStatus / ReadinessStatus / ApprovalStatus (G6-7, owner Dec 10)', render: () => <>
+    {['success', 'warning', 'danger'].map(t => (
+      <Row key={t} label={`risk ${t}`} style={{ gap: 'var(--space-800)' }}>
+        <Status kind="risk" type={t} onClick={() => {}} />
+        <Status kind="risk" type={t} state="hover" onClick={() => {}} />
+        <Status kind="risk" type={t} disabled onClick={() => {}} />
+        <Status kind="risk" type={t} state="focus" onClick={() => {}} />
+        {t === 'success' && <Status kind="risk" loading />}
+      </Row>
+    ))}
+    {['success', 'warning', 'danger', 'in-progress', 'active', 'loading'].map(t => (
+      <Row key={t} label={`readiness ${t}`} style={{ gap: 'var(--space-500)' }}>
+        <div style={{ width: 164 }}><Status kind="readiness" type={t} end="Text">Text</Status></div>
+        {t !== 'success' && <div style={{ width: 164 }}><Status kind="readiness" type={t} indicators={[{ type: 'danger', label: 'text' }, { type: 'warning', label: 'text' }]}>Text</Status></div>}
+      </Row>
+    ))}
+    <Row label="approval (mark)">{['success', 'rejected', 'awaiting', 'empty'].map(t => <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-150)' }}><Status kind="approval" type={t} /><span className="t-body-m-regular">{t}</span></span>)}</Row>
+    <Row label="approval (row)"><div style={{ width: 240 }}><Status kind="approval" type="awaiting" layout="row" end="Mia Chen" /></div></Row>
   </> });
 ```
 
@@ -900,45 +929,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <Row label="loading"><Avatar type="loading" /></Row>
     <Row label="sizes + status">{['xs', 's', 'm', 'l', 'xl'].map(z => <Avatar key={z} size={z} initials="UN" status="check" />)}</Row>
     <Row label="status types">{['check', 'online', 'offline', 'warning', 'error'].map(st => <Avatar key={st} size="l" type="auto" name={`Tom ${st}`} status={st} />)}</Row>
-  </> });
-```
-
-### RiskStatus
-```jsx
-  IFS_GALLERY.push({ name: 'RiskStatus', figma: 'status-risk-molecule (69:1729)', render: () => <>
-    {['success', 'warning', 'error'].map(t => (
-      <Row key={t} label={t} style={{ gap: 'var(--space-800)' }}>
-        <RiskStatus type={t} onClick={() => {}} />
-        <RiskStatus type={t} state="hover" onClick={() => {}} />
-        <RiskStatus type={t} disabled onClick={() => {}} />
-        <RiskStatus type={t} state="focus" onClick={() => {}} />
-        {t === 'success' && <RiskStatus loading />}
-      </Row>
-    ))}
-  </> });
-```
-
-### ReadinessStatus
-```jsx
-  IFS_GALLERY.push({ name: 'ReadinessStatus', figma: 'status-readiness-molecule (1440:5273)', render: () => <>
-    {['done', 'warning', 'error', 'in-progress', 'active', 'loading'].map(t => (
-      <Row key={t} label={t} style={{ gap: 'var(--space-500)' }}>
-        <div style={{ width: 164 }}><ReadinessStatus type={t} end="Text">Text</ReadinessStatus></div>
-        {t !== 'done' && <div style={{ width: 164 }}><ReadinessStatus type={t} indicators={[{ type: 'red', label: 'text' }, { type: 'orange', label: 'text' }]}>Text</ReadinessStatus></div>}
-      </Row>
-    ))}
-  </> });
-```
-
-### Indicator
-```jsx
-  IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251)', render: () => <>
-    {['s', 'xs'].map(z => (
-      <Row key={z} label={z} style={{ gap: 'var(--space-600)' }}>
-        {['orange', 'green', 'red', 'blue', 'purple', 'gray', 'cooper', 'archive', 'loading'].map(t => <Indicator key={t} size={z} type={t}>text</Indicator>)}
-      </Row>
-    ))}
-    <Row label="button right"><Indicator type="blue" buttonRight="system-close" buttonLabel="Remove">text</Indicator></Row>
   </> });
 ```
 
@@ -1855,13 +1845,6 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <P900 title="Only version history (no approval chain)"><ActivityPanel layout="static" defaultVersions={Q1_VERSIONS} /></P900>
     </div>;
   } });
-```
-
-### ApprovalStatus
-```jsx
-  IFS_GALLERY.push({ name: 'ApprovalStatus', figma: 'status (12:210060)', render: () => (
-    <Row label="type">{['success', 'rejected', 'awaiting', 'empty'].map(t => <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-150)' }}><ApprovalStatus type={t} /><span className="t-body-m-regular">{t}</span></span>)}</Row>
-  ) });
 ```
 
 ### InvestmentValueImpact
@@ -3141,22 +3124,23 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
-### EmptyState
+### RegionState
 ```jsx
-  IFS_GALLERY.push({ name: 'EmptyState', figma: 'empty-state-organism (3782:18464)', render: () => <>
+  IFS_GALLERY.push({ name: 'RegionState', figma: 'empty-state-organism (3782:18464) + empty-state-spinner-molecule (3782:24081); was EmptyState (G6-4, owner Dec 10)', render: () => <>
     <IFS.Inline gap="600" wrap style={grid}>
-      <Cell title="cause=first-run" h={180}><EmptyState cause="first-run" heading="No value frameworks yet" body="Create your first framework to start planning." primaryAction={{ label: 'Create framework' }} /></Cell>
-      <Cell title="cause=empty-container" h={180}><EmptyState cause="empty-container" heading="No models in this framework" body="Add a model to start scoring investments." primaryAction={{ label: 'Add model' }} /></Cell>
-      <Cell title="cause=all-done" h={180}><EmptyState cause="all-done" heading="All caught up" body="No frameworks are pending approval right now." /></Cell>
-      <Cell title="cause=error" h={180}><EmptyState cause="error" heading="Couldn’t load frameworks" body="The server didn’t respond. Try again in a minute." primaryAction={{}} /></Cell>
-      <Cell title="cause=no-access" h={180}><EmptyState cause="no-access" heading="You don’t have access to this framework" body="Ask the framework owner to share it with you." primaryAction={{}} /></Cell>
-      <Cell title="cause=no-results-similar" h={180}><EmptyState cause="no-results-similar" heading="No results for “WDRM-2”" body="You might be looking for" suggestions={['WDRM-1', 'WDRM-5', 'WDRM-6']} /></Cell>
-      <Cell title="cause=no-results" h={180}><EmptyState cause="no-results" heading="No frameworks match your filters" body="Try a different term, or clear filters to see all frameworks." primaryAction={{}} /></Cell>
-      <Cell title="all parts (anatomy)" h={180}><EmptyState heading="Heading" body="One or two sentences: why it’s empty and what to do." suggestions={['{label}', '{label} ', '{label}  ']} secondaryAction={{ label: '{label}', icon: 'system-star-favourite' }} primaryAction={{ label: '{label}', icon: 'system-star-favourite' }} /></Cell>
+      <Cell title="cause=first-run" h={180}><RegionState cause="first-run" heading="No value frameworks yet" body="Create your first framework to start planning." primaryAction={{ label: 'Create framework' }} /></Cell>
+      <Cell title="cause=empty-container" h={180}><RegionState cause="empty-container" heading="No models in this framework" body="Add a model to start scoring investments." primaryAction={{ label: 'Add model' }} /></Cell>
+      <Cell title="cause=all-done" h={180}><RegionState cause="all-done" heading="All caught up" body="No frameworks are pending approval right now." /></Cell>
+      <Cell title="cause=error" h={180}><RegionState cause="error" heading="Couldn’t load frameworks" body="The server didn’t respond. Try again in a minute." primaryAction={{}} /></Cell>
+      <Cell title="cause=no-access" h={180}><RegionState cause="no-access" heading="You don’t have access to this framework" body="Ask the framework owner to share it with you." primaryAction={{}} /></Cell>
+      <Cell title="cause=no-results-similar" h={180}><RegionState cause="no-results-similar" heading="No results for “WDRM-2”" body="You might be looking for" suggestions={['WDRM-1', 'WDRM-5', 'WDRM-6']} /></Cell>
+      <Cell title="cause=no-results" h={180}><RegionState cause="no-results" heading="No frameworks match your filters" body="Try a different term, or clear filters to see all frameworks." primaryAction={{}} /></Cell>
+      <Cell title="cause=loading" h={180}><RegionState cause="loading" heading="Loading frameworks…" /></Cell>
+      <Cell title="all parts (anatomy)" h={180}><RegionState heading="Heading" body="One or two sentences: why it’s empty and what to do." suggestions={['{label}', '{label} ', '{label}  ']} secondaryAction={{ label: '{label}', icon: 'system-star-favourite' }} primaryAction={{ label: '{label}', icon: 'system-star-favourite' }} /></Cell>
     </IFS.Inline>
     <Row label="size=full">
       <div style={{ width: 640, height: 300, display: 'flex', background: 'var(--color-background-neutral-soft)', borderRadius: 'var(--radius-floating)' }}>
-        <EmptyState size="full" cause="empty-container" heading="No models in this framework" body="Add a model to start scoring investments." primaryAction={{ label: 'Add model' }} />
+        <RegionState size="full" cause="empty-container" heading="No models in this framework" body="Add a model to start scoring investments." primaryAction={{ label: 'Add model' }} />
       </div>
     </Row>
   </> });
@@ -3164,52 +3148,35 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 
 ### Spinner
 ```jsx
-  IFS_GALLERY.push({ name: 'Spinner', figma: 'empty-state-spinner-molecule (3782:24081)', render: () => <>
-    <Row label="show-text"><Spinner /><Spinner showText={false} /></Row>
+  IFS_GALLERY.push({ name: 'Spinner', figma: 'the loader ring (system-loader); the stacked look is RegionState cause="loading" (G6-4)', render: () => <>
+    <Row label="ring (the building block)"><Spinner ring size={12} /><Spinner ring /><Spinner ring size={24} /></Row>
+    <Row label="no options (kept for old callers)"><Spinner /><Spinner showText={false} /></Row>
   </> });
 ```
 
-### LoadingMore
+### InlineLoading
 ```jsx
-  IFS_GALLERY.push({ name: 'LoadingMore', figma: 'empty-state-loading-more-molecule (3782:24082)', render: () => <Row label="default"><LoadingMore /></Row> });
+  IFS_GALLERY.push({ name: 'InlineLoading', figma: 'empty-state-loading-more-molecule (3782:24082); was LoadingMore (G6-4, owner Dec 10)', render: () => <>
+    <Row label="end of a list"><InlineLoading>Loading more…</InlineLoading></Row>
+    <Row label="saving"><InlineLoading>Saving…</InlineLoading></Row>
+  </> });
 ```
 
 ### Skeleton
 ```jsx
-  IFS_GALLERY.push({ name: 'Skeleton', figma: 'Content States › Skeleton (4759:9600)', render: () => {
+  IFS_GALLERY.push({ name: 'Skeleton', figma: 'Content States › Skeleton (4759:9600); wraps content with loading (was LoadingRegion, G6-5)', render: () => {
     function Demo() {
       const [loading, setLoading] = React.useState(true);
       return <>
-        <Row label="LoadingRegion"><Button size="s" onClick={() => setLoading(l => !l)}>{loading ? 'Finish loading' : 'Reload'}</Button></Row>
-        <Row label="owning component">
-          <div style={{ width: 286 }}><LoadingRegion loading={loading} label="stat" skeleton={<StatCard size="s" loading />}><StatCard size="s" title="Total capex" value="$4.2M" trend="+4%" /></LoadingRegion></div>
-          <div style={{ width: 286 }}><LoadingRegion loading={loading} label="results" /></div>
+        <Row label="loading"><Button size="s" onClick={() => setLoading(l => !l)}>{loading ? 'Finish loading' : 'Reload'}</Button></Row>
+        <Row label="wrapped around content">
+          <div style={{ width: 286 }}><Skeleton loading={loading} label="stat" skeleton={<StatCard size="s" loading />}><StatCard size="s" title="Total capex" value="$4.2M" trend="+4%" /></Skeleton></div>
+          <div style={{ width: 286 }}><Skeleton loading={loading} label="results" /></div>
         </Row>
       </>;
     }
     return <>
-      <Row label="shapes"><Skeleton width={180} height={14} /><Skeleton shape="circle" width={32} height={32} /><Skeleton shape="block" width={180} height={56} /></Row>
-      <Demo />
-    </>;
-  } });
-```
-
-### LoadingRegion
-(from the Skeleton example)
-```jsx
-  IFS_GALLERY.push({ name: 'Skeleton', figma: 'Content States › Skeleton (4759:9600)', render: () => {
-    function Demo() {
-      const [loading, setLoading] = React.useState(true);
-      return <>
-        <Row label="LoadingRegion"><Button size="s" onClick={() => setLoading(l => !l)}>{loading ? 'Finish loading' : 'Reload'}</Button></Row>
-        <Row label="owning component">
-          <div style={{ width: 286 }}><LoadingRegion loading={loading} label="stat" skeleton={<StatCard size="s" loading />}><StatCard size="s" title="Total capex" value="$4.2M" trend="+4%" /></LoadingRegion></div>
-          <div style={{ width: 286 }}><LoadingRegion loading={loading} label="results" /></div>
-        </Row>
-      </>;
-    }
-    return <>
-      <Row label="shapes"><Skeleton width={180} height={14} /><Skeleton shape="circle" width={32} height={32} /><Skeleton shape="block" width={180} height={56} /></Row>
+      <Row label="alone: shapes"><Skeleton width={180} height={14} /><Skeleton shape="circle" width={32} height={32} /><Skeleton shape="block" width={180} height={56} /></Row>
       <Demo />
     </>;
   } });
