@@ -371,7 +371,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-notification__main::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .ifs-notification--clickable:has(.ifs-notification__main:focus-visible){box-shadow:var(--focus-ring)}
 .ifs-notification__lead{position:relative;flex:none;width:var(--size-32);height:var(--size-32)}
-.ifs-notification__count{position:absolute;left:var(--size-16);top:-0.5625rem;backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* ltr: badge offset on icon art */
+.ifs-notification__count{position:absolute;left:var(--size-16);top:-0.5625rem;background:var(--color-background-notification-count)} /* owner Dec 10: solid, not see-through */ /* ltr: badge offset on icon art */
 .ifs-notification__content{display:flex;flex-direction:column;gap:var(--space-100);flex:1;min-width:0}
 .ifs-notification__title-row{display:flex;align-items:flex-start;gap:var(--space-200)}
 .ifs-notification--has-tag .ifs-notification__title-row{min-height:var(--size-20)}
@@ -407,13 +407,17 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-notification-group--collapsed > .ifs-notification{z-index:1;backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft))}
 .ifs-notification-group--expanded{gap:var(--space-200)} /* Figma 8 between the cards (2:113309, 2:116661) */
 .ifs-notification-group--expanded .ifs-notification__count{display:none} /* expanded, the counter goes (2:113309, 2:116661) */
-.ifs-notification-group__less{width:100%}
-/* Plain stack, expanded (2:113309; owner Dec 10): the item name as a small heading, then each update as its own full-width card (own hover and
-   click), then a full-width Tertiary "Show less". Figma's H3 capitals become Label/S/medium in text soft (rule 2.3: no capitals). */
-.ifs-notification-group__heading{padding:var(--space-100) 0 0;color:var(--color-text-soft);font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking)}
+/* "Show less" (owner Dec 10): at the top, so nobody scrolls to the end to close a group; Tertiary S at the end. Plain stack: on the item
+   name's line. Cooper summary: right under the summary row. Cards inside a group drop the item code from their place line (the heading or
+   the summary already names it) and keep the rest. */
+.ifs-notification-group__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);min-width:0}
+.ifs-notification-group__less{margin-inline-start:auto;flex:none}
+/* Plain stack, expanded (2:113309; owner Dec 10): the item name as a small heading with "Show less" at its end, then each update as its own
+   full-width card (own hover and click). Figma's H3 capitals become Label/S/medium in text soft (rule 2.3: no capitals). */
+.ifs-notification-group__heading{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-text-soft);font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking)}
 /* Cooper summary, expanded (2:116661, dev-note 4-0-b; owner Dec 10): one panel in the card fill with no hover of its own; the summary on top
-   as a row with the nested rows' shape, padding and hover (no fill at rest), the updates nested inside, --space-200 in and apart, then
-   "Show less", the only way to collapse it. Nested rows are a card in a card (--color-surface-nested; hover and pressed the raised states). */
+   as a row with the nested rows' shape, padding and hover (no fill at rest), "Show less" right under it (the only way to collapse it), then
+   the updates nested inside, --space-200 in and apart. Nested rows are a card in a card (--color-surface-nested; hover and pressed the raised states). */
 .ifs-notification-group--summary{padding:var(--space-200);border-radius:var(--radius-control);background:var(--color-surface-notification)}
 .ifs-notification-group--summary > .ifs-notification-group__summary{--fill:var(--color-background-transparent)}
 .ifs-notification-group__list{display:flex;flex-direction:column;gap:var(--space-200)}

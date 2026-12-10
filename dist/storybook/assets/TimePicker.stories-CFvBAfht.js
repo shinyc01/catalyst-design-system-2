@@ -1,4 +1,0 @@
-import{I as a}from"./selection-CUXTGPot.js";import{I as i}from"./theme-light-BTnFuEJq.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const n=a.find(s=>s.name==="TimePicker"),u={title:"Selection/TimePicker",component:i.TimePicker,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Time picker (Composition 15497:12972 · anatomy 15497:13020)"}}}},e={name:"All variants & states",render:()=>n.render()};var r,t,o;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(o=(t=e.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};const A=["AllVariants"];export{e as AllVariants,A as __namedExportsOrder,u as default};

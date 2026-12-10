@@ -27,6 +27,7 @@
 --color-surface-notification-hover: var(--palette-white-alpha-15)
 --color-surface-notification-pressed: var(--palette-white-alpha-10)
 --color-surface-notification-layer: var(--palette-white-alpha-15)
+--color-background-notification-count: var(--palette-core-150)
 --color-text: var(--palette-core-1000)
 --color-text-soft: var(--palette-core-750)
 --color-text-softer: var(--palette-core-600)

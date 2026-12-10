@@ -211,12 +211,27 @@ function SideNavTree({ tree = [], sections = [], ...rest }) {
 // nothing unread in view the button is disabled (hasUnread={false}); with no notifications at all it is not shown.
 // Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.
 // Props: open / defaultOpen / onOpenChange (Esc closes; the bell toggles it), title, tabs ([{ value, label }]), tab / defaultTab / onTabChange,
-// onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style.
+// onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style,
+// anchor (the bell: an element or a ref; owner Dec 10, the tray opens like a popover from it, its end edge lined up with the bell's).
 function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true,
   markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline,
-  className, style }) {
+  anchor, className, style }) {
   const items = React.Children.toArray(children);
   const tabsRef = React.useRef(null);
+  const [end, setEnd] = React.useState(null);
+  const anchorEl = () => anchor && (anchor.current !== undefined ? anchor.current : anchor);
+  React.useLayoutEffect(() => { // the end edge follows the bell (popover placement); recomputed on resize
+    if (inline || !open) return undefined;
+    const place = () => { const el = anchorEl(); if (!el || !el.getBoundingClientRect) { setEnd(null); return; }
+      const r = el.getBoundingClientRect(), rtl = getComputedStyle(el).direction === 'rtl';
+      setEnd(`${Math.max(0, rtl ? r.left : window.innerWidth - r.right)}px`); };
+    place(); window.addEventListener('resize', place); return () => window.removeEventListener('resize', place);
+  }, [open, anchor, inline]);
+  React.useEffect(() => { // outside click closes it, like a popover; the bell itself toggles it
+    if (inline || !open || !onOpenChange) return undefined;
+    const down = e => { const el = anchorEl(); if (e.target.closest && e.target.closest('.ifs-notification-tray')) return; if (el && el.contains && el.contains(e.target)) return; onOpenChange(false); };
+    document.addEventListener('pointerdown', down); return () => document.removeEventListener('pointerdown', down);
+  }, [open, anchor, inline, onOpenChange]);
   const fade = IFS.useScrollFade(tabsRef, !!tabs, [tabs && tabs.length]);
   const [innerTab, setInnerTab] = React.useState(defaultTab);
   const current = tab !== undefined ? tab : innerTab;
@@ -232,7 +247,7 @@ function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notificati
   </>;
   return (
     <IFS.Drawer open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} inline={inline} height={height} title={title}
-      collapsible={false} resizable={false} showClose={false} actions={actions} className={IFS.cx('ifs-notification-tray', className)} style={style}
+      collapsible={false} resizable={false} showClose={false} actions={actions} className={IFS.cx('ifs-notification-tray', className)} style={end ? { '--notification-tray-end': end, ...style } : style}
       segmented={tabs && <div ref={tabsRef} data-fade={fade || undefined} className="ifs-chip-row--scroll ifs-notification-tray__tabs">
         <IFS.SegmentedControl fullWidth options={tabs} value={tab} defaultValue={defaultTab} aria-label="Notification categories"
           onChange={(v, o) => { setInnerTab(v); onTabChange && onTabChange(v, o); }} /></div>}>

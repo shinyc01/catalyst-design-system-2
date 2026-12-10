@@ -45,7 +45,8 @@
 --color-surface-notification:var(--palette-white-alpha-40); /* owner Dec 10: as the Light page cards (white 40) */
 --color-surface-notification-hover:var(--palette-white-alpha-75);
 --color-surface-notification-pressed:var(--palette-white-alpha-60);
---color-surface-notification-layer:var(--color-surface-notification); /* the stack layers: the card fill (white 40) already reads on the Light tray */
+--color-surface-notification-layer:var(--palette-white-alpha-20); /* owner Dec 10: the layers behind a collapsed group sit lower than the white 40 card, closer to the tray */
+--color-background-notification-count:var(--palette-core-1000); /* owner Dec 10: the group counter is solid white, no see-through */
 /* Text (ladder: the Dark page and text swap ends; soft and softer mirror #cccccc -> #333333, #999999 -> #666666) */
 --color-text:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
 --color-text-soft:var(--palette-core-300); /* Figma Light: owner Dec 4: core grey, not lavender (Figma lavender 700) (Dec 3 draft: core-200) */

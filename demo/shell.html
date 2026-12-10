@@ -62,7 +62,7 @@ function initialTheme() { const q = (location.search + location.hash).match(/[?&
 function applyTheme(t) { IFS.setTheme(t); try { localStorage.setItem('catalyst-demo-theme', t); } catch (e) {} }
 IFS.setTheme(initialTheme());
 const currentTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-function openNotifications() { window.__openNotifications && window.__openNotifications(); }
+function openNotifications(e) { window.__openNotifications && window.__openNotifications(e); }
 // The bell opens the notification tray (owner Dec 10): one tray on every screen, under the nav bar. Plain stack + Cooper summary groups.
 const NOTIF_TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
 const NOTIFS = [
@@ -83,7 +83,7 @@ const NOTIFS = [
   { id: 'n5', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper found 4 new risks', details: 'New matches for your followed search “feeder overload”', meta: 'Followed search · Risks', time: '14:30', read: true },
   { id: 'n6', category: 'Follows', avatar: { initials: 'LN' }, title: 'L. Nguyen deleted INV-2025-0733', details: 'Removed from the plan', meta: 'INV-2025-0733 · Pump Station Upgrade', time: 'Tue', read: true, unavailable: true },
 ];
-function DemoNotifications({ open, onOpenChange, toast }) {
+function DemoNotifications({ open, onOpenChange, anchor, toast }) {
   const [tab, setTab] = React.useState('All');
   const [readIds, setReadIds] = React.useState([]);
   const isRead = n => !!n.read || readIds.includes(n.id);
@@ -92,7 +92,7 @@ function DemoNotifications({ open, onOpenChange, toast }) {
     unavailable: n.unavailable, tag: tab === 'All' ? n.category : undefined, onClick: () => go(n) });
   const all = NOTIFS.flatMap(n => [n, ...(n.group || [])]);
   const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
-  return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} tabs={NOTIF_TABS} tab={tab} onTabChange={setTab} onFilter={() => toast('Filters')}
+  return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={NOTIF_TABS} tab={tab} onTabChange={setTab} onFilter={() => toast('Filters')}
     hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setReadIds(all.map(n => n.id))}
     empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
     {shown.map(n => n.group ? <IFS.NotificationCard {...card(n)} summary={n.summary} group={n.group.map(card)} /> : <IFS.NotificationCard {...card(n)} />)}
@@ -142,7 +142,9 @@ function App() {
   const [settings, setSettings] = React.useState(() => /~settings/.test(location.hash));
   window.__openSettings = () => setSettings(true);
   const [notifs, setNotifs] = React.useState(() => /~notifications/.test(location.hash));
-  window.__openNotifications = () => setNotifs(o => !o);
+  const [bell, setBell] = React.useState(null);
+  window.__openNotifications = e => { setBell(e && e.currentTarget ? e.currentTarget : document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); setNotifs(o => !o); };
+  React.useEffect(() => { if (notifs && !bell) setBell(document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); }, [notifs, id]);
   React.useEffect(() => { const on = () => { setVw(window.innerWidth); setVh(window.innerHeight); }; window.addEventListener('resize', on);
     const hc = () => setId(screenFromHash()); window.addEventListener('hashchange', hc); return () => { window.removeEventListener('resize', on); window.removeEventListener('hashchange', hc); }; }, []);
   const showToast = React.useCallback((msg) => { setToast(msg); clearTimeout(window.__tt); window.__tt = setTimeout(() => setToast(null), 3000); }, []);
@@ -153,7 +155,7 @@ function App() {
     <div className="app">
       <scr.Comp key={scr.id} bp={bpOf(vw)} height={vh} />
       <DisplaySettings open={settings} onClose={() => setSettings(false)} />
-      <DemoNotifications open={notifs} onOpenChange={setNotifs} toast={showToast} />
+      <DemoNotifications open={notifs} onOpenChange={setNotifs} anchor={bell} toast={showToast} />
       {toast && Snackbar && <div style={{ position: 'absolute', top: 64, insetInlineEnd: 24, zIndex: 900 }}><Snackbar title={toast} onClose={() => setToast(null)} /></div>}
     </div>
   </ToastCtx.Provider>;

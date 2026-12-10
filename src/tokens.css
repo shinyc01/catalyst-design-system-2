@@ -41,6 +41,7 @@
 --color-surface-notification-hover:var(--palette-white-alpha-15);
 --color-surface-notification-pressed:var(--palette-white-alpha-10);
 --color-surface-notification-layer:var(--palette-white-alpha-15); /* owner Dec 10: the stack layers behind a collapsed group, one step above the card fill, so they read as clearly as Light's */
+--color-background-notification-count:var(--palette-core-150); /* owner Dec 10: the group counter on the avatar is solid (no see-through), the look white 15 has on the tray */
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
 --color-text-soft:var(--palette-core-750);

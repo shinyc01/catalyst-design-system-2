@@ -633,12 +633,13 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
 // Enter / Space); "Show less" (aria-expanded, aria-controls the group) collapses it and returns focus to the card. expanded / defaultExpanded /
 // onExpandedChange. Two layouts, picked by summary (owner Dec 10):
 // - Plain stack (no summary): the card is the newest update as written; group holds the others (count defaults to group.length + 1).
-//   Expanded: a small heading with the item name (heading; default the first part of meta, e.g. "INV-2025-0842", handover 2:113309), then
-//   every update as its own full-width card with its own hover and onClick, then "Show less".
+//   Expanded: a small heading with the item name (heading; default the first part of meta, e.g. "INV-2025-0842", handover 2:113309) with
+//   "Show less" (Tertiary S) at its end, then every update as its own full-width card with its own hover and onClick.
 // - Cooper summary (summary = the summary's title, or an object of card props over the card's own; the old type="grouped" also means this):
 //   the card is Cooper's summary; group holds all N updates (count defaults to group.length). Expanded: one panel in the card fill (no hover
-//   of its own), the summary on top as a row (the nested rows' shape, padding and hover; onClick opens the item), the updates nested inside,
-//   then "Show less", the only way to collapse it.
+//   of its own), the summary on top as a row (the nested rows' shape, padding and hover; onClick opens the item), "Show less" (Tertiary S,
+//   at the end) right under it, the only way to collapse it, then the updates nested inside.
+// Inside an expanded group the cards drop the item code from meta (the heading or the summary names it; owner Dec 10).
 // Collapsed, the dot shows while any update is unread; expanded, each card shows its own (dev-note 1-4-5). Expanding or reading never
 // changes the count, the order or the headline.
 let notifOldPropsWarned = false;
@@ -697,9 +698,11 @@ function NotificationGroup({ group = [], summary, heading, expanded, defaultExpa
   const allRead = ownRead && group.every(g => g.read === true || g.read === 'read');
   const headClick = head.onClick || onClick;
   const collapse = () => { setExp(false); requestAnimationFrame(() => headRef.current && headRef.current.focus()); };
-  const less = <IFS.Button key="less" type="tertiary" size="m" iconRight="arrow-chevron-up" className="ifs-notification-group__less" aria-expanded="true"
+  const less = <IFS.Button key="less" type="tertiary" size="s" iconRight="arrow-chevron-up" className="ifs-notification-group__less" aria-expanded="true"
     aria-controls={listId} onClick={collapse}>{showLessLabel}</IFS.Button>;
-  const updates = group.map((g, i) => <NotificationCardBase key={g.id != null ? g.id : i} {...g} />);
+  const itemCode = typeof head.meta === 'string' ? head.meta.split(' · ')[0] : null;
+  const dropCode = m => typeof m === 'string' && itemCode && m.startsWith(`${itemCode} · `) ? m.slice(itemCode.length + 3) : m; // owner Dec 10: the group names the item once
+  const updates = group.map((g, i) => <NotificationCardBase key={g.id != null ? g.id : i} {...g} meta={dropCode(g.meta)} />);
   if (!isExp) return (
     <div className={IFS.cx('ifs-notification-group', 'ifs-notification-group--collapsed', className)} style={style}>
       <NotificationCardBase key="head" {...head} count={n} read={allRead} onClick={() => setExp(true)} mainProps={{ ref: headRef, 'aria-expanded': false }} />
@@ -708,18 +711,20 @@ function NotificationGroup({ group = [], summary, heading, expanded, defaultExpa
   if (isSummary) return (
     <div id={listId} className={IFS.cx('ifs-notification-group', 'ifs-notification-group--expanded', 'ifs-notification-group--summary', className)} style={style}>
       <NotificationCardBase key="head" {...head} read={ownRead} onClick={headClick} mainProps={{ ref: headRef }} className={IFS.cx('ifs-notification-group__summary', head.className)} />
-      <div className="ifs-notification-group__list">{updates}</div>
       {less}
+      <div className="ifs-notification-group__list">{updates}</div>
     </div>
   );
-  const itemName = heading != null ? heading : typeof head.meta === 'string' ? head.meta.split(' · ')[0] : null;
+  const itemName = heading != null ? heading : itemCode;
   return (
     <div id={listId} role="group" aria-labelledby={itemName != null ? headingId : undefined}
       className={IFS.cx('ifs-notification-group', 'ifs-notification-group--expanded', 'ifs-notification-group--stack', className)} style={style}>
-      {itemName != null && <div key="heading" id={headingId} className="ifs-notification-group__heading">{itemName}</div>}
-      <NotificationCardBase key="head" {...head} read={ownRead} onClick={headClick} mainProps={{ ref: headRef }} />
+      <div key="head-row" className="ifs-notification-group__head">
+        {itemName != null && <div id={headingId} className="ifs-notification-group__heading">{itemName}</div>}
+        {less}
+      </div>
+      <NotificationCardBase key="head" {...head} meta={dropCode(head.meta)} read={ownRead} onClick={headClick} mainProps={{ ref: headRef }} />
       {updates}
-      {less}
     </div>
   );
 }

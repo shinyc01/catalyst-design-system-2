@@ -1106,12 +1106,13 @@ the card fill) and the counter on the avatar (count). Clicking a collapsed group
 Enter / Space); "Show less" (aria-expanded, aria-controls the group) collapses it and returns focus to the card. expanded / defaultExpanded /
 onExpandedChange. Two layouts, picked by summary (owner Dec 10):
 - Plain stack (no summary): the card is the newest update as written; group holds the others (count defaults to group.length + 1).
-  Expanded: a small heading with the item name (heading; default the first part of meta, e.g. "INV-2025-0842", handover 2:113309), then
-  every update as its own full-width card with its own hover and onClick, then "Show less".
+  Expanded: a small heading with the item name (heading; default the first part of meta, e.g. "INV-2025-0842", handover 2:113309) with
+  "Show less" (Tertiary S) at its end, then every update as its own full-width card with its own hover and onClick.
 - Cooper summary (summary = the summary's title, or an object of card props over the card's own; the old type="grouped" also means this):
   the card is Cooper's summary; group holds all N updates (count defaults to group.length). Expanded: one panel in the card fill (no hover
-  of its own), the summary on top as a row (the nested rows' shape, padding and hover; onClick opens the item), the updates nested inside,
-  then "Show less", the only way to collapse it.
+  of its own), the summary on top as a row (the nested rows' shape, padding and hover; onClick opens the item), "Show less" (Tertiary S,
+  at the end) right under it, the only way to collapse it, then the updates nested inside.
+Inside an expanded group the cards drop the item code from meta (the heading or the summary names it; owner Dec 10).
 Collapsed, the dot shows while any update is unread; expanded, each card shows its own (dev-note 1-4-5). Expanding or reading never
 changes the count, the order or the headline.
 `function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props })`
@@ -2535,8 +2536,9 @@ Mark all as read (dev-note 9): no toast, no undo; it reads what is in view (the 
 nothing unread in view the button is disabled (hasUnread={false}); with no notifications at all it is not shown.
 Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.
 Props: open / defaultOpen / onOpenChange (Esc closes; the bell toggles it), title, tabs ([{ value, label }]), tab / defaultTab / onTabChange,
-onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style.
-`function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true, markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline, className, style })`
+onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style,
+anchor (the bell: an element or a ref; owner Dec 10, the tray opens like a popover from it, its end edge lined up with the bell's).
+`function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true, markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline, anchor, className, style })`
 
 ## patterns-table
 
