@@ -39,6 +39,13 @@
 --color-surface-table-card:var(--palette-white-alpha-50); /* owner Dec 4, levels B: the table card is white 50%, its rows white (--color-surface-nested) */
 --color-background-counter:var(--palette-muted-purple-500-alpha-10); /* owner Dec 4: badges and counters muted purple 10% everywhere (were solid white) */ /* Figma Light: owner Dec 4, levels B: pressed darker than hover (Dec 3 draft: white-alpha-90) */
 --color-surface-row:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: white-alpha-90) */
+/* Notification tray (owner Dec 10): the page colour at 85% with blur (the screen shows through, tinted like the page); cards white 50 (as
+   --color-surface-table-card), hover one step stronger on the white ladder (75), pressed one step under hover (60) */
+--color-surface-notification-tray:color-mix(in srgb,var(--color-surface-page) 85%,var(--color-background-transparent));
+--color-surface-notification:var(--palette-white-alpha-40); /* owner Dec 10: as the Light page cards (white 40) */
+--color-surface-notification-hover:var(--palette-white-alpha-75);
+--color-surface-notification-pressed:var(--palette-white-alpha-60);
+--color-surface-notification-layer:var(--color-surface-notification); /* the stack layers: the card fill (white 40) already reads on the Light tray */
 /* Text (ladder: the Dark page and text swap ends; soft and softer mirror #cccccc -> #333333, #999999 -> #666666) */
 --color-text:var(--palette-purple-950); /* Figma Light: @brand/purple/950 (Dec 3 draft: core-60) */
 --color-text-soft:var(--palette-core-300); /* Figma Light: owner Dec 4: core grey, not lavender (Figma lavender 700) (Dec 3 draft: core-200) */
@@ -421,7 +428,7 @@
 /* Reduced transparency: the solid twins (the kit's :root block would lose to the Light block above) */
 @media (prefers-reduced-transparency: reduce){
   [data-theme="light"]{--color-surface-elevation-1:var(--color-surface-elevation-1-solid);--color-surface-elevation-2:var(--color-surface-elevation-2-solid);
-    --color-surface-map-glass:var(--color-surface-primary);--color-surface-overlay:var(--color-surface-primary)}
+    --color-surface-map-glass:var(--color-surface-primary);--color-surface-overlay:var(--color-surface-primary);--color-surface-notification-tray:var(--color-surface-page)}
 }
 
 /* ---------- Light component rules (owner Dec 4). Roles only. ---------- */
@@ -438,3 +445,6 @@
 /* Cooper button at rest (1-B2 D, owner Dec 7): the Light glow keeps its colour and rests further toward the end, 110% across (was 99%), so the
    copper starts later as in Dark; RTL mirrors it (button.css). A position, not a colour, so a component rule rather than a role. */
 [data-theme="light"] .ifs-button--cooper{--cg-rest-x:110%}
+/* Notification tray (owner Dec 10): over the Light drawer glass the tray takes its own role, the page colour at 85% (blur from .ifs-drawer);
+   the cards and the stack layers read --color-surface-notification (data.css), so they need no Light rule. */
+[data-theme="light"] .ifs-notification-tray{background:var(--color-surface-notification-tray)}

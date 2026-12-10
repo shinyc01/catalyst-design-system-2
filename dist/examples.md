@@ -1019,15 +1019,23 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 
 ### NotificationCard
 ```jsx
-  IFS_GALLERY.push({ name: 'NotificationCard', figma: 'notification-card (9943:5373)', render: () => <>
+  IFS_GALLERY.push({ name: 'NotificationCard', figma: 'notification-card (9943:5373); Notifications handover 2:118507', render: () => <>
     {['all', 'specific', 'grouped'].map(t => (
       <Row key={t} label={t} style={{ gap: 'var(--space-700)', alignItems: 'flex-start' }}>
-        {[false, true].map(r => <NotificationCard key={String(r)} style={{ width: 380 }} type={t} read={r} title="{title}" details="{details}" meta="{item} · {area}" time="{time}" actionLabel="Type" count={3} />)}
+        {[false, true].map(r => <NotificationCard key={String(r)} style={{ width: 380 }} type={t} read={r} title="{title}" details="{details}" meta="{item} · {area}" time="{time}" count={t === 'grouped' ? 3 : undefined} onClick={() => {}} />)}
       </Row>
     ))}
-    <Row label="critical + status + actions" style={{ alignItems: 'flex-start' }}>
-      <NotificationCard style={{ width: 380 }} critical title="Approval needed" details="Substation upgrade is waiting for you" meta="INV-2041 · North"
-        time="2m" status={{ children: 'Pending' }} actions={[{ label: 'Review' }, { label: 'Dismiss' }]} onClick={() => {}} />
+    <Row label="tag (category) · unavailable" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
+      <NotificationCard style={{ width: 380 }} tag="My work" avatar={{ type: 'cooper' }} title="Cooper finished your draft" details="Business case is ready for your review"
+        meta="INV-2025-2210 · Grid Resilience 2027" time="10:52" onClick={() => {}} />
+      <NotificationCard style={{ width: 380 }} unavailable read avatar={{ initials: 'LN' }} title="L. Nguyen deleted INV-2025-0733" details="Removed from the plan"
+        meta="INV-2025-0733 · Pump Station Upgrade" time="Tue" />
+    </Row>
+    <Row label="group, plain stack: collapsed · expanded" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
+      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><NotificationCard {...NOTIF_STACK} defaultExpanded={e} /></div>)}
+    </Row>
+    <Row label="group, Cooper summary: collapsed · expanded" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
+      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><NotificationCard {...NOTIF_SUMMARY} defaultExpanded={e} /></div>)}
     </Row>
   </> });
 ```
@@ -2606,6 +2614,32 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <Row label="No metrics"><div style={box}><HomeRowCard rank={5} {...card(e)} onOpen={() => {}} /></div></Row>
         <Row label="reorder (HR-1, HR-2): hover or Tab for the handle and ⋯; drag the handle, or Space, ↑ / ↓, Space (Esc puts it back)" top><HomeRowQueue width={box.width} /></Row>
       </IFS.Stack>
+    );
+  } });
+```
+
+### NotificationTray
+```jsx
+  IFS_GALLERY.push({ name: 'NotificationTray', figma: 'notifications-drawer (Notifications handover 2:111967)', render: () => {
+    const [tab, setTab] = useState('All');
+    const [readIds, setReadIds] = useState([]);
+    const [exp, setExp] = useState(false);
+    const isRead = n => !!n.read || readIds.includes(n.id);
+    const open = n => { setReadIds(r => r.includes(n.id) ? r : [...r, n.id]); toast(`Opening ${n.meta.split(' · ')[0]}`); };
+    const card = n => ({ key: n.id, avatar: n.avatar, title: n.title, details: n.details, meta: n.meta, time: n.time, read: isRead(n),
+      unavailable: n.unavailable, tag: tab === 'All' ? n.category : undefined, onClick: () => open(n) });
+    const all = [NOTIFS[0], ...NOTIFS[0].group, ...NOTIFS.slice(1)];
+    const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
+    return (
+      <div style={{ height: 760, display: 'flex' }}>
+        <IFS.NotificationTray inline tabs={NOTIF_TABS} tab={tab} onTabChange={setTab} onFilter={() => toast('Filters')}
+          hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setReadIds(all.map(n => n.id))}
+          empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
+          {shown.map(n => n.group
+            ? <IFS.NotificationCard {...card(n)} expanded={exp} onExpandedChange={setExp} group={n.group.map(card)} />
+            : <IFS.NotificationCard {...card(n)} />)}
+        </IFS.NotificationTray>
+      </div>
     );
   } });
 ```

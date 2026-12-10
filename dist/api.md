@@ -1087,16 +1087,34 @@ The filter button's name (audit round 4 H3): plain text only, never "[object Obj
 ### NotificationCard
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: notification-card (9943:5373)
-The tray card (A17, owner Dec 9): the toast notification's layout with the avatar; title Label/M/medium; no close; keeps details, place, time and the unread dot.
-Type = what happened: all (avatar + action tag), specific (avatar, no tag), grouped (Cooper avatar + count).
-Read: read hides the unread dot. critical (show-critical) adds status-error-filled on the leading icon's top-right (aria-label "Critical").
-actionRequired (show-action-required, default on): the tag in the title row — only for Action needed / Outcome; turn off once
-Resolved / Acknowledged / Unavailable or for a successful outcome. Hidden for type="specific".
-Props: title, details (show-details), meta ("{item} · {area}"), time, status = Badge props (show-status),
-actions = [{ label, onClick }] up to two (show-actions: Secondary + Tertiary S buttons), avatar = Avatar props, count (grouped),
-actionLabel (tag text, default "Action required"), onClick → focusable card.
-`function NotificationCard({ type = 'all', read = false, title, details, meta, time, critical, status, actions, actionRequired = true, actionLabel = 'Action required', avatar, count, onClick, className, ...rest })`
+Figma: notification-card (9943:5373); grouped card + expanded group + states: Notifications handover (acAfLbn5qy49dNNMouadUR, 2:118507,
+2:113309, 2:116661). The tray card (A17, owner Dec 9): the toast notification's layout with the avatar; title Label/M/medium; no close;
+keeps details, place, time and the unread dot. Updates only (owner Dec 10): no "Action required", no critical mark, no buttons; to-dos live
+in Command home. Fill --color-surface-notification (hover -hover, pressed -pressed): one step lighter than a raised card, wherever it shows.
+Type = what happened: all (avatar), specific (avatar), grouped (the Cooper avatar by default).
+read hides the unread dot. tag: the category tag in the title row ("My work", "Mentions", "Collaboration", "Follows"); the tray leaves it
+out inside a category tab (the tab already says it).
+unavailable (handover 2:118507 "Item unavailable": the item was deleted): the kit's disabled look (rule 7.1 table; rule 1.4, no opacity):
+the disabled fill (--color-background-neutral-softer), text and icons --color-text-disabled / --color-icon-disabled, the "Unavailable" tag
+(unavailableLabel), no unread dot, no hover, not clickable. Wording from the handover: "L. Nguyen deleted INV-2025-0733" · "Removed from the plan".
+Props: title, details (one line), meta ("{item} · {area}", one line), time, tag, avatar = Avatar props, count (grouped), onClick → the title
+is the card's one button, stretched over the card.
+Old props (2.0.12, until 3.0): critical, status, actions, actionRequired, actionLabel do nothing now and warn once.
+Grouping (handover dev-notes "grouping", 4-0-15, 4-0-b, 4-0-c, 1-4-5): group = [NotificationCard props], newest first, makes the card a
+group of updates about one item. Collapsed: a card with a stack of two layers behind it (always two, however many updates; the layers are
+the card fill) and the counter on the avatar (count). Clicking a collapsed group expands it (its title is the expand button: aria-expanded,
+Enter / Space); "Show less" (aria-expanded, aria-controls the group) collapses it and returns focus to the card. expanded / defaultExpanded /
+onExpandedChange. Two layouts, picked by summary (owner Dec 10):
+- Plain stack (no summary): the card is the newest update as written; group holds the others (count defaults to group.length + 1).
+  Expanded: a small heading with the item name (heading; default the first part of meta, e.g. "INV-2025-0842", handover 2:113309), then
+  every update as its own full-width card with its own hover and onClick, then "Show less".
+- Cooper summary (summary = the summary's title, or an object of card props over the card's own; the old type="grouped" also means this):
+  the card is Cooper's summary; group holds all N updates (count defaults to group.length). Expanded: one panel in the card fill (no hover
+  of its own), the summary on top as a row (the nested rows' shape, padding and hover; onClick opens the item), the updates nested inside,
+  then "Show less", the only way to collapse it.
+Collapsed, the dot shows while any update is unread; expanded, each card shows its own (dev-note 1-4-5). Expanding or reading never
+changes the count, the order or the headline.
+`function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props })`
 
 ### ProgressBar
 **Tier:** Component
@@ -2503,6 +2521,23 @@ sibling HomeRowCards in the page.
 **Tier:** Pattern helper
 `function SideNavTree({ tree = [], sections = [], ...rest })`
 
+### NotificationTray
+**Tier:** Pattern helper
+Pattern helper: the notification tray — built from Drawer + SegmentedControl + NotificationCard (+ RegionState when empty).
+Notifications handover (acAfLbn5qy49dNNMouadUR, "Drawer open" 2:111967, dev-notes 1-x, 5-x, 9): the bell in NavBar opens it; one floating
+drawer on every stage, so it is one helper, not a per-screen build. Header: the title, "Mark all as read" (Tertiary S) and the filter
+(FilterButton). Below: the category tabs (SegmentedControl, full width; owner Dec 10: at the drawer width they scroll sideways when they
+don't fit, never wrap or squeeze, and the selected tab scrolls into view). Width --layout-region-panel; fill --color-surface-notification-tray;
+layer popover. Updates only (owner Dec 10): the cards carry category tags, no "Action required" or buttons (to-dos live in Command home).
+Content: the cards, one continuous list, newest first, no Today /
+Yesterday labels; a grouped item is one NotificationCard with group; the end line says how far back the list goes.
+Mark all as read (dev-note 9): no toast, no undo; it reads what is in view (the tab and filters); order, grouping and counts stay; with
+nothing unread in view the button is disabled (hasUnread={false}); with no notifications at all it is not shown.
+Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.
+Props: open / defaultOpen / onOpenChange (Esc closes; the bell toggles it), title, tabs ([{ value, label }]), tab / defaultTab / onTabChange,
+onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style.
+`function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true, markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline, className, style })`
+
 ## patterns-table
 
 Examples (read before using any component below — shows the data shapes props expect): https://shinyc01.github.io/catalyst-design-system-2/src/gallery/patterns-table.jsx
@@ -3266,7 +3301,8 @@ screen closes it (open=false) when the task is done.
 Three states (SF-U1, owner Dec 9; the same logic as the Cooper chat, orb → small → large): folded (expanded=false: header only), small
 (today's width, --layout-region-panel 380) and large (the large panel width, --layout-region-panel-l 600). size / defaultSize small|large /
 onSizeChange; resizable (default true) shows the second header button that switches small ↔ large.
-`function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, dismissible = true, size, defaultSize = 'small', onSizeChange, resizable = true, tabs, subtitle, segmented, children, side = 'right', overlay = 'none', height, inline, className, style })`
+actions (node): header controls before the drawer's own buttons, as on Panel (e.g. the notification tray's "Mark all as read" + filter).
+`function Drawer({ open, defaultOpen, onOpenChange, title, expanded, defaultExpanded = true, onExpandedChange, collapsible = true, showClose = true, dismissible = true, size, defaultSize = 'small', onSizeChange, resizable = true, tabs, subtitle, segmented, actions, children, side = 'right', overlay = 'none', height, inline, className, style })`
 
 ### Panel
 **Tier:** Component

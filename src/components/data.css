@@ -361,30 +361,65 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-table__group:focus-visible{box-shadow:var(--focus-ring)}
 
 /* ================= NotificationCard — notification-card (9943:5373) ================= */
-.ifs-notification{--fill:var(--color-surface-raised);position:relative;display:flex;align-items:flex-start;gap:var(--space-stack);box-sizing:border-box;
+.ifs-notification{--fill:var(--color-surface-notification) /* owner Dec 10: one step lighter than a raised card */;position:relative;display:flex;align-items:flex-start;gap:var(--space-stack);box-sizing:border-box;
   padding:var(--space-inset);border-radius:var(--radius-control);background:var(--fill);text-align:start;transition:background-color var(--motion-duration-50) var(--motion-ease-standard)}
 .ifs-notification--clickable{cursor:pointer}
-.ifs-notification--clickable:hover,.ifs-notification[data-state=hover]{--fill:var(--color-surface-raised-hover)}
-.ifs-notification--clickable:active,.ifs-notification[data-state=pressed]{--fill:var(--color-surface-raised-pressed)}
-/* A11Y M4: the title is the card's one button; its ::after stretches over the card, the action buttons sit above it */
+.ifs-notification--clickable:hover,.ifs-notification[data-state=hover]{--fill:var(--color-surface-notification-hover)}
+.ifs-notification--clickable:active,.ifs-notification[data-state=pressed]{--fill:var(--color-surface-notification-pressed)}
+/* A11Y M4: the title is the card's one button; its ::after stretches over the card */
 .ifs-notification__main{all:unset;cursor:pointer}
 .ifs-notification__main::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .ifs-notification--clickable:has(.ifs-notification__main:focus-visible){box-shadow:var(--focus-ring)}
-.ifs-notification--clickable .ifs-notification__actions{position:relative;z-index:1}
 .ifs-notification__lead{position:relative;flex:none;width:var(--size-32);height:var(--size-32)}
-.ifs-notification__critical{position:absolute;left:1.4375rem;top:-0.1875rem;display:inline-flex;color:var(--color-icon-danger)} /* ltr: badge offset on icon art */
 .ifs-notification__count{position:absolute;left:var(--size-16);top:-0.5625rem;backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))} /* ltr: badge offset on icon art */
 .ifs-notification__content{display:flex;flex-direction:column;gap:var(--space-100);flex:1;min-width:0}
 .ifs-notification__title-row{display:flex;align-items:flex-start;gap:var(--space-200)}
 .ifs-notification--has-tag .ifs-notification__title-row{min-height:var(--size-20)}
-.ifs-notification__title{flex:1;min-width:0;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium (A17, owner Dec 9; was Label/L/medium): the same title as the toast notification */
-.ifs-notification__details{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
+.ifs-notification__title{flex:1;min-width:0;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden} /* Label/M/medium (A17, owner Dec 9; was Label/L/medium): the same title as the toast notification. Handover dev-note 5-2-21: 2 lines at most, then … */
+.ifs-notification__details{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* Body/M/regular; one line, then … (handover notification-card v2) */
 .ifs-notification__meta-row{display:flex;align-items:center;gap:var(--space-150);padding-top:var(--space-50);
-  color:var(--color-text-softer);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular */
-.ifs-notification__meta{flex:1;min-width:0}
+  color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)} /* Body/M/regular; text soft (owner Dec 10: over a white screen behind the tray glass, worst case 6.9, hover 5.8) */
+.ifs-notification__meta{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* one line; the ID comes first, so it stays visible (dev-note 5-2-21) */
 .ifs-notification__time{flex:none}
-.ifs-notification__actions{display:flex;gap:var(--space-200);padding-top:var(--space-200)}
 .ifs-notification__unread{display:flex;align-items:center;flex:none;width:var(--size-8);height:var(--size-20)}
+/* Unavailable (handover 2:118507; owner Dec 10): the kit's disabled look (rule 7.1 table), never opacity (rule 1.4): the disabled fill, disabled
+   text and icons, the avatar in the disabled fill with disabled initials; no hover, no dot, not clickable. */
+.ifs-notification--unavailable{--fill:var(--color-background-neutral-softer);cursor:default}
+.ifs-notification--unavailable :is(.ifs-notification__title,.ifs-notification__details,.ifs-notification__meta-row,.ifs-badge){color:var(--color-text-disabled)}
+.ifs-notification--unavailable .ifs-badge{background:var(--color-background-neutral-softer)}
+.ifs-notification--unavailable .ifs-icon{color:var(--color-icon-disabled)}
+.ifs-notification--unavailable .ifs-avatar{--av-fill:var(--color-background-neutral-softer);--av-text:var(--color-text-disabled)}
+.ifs-notification--unavailable .ifs-avatar__base::after{display:none}
+/* Grouped card (handover 2:118507 "Grouped", dev-note "grouping"): a stack of three, the card + two layers behind it, each layer one --space-300
+   lower and one --space-300 narrower on each side (Figma 12). The stack never grows past two layers; the counter on the avatar gives the number.
+   The layers take --color-surface-notification-layer (owner Dec 10: Dark one step above the card fill so they read as clearly as Light; Light the
+   card fill). */
+.ifs-notification-group{position:relative;display:flex;flex-direction:column;flex:none /* never squeezed by a scrolling list */}
+.ifs-notification-group--collapsed{padding-bottom:calc(2 * var(--space-300))}
+.ifs-notification-group--collapsed::before,.ifs-notification-group--collapsed::after{content:"";position:absolute;border-radius:var(--radius-control);
+  background:var(--color-surface-notification-layer);backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft));pointer-events:none}
+/* Each layer reaches only a corner radius up behind the layer or card above it, so the card keeps its own fill and each strip shows its own
+   layer fill (with the stronger Dark layer the card would read grey where it covered the layers) */
+.ifs-notification-group--collapsed::before{inset:auto calc(2 * var(--space-300)) 0;block-size:calc(var(--space-300) + var(--radius-control))} /* the back layer: 24 in on each side, 24 below the card */
+.ifs-notification-group--collapsed::after{inset:auto var(--space-300) var(--space-300);block-size:calc(var(--space-300) + var(--radius-control))} /* the middle layer: 12 in, 12 below the card */
+.ifs-notification-group--collapsed > .ifs-notification{z-index:1;backdrop-filter:blur(var(--blur-glass-soft));-webkit-backdrop-filter:blur(var(--blur-glass-soft))}
+.ifs-notification-group--expanded{gap:var(--space-200)} /* Figma 8 between the cards (2:113309, 2:116661) */
+.ifs-notification-group--expanded .ifs-notification__count{display:none} /* expanded, the counter goes (2:113309, 2:116661) */
+.ifs-notification-group__less{width:100%}
+/* Plain stack, expanded (2:113309; owner Dec 10): the item name as a small heading, then each update as its own full-width card (own hover and
+   click), then a full-width Tertiary "Show less". Figma's H3 capitals become Label/S/medium in text soft (rule 2.3: no capitals). */
+.ifs-notification-group__heading{padding:var(--space-100) 0 0;color:var(--color-text-soft);font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking)}
+/* Cooper summary, expanded (2:116661, dev-note 4-0-b; owner Dec 10): one panel in the card fill with no hover of its own; the summary on top
+   as a row with the nested rows' shape, padding and hover (no fill at rest), the updates nested inside, --space-200 in and apart, then
+   "Show less", the only way to collapse it. Nested rows are a card in a card (--color-surface-nested; hover and pressed the raised states). */
+.ifs-notification-group--summary{padding:var(--space-200);border-radius:var(--radius-control);background:var(--color-surface-notification)}
+.ifs-notification-group--summary > .ifs-notification-group__summary{--fill:var(--color-background-transparent)}
+.ifs-notification-group__list{display:flex;flex-direction:column;gap:var(--space-200)}
+.ifs-notification-group__list > .ifs-notification{--fill:var(--color-surface-nested)}
+:is(.ifs-notification-group__list > .ifs-notification,.ifs-notification-group__summary).ifs-notification--clickable:hover{--fill:var(--color-surface-raised-hover)}
+:is(.ifs-notification-group__list > .ifs-notification,.ifs-notification-group__summary).ifs-notification--clickable:active{--fill:var(--color-surface-raised-pressed)}
 
 /* ================= ProgressBar — progress-bar-molecule (1674:1902) ================= */
 .ifs-progress{display:block;width:100%;height:var(--size-4);border-radius:var(--radius-control);background:var(--color-surface-tertiary);overflow:hidden}

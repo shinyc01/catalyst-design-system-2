@@ -12,6 +12,47 @@ export default IFS_GALLERY;
   const STAGES = ['Command', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
   const toast = title => IFS.toast && IFS.toast({ title });
 
+  /* ───────────────────────── notification tray ───────────────────────── */
+
+  // Notifications handover (acAfLbn5qy49dNNMouadUR): "Drawer open" 2:111967, "Grouped card expanded" 2:113309 / 2:116661.
+  const NOTIF_TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
+  const NOTIFS = [
+    { id: 'g', category: 'My work', avatar: { initials: 'JC' }, title: 'J. Carter changed the cost range', details: '$2M → $4M (+100%)', meta: 'INV-2025-0842 · Southern Feeder Replacement — Circuit 14B', time: '11:20',
+      group: [
+        { id: 'g2', category: 'My work', avatar: { initials: 'AK' }, title: 'A. Kim updated scope', details: '4 feeders → 6 feeders', meta: 'INV-2025-0842 · Idea overview · Scope', time: '10:43' },
+        { id: 'g3', category: 'My work', avatar: { type: 'cooper' }, title: 'Cooper updated energization date', details: 'Mar 2027 → Jun 2027 (+3 months)', meta: 'INV-2025-0842 · Recommended alternative · Timing', time: '8:45' },
+      ] },
+    { id: 'n1', category: 'My work', avatar: { type: 'cooper' }, title: 'Cooper finished your draft', details: 'Business case is ready for your review', meta: 'INV-2025-2210 · Grid Resilience 2027', time: '10:52' },
+    { id: 'n2', category: 'Mentions', avatar: { initials: 'AK' }, title: 'Anna K. mentioned you', details: '“Can you confirm the Q3 failure rate before Friday?”', meta: 'RSK-0318 · Pump station risk review', time: '9:40' },
+    { id: 'n3', category: 'Collaboration', avatar: { initials: 'MS' }, title: 'M. Soto approved the cost estimate', details: 'Step 2 of 3 · Finance review passed', meta: 'INV-2025-0877 · Northern Region Upgrade', time: '8:45', read: true },
+    { id: 'n4', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper revised the schedule', details: 'Energization Mar 2027 → Jun 2027 (+3 months)', meta: 'INV-2025-0642 · Eastern Substation T‑14', time: '16:05', read: true },
+    { id: 'n5', category: 'Follows', avatar: { type: 'cooper' }, title: 'Cooper found 4 new risks', details: 'New matches for your followed search “feeder overload”', meta: 'Followed search · Risks', time: '14:30', read: true },
+    { id: 'n6', category: 'Follows', avatar: { initials: 'LN' }, title: 'L. Nguyen deleted INV-2025-0733', details: 'Removed from the plan', meta: 'INV-2025-0733 · Pump Station Upgrade', time: 'Tue', read: true, unavailable: true },
+  ];
+
+  IFS_GALLERY.push({ name: 'NotificationTray', figma: 'notifications-drawer (Notifications handover 2:111967)', render: () => {
+    const [tab, setTab] = useState('All');
+    const [readIds, setReadIds] = useState([]);
+    const [exp, setExp] = useState(false);
+    const isRead = n => !!n.read || readIds.includes(n.id);
+    const open = n => { setReadIds(r => r.includes(n.id) ? r : [...r, n.id]); toast(`Opening ${n.meta.split(' · ')[0]}`); };
+    const card = n => ({ key: n.id, avatar: n.avatar, title: n.title, details: n.details, meta: n.meta, time: n.time, read: isRead(n),
+      unavailable: n.unavailable, tag: tab === 'All' ? n.category : undefined, onClick: () => open(n) });
+    const all = [NOTIFS[0], ...NOTIFS[0].group, ...NOTIFS.slice(1)];
+    const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
+    return (
+      <div style={{ height: 760, display: 'flex' }}>
+        <IFS.NotificationTray inline tabs={NOTIF_TABS} tab={tab} onTabChange={setTab} onFilter={() => toast('Filters')}
+          hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setReadIds(all.map(n => n.id))}
+          empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
+          {shown.map(n => n.group
+            ? <IFS.NotificationCard {...card(n)} expanded={exp} onExpandedChange={setExp} group={n.group.map(card)} />
+            : <IFS.NotificationCard {...card(n)} />)}
+        </IFS.NotificationTray>
+      </div>
+    );
+  } });
+
   /* ───────────────────────── components ───────────────────────── */
 
   IFS_GALLERY.push({ name: 'NavBar: collapsed by width', figma: 'nav-bar-organism Type=Default ↔ Collapsed / Collapsed opened (3412:29453)', render: () => {
