@@ -36,8 +36,9 @@ export default IFS_GALLERY;
   </> });
 
   IFS_GALLERY.push({ name: 'Counter', figma: 'counter-atom (88:24147)', render: () => <>
-    <Row label="S (18)"><Counter>3</Counter><Counter>128</Counter><Counter indicator>3</Counter></Row>
-    <Row label="M (24)"><Counter size="m">3</Counter><Counter size="m">128</Counter><Counter size="m" indicator>3</Counter></Row>
+    <Row label="S (Label/S, hugs its text)"><Counter>3</Counter><Counter>128</Counter><Counter indicator>3</Counter></Row>
+    <Row label="M (Label/M, hugs its text)"><Counter size="m">3</Counter><Counter size="m">128</Counter><Counter size="m" indicator>3</Counter></Row>
+    <Row label="from 1,000: compact (6-F)"><Counter>{999}</Counter><Counter>{1548}</Counter><Counter>{12400}</Counter><Counter>{123456}</Counter><Counter>{1240000}</Counter><Counter exact>{1548}</Counter></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'Hotkey', figma: 'hotkey-atom (67:6150)', render: () => <Row label="default"><Hotkey /><Hotkey>⌘K</Hotkey><Hotkey>⇧⌘P</Hotkey></Row> });

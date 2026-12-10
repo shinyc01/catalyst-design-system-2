@@ -9,7 +9,7 @@ export default {
   component: IFS["Counter"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** counter-atom (88:24147)\n\n\nUse: Numeric count on tabs, chips, segmented controls.\n\nWith `indicator` the dot is also said in words after the number, `indicatorLabel` (default \"new\": \"12, new\"; DD-19, Dec 10)." } },
+    docs: { description: { component: "**Figma:** counter-atom (88:24147)\n\n\nUse: Numeric count on tabs, chips, segmented controls.\n\nWith `indicator` the dot is also said in words after the number, `indicatorLabel` (default \"new\": \"12, new\"; DD-19, Dec 10).\n\nSize (owner Dec 10, 6-E): the counter hugs its text, no fixed 18 / 24 box. S = Label/S/medium (`--font-label-s-medium`), M = Label/M/medium (`--font-label-m-medium`); the height is the line height, `--space-150` at the sides, never narrower than tall. Both follow density. Every counter in the kit (DataCounter, the tab, select, popover and node-card counters) shares this one shape.\n\nMaximum (owner Dec 10, 6-F): exact up to 999; from 1,000 compact in the user's language (1.2K, 12K, 120K, 1.2M), with the exact number (\"1,548\") in the accessible name and a tooltip. Not \"99+\" (99 is too low). `exact` shows the full number where it must. Tables keep exact numbers (they don't use Counter)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=88-24147"},
     
   },

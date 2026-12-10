@@ -1,5 +1,6 @@
 import React from 'react';
 import { IFS } from './registry.js';
+import { counterParts } from './data.jsx';
 // Extras family: circular buttons, icon-button presets, counter, hotkey, scroll area, phone field, slider,
 // icon picker, weekday, logo (FormCard retired Dec 8, 2-F: a form is a title and fields on a ContentCard). Value callbacks get the new value first: onChange(value, …).
 
@@ -19,12 +20,17 @@ function Hotkey({ children = '⌘/', className, ...rest }) {
 }
 
 // Figma: counter-atom (88:24147)
-// Props: size s (18) | m (24), indicator (show-indicator: true = info, or an Indicator type; drawn as the Indicator dot), children = number,
+// Props: size s | m (owner Dec 10, 6-E: the counter hugs its text, no fixed 18 / 24 box: S = Label/S/medium, M = Label/M/medium, the height is
+// the line height, --space-150 at the sides; both follow density), indicator (show-indicator: true = info, or an Indicator type; drawn as the
+// Indicator dot), children = number,
 // indicatorLabel (DD-19, Figma refresh Dec 9; WCAG 1.4.1): the dot said in words after the number, default "new" ("12, new").
-function Counter({ size = 's', indicator, indicatorLabel = 'new', children, className, ...rest }) {
+// Maximum (owner Dec 10, 6-F): exact up to 999, then compact (1.2K, 12K, 120K, 1.2M) with the exact number ("1,548") in the accessible name
+// and a title tooltip; exact = true shows the full number. Only for a number or numeric string. Not "99+". Tables keep exact numbers (no Counter).
+function Counter({ size = 's', indicator, indicatorLabel = 'new', exact, children, className, ...rest }) {
+  const c = counterParts(children, exact);
   return (
-    <span className={IFS.cx('ifs-counter', size === 'm' && 'ifs-counter--m', className)} {...rest}>
-      {children}
+    <span className={IFS.cx('ifs-counter', size === 'm' && 'ifs-counter--m', className)} title={c.title} {...rest}>
+      {c.text}
       {indicator && indicatorLabel && <span className="ifs-sr-only">, {indicatorLabel}</span>}
       {indicator && <IFS.Indicator type={indicator === true ? 'info' : indicator} aria-hidden />}
     </span>

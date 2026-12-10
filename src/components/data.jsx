@@ -11,10 +11,27 @@ const dataClickable = (onClick, extra = {}) => onClick ? {
   ...extra,
 } : extra;
 
-// counter-atom (88:24147) — internal piece of group rows and grouped notifications.
-const DataCounter = ({ children, className }) => <span className={IFS.cx('ifs-data-counter', className)}>{children}</span>;
+// Counter maximum (owner Dec 10, 6-F; not "99+", 99 is too low): a number stays exact up to 999; from 1,000 it is compact in the
+// document's language (1.2K, 12K, 120K, 1.2M: Intl compact notation, its default rounding, which gives those shapes). The exact grouped
+// number ("1,548") goes in the accessible name and a title tooltip. Only for a number or a numeric string; other children render as given.
+// exact = true shows the full number (places that must). Shared by Counter (extras.jsx) and DataCounter.
+const counterLocale = () => (typeof document !== 'undefined' && document.documentElement.lang) || undefined;
+function counterParts(children, exact) {
+  const n = typeof children === 'number' ? children : typeof children === 'string' && /^\s*-?\d+(\.\d+)?\s*$/.test(children) ? Number(children) : NaN;
+  if (!Number.isFinite(n) || exact || Math.abs(n) < 1000) return { text: children };
+  let full, short;
+  try { full = new Intl.NumberFormat(counterLocale()).format(n); short = new Intl.NumberFormat(counterLocale(), { notation: 'compact' }).format(n); }
+  catch (e) { full = new Intl.NumberFormat().format(n); short = new Intl.NumberFormat(undefined, { notation: 'compact' }).format(n); } // an unknown lang tag
+  return { text: <><span aria-hidden="true">{short}</span><span className="ifs-sr-only">{full}</span></>, title: full };
+}
 
-// The status dot (status-indicator-atom 789:39211): the dot alone, drawn by Indicator with no text and by Badge / Counter / the FAB.
+// counter-atom (88:24147) — internal piece of group rows and grouped notifications. Compact from 1,000 (6-F, see counterParts); exact opts out.
+const DataCounter = ({ children, exact, className }) => {
+  const c = counterParts(children, exact);
+  return <span className={IFS.cx('ifs-data-counter', className)} title={c.title}>{c.text}</span>;
+};
+
+// The status dot (status-indicator-atom 789:39211): the dot alone, drawn by Indicator with no text and by Counter / the FAB (and the deprecated Badge indicator, 6-H).
 // Dot colour words: the old StatusIndicator classes for the five status words and cooper; Indicator's own for the rest (accent, disabled, archive, loading).
 const DOT_CLASS = { neutral: 'default', default: 'default', gray: 'default', danger: 'error', error: 'error', red: 'error', info: 'blue', blue: 'blue',
   success: 'success', green: 'success', warning: 'warning', orange: 'warning', cooper: 'cooper' };
@@ -29,19 +46,35 @@ function StatusDot({ type = 'neutral', stroke, label, className, ...rest }) {
 // Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|ghost|loading (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill
 // with --color-text-info + --color-icon-info, as the Patterns source-card draws it), borderless (drops the black badge's --color-border edge —
 // the library's Black variant has that stroke hidden), size l|m|s (default s since 2.0.7, rule 14.15; was m), iconLeft / iconRight (icon names; Figma default shows system-star-favourite on the left),
-// indicator = status-indicator state (show-indicator), avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
+// The black badge keeps its --color-border edge (owner Dec 10, 6-D: no change).
+// indicator (show-indicator) is deprecated until 3.0 (owner Dec 10, 6-H; still drawn, warns once): Badge = category, Indicator = status, so put an
+// Indicator next to the badge instead. avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
+// Width (owner Dec 10, 6-C): at most 12.5rem; a longer label ends in an ellipsis (CSS, so the DOM text, and what a screen reader says, stays whole)
+// and the full text shows as the native title tooltip while it is cut (a badge is not focusable, so the kit Tooltip cannot be used; string labels only).
+let badgeIndicatorWarned = false;
 function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, indicator, avatar, flag, children, className, ...rest }) {
   color = color === false || color === 'ghost' ? 'false' : { danger: 'red', success: 'green', warning: 'orange', neutral: 'white' }[color] || color; // C1 status words (hue words stay as aliases); ghost → the .ifs-badge--false class
   const sz = color === 'false' ? 's' : size;
   const iconSize = sz === 's' ? 12 : 16;
+  const labelRef = React.useRef(null);
+  const [cut, setCut] = React.useState(false);
+  const text = typeof children === 'string' || typeof children === 'number' ? String(children) : null;
+  React.useLayoutEffect(() => {
+    const el = labelRef.current; if (!el || text == null) return undefined;
+    const check = () => setCut(el.scrollWidth > el.clientWidth + 1);
+    check();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(check); ro.observe(el); return () => ro.disconnect();
+  }, [text]);
+  if (indicator && !badgeIndicatorWarned && typeof console !== 'undefined') { badgeIndicatorWarned = true; console.warn('[IFS] Badge indicator is deprecated (2.0.13, until 3.0): Badge = category, Indicator = status; put an IFS.Indicator next to the badge.'); }
   if (color === 'loading') return <span aria-hidden="true" className={IFS.cx('ifs-badge', 'ifs-badge--loading', `ifs-badge--${size}`, 'ifs-sk', className)} {...rest} />;
   return (
-    <span className={IFS.cx('ifs-badge', `ifs-badge--${color}`, `ifs-badge--${sz}`, borderless && 'ifs-badge--borderless', className)} {...rest}>
-      {indicator && <StatusDot type={indicator} />}
+    <span className={IFS.cx('ifs-badge', `ifs-badge--${color}`, `ifs-badge--${sz}`, borderless && 'ifs-badge--borderless', className)} title={cut && text != null ? text : undefined} {...rest}>
+      {indicator && <StatusDot type={indicator} /> /* deprecated (6-H) */}
       {avatar && <Avatar size={sz === 'l' ? 'xs' : 'xxs'} {...avatar} />}
       {flag}
       {iconLeft && <IFS.Icon name={iconLeft} size={iconSize} />}
-      {children != null && <span>{children}</span>}
+      {children != null && <span ref={labelRef} className="ifs-badge__label">{children}</span>}
       {iconRight && <IFS.Icon name={iconRight} size={iconSize} />}
     </span>
   );
@@ -733,11 +766,54 @@ function NotificationGroup({ group = [], summary, heading, expanded, defaultExpa
   );
 }
 
+// DV-1 (owner Dec 10): announce (opt-in, ProgressBar and ProgressRing) says the label and the milestone, politely, once each time progress
+// crosses 25, 50, 75 or 100 % (not every change). Through IFS.announce: the kit's always-present, visually hidden polite live region (rule 9.19),
+// so the message is never lost to a region that appears with it. Nothing while indeterminate; going back below a milestone (a restart) re-arms it.
+const PROGRESS_MILESTONES = [25, 50, 75, 100];
+function useProgressAnnounce(on, value, label, off) {
+  const reached = v => PROGRESS_MILESTONES.filter(m => v >= m).pop() || 0;
+  const last = React.useRef(reached(value));
+  React.useEffect(() => {
+    if (off) return;
+    const m = reached(value);
+    if (m > last.current && on && IFS.announce) IFS.announce(`${typeof label === 'string' && label ? label : 'Progress'}, ${m}%`);
+    last.current = m;
+  }, [value, off]);
+}
+
 // Figma: progress-bar-molecule (1674:1902); showValue = progress-bar-loading (5530:11867, bar + rounded percentage).
 // Props: value 0–100 (Figma % variants 0/10/20/40/50/60/80/100 — any value works), label = accessible name,
 // showValue (adds the percentage; replaces ProgressLoading, 2.0.3).
-function ProgressBar({ value = 0, label = 'Progress', showValue, className, ...rest }) {
+// Long tasks (owner Dec 10, 6-B; rule 8.23: over 10 s, say what is happening and how far it is): title (visible, Label/M/medium, above the bar
+// at the start; the accessible name, else label), valueText (at the end of the same row, text soft, tabular, e.g. "520 of 1,240"; also the
+// aria-valuetext; absent with showValue, the % shows there), helper (Body/S/regular below, text soft), indeterminate (unknown length: a ~30%
+// segment slides from start to end, looping; reduced motion: a still partial bar; no aria-valuenow), status="error" (the bar keeps its value,
+// fill --color-icon-danger, helper --color-text-danger). No success state: a toast says it finished. With none of these the bar is as before.
+// announce (DV-1, opt-in): see useProgressAnnounce. The track is --color-border, shared with ProgressRing (owner Dec 10, 6-R1 E).
+function ProgressBar({ value = 0, label = 'Progress', showValue, title, valueText, helper, indeterminate, status, announce, className, ...rest }) {
   const v = Math.max(0, Math.min(100, Number(value) || 0));
+  const uid = React.useId();
+  useProgressAnnounce(announce, v, typeof title === 'string' && title ? title : label, indeterminate);
+  if (title != null || valueText != null || helper != null || indeterminate || status === 'error') {
+    const error = status === 'error';
+    const end = valueText != null ? valueText : showValue && !indeterminate ? `${Math.round(v)}%` : null;
+    const titleId = `${uid}-title`, helperId = `${uid}-helper`;
+    return (
+      <div className={IFS.cx('ifs-progress-task', error && 'ifs-progress-task--error', className)} {...rest}>
+        {(title != null || end != null) && <div className="ifs-progress-task__head">
+          {title != null && <span id={titleId} className="ifs-progress-task__title">{title}</span>}
+          {end != null && <span className="ifs-progress-task__value" aria-hidden="true">{end}</span>}
+        </div>}
+        <span role="progressbar" aria-label={title != null ? undefined : label} aria-labelledby={title != null ? titleId : undefined}
+          aria-describedby={helper != null ? helperId : undefined} aria-valuemin={0} aria-valuemax={100}
+          aria-valuenow={indeterminate ? undefined : v} aria-valuetext={!indeterminate && typeof valueText === 'string' ? valueText : undefined}
+          className={IFS.cx('ifs-progress', indeterminate && 'ifs-progress--indeterminate')}>
+          {(indeterminate || v > 0) && <span className="ifs-progress__bar" style={indeterminate ? undefined : { width: `${v}%` }} />}
+        </span>
+        {helper != null && <div id={helperId} className="ifs-progress-task__helper">{helper}</div>}
+      </div>
+    );
+  }
   if (showValue) {
     const r = Math.round(v);
     return (
@@ -755,4 +831,5 @@ function ProgressBar({ value = 0, label = 'Progress', showValue, className, ...r
 }
 
 Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, StatCard, ContentCard, Table, NotificationCard, ProgressBar });
+export { counterParts, useProgressAnnounce };
 export { Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, StatCard, ContentCard, Table, NotificationCard, ProgressBar };

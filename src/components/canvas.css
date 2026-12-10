@@ -133,9 +133,7 @@ button.ifs-node-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-node-card__grip:hover{background:var(--color-state-hover);color:var(--color-icon-soft)}
 .ifs-node-card__grip:active{background:var(--color-state-pressed)}
 /* Open / Delete / Save / Cancel are standard ghost IconButtons S, like everywhere else (Nov 19, were 12px custom icons) */
-.ifs-node-card__counter{display:inline-flex;align-items:center;justify-content:center;height:var(--size-18);padding:var(--space-50) var(--space-200);box-sizing:border-box;
-  border-radius:var(--radius-pill);background:var(--color-background-accent-white);color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* counter-atom S (18): Label/S/medium */;
-  backdrop-filter:blur(var(--blur-glass-soft))}
+.ifs-node-card__counter{background:var(--color-background-accent-white);color:var(--color-text);backdrop-filter:blur(var(--blur-glass-soft))} /* counter-atom S: shape + type from the shared counter rule in _core.css (owner Dec 10, 6-E) */
 /* Hover-only icons (drag handle, open/delete): visible on hover, drag, keyboard focus. */
 .ifs-node-card__hover{visibility:hidden}
 .ifs-node-card:hover .ifs-node-card__hover,.ifs-node-card[data-state=hover] .ifs-node-card__hover,.ifs-node-card--drag .ifs-node-card__hover,.ifs-node-card:focus-within .ifs-node-card__hover{visibility:visible}

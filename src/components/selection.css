@@ -184,10 +184,8 @@
   .ifs-segmented-switch > .ifs-segmented-switch__narrow{display:flex;width:100%}
   .ifs-segmented-switch{display:flex;width:100%}
 }
-/* counter-atom Size=S (18) */
-.ifs-selection-counter{display:inline-flex;align-items:center;flex:none;height:var(--size-18);box-sizing:border-box;padding:var(--space-50) var(--space-200);
-  border-radius:var(--radius-pill);background:var(--color-surface-secondary);color:var(--color-text-soft);
-  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)} /* Label/M/medium */
+/* counter-atom Size=S: shape + type from the shared counter rule in _core.css (owner Dec 10, 6-E: hugs its text) */
+.ifs-selection-counter{background:var(--color-surface-secondary);color:var(--color-text-soft)}
 
 /* ---------- Chip (chips 832:235895) ---------- */
 .ifs-chip{

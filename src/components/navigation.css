@@ -153,10 +153,8 @@
 /* Focus (S1): the focus ring, inset (the tab row sits flush in headers and cards, so an outside ring would clip); label primary */
 .ifs-tab:focus-visible,.ifs-tab[data-state=focus]{outline:none;color:var(--color-text);box-shadow:var(--focus-ring-inset)}
 .ifs-tab:disabled,.ifs-tab[aria-disabled=true]{color:var(--color-text-disabled);cursor:not-allowed;--line:transparent}
-/* counter-atom Size=S (18) */
-.ifs-tab__counter{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:var(--size-18);min-width:var(--size-18);
-  padding:var(--space-50) var(--space-200);border-radius:var(--radius-pill);
-  background:var(--color-surface-secondary);color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)}
+/* counter-atom Size=S: shape + type from the shared counter rule in _core.css (owner Dec 10, 6-E: hugs its text) */
+.ifs-tab__counter{background:var(--color-surface-secondary);color:var(--color-text-soft)}
 .ifs-tab:disabled .ifs-tab__counter,.ifs-tab[aria-disabled=true] .ifs-tab__counter{color:var(--color-text-disabled)}
 
 /* ---------- Breadcrumb: breadcrumb-organism + breadcrumb-atom ---------- */

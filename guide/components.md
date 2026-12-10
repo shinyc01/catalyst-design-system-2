@@ -364,7 +364,7 @@ Anchored mode (2.0.11): `anchor` (an element, ref or function) shows the bubble 
 Figma refresh (Dec 10): bubble padding `--space-100` `--space-200` (28 high, FB-2), `--space-150` before the hotkey (FB-3), hotkey Body/S/regular (FB-4), no blur on the bubble or arrow (FB-9). A top / bottom wrapped tooltip flips and keeps 8 from the window edge like the anchored one (FB-5); it shows at once only on keyboard focus, a click waits like hover (FB-7). An anchored tooltip adds itself to its trigger's description unless it repeats the name (FB-6). On black surfaces (ContextBar, MapBar, the bar's Cooper orb) the tooltip is `grey` (FB-8).
 
 ### alert-organism · `InlineNotification`
-Use: Rule 14.12. Only for something about the page you are viewing that blocks what you are trying to do, or is too important to miss (A17, Dec 9; reworded Dec 10). Something from another page or the background, such as an upload that fails after you moved on, is a toast. Types: `info`, `warning`, `error` (info added Dec 9). It sits inline at the full width of the region it is about, at its top, not a floating box. Status icons (`showIcon`): warning is the triangle `status-warning-triangle-filled`, info is `status-info-filled`. Look K (owner Dec 10): the status tint (`--color-background-*-soft`), a faint status line (`--color-border-*-soft`) and a soft glow just outside (`--shadow-notification-*`). Layout (Dec 10): `--space-stack` padding on every side; the 16 status icon, then the title, body and action all starting where the title starts; the ✕ on the title's first line, its icon on the padding edge. The status icon is as far from the title as from the edge. The action is a Secondary S button, never Primary (rule 14.2; Dec 10).
+Use: Rule 14.12. Only for something about the page you are viewing that blocks what you are trying to do, or is too important to miss (A17, Dec 9; reworded Dec 10). Something from another page or the background, such as an upload that fails after you moved on, is a toast. Types: `info`, `warning`, `error` (info added Dec 9). It sits inline at the full width of the region it is about, at its top, not a floating box. The status icon always shows (owner Dec 10, 6-A): error and warning must not differ by colour alone (WCAG 1.4.1). Warning is the triangle `status-warning-triangle-filled`, info is `status-info-filled`. `showIcon` is deprecated until 3.0: it is accepted and ignored. Look K (owner Dec 10): the status tint (`--color-background-*-soft`), a faint status line (`--color-border-*-soft`) and a soft glow just outside (`--shadow-notification-*`). Layout (Dec 10): `--space-stack` padding on every side; the 16 status icon, then the title, body and action all starting where the title starts; the ✕ on the title's first line, its icon on the padding edge. The status icon is as far from the title as from the edge. The action is a Secondary S button, never Primary (rule 14.2; Dec 10).
 Renamed from `Alert` (Dec 9; the old name wasn't clear): `IFS.Alert` still works, deprecated until 3.0 (warns once). Classes stay `.ifs-alert*` until the look is decided.
 
 ### snackbar-organism · `ToastNotification`
@@ -429,7 +429,10 @@ Place `content-card-organism`, `stat-card-organism` and `table-card-organism`. S
 ### badge-atom · `Badge`
 No fill (DD-1, Dec 10): `color="ghost"` (Figma Color=Ghost, S only); `"false"` / `false` still work until 3.0.
 Use: A small read-only marker of status or category attached to another object (Passed / At risk / Failed; Active / Draft / Archived; Critical / Recommended). Status words and colours: rule 1.1. Heights S / M / L = ladder xs / s / m (rule 3.5); S is the code default since 2.0.7 (was M). Rules 2.10, 1.1.
-Don't: The primary content (→ text). Don't badge everything.
+Width (owner Dec 10, 6-C): at most 12.5rem (200); a longer label ends in an ellipsis and the full text shows as a tooltip (the native `title`, string labels, only while cut: a badge is not focusable, so the kit Tooltip can't be used). The DOM text stays whole, so screen readers read the full label.
+Black keeps its `--color-border` edge (owner Dec 10, 6-D: no change); `borderless` drops it.
+Badge = category, `Indicator` = status (owner Dec 10, 6-H): `indicator` (the badge's own status dot) is deprecated until 3.0 (still drawn, warns once). Put an `Indicator` (dot + label) next to the badge instead.
+Don't: The primary content (→ text). Don't badge everything. Don't put a status dot in a badge (→ an `Indicator` next to it).
 
 ### avatar-atom · `Avatar`
 Use: The avatar face (initials colour, image, Cooper); building block.
@@ -543,6 +546,8 @@ Folded into the Interaction foundation (owner Dec 7): see Interaction → Keyboa
 ### counter-atom · `Counter`
 Use: Numeric count on tabs, chips, segmented controls.
 With `indicator` the dot is also said in words after the number, `indicatorLabel` (default "new": "12, new"; DD-19, Dec 10).
+Size (owner Dec 10, 6-E): the counter hugs its text, no fixed 18 / 24 box. S = Label/S/medium (`--font-label-s-medium`), M = Label/M/medium (`--font-label-m-medium`); the height is the line height, `--space-150` at the sides, never narrower than tall. Both follow density. Every counter in the kit (DataCounter, the tab, select, popover and node-card counters) shares this one shape.
+Maximum (owner Dec 10, 6-F): exact up to 999; from 1,000 compact in the user's language (1.2K, 12K, 120K, 1.2M), with the exact number ("1,548") in the accessible name and a tooltip. Not "99+" (99 is too low). `exact` shows the full number where it must. Tables keep exact numbers (they don't use Counter).
 
 ### table-sort-atom · `Table`
 Use: Per-column sort control; one active sort at a time, active column shows ↑/↓.
@@ -625,9 +630,13 @@ Use: Comparing 3–6 options across 5–8 criteria; hover darkens the other poly
 
 ### progress-bar-molecule · `ProgressBar`
 Use: Linear progress for measurable work (uploads, steps).
+Long tasks (owner Dec 10, 6-B; rule 8.23: over 10 s, say what and how far): `title` (Label/M/medium, `--color-text`, above the bar at the start; it names the progressbar, else `label`), `valueText` (at the end of the same row, `--color-text-soft`, tabular, e.g. "520 of 1,240"; absent with `showValue`, the % shows there), `helper` (Body/S/regular below, `--color-text-soft`), `indeterminate` (unknown length: a ~30% segment slides from start to end, looping; with reduced motion a still partial bar; no `aria-valuenow`), `status="error"` (the bar keeps its value, the fill `--color-icon-danger`, the helper `--color-text-danger`). No success state: a toast says it finished. With none of these it is the plain bar as before.
+Track (owner Dec 10, 6-R1 E): bar and ring share one track, `--color-border` (the line role) in both themes (Light 1.61, Dark 2.04 on cards; tertiary was 1.17 / 1.59, too faint). The gauge track is group 8 (8-G1) and may follow later.
+`announce` (opt-in, DV-1, Dec 10): a polite live region says the label and the milestone once each at 25, 50, 75 and 100 %; nothing while indeterminate.
 
 ### progress-ring-molecule · `ProgressRing`
 Use: Circular progress in tight spaces (cards, KPI tiles).
+`showValue` (DV-2, owner Dec 10; off by default): the rounded % beside the ring at the inline end (`--space-100` gap, Label/M/medium, `--color-text-soft`, tabular), hidden from screen readers (the ring has `aria-valuenow`). `announce` as on ProgressBar (DV-1). The track is `--color-border`, shared with the bar (6-R1 E).
 
 ### evidence-strength-bar-molecule · `EvidenceStrength`
 Use: Strength of evidence behind a Cooper recommendation, mapped to Reject/Review/Approve.
@@ -770,7 +779,7 @@ Notes: `Spinner ring` is the bare loader ring, the building block. `Spinner` wit
 Use: A small loader and text in a line: the end of a list that is appending items ("Loading more…"), a panel row, saving ("Saving…"). Was `LoadingMore` (G6-4, owner Dec 10), an alias until 3.0.
 
 ### progress-bar-loading · `ProgressBar showValue`
-Use: Measurable work (uploads, steps, known duration).
+Use: Measurable work (uploads, steps, known duration). For long tasks add `title`, `valueText`, `helper`, `indeterminate` or `status="error"` (6-B, see ProgressBar).
 
 ## Comments (pattern page)
 

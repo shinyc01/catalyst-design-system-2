@@ -263,14 +263,15 @@ const SURF_STATUS_ICON = { error: 'status-error-filled', warning: 'status-warnin
 // Figma: alert-organism (1440:5440); renamed InlineNotification (A17, owner Dec 9: "Alert" wasn't clear). IFS.Alert is a deprecated alias until 3.0.
 // A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
 // Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
-// showIcon (Figma show-icon, default off), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction, onClose (shows the close
+// the status icon (16) ALWAYS shows (owner Dec 10, 6-A: error and warning must not differ by colour alone, WCAG 1.4.1); showIcon is
+// deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction, onClose (shows the close
 // icon-button; Figma show-close-icon), closable=false to hide it. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
 // looked too small). The classes stay .ifs-alert*.
-function InlineNotification({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest }) {
+function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, onClose, closable = true, className, ...rest }) {
   const type = t === 'danger' ? 'error' : t; // C1 status word
   return (
     <div role={type === 'error' ? 'alert' : 'status'} className={IFS.cx('ifs-alert', `ifs-alert--${type}`, className)} {...rest}>
-      {showIcon && SURF_STATUS_ICON[type] && <span className="ifs-alert__status"><IFS.Icon name={SURF_STATUS_ICON[type]} size={16} className="ifs-alert__icon" /></span>}
+      {SURF_STATUS_ICON[type] && <span className="ifs-alert__status"><IFS.Icon name={SURF_STATUS_ICON[type]} size={16} className="ifs-alert__icon" /></span>}
       <div className="ifs-alert__main">
         <div className="ifs-alert__text">
           <span className="ifs-alert__title">{title}</span>

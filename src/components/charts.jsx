@@ -1,5 +1,6 @@
 import React from 'react';
 import { IFS } from './registry.js';
+import { useProgressAnnounce } from './data.jsx';
 // Figma: Data Visualisation page (3487:19894) — data-viz Base atoms + the generic "core chart types".
 // Rules (2.0.6, data viz round D1–D9, Nov 24; guide/rules.md 10.1): charts are built from the Base atoms; bars are zero-based; one measure
 // = one colour (categorical slot 1); series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other");
@@ -1628,6 +1629,7 @@ function GaugeChart(props) {
   return (
     <ChartShell {...shellProps(props)} skeleton="ring" legend={legend} table={table}>
       <Plot p={p} label={props.title} tip={tip} n={1} pick={pick} describe={() => `${valueLabel}: ${format(value)}${target != null ? `, ${targetLabel} ${format(target)}` : ''}`}>
+        {/* the gauge track stays --color-border-soft: the progress bar and ring moved to --color-border (6-R1 E, Dec 10); the gauge may follow later (8-G1, group 8) */}
         <path d={value > min ? band(value, max, GAP_MARK) : band(min, max)} fill="var(--color-border-soft)" stroke="var(--color-border-soft)" strokeWidth={2 * R_MARK} strokeLinejoin="round" className="ifs-chart__gauge-track" />
         {value > min && <path d={band(min, value)} fill={dvColor(color)} stroke={dvColor(color)} strokeWidth={2 * R_MARK} strokeLinejoin="round" className="ifs-chart__gauge-arc" />}
         {reference != null && <line {...tick(reference, R - sw * 0.6, R + sw * 0.6)} stroke={WHITE} strokeWidth={3} strokeDasharray="4 3" />}
@@ -1819,9 +1821,19 @@ function HeatmapChart(props) {
 
 // Figma: progress-ring-molecule (4619:18187)
 // Props: value 0–100 (Figma % variants 0/10/20/40/50/60/80/100 — any value works), size (default 24), label = accessible name.
-function ProgressRing({ value = 0, size = 24, label = 'Progress', className, ...rest }) {
+// showValue (DV-2, owner Dec 10; optional, off by default): the rounded % beside the ring at the inline end (--space-100 gap, Label/M/medium,
+// text soft, tabular), aria-hidden: the ring already has aria-valuenow. announce (DV-1, opt-in): milestones 25/50/75/100 %, as on ProgressBar.
+// The track is --color-border, shared with ProgressBar (owner Dec 10, 6-R1 E).
+function ProgressRing({ value = 0, size = 24, label = 'Progress', showValue, announce, className, ...rest }) {
   const v = Math.max(0, Math.min(100, Number(value) || 0));
+  useProgressAnnounce(announce, v, label);
   const sw = size * 0.15, r = size / 2 - sw / 2, C = 2 * Math.PI * r; // Figma: ellipse arc, inner radius 70%
+  if (showValue) return (
+    <span className={IFS.cx('ifs-progress-ring-value', className)}>
+      <ProgressRing value={v} size={size} label={label} {...rest} />
+      <span className="ifs-progress-ring-value__text" aria-hidden="true">{Math.round(v)}%</span>
+    </span>
+  );
   return (
     <svg role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={v} width={size} height={size} viewBox={`0 0 ${size} ${size}`}
       className={IFS.cx('ifs-progress-ring', v >= 100 && 'ifs-progress-ring--complete', className)} {...rest}>

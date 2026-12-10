@@ -16,8 +16,9 @@ export default IFS_GALLERY;
     <Row label="black borderless">{['l', 'm', 's'].map(z => <Badge key={z} color="black" borderless size={z} iconLeft="system-star-favourite">{'{label}'}</Badge>)}</Row>
     <Row label="ghost"><Badge color="ghost" iconLeft="system-star-favourite">{'{label}'}</Badge></Row>
     <Row label="loading">{['l', 'm', 's'].map(z => <Badge key={z} color="loading" size={z} />)}</Row>
-    <Row label="extras">
-      <Badge indicator="blue">Indicator</Badge>
+    <Row label="long label (max 12.5rem, ellipsis + title while cut; 6-C)"><Badge size="m">Distribution substation transformer replacement programme</Badge></Row>
+    <Row label="extras (status: an Indicator next to the badge, 6-H)">
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-100)' }}><Badge>Capital</Badge><Indicator type="info">In review</Indicator></span>
       <Badge avatar={{ initials: 'TN', type: 'blue' }}>Avatar</Badge>
       <Badge iconRight="system-heart">Icon right</Badge>
     </Row>
@@ -217,5 +218,9 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'ProgressBar', figma: 'progress-bar-molecule (1674:1902)', render: () => <>
     {[100, 80, 60, 50, 40, 20, 10, 0].map(v => <Row key={v} label={`${v}%`}><div style={{ width: 251 }}><ProgressBar value={v} /></div></Row>)}
     <Row label="showValue (was ProgressLoading)">{[0, 60, 100].map(v => <ProgressBar key={v} value={v} label="Loading" showValue />)}</Row>
+    <Row label="long task: title + valueText + helper (6-B)"><div style={{ width: 360 }}><ProgressBar value={42} title="Importing investments" valueText="520 of 1,240" helper="About 2 minutes left. You can leave this page." /></div></Row>
+    <Row label="title + showValue"><div style={{ width: 360 }}><ProgressBar value={68} title="Running optimization" showValue /></div></Row>
+    <Row label="indeterminate"><div style={{ width: 360 }}><ProgressBar indeterminate title="Preparing the export" helper="This can take a few minutes." /></div></Row>
+    <Row label='status="error"'><div style={{ width: 360 }}><ProgressBar value={42} status="error" title="Importing investments" valueText="520 of 1,240" helper="The import stopped: the file has a row with no ID. Fix row 521 and try again." /></div></Row>
   </> });
 }

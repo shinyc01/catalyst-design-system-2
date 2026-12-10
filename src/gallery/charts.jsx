@@ -184,6 +184,7 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'ProgressRing', figma: 'progress-ring-molecule (4619:18187)', render: () => <>
     <Row label="%">{[100, 80, 60, 50, 40, 20, 10, 0].map(v => <ProgressRing key={v} value={v} />)}</Row>
     <Row label="size 48"><ProgressRing value={72} size={48} /></Row>
+    <Row label="showValue (DV-2)"><ProgressRing value={72} showValue label="Readiness" /><ProgressRing value={100} showValue label="Readiness" /></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'EvidenceStrength', figma: 'evidence-strength-bar-molecule (67:6634)', render: () => <>

@@ -165,9 +165,7 @@
 .ifs-popover-anchor > .ifs-popover--end{inset-inline-start:auto;inset-inline-end:0}
 .ifs-popover__header{display:flex;align-items:center;gap:var(--space-200);flex:none;padding:var(--space-inset);box-shadow:inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft)}
 .ifs-popover__title{display:flex;align-items:center;gap:var(--space-200);flex:1 1 auto;min-width:0}
-.ifs-popover__counter{display:inline-flex;align-items:center;justify-content:center;height:var(--size-18);padding:var(--space-50) var(--space-200);
-  border-radius:var(--radius-pill);background:var(--color-surface-secondary);color:var(--color-text-soft);
-  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)} /* counter-atom S (18), Label/S/medium */
+.ifs-popover__counter{background:var(--color-surface-secondary);color:var(--color-text-soft)} /* counter-atom S: shape + type from the shared counter rule in _core.css (owner Dec 10, 6-E) */
 .ifs-popover__tools{display:flex;align-items:center;gap:var(--space-150);flex:none;padding:var(--space-inset) var(--space-inset)}
 /* Content slot: 0,16,12,16 (branch); 12 top after the title (0 after the search row) as the pattern instances set it */
 .ifs-popover__content{display:flex;flex-direction:column;gap:var(--space-stack);flex:1 1 auto;min-height:0;overflow:auto;
@@ -175,12 +173,11 @@
 .ifs-popover__tools + .ifs-popover__content{padding-top:0}
 .ifs-popover__header + .ifs-popover__content{padding-top:var(--space-inset)}
 /* Compact popover, size="s" (3-B + 3-B2 compact popover, owner Dec 8): for small pick lists such as the chip row's "+N" (ChipRow). 280 wide; the header
-   8 / 8 / 4 / 12 (top / end / bottom / start) with no divider, the title Label/M/medium in --color-text-soft, the counter 16 high in Label/S/medium;
+   8 / 8 / 4 / 12 (top / end / bottom / start) with no divider, the title Label/M/medium in --color-text-soft, the counter the shared S counter (6-E, Dec 10: hugs its Label/S/medium text, as here before);
    the content 4 / 12 / 12 (12 all round without a header). The title stays optional. */
 .ifs-popover--s{width:var(--layout-popover-width-s)}
 .ifs-popover--s .ifs-popover__header{padding-block:var(--space-200) var(--space-100);padding-inline:var(--space-300) var(--space-200);box-shadow:none}
 .ifs-popover--s .ifs-popover__title .ifs-surface__title{color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
-.ifs-popover--s .ifs-popover__counter{height:var(--size-16);padding-block:0;padding-inline:var(--space-150);font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking)}
 .ifs-popover--s .ifs-popover__content{padding:var(--space-300)}
 .ifs-popover--s .ifs-popover__header + .ifs-popover__content{padding-block-start:var(--space-100)}
 

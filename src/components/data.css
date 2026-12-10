@@ -4,19 +4,19 @@
 .ifs-skeleton-bar{display:block;flex:none}
 
 /* ---- counter-atom (88:24147) — used inside group rows and grouped notifications ---- */
-.ifs-data-counter{display:inline-flex;align-items:center;justify-content:center;flex:none;height:var(--size-18);padding:var(--space-50) var(--space-200);
-  border-radius:var(--radius-pill);background:var(--color-surface-tertiary);color:var(--color-text-soft);
-  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)} /* Label/M/medium */
+.ifs-data-counter{background:var(--color-surface-tertiary);color:var(--color-text-soft)} /* shape + type: the shared counter rule in _core.css (owner Dec 10, 6-E) */
 
 /* ================= Badge — badge-atom (83:52162) ================= */
 .ifs-badge{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-100);flex:none;box-sizing:border-box;
   border-radius:var(--radius-pill);white-space:nowrap;color:var(--color-text);
-  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
+  font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking); /* Label/M/medium */
+  max-width:12.5rem /* owner Dec 10 (6-C): at most 200 wide, layout geometry */}
+.ifs-badge__label{min-width:0;overflow:hidden;text-overflow:ellipsis} /* owner Dec 10 (6-C): a long label ends in an ellipsis; Badge adds the full text as a title while cut */
 .ifs-badge--l{height:var(--size-badge-l);padding:var(--space-200) var(--space-250)}
 .ifs-badge--m{height:var(--size-badge-m);padding:var(--space-100) var(--space-200)}
 .ifs-badge--s{height:var(--size-badge-s);padding:0 var(--space-150)}
 .ifs-badge--white{background:var(--color-background-neutral-soft)}
-.ifs-badge--black{background:var(--color-background-accent-black);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border)}
+.ifs-badge--black{background:var(--color-background-accent-black) /* keeps its edge: owner Dec 10, 6-D */;box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border)}
 .ifs-badge--red{background:var(--color-background-danger-soft);color:var(--color-text-danger)}
 .ifs-badge--green{background:var(--color-background-success-soft);color:var(--color-text-success)}
 .ifs-badge--borderless{box-shadow:none}
@@ -31,7 +31,7 @@
 .ifs-badge--loading.ifs-badge--l{width:var(--size-36);height:var(--size-badge-l)}
 .ifs-badge--loading.ifs-badge--m{width:4.875rem;height:var(--size-badge-m)}
 .ifs-badge--loading.ifs-badge--s{width:4.375rem;height:var(--size-badge-s)} /* heights follow the badge sizes in every density (audit Nov 30) */
-.ifs-badge .ifs-status-indicator{width:var(--size-4);height:var(--size-4)}
+.ifs-badge .ifs-status-indicator{width:var(--size-4);height:var(--size-4)} /* the deprecated Badge indicator (owner Dec 10, 6-H; until 3.0) */
 
 /* ================= The status dot — status-indicator-atom (789:39211): Indicator with no text (was StatusIndicator) ================= */
 .ifs-status-indicator{display:inline-block;flex:none;width:var(--size-8);height:var(--size-8);border-radius:var(--radius-pill);background:var(--dot)}
@@ -371,7 +371,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-notification__main::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .ifs-notification--clickable:has(.ifs-notification__main:focus-visible){box-shadow:var(--focus-ring)}
 .ifs-notification__lead{position:relative;flex:none;width:var(--size-32);height:var(--size-32)}
-.ifs-notification__count{position:absolute;left:var(--size-16);top:-0.5625rem;background:var(--color-background-notification-count)} /* owner Dec 10: solid, not see-through */ /* ltr: badge offset on icon art */
+.ifs-notification__count{position:absolute;left:var(--size-16);top:calc(-0.5lh) /* centred on the lead's top edge at any counter height (6-E: the counter hugs its text) */;background:var(--color-background-notification-count)} /* owner Dec 10: solid, not see-through */ /* ltr: badge offset on icon art */
 .ifs-notification__content{display:flex;flex-direction:column;gap:var(--space-100);flex:1;min-width:0}
 .ifs-notification__title-row{display:flex;align-items:flex-start;gap:var(--space-200)}
 .ifs-notification--has-tag .ifs-notification__title-row{min-height:var(--size-20)}
@@ -426,8 +426,22 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 :is(.ifs-notification-group__list > .ifs-notification,.ifs-notification-group__summary).ifs-notification--clickable:active{--fill:var(--color-surface-raised-pressed)}
 
 /* ================= ProgressBar — progress-bar-molecule (1674:1902) ================= */
-.ifs-progress{display:block;width:100%;height:var(--size-4);border-radius:var(--radius-control);background:var(--color-surface-tertiary);overflow:hidden}
+.ifs-progress{display:block;width:100%;height:var(--size-4);border-radius:var(--radius-control);overflow:hidden;
+  background:var(--color-border) /* owner Dec 10 (6-R1 E): one track for bar and ring, the line role (was --color-surface-tertiary, too faint on cards) */}
 .ifs-progress__bar{display:block;height:100%;border-radius:var(--radius-control);background:var(--color-icon);transition:width var(--motion-duration-200) var(--motion-ease-standard)}
+/* Long tasks (owner Dec 10, 6-B; rule 8.23): title + value row above the bar, helper below */
+.ifs-progress-task{display:flex;flex-direction:column;gap:var(--space-100);width:100%;min-width:0}
+.ifs-progress-task__head{display:flex;align-items:baseline;gap:var(--space-200)}
+.ifs-progress-task__title{flex:1 1 auto;min-width:0;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */
+.ifs-progress-task__value{flex:none;margin-inline-start:auto;color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)}
+.ifs-progress-task__helper{color:var(--color-text-soft);font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking)} /* Body/S/regular */
+.ifs-progress-task--error .ifs-progress__bar{background:var(--color-icon-danger)}
+.ifs-progress-task--error .ifs-progress-task__helper{color:var(--color-text-danger)}
+/* indeterminate: a ~30% segment slides from start to end and loops (margin-inline-start, so it runs the reading direction in RTL);
+   one round per --motion-loop-spin, the kit's loader loop. Reduced motion: no animation, a still partial bar at the start. */
+.ifs-progress--indeterminate .ifs-progress__bar{width:30%;transition:none;animation:ifs-progress-slide var(--motion-loop-spin) var(--motion-ease-standard) infinite}
+@keyframes ifs-progress-slide{from{margin-inline-start:-30%}to{margin-inline-start:100%}}
+@media (prefers-reduced-motion: reduce){.ifs-progress--indeterminate .ifs-progress__bar{animation:none;margin-inline-start:0}}
 /* showValue (progress-bar-loading 5530:11867) */
 .ifs-progress-loading{display:inline-flex;align-items:center;gap:var(--space-200);width:18.0625rem;max-width:100%}
 .ifs-progress-loading .ifs-progress{flex:1 1 auto;width:auto}

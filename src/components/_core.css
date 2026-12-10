@@ -16,6 +16,14 @@
    (e.g. .ifs-table__group-caret, the approval panel toggle). */
 [dir="rtl"] .ifs-icon--mirror{scale:-1 1}
 
+/* Counters (counter-atom 88:24147) hug their text (owner Dec 10, 6-E): no fixed 18 / 24 box. S = Label/S/medium, M = Label/M/medium (.ifs-counter--m);
+   the height is the line height (no fixed height), --space-150 at the sides, at least as wide as it is tall (1lh). Both follow density because the
+   type tokens do. One shape for every counter in the kit: Counter, DataCounter and the tab, select, popover and node-card counters keep only their colours. */
+:is(.ifs-counter,.ifs-data-counter,.ifs-tab__counter,.ifs-selection-counter,.ifs-popover__counter,.ifs-node-card__counter){display:inline-flex;align-items:center;justify-content:center;
+  flex:none;box-sizing:border-box;min-width:1lh;padding:0 var(--space-150);border-radius:var(--radius-pill);white-space:nowrap;
+  font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking);font-variant-numeric:var(--font-numeric)}
+.ifs-counter--m{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
+
 /* The focus ring (rule 7.3, 7-F E Dec 9): --focus-ring (2px focus-outer centred on the edge: 1 out + 1 in, no gap) or --focus-ring-inset. Never transitions. */
 .ifs-focus-ring{box-shadow:var(--focus-ring)}
 /* Forced colours (G1, Nov 25; rule 9.13). Windows High Contrast drops box-shadow and replaces colours, so: strokes (box-shadow, rule 11.5)

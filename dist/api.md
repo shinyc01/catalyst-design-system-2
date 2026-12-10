@@ -918,7 +918,10 @@ lowLabel / highLabel (scale ends), valueLabel, format, tooltip(cell = { row, col
 **In handovers:** placed 37× (Plan) · usual: % 60 86%
 Figma: progress-ring-molecule (4619:18187)
 Props: value 0–100 (Figma % variants 0/10/20/40/50/60/80/100 — any value works), size (default 24), label = accessible name.
-`function ProgressRing({ value = 0, size = 24, label = 'Progress', className, ...rest })`
+showValue (DV-2, owner Dec 10; optional, off by default): the rounded % beside the ring at the inline end (--space-100 gap, Label/M/medium,
+text soft, tabular), aria-hidden: the ring already has aria-valuenow. announce (DV-1, opt-in): milestones 25/50/75/100 %, as on ProgressBar.
+The track is --color-border, shared with ProgressBar (owner Dec 10, 6-R1 E).
+`function ProgressRing({ value = 0, size = 24, label = 'Progress', showValue, announce, className, ...rest })`
 
 ### EvidenceStrength
 **Tier:** Component
@@ -940,191 +943,14 @@ every chart backs its picture with exact values (hover/focus tooltip + the Chart
 
 Examples (read before using any component below — shows the data shapes props expect): https://shinyc01.github.io/catalyst-design-system-2/src/gallery/data.jsx
 
-### Badge
+### counterParts
 **Tier:** Component
-**In handovers:** placed 363× (Explore, Build, Command, Plan, Value) · usual: Color white 84% · Size s (20) 64%
-Figma: badge-atom (83:52162)
-DD-1 (Figma refresh Dec 9): color="ghost" is the name of the no-fill badge (Figma Color=Ghost); "false" / false stay as aliases until 3.0.
-Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|ghost|loading (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill
-with --color-text-info + --color-icon-info, as the Patterns source-card draws it), borderless (drops the black badge's --color-border edge —
-the library's Black variant has that stroke hidden), size l|m|s (default s since 2.0.7, rule 14.15; was m), iconLeft / iconRight (icon names; Figma default shows system-star-favourite on the left),
-indicator = status-indicator state (show-indicator), avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
-`function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, indicator, avatar, flag, children, className, ...rest })`
+Data Display family — Figma page Data Display (3501:10172) + progress-bar-molecule (1674:1902).
+`function counterParts(children, exact)`
 
-### Indicator
+### useProgressAnnounce
 **Tier:** Component
-**In handovers:** placed 138× (Value, Plan, Build) · usual: Size s 63% · Type blue 67%
-Figma: indicator-molecule (1074:180251) + status-indicator-atom (789:39211); one Indicator (G6-6 B, owner Dec 10): the dot alone, or
-the dot plus a label (children). IFS.StatusIndicator is a deprecated alias until 3.0.
-Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
-orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
-buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
-With no children (and not loading) it is the dot alone (8, the old StatusIndicator): give it `label` (read by screen readers, role img) unless a word next
-to it carries the meaning, then pass aria-hidden (rule 9.3: colour alone never carries meaning). stroke (Figma Stroke=True: a 1px
---color-surface-primary ring, for a dot on top of something; B1: Figma 1.5 snaps to 1).
-`function Indicator({ type = 'orange', size = 's', children, label, stroke, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest })`
-
-### StatusIndicator
-**Tier:** Component
-**In handovers:** placed 864× (Plan, Value, Build, Explore) · usual: Stroke false 92%
-StatusIndicator: the old name of Indicator with no text (owner Dec 10, G6-6), deprecated until 3.0 (warns once). Its props map:
-state → type (default → neutral, the old words error / blue still work), stroke, label (no label = decorative, aria-hidden, as before).
-`function StatusIndicator({ state = 'default', label, ...props })`
-
-### Status
-**Tier:** Component
-Props: kind risk|readiness|approval, type (risk: success|warning|danger; readiness: success|warning|danger|in-progress|active|loading,
-done = success; approval: success|rejected|awaiting|empty), layout chip|row|mark (default: risk chip, readiness row, approval mark),
-children = label (defaults per kind and type: risk "Auto-resolved" / "Moderate risk" / "Critical risk"; approval "Approved" /
-"Needs revision" / "Awaiting, time to notify" / "Not acted yet"), announce (DD-4).
-chip (the risk look: a pill you can click): state hover|focus (forced, gallery), disabled, loading, onClick → button.
-row (the readiness look: label, text at the end): end = text at the end of the row (`right` still works, deprecated until 3.0, rule 11.4)
-OR indicators = [{ type, label }] (XS Indicators).
-mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).
-`function Status({ kind = 'risk', type, layout, children, label, end: endIn, right, indicators, state, disabled, loading, onClick, announce, className, ...rest })`
-
-### RiskStatus
-**Tier:** Component
-**In handovers:** only inside other components (378×); don't place on its own
-RiskStatus: the old name of Status kind="risk" (chip) (owner Dec 10, G6-7), deprecated until 3.0 (warns once).
-`function RiskStatus(props)`
-
-### ReadinessStatus
-**Tier:** Component
-**In handovers:** placed 66× (Plan, Value) · usual: Type done 48% / in progress 45% · Right-section text 56% / status 38%
-ReadinessStatus: the old name of Status kind="readiness" (row) (owner Dec 10, G6-7), deprecated until 3.0 (warns once). type done = success.
-`function ReadinessStatus({ type = 'done', ...props })`
-
-### ApprovalStatus
-**Tier:** Component
-**In handovers:** placed 398× (Value, Build, Plan) · usual: type empty 32% / success 27% · Size s 63%
-ApprovalStatus: the old name of Status kind="approval" (mark) (owner Dec 10, G6-7), deprecated until 3.0 (warns once). Was in the
-approval chain pattern (Patterns "status" 12:210060). Note: type="empty" now draws status-neutral-filled (was the dashed ring, which
-means "in progress" in the one icon table).
-`function ApprovalStatus({ type = 'empty', ...props })`
-
-### Avatar
-**Tier:** Component
-**In handovers:** placed 196× (Plan, Command, Value, Build) · usual: Size m (32) 42% / 24px 17%
-Figma: avatar-atom (260:17144) + avatar-organism (260:19923)
-Props: initials (Figma Label, e.g. "UN") or name (initials derived), size xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56),
-type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading
-  or "auto" (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status; absent = hidden),
-onClick makes it a button with Figma Hover/Pressed/Focus states.
-`function Avatar({ initials, name, type = 'black', src, size = 'm', status, state, onClick, label, className, ...rest })`
-
-### StatCard
-**Tier:** Component
-**In handovers:** placed 104× (Plan) · usual: Size m 100% · Loading false 100%
-Figma: stat-card-organism (3643:35055)
-Props: size m|s (default m, rule 2.6, Nov 25: M everywhere and the only size on dashboards and in the widget builder, there with the description inline; s = an option for dense page layouts), title (show-title), value, description, descriptionPosition below|inline (below = value over a sentence-case
-Label/M/medium caption, as the Patterns file draws it; inline = the library's default slot: description beside the value), trend (e.g. "3 %"; show-trend), trendDirection up|down,
-badge = Badge props (show-badge; Figma default Color=Red S), children = additional content slot, loading,
-compare = { from, to, fromLabel, toLabel } (replaces value: two caption-over-value columns joined by an arrow, from in --color-text-softer;
-without `from` only the `to` column shows). Screen readers (CD-5, WCAG 1.4.1): the trend is read "Up 3 %" / "Down 3 %" and the compare
-arrow as "to". The one stat card: it replaces QuickStatCard and CompareStatValue (2.0.3).
-Dashboards (Nov 25): one variant, size="m" descriptionPosition="inline" — its height comes from its content (--space-inset all round,
-title → value --space-inset) and is the dashboard row unit --size-data-viz-row (116 / 100 / 84); never mixed with below-description cards.
-Row of stat cards (B7, owner Dec 9; Figma stat-cards-row 12:104002, was StatCardsRow): StatCard with `cards` = [StatCard props] draws the row:
-rows 1 (every card on one line, equal width) | 2 (two per line), on the grid; children = extra cards/nodes. StatCardsRow stays a deprecated alias.
-`function StatCard({ cards, rows, ...props })`
-
-### ContentCard
-**Tier:** Component
-**In handovers:** placed 3,076× (Build, Explore, Plan, Command) · usual: Size m 70%
-Figma: content-card-organism (3643:32067)
-Props: size m|s, title, description (show-description), avatar = Avatar props (show-avatar, L 40),
-control = node (show-checkbox / show-radio-button / show-switch → pass IFS.Checkbox etc.), iconRight = icon name (Figma arrow-right),
-iconLeft = icon name before the title (show-icon-left; Figma default arrow-caret-right-filled),
-meta = short read-only info at the end of the title row (a count, a date, time left, a value; Body/M secondary, truncates first; rule 14.17),
-iconButton = { icon, label, onClick } (show-icon-button), top / bottom = slot nodes (with no title/description/avatar/control/icons
-the title block is skipped, so a slots-only card holds just its slots),
-tertiaryAction / primaryAction = Button props incl. children (show-buttons, show-tertiary-button, show-primary-button),
-selected, cooper (Figma State=Cooper), loading, state (forced: hover|pressed|focus|drag|selected|cooper), onClick → focusable role=button,
-href → the card opens that page. 5-C (owner Dec 9): with onClick / href and buttons, slots or a control (or any href), the card uses the
-stretched-target pattern (as NodeCard, FileCard, NotificationCard): one real button / link on the title stretched over the card, the other
-buttons beside it as their own tab stops; no button inside a button. No visual change.
-Title (CD-3, rule 2.12): a string title stays on one line with "…"; when it is cut, the kit Tooltip shows the full title on hover and on
-keyboard focus (the card's open button, the card, or the cut title itself, which then becomes focusable). A node title keeps its own layout.
-Control (CD-1): a checkbox, radio or switch passed as `control` with no label of its own is named by the card title (aria-labelledby).
-Move (CD-4): draggable makes the card a real drag source (HTML5 drag; onDragStart / onDragEnd), with the drag look while it is dragged, and
-a keyboard move: the card is a tab stop, Space picks it up, the arrow keys move it one grid step (onMove({ col, row })), Space drops it
-(onMoveEnd({ col, row })), Esc cancels (onMoveEnd({ ..., cancelled: true })); every step is announced (rule 9.19; the chart card's move,
-rule 10.2). Where a card lands is the screen's job. A draggable card with onClick always uses the stretched target.
-`function ContentCard({ size = 'm', title, description, meta, avatar, control, iconLeft, iconRight, iconButton, top, bottom, tertiaryAction, primaryAction, selected, cooper, loading, state, onClick, href, draggable, onDragStart, onDragEnd, onMove, onMoveEnd, onFocus, onBlur, style, className, ...rest })`
-
-### Table
-**Tier:** Component
-**In handovers:** placed 18,250× (Value, Build, Plan, Command) · usual: Type text 63% · Loading false 100%
-Figma: table-card-organism (4835:4031) with table-header-molecule (1440:5904), table-cell-atom (1440:5941),
-table-sort-atom (1440:5921), table-filter-atom (1440:5932), group-row-molecule (4833:19072), content-row-molecule (4835:3501).
-Figma rule: tables show every row (no pagination). Filter with the `tabs` slot: the Figma table card puts a
-SegmentedControl there (prop "show-segmanted-control"); the canvas notes call it "tabs with counts".
-Props:
-  columns = [{ key, title, width ('1fr' | 240 | 'auto'), align start|center|end (Figma Align=Left|Right; left|right still work as aliases; the header follows its column), sortable, sortValue(row), primary (medium-weight name column; default the first text column),
-              type text|number|description|counter|badge|status|check|user|user-description|custom, render(row), filter: { applied, onClick },
-              filterLabel (plain text for the filter button's name "Filter {filterLabel}" when title isn't a string; a console warning otherwise, audit round 4 H3) }]
-    cell values by type: text → row[key]; number → row[key] (Figma Type=Number, right-aligned unless align is set); description → { text, description }; counter → { text, value, direction };
-    badge → Badge props; status → { type, label, description }; check → label; user → { name, initials, type, description }.
-  rows = [{ id, ...data }], groupBy = key or fn(row) → group title (group-row-molecule, expand/collapse), defaultCollapsed = [titles],
-  groups (Nov 20): collapsed / onCollapsedChange(titles) to control which are folded; groupOrder = [titles] (fixed order, groups with no
-  rows still show); groupInfo(title, rows) → { locked, note, end }: locked = a lock instead of the caret, can't open, rows hidden;
-  note = short text after the title ("Opens when Executive is approved"); end = node at the row's end (default: the row count);
-  headerPerGroup = the column header sits under each open group instead of once at the top (sectioned table, e.g. approval stages),
-  sort / defaultSort = { key, dir: 'asc'|'desc' }, onSortChange, selectedId / onRowClick (row hover + selected),
-  title (show-table-name), tabs (show-segmanted-control), search (right side of the bar). Without title/tabs/search it renders the bare table.
-  rowHeight = content-row min height in px (default 60, Figma content-row-molecule),
-  rowProps(row) → { className, style, ...attributes } merged onto that content row (drag states, data-* hooks).
-Figma refresh Dec 9:
-  DD-10 a column with no `width` takes its width from its type (rule 3.22, the --layout-table-col-* tokens): number 96–160, user /
-    user-description 160–240, date (type or kind "date") 136, badge / status / check 120–200; the primary (name) column fills the rest,
-    at least 240; other text columns stay flexible.
-  DD-13 loading (+ loadingRows, default 5): skeleton cells shaped by the column type, aria-busy (DataTable passes its loading here).
-  DD-14 column `hint` (text): a 16 system-question-hint after the title, a button named "About {title}", the text in the kit Tooltip.
-The filter button's name (audit round 4 H3): plain text only, never "[object Object]" from an element title.
-`function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collapsed: collapsedProp, onCollapsedChange, groupOrder, groupInfo, headerPerGroup, sort, defaultSort = null, onSortChange, selectedId, onRowClick, rowKey = 'id', rowHeight, rowProps, title, tabs, search, loading, loadingRows = 5, className, ...rest })`
-
-### NotificationCard
-**Tier:** Component
-**In handovers:** no handover screen uses it yet (may be newer than the handovers)
-Figma: notification-card (9943:5373); grouped card + expanded group + states: Notifications handover (acAfLbn5qy49dNNMouadUR, 2:118507,
-2:113309, 2:116661). The tray card (A17, owner Dec 9): the toast notification's layout with the avatar; title Label/M/medium; no close;
-keeps details, place, time and the unread dot. Updates only (owner Dec 10): no "Action required", no critical mark, no buttons; to-dos live
-in Command home. Fill --color-surface-notification (hover -hover, pressed -pressed): one step lighter than a raised card, wherever it shows.
-Type = what happened: all (avatar), specific (avatar), grouped (the Cooper avatar by default).
-read hides the unread dot. tag: the category tag in the title row ("My work", "Mentions", "Collaboration", "Follows"); the tray leaves it
-out inside a category tab (the tab already says it).
-unavailable (handover 2:118507 "Item unavailable": the item was deleted): the kit's disabled look (rule 7.1 table; rule 1.4, no opacity):
-the disabled fill (--color-background-neutral-softer), text and icons --color-text-disabled / --color-icon-disabled, the "Unavailable" tag
-(unavailableLabel), no unread dot, no hover, not clickable. Wording from the handover: "L. Nguyen deleted INV-2025-0733" · "Removed from the plan".
-Props: title, details (one line), meta ("{item} · {area}", one line), time, tag, avatar = Avatar props, count (grouped), onClick → the title
-is the card's one button, stretched over the card.
-Old props (2.0.12, until 3.0): critical, status, actions, actionRequired, actionLabel do nothing now and warn once.
-Grouping (handover dev-notes "grouping", 4-0-15, 4-0-b, 4-0-c, 1-4-5): group = [NotificationCard props], newest first, makes the card a
-group of updates about one item. Collapsed: a card with a stack of two layers behind it (always two, however many updates; the layers are
-the card fill) and the counter on the avatar (count). Clicking a collapsed group expands it (its title is the expand button: aria-expanded,
-Enter / Space); "Show less" (aria-expanded, aria-controls the group) collapses it and returns focus to the card. expanded / defaultExpanded /
-onExpandedChange. Two layouts, picked by summary (owner Dec 10):
-- Plain stack (no summary): the card is the newest update as written; group holds the others (count defaults to group.length + 1).
-  Expanded: a small heading with the item name (heading; default the first part of meta, e.g. "INV-2025-0842", handover 2:113309) with
-  "Show less" (Tertiary S) at its end, then every update as its own full-width card with its own hover and onClick.
-- Cooper summary (summary = the summary's title, or an object of card props over the card's own; the old type="grouped" also means this):
-  the card is Cooper's summary; group holds all N updates (count defaults to group.length). Expanded: one panel in the card fill (no hover
-  of its own), the summary on top as a row (the nested rows' shape, padding and hover; onClick opens the item), "Show less" (Tertiary S,
-  at the end) right under it, the only way to collapse it, then the updates nested inside.
-Inside an expanded group the cards drop the item code from meta (the heading or the summary names it; owner Dec 10).
-Collapsed, the dot shows while any update is unread; expanded, each card shows its own. Expanding a group reads it (owner Dec 10,
-replaces handover dev-note 1-4-5 "expanding never changes the dots"): onGroupRead(group) lets the screen mark every update read; without
-it the group clears its own dots. Expanding or reading never changes the count, the order or the headline.
-`function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props })`
-
-### ProgressBar
-**Tier:** Component
-**In handovers:** placed 10× (Plan) · usual: % 0 100%
-Figma: progress-bar-molecule (1674:1902); showValue = progress-bar-loading (5530:11867, bar + rounded percentage).
-Props: value 0–100 (Figma % variants 0/10/20/40/50/60/80/100 — any value works), label = accessible name,
-showValue (adds the percentage; replaces ProgressLoading, 2.0.3).
-`function ProgressBar({ value = 0, label = 'Progress', showValue, className, ...rest })`
+`function useProgressAnnounce(on, value, label, off)`
 
 ## extras
 
@@ -1141,9 +967,13 @@ Props: children = hotkey text (Figma "hotkey", default "⌘/").
 **Tier:** Component
 **In handovers:** placed 1,548× (Build, Value, Command, Explore, Plan) · usual: Size s (18) 65%
 Figma: counter-atom (88:24147)
-Props: size s (18) | m (24), indicator (show-indicator: true = info, or an Indicator type; drawn as the Indicator dot), children = number,
+Props: size s | m (owner Dec 10, 6-E: the counter hugs its text, no fixed 18 / 24 box: S = Label/S/medium, M = Label/M/medium, the height is
+the line height, --space-150 at the sides; both follow density), indicator (show-indicator: true = info, or an Indicator type; drawn as the
+Indicator dot), children = number,
 indicatorLabel (DD-19, Figma refresh Dec 9; WCAG 1.4.1): the dot said in words after the number, default "new" ("12, new").
-`function Counter({ size = 's', indicator, indicatorLabel = 'new', children, className, ...rest })`
+Maximum (owner Dec 10, 6-F): exact up to 999, then compact (1.2K, 12K, 120K, 1.2M) with the exact number ("1,548") in the accessible name
+and a title tooltip; exact = true shows the full number. Only for a number or numeric string. Not "99+". Tables keep exact numbers (no Counter).
+`function Counter({ size = 's', indicator, indicatorLabel = 'new', exact, children, className, ...rest })`
 
 ### ScrollArea
 **Tier:** Component
@@ -3214,10 +3044,11 @@ when its text is the anchor's accessible name already; describe={false} turns th
 Figma: alert-organism (1440:5440); renamed InlineNotification (A17, owner Dec 9: "Alert" wasn't clear). IFS.Alert is a deprecated alias until 3.0.
 A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
 Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
-showIcon (Figma show-icon, default off), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction, onClose (shows the close
+the status icon (16) ALWAYS shows (owner Dec 10, 6-A: error and warning must not differ by colour alone, WCAG 1.4.1); showIcon is
+deprecated until 3.0 (accepted and ignored), action = button label (Secondary S, owner Dec 10: never Primary, rule 14.2; absent = show-button off), onAction, onClose (shows the close
 icon-button; Figma show-close-icon), closable=false to hide it. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
 looked too small). The classes stay .ifs-alert*.
-`function InlineNotification({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest })`
+`function InlineNotification({ type: t = 'error', title, children, showIcon /* deprecated (owner Dec 10, 6-A): ignored, the icon always shows */, action, onAction, onClose, closable = true, className, ...rest })`
 
 ### Alert
 **Tier:** Component

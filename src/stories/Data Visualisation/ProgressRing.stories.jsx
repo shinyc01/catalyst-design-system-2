@@ -9,7 +9,7 @@ export default {
   component: IFS["ProgressRing"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** progress-ring-molecule (4619:18187)\n\n\nUse: Circular progress in tight spaces (cards, KPI tiles)." } },
+    docs: { description: { component: "**Figma:** progress-ring-molecule (4619:18187)\n\n\nUse: Circular progress in tight spaces (cards, KPI tiles).\n\n`showValue` (DV-2, owner Dec 10; off by default): the rounded % beside the ring at the inline end (`--space-100` gap, Label/M/medium, `--color-text-soft`, tabular), hidden from screen readers (the ring has `aria-valuenow`). `announce` as on ProgressBar (DV-1). The track is `--color-border`, shared with the bar (6-R1 E)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=4619-18187"},
     
   },

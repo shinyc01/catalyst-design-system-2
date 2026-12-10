@@ -251,7 +251,10 @@
 
 /* ================= progress-ring-molecule (4619:18187) ================= */
 .ifs-progress-ring{display:inline-block;flex:none;vertical-align:middle}
-.ifs-progress-ring__track{stroke:var(--color-surface-elevation-2)}
+.ifs-progress-ring__track{stroke:var(--color-border)} /* owner Dec 10 (6-R1 E): one track for bar and ring, the line role (was --color-surface-elevation-2); the gauge track may follow later (8-G1) */
+/* showValue (DV-2, owner Dec 10): the rounded % beside the ring */
+.ifs-progress-ring-value{display:inline-flex;align-items:center;gap:var(--space-100);flex:none;vertical-align:middle}
+.ifs-progress-ring-value__text{color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric)}
 .ifs-progress-ring__bar{stroke:var(--color-icon)}
 .ifs-progress-ring--complete .ifs-progress-ring__bar{stroke:var(--color-icon-success)} /* Figma: 100% instances use --color-icon-success */
 
