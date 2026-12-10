@@ -118,15 +118,12 @@
 /* Owner Dec 10: the drawer width (--layout-region-panel, as every drawer); the tray fill is its own role (--color-surface-notification-tray:
    Dark the level 2 glass, Light the page colour at 85%), the drawer's blur behind it; the popover layer (rules.md layer table). */
 .ifs-notification-tray{background:var(--color-surface-notification-tray)}
-/* Position and motion (owner Dec 10): the tray behaves like a popover from the bell, not a side panel. It opens 4 (--space-100, as every
-   popover, C4) below the nav bar, its end edge lines up with the bell's (anchor; without one, the floating inset), and it runs down to the
-   floating inset above the window bottom. It drops in and fades out like a popover (ifs-drop 100 / ifs-fade-out 50), never slides from the
-   side, and has the popover radius. Outside click or Esc closes it; the bell toggles it. */
-.ifs-notification-tray.ifs-drawer--floating{z-index:var(--z-index-popover);border-radius:var(--radius-floating);
-  top:calc(var(--layout-global-header-height) + var(--space-100));bottom:var(--layout-float-inset);
-  inset-inline-end:var(--notification-tray-end, var(--layout-float-inset));
-  animation:ifs-drop var(--motion-duration-100) var(--motion-ease-enter)}
-.ifs-notification-tray.ifs-drawer--floating.is-leaving{animation:ifs-fade-out var(--motion-duration-50) var(--motion-ease-exit) forwards}
+/* Position (owner Dec 10): a panel, not a popover (tried and dropped the same day): it slides in from the end like every floating drawer,
+   under the nav bar so the bell that opened it stays visible, one floating inset (the page margin) from the nav bar, the end edge and the
+   window bottom. Not --float-top / --float-bottom: those sit under the page header and above the context bar. Outside click or Esc closes
+   it, as every over panel (rule 9.6); the bell toggles it. */
+.ifs-notification-tray.ifs-drawer--floating{z-index:var(--z-index-popover);
+  top:calc(var(--layout-global-header-height) + var(--layout-float-inset));bottom:var(--layout-float-inset)}
 .ifs-notification-tray .ifs-drawer__content{gap:var(--space-stack)}
 /* The category tabs (owner Dec 10): one line that scrolls sideways when the tabs don't fit, as the quick-filter ChipRow (.ifs-chip-row--scroll:
    no scrollbar, the fade on the side that has more); never wrapped or squeezed. When they fit, they share the width. */

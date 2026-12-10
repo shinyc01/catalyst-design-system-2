@@ -2537,7 +2537,7 @@ nothing unread in view the button is disabled (hasUnread={false}); with no notif
 Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.
 Props: open / defaultOpen / onOpenChange (Esc closes; the bell toggles it), title, tabs ([{ value, label }]), tab / defaultTab / onTabChange,
 onMarkAllRead, hasUnread (default true), onFilter, filtersApplied, endText, empty (node), children (the cards), height, inline, className, style,
-anchor (the bell: an element or a ref; owner Dec 10, the tray opens like a popover from it, its end edge lined up with the bell's).
+anchor (the bell: an element or a ref; a click on it is not an outside click, so the bell can toggle the tray).
 `function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notifications', tabs, tab, defaultTab, onTabChange, onMarkAllRead, hasUnread = true, markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline, anchor, className, style })`
 
 ## patterns-table
