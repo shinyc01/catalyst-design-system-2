@@ -16,7 +16,7 @@ const MIRRORED_ICONS = new Set(['arrow-left', 'arrow-right', 'arrow-chevron-left
 
 // Status colours drawn into the icon artwork (status-*-filled) get a class, so the fill reads a colour role
 // (_core.css) and a theme can remap it (C3); the hex in the artwork stays as the fallback.
-const ICON_FILL_ROLE = { '#EE3C3B': 'danger', '#FFAF2E': 'warning', '#2EBC5D': 'success', '#82B2FE': 'info', '#8366F7': 'accent-purple' }; // raw-ok: the artwork's hex, looked up to find its role
+const ICON_FILL_ROLE = { '#EE3C3B': 'danger', '#FFAF2E': 'warning', '#2EBC5D': 'success', '#82B2FE': 'info', '#8366F7': 'accent-purple', '#4D4D4D': 'status-neutral' }; /* 4D4D4D: the neutral and archived discs (1f, Dec 10) */ // raw-ok: the artwork's hex, looked up to find its role
 // The white mark drawn on a status fill (the ! or tick) gets ifs-icon__mark, so it follows the theme: --color-icon-inverse,
 // black in Dark (light fills) and white in Light (dark fills). White on the Dark warning fill was 1.84:1 (owner Dec 9).
 const roleFills = svg => {
