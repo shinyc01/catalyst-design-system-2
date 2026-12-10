@@ -151,6 +151,7 @@
 --color-state-nav-hover: var(--palette-white-alpha-30)
 --color-state-nav-pressed: var(--palette-white-alpha-20)
 --color-state-nav-current: var(--palette-white-alpha-20)
+--color-state-segmented-selected: var(--palette-white-alpha-20)
 --color-state-control-open: var(--palette-white-alpha-20)
 --color-background-button-secondary: var(--palette-white-alpha-20)
 --color-background-button-secondary-hover: var(--palette-white-alpha-30)

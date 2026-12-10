@@ -162,6 +162,7 @@
 --color-state-nav-hover:var(--palette-muted-purple-500-alpha-15); /* A15: Light nav rows keep today's look */
 --color-state-nav-pressed:var(--palette-muted-purple-500-alpha-20);
 --color-state-nav-current:var(--palette-muted-purple-500-alpha-20);
+--color-state-segmented-selected:var(--palette-muted-purple-500-alpha-20); /* owner Dec 10: as the Light current nav item */
 --color-state-control-open:var(--palette-muted-purple-500-alpha-40); /* menu trigger open, Ghost / Tertiary (owner Dec 7: B, the Secondary open fill; 20 was 1.09:1 from hover) */
 --color-background-button-secondary:var(--palette-muted-purple-500-alpha-10); /* 1-B6 B: the Light Secondary fill unchanged (muted purple 10) */
 --color-background-button-secondary-hover:var(--palette-muted-purple-500-alpha-20); /* 1-B6 B: hover unchanged (20) */

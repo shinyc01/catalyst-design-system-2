@@ -162,9 +162,9 @@
 .ifs-segmented--icon.ifs-segmented--s .ifs-segmented__item{width:var(--size-control-s)}
 .ifs-segmented__item:hover,.ifs-segmented__item[data-state=hover]{--fill:var(--color-state-hover)} /* SO-3 (Figma 1387:244511): an unselected segment on hover = the hover fill, no line (was a soft-hover line) */
 .ifs-segmented__item:active,.ifs-segmented__item[data-state=pressed]{--fill:var(--color-state-pressed);--stroke:0 0 0 0 transparent;color:var(--color-text-softer)}
-.ifs-segmented__item.is-selected{--fill:var(--color-state-selected)} /* its --color-border-strong outline (rest, hover and pressed) is the G2 block below (decided Nov 26) */
-.ifs-segmented__item.is-selected:hover,.ifs-segmented__item.is-selected[data-state=hover]{--fill:var(--color-state-hover)}
-.ifs-segmented__item.is-selected:active,.ifs-segmented__item.is-selected[data-state=pressed]{--fill:var(--color-state-pressed)}
+.ifs-segmented__item.is-selected{--fill:var(--color-state-segmented-selected)} /* owner Dec 10: a clear fill like the current nav bar item (Figma); its --color-border-strong outline is the G2 block below (decided Nov 26) */
+.ifs-segmented__item.is-selected:hover,.ifs-segmented__item.is-selected[data-state=hover],
+.ifs-segmented__item.is-selected:active,.ifs-segmented__item.is-selected[data-state=pressed]{--fill:var(--color-state-segmented-selected)} /* the chosen item keeps its fill; clicking it changes nothing */
 .ifs-segmented__item:disabled{cursor:not-allowed;color:var(--color-text-disabled);--fill:var(--color-background-transparent);--stroke:0 0 0 0 transparent}
 .ifs-segmented__item.is-selected:disabled{--fill:var(--color-background-transparent);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-segmented__item:disabled .ifs-icon{color:var(--color-icon-disabled)}
