@@ -640,8 +640,11 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
 //   of its own), the summary on top as a row (the nested rows' shape, padding and hover; onClick opens the item), "Show less" (Tertiary S,
 //   at the end) right under it, the only way to collapse it, then the updates nested inside.
 // Inside an expanded group the cards drop the item code from meta (the heading or the summary names it; owner Dec 10).
-// Collapsed, the dot shows while any update is unread; expanded, each card shows its own (dev-note 1-4-5). Expanding or reading never
-// changes the count, the order or the headline.
+// Collapsed, the dot shows while any update is unread; expanded, each card shows its own. Expanding a group reads it (owner Dec 10,
+// replaces handover dev-note 1-4-5 "expanding never changes the dots"): onGroupRead(group) lets the screen mark every update read; without
+// it the group clears its own dots. Expanding or reading never changes the count, the order or the headline.
+// onReadChange(read) (owner Dec 10): a ghost "Mark as read" / "Mark as unread" button that takes the time's place while the card is hovered or
+// has focus (as Gmail's row actions), so one update can be cleared without opening it, or kept for later.
 let notifOldPropsWarned = false;
 function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props }) {
   if (!notifOldPropsWarned && [critical, status, actions, actionRequired, actionLabel].some(v => v !== undefined) && typeof console !== 'undefined') {
@@ -653,7 +656,7 @@ function NotificationCard({ critical, status, actions, actionRequired, actionLab
 }
 
 function NotificationCardBase({ type = 'all', read = false, unavailable = false, unavailableLabel = 'Unavailable', title, details, meta, time,
-  tag: tagText, avatar, count, onClick, mainProps, className, ...rest }) {
+  tag: tagText, avatar, count, onClick, onReadChange, markReadLabel = 'Mark as read', markUnreadLabel = 'Mark as unread', mainProps, className, ...rest }) {
   const isRead = read === true || read === 'read';
   const tag = unavailable ? unavailableLabel : tagText;
   const clickable = !!onClick && !unavailable;
@@ -675,6 +678,9 @@ function NotificationCardBase({ type = 'all', read = false, unavailable = false,
         <div className="ifs-notification__meta-row">
           <span className="ifs-notification__meta">{meta}</span>
           <span className="ifs-notification__time">{time}</span>
+          {onReadChange && !unavailable && <IFS.IconButton type="ghost" size="s" className="ifs-notification__read-toggle"
+            icon={isRead ? 'system-mail-message' : 'system-check'} label={isRead ? markUnreadLabel : markReadLabel}
+            onClick={e => { e.stopPropagation(); onReadChange(!isRead); }} />}
         </div>
       </div>
       {!isRead && !unavailable && <span className="ifs-notification__unread"><Indicator type="danger" label="Unread" /></span>}
@@ -683,26 +689,29 @@ function NotificationCardBase({ type = 'all', read = false, unavailable = false,
 }
 
 let notifGroupUid = 0;
-function NotificationGroup({ group = [], summary, heading, expanded, defaultExpanded = false, onExpandedChange, count, read = false,
+function NotificationGroup({ group = [], summary, heading, expanded, defaultExpanded = false, onExpandedChange, onGroupRead, count, read = false,
   showLessLabel = 'Show less', onClick, className, style, ...card }) {
   const [inner, setInner] = React.useState(defaultExpanded);
+  const [opened, setOpened] = React.useState(defaultExpanded); // expanding reads the group (owner Dec 10), when the screen doesn't keep read itself
   const isExp = expanded !== undefined ? !!expanded : inner;
-  const setExp = v => { if (expanded === undefined) setInner(v); onExpandedChange && onExpandedChange(v); };
+  const setExp = v => { if (expanded === undefined) setInner(v); onExpandedChange && onExpandedChange(v);
+    if (v) { setOpened(true); onGroupRead && onGroupRead(group); } };
+  const seen = opened && !onGroupRead;
   const uid = React.useMemo(() => ++notifGroupUid, []);
   const listId = `ifs-notification-group-${uid}`, headingId = `${listId}-heading`;
   const headRef = React.useRef();
   const isSummary = (summary != null && summary !== false) || card.type === 'grouped';
   const head = isSummary ? { type: 'grouped', ...card, ...(typeof summary === 'string' ? { title: summary } : summary && typeof summary === 'object' ? summary : {}) } : card;
   const n = count != null ? count : isSummary ? group.length : group.length + 1;
-  const ownRead = head.read !== undefined ? head.read === true || head.read === 'read' : read === true || read === 'read';
-  const allRead = ownRead && group.every(g => g.read === true || g.read === 'read');
+  const ownRead = seen || (head.read !== undefined ? head.read === true || head.read === 'read' : read === true || read === 'read');
+  const allRead = ownRead && (seen || group.every(g => g.read === true || g.read === 'read'));
   const headClick = head.onClick || onClick;
   const collapse = () => { setExp(false); requestAnimationFrame(() => headRef.current && headRef.current.focus()); };
   const less = <IFS.Button key="less" type="tertiary" size="s" iconRight="arrow-chevron-up" className="ifs-notification-group__less" aria-expanded="true"
     aria-controls={listId} onClick={collapse}>{showLessLabel}</IFS.Button>;
   const itemCode = typeof head.meta === 'string' ? head.meta.split(' · ')[0] : null;
   const dropCode = m => typeof m === 'string' && itemCode && m.startsWith(`${itemCode} · `) ? m.slice(itemCode.length + 3) : m; // owner Dec 10: the group names the item once
-  const updates = group.map((g, i) => <NotificationCardBase key={g.id != null ? g.id : i} {...g} meta={dropCode(g.meta)} />);
+  const updates = group.map((g, i) => <NotificationCardBase key={g.id != null ? g.id : i} {...g} read={seen || g.read} meta={dropCode(g.meta)} />);
   if (!isExp) return (
     <div className={IFS.cx('ifs-notification-group', 'ifs-notification-group--collapsed', className)} style={style}>
       <NotificationCardBase key="head" {...head} count={n} read={allRead} onClick={() => setExp(true)} mainProps={{ ref: headRef, 'aria-expanded': false }} />

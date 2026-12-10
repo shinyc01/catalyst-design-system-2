@@ -63,6 +63,7 @@ function applyTheme(t) { IFS.setTheme(t); try { localStorage.setItem('catalyst-d
 IFS.setTheme(initialTheme());
 const currentTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 function notificationsOpen() { return !!window.__notifsOpen; }
+function notificationsNew() { return !window.__notifsSeen; } // the bell's dot = new since the tray was last opened (owner Dec 10)
 function openNotifications(e) { window.__openNotifications && window.__openNotifications(e); }
 // The bell opens the notification tray (owner Dec 10): one tray on every screen, under the nav bar. Plain stack + Cooper summary groups.
 const NOTIF_TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
@@ -86,17 +87,19 @@ const NOTIFS = [
 ];
 function DemoNotifications({ open, onOpenChange, anchor, toast }) {
   const [tab, setTab] = React.useState('All');
-  const [readIds, setReadIds] = React.useState([]);
-  const isRead = n => !!n.read || readIds.includes(n.id);
-  const go = n => { setReadIds(r => r.includes(n.id) ? r : [...r, n.id]); toast(`Opening ${n.meta.split(' · ')[0]}`); };
-  const card = n => ({ key: n.id, avatar: n.avatar, title: n.title, details: n.details, meta: n.meta, time: n.time, read: isRead(n),
-    unavailable: n.unavailable, tag: tab === 'All' ? n.category : undefined, onClick: () => go(n) });
+  const [readMap, setReadMap] = React.useState({}); // id → read, over each notification's own read
+  const isRead = n => readMap[n.id] !== undefined ? readMap[n.id] : !!n.read;
+  const setRead = (list, v) => setReadMap(m => { const next = { ...m }; list.forEach(x => { next[x.id] = v; }); return next; });
+  const go = n => { setRead([n], true); toast(`Opening ${n.meta.split(' · ')[0]}`); };
+  const card = n => ({ key: n.id, id: n.id, avatar: n.avatar, title: n.title, details: n.details, meta: n.meta, time: n.time, read: isRead(n),
+    unavailable: n.unavailable, tag: tab === 'All' ? n.category : undefined, onClick: () => go(n),
+    onReadChange: v => setRead(n.group ? [n, ...n.group] : [n], v) });
   const all = NOTIFS.flatMap(n => [n, ...(n.group || [])]);
   const shown = NOTIFS.filter(n => tab === 'All' || n.category === tab);
   return <IFS.NotificationTray open={open} onOpenChange={onOpenChange} anchor={anchor} tabs={NOTIF_TABS} tab={tab} onTabChange={setTab} onFilter={() => toast('Filters')}
-    hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setReadIds(all.map(n => n.id))}
+    hasUnread={all.some(n => !isRead(n))} onMarkAllRead={() => setRead(all, true)}
     empty={<IFS.RegionState cause="empty-container" icon={null} heading={`No ${tab.toLowerCase()} notifications`} body="Updates on your work, mentions and follows show up here." />}>
-    {shown.map(n => n.group ? <IFS.NotificationCard {...card(n)} summary={n.summary} group={n.group.map(card)} /> : <IFS.NotificationCard {...card(n)} />)}
+    {shown.map(n => n.group ? <IFS.NotificationCard {...card(n)} summary={n.summary} group={n.group.map(card)} onGroupRead={() => setRead([n, ...n.group], true)} /> : <IFS.NotificationCard {...card(n)} />)}
   </IFS.NotificationTray>;
 }
 function openSettings() { window.__openSettings && window.__openSettings(); }
@@ -145,6 +148,7 @@ function App() {
   const [notifs, setNotifs] = React.useState(() => /~notifications/.test(location.hash));
   const [bell, setBell] = React.useState(null);
   window.__notifsOpen = notifs;
+  if (notifs) window.__notifsSeen = true;
   window.__openNotifications = e => { setBell(e && e.currentTarget ? e.currentTarget : document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); setNotifs(o => !o); };
   React.useEffect(() => { if (notifs && !bell) setBell(document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); }, [notifs, id]);
   React.useEffect(() => { const on = () => { setVw(window.innerWidth); setVh(window.innerHeight); }; window.addEventListener('resize', on);

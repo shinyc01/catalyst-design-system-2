@@ -1113,8 +1113,11 @@ onExpandedChange. Two layouts, picked by summary (owner Dec 10):
   of its own), the summary on top as a row (the nested rows' shape, padding and hover; onClick opens the item), "Show less" (Tertiary S,
   at the end) right under it, the only way to collapse it, then the updates nested inside.
 Inside an expanded group the cards drop the item code from meta (the heading or the summary names it; owner Dec 10).
-Collapsed, the dot shows while any update is unread; expanded, each card shows its own (dev-note 1-4-5). Expanding or reading never
-changes the count, the order or the headline.
+Collapsed, the dot shows while any update is unread; expanded, each card shows its own. Expanding a group reads it (owner Dec 10,
+replaces handover dev-note 1-4-5 "expanding never changes the dots"): onGroupRead(group) lets the screen mark every update read; without
+it the group clears its own dots. Expanding or reading never changes the count, the order or the headline.
+onReadChange(read) (owner Dec 10): a ghost "Mark as read" / "Mark as unread" button that takes the time's place while the card is hovered or
+has focus (as Gmail's row actions), so one update can be cleared without opening it, or kept for later.
 `function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props })`
 
 ### ProgressBar
@@ -2533,6 +2536,8 @@ don't fit, never wrap or squeeze, and the selected tab scrolls into view). Width
 layer popover. Updates only (owner Dec 10): the cards carry category tags, no "Action required" or buttons (to-dos live in Command home).
 Content: the cards, one continuous list, newest first, no Today /
 Yesterday labels; a grouped item is one NotificationCard with group; the end line says how far back the list goes.
+The bell's dot (owner Dec 10) = new since the tray was last opened: the screen clears NavBar hasNotifications when the tray opens and sets
+it again when something new arrives; each card keeps its own unread dot until it is opened, its group expanded, or marked read.
 Mark all as read (dev-note 9): no toast, no undo; it reads what is in view (the tab and filters); order, grouping and counts stay; with
 nothing unread in view the button is disabled (hasUnread={false}); with no notifications at all it is not shown.
 Empty (dev-notes 5-0-19, 5-1-20): pass empty, one line and a link to settings; each category has its own message.
