@@ -56,7 +56,7 @@
 /* It sits inline at the full width of its region (was a fixed 18.9375rem floating box). Look K (owner Dec 10): the status tint with a faint status
    line and a soft glow just outside in the same colour (was the map-highlight glow inside). Layout (owner Dec 10): one padding on every side; the status icon, then a column with the title, the body
    and the action, all starting where the title starts; the close on the title's first line, its icon on the padding edge. Classes stay .ifs-alert* */
-.ifs-alert{display:flex;align-items:flex-start;gap:var(--space-100);box-sizing:border-box;width:100%;padding:var(--space-stack) /* FB-10 (Figma refresh Dec 9) */;
+.ifs-alert{display:flex;align-items:flex-start;gap:var(--space-stack) /* Dec 10 (owner): the status icon sits as far from the title as from the edge */;box-sizing:border-box;width:100%;padding:var(--space-stack) /* FB-10 (Figma refresh Dec 9) */;
   border-radius:var(--radius-floating);color:var(--color-text)}
 .ifs-alert--error{background:var(--color-background-danger-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-danger-soft),var(--shadow-notification-danger)}
 .ifs-alert--warning{background:var(--color-background-warning-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-warning-soft),var(--shadow-notification-warning)}
@@ -68,7 +68,6 @@
 .ifs-alert__body{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-softer)} /* Body/M/regular */
 /* the status icon and the close sit in a box one title line high (1lh in Label/M, so it follows density) and centre on it */
 .ifs-alert__status,.ifs-alert__dismiss{display:flex;align-items:center;flex:none;font:var(--font-label-m-medium);height:1lh}
-.ifs-alert__dismiss{margin-inline-start:var(--space-stack)}
 .ifs-alert--error .ifs-alert__icon{color:var(--color-icon-danger)}
 .ifs-alert--warning .ifs-alert__icon{color:var(--color-icon-warning)}
 .ifs-alert--info .ifs-alert__icon{color:var(--color-icon-info)}
@@ -89,7 +88,7 @@
 .ifs-snackbar__body,.ifs-snackbar__text{display:contents}
 .ifs-snackbar__lead,.ifs-snackbar__status,.ifs-snackbar__actions,.ifs-snackbar__dismiss{display:flex;align-items:center;font:var(--font-label-m-medium);height:1lh;grid-row:1}
 .ifs-snackbar__lead{grid-column:1;margin-inline-end:var(--space-stack)} /* A17: someone else's event, Avatar M (32) */
-.ifs-snackbar__status{grid-column:2;margin-inline-end:var(--space-100)}
+.ifs-snackbar__status{grid-column:2;margin-inline-end:var(--space-inset)} /* Dec 10 (owner): as far from the title as from the edge */
 .ifs-snackbar__title{grid-column:3;grid-row:1;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text)} /* Label/M/medium */
 /* A17 warning / error (option A, muted): the status icon before the text only, no bar or glow */
 .ifs-snackbar__desc{grid-column:3 / 5;grid-row:2;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)} /* Body/M/regular */
