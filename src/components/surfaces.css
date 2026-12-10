@@ -53,40 +53,49 @@
 .ifs-tooltip-anchor > .ifs-tooltip--right{right:calc(100% + var(--space-100));top:50%;transform:translateY(-50%)} /* ltr: tooltip placement; revisit with popover placement */
 
 /* ---------- InlineNotification (was Alert; A17, owner Dec 9) ---------- */
-/* It sits inline at the full width of its region (was a fixed 18.9375rem floating box). Its look (E / F / D) is still open: today's look kept, classes stay .ifs-alert* */
-.ifs-alert{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-stack);box-sizing:border-box;
-  width:100%;padding:var(--space-stack) /* FB-10 (Figma refresh Dec 9) */;padding-inline-end:var(--space-700) /* Figma Error variant leaves 32px for the close button */;
-  border-radius:var(--radius-floating);background:var(--color-surface-primary);color:var(--color-text)}
-/* Effect styles inner-shadow/map-highlight/*: each type glows in its own status colour (info = info 500 at 40, the "evaluated" highlight) */
-.ifs-alert--error{box-shadow:var(--shadow-map-highlight-critical)}
-.ifs-alert--warning{box-shadow:var(--shadow-map-highlight-moderate)}
-.ifs-alert--info{box-shadow:var(--shadow-map-highlight-evaluated)}
-.ifs-alert--success{box-shadow:var(--shadow-map-highlight-resolved)}
+/* It sits inline at the full width of its region (was a fixed 18.9375rem floating box). Look J (owner Dec 10): the status tint with a faint status
+   line (was the map-highlight glow). Layout (owner Dec 10): one padding on every side; the status icon, then a column with the title, the body
+   and the action, all starting where the title starts; the close on the title's first line, its icon on the padding edge. Classes stay .ifs-alert* */
+.ifs-alert{display:flex;align-items:flex-start;gap:var(--space-100);box-sizing:border-box;width:100%;padding:var(--space-stack) /* FB-10 (Figma refresh Dec 9) */;
+  border-radius:var(--radius-floating);color:var(--color-text)}
+.ifs-alert--error{background:var(--color-background-danger-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-danger-soft)}
+.ifs-alert--warning{background:var(--color-background-warning-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-warning-soft)}
+.ifs-alert--info{background:var(--color-background-info-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-info-soft)}
+.ifs-alert--success{background:var(--color-background-success-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-success-soft)}
+.ifs-alert__main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-stack);flex:1 1 auto;min-width:0}
 .ifs-alert__text{display:flex;flex-direction:column;gap:var(--space-100);align-self:stretch;min-width:0}
-.ifs-alert__header{display:flex;align-items:center;gap:var(--space-100)}
 .ifs-alert__title{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text)} /* Label/M/medium */
 .ifs-alert__body{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-softer)} /* Body/M/regular */
-.ifs-alert__close{position:absolute;top:var(--space-100);inset-inline-end:var(--space-100)}
+/* the status icon and the close sit in a box one title line high (1lh in Label/M, so it follows density) and centre on it */
+.ifs-alert__status,.ifs-alert__dismiss{display:flex;align-items:center;flex:none;font:var(--font-label-m-medium);height:1lh}
+.ifs-alert__dismiss{margin-inline-start:var(--space-stack)}
 .ifs-alert--error .ifs-alert__icon{color:var(--color-icon-danger)}
 .ifs-alert--warning .ifs-alert__icon{color:var(--color-icon-warning)}
 .ifs-alert--info .ifs-alert__icon{color:var(--color-icon-info)}
 .ifs-alert--success .ifs-alert__icon{color:var(--color-icon-success)}
+/* Dec 10 (owner): the close's ✕ sits on the padding edge like the status icon at the start (the button's own inset is pulled back: half of
+   control S minus 12, the box the ✕ draws in, as the 12 status icon does), so the notification reads as one padding all round.
+   Shared by the inline notification and the snackbar. */
+.ifs-alert__close,.ifs-snackbar__close{margin-inline-end:calc((var(--size-control-s) - var(--space-300)) / -2)}
 
 /* ---------- Snackbar ---------- */
-.ifs-snackbar{display:flex;align-items:flex-start;gap:var(--space-stack);width:25rem;max-width:100%;padding:var(--space-inset);
+.ifs-snackbar{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:start;gap:var(--space-100) 0;width:25rem;max-width:100%;padding:var(--space-inset);
   border-radius:var(--radius-floating);background:var(--color-surface-elevation-1) /* SP6 (Nov 30): level 2 is the dark glass (was white 5) */;color:var(--color-text);
   box-shadow:var(--elevation-floating); /* C1 level 2: floating */
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
-/* Dec 10 (owner): the text takes all the room the actions leave (was capped at 60 %, so short lines wrapped); the title and the body start at
-   the same place (the status icon sits before the text, not inside the title); the avatar, the status icon and the actions centre on the
-   title's first line (a box one title line high: 1lh in Label/M, so it follows density) */
-.ifs-snackbar__body{display:flex;align-items:flex-start;gap:var(--space-100);flex:1 1 auto;min-width:0}
-.ifs-snackbar__text{display:flex;flex-direction:column;gap:var(--space-100);flex:1 1 auto;min-width:0}
-.ifs-snackbar__lead,.ifs-snackbar__status{display:flex;align-items:center;flex:none;font:var(--font-label-m-medium);height:1lh} /* lead: A17, someone else's event, Avatar M (32) */
-.ifs-snackbar__title{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text)} /* Label/M/medium */
+/* Dec 10 (owner): a grid, so every line uses the width it can. Row 1: avatar · status icon · title · buttons · close, the small parts centred on
+   the title's first line (a box one title line high: 1lh in Label/M, so it follows density). Row 2: the body, from the title's start to the
+   close, running under the buttons (it wrapped at the buttons' edge before). The title and the body start at the same place. */
+.ifs-snackbar__body,.ifs-snackbar__text{display:contents}
+.ifs-snackbar__lead,.ifs-snackbar__status,.ifs-snackbar__actions,.ifs-snackbar__dismiss{display:flex;align-items:center;font:var(--font-label-m-medium);height:1lh;grid-row:1}
+.ifs-snackbar__lead{grid-column:1;margin-inline-end:var(--space-stack)} /* A17: someone else's event, Avatar M (32) */
+.ifs-snackbar__status{grid-column:2;margin-inline-end:var(--space-100)}
+.ifs-snackbar__title{grid-column:3;grid-row:1;font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text)} /* Label/M/medium */
 /* A17 warning / error (option A, muted): the status icon before the text only, no bar or glow */
-.ifs-snackbar__desc{font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)} /* Body/M/regular */
-.ifs-snackbar__actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-200);flex:none;font:var(--font-label-m-medium);height:1lh}
+.ifs-snackbar__desc{grid-column:3 / 5;grid-row:2;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);color:var(--color-text-soft)} /* Body/M/regular */
+.ifs-snackbar__actions{grid-column:4;justify-content:flex-end;gap:var(--space-200);margin-inline-start:var(--space-stack)}
+.ifs-snackbar__dismiss{grid-column:5;margin-inline-start:var(--space-stack)}
+.ifs-snackbar__actions + .ifs-snackbar__dismiss{margin-inline-start:var(--space-200)}
 /* C3: top-end, below the page or Explore header (--float-top, measured), one page margin from the window edge; newest on top */
 .ifs-snackbar-stack{position:fixed;top:calc(var(--float-top, 0px) + var(--layout-float-inset));inset-inline-end:var(--layout-float-inset);z-index:var(--z-index-toast);display:flex;flex-direction:column;gap:var(--space-200)}
 .ifs-snackbar-stack > *{animation:ifs-arrive var(--motion-duration-100) var(--motion-ease-enter)} /* M3: arrivals slide 16 from the end side */

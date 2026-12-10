@@ -264,20 +264,21 @@ const SURF_STATUS_ICON = { error: 'status-error-filled', warning: 'status-warnin
 // A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
 // Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
 // showIcon (Figma show-icon, default off), action = button label (Primary S; absent = show-button off), onAction, onClose (shows the close
-// icon-button; Figma show-close-icon), closable=false to hide it. Its look (E / F / D) is still open; the classes stay .ifs-alert* until then.
+// icon-button; Figma show-close-icon), closable=false to hide it. Look J and the aligned layout (owner Dec 10); the status icon is 12, the size the
+// close's ✕ draws at (owner Dec 10: the 16 disc looked bigger than the ✕). The classes stay .ifs-alert*.
 function InlineNotification({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest }) {
   const type = t === 'danger' ? 'error' : t; // C1 status word
   return (
     <div role={type === 'error' ? 'alert' : 'status'} className={IFS.cx('ifs-alert', `ifs-alert--${type}`, className)} {...rest}>
-      <div className="ifs-alert__text">
-        <div className="ifs-alert__header">
-          {showIcon && SURF_STATUS_ICON[type] && <IFS.Icon name={SURF_STATUS_ICON[type]} size={16} className="ifs-alert__icon" />}
+      {showIcon && SURF_STATUS_ICON[type] && <span className="ifs-alert__status"><IFS.Icon name={SURF_STATUS_ICON[type]} size={12} className="ifs-alert__icon" /></span>}
+      <div className="ifs-alert__main">
+        <div className="ifs-alert__text">
           <span className="ifs-alert__title">{title}</span>
+          {children != null && <div className="ifs-alert__body">{children}</div>}
         </div>
-        {children != null && <div className="ifs-alert__body">{children}</div>}
+        {action && <IFS.Button type="primary" size="s" onClick={onAction}>{action}</IFS.Button>}
       </div>
-      {action && <IFS.Button type="primary" size="s" onClick={onAction}>{action}</IFS.Button>}
-      {closable && <IFS.IconButton className="ifs-alert__close" icon="system-close" label="Dismiss" type="ghost" size="s" onClick={onClose} />}
+      {closable && <span className="ifs-alert__dismiss"><IFS.IconButton className="ifs-alert__close" icon="system-close" label="Dismiss" type="ghost" size="s" onClick={onClose} /></span>}
     </div>
   );
 }
@@ -292,30 +293,29 @@ function Alert(props) {
 // The snackbar notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
 // such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
 // Props: title (Label/M/medium; no place or time), avatar = Avatar props (someone else's event; size m, 32),
-// status warning|error (the status icon before the title; default none, no bar or glow: option A, muted),
+// status warning|error (the status icon, 12 like the close's ✕ (Dec 10), before the text; default none, no bar or glow: option A, muted),
 // secondaryAction / primaryAction = { label, onClick } (Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'),
 // onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = one body line, only when it helps (owner Dec 10: e.g. why an upload was refused; was title only); it starts under the title.
 // Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the
 // message reaches screen readers through IFS.announce (the always-present live regions, rule 9.19), so it is never read twice or missed.
 function Snackbar({ title, children, avatar, status: s, secondaryAction, primaryAction, onClose, showClose = true, className, ...rest }) {
-  const hasActions = secondaryAction || primaryAction || showClose;
   const status = s === 'danger' ? 'error' : s; // C1 status word
   const icon = (status === 'warning' || status === 'error') && SURF_STATUS_ICON[status];
   return (
     <div className={IFS.cx('ifs-snackbar', icon && `ifs-snackbar--${status}`, className)} {...rest}>
       {avatar && <span className="ifs-snackbar__lead"><IFS.Avatar size="m" {...avatar} /></span>}
       <div className="ifs-snackbar__body">
-        {icon && <span className="ifs-snackbar__status"><IFS.Icon name={icon} size={16} className="ifs-snackbar__icon" /></span>}
+        {icon && <span className="ifs-snackbar__status"><IFS.Icon name={icon} size={12} className="ifs-snackbar__icon" /></span>}
         <div className="ifs-snackbar__text">
           {title != null && <div className="ifs-snackbar__title">{title}</div>}
           {children != null && <div className="ifs-snackbar__desc">{children}</div>}
         </div>
       </div>
-      {hasActions && <div className="ifs-snackbar__actions">
+      {(secondaryAction || primaryAction) && <div className="ifs-snackbar__actions">
         {secondaryAction && <IFS.Button type="secondary" size="s" iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
         {primaryAction && <IFS.Button type="primary" size="s" iconLeft={primaryAction.iconLeft} disabled={primaryAction.disabled} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
-        {showClose && <IFS.IconButton icon="system-close" label="Dismiss" type="ghost" size="s" onClick={onClose} />}
       </div>}
+      {showClose && <span className="ifs-snackbar__dismiss"><IFS.IconButton className="ifs-snackbar__close" icon="system-close" label="Dismiss" type="ghost" size="s" onClick={onClose} /></span>}
     </div>
   );
 }

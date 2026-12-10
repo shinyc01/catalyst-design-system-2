@@ -94,6 +94,10 @@
 --color-border-info:var(--palette-info-300); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-success:var(--palette-success-500); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-danger:var(--palette-danger-500);
+--color-border-danger-soft:var(--palette-danger-500-alpha-40); /* Dec 10 (owner, J): the inline notification's faint status line, the colour the glow used */
+--color-border-warning-soft:var(--palette-warning-500-alpha-40); /* Dec 10 (J) */
+--color-border-info-soft:var(--palette-info-500-alpha-40); /* Dec 10 (J) */
+--color-border-success-soft:var(--palette-success-500-alpha-40); /* Dec 10 (J) */
 --color-border-warning:var(--palette-warning-500); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-accent-grey:var(--palette-grey-1000); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-accent-blue:var(--palette-info-500); /* reserved (Figma role): not read by the kit yet (final check TK-27); Nov 30: was the held --border-blue */
