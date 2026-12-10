@@ -563,7 +563,7 @@ function CommentThread({ number = '#00', comments, defaultComments = [], onComme
         </div>
         {/* A11Y M3 (Nov 26): the Cooper suggestion is outside the list (a list holds only comments); same gap, so the same look */}
         {cooperSuggestion && !isResolved && (
-          <IFS.Button type="cooper" size="l" iconRight="arrow-right" className="ifs-thread__cooper" onClick={cooperSuggestion.onClick}>
+          <IFS.Button type="cooper" size="l" className="ifs-thread__cooper" onClick={cooperSuggestion.onClick}>
             {cooperSuggestion.label || 'Let’s do it with Cooper'}
           </IFS.Button>
         )}
