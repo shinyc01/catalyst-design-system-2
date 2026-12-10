@@ -84,12 +84,14 @@
 
 /* ---------- Panels: fixed sizes (hybrid). Cards and page regions use the columns; panels and overlays use this list ----------
      side panel / drawer   380   (min 320, max half the content area)   --layout-region-panel
+     medium panel          440   (the notification tray, owner Dec 10)  --layout-region-panel-m
      large panel           600   (Study)                 --layout-region-panel-l
      modal                 400 / 600 / 880 (by task)     --layout-modal-size-s / -m / -l (5-B; -width-m / -l 440 / 600 stay for popovers)
      popover               320                           --layout-popover-width
      compact popover       280                           --layout-popover-width-s (Popover size="s", owner Dec 8)
    Docked panels sit flush against the content-area edge. Floating panels on a map sit in slots (below). */
 :root{--layout-large-panel-width:37.5rem; /* 600: Figma layout/large-panel-width (Study) */
+  --layout-region-panel-m:27.5rem; /* 440: the medium panel step (owner Dec 10: the notification tray; 380 felt cramped and its five tabs did not fit) */
   --layout-region-panel:var(--layout-panel-width);--layout-region-panel-l:var(--layout-large-panel-width)}
 
 /* ---------- Map slots (2.0.3, Nov 19): one panel per side, bars between them, nothing overlaps ----------

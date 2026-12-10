@@ -176,6 +176,7 @@ Cards on the page grid use `.ifs-grid` (rule 3.14). Components keep their own CS
 | Side nav / rail | 240 / 48 | `--layout-region-sidenav` / `--layout-region-rail` |
 | Side panel, drawer, widgets drawer | 380 (min 320, max half the content area: 600 at 1440 with the side nav; LP2, decided Nov 30) | `--layout-region-panel` |
 | Cooper full chat | 380 by default; resizable by drag from 380 to 720 | `--layout-region-panel` … `--layout-chat-width-max` |
+| Medium panel (the notification tray; owner Dec 10) | 440 | `--layout-region-panel-m` |
 | Large panel (Study) | 600 | `--layout-region-panel-l` |
 | Popover (default; never under 160; wider only at `--layout-modal-width-m` 440 or `-l` 600), collaborators panel, Layers popover | 320 | `--layout-popover-width` |
 | Compact popover (`Popover size="s"`, small pick lists such as the chip row's +N; owner Dec 8) | 280 | `--layout-popover-width-s` |

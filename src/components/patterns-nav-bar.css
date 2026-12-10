@@ -115,9 +115,10 @@
 .ifs-home-row-card__drop{position:absolute;z-index:var(--z-index-max);inset-inline:0;transform:translateY(-50%)}
 
 /* ---------- NotificationTray (Notifications handover 2:111967): the floating drawer the bell opens ---------- */
-/* Owner Dec 10: the drawer width (--layout-region-panel, as every drawer); the tray fill is its own role (--color-surface-notification-tray:
+/* Owner Dec 10: the medium panel width (--layout-region-panel-m, 440; 380 was tried and felt cramped); the tray fill is its own role (--color-surface-notification-tray:
    Dark the level 2 glass, Light the page colour at 85%), the drawer's blur behind it; the popover layer (rules.md layer table). */
 .ifs-notification-tray{background:var(--color-surface-notification-tray)}
+.ifs-notification-tray.ifs-drawer{width:var(--layout-region-panel-m);max-width:100%} /* owner Dec 10: the medium panel step, 440 */
 /* Position (owner Dec 10): a panel, not a popover (tried and dropped the same day): it slides in from the end like every floating drawer,
    under the nav bar so the bell that opened it stays visible, one floating inset (the page margin) from the nav bar, the end edge and the
    window bottom. Not --float-top / --float-bottom: those sit under the page header and above the context bar. Outside click or Esc closes
