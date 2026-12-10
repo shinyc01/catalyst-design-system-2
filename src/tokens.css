@@ -34,6 +34,13 @@
 --color-background-counter:var(--color-surface-secondary); /* L01 (owner Dec 4): counters and tab counters; Dark = white 5, Light muted purple 10 */
 --color-surface-raised-pressed:var(--palette-white-alpha-5); /* Dec 3 (owner, Y): was 10; under hover (8), the same as the card at rest */
 --color-surface-row:var(--palette-white-alpha-5); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
+/* Notification tray (owner Dec 10): the tray is the level 2 glass; its cards one step lighter than --color-surface-raised (the same steps as
+   --color-background-neutral-soft / --color-background-neutral), so a card reads over a light screen behind the glass; pressed one step under hover */
+--color-surface-notification-tray:var(--color-surface-elevation-1);
+--color-surface-notification:var(--palette-white-alpha-10);
+--color-surface-notification-hover:var(--palette-white-alpha-15);
+--color-surface-notification-pressed:var(--palette-white-alpha-10);
+--color-surface-notification-layer:var(--palette-white-alpha-15); /* owner Dec 10: the stack layers behind a collapsed group, one step above the card fill, so they read as clearly as Light's */
 /* Text (strength: base · soft · softer; states) */
 --color-text:var(--palette-core-1000);
 --color-text-soft:var(--palette-core-750);

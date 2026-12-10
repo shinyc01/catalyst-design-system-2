@@ -654,6 +654,28 @@ function Chip({ children, kind: kindProp = 'selection', selected, defaultSelecte
   );
 }
 
+// The sideways-scroll fade (ChipRow's quick-filter row, the notification tray's tabs): which side of a scrolling row has more
+// (start / end / both, or null), for data-fade on an .ifs-chip-row--scroll box. Internal helper: IFS.useScrollFade(ref, enabled, deps).
+function useScrollFade(ref, enabled = true, deps = []) {
+  const [fade, setFade] = useState(null);
+  useLayoutEffect(() => {
+    if (!enabled) return;
+    const el = ref.current;
+    if (!el) return;
+    const calc = () => {
+      const max = el.scrollWidth - el.clientWidth, x = Math.abs(el.scrollLeft); // rtl scrollLeft runs negative
+      const s = x > 1, e = x < max - 1;
+      setFade(s && e ? 'both' : s ? 'start' : e ? 'end' : null);
+    };
+    calc();
+    el.addEventListener('scroll', calc, { passive: true });
+    const ro = window.ResizeObserver ? new ResizeObserver(calc) : null;
+    ro && ro.observe(el);
+    return () => { el.removeEventListener('scroll', calc); ro && ro.disconnect(); };
+  }, deps);
+  return fade;
+}
+
 // ---------- ChipRow ----------
 // A row of chips that stays on one line. By use (B5, owner Dec 9; rule 14.5):
 // - quick filters people click (the default; Command, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch,
@@ -670,7 +692,6 @@ function ChipRow({ children, label = 'Filters', fold = false, moreTitle = 'More 
   const chips = React.Children.toArray(children).filter(Boolean);
   const boxRef = useRef(null), measRef = useRef(null), scrollRef = useRef(null);
   const [fit, setFit] = useState(chips.length);
-  const [fade, setFade] = useState(null);
   const key = chips.map(c => c.key).join('\u0000');
   useLayoutEffect(() => {
     if (!fold) return;
@@ -689,22 +710,7 @@ function ChipRow({ children, label = 'Filters', fold = false, moreTitle = 'More 
     ro && ro.observe(box);
     return () => ro && ro.disconnect();
   }, [key, fold]);
-  // scroll mode: which side has more (start / end / both), for the fade
-  useLayoutEffect(() => {
-    if (fold) return;
-    const el = scrollRef.current;
-    if (!el) return;
-    const calc = () => {
-      const max = el.scrollWidth - el.clientWidth, x = Math.abs(el.scrollLeft); // rtl scrollLeft runs negative
-      const s = x > 1, e = x < max - 1;
-      setFade(s && e ? 'both' : s ? 'start' : e ? 'end' : null);
-    };
-    calc();
-    el.addEventListener('scroll', calc, { passive: true });
-    const ro = window.ResizeObserver ? new ResizeObserver(calc) : null;
-    ro && ro.observe(el);
-    return () => { el.removeEventListener('scroll', calc); ro && ro.disconnect(); };
-  }, [key, fold]);
+  const fade = useScrollFade(scrollRef, !fold, [key, fold]);
   if (!fold) return (
     <div ref={scrollRef} role="group" aria-label={label} data-fade={fade || undefined} className={cx('ifs-chip-row', 'ifs-chip-row--scroll', className)} style={style} {...rest}>
       {chips}
@@ -1328,5 +1334,5 @@ function Menu({ items = [], trigger, more, anchor, inline = false, open, default
   );
 }
 
-Object.assign(IFS, { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker, TimePicker });
+Object.assign(IFS, { useScrollFade, Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker, TimePicker });
 export { Menu, Select, MultiSelect, Combobox, SegmentedControl, Chip, ChipRow, Calendar, DatePicker, TimePicker };

@@ -202,7 +202,10 @@ function SideNavTree({ tree = [], sections = [], ...rest }) {
 // Pattern helper: the notification tray — built from Drawer + SegmentedControl + NotificationCard (+ EmptyState when empty).
 // Notifications handover (acAfLbn5qy49dNNMouadUR, "Drawer open" 2:111967, dev-notes 1-x, 5-x, 9): the bell in NavBar opens it; one floating
 // drawer on every stage, so it is one helper, not a per-screen build. Header: the title, "Mark all as read" (Tertiary S) and the filter
-// (FilterButton). Below: the category tabs (SegmentedControl, full width). Content: the cards, one continuous list, newest first, no Today /
+// (FilterButton). Below: the category tabs (SegmentedControl, full width; owner Dec 10: at the drawer width they scroll sideways when they
+// don't fit, never wrap or squeeze, and the selected tab scrolls into view). Width --layout-region-panel; fill --color-surface-notification-tray;
+// layer popover. Updates only (owner Dec 10): the cards carry category tags, no "Action required" or buttons (to-dos live in Command home).
+// Content: the cards, one continuous list, newest first, no Today /
 // Yesterday labels; a grouped item is one NotificationCard with group; the end line says how far back the list goes.
 // Mark all as read (dev-note 9): no toast, no undo; it reads what is in view (the tab and filters); order, grouping and counts stay; with
 // nothing unread in view the button is disabled (hasUnread={false}); with no notifications at all it is not shown.
@@ -213,6 +216,16 @@ function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notificati
   markAllLabel = 'Mark all as read', onFilter, filtersApplied, endText = 'That’s everything from the last 30 days.', empty, children, height, inline,
   className, style }) {
   const items = React.Children.toArray(children);
+  const tabsRef = React.useRef(null);
+  const fade = IFS.useScrollFade(tabsRef, !!tabs, [tabs && tabs.length]);
+  const [innerTab, setInnerTab] = React.useState(defaultTab);
+  const current = tab !== undefined ? tab : innerTab;
+  React.useEffect(() => { // the selected tab scrolls into view (clicks, arrow keys, or a tab set from outside)
+    const box = tabsRef.current, sel = box && box.querySelector('.is-selected');
+    if (!box || !sel) return;
+    const b = box.getBoundingClientRect(), r = sel.getBoundingClientRect();
+    if (r.left < b.left || r.right > b.right) box.scrollLeft += (r.left + r.width / 2) - (b.left + b.width / 2); // centred (clamped at the ends), clear of the fade
+  }, [current]);
   const actions = <>
     {onMarkAllRead && items.length > 0 && <IFS.Button type="tertiary" size="s" disabled={!hasUnread} onClick={onMarkAllRead}>{markAllLabel}</IFS.Button>}
     {onFilter && <IFS.FilterButton hasNew={filtersApplied} onClick={onFilter} />}
@@ -220,7 +233,9 @@ function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notificati
   return (
     <IFS.Drawer open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} inline={inline} height={height} title={title}
       collapsible={false} resizable={false} showClose={false} actions={actions} className={IFS.cx('ifs-notification-tray', className)} style={style}
-      segmented={tabs && <IFS.SegmentedControl fullWidth options={tabs} value={tab} defaultValue={defaultTab} onChange={onTabChange} aria-label="Notification categories" />}>
+      segmented={tabs && <div ref={tabsRef} data-fade={fade || undefined} className="ifs-chip-row--scroll ifs-notification-tray__tabs">
+        <IFS.SegmentedControl fullWidth options={tabs} value={tab} defaultValue={defaultTab} aria-label="Notification categories"
+          onChange={(v, o) => { setInnerTab(v); onTabChange && onTabChange(v, o); }} /></div>}>
       {items.length > 0 ? <>
         {items}
         {endText && <p className="ifs-notification-tray__end">{endText}</p>}
