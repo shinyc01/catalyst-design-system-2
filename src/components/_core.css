@@ -7,7 +7,6 @@
 .ifs-icon__fill--success{fill:var(--color-icon-success)}
 .ifs-icon__fill--info{fill:var(--color-icon-info)}
 .ifs-icon__fill--accent-purple{fill:var(--color-icon-accent-purple)}
-.ifs-icon__fill--status-neutral{fill:var(--color-icon-status-neutral)} /* 1f (Dec 10): the neutral and archived discs, quiet but 3:1 */
 .ifs-icon__mark{fill:var(--color-icon-inverse)} /* the mark on a status fill follows the theme (owner Dec 9) */
 /* The loader (S2, Nov 24; look Dec 3): one loader for the whole kit, system-loader. Icon draws it as eight still lines; one at a time grows
    outward and brightens, with a short echo, one round per --motion-loop-spin (1.6 s), linear (states.css). Reduced motion slows it to 3 x (M4). */

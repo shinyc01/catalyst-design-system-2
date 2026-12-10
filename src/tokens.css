@@ -64,7 +64,6 @@
 --color-icon-soft:var(--palette-core-750);
 --color-icon-softer:var(--palette-core-550);
 --color-icon-disabled:var(--palette-core-400); /* owner Dec 4: matches the disabled text (was core 300) */
---color-icon-status-neutral:var(--palette-core-400); /* 1f (owner Dec 10): neutral and archived status discs; the quietest grey at 3:1 on the page (3.34:1) and to the black mark (3.66:1). Same value as disabled, different meaning */
 --color-icon-focus:var(--palette-info-300);
 --color-icon-accent-purple:var(--palette-purple-500);
 --color-icon-inverse:var(--palette-core-0); /* the icon on light fills: the primary button, checked boxes (not reserved: read across the kit; TD-5, Dec 1) */
