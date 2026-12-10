@@ -68,6 +68,7 @@
 --color-icon-soft:var(--palette-core-300); /* Figma Light: owner Dec 4: core grey like the text (Figma lavender 700) (Dec 3 draft: core-200) */
 --color-icon-softer:var(--palette-core-400);
 --color-icon-disabled:var(--palette-core-550); /* Figma Light: @core/550 (Dec 3 draft: core-600) */
+--color-icon-status-neutral:var(--palette-core-400); /* 1f E (owner Dec 10): one step softer than Dark; white mark 5.74:1, disc 5.74:1 on white */
 --color-icon-focus:var(--palette-info-600);
 --color-icon-accent-purple:var(--palette-purple-600); /* Figma Light: @brand/purple/600 (Dec 3 draft: purple-500) */
 --color-icon-inverse:var(--palette-core-1000); /* the icon on dark fills (primary, checked boxes, switch knob). Kit fix needed: the warning / success map pins and the approval "awaiting" glyph read this role for a dark glyph on a light fill */

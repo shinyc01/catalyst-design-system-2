@@ -48,6 +48,7 @@
 --color-icon-soft: var(--palette-core-750)
 --color-icon-softer: var(--palette-core-550)
 --color-icon-disabled: var(--palette-core-400)
+--color-icon-status-neutral: var(--palette-core-300)
 --color-icon-focus: var(--palette-info-300)
 --color-icon-accent-purple: var(--palette-purple-500)
 --color-icon-inverse: var(--palette-core-0)
