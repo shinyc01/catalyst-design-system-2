@@ -53,15 +53,15 @@
 .ifs-tooltip-anchor > .ifs-tooltip--right{right:calc(100% + var(--space-100));top:50%;transform:translateY(-50%)} /* ltr: tooltip placement; revisit with popover placement */
 
 /* ---------- InlineNotification (was Alert; A17, owner Dec 9) ---------- */
-/* It sits inline at the full width of its region (was a fixed 18.9375rem floating box). Look J (owner Dec 10): the status tint with a faint status
-   line (was the map-highlight glow). Layout (owner Dec 10): one padding on every side; the status icon, then a column with the title, the body
+/* It sits inline at the full width of its region (was a fixed 18.9375rem floating box). Look K (owner Dec 10): the status tint with a faint status
+   line and a soft glow just outside in the same colour (was the map-highlight glow inside). Layout (owner Dec 10): one padding on every side; the status icon, then a column with the title, the body
    and the action, all starting where the title starts; the close on the title's first line, its icon on the padding edge. Classes stay .ifs-alert* */
 .ifs-alert{display:flex;align-items:flex-start;gap:var(--space-100);box-sizing:border-box;width:100%;padding:var(--space-stack) /* FB-10 (Figma refresh Dec 9) */;
   border-radius:var(--radius-floating);color:var(--color-text)}
-.ifs-alert--error{background:var(--color-background-danger-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-danger-soft)}
-.ifs-alert--warning{background:var(--color-background-warning-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-warning-soft)}
-.ifs-alert--info{background:var(--color-background-info-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-info-soft)}
-.ifs-alert--success{background:var(--color-background-success-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-success-soft)}
+.ifs-alert--error{background:var(--color-background-danger-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-danger-soft),var(--shadow-notification-danger)}
+.ifs-alert--warning{background:var(--color-background-warning-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-warning-soft),var(--shadow-notification-warning)}
+.ifs-alert--info{background:var(--color-background-info-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-info-soft),var(--shadow-notification-info)}
+.ifs-alert--success{background:var(--color-background-success-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-success-soft),var(--shadow-notification-success)}
 .ifs-alert__main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-stack);flex:1 1 auto;min-width:0}
 .ifs-alert__text{display:flex;flex-direction:column;gap:var(--space-100);align-self:stretch;min-width:0}
 .ifs-alert__title{font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);color:var(--color-text)} /* Label/M/medium */
@@ -73,8 +73,8 @@
 .ifs-alert--warning .ifs-alert__icon{color:var(--color-icon-warning)}
 .ifs-alert--info .ifs-alert__icon{color:var(--color-icon-info)}
 .ifs-alert--success .ifs-alert__icon{color:var(--color-icon-success)}
-/* Dec 10 (owner): the close's ✕ sits on the padding edge like the status icon at the start (the button's own inset is pulled back: half of
-   control S minus 12, the box the ✕ draws in, as the 12 status icon does), so the notification reads as one padding all round.
+/* Dec 10 (owner): the close's ✕ sits on the padding edge, like the status icon at the start (the button's own inset is pulled back: half of
+   control S minus 12, the box the ✕ draws in), so the notification reads as one padding all round.
    Shared by the inline notification and the snackbar. */
 .ifs-alert__close,.ifs-snackbar__close{margin-inline-end:calc((var(--size-control-s) - var(--space-300)) / -2)}
 

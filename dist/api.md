@@ -3144,8 +3144,8 @@ Figma: alert-organism (1440:5440); renamed InlineNotification (A17, owner Dec 9:
 A message about this region that needs your attention while you view it (rule 14.12); it sits inline at the full width of its region.
 Props: type info|warning|error (info added Dec 9; success = Figma variant only, screens never use it, rule 14.12), title, children = Body text,
 showIcon (Figma show-icon, default off), action = button label (Primary S; absent = show-button off), onAction, onClose (shows the close
-icon-button; Figma show-close-icon), closable=false to hide it. Look J and the aligned layout (owner Dec 10); the status icon is 12, the size the
-close's ✕ draws at (owner Dec 10: the 16 disc looked bigger than the ✕). The classes stay .ifs-alert*.
+icon-button; Figma show-close-icon), closable=false to hide it. Look K (J's tint and faint line + a soft glow outside) and the aligned layout (owner Dec 10); the status icon is 16 (owner Dec 10: 12
+looked too small). The classes stay .ifs-alert*.
 `function InlineNotification({ type: t = 'error', title, children, showIcon = false, action, onAction, onClose, closable = true, className, ...rest })`
 
 ### Alert
@@ -3161,7 +3161,7 @@ Figma: snackbar-organism (3795:29459)
 The snackbar notification (A17, owner Dec 9): the result of your own action (a title, e.g. "Optimization completed", an optional action
 such as Undo) or something done elsewhere or by someone else (avatar + title; when it closes by itself it stays in the tray as a NotificationCard).
 Props: title (Label/M/medium; no place or time), avatar = Avatar props (someone else's event; size m, 32),
-status warning|error (the status icon, 12 like the close's ✕ (Dec 10), before the text; default none, no bar or glow: option A, muted),
+status warning|error (the status icon, 16, before the text; default none, no bar or glow: option A, muted),
 secondaryAction / primaryAction = { label, onClick } (Secondary S + Primary S; add iconLeft, e.g. Undo → 'arrow-back-up'),
 onClose (the close icon-button, "Dismiss"; showClose=false hides it). children = one body line, only when it helps (owner Dec 10: e.g. why an upload was refused; was title only); it starts under the title.
 Use IFS.toast({...same props, duration}) to show one top-end (timing: rule 14.12). The Snackbar has no live role of its own (G5): the

@@ -397,6 +397,11 @@
 --elevation-floating-shadow:var(--elevation-2);--elevation-modal-shadow:var(--elevation-3);
 --elevation-floating-filter:drop-shadow(0 8px 12px var(--color-shadow-elevation-2)); /* level 2 (--elevation-2) as a filter, for shapes with an arrow (tooltip); a filter has no spread, so the -1 is dropped */
 --shadow-map-highlight-resolved:inset 0 0 12px 7px var(--color-shadow-map-highlight-resolved);
+/* Dec 10 (owner, look K): the inline notification's soft glow just outside, in its status colour at 40 % (both themes) */
+--shadow-notification-danger:0 2px 10px -2px var(--palette-danger-500-alpha-40);
+--shadow-notification-warning:0 2px 10px -2px var(--palette-warning-500-alpha-40);
+--shadow-notification-info:0 2px 10px -2px var(--palette-info-500-alpha-40);
+--shadow-notification-success:0 2px 10px -2px var(--palette-success-500-alpha-40);
 --shadow-map-highlight-critical:inset 0 0 12px 7px var(--color-shadow-map-highlight-critical);
 --shadow-map-highlight-moderate:inset 0 0 12px 7px var(--color-shadow-map-highlight-moderate);
 --shadow-map-highlight-cooper:inset 0 0 12px 7px var(--color-shadow-map-highlight-cooper);
