@@ -25,23 +25,10 @@ function useApOutside(ref, active, onOutside) {
 }
 
 /* ===================================================== status ===================================================== */
-// Figma: status (12:210060 in the Patterns file; IFS DS set "status", key 84df17a7, library b0bad471) — the 32px state mark
-// in the approval chain's first column. Props: type success|rejected|awaiting|empty, label (accessible name; defaults per type).
-// awaiting = the reviewer is overdue ("it's time to notify the user", Figma note); empty = not acted yet.
-const AP_STATUS = {
-  success: { icon: 'status-success-filled', label: 'Approved' },
-  rejected: { icon: 'status-error-filled', label: 'Needs revision' },
-  awaiting: { icon: 'clock-filled', label: 'Awaiting, time to notify' },
-  empty: { icon: null, label: 'Not acted yet' },
-};
-function ApprovalStatus({ type = 'empty', label, className, ...rest }) {
-  const s = AP_STATUS[type] || AP_STATUS.empty;
-  return (
-    <span role="img" aria-label={label || s.label} className={apCx('ifs-ap-status', `ifs-ap-status--${type}`, className)} {...rest}>
-      <span className="ifs-ap-status__icon">{s.icon ? <IFS.Icon name={s.icon} size={20} /> : <span className="ifs-ap-status__empty" />}</span>
-    </span>
-  );
-}
+// Figma: status (12:210060 in the Patterns file; IFS DS set "status", key 84df17a7, library b0bad471) — the 32px state mark in the
+// approval chain's first column. It is IFS.Status kind="approval" layout="mark" now (G6-7, owner Dec 10, components/data.jsx);
+// IFS.ApprovalStatus is a deprecated alias there until 3.0. awaiting = the reviewer is overdue ("it's time to notify the user",
+// Figma note); empty = not acted yet.
 
 /* stat (12:121119): the executive-summary row is IFS.StatCard cards (a row of stat cards) (one compare + three plain).
    QuickStatCard and Stat were removed in 2.0.3. */
@@ -250,10 +237,10 @@ function ReadinessSection({ title, badge, count, open, defaultOpen = false, onOp
   );
 }
 
-// Pattern helper: Readiness Evaluation sidebar content — built from ProgressRing, ReadinessStatus, ReadinessSection (place it in IFS.Panel). Figma: a content card (summary title + text, then
+// Pattern helper: Readiness Evaluation sidebar content — built from ProgressRing, Status (kind readiness), ReadinessSection (place it in IFS.Panel). Figma: a content card (summary title + text, then
 // "Approval readiness" with a 16px progress ring and status-readiness rows) followed by ReadinessSections.
 // Props: summary = { title, text }, readiness (0–100; omit to hide the head), readinessLabel (default "Approval readiness"),
-// checks = [{ label, type done|warning, end }] (ReadinessStatus rows; `right` still works, deprecated until 3.0), sections = [{ id, title, badge, count, content }],
+// checks = [{ label, type done|warning, end }] (Status kind="readiness" rows; `right` still works, deprecated until 3.0), sections = [{ id, title, badge, count, content }],
 // openSections / defaultOpenSections / onOpenSectionsChange (array of ids).
 function ReadinessEvaluation({ summary, readiness, readinessLabel = 'Approval readiness', checks = [], sections = [],
   openSections, defaultOpenSections = [], onOpenSectionsChange, className, ...rest }) {
@@ -269,7 +256,7 @@ function ReadinessEvaluation({ summary, readiness, readinessLabel = 'Approval re
           {(readiness != null || checks.length > 0) && <div className="ifs-readiness-card__checks">
             {readiness != null && <div className="ifs-readiness-card__head">{readinessLabel}
               <span className="ifs-readiness-card__pct"><IFS.ProgressRing value={readiness} size={16} label={readinessLabel} />{readiness}%</span></div>}
-            {checks.map((c, i) => <IFS.ReadinessStatus key={i} type={c.type || 'done'} end={c.end ?? c.right}>{c.label}</IFS.ReadinessStatus>)}
+            {checks.map((c, i) => <IFS.Status kind="readiness" key={i} type={c.type || 'done'} end={c.end ?? c.right}>{c.label}</IFS.Status>)}
           </div>}
         </div>
       )}
@@ -350,7 +337,7 @@ function ApcNote({ row, canAdd, canEdit, editing, onStartEdit, onSave, onCancel,
 }
 
 // Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with
-// ApprovalStatus, Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, EmptyState. Figma draws it on this page — a table
+// Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip, RegionState. Figma draws it on this page — a table
 // with a status rail (status + dashed connector), USER (filter when > 3 approvers), NOTE, and in the full view COMMENT,
 // LAST NOTIFIED and an action column. Rows, header, cells, spacing and sideways scroll are the kit Table's (Nov 19); the only
 // difference is the NOTE cell: a TextArea editor, so a row grows with its note (the row height token stays the minimum).
@@ -445,7 +432,7 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
 
   const columns = [
     { key: 'status', title: <span className="ifs-sr-only">Status</span>, type: 'custom', width: 'calc(var(--size-32) + 2 * var(--space-table-x))',
-      render: r => <ApprovalStatus type={r.status === 'revisions' ? 'rejected' : (r.status || 'empty')} /> },
+      render: r => <IFS.Status kind="approval" type={r.status === 'revisions' ? 'rejected' : (r.status || 'empty')} /> },
     { key: 'user', title: 'Person', type: 'user-description', primary: true,
       filter: showFilter ? { applied: active > 0, onClick: toggleFilter } : undefined,
       render: r => <>
@@ -501,7 +488,7 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
           return { note: st.note, end: <span className="ifs-apc__stage-end"><IFS.Indicator type={state[0]}>{state[1]}</IFS.Indicator><IFS.Counter><span aria-hidden="true">{`${done}/${all.length}`}</span><span className="ifs-sr-only">{`${done} of ${all.length} approved` /* rule 8.35 */}</span></IFS.Counter></span> };
         }} />
         : <IFS.Table columns={columns} rows={rows} aria-label="Approval chain" />}
-      {rows.length === 0 && <IFS.EmptyState cause="no-results" size="section" heading="No matches for these filters" body="Try another name or state." />}
+      {rows.length === 0 && <IFS.RegionState cause="no-results" size="section" heading="No matches for these filters" body="Try another name or state." />}
       {filterAt && <div ref={popRef} className="ifs-apc__filter-pop" style={{ insetInlineStart: `${Math.max(0, filterAt.start)}px`, insetBlockStart: `calc(${filterAt.top}px + var(--space-100))` }}
         onKeyDown={e => { if (e.key === 'Escape') { e.stopPropagation(); closeFilter(true); } }}>
         <IFS.Popover inline width={240} title="Filter" count={active || undefined} showClose={false}>
@@ -520,7 +507,7 @@ function ApprovalChainTable({ approvers, defaultApprovers = [], onChange, stages
   );
 }
 
-Object.assign(IFS, { ApprovalStatus, InvestmentValueImpact, TableReview, SplitButton,
+Object.assign(IFS, { InvestmentValueImpact, TableReview, SplitButton,
   ReadinessFacts, ReadinessSection, ReadinessEvaluation, ApprovalChainPanel, ApprovalChainTable });
-export { ApprovalStatus, InvestmentValueImpact, TableReview, SplitButton,
+export { InvestmentValueImpact, TableReview, SplitButton,
   ReadinessFacts, ReadinessSection, ReadinessEvaluation, ApprovalChainPanel, ApprovalChainTable };

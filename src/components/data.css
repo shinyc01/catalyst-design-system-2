@@ -33,7 +33,7 @@
 .ifs-badge--loading.ifs-badge--s{width:4.375rem;height:var(--size-badge-s)} /* heights follow the badge sizes in every density (audit Nov 30) */
 .ifs-badge .ifs-status-indicator{width:var(--size-4);height:var(--size-4)}
 
-/* ================= StatusIndicator — status-indicator-atom (789:39211) ================= */
+/* ================= The status dot — status-indicator-atom (789:39211): Indicator with no text (was StatusIndicator) ================= */
 .ifs-status-indicator{display:inline-block;flex:none;width:var(--size-8);height:var(--size-8);border-radius:var(--radius-pill);background:var(--dot)}
 /* C1 (Nov 23): every status dot is its status icon colour; neutral = the readable grey (not the disabled grey) */
 .ifs-status-indicator--default,.ifs-status-indicator--neutral{--dot:var(--color-icon-softer)}
@@ -119,7 +119,7 @@ button.ifs-avatar__base:active .ifs-avatar__overlay,.ifs-avatar__base[data-state
 .ifs-risk-atom--warning{--disc:var(--color-background-warning-strong)}
 .ifs-risk-atom--error{--disc:var(--color-background-danger-strong)}
 
-/* ================= RiskStatus — status-risk-molecule (69:1729) ================= */
+/* ================= Status layout="chip" — status-risk-molecule (69:1729); classes keep ifs-risk ================= */
 .ifs-risk{--stroke:0 0 0 0 transparent;--ring:0 0 0 0 transparent;display:inline-flex;align-items:center;gap:var(--space-100);flex:none;box-sizing:border-box;
   height:var(--size-24);margin:0;border:0;padding-block:var(--space-100);padding-inline:var(--space-100) var(--space-200);
   border-radius:var(--radius-pill);background:var(--color-surface-secondary);color:var(--color-text);white-space:nowrap;
@@ -133,7 +133,23 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-risk:focus-visible,.ifs-risk[data-state=focus]{outline:none;border-radius:var(--radius-pill);--ring:var(--focus-ring)}
 .ifs-risk--loading{width:8.625rem}
 
-/* ================= ReadinessStatus — status-readiness-molecule (1440:5273) ================= */
+/* ================= Status (G6-7, owner Dec 10): one icon table, three layouts ================= */
+/* The marks (IFS.statusMark in data.jsx): each means one thing in every kind. Icons keep their role fills; the clock and the two rings are drawn here. */
+.ifs-status-mark--awaiting path[fill="black"]{fill:var(--color-icon-warning)} /* clock-filled exports black + white fills */
+.ifs-status-mark--awaiting path[fill="white"]{fill:var(--color-icon-inverse)}
+/* in progress: dashed ring (vector in Figma) */
+.ifs-status-mark--in-progress{display:block;flex:none;width:0.84375rem;height:0.84375rem;box-sizing:border-box;border-radius:50%;border:var(--border-width-default) dashed var(--color-icon-softer)}
+/* active: 12px dotted ring + 6px dot */
+.ifs-status-mark--active{display:flex;align-items:center;justify-content:center;flex:none;width:var(--size-12);height:var(--size-12);box-sizing:border-box;border-radius:50%;border:var(--border-width-default) dotted var(--color-icon)}
+.ifs-status-mark--active::after{content:"";width:var(--size-6);height:var(--size-6);border-radius:50%;background:var(--color-icon)}
+/* loading: a skeleton circle the size of the ring */
+.ifs-status-mark--loading{display:block;flex:none;width:0.84375rem;height:0.84375rem;border-radius:var(--radius-pill)}
+
+/* layout="mark": the approval chain's 32 mark (Patterns "status" 12:210060), 20 icon; classes keep ifs-ap-status until the class-prefix sweep */
+.ifs-ap-status{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-pill)}
+.ifs-ap-status__icon{display:flex;align-items:center;justify-content:center;width:var(--size-20);height:var(--size-20)}
+
+/* layout="row" — status-readiness-molecule (1440:5273); classes keep ifs-readiness */
 .ifs-readiness{display:flex;align-items:center;gap:var(--space-150);box-sizing:border-box;min-height:var(--size-32);padding:var(--space-150) 0}
 .ifs-readiness__left,.ifs-readiness__right{display:flex;align-items:center;gap:var(--space-150);min-width:0}
 /* Label takes the room it needs; the status on the right keeps its own width (was 50/50, so labels wrapped in the 380 side panel) */
@@ -144,14 +160,9 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 .ifs-readiness__label{flex:1;min-width:0;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;color:var(--color-text)}
 .ifs-readiness__text{flex:1;min-width:0;text-align:end;font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking) /* Body/M/regular */;color:var(--color-text-soft)}
 .ifs-readiness--in-progress .ifs-readiness__label,.ifs-readiness--active .ifs-readiness__label{color:var(--color-text-soft)}
-/* In progress / Loading: dashed ring (vector in Figma) */
-.ifs-readiness--in-progress .ifs-readiness__icon::before,.ifs-readiness--loading .ifs-readiness__icon::before{content:"";width:0.84375rem;height:0.84375rem;box-sizing:border-box;border-radius:50%;border:var(--border-width-default) dashed var(--color-icon-softer)}
-/* Active: 12px ring 1.5 stroke + 6px dot */
-.ifs-readiness--active .ifs-readiness__icon::before{content:"";position:absolute;width:var(--size-12);height:var(--size-12);box-sizing:border-box;border-radius:50%;border:var(--border-width-default) dotted var(--color-icon)}
-.ifs-readiness--active .ifs-readiness__icon::after{content:"";width:var(--size-6);height:var(--size-6);border-radius:50%;background:var(--color-icon)}
 .ifs-readiness--loading .ifs-readiness__label{flex:1;height:var(--size-16)}
 
-/* ================= Indicator — indicator-molecule (1074:180251) ================= */
+/* ================= Indicator — indicator-molecule (1074:180251); with no text, the dot alone (status-indicator-atom) ================= */
 .ifs-indicator{display:inline-flex;align-items:center;flex:none;border-radius:var(--radius-pill);color:var(--color-text);white-space:nowrap}
 .ifs-indicator--s{gap:var(--space-150);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium: statuses are sentence case (2.0.1 review) */
 .ifs-indicator--xs{gap:var(--space-100);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium, sentence case; XS and S differ only in dot size and gap */

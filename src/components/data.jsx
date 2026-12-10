@@ -14,13 +14,14 @@ const dataClickable = (onClick, extra = {}) => onClick ? {
 // counter-atom (88:24147) — internal piece of group rows and grouped notifications.
 const DataCounter = ({ children, className }) => <span className={IFS.cx('ifs-data-counter', className)}>{children}</span>;
 
-// Figma: status-indicator-atom (789:39211)
-// Props: state info|success|warning|danger|neutral (the status words, rule 1.1; the old words blue|error|default still work as aliases) or cooper, stroke (Figma Stroke=True: a 1px --color-surface-primary ring; B1: Figma 1.5 snaps to 1).
-// C1 (Nov 23): the five status words info · success · warning · danger · neutral; the old words stay as aliases.
-function StatusIndicator({ state = 'default', stroke, label, className, ...rest }) {
-  state = { neutral: 'default', danger: 'error', info: 'blue' }[state] || state;
+// The status dot (status-indicator-atom 789:39211): the dot alone, drawn by Indicator with no text and by Badge / Counter / the FAB.
+// Dot colour words: the old StatusIndicator classes for the five status words and cooper; Indicator's own for the rest (accent, disabled, archive, loading).
+const DOT_CLASS = { neutral: 'default', default: 'default', gray: 'default', danger: 'error', error: 'error', red: 'error', info: 'blue', blue: 'blue',
+  success: 'success', green: 'success', warning: 'warning', orange: 'warning', cooper: 'cooper' };
+function StatusDot({ type = 'neutral', stroke, label, className, ...rest }) {
+  const k = DOT_CLASS[type];
   return <span role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}
-    className={IFS.cx('ifs-status-indicator', `ifs-status-indicator--${state}`, stroke && 'ifs-status-indicator--stroke', className)} {...rest} />;
+    className={IFS.cx('ifs-status-indicator', k ? `ifs-status-indicator--${k}` : `ifs-indicator--${type}`, stroke && 'ifs-status-indicator--stroke', className)} {...rest} />;
 }
 
 // Figma: badge-atom (83:52162)
@@ -36,7 +37,7 @@ function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, i
   if (color === 'loading') return <span aria-hidden="true" className={IFS.cx('ifs-badge', 'ifs-badge--loading', `ifs-badge--${size}`, 'ifs-sk', className)} {...rest} />;
   return (
     <span className={IFS.cx('ifs-badge', `ifs-badge--${color}`, `ifs-badge--${sz}`, borderless && 'ifs-badge--borderless', className)} {...rest}>
-      {indicator && <StatusIndicator state={indicator} />}
+      {indicator && <StatusDot type={indicator} />}
       {avatar && <Avatar size={sz === 'l' ? 'xs' : 'xxs'} {...avatar} />}
       {flag}
       {iconLeft && <IFS.Icon name={iconLeft} size={iconSize} />}
@@ -74,7 +75,7 @@ function Avatar({ initials, name, type = 'black', src, size = 'm', status, state
   return (
     <span className={IFS.cx('ifs-avatar', `ifs-avatar--${size}`, `ifs-avatar--${t}`, className)} {...rest}>
       <Base className={IFS.cx('ifs-avatar__base', t === 'loading' && 'ifs-sk')} data-state={state} onClick={onClick} type={onClick ? 'button' : undefined}
-        role={onClick || t === 'loading' || !(label || name || full) ? undefined : 'img'} aria-hidden={!onClick && (t === 'loading' || !(label || name || full)) ? true : undefined} /* A11Y L10: the skeleton is hidden, LoadingRegion announces; an avatar with no name at all is decoration */
+        role={onClick || t === 'loading' || !(label || name || full) ? undefined : 'img'} aria-hidden={!onClick && (t === 'loading' || !(label || name || full)) ? true : undefined} /* A11Y L10: the skeleton is hidden, Skeleton loading announces; an avatar with no name at all is decoration */
         aria-label={t === 'loading' && !onClick ? undefined : label || name || full || undefined} title={onClick ? (label || name) : undefined}>
         {t === 'image' && src && <img className="ifs-avatar__img" src={src} alt="" />}
         <span className="ifs-avatar__overlay" />
@@ -85,16 +86,8 @@ function Avatar({ initials, name, type = 'black', src, size = 'm', status, state
   );
 }
 
-// Figma: status-risk-molecule (69:1729)
-// Props: type success|warning|danger (the status words, rule 1.1; the old word error still works as an alias; info / evaluated removed Dec 3:
-// unused, and its purple icon didn't match the blue info text), state hover|focus (forced, gallery) , disabled, loading,
-// children = label (defaults to Figma's: auto-resolved / moderate risk / critical risk), onClick → button.
-const RISK = {
-  success: ['status-success-filled', 'Auto-resolved'], warning: ['status-warning-triangle-filled', 'Moderate risk'],
-  error: ['status-error-filled', 'Critical risk'],
-};
 // DD-4 (Figma refresh Dec 9; WCAG 4.1.3): announce (opt-in) says the new label once, politely, when the status changes or leaves loading
-// after the first render (the same prop on ReadinessStatus and Indicator). Use it where the change matters while the user is on the page.
+// after the first render (the same prop on Status and Indicator). Use it where the change matters while the user is on the page.
 function useStatusAnnounce(on, key, text) {
   const last = React.useRef(key);
   React.useEffect(() => {
@@ -104,29 +97,24 @@ function useStatusAnnounce(on, key, text) {
   }, [key]);
 }
 function statusText(n) { return typeof n === 'string' || typeof n === 'number' ? String(n) : ''; }
-function RiskStatus({ type = 'success', state, disabled, loading, onClick, children, announce, className, ...rest }) {
-  type = { danger: 'error' }[type] || type; // C1 status words
-  useStatusAnnounce(announce, `${type}|${loading ? 1 : 0}`, loading ? '' : statusText(children != null ? children : (RISK[type] || RISK.success)[1]));
-  if (!RISK[type]) console.warn(`[IFS] RiskStatus has no type "${type}" (success, warning or danger; info was removed Dec 3)`);
-  if (loading) return <span aria-hidden="true" className={IFS.cx('ifs-risk', 'ifs-risk--loading', 'ifs-sk', className)} {...rest} />;
-  const [icon, def] = RISK[type] || RISK.success;
-  const Tag = onClick ? 'button' : 'span';
-  return (
-    <Tag type={onClick ? 'button' : undefined} onClick={onClick} disabled={onClick ? disabled : undefined} aria-disabled={!onClick && disabled ? true : undefined}
-      data-state={state} className={IFS.cx('ifs-risk', `ifs-risk--${type}`, className)} {...rest}>
-      <IFS.Icon name={icon} size={16} />
-      <span>{children != null ? children : def}</span>
-    </Tag>
-  );
-}
 
-// Figma: indicator-molecule (1074:180251)
+// Figma: indicator-molecule (1074:180251) + status-indicator-atom (789:39211); one Indicator (G6-6 B, owner Dec 10): the dot alone, or
+// the dot plus a label (children). IFS.StatusIndicator is a deprecated alias until 3.0.
 // Props: type info|success|warning|danger|neutral (the status words, rule 1.1) or accent|disabled|cooper|archive|loading; the colour words
 // orange|green|red|blue|purple|gray and error still work as aliases (same colours: 2.0.3; the default is orange = warning), size s|xs, children = text,
 // buttonRight = icon name (Figma "button right": tertiary S icon-button), onButtonClick, buttonLabel.
-function Indicator({ type = 'orange', size = 's', children, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest }) {
+// With no children (and not loading) it is the dot alone (8, the old StatusIndicator): give it `label` (read by screen readers, role img) unless a word next
+// to it carries the meaning, then pass aria-hidden (rule 9.3: colour alone never carries meaning). stroke (Figma Stroke=True: a 1px
+// --color-surface-primary ring, for a dot on top of something; B1: Figma 1.5 snaps to 1).
+let indicatorLabelWarned = false;
+function Indicator({ type = 'orange', size = 's', children, label, stroke, buttonRight, onButtonClick, buttonLabel, announce, className, ...rest }) {
   type = { danger: 'error' }[type] || type; // C1 status words (info, success, warning, neutral have their own classes)
   useStatusAnnounce(announce, `${type}|${statusText(children)}`, type === 'loading' ? '' : statusText(children)); // DD-4
+  if (children == null && type !== 'loading') { // loading keeps the dot + skeleton bar
+    if (!label && rest['aria-hidden'] == null && !indicatorLabelWarned && typeof console !== 'undefined') { indicatorLabelWarned = true; console.warn('[IFS] Indicator with no text needs a label for screen readers (label="…"), or aria-hidden when a word next to it carries the meaning (rule 9.3).'); }
+    const { 'aria-hidden': _h, ...dotRest } = rest;
+    return <StatusDot type={type} stroke={stroke} label={label} className={className} {...dotRest} />;
+  }
   return (
     <span className={IFS.cx('ifs-indicator', `ifs-indicator--${type}`, `ifs-indicator--${size}`, className)} {...rest}>
       <span className="ifs-status-indicator" />
@@ -136,35 +124,123 @@ function Indicator({ type = 'orange', size = 's', children, buttonRight, onButto
   );
 }
 
-// Figma: status-readiness-molecule (1440:5273)
-// Props: type success|warning|danger (the status words, rule 1.1; danger = red, e.g. "Exceeded" in the Patterns file) or in-progress|active|loading;
-// the old words done|error still work as aliases, children = label (Figma Label),
-// end = text at the end of the row (Right-section=Text; renamed from `right` in 2.0.7, rule 11.4: `right` still works, deprecated until 3.0)
-// OR indicators = [{ type, label }] (Right-section=Status, XS indicators).
-function ReadinessStatus({ type = 'done', children, end: endIn, right, indicators, announce, className, ...rest }) {
-  const end = endIn !== undefined ? endIn : right; // deprecated alias (2.0.7 → 3.0)
-  type = { success: 'done', danger: 'error' }[type] || type; // C1 status words
-  useStatusAnnounce(announce, `${type}|${statusText(children)}`, type === 'loading' ? '' : statusText(children)); // DD-4
-  const t = dataKey(type);
-  const icon = t === 'done' ? 'status-success-filled' : t === 'warning' ? 'status-warning-triangle-filled' : t === 'error' ? 'status-error-filled' : null;
-  const loading = t === 'loading';
-  return (
-    <div className={IFS.cx('ifs-readiness', `ifs-readiness--${t}`, className)} {...rest}>
-      <div className="ifs-readiness__left">
-        <span className="ifs-readiness__icon">{icon && <IFS.Icon name={icon} size={16} />}</span>
-        {loading ? <span className="ifs-readiness__label ifs-skeleton-bar ifs-sk" /> : <span className="ifs-readiness__label">{children}</span>}
-      </div>
-      {indicators ? (
-        <div className="ifs-readiness__right">
-          {indicators.map((d, i) => <Indicator key={i} size="xs" type={loading ? 'loading' : (d.type || 'gray')}>{d.label}</Indicator>)}
-        </div>
-      ) : end != null && (
-        <div className="ifs-readiness__right ifs-readiness__right--text">
-          {loading ? <span className="ifs-skeleton-bar ifs-sk" style={{ width: 'var(--size-24)', height: 'var(--size-16)' }} /> : <span className="ifs-readiness__text">{end}</span>}
-        </div>
-      )}
-    </div>
+// One Status (G6-7 B, owner Dec 10): status-risk-molecule (69:1729), status-readiness-molecule (1440:5273) and the approval chain's
+// status (Patterns 12:210060) are one component: `kind` sets the words, `layout` where it sits. IFS.RiskStatus, IFS.ReadinessStatus and
+// IFS.ApprovalStatus are deprecated aliases until 3.0.
+// One icon table: each mark means one thing in every kind (G6-7; before, the dashed ring meant "in progress" in readiness and "not acted
+// yet" in approval). Marks are the existing icons and the two drawn rings:
+//   success       status-success-filled            done, passed, approved, auto-resolved
+//   warning       status-warning-triangle-filled   at risk, needs attention (rule 1.1)
+//   danger        status-error-filled              failed, blocked, rejected, critical (rule 1.1)
+//   awaiting      clock-filled (warning colour)     waiting on a person, time to notify
+//   in-progress   dashed ring (--color-icon-softer) under way, not passed yet
+//   active        dotted ring + dot                 the current step
+//   not-started   status-neutral-filled            no state yet: not acted, not begun (rule 1.1 neutral)
+//   loading       a skeleton circle                 the status is loading (with a skeleton label)
+const STATUS_MARKS = {
+  success: 'status-success-filled', warning: 'status-warning-triangle-filled', danger: 'status-error-filled', awaiting: 'clock-filled',
+  'not-started': 'status-neutral-filled', 'in-progress': null, active: null, loading: null,
+};
+// Each kind: its types → [mark, default label, row class]. Aliases are the old words of each kind (and the status words).
+const STATUS_KINDS = {
+  risk: { layout: 'chip', def: 'success', alias: { error: 'danger' }, types: {
+    success: ['success', 'Auto-resolved'], warning: ['warning', 'Moderate risk'], danger: ['danger', 'Critical risk'] } },
+  readiness: { layout: 'row', def: 'success', alias: { done: 'success', error: 'danger' }, types: {
+    success: ['success', 'Done'], warning: ['warning', 'At risk'], danger: ['danger', 'Blocked'], 'in-progress': ['in-progress', 'In progress'],
+    active: ['active', 'Active'], loading: ['loading', ''] } },
+  approval: { layout: 'mark', def: 'empty', alias: { approved: 'success', danger: 'rejected', 'not-started': 'empty' }, types: {
+    success: ['success', 'Approved'], rejected: ['danger', 'Needs revision'], awaiting: ['awaiting', 'Awaiting, time to notify'], empty: ['not-started', 'Not acted yet'] } },
+};
+// The mark of one kind + type: { type, mark, label, icon }. Also used by the approval timeline marker (ApprovalChain), so it reads the same table.
+function statusMark(kind, type) {
+  const k = STATUS_KINDS[kind] || STATUS_KINDS.risk;
+  const t = k.types[type] ? type : k.types[k.alias[type]] ? k.alias[type] : null;
+  const [mark, label] = k.types[t || k.def];
+  return { type: t || k.def, known: !!t, mark, label, icon: STATUS_MARKS[mark] };
+}
+// One mark from the table, at a size (16 in a chip or row, 20 in the approval mark).
+function StatusMark({ mark, size = 16, title }) {
+  const icon = STATUS_MARKS[mark];
+  if (icon) return <IFS.Icon name={icon} size={size} title={title} className={IFS.cx('ifs-status-mark', `ifs-status-mark--${mark}`)} />;
+  return <span aria-hidden="true" className={IFS.cx('ifs-status-mark', `ifs-status-mark--${mark}`, mark === 'loading' && 'ifs-sk')} />;
+}
+// Props: kind risk|readiness|approval, type (risk: success|warning|danger; readiness: success|warning|danger|in-progress|active|loading,
+// done = success; approval: success|rejected|awaiting|empty), layout chip|row|mark (default: risk chip, readiness row, approval mark),
+// children = label (defaults per kind and type: risk "Auto-resolved" / "Moderate risk" / "Critical risk"; approval "Approved" /
+// "Needs revision" / "Awaiting, time to notify" / "Not acted yet"), announce (DD-4).
+// chip (the risk look: a pill you can click): state hover|focus (forced, gallery), disabled, loading, onClick → button.
+// row (the readiness look: label, text at the end): end = text at the end of the row (`right` still works, deprecated until 3.0, rule 11.4)
+// OR indicators = [{ type, label }] (XS Indicators).
+// mark (the approval chain's 32 mark, no text): label = the accessible name (defaults to the type's label).
+function Status({ kind = 'risk', type, layout, children, label, end: endIn, right, indicators, state, disabled, loading, onClick, announce, className, ...rest }) {
+  const K = STATUS_KINDS[kind] || STATUS_KINDS.risk;
+  const lay = layout || K.layout;
+  const m = statusMark(kind, type == null ? K.def : type);
+  if (type != null && !m.known) console.warn(`[IFS] Status kind="${kind}" has no type "${type}" (${Object.keys(K.types).join(', ')})`);
+  const isLoading = loading || m.type === 'loading';
+  const text = children != null ? children : m.label;
+  useStatusAnnounce(announce, `${m.type}|${isLoading ? 1 : 0}|${statusText(text)}`, isLoading ? '' : statusText(text)); // DD-4
+  if (lay === 'mark') return (
+    <span role="img" aria-label={label || statusText(text) || m.label} className={IFS.cx('ifs-ap-status', `ifs-ap-status--${m.type}`, className)} {...rest}>
+      <span className="ifs-ap-status__icon"><StatusMark mark={isLoading ? 'loading' : m.mark} size={20} /></span>
+    </span>
   );
+  if (lay === 'row') {
+    const end = endIn !== undefined ? endIn : right; // deprecated alias (2.0.7 → 3.0)
+    const t = { success: 'done', danger: 'error' }[m.mark] || m.mark; // the row's state classes (ifs-readiness--done … --loading)
+    return (
+      <div className={IFS.cx('ifs-readiness', `ifs-readiness--${isLoading ? 'loading' : t}`, className)} {...rest}>
+        <div className="ifs-readiness__left">
+          <span className="ifs-readiness__icon"><StatusMark mark={isLoading ? 'loading' : m.mark} /></span>
+          {isLoading ? <span className="ifs-readiness__label ifs-skeleton-bar ifs-sk" /> : <span className="ifs-readiness__label">{text}</span>}
+        </div>
+        {indicators ? (
+          <div className="ifs-readiness__right">
+            {indicators.map((d, i) => <Indicator key={i} size="xs" type={isLoading ? 'loading' : (d.type || 'gray')}>{d.label}</Indicator>)}
+          </div>
+        ) : end != null && (
+          <div className="ifs-readiness__right ifs-readiness__right--text">
+            {isLoading ? <span className="ifs-skeleton-bar ifs-sk" style={{ width: 'var(--size-24)', height: 'var(--size-16)' }} /> : <span className="ifs-readiness__text">{end}</span>}
+          </div>
+        )}
+      </div>
+    );
+  }
+  // chip
+  if (isLoading) return <span aria-hidden="true" className={IFS.cx('ifs-risk', 'ifs-risk--loading', 'ifs-sk', className)} {...rest} />;
+  const Tag = onClick ? 'button' : 'span';
+  return (
+    <Tag type={onClick ? 'button' : undefined} onClick={onClick} disabled={onClick ? disabled : undefined} aria-disabled={!onClick && disabled ? true : undefined}
+      data-state={state} className={IFS.cx('ifs-risk', `ifs-risk--${{ danger: 'error' }[m.type] || m.type}`, className)} {...rest}>
+      <StatusMark mark={m.mark} />
+      <span>{text}</span>
+    </Tag>
+  );
+}
+
+let statusIndicatorWarned = false, riskStatusWarned = false, readinessStatusWarned = false, approvalStatusWarned = false;
+// StatusIndicator: the old name of Indicator with no text (owner Dec 10, G6-6), deprecated until 3.0 (warns once). Its props map:
+// state → type (default → neutral, the old words error / blue still work), stroke, label (no label = decorative, aria-hidden, as before).
+function StatusIndicator({ state = 'default', label, ...props }) {
+  if (!statusIndicatorWarned && typeof console !== 'undefined') { statusIndicatorWarned = true; console.warn('[IFS] StatusIndicator is deprecated (2.0.12, until 3.0): it is Indicator with no text; use <IFS.Indicator type="…" label="…" />.'); }
+  return <StatusDot type={state} label={label} {...props} />;
+}
+// RiskStatus: the old name of Status kind="risk" (chip) (owner Dec 10, G6-7), deprecated until 3.0 (warns once).
+function RiskStatus(props) {
+  if (!riskStatusWarned && typeof console !== 'undefined') { riskStatusWarned = true; console.warn('[IFS] RiskStatus is deprecated (2.0.12, until 3.0): use <IFS.Status kind="risk" type="…" />.'); }
+  return <Status kind="risk" layout="chip" {...props} />;
+}
+// ReadinessStatus: the old name of Status kind="readiness" (row) (owner Dec 10, G6-7), deprecated until 3.0 (warns once). type done = success.
+function ReadinessStatus({ type = 'done', ...props }) {
+  if (!readinessStatusWarned && typeof console !== 'undefined') { readinessStatusWarned = true; console.warn('[IFS] ReadinessStatus is deprecated (2.0.12, until 3.0): use <IFS.Status kind="readiness" type="…">label</IFS.Status>.'); }
+  return <Status kind="readiness" layout="row" type={type} {...props} />;
+}
+// ApprovalStatus: the old name of Status kind="approval" (mark) (owner Dec 10, G6-7), deprecated until 3.0 (warns once). Was in the
+// approval chain pattern (Patterns "status" 12:210060). Note: type="empty" now draws status-neutral-filled (was the dashed ring, which
+// means "in progress" in the one icon table).
+function ApprovalStatus({ type = 'empty', ...props }) {
+  if (!approvalStatusWarned && typeof console !== 'undefined') { approvalStatusWarned = true; console.warn('[IFS] ApprovalStatus is deprecated (2.0.12, until 3.0): use <IFS.Status kind="approval" type="…" />.'); }
+  return <Status kind="approval" layout="mark" type={type} {...props} />;
 }
 
 // Figma: stat-card-organism (3643:35055)
@@ -577,7 +653,7 @@ function NotificationCard({ type = 'all', read = false, title, details, meta, ti
           </div>
         )}
       </div>
-      {!isRead && <span className="ifs-notification__unread"><StatusIndicator state="error" label="Unread" /></span>}
+      {!isRead && <span className="ifs-notification__unread"><Indicator type="danger" label="Unread" /></span>}
     </div>
   );
 }
@@ -603,5 +679,5 @@ function ProgressBar({ value = 0, label = 'Progress', showValue, className, ...r
   );
 }
 
-Object.assign(IFS, { Badge, StatusIndicator, Avatar, RiskStatus, ReadinessStatus, Indicator, StatCard, ContentCard, Table, NotificationCard, ProgressBar });
-export { Badge, StatusIndicator, Avatar, RiskStatus, ReadinessStatus, Indicator, StatCard, ContentCard, Table, NotificationCard, ProgressBar };
+Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, StatCard, ContentCard, Table, NotificationCard, ProgressBar });
+export { Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, StatCard, ContentCard, Table, NotificationCard, ProgressBar };

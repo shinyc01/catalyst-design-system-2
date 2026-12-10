@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { Badge, StatusIndicator, Avatar, RiskStatus, ReadinessStatus, Indicator, StatCard, ContentCard, Table, NotificationCard, ProgressBar } = IFS;
+  const { Badge, Avatar, Status, Indicator, StatCard, ContentCard, Table, NotificationCard, ProgressBar } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
 
   IFS_GALLERY.push({ name: 'Badge', figma: 'badge-atom (83:52162)', render: () => <>
@@ -23,14 +23,6 @@ export default IFS_GALLERY;
     </Row>
   </> });
 
-  IFS_GALLERY.push({ name: 'StatusIndicator', figma: 'status-indicator-atom (789:39211)', render: () => <>
-    {[false, true].map(s => (
-      <Row key={String(s)} label={s ? 'stroke' : 'no stroke'}>
-        {['default', 'error', 'success', 'warning', 'cooper', 'blue'].map(st => <StatusIndicator key={st} state={st} stroke={s} />)}
-      </Row>
-    ))}
-  </> });
-
   const types = ['awaiting', 'black', 'red', 'dark-orange', 'orange', 'yellow', 'brown', 'dark-blue', 'blue', 'light-blue', 'green', 'lime', 'dark-purple', 'purple', 'light-purple', 'dark-pink', 'light-pink', 'cooper', 'inactive'];
   IFS_GALLERY.push({ name: 'Avatar', figma: 'avatar-atom (260:17144), avatar-organism (260:19923)', render: () => <>
     {[undefined, 'hover', 'pressed', 'focus'].map(s => (
@@ -43,34 +35,38 @@ export default IFS_GALLERY;
     <Row label="status types">{['check', 'online', 'offline', 'warning', 'error'].map(st => <Avatar key={st} size="l" type="auto" name={`Tom ${st}`} status={st} />)}</Row>
   </> });
 
-  IFS_GALLERY.push({ name: 'RiskStatus', figma: 'status-risk-molecule (69:1729)', render: () => <>
-    {['success', 'warning', 'error'].map(t => (
-      <Row key={t} label={t} style={{ gap: 'var(--space-800)' }}>
-        <RiskStatus type={t} onClick={() => {}} />
-        <RiskStatus type={t} state="hover" onClick={() => {}} />
-        <RiskStatus type={t} disabled onClick={() => {}} />
-        <RiskStatus type={t} state="focus" onClick={() => {}} />
-        {t === 'success' && <RiskStatus loading />}
+  IFS_GALLERY.push({ name: 'Status', figma: 'status-risk-molecule (69:1729), status-readiness-molecule (1440:5273), Patterns status (12:210060); was RiskStatus / ReadinessStatus / ApprovalStatus (G6-7, owner Dec 10)', render: () => <>
+    {['success', 'warning', 'danger'].map(t => (
+      <Row key={t} label={`risk ${t}`} style={{ gap: 'var(--space-800)' }}>
+        <Status kind="risk" type={t} onClick={() => {}} />
+        <Status kind="risk" type={t} state="hover" onClick={() => {}} />
+        <Status kind="risk" type={t} disabled onClick={() => {}} />
+        <Status kind="risk" type={t} state="focus" onClick={() => {}} />
+        {t === 'success' && <Status kind="risk" loading />}
       </Row>
     ))}
-  </> });
-
-  IFS_GALLERY.push({ name: 'ReadinessStatus', figma: 'status-readiness-molecule (1440:5273)', render: () => <>
-    {['done', 'warning', 'error', 'in-progress', 'active', 'loading'].map(t => (
-      <Row key={t} label={t} style={{ gap: 'var(--space-500)' }}>
-        <div style={{ width: 164 }}><ReadinessStatus type={t} end="Text">Text</ReadinessStatus></div>
-        {t !== 'done' && <div style={{ width: 164 }}><ReadinessStatus type={t} indicators={[{ type: 'red', label: 'text' }, { type: 'orange', label: 'text' }]}>Text</ReadinessStatus></div>}
+    {['success', 'warning', 'danger', 'in-progress', 'active', 'loading'].map(t => (
+      <Row key={t} label={`readiness ${t}`} style={{ gap: 'var(--space-500)' }}>
+        <div style={{ width: 164 }}><Status kind="readiness" type={t} end="Text">Text</Status></div>
+        {t !== 'success' && <div style={{ width: 164 }}><Status kind="readiness" type={t} indicators={[{ type: 'danger', label: 'text' }, { type: 'warning', label: 'text' }]}>Text</Status></div>}
       </Row>
     ))}
+    <Row label="approval (mark)">{['success', 'rejected', 'awaiting', 'empty'].map(t => <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-150)' }}><Status kind="approval" type={t} /><span className="t-body-m-regular">{t}</span></span>)}</Row>
+    <Row label="approval (row)"><div style={{ width: 240 }}><Status kind="approval" type="awaiting" layout="row" end="Mia Chen" /></div></Row>
   </> });
 
-  IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251)', render: () => <>
+  IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251) + status-indicator-atom (789:39211); the dot alone was StatusIndicator (G6-6, owner Dec 10)', render: () => <>
     {['s', 'xs'].map(z => (
       <Row key={z} label={z} style={{ gap: 'var(--space-600)' }}>
-        {['orange', 'green', 'red', 'blue', 'purple', 'gray', 'cooper', 'archive', 'loading'].map(t => <Indicator key={t} size={z} type={t}>text</Indicator>)}
+        {['warning', 'success', 'danger', 'info', 'accent', 'neutral', 'cooper', 'archive', 'loading'].map(t => <Indicator key={t} size={z} type={t}>text</Indicator>)}
       </Row>
     ))}
-    <Row label="button right"><Indicator type="blue" buttonRight="system-close" buttonLabel="Remove">text</Indicator></Row>
+    {[false, true].map(st => (
+      <Row key={String(st)} label={st ? 'no text, stroke' : 'no text (label for screen readers)'}>
+        {['neutral', 'danger', 'success', 'warning', 'cooper', 'info'].map(t => <Indicator key={t} type={t} stroke={st} label={t} />)}
+      </Row>
+    ))}
+    <Row label="button right"><Indicator type="info" buttonRight="system-close" buttonLabel="Remove">text</Indicator></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'StatCard', figma: 'stat-card-organism (3643:35055)', render: () => <>

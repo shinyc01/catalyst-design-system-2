@@ -2,12 +2,7 @@
    IFS DS components: stat, info-hint-item, Investment-value-impact, table-review, status.
    Pattern composites: ApprovalChainTable, ApprovalChainPanel, ReadinessEvaluation, ReadinessSection, ReadinessFacts, SplitButton. */
 
-/* ---------- status (12:210060) ---------- */
-.ifs-ap-status{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-pill)}
-.ifs-ap-status__icon{display:flex;align-items:center;justify-content:center;width:var(--size-20);height:var(--size-20)}
-.ifs-ap-status--awaiting path[fill="black"]{fill:var(--color-icon-warning)}
-.ifs-ap-status--awaiting path[fill="white"]{fill:var(--color-icon-inverse)}
-.ifs-ap-status__empty{display:block;box-sizing:border-box;width:var(--size-16);height:var(--size-16);border-radius:50%;border:var(--border-width-default) dashed var(--color-border)} /* Figma dash 3/5 */
+/* ---------- status (12:210060): IFS.Status kind="approval" layout="mark", drawn in data.css (G6-7, Dec 10) ---------- */
 
 /* stat (12:121119): StatCard row (data.css). */
 

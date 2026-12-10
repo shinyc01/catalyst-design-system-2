@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { StatCard, ApprovalStatus, InvestmentValueImpact, TableReview, SplitButton,
+  const { StatCard, InvestmentValueImpact, TableReview, SplitButton,
     ReadinessFacts, ReadinessEvaluation, ApprovalChainPanel, ApprovalChainTable } = IFS;
   const { useState } = React;
   const Row = ({ label, children, top }) => <div className="g-row" style={top ? { alignItems: 'flex-start' } : null}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
@@ -75,10 +75,6 @@ export default IFS_GALLERY;
   const notesOf = chain => chain.filter(a => a.note && a.note.text).map(a => ({ name: a.name, text: a.note.text }));
 
   /* ---------------- component sections ---------------- */
-  IFS_GALLERY.push({ name: 'ApprovalStatus', figma: 'status (12:210060)', render: () => (
-    <Row label="type">{['success', 'rejected', 'awaiting', 'empty'].map(t => <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-150)' }}><ApprovalStatus type={t} /><span className="t-body-m-regular">{t}</span></span>)}</Row>
-  ) });
-
   IFS_GALLERY.push({ name: 'InvestmentValueImpact', figma: 'Investment-value-impact (12:121973)', render: () => (
     <Row label="default (hover a bar)"><Box w={988}><InvestmentValueImpact /></Box></Row>
   ) });

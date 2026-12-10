@@ -91,12 +91,13 @@ function Timeline({ items, connector = 'solid', children, className, ...rest }) 
 // Legacy reference: approval-chain-timeline (1440:6174). Built on the timeline base: each step is a TimelineItem
 // (marker M holds the status-readiness-atom icon 1440:6243) whose Content slot holds the approver card.
 
-const APPROVAL_ICON = { success: 'status-success-filled', rejected: 'status-close-filled', awaiting: 'clock-filled' };
+// The marker reads the one status icon table (IFS.statusMark, G6-7, owner Dec 10): rejected = status-error-filled (was status-close-filled),
+// not started = status-neutral-filled (was the dashed ring, which means "in progress" in the table). disabled / setting draw success.
 function ApprovalStatusIcon({ state }) {
-  if (state === 'empty') return <span className="ifs-approval__empty" aria-label="Not started" role="img" />;
   const s = state === 'disabled' || state === 'setting' ? 'success' : state;
-  return <span className={actCx('ifs-approval__status', `ifs-approval__status--${s}`)}>
-    <IFS.Icon name={APPROVAL_ICON[s] || APPROVAL_ICON.awaiting} size={20} title={s === 'success' ? 'Approved' : s === 'rejected' ? 'Rejected' : 'Awaiting'} />
+  const { mark, label, icon } = IFS.statusMark('approval', s);
+  return <span className={actCx('ifs-approval__status', `ifs-status-mark--${mark}`)}>
+    <IFS.Icon name={icon} size={20} title={s === 'empty' ? 'Not started' : label} />
   </span>;
 }
 
