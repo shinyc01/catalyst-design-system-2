@@ -7,12 +7,12 @@
 <title>What’s new – Catalyst Design System</title>
 <meta name="description" content="Catalyst Design System release notes, newest first.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
 
 </head>
 <body data-root="../" data-page="whats-new" data-section="resources">
@@ -27,9 +27,13 @@
     <div class="d-eyebrow">Resources</div>
     <h1>What’s new</h1>
     <p class="d-lead">What changed in Catalyst, newest first, written for the people who use it. The full technical change log is in the kit’s README on GitHub.</p>
-    <div class="d-meta"><span>Kit 2.0.13</span></div>
+    <div class="d-meta"><span>Kit 2.0.14</span></div>
   </header>
   <div class="d-notes">
+    <section class="d-section d-release" aria-labelledby="v-2014">
+      <div class="d-release__head"><h2 id="v-2014">2.0.14</h2><span class="d-softer">Dec 10, 2026 · Review status and fixes</span></div>
+      <h3>Components</h3><ul class="d-list d-soft"><li>Every component page shows its review status: Stable, Not reviewed yet (it works, but its design review is still to come) or Beta. The components overview counts each.</li><li>Light: when you hover a chart, the other marks fade to a solid, softer colour, so gridlines never show through them.</li><li>Red and blue badge text is a step stronger, so it stays readable on hovered and pressed table rows.</li></ul><h3>Foundations</h3><ul class="d-list d-soft"><li>Dark: lines at rest are never fainter than core 300. Fainter lines are only for pressed and disabled.</li></ul><h3>Fixes</h3><ul class="d-list d-soft"><li>Badge, Avatar, AvatarGroup, Table, ProgressBar, NotificationCard and the other data components (14 in all) are back in the components list, the side nav and search.</li></ul>
+    </section>
     <section class="d-section d-release" aria-labelledby="v-2013">
       <div class="d-release__head"><h2 id="v-2013">2.0.13</h2><span class="d-softer">Dec 10, 2026 · Notifications and feedback</span></div>
       <h3>Foundations</h3><ul class="d-list d-soft"><li>Light: lines are one step darker, and cards are white at 40% so they sit softer on the page.</li><li>Dark: lines are one step stronger, so card edges, gridlines and dividers are easier to see.</li><li>The selected item in a segmented control has a clear fill, like the current item in the nav bar.</li><li>A new medium panel width, 440, between the small and the large panel.</li></ul><h3>Components</h3><ul class="d-list d-soft"><li>The notification tray is docked under the nav bar at the medium width. It shows updates only. The bell’s dot means “new since you last opened it”, and opening a group marks it as read.</li><li>An inline notification always shows its status icon, so warning and error never differ by colour alone.</li><li>Snackbar is now ToastNotification. EmptyState is RegionState, LoadingMore is InlineLoading, and the status pieces are Indicator and Status. The old names keep working until 3.0.</li><li>A progress bar can show a long task: a title, the value, a helper line, an unknown length or an error. Progress bars and rings share one track, and can announce 25, 50, 75 and 100%.</li><li>A progress ring can show its value in the middle.</li><li>A badge is a category, not a status, and stops at a set width with the full text in a tooltip. There is one neutral badge; black now draws it.</li><li>Counters hug their number and show 1.2K or 1.2M from 1,000, with the exact number in a tooltip.</li><li>A new AvatarGroup shows up to four people and “+N” for the rest.</li><li>Tables can select rows, with a bar for the actions on the selected rows.</li><li>Line and area charts can draw a smooth curve.</li><li>Pie and donut legends show names only; a slice too small for its own label shows its % in the legend.</li><li>Tooltips open above the item by default, and below when there is no room.</li><li>New and still in beta, not reviewed: BoxPlotChart and TreemapChart. They may change.</li></ul><h3>Words</h3><ul class="d-list d-soft"><li>Cooper’s button says “Ask Cooper”.</li><li>The first stage is called Home (it was Command).</li></ul>
@@ -75,13 +79,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
 
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/frame.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/frame.js?v=202612102255"></script>
 </body>
 </html>

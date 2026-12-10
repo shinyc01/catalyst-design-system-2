@@ -7,14 +7,14 @@
 <title>TimelineChart – Components – Catalyst Design System</title>
 <meta name="description" content="TimelineChart: A Gantt chart: phases and tasks on a time axis.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102255">
 </head>
 <body data-root="../" data-page="timeline-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#canvas-map">9 · Canvas and map</a></div>
     <h1>TimelineChart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.TimelineChart</code></span><span>Figma: timeline-chart-organism — &quot;use this&quot;. Gantt: phases on a time axis (e.g. investment phases</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 10, 2026 (kit 2.0.14)</span><span><code>IFS.TimelineChart</code></span><span>Figma: timeline-chart-organism — &quot;use this&quot;. Gantt: phases on a time axis (e.g. investment phases</span></div>
     <p class="d-lead">A Gantt chart: phases and tasks on a time axis.</p>
     <div id="review-slot" data-component="TimelineChart"></div>
   </header>
@@ -44,7 +44,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>A phase row expands and collapses with a caret <a href="icon-button.html">IconButton</a> S; the phase name is plain text, not a button (<a href="../kit/guide/rules.html#r-6-2">rule 6.2</a>).</li><li>Figma refresh: the phase header can take <code>sort</code> + <code>onSort</code>, <code>filter</code> ({ applied, onClick }) and <code>hint</code>, all off by default; a bar is focusable and shows the kit Tooltip with its name and &quot;start – end&quot; on hover and focus, the other bars darken; rows take the hover fill; each phase and task row says its dates in hidden text, &quot;Q1 2027 to Q2 2027&quot;, from the axis or <code>startLabel</code> / <code>endLabel</code>.</li><li>The DS timeline / Gantt (DV-A1): Catalyst needs it for investments, so it is in the DS (<a href="../kit/guide/rules.html#r-14-16">rule 14.16</a> no longer lists it). Editing in the chart (dragging or resizing bars) is not built yet: open: editable timeline, to design in group 9.</li><li>Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (<a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>, <code>state</code>, <code>onRetry</code>, <code>onClearFilters</code>), and the props <code>title</code>, <code>subtitle</code>, <code>description</code> (screen-reader only), <code>size</code> (default | large), <code>valueTicks</code> (2–8 value-axis intervals, default 4), <code>view</code> / <code>onViewChange</code>, <code>onCooper</code>, <code>onEditWithCooper</code>, <code>actions</code>, <code>menuItems</code>, <code>movable</code> / <code>onMove</code> / <code>onMoveEnd</code> / <code>onDragEnd</code>, <code>bare</code>, <code>height</code> (escape hatch), <code>legendPosition</code> (unset = the type's default, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>). Column, bar, grouped, stacked, line and area charts take <code>references = [{ value, label }]</code>: dashed <code>--color-border-strong</code> lines labelled at the end, in the legend and the table (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). Give the same entity the same <code>color</code> on every chart of a screen (<a href="../kit/guide/rules.html#r-10-12">rule 10.12</a>). Series take the categorical slots in order (keep it to 8: guidance, lines colour up to 12, stacks and slices fold into &quot;Other&quot;, <a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>). Types with no kit component: box plot, radar, treemap.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>A phase row expands and collapses with a caret <a href="icon-button.html">IconButton</a> S; the phase name is plain text, not a button (<a href="../kit/guide/rules.html#r-6-2">rule 6.2</a>).</li><li>Figma refresh: the phase header can take <code>sort</code> + <code>onSort</code>, <code>filter</code> ({ applied, onClick }) and <code>hint</code>, all off by default; a bar is focusable and shows the kit Tooltip with its name and &quot;start – end&quot; on hover and focus, the other bars dim; rows take the hover fill; each phase and task row says its dates in hidden text, &quot;Q1 2027 to Q2 2027&quot;, from the axis or <code>startLabel</code> / <code>endLabel</code>.</li><li>The DS timeline / Gantt (DV-A1): Catalyst needs it for investments, so it is in the DS (<a href="../kit/guide/rules.html#r-14-16">rule 14.16</a> no longer lists it). Editing in the chart (dragging or resizing bars) is not built yet: open: editable timeline, to design in group 9.</li><li>Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (<a href="../kit/guide/rules.html#r-10-10">rule 10.10</a>, <code>state</code>, <code>onRetry</code>, <code>onClearFilters</code>), and the props <code>title</code>, <code>subtitle</code>, <code>description</code> (screen-reader only), <code>size</code> (default | large), <code>valueTicks</code> (2–8 value-axis intervals, default 4), <code>view</code> / <code>onViewChange</code>, <code>onCooper</code>, <code>onEditWithCooper</code>, <code>actions</code>, <code>menuItems</code>, <code>movable</code> / <code>onMove</code> / <code>onMoveEnd</code> / <code>onDragEnd</code>, <code>bare</code>, <code>height</code> (escape hatch), <code>legendPosition</code> (unset = the type's default, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>). Column, bar, grouped, stacked, line and area charts take <code>references = [{ value, label }]</code>: dashed <code>--color-border-strong</code> lines labelled at the end, in the legend and the table (<a href="../kit/guide/rules.html#r-10-13">rule 10.13</a>). Give the same entity the same <code>color</code> on every chart of a screen (<a href="../kit/guide/rules.html#r-10-12">rule 10.12</a>). Series take the categorical slots in order (keep it to 8: guidance, lines colour up to 12, stacks and slices fold into &quot;Other&quot;, <a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>). Types with no kit component: box plot, radar, treemap.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -214,21 +214,21 @@ function CanvasDemo() {
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.14: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/curated.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
-<script src="../assets/component-page.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/curated.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
+<script src="../assets/component-page.js?v=202612102255"></script>
 </body>
 </html>

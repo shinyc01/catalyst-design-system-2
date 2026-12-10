@@ -7,13 +7,13 @@
 <title>Explore map and panels – Patterns – Catalyst Design System</title>
 <meta name="description" content="The Explore and Study map: the thin map header, floating panels in fixed slots, map tools, pins and the selected bar.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
 </head>
 <body data-root="../" data-page="explore" data-section="patterns">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 <header class="d-head"><div class="d-eyebrow"><a class="d-anchor" href="index.html">Patterns</a></div><h1>Explore map and panels</h1><p class="d-lead">The Explore and Study map: the thin map header, floating panels in fixed slots, map tools, pins and the selected bar.</p>
-    <div class="d-meta"><span class="d-status d-status--warning">In progress</span><a href="../kit/guide/rules.html#13-map-slots">Rules section 13</a></div></header>
+    <div class="d-meta"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><a href="../kit/guide/rules.html#13-map-slots">Rules section 13</a></div></header>
     <div class="d-inprogress"><span class="d-status d-status--warning">In progress</span><span>The full Explore screen and its panel set are being reviewed. The slot rules below are settled; the live screen comes next.</span></div>
     <section class="d-section" aria-labelledby="when"><h2 id="when">When it comes up</h2>
       <p class="d-soft">Explore is the map stage: people find assets and investments on a map, select an area and study it. The screen is the map itself, with no side nav: <code>EntityHeader variant="map"</code> under the global bar, map tools in the corners, floating panels in fixed slots and the Cooper button at the end-bottom corner.</p>
@@ -108,7 +108,7 @@ function SurfDemoFloatingBar() {
     &lt;Row label=&quot;default&quot;&gt;&lt;FloatingBar inline category=&quot;Folder&quot; item=&quot;Item&quot; badge={badge} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() =&gt; {}} /&gt;&lt;/Row&gt;
     &lt;Live&gt;
       &lt;Button type=&quot;primary&quot; onClick={() =&gt; { setN(675); setOpen(true); }}&gt;Select 675 assets&lt;/Button&gt;
-      &lt;Button disabled={!open} onClick={() =&gt; setN(v =&gt; v + 1)}&gt;Add one more&lt;/Button&gt;
+      &lt;Button disabled={!open} disabledReason={false} onClick={() =&gt; setN(v =&gt; v + 1)}&gt;Add one more&lt;/Button&gt;
       &lt;span className=&quot;t-body-m-regular&quot; style={{ color: 'var(--color-text-softer)' }}&gt;Announced once when it appears and when the item changes (SF-1). Tab reaches it once; ← / → and Home / End move across its buttons (SF-2).&lt;/span&gt;
       &lt;FloatingBar open={open} category=&quot;Selected&quot; item={`${n} assets`} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() =&gt; setOpen(false)} /&gt;
     &lt;/Live&gt;
@@ -151,14 +151,14 @@ function SurfDemoFloatingBar() {
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
 </body>
 </html>

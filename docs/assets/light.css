@@ -69,6 +69,8 @@
 --color-text-link:currentColor; /* restated */
 --color-text-success:var(--palette-success-800); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 4.05 -> 6.93 (Dec 3 draft: success-700) */
 --color-text-danger:var(--palette-danger-600); /* #c81b23 */
+--color-text-badge-danger:var(--palette-danger-700); /* 7-B1 B (owner Dec 10): one step darker than --color-text-danger, for the badge on hovered and pressed rows */
+--color-text-badge-info:var(--palette-info-800); /* 7-B1 B (owner Dec 10): one step darker than --color-text-info */
 --color-text-warning:var(--palette-warning-800); /* warning 700 is 4.0 on the modal (D4) */
 --color-text-on-solid:var(--palette-core-1000);
 --color-text-on-solid-soft:var(--palette-core-850);
@@ -140,7 +142,7 @@
 /* Fills. Neutral fills step down from white with black (Dark steps up with white); white ladder 100 -> 75 -> 60 becomes #0f0f0f -> black 80 -> black 60 */
 --color-background-neutral-soft:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-background-neutral:var(--palette-muted-purple-500-alpha-15); /* Figma Light: @neutral/muted-purple/500-alpha-15 (Dec 3 draft: black-alpha-10) */
---color-background-accent-black-strong:var(--palette-core-0); /* literal black (image canvas, nav pill). Kit fix needed: chart and pin dimming mix toward it */
+--color-background-accent-black-strong:var(--palette-core-0); /* literal black (image canvas, nav pill); chart and pin dimming mix toward --color-data-viz-dim-mix instead (F2 C) */
 --color-background-accent-white-strong:var(--palette-core-900); /* Figma Light: @core/900 (Dec 3 draft: core-1000) */
 --color-background-accent-purple-strong:var(--palette-purple-500);
 --color-background-accent-blue-strong:var(--palette-info-400);
@@ -376,7 +378,12 @@
 --color-data-viz-band:var(--palette-black-alpha-16);
 --color-data-viz-baseline:var(--palette-core-750); /* the base edge step */
 --color-data-viz-actual-zone:var(--palette-black-alpha-3);
---color-data-viz-dim-filter:brightness(1.6) saturate(0.5); /* PROPOSAL: lightens toward the white card (Dark darkens). Bars and pin dots dim with color-mix toward --color-background-accent-black-strong: a kit fix */
+/* D5 in Light (owner Dec 10, F2 C): a dimmed mark keeps 55% of its own colour and the rest is the card, solid: the look of opacity .55 on
+   the card, but nothing see-through, so gridlines never show through (replaces the brightness 1.6 / saturate .5 proposal) */
+--color-data-viz-dim-amount:55%; /* owner Dec 10, F2 C: the share of its own colour a dimmed mark keeps */
+--color-data-viz-dim-mix:var(--palette-core-900); /* the card colour, solid: a white 40 card on the lavender 100 page reads #f7f7fb; core 900 is the nearest step a filter can reach (a grey) */
+--color-data-viz-dim-filter:contrast(0.3878) brightness(1.4182); /* = color-mix(in srgb, mark 55%, core 900), as one filter for SVG marks, legend swatches, Sankey, timeline
+   bars and map pins: brightness b = a + 2(1-a)k, contrast a/b, with a = the 55% above and k = core 900 (246/255). Change the three together */
 /* Collaboration users (cursors and initials keep their colours; all pass 3:1 on the page, see MEASURE.md) */
 --color-collaboration-user-1:var(--palette-collaboration-light-user-1); /* Figma Light: @expressive/coral-orange/500 (collaboration light family) (Dec 3 draft: collaboration-user-1) */
 --color-collaboration-user-2:var(--palette-collaboration-light-user-2); /* Figma Light: @neutral/steel-blue/700 (collaboration light family) (Dec 3 draft: collaboration-user-2) */

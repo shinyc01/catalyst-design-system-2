@@ -401,7 +401,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <AddNodeButton state="hover" />
       <AddNodeButton state="pressed" />
       <AddNodeButton state="typing" />
-      <AddNodeButton disabled />
+      <AddNodeButton disabled disabledReason={false} />
     </Col></Row>
   </> });
 ```
@@ -891,6 +891,221 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ```jsx
   IFS_GALLERY.push({ name: 'EvidenceStrength', figma: 'evidence-strength-bar-molecule (67:6634)', render: () => <>
     {[60, 87, 96].map(v => <Row key={v} label={v < 70 ? 'reject' : v < 90 ? 'review' : 'approve'}><div style={{ width: 364 }}><EvidenceStrength value={v} /></div></Row>)}
+  </> });
+```
+
+### Badge
+```jsx
+  IFS_GALLERY.push({ name: 'Badge', figma: 'badge-atom (83:52162)', render: () => <>
+    {['white', 'red', 'green', 'orange'].map(c => ( /* owner Dec 10 (Badge-2): black is a deprecated alias of white, no row of its own */
+      <Row key={c} label={c}>{['l', 'm', 's'].map(z => <Badge key={z} color={c} size={z} iconLeft="system-star-favourite">{'{label}'}</Badge>)}</Row>
+    ))}
+    <Row label="info">{['l', 'm', 's'].map(z => <Badge key={z} color="info" size={z} iconLeft="system-access-point">{'{label}'}</Badge>)}</Row>
+    <Row label="ghost"><Badge color="ghost" iconLeft="system-star-favourite">{'{label}'}</Badge></Row>
+    <Row label="loading">{['l', 'm', 's'].map(z => <Badge key={z} color="loading" size={z} />)}</Row>
+    <Row label="long label (max 12.5rem, ellipsis + title while cut; 6-C)"><Badge size="m">Distribution substation transformer replacement programme</Badge></Row>
+    <Row label="extras (status: an Indicator next to the badge, 6-H)">
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-100)' }}><Badge>Capital</Badge><Indicator type="info">In review</Indicator></span>
+      <Badge avatar={{ initials: 'TN', type: 'blue' }}>Avatar</Badge>
+      <Badge iconRight="system-heart">Icon right</Badge>
+    </Row>
+  </> });
+```
+
+### Indicator
+```jsx
+  IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251) + status-indicator-atom (789:39211); the dot alone was StatusIndicator (G6-6, owner Dec 10)', render: () => <>
+    {['s', 'xs'].map(z => (
+      <Row key={z} label={z} style={{ gap: 'var(--space-600)' }}>
+        {['warning', 'success', 'danger', 'info', 'accent', 'neutral', 'cooper', 'archive', 'loading'].map(t => <Indicator key={t} size={z} type={t}>text</Indicator>)}
+      </Row>
+    ))}
+    {[false, true].map(st => (
+      <Row key={String(st)} label={st ? 'no text, stroke' : 'no text (label for screen readers)'}>
+        {['neutral', 'danger', 'success', 'warning', 'cooper', 'info'].map(t => <Indicator key={t} type={t} stroke={st} label={t} />)}
+      </Row>
+    ))}
+    <Row label="button right"><Indicator type="info" buttonRight="system-close" buttonLabel="Remove">text</Indicator></Row>
+  </> });
+```
+
+### Status
+```jsx
+  IFS_GALLERY.push({ name: 'Status', figma: 'status-risk-molecule (69:1729), status-readiness-molecule (1440:5273), Patterns status (12:210060); was RiskStatus / ReadinessStatus / ApprovalStatus (G6-7, owner Dec 10)', render: () => <>
+    {['success', 'warning', 'danger'].map(t => (
+      <Row key={t} label={`risk ${t}`} style={{ gap: 'var(--space-800)' }}>
+        <Status kind="risk" type={t} onClick={() => {}} />
+        <Status kind="risk" type={t} state="hover" onClick={() => {}} />
+        <Status kind="risk" type={t} disabled onClick={() => {}} />
+        <Status kind="risk" type={t} state="focus" onClick={() => {}} />
+        {t === 'success' && <Status kind="risk" loading />}
+      </Row>
+    ))}
+    {['success', 'warning', 'danger', 'in-progress', 'active', 'loading'].map(t => (
+      <Row key={t} label={`readiness ${t}`} style={{ gap: 'var(--space-500)' }}>
+        <div style={{ width: 164 }}><Status kind="readiness" type={t} end="Text">Text</Status></div>
+        {t !== 'success' && <div style={{ width: 164 }}><Status kind="readiness" type={t} indicators={[{ type: 'danger', label: 'text' }, { type: 'warning', label: 'text' }]}>Text</Status></div>}
+      </Row>
+    ))}
+    <Row label="approval (mark)">{['success', 'rejected', 'awaiting', 'empty'].map(t => <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-150)' }}><Status kind="approval" type={t} /><span className="t-body-m-regular">{t}</span></span>)}</Row>
+    <Row label="approval (row)"><div style={{ width: 240 }}><Status kind="approval" type="awaiting" layout="row" end="Mia Chen" /></div></Row>
+  </> });
+```
+
+### Avatar
+```jsx
+  IFS_GALLERY.push({ name: 'Avatar', figma: 'avatar-atom (260:17144), avatar-organism (260:19923)', render: () => <>
+    {[undefined, 'hover', 'pressed', 'focus'].map(s => (
+      <Row key={s || 'default'} label={s || 'default'} style={{ gap: 'var(--space-600)' }}>
+        {types.map(t => <Avatar key={t} type={t} initials="UN" state={s} onClick={() => {}} label={t} />)}
+      </Row>
+    ))}
+    <Row label="loading"><Avatar type="loading" /></Row>
+    <Row label="sizes + status">{['xs', 's', 'm', 'l', 'xl'].map(z => <Avatar key={z} size={z} initials="UN" status="check" />)}</Row>
+    <Row label="status types">{['check', 'online', 'offline', 'warning', 'error'].map(st => <Avatar key={st} size="l" type="auto" name={`Tom ${st}`} status={st} />)}</Row>
+    {/* AvatarGroup (owner Dec 10, DD-U1 + DD-A2): part of Avatar; at most 4, then "+N" ("and N more") opening the hidden people */}
+    <Row label="AvatarGroup (max 4, +N opens the rest)"><AvatarGroup label="Collaborators" people={groupPeople} /></Row>
+    <Row label="AvatarGroup sizes">{['xs', 's', 'm', 'l'].map(z => <AvatarGroup key={z} size={z} people={groupPeople.slice(0, 6)} />)}</Row>
+    <Row label="AvatarGroup clickable, 3 people"><AvatarGroup people={groupPeople.slice(0, 3)} onPersonClick={() => {}} /></Row>
+  </> });
+```
+
+### AvatarGroup
+(from the Avatar example)
+```jsx
+  IFS_GALLERY.push({ name: 'Avatar', figma: 'avatar-atom (260:17144), avatar-organism (260:19923)', render: () => <>
+    {[undefined, 'hover', 'pressed', 'focus'].map(s => (
+      <Row key={s || 'default'} label={s || 'default'} style={{ gap: 'var(--space-600)' }}>
+        {types.map(t => <Avatar key={t} type={t} initials="UN" state={s} onClick={() => {}} label={t} />)}
+      </Row>
+    ))}
+    <Row label="loading"><Avatar type="loading" /></Row>
+    <Row label="sizes + status">{['xs', 's', 'm', 'l', 'xl'].map(z => <Avatar key={z} size={z} initials="UN" status="check" />)}</Row>
+    <Row label="status types">{['check', 'online', 'offline', 'warning', 'error'].map(st => <Avatar key={st} size="l" type="auto" name={`Tom ${st}`} status={st} />)}</Row>
+    {/* AvatarGroup (owner Dec 10, DD-U1 + DD-A2): part of Avatar; at most 4, then "+N" ("and N more") opening the hidden people */}
+    <Row label="AvatarGroup (max 4, +N opens the rest)"><AvatarGroup label="Collaborators" people={groupPeople} /></Row>
+    <Row label="AvatarGroup sizes">{['xs', 's', 'm', 'l'].map(z => <AvatarGroup key={z} size={z} people={groupPeople.slice(0, 6)} />)}</Row>
+    <Row label="AvatarGroup clickable, 3 people"><AvatarGroup people={groupPeople.slice(0, 3)} onPersonClick={() => {}} /></Row>
+  </> });
+```
+
+### StatCard
+```jsx
+  IFS_GALLERY.push({ name: 'StatCard', figma: 'stat-card-organism (3643:35055)', render: () => <>
+    <Row label="m / s">
+      <StatCard style={{ width: 286 }} title="Title" value="Value" description="Description" trend="3%" />
+      <StatCard style={{ width: 286 }} size="s" title="Title" value="Value" description="Description" trend="3%" />
+    </Row>
+    <Row label="loading">
+      <StatCard style={{ width: 286 }} loading trend="3%" />
+      <StatCard style={{ width: 286 }} size="s" loading trend="3%" />
+    </Row>
+    <Row label="description inline">
+      <StatCard style={{ width: 286 }} descriptionPosition="inline" title="Title" value="Value" description="Description" trend="3%" />
+      <StatCard style={{ width: 286 }} descriptionPosition="inline" size="s" title="Title" value="Value" description="Description" trend="3%" />
+    </Row>
+    <Row label='compare (from → to; the arrow is read "to", CD-5)'>
+      <StatCard style={{ width: 286 }} title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B', fromLabel: 'Current', toLabel: 'Proposed' }} />
+      <StatCard style={{ width: 286 }} size="s" title="Portfolio value" trend="4.8%" compare={{ from: '$2.14B', to: '$2.24B' }} />
+      <StatCard style={{ width: 286 }} title="Risk score" compare={{ to: '6.4', toLabel: 'Current' }} description="No baseline selected" />
+    </Row>
+    <Row label='badge / down (the trend is read "Down 12%", CD-5)'>
+      <StatCard style={{ width: 286 }} title="Budget" value="$4.2M" description="of $5M" trend="12%" trendDirection="down" badge={{ children: 'Over' }} />
+    </Row>
+  </> });
+```
+
+### ContentCard
+```jsx
+  IFS_GALLERY.push({ name: 'ContentCard', figma: 'content-card-organism (3643:32067)', render: () => <>
+    {[undefined, 'hover', 'drag', 'selected', 'focus', 'cooper'].map(s => (
+      <Row key={s || 'default'} label={s || 'default'} style={{ gap: 'var(--space-600)', alignItems: 'flex-start' }}>
+        <ContentCard style={{ width: 332 }} state={s} {...cardProps('m')} />
+        <ContentCard style={{ width: 332 }} state={s} {...cardProps('s')} />
+      </Row>
+    ))}
+    <Row label="loading" style={{ gap: 'var(--space-600)', alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 332 }} loading {...cardProps('m')} />
+      <ContentCard style={{ width: 332 }} loading {...cardProps('s')} />
+    </Row>
+    <Row label="avatar + icon" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 332 }} avatar={{ name: 'Sam Okoro', type: 'blue' }} iconRight="arrow-right" title="Sam Okoro" description="Neighbouring asset manager" />
+    </Row>
+    <Row label="icon left / slots only" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 332 }} iconLeft="arrow-caret-right-filled" title="{card-title}" description="{description}" />
+      <ContentCard style={{ width: 332 }} size="s" iconLeft="arrow-caret-right-filled" title="{card-title}" description="{description}" />
+      <ContentCard style={{ width: 332 }} top={<span className="t-body-m-regular" style={{ color: 'var(--color-text-soft)' }}>Top slot only</span>}
+        bottom={<IFS.ProgressBar value={60} label="Progress" />} />
+    </Row>
+    <Row label="clickable with buttons (5-C): the title is one real link stretched over the card; the buttons are their own tab stops" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 332 }} href="#investment" title="Northgate substation upgrade" description="Open the investment"
+        tertiaryAction={{ children: 'Compare' }} primaryAction={{ children: 'Approve' }} />
+      <ContentCard style={{ width: 332 }} onClick={() => {}} title="Grid reliability review" description="Opens the review"
+        iconButton={{ icon: 'system-dots-horizont', label: 'More actions' }} />
+    </Row>
+    <Row label="long title: one line with … and the full title in the Tooltip (CD-3, rule 2.12; hover or Tab to it)" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 240 }} title="Northgate substation transformer replacement and feeder upgrade" description="Not clickable: the cut title takes focus" />
+      <ContentCard style={{ width: 240 }} onClick={() => {}} title="Grid reliability review for the northern service territory" description="Clickable"
+        primaryAction={{ children: 'Open' }} />
+    </Row>
+    <Row label="control named by the title (CD-1)" style={{ alignItems: 'flex-start' }}>
+      <ContentCard style={{ width: 240 }} size="s" title="Include in scenario" description="Checkbox" control={<IFS.Checkbox />} />
+      <ContentCard style={{ width: 240 }} size="s" title="Show on map" description="Switch" control={<IFS.Switch size="s" />} />
+    </Row>
+    <CardMoveDemo />
+    <CardDemo />
+  </> });
+```
+
+### Table
+```jsx
+  IFS_GALLERY.push({ name: 'Table', figma: 'table-card-organism (4835:4031), table-header (1440:5904), table-cell (1440:5941), group-row (4833:19072), content-row (4835:3501)', render: () => <>
+    <TableDemo />
+    <div style={{ height: 24 }} />
+    <TableDemo grouped />
+    <div style={{ height: 24 }} />
+    <Table columns={[
+      { key: 'a', title: 'Check', type: 'check' }, { key: 'b', title: 'User description', type: 'user-description', width: '1.5fr' },
+      { key: 'c', title: 'Counter', render: r => <IFS.Icon name="system-dots-horizont" size={16} /> }]}
+      rows={[{ id: 1, a: 'Text', b: { name: 'Sam Okoro', description: 'Neighbouring asset manager', type: 'blue' } }]} />
+    <div style={{ height: 24 }} />
+    <Table columns={columns.slice(0, 3)} rows={rows.slice(0, 3)} rowHeight={60}
+      rowProps={r => (r.id === 2 ? { className: 'g-dim', style: { opacity: 0.4 }, 'data-row-id': r.id } : { 'data-row-id': r.id })} />
+  </> });
+```
+
+### NotificationCard
+```jsx
+  IFS_GALLERY.push({ name: 'NotificationCard', figma: 'notification-card (9943:5373); Notifications handover 2:118507', render: () => <>
+    {['all', 'specific', 'grouped'].map(t => (
+      <Row key={t} label={t} style={{ gap: 'var(--space-700)', alignItems: 'flex-start' }}>
+        {[false, true].map(r => <NotificationCard key={String(r)} style={{ width: 380 }} type={t} read={r} title="{title}" details="{details}" meta="{item} · {area}" time="{time}" count={t === 'grouped' ? 3 : undefined} onClick={() => {}} />)}
+      </Row>
+    ))}
+    <Row label="tag (category) · unavailable" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
+      <NotificationCard style={{ width: 380 }} tag="My work" avatar={{ type: 'cooper' }} title="Cooper finished your draft" details="Business case is ready for your review"
+        meta="INV-2025-2210 · Grid Resilience 2027" time="10:52" onClick={() => {}} />
+      <NotificationCard style={{ width: 380 }} unavailable read avatar={{ initials: 'LN' }} title="L. Nguyen deleted INV-2025-0733" details="Removed from the plan"
+        meta="INV-2025-0733 · Pump Station Upgrade" time="Tue" />
+    </Row>
+    <Row label="group, plain stack: collapsed · expanded" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
+      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><NotificationCard {...NOTIF_STACK} defaultExpanded={e} /></div>)}
+    </Row>
+    <Row label="group, Cooper summary: collapsed · expanded" style={{ alignItems: 'flex-start', gap: 'var(--space-700)' }}>
+      {[false, true].map(e => <div key={String(e)} style={{ width: 380 }}><NotificationCard {...NOTIF_SUMMARY} defaultExpanded={e} /></div>)}
+    </Row>
+  </> });
+```
+
+### ProgressBar
+```jsx
+  IFS_GALLERY.push({ name: 'ProgressBar', figma: 'progress-bar-molecule (1674:1902)', render: () => <>
+    {[100, 80, 60, 50, 40, 20, 10, 0].map(v => <Row key={v} label={`${v}%`}><div style={{ width: 251 }}><ProgressBar value={v} /></div></Row>)}
+    <Row label="showValue (was ProgressLoading)">{[0, 60, 100].map(v => <ProgressBar key={v} value={v} label="Loading" showValue />)}</Row>
+    <Row label="long task: title + valueText + helper (6-B)"><div style={{ width: 360 }}><ProgressBar value={42} title="Importing investments" valueText="520 of 1,240" helper="About 2 minutes left. You can leave this page." /></div></Row>
+    <Row label="title + showValue"><div style={{ width: 360 }}><ProgressBar value={68} title="Running optimization" showValue /></div></Row>
+    <Row label="indeterminate"><div style={{ width: 360 }}><ProgressBar indeterminate title="Preparing the export" helper="This can take a few minutes." /></div></Row>
+    <Row label='status="error"'><div style={{ width: 360 }}><ProgressBar value={42} status="error" title="Importing investments" valueText="520 of 1,240" helper="The import stopped: the file has a row with no ID. Fix row 521 and try again." /></div></Row>
   </> });
 ```
 
@@ -1722,14 +1937,14 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'SplitButton', figma: 'header-pattern main action [patterns] (138:291660)', render: () => (<>
     <Row label="states">
       <SplitButton onClick={() => IFS.toast({ title: 'Approve clicked' })} items={[{ label: 'Request revisions', description: 'Send it back to the author to revise.', onClick: () => IFS.toast({ title: 'Revisions requested', description: 'Sent back to Drew Ellis.' }) }]}>Approve</SplitButton>
-      <SplitButton disabled iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
-      <SplitButton disabled iconLeft="system-check">Revisions requested</SplitButton>
+      <SplitButton disabled disabledReason={false} iconLeft="system-check" items={[{ label: 'Request revisions' }]}>Approved</SplitButton>
+      <SplitButton disabled disabledReason={false} iconLeft="system-check">Revisions requested</SplitButton>
       <SplitButton type="secondary" onClick={() => {}}>Publish</SplitButton>
     </Row>
     {/* 1-S1 (owner Dec 7): Secondary = one outline and a full divider; open = the Stronger fill and the caret turned up (click the caret) */}
     <Row label="secondary with a menu · disabled">
       <SplitButton type="secondary" onClick={() => {}} items={[{ label: 'Publish and notify' }, { label: 'Schedule' }]}>Publish</SplitButton>
-      <SplitButton type="secondary" disabled items={[{ label: 'Schedule' }]}>Publish</SplitButton>
+      <SplitButton type="secondary" disabled disabledReason={false} items={[{ label: 'Schedule' }]}>Publish</SplitButton>
     </Row>
   </>) });
 ```
@@ -3188,7 +3403,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Row label="size s (400, default): a confirmation or one decision" top>
         <Modal inline size="s" title="Delete this comment?" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Delete' }}>
           <span className="t-body-m-regular">The comment and its replies are removed for everyone.</span></Modal>
-        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true, disabledReason: false }}><div style={{ height: 60 }} /></Modal>
       </Row>
       <Row label="size m (600): a form with several fields" top>
         <Modal inline size="m" title="Invite collaborator" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Invite' }}>
@@ -3228,7 +3443,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Row label="size s (400, default): a confirmation or one decision" top>
         <Modal inline size="s" title="Delete this comment?" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Delete' }}>
           <span className="t-body-m-regular">The comment and its replies are removed for everyone.</span></Modal>
-        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true }}><div style={{ height: 60 }} /></Modal>
+        <Modal inline size="s" title="Primary disabled" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Save', disabled: true, disabledReason: false }}><div style={{ height: 60 }} /></Modal>
       </Row>
       <Row label="size m (600): a form with several fields" top>
         <Modal inline size="m" title="Invite collaborator" secondaryAction={{ label: 'Cancel' }} primaryAction={{ label: 'Invite' }}>
@@ -3348,7 +3563,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <Row label="default"><FloatingBar inline category="Folder" item="Item" badge={badge} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => {}} /></Row>
       <Live>
         <Button type="primary" onClick={() => { setN(675); setOpen(true); }}>Select 675 assets</Button>
-        <Button disabled={!open} onClick={() => setN(v => v + 1)}>Add one more</Button>
+        <Button disabled={!open} disabledReason={false} onClick={() => setN(v => v + 1)}>Add one more</Button>
         <span className="t-body-m-regular" style={{ color: 'var(--color-text-softer)' }}>Announced once when it appears and when the item changes (SF-1). Tab reaches it once; ← / → and Home / End move across its buttons (SF-2).</span>
         <FloatingBar open={open} category="Selected" item={`${n} assets`} secondaryAction={{ label: 'View details' }} primaryAction={{ label: 'Study area' }} onClose={() => setOpen(false)} />
       </Live>

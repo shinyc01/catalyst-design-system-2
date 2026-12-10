@@ -7,14 +7,14 @@
 <title>DonutChart – Components – Catalyst Design System</title>
 <meta name="description" content="DonutChart: Parts of one whole as a ring, with the total in the middle.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102255">
 </head>
 <body data-root="../" data-page="donut-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">8 · Data visualisation</a></div>
     <h1>DonutChart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.DonutChart</code></span><span>Figma: chart-donut — share of a whole; one legend beside it; the hole carries the total.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 10, 2026 (kit 2.0.14)</span><span><code>IFS.DonutChart</code></span><span>Figma: chart-donut — share of a whole; one legend beside it; the hole carries the total.</span></div>
     <p class="d-lead">Parts of one whole as a ring, with the total in the middle.</p>
     <div id="review-slot" data-component="DonutChart"></div>
   </header>
@@ -44,7 +44,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart, names only, plus the % of a slice too small for its ring label, or the amount when the value is an amount (DV-U4b, <code>legendValue</code>, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>); up to 7 slices + &quot;Other&quot;; colours follow the displayed order (slot 1 = largest). One layout for every donut, whatever its slice count: the list, never names and values on the ring (DV-U4, Figma's 2–3 slice layout is not used). Hover: the hovered slice stays in place and the others darken, no pop-out (DV-U5, <a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>).</li><li>Building block of <a href="donut-chart.html">DonutChart</a> (share of a whole); legend and labels: <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>.</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart, names only, plus the % of a slice too small for its ring label, or the amount when the value is an amount (DV-U4b, <code>legendValue</code>, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>); up to 7 slices + &quot;Other&quot;; colours follow the displayed order (slot 1 = largest). One layout for every donut, whatever its slice count: the list, never names and values on the ring (DV-U4, Figma's 2–3 slice layout is not used). Hover: the hovered slice stays in place and the others dim, no pop-out (DV-U5, <a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>).</li><li>Building block of <a href="donut-chart.html">DonutChart</a> (share of a whole); legend and labels: <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -129,7 +129,7 @@ const pts = [[20, 12], [23, 13.5], [26, 12.2], [43, 16], [53, 16.5], [75, 12.3],
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.DonutChart</code></summary><div class="d-kitnotes"><p>Figma: chart-donut (9866:12774) — share of a whole; one legend beside it; the hole carries the total.</p><p>One layout for every donut, whatever the slice count: the list beside it, never names and values on the ring (DV-U4, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>).</p><p>Hover: the others darken, the hovered slice stays in place (no pop-out, DV-U5, <a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>).</p><p>Props: as PieChart + centerValue (big number) + centerLabel (caption under it).</p><pre class="d-code"><code>function DonutChart(props) { return &lt;RoundChart {...props} donut /&gt;; }</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.DonutChart</code></summary><div class="d-kitnotes"><p>Figma: chart-donut (9866:12774) — share of a whole; one legend beside it; the hole carries the total.</p><p>One layout for every donut, whatever the slice count: the list beside it, never names and values on the ring (DV-U4, <a href="../kit/guide/rules.html#r-10-5">rule 10.5</a>).</p><p>Hover: the others dim, the hovered slice stays in place (no pop-out, DV-U5, <a href="../kit/guide/rules.html#r-10-6">rule 10.6</a>).</p><p>Props: as PieChart + centerValue (big number) + centerLabel (caption under it).</p><pre class="d-code"><code>function DonutChart(props) { return &lt;RoundChart {...props} donut /&gt;; }</code></pre></div></details>
   </section>
 
 
@@ -148,21 +148,21 @@ const pts = [[20, 12], [23, 13.5], [26, 12.2], [43, 16], [53, 16.5], [75, 12.3],
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.14: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/curated.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
-<script src="../assets/component-page.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/curated.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
+<script src="../assets/component-page.js?v=202612102255"></script>
 </body>
 </html>

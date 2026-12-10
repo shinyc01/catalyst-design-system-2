@@ -7,14 +7,14 @@
 <title>Avatar – Components – Catalyst Design System</title>
 <meta name="description" content="Avatar: A person, shown as initials or a photo, or Cooper; optionally with a status.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102255">
 </head>
 <body data-root="../" data-page="avatar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,14 +27,14 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#data-display">7 · Data display</a></div>
     <h1>Avatar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.Avatar</code></span><span>Figma: avatar-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 10, 2026 (kit 2.0.14)</span><span><code>IFS.Avatar</code></span><span>Figma: avatar-atom</span></div>
     <p class="d-lead">A person, shown as initials or a photo, or Cooper; optionally with a status.</p>
     <div id="review-slot" data-component="Avatar"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="data.jsx" data-index="2" data-name="Avatar"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    <div data-cp-gallery-play data-gallery="data.jsx" data-index="1" data-name="Avatar"><p class="d-softer">The live demo loads with JavaScript.</p></div>
     <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-display-avatar--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
   </section>
 
@@ -44,14 +44,14 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A person or Cooper anywhere in the UI (header user menu, cards, comments).</li><li>The avatar face (initials colour, image, Cooper); building block.</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A person or Cooper anywhere in the UI (header user menu, cards, comments).</li><li>The avatar face (initials colour, image, Cooper); building block.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><a href="avatar-group.html">AvatarGroup</a> (DD-U1 + DD-A2, part of Avatar, Figma's Usage text): several people in a fixed width. At most <code>max</code> avatars (default 4), overlapping slightly, each with a ring of the surface colour (<code>--avatar-group-ring</code>, default <code>--color-surface-primary</code>), then a &quot;+N&quot; chip the size of the avatars (Label medium, <code>--color-background-neutral-soft</code>) named &quot;and N more&quot;. &quot;+N&quot; is a button that opens the compact <a href="popover.html">Popover</a> listing the hidden people (avatar + name). Props: <code>people</code> (Avatar props: <code>name</code>, <code>initials</code>, <code>type</code>, <code>src</code>), <code>size</code> (as Avatar), <code>max</code>, <code>onPersonClick(person, index)</code> (optional: the avatars and listed people become buttons), <code>label</code> (the group's name, default &quot;People&quot;, also the popover title). The group is <code>role=&quot;group&quot;</code>; each visible avatar keeps its name for screen readers.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
     <p class="d-soft">The kinds of Avatar the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
     <div class="d-example" data-rows-of="variants">
       
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="data.jsx" data-index="2" data-name="Avatar" role="region" aria-label="Avatar variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="data.jsx" data-index="1" data-name="Avatar" role="region" aria-label="Avatar variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
     <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
@@ -60,7 +60,7 @@
     <p class="d-soft"><code>size="xxs"</code> XXS · <code>size="xs"</code> XS · <code>size="s"</code> S · <code>size="m"</code> M (default) · <code>size="l"</code> L · <code>size="xl"</code> XL.</p>
     <div class="d-example" data-rows-of="sizes">
       
-      <div class="d-stage" data-sample data-rows="sizes" data-gallery="data.jsx" data-index="2" data-name="Avatar" role="region" aria-label="Avatar sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="data.jsx" data-index="1" data-name="Avatar" role="region" aria-label="Avatar sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
     <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for Avatar yet; the sizes are listed above.</p>
   </section>
@@ -69,7 +69,7 @@
     <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
     <div class="d-example" data-rows-of="states">
       
-      <div class="d-stage" data-sample data-rows="states" data-gallery="data.jsx" data-index="2" data-name="Avatar" role="region" aria-label="Avatar states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-stage" data-sample data-rows="states" data-gallery="data.jsx" data-index="1" data-name="Avatar" role="region" aria-label="Avatar states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
     <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Avatar yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
   </section>
@@ -97,7 +97,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="avatar-group.html">AvatarGroup</a></li><li><a href="popover.html">Popover</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
   </section>
   </div>
 
@@ -114,13 +114,17 @@
   &lt;Row label=&quot;loading&quot;&gt;&lt;Avatar type=&quot;loading&quot; /&gt;&lt;/Row&gt;
   &lt;Row label=&quot;sizes + status&quot;&gt;{['xs', 's', 'm', 'l', 'xl'].map(z =&gt; &lt;Avatar key={z} size={z} initials=&quot;UN&quot; status=&quot;check&quot; /&gt;)}&lt;/Row&gt;
   &lt;Row label=&quot;status types&quot;&gt;{['check', 'online', 'offline', 'warning', 'error'].map(st =&gt; &lt;Avatar key={st} size=&quot;l&quot; type=&quot;auto&quot; name={`Tom ${st}`} status={st} /&gt;)}&lt;/Row&gt;
+  {/* AvatarGroup (owner Dec 10, DD-U1 + DD-A2): part of Avatar; at most 4, then &quot;+N&quot; (&quot;and N more&quot;) opening the hidden people */}
+  &lt;Row label=&quot;AvatarGroup (max 4, +N opens the rest)&quot;&gt;&lt;AvatarGroup label=&quot;Collaborators&quot; people={groupPeople} /&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;AvatarGroup sizes&quot;&gt;{['xs', 's', 'm', 'l'].map(z =&gt; &lt;AvatarGroup key={z} size={z} people={groupPeople.slice(0, 6)} /&gt;)}&lt;/Row&gt;
+  &lt;Row label=&quot;AvatarGroup clickable, 3 people&quot;&gt;&lt;AvatarGroup people={groupPeople.slice(0, 3)} onPersonClick={() =&gt; {}} /&gt;&lt;/Row&gt;
 &lt;/&gt; });</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>initials</code></td><td><span class="d-softer">—</span></td><td>(Figma Label, e.g. &quot;UN&quot;) or name (initials derived), size xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56)</td></tr><tr><td><code>name</code></td><td><span class="d-softer">—</span></td><td>(initials derived), size xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56)</td></tr><tr><td><code>type</code></td><td><code>black</code></td><td>black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading or &quot;auto&quot; (picks a collaboration colour from the name)</td></tr><tr><td><code>src</code></td><td><span class="d-softer">—</span></td><td>(Type=Image)</td></tr><tr><td><code>size</code></td><td><code>m</code></td><td>xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56)</td></tr><tr><td><code>status</code></td><td><span class="d-softer">—</span></td><td>risk-atom type check|online|offline|warning|error (Figma show-status, absent = hidden), onClick makes it a button with Figma Hover/Pressed/Focus states.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>onClick</code></td><td><span class="d-softer">—</span></td><td>makes it a button with Figma Hover/Pressed/Focus states.</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Avatar</code></summary><div class="d-kitnotes"><p>Figma: avatar-atom (260:17144) + avatar-organism (260:19923)</p><p>Props: initials (Figma Label, e.g. &quot;UN&quot;) or name (initials derived), size xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56),</p><p>type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading</p><p>or &quot;auto&quot; (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status, absent = hidden),</p><p>onClick makes it a button with Figma Hover/Pressed/Focus states.</p><pre class="d-code"><code>function Avatar({ initials, name, type = 'black', src, size = 'm', status, state, onClick, label, className, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Avatar</code></summary><div class="d-kitnotes"><p>Figma: avatar-atom (260:17144) + avatar-organism (260:19923)</p><p>Props: initials (Figma Label, e.g. &quot;UN&quot;) or name (initials derived), size xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56),</p><p>type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading</p><p>or &quot;auto&quot; (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status, absent = hidden),</p><p>onClick makes it a button with Figma Hover/Pressed/Focus states. Several people in a row: IFS.AvatarGroup (below, DD-U1 + DD-A2).</p><pre class="d-code"><code>function Avatar({ initials, name, type = 'black', src, size = 'm', status, state, onClick, label, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -133,27 +137,27 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>onClick makes it a button with Figma Hover/Pressed/Focus states.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>onClick makes it a button with Figma Hover/Pressed/Focus states. Several people in a row: IFS.AvatarGroup (below, DD-U1 + DD-A2).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.14: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/curated.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
-<script src="../assets/component-page.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/curated.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
+<script src="../assets/component-page.js?v=202612102255"></script>
 </body>
 </html>

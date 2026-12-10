@@ -5,16 +5,16 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StatusIndicator – Components – Catalyst Design System</title>
-<meta name="description" content="StatusIndicator: Colour-only dot for category/identity (legend, series marker, online dot); rule 1.1.">
+<meta name="description" content="StatusIndicator: StatusIndicator: the old name of Indicator with no text (G6-6), deprecated until 3.0 (warns once).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102255">
 </head>
 <body data-root="../" data-page="status-indicator" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,17 +25,17 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">6 · Feedback and status</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">6 · Feedback and status</a></div>
     <h1>StatusIndicator</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.StatusIndicator</code></span><span>Figma: status-indicator-atom</span></div>
-    <p class="d-lead">Colour-only dot for category/identity (legend, series marker, online dot); <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span>Updated Dec 10, 2026 (kit 2.0.14)</span><span><code>IFS.StatusIndicator</code></span></div>
+    <p class="d-lead">StatusIndicator: the old name of Indicator with no text (G6-6), deprecated until 3.0 (warns once).</p>
     <div id="review-slot" data-component="StatusIndicator"></div>
   </header>
 
   <section class="d-section" aria-labelledby="try-it">
     <h2 id="try-it">Try it</h2>
-    <div data-cp-gallery-play data-gallery="data.jsx" data-index="1" data-name="StatusIndicator"><p class="d-softer">The live demo loads with JavaScript.</p></div>
-    <div class="cp-play__links"><a class="cp-small-link" href="https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/?path=/docs/data-display-statusindicator--docs--docs" target="_blank" rel="noopener">Every variant and state in Storybook <span class="d-softer">(opens in a new tab)</span></a></div>
+    <p class="d-softer">Shown inside the Indicator example.</p><div data-cp-gallery-play data-gallery="data.jsx" data-index="3" data-name="StatusIndicator"><p class="d-softer">The live demo loads with JavaScript.</p></div>
+    
   </section>
 
   <div class="d-tabset">
@@ -44,27 +44,32 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Colour-only dot for category/identity (legend, series marker, online dot); <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>. <code>neutral</code> is the readable grey (<code>--color-icon-softer</code>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Status that matters (risk, health): use <a href="risk-status.html">RiskStatus</a>.</li></ul></div></div>
+<p class="d-soft">Guidance for this part is coming. Until then, follow the kit notes in the Code tab and the rules under Related.</p>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
     <p class="d-soft">The kinds of StatusIndicator the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
     <div class="d-example" data-rows-of="variants">
-      
-      <div class="d-stage" data-sample data-rows="variants" data-gallery="data.jsx" data-index="1" data-name="StatusIndicator" role="region" aria-label="StatusIndicator variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-example__head"><h3>Indicator</h3><span class="d-softer">Shown inside the Indicator example</span></div>
+      <div class="d-stage" data-sample data-rows="variants" data-gallery="data.jsx" data-index="3" data-name="Indicator" role="region" aria-label="Indicator variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
     <p class="d-soft cp-na" data-rows-none="variants" hidden>One look: every row of the kit example is a size or a state, shown below.</p>
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <p class="d-soft cp-na">One size: StatusIndicator has no <code>size</code> prop.</p>
+
+    <div class="d-example" data-rows-of="sizes">
+      <div class="d-example__head"><h3>Indicator</h3><span class="d-softer">Shown inside the Indicator example</span></div>
+      <div class="d-stage" data-sample data-rows="sizes" data-gallery="data.jsx" data-index="3" data-name="Indicator" role="region" aria-label="Indicator sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+    </div>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>One size: StatusIndicator has no <code>size</code> prop.</p>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
     <p class="d-soft">The kit draws every state; don’t restyle them. They follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
     <div class="d-example" data-rows-of="states">
-      
-      <div class="d-stage" data-sample data-rows="states" data-gallery="data.jsx" data-index="1" data-name="StatusIndicator" role="region" aria-label="StatusIndicator states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
+      <div class="d-example__head"><h3>Indicator</h3><span class="d-softer">Shown inside the Indicator example</span></div>
+      <div class="d-stage" data-sample data-rows="states" data-gallery="data.jsx" data-index="3" data-name="Indicator" role="region" aria-label="Indicator states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
     <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for StatusIndicator yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
   </section>
@@ -88,12 +93,11 @@
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">StatusIndicator has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Status that matters (risk, health).</td><td data-label="Use"><a href="risk-status.html">RiskStatus</a></td></tr></tbody></table></div>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for StatusIndicator yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="risk-status.html">RiskStatus</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li></ul></div></div>
+<div class="cp-related"><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
   </section>
   </div>
 
@@ -101,19 +105,25 @@
   <section class="d-section" aria-labelledby="code">
     <h2 id="code">Example code</h2>
     <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
-    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>StatusIndicator</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'StatusIndicator', figma: 'status-indicator-atom (789:39211)', render: () =&gt; &lt;&gt;
-  {[false, true].map(s =&gt; (
-    &lt;Row key={String(s)} label={s ? 'stroke' : 'no stroke'}&gt;
-      {['default', 'error', 'success', 'warning', 'cooper', 'blue'].map(st =&gt; &lt;StatusIndicator key={st} state={st} stroke={s} /&gt;)}
+    <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Indicator</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Indicator', figma: 'indicator-molecule (1074:180251) + status-indicator-atom (789:39211); the dot alone was StatusIndicator (G6-6, owner Dec 10)', render: () =&gt; &lt;&gt;
+  {['s', 'xs'].map(z =&gt; (
+    &lt;Row key={z} label={z} style={{ gap: 'var(--space-600)' }}&gt;
+      {['warning', 'success', 'danger', 'info', 'accent', 'neutral', 'cooper', 'archive', 'loading'].map(t =&gt; &lt;Indicator key={t} size={z} type={t}&gt;text&lt;/Indicator&gt;)}
     &lt;/Row&gt;
   ))}
+  {[false, true].map(st =&gt; (
+    &lt;Row key={String(st)} label={st ? 'no text, stroke' : 'no text (label for screen readers)'}&gt;
+      {['neutral', 'danger', 'success', 'warning', 'cooper', 'info'].map(t =&gt; &lt;Indicator key={t} type={t} stroke={st} label={t} /&gt;)}
+    &lt;/Row&gt;
+  ))}
+  &lt;Row label=&quot;button right&quot;&gt;&lt;Indicator type=&quot;info&quot; buttonRight=&quot;system-close&quot; buttonLabel=&quot;Remove&quot;&gt;text&lt;/Indicator&gt;&lt;/Row&gt;
 &lt;/&gt; });</code></pre></div></details>
   </section>
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>default</code></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>stroke</code></td><td><span class="d-softer">—</span></td><td>(Figma Stroke=True: a 1px --color-surface-primary ring: Figma 1.5 snaps to 1).</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes below</span></td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StatusIndicator</code></summary><div class="d-kitnotes"><p>Figma: status-indicator-atom (789:39211)</p><p>Props: state info|success|warning|danger|neutral (the status words, <a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>, the old words blue|error|default still work as aliases) or cooper, stroke (Figma Stroke=True: a 1px --color-surface-primary ring: Figma 1.5 snaps to 1).</p><p>the five status words info · success · warning · danger · neutral; the old words stay as aliases.</p><pre class="d-code"><code>function StatusIndicator({ state = 'default', stroke, label, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>default</code></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>label</code></td><td><span class="d-softer">—</span></td><td>(no label = decorative, aria-hidden, as before).</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.StatusIndicator</code></summary><div class="d-kitnotes"><p>StatusIndicator: the old name of Indicator with no text (G6-6), deprecated until 3.0 (warns once). Its props map:</p><p>state → type (default → neutral, the old words error / blue still work), stroke, label (no label = decorative, aria-hidden, as before).</p><pre class="d-code"><code>function StatusIndicator({ state = 'default', label, ...props })</code></pre></div></details>
   </section>
 
 
@@ -126,27 +136,27 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<p class="d-soft">The kit builds in focus, names and states. See the <a href="../foundations/a11y.html">Accessibility foundation</a> for what every component does.</p>
+<ul class="d-list d-soft"><li>state → type (default → neutral, the old words error / blue still work), stroke, label (no label = decorative, aria-hidden, as before).</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.14: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/curated.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
-<script src="../assets/component-page.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/curated.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
+<script src="../assets/component-page.js?v=202612102255"></script>
 </body>
 </html>

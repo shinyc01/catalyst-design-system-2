@@ -7,13 +7,13 @@
 <title>Components – Catalyst Design System</title>
 <meta name="description" content="Every Catalyst Design System 2.0 component, grouped by purpose, each drawn live by the kit.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
 </head>
 <body data-root="../" data-page="components" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,18 +27,19 @@
     <div class="d-eyebrow">Components</div>
     <h1>Components</h1>
     <p class="d-lead">The building blocks of every Catalyst screen. Each one is drawn live by the kit, with all its variants, sizes and states.</p>
-    <div class="d-meta"><span>146 components in 13 groups</span><span>Plus 55 pattern parts and 9 legacy</span></div>
+    <div class="d-meta"><span>158 components in 13 groups</span><span>Plus 55 pattern parts and 12 legacy</span></div>
+    <ul class="d-status-legend" aria-label="Component status"><li><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span class="d-soft">Reviewed and ready to use. Cards without a badge are stable.</span><span class="d-softer">65</span></li><li><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-soft">Works and can be used, but its design review is still to come, so it may change.</span><span class="d-softer">145</span></li><li><span class="d-status d-status--info" title="Beta: new, may change.">Beta · not reviewed</span><span class="d-soft">New, may change.</span><span class="d-softer">2</span></li></ul>
   </header>
 
   <section class="d-section" aria-labelledby="by-task">
     <h2 id="by-task">Find by task</h2>
     <p class="d-soft">Common jobs and the component for each, from the kit’s “pick the right component” guidance. Each component page says more about when to use it and when to use something else.</p>
-    <ul class="d-tasks"><li class="d-task"><span class="d-task__need">An action on this screen</span><span class="d-task__use"><a href="button.html"><code>Button</code></a> (types: <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>)</span><span class="d-task__not">Not a link</span></li><li class="d-task"><span class="d-task__need">A move to another page (open an object, go to a screen, an action done on another page)</span><span class="d-task__use"><a href="link-button.html"><code>LinkButton</code></a> (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>, 1-L1)</span><span class="d-task__not">Not <a href="button.html"><code>Button</code></a>, <code>Button href</code> (deprecated)</span></li><li class="d-task"><span class="d-task__need">An action where a label won't fit</span><span class="d-task__use"><a href="icon-button.html"><code>IconButton</code></a> + tooltip</span><span class="d-task__not">Not <a href="button.html"><code>Button</code></a> without label</span></li><li class="d-task"><span class="d-task__need">Single-line / multi-line text</span><span class="d-task__use"><a href="text-field.html"><code>TextField</code></a> / <a href="text-area.html"><code>TextArea</code></a></span><span class="d-task__not"></span></li><li class="d-task"><span class="d-task__need">Search (default: tables, libraries, pages)</span><span class="d-task__use"><a href="smart-search.html"><code>SmartSearch</code></a> (AI search: keywords or natural language)</span><span class="d-task__not"></span></li><li class="d-task"><span class="d-task__need">A form on a page (sign-in too)</span><span class="d-task__use">a title and fields on a <code>ContentCard</code> (FormCard retired, 2-F)</span><span class="d-task__not">Not <a href="modal.html"><code>Modal</code></a> (blocking task)</span></li><li class="d-task"><span class="d-task__need">One of 2–5 options, all visible</span><span class="d-task__use"><a href="segmented-control.html"><code>SegmentedControl</code></a></span><span class="d-task__not">Not <a href="tabs.html"><code>Tabs</code></a> (peer views of a page)</span></li><li class="d-task"><span class="d-task__need">One of many options</span><span class="d-task__use"><a href="select.html"><code>Select</code></a>; typeable or long → <a href="combobox.html"><code>Combobox</code></a></span><span class="d-task__not">Not <a href="segmented-control.html"><code>SegmentedControl</code></a></span></li><li class="d-task"><span class="d-task__need">Several options</span><span class="d-task__use"><a href="multi-select.html"><code>MultiSelect</code></a>; typeable or long → multiple combobox</span><span class="d-task__not">Not a <a href="checkbox.html"><code>Checkbox</code></a> list</span></li><li class="d-task"><span class="d-task__need">Immediate on/off setting</span><span class="d-task__use"><a href="switch.html"><code>Switch</code></a></span><span class="d-task__not">Not <a href="checkbox.html"><code>Checkbox</code></a> (selecting items)</span></li><li class="d-task"><span class="d-task__need">Date or range</span><span class="d-task__use"><a href="date-picker.html"><code>DatePicker</code></a> / <a href="calendar.html"><code>Calendar</code></a></span><span class="d-task__not">Not <a href="text-field.html"><code>TextField</code></a></span></li><li class="d-task"><span class="d-task__need">Applied filter value or suggestion, clickable</span><span class="d-task__use"><a href="chip.html"><code>Chip</code></a></span><span class="d-task__not">Not <code>Badge</code> (read-only)</span></li><li class="d-task"><span class="d-task__need">Peer views in a page; table filter on a library page</span><span class="d-task__use"><a href="tabs.html"><code>Tabs</code></a></span><span class="d-task__not">Not <a href="segmented-control.html"><code>SegmentedControl</code></a></span></li><li class="d-task"><span class="d-task__need">Where an item is in its lifecycle</span><span class="d-task__use"><a href="stage-progress.html"><code>StageProgress</code></a> (non-interactive, was <a href="stage-progress.html#stepper"><code>Stepper</code></a>)</span><span class="d-task__not">Not <a href="tabs.html"><code>Tabs</code></a>, <code>ProgressBar</code></span></li><li class="d-task"><span class="d-task__need">Short hint on hover / focus</span><span class="d-task__use"><a href="tooltip.html"><code>Tooltip</code></a></span><span class="d-task__not">Not <a href="popover.html"><code>Popover</code></a> (interactive)</span></li><li class="d-task"><span class="d-task__need">Info / warning / error about this region, while you view it</span><span class="d-task__use"><a href="inline-notification.html"><code>InlineNotification</code></a> (was <a href="inline-notification.html"><code>Alert</code></a>)</span><span class="d-task__not">Not <a href="toast-notification.html"><code>ToastNotification</code></a> (the result of the user's own action, Undo)</span></li><li class="d-task"><span class="d-task__need">Blocking task</span><span class="d-task__use"><a href="modal.html"><code>Modal</code></a></span><span class="d-task__not">Not <a href="drawer.html"><code>Drawer</code></a></span></li><li class="d-task"><span class="d-task__need">Larger on-demand task, same view</span><span class="d-task__use"><a href="drawer.html"><code>Drawer</code></a></span><span class="d-task__not">Not <a href="panel.html"><code>Panel</code></a> (always on)</span></li><li class="d-task"><span class="d-task__need">Small anchored list, picker or mini-form</span><span class="d-task__use"><a href="popover.html"><code>Popover</code></a> (small pick lists: <code>size=&quot;s&quot;</code>); commands <a href="menu.html"><code>Menu</code></a></span><span class="d-task__not">Not <a href="tooltip.html"><code>Tooltip</code></a>, <a href="drawer.html"><code>Drawer</code></a></span></li><li class="d-task"><span class="d-task__need">One key metric</span><span class="d-task__use"><code>StatCard</code> (<code>cards</code> for a row of them)</span><span class="d-task__not">Not <code>ContentCard</code></span></li><li class="d-task"><span class="d-task__need">Records</span><span class="d-task__use"><a href="data-table.html"><code>DataTable</code></a> (static: <code>Table</code>)</span><span class="d-task__not">Not card lists</span></li><li class="d-task"><span class="d-task__need">Nothing to show</span><span class="d-task__use"><a href="region-state.html"><code>RegionState</code></a></span><span class="d-task__not">Not a blank region, an inline notification</span></li><li class="d-task"><span class="d-task__need">Chart on a dashboard</span><span class="d-task__use"><a href="data-viz-card.html"><code>DataVizCard</code></a> + a core chart</span><span class="d-task__not">Not legacy named charts</span></li><li class="d-task"><span class="d-task__need">Layout spacing in a screen</span><span class="d-task__use"><a href="../foundations/layout.html#layout-helpers"><code>Stack</code></a>, <a href="../foundations/layout.html#layout-helpers"><code>Inline</code></a></span><span class="d-task__not">Not hand-written flex + gap</span></li></ul>
+    <ul class="d-tasks"><li class="d-task"><span class="d-task__need">An action on this screen</span><span class="d-task__use"><a href="button.html"><code>Button</code></a> (types: <a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>)</span><span class="d-task__not">Not a link</span></li><li class="d-task"><span class="d-task__need">A move to another page (open an object, go to a screen, an action done on another page)</span><span class="d-task__use"><a href="link-button.html"><code>LinkButton</code></a> (<a href="../kit/guide/rules.html#r-14-1">rule 14.1</a>, 1-L1)</span><span class="d-task__not">Not <a href="button.html"><code>Button</code></a>, <code>Button href</code> (deprecated)</span></li><li class="d-task"><span class="d-task__need">An action where a label won't fit</span><span class="d-task__use"><a href="icon-button.html"><code>IconButton</code></a> + tooltip</span><span class="d-task__not">Not <a href="button.html"><code>Button</code></a> without label</span></li><li class="d-task"><span class="d-task__need">Single-line / multi-line text</span><span class="d-task__use"><a href="text-field.html"><code>TextField</code></a> / <a href="text-area.html"><code>TextArea</code></a></span><span class="d-task__not"></span></li><li class="d-task"><span class="d-task__need">Search (default: tables, libraries, pages)</span><span class="d-task__use"><a href="smart-search.html"><code>SmartSearch</code></a> (AI search: keywords or natural language)</span><span class="d-task__not"></span></li><li class="d-task"><span class="d-task__need">A form on a page (sign-in too)</span><span class="d-task__use">a title and fields on a <a href="content-card.html"><code>ContentCard</code></a> (FormCard retired, 2-F)</span><span class="d-task__not">Not <a href="modal.html"><code>Modal</code></a> (blocking task)</span></li><li class="d-task"><span class="d-task__need">One of 2–5 options, all visible</span><span class="d-task__use"><a href="segmented-control.html"><code>SegmentedControl</code></a></span><span class="d-task__not">Not <a href="tabs.html"><code>Tabs</code></a> (peer views of a page)</span></li><li class="d-task"><span class="d-task__need">One of many options</span><span class="d-task__use"><a href="select.html"><code>Select</code></a>; typeable or long → <a href="combobox.html"><code>Combobox</code></a></span><span class="d-task__not">Not <a href="segmented-control.html"><code>SegmentedControl</code></a></span></li><li class="d-task"><span class="d-task__need">Several options</span><span class="d-task__use"><a href="multi-select.html"><code>MultiSelect</code></a>; typeable or long → multiple combobox</span><span class="d-task__not">Not a <a href="checkbox.html"><code>Checkbox</code></a> list</span></li><li class="d-task"><span class="d-task__need">Immediate on/off setting</span><span class="d-task__use"><a href="switch.html"><code>Switch</code></a></span><span class="d-task__not">Not <a href="checkbox.html"><code>Checkbox</code></a> (selecting items)</span></li><li class="d-task"><span class="d-task__need">Date or range</span><span class="d-task__use"><a href="date-picker.html"><code>DatePicker</code></a> / <a href="calendar.html"><code>Calendar</code></a></span><span class="d-task__not">Not <a href="text-field.html"><code>TextField</code></a></span></li><li class="d-task"><span class="d-task__need">Applied filter value or suggestion, clickable</span><span class="d-task__use"><a href="chip.html"><code>Chip</code></a></span><span class="d-task__not">Not <a href="badge.html"><code>Badge</code></a> (read-only)</span></li><li class="d-task"><span class="d-task__need">Peer views in a page; table filter on a library page</span><span class="d-task__use"><a href="tabs.html"><code>Tabs</code></a></span><span class="d-task__not">Not <a href="segmented-control.html"><code>SegmentedControl</code></a></span></li><li class="d-task"><span class="d-task__need">Where an item is in its lifecycle</span><span class="d-task__use"><a href="stage-progress.html"><code>StageProgress</code></a> (non-interactive, was <a href="stage-progress.html#stepper"><code>Stepper</code></a>)</span><span class="d-task__not">Not <a href="tabs.html"><code>Tabs</code></a>, <a href="progress-bar.html"><code>ProgressBar</code></a></span></li><li class="d-task"><span class="d-task__need">Short hint on hover / focus</span><span class="d-task__use"><a href="tooltip.html"><code>Tooltip</code></a></span><span class="d-task__not">Not <a href="popover.html"><code>Popover</code></a> (interactive)</span></li><li class="d-task"><span class="d-task__need">Info / warning / error about this region, while you view it</span><span class="d-task__use"><a href="inline-notification.html"><code>InlineNotification</code></a> (was <a href="inline-notification.html"><code>Alert</code></a>)</span><span class="d-task__not">Not <a href="toast-notification.html"><code>ToastNotification</code></a> (the result of the user's own action, Undo)</span></li><li class="d-task"><span class="d-task__need">Blocking task</span><span class="d-task__use"><a href="modal.html"><code>Modal</code></a></span><span class="d-task__not">Not <a href="drawer.html"><code>Drawer</code></a></span></li><li class="d-task"><span class="d-task__need">Larger on-demand task, same view</span><span class="d-task__use"><a href="drawer.html"><code>Drawer</code></a></span><span class="d-task__not">Not <a href="panel.html"><code>Panel</code></a> (always on)</span></li><li class="d-task"><span class="d-task__need">Small anchored list, picker or mini-form</span><span class="d-task__use"><a href="popover.html"><code>Popover</code></a> (small pick lists: <code>size=&quot;s&quot;</code>); commands <a href="menu.html"><code>Menu</code></a></span><span class="d-task__not">Not <a href="tooltip.html"><code>Tooltip</code></a>, <a href="drawer.html"><code>Drawer</code></a></span></li><li class="d-task"><span class="d-task__need">One key metric</span><span class="d-task__use"><a href="stat-card.html"><code>StatCard</code></a> (<code>cards</code> for a row of them)</span><span class="d-task__not">Not <a href="content-card.html"><code>ContentCard</code></a></span></li><li class="d-task"><span class="d-task__need">Records</span><span class="d-task__use"><a href="data-table.html"><code>DataTable</code></a> (static: <a href="table.html"><code>Table</code></a>)</span><span class="d-task__not">Not card lists</span></li><li class="d-task"><span class="d-task__need">Nothing to show</span><span class="d-task__use"><a href="region-state.html"><code>RegionState</code></a></span><span class="d-task__not">Not a blank region, an inline notification</span></li><li class="d-task"><span class="d-task__need">Chart on a dashboard</span><span class="d-task__use"><a href="data-viz-card.html"><code>DataVizCard</code></a> + a core chart</span><span class="d-task__not">Not legacy named charts</span></li><li class="d-task"><span class="d-task__need">Layout spacing in a screen</span><span class="d-task__use"><a href="../foundations/layout.html#layout-helpers"><code>Stack</code></a>, <a href="../foundations/layout.html#layout-helpers"><code>Inline</code></a></span><span class="d-task__not">Not hand-written flex + gap</span></li></ul>
   </section>
 
   <section class="d-section" aria-labelledby="all">
     <h2 id="all">All components</h2>
-    <div class="d-filter" id="comp-filter" data-core="146"></div>
+    <div class="d-filter" id="comp-filter" data-core="158"></div>
     
     <section class="d-group" aria-labelledby="actions" data-group="1">
       <div class="d-group__head"><h3 id="actions"><span class="d-group__n">1</span>Actions</h3><span class="d-softer">6</span></div>
@@ -221,11 +222,15 @@
       </ul>
     </section>
     <section class="d-group" aria-labelledby="containers" data-group="5">
-      <div class="d-group__head"><h3 id="containers"><span class="d-group__n">5</span>Containers and overlays</h3><span class="d-softer">8</span></div>
+      <div class="d-group__head"><h3 id="containers"><span class="d-group__n">5</span>Containers and overlays</h3><span class="d-softer">9</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
-      <li class="d-comp" data-name="StatCardsRow"><a class="d-comp__link" href="stat-cards-row.html">
-        <span class="d-comp__text"><b class="d-comp__name">StatCardsRow</b><span class="d-comp__purpose">Part of the containers and overlays family.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StatCardsRow"></span></span>
+      <li class="d-comp" data-name="ContentCard"><a class="d-comp__link" href="content-card.html">
+        <span class="d-comp__text"><b class="d-comp__name">ContentCard</b><span class="d-comp__purpose">Every content card (content, selectable, settings, link, media, rule 14.8); vary it with props.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ContentCard"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="StatCard"><a class="d-comp__link" href="stat-card.html">
+        <span class="d-comp__text"><b class="d-comp__name">StatCard</b><span class="d-comp__purpose">One key metric, or a row of them: title + value + optional trend or badge; compare for from → to.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StatCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="HomeRowCard"><a class="d-comp__link" href="home-row-card.html">
         <span class="d-comp__text"><b class="d-comp__name">HomeRowCard</b><span class="d-comp__purpose">A ranked row on the Command home page: a decision or work item with its metrics.</span></span>
@@ -258,7 +263,7 @@
       </ul>
     </section>
     <section class="d-group" aria-labelledby="feedback" data-group="6">
-      <div class="d-group__head"><h3 id="feedback"><span class="d-group__n">6</span>Feedback and status</h3><span class="d-softer">7</span></div>
+      <div class="d-group__head"><h3 id="feedback"><span class="d-group__n">6</span>Feedback and status</h3><span class="d-softer">10</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="StageProgress"><a class="d-comp__link" href="stage-progress.html">
         <span class="d-comp__text"><b class="d-comp__name">StageProgress</b><span class="d-comp__purpose">Shows the stages of a lifecycle: done, current and still ahead. Not interactive.</span></span>
@@ -280,26 +285,50 @@
         <span class="d-comp__text"><b class="d-comp__name">Skeleton</b><span class="d-comp__purpose">A grey placeholder in the shape of content that is loading.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Skeleton"></span></span>
       </a></li>
+      <li class="d-comp" data-name="ProgressBar"><a class="d-comp__link" href="progress-bar.html">
+        <span class="d-comp__text"><b class="d-comp__name">ProgressBar</b><span class="d-comp__purpose">Linear progress for measurable work (uploads, steps).</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ProgressBar"></span></span>
+      </a></li>
       <li class="d-comp" data-name="ProgressRing"><a class="d-comp__link" href="progress-ring.html">
         <span class="d-comp__text"><b class="d-comp__name">ProgressRing</b><span class="d-comp__purpose">Circular progress in tight spaces (cards, KPI tiles).</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ProgressRing"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="Badge"><a class="d-comp__link" href="badge.html">
+        <span class="d-comp__text"><b class="d-comp__name">Badge</b><span class="d-comp__purpose">A short, read-only label for a status or category.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Badge"></span></span>
       </a></li>
       <li class="d-comp" data-name="Counter"><a class="d-comp__link" href="counter.html">
         <span class="d-comp__text"><b class="d-comp__name">Counter</b><span class="d-comp__purpose">A number in a small pill on tabs, chips and segmented controls.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Counter"></span></span>
       </a></li>
+      <li class="d-comp" data-name="Indicator"><a class="d-comp__link" href="indicator.html">
+        <span class="d-comp__text"><b class="d-comp__name">Indicator</b><span class="d-comp__purpose">A dot and a short text label for a status.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Indicator"></span></span>
+      </a></li>
       </ul>
     </section>
     <section class="d-group" aria-labelledby="data-display" data-group="7">
-      <div class="d-group__head"><h3 id="data-display"><span class="d-group__n">7</span>Data display</h3><span class="d-softer">2</span></div>
+      <div class="d-group__head"><h3 id="data-display"><span class="d-group__n">7</span>Data display</h3><span class="d-softer">5</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
+      <li class="d-comp" data-name="Table"><a class="d-comp__link" href="table.html">
+        <span class="d-comp__text"><b class="d-comp__name">Table</b><span class="d-comp__purpose">Shows records in rows and columns, with groups, sorting and filters built in.</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="Table"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="Avatar"><a class="d-comp__link" href="avatar.html">
+        <span class="d-comp__text"><b class="d-comp__name">Avatar</b><span class="d-comp__purpose">A person, shown as initials or a photo, or Cooper; optionally with a status.</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="Avatar"></span></span>
+      </a></li>
       <li class="d-comp" data-name="Timeline"><a class="d-comp__link" href="timeline.html">
         <span class="d-comp__text"><b class="d-comp__name">Timeline</b><span class="d-comp__purpose">A list of activity entries joined by a line.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Timeline"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="Timeline"></span></span>
       </a></li>
       <li class="d-comp" data-name="UserCard"><a class="d-comp__link" href="user-card.html">
         <span class="d-comp__text"><b class="d-comp__name">UserCard</b><span class="d-comp__purpose">A person on a record, such as an owner or an assignee.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="UserCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="UserCard"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="NotificationCard"><a class="d-comp__link" href="notification-card.html">
+        <span class="d-comp__text"><b class="d-comp__name">NotificationCard</b><span class="d-comp__purpose">One notification in the notification tray.</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="NotificationCard"></span></span>
       </a></li>
       </ul>
     </section>
@@ -308,111 +337,111 @@
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="DataVizCard"><a class="d-comp__link" href="data-viz-card.html">
         <span class="d-comp__text"><b class="d-comp__name">DataVizCard</b><span class="d-comp__purpose">The card that holds any chart on a dashboard; Drag for dashboard edit mode.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DataVizCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DataVizCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="ColumnChart"><a class="d-comp__link" href="column-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">ColumnChart</b><span class="d-comp__purpose">One measure across few or time-ordered categories (&quot;which is biggest&quot;); zero-based, one colour (slot 1).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ColumnChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ColumnChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="BarChart"><a class="d-comp__link" href="bar-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">BarChart</b><span class="d-comp__purpose">Horizontal bars for many categories, long labels or rankings (sort biggest → smallest).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="BarChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="BarChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="GroupedColumnChart"><a class="d-comp__link" href="grouped-column-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">GroupedColumnChart</b><span class="d-comp__purpose">A few series side by side per category; every series and group is drawn (4 or fewer read best), legend below, consistent series order; bars at least --size-data-viz-bar-min with a 1 gap and groups at least…</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="GroupedColumnChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="GroupedColumnChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="StackedColumnChart"><a class="d-comp__link" href="stacked-column-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">StackedColumnChart</b><span class="d-comp__purpose">Composition of a total per category; the one stacked-column component (rule 10.9).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="StackedColumnChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="StackedColumnChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="LineChart"><a class="d-comp__link" href="line-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">LineChart</b><span class="d-comp__purpose">Change over time — spend/burn tracking, actual vs forecast (every line solid, forecast is unmarked, rule 10.13), trend and rate of change.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="LineChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="LineChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="AreaChart"><a class="d-comp__link" href="area-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">AreaChart</b><span class="d-comp__purpose">Cumulative volume over time; zero-based; names at the line ends, or a vertical legend on the end side when they collide (square swatches).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="AreaChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="AreaChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="PieChart"><a class="d-comp__link" href="pie-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">PieChart</b><span class="d-comp__purpose">Parts of one whole with few slices.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="PieChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="PieChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="DonutChart"><a class="d-comp__link" href="donut-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">DonutChart</b><span class="d-comp__purpose">Parts of one whole as a ring, with the total in the middle.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DonutChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DonutChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="ScatterChart"><a class="d-comp__link" href="scatter-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">ScatterChart</b><span class="d-comp__purpose">Relationship between two measures; clusters and outliers.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ScatterChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ScatterChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="BubbleChart"><a class="d-comp__link" href="bubble-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">BubbleChart</b><span class="d-comp__purpose">Scatter with a third measure as size; the legend carries a size key (smallest and largest).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="BubbleChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="BubbleChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="GaugeChart"><a class="d-comp__link" href="gauge-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">GaugeChart</b><span class="d-comp__purpose">One KPI against one reference value; the arc in slot 1, as thick as the donut ring, --radius-mark ends; the centre metric is the StatCard S value (rule 10.11).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="GaugeChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="GaugeChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="WaterfallChart"><a class="d-comp__link" href="waterfall-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">WaterfallChart</b><span class="d-comp__purpose">Bridge from a start value to an end value through increments.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="WaterfallChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="WaterfallChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="FunnelChart"><a class="d-comp__link" href="funnel-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">FunnelChart</b><span class="d-comp__purpose">Drop-off across ordered stages.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FunnelChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="FunnelChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="HeatmapChart"><a class="d-comp__link" href="heatmap-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">HeatmapChart</b><span class="d-comp__purpose">Ordered magnitude across a matrix, using a sequential ramp (ramp violet default | indigo | azure | teal | terracotta | rose, the ramp of the entity the chart shows, classes 5 or 9, rule 10.8).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="HeatmapChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="HeatmapChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="HistogramChart"><a class="d-comp__link" href="histogram-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">HistogramChart</b><span class="d-comp__purpose">Distribution of one measure across bins.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="HistogramChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="HistogramChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="Legend"><a class="d-comp__link" href="legend.html">
         <span class="d-comp__text"><b class="d-comp__name">Legend</b><span class="d-comp__purpose">The legend of one chart.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Legend"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="Legend"></span></span>
       </a></li>
       <li class="d-comp" data-name="LegendSwatch"><a class="d-comp__link" href="legend-swatch.html">
         <span class="d-comp__text"><b class="d-comp__name">LegendSwatch</b><span class="d-comp__purpose">One legend entry (LegendSwatch, Legend for a whole legend).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="LegendSwatch"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="LegendSwatch"></span></span>
       </a></li>
       <li class="d-comp" data-name="ValueLabel"><a class="d-comp__link" href="value-label.html">
         <span class="d-comp__text"><b class="d-comp__name">ValueLabel</b><span class="d-comp__purpose">A value label on an axis or a data point.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ValueLabel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ValueLabel"></span></span>
       </a></li>
       <li class="d-comp" data-name="DataVizTooltip"><a class="d-comp__link" href="data-viz-tooltip.html">
         <span class="d-comp__text"><b class="d-comp__name">DataVizTooltip</b><span class="d-comp__purpose">The chart tooltip with exact values.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DataVizTooltip"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DataVizTooltip"></span></span>
       </a></li>
       <li class="d-comp" data-name="BarChartItem"><a class="d-comp__link" href="bar-chart-item.html">
         <span class="d-comp__text"><b class="d-comp__name">BarChartItem</b><span class="d-comp__purpose">A labelled horizontal bar row, used to compare values in cards.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="BarChartItem"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="BarChartItem"></span></span>
       </a></li>
       <li class="d-comp" data-name="VerticalBarChartItem"><a class="d-comp__link" href="vertical-bar-chart-item.html">
         <span class="d-comp__text"><b class="d-comp__name">VerticalBarChartItem</b><span class="d-comp__purpose">A labelled vertical bar, used to compare values in cards.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="VerticalBarChartItem"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="VerticalBarChartItem"></span></span>
       </a></li>
       <li class="d-comp" data-name="EvidenceStrength"><a class="d-comp__link" href="evidence-strength.html">
         <span class="d-comp__text"><b class="d-comp__name">EvidenceStrength</b><span class="d-comp__purpose">Strength of evidence behind a Cooper recommendation, mapped to Reject/Review/Approve.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="EvidenceStrength"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="EvidenceStrength"></span></span>
       </a></li>
       <li class="d-comp" data-name="DataVizBar"><a class="d-comp__link" href="data-viz-bar.html">
         <span class="d-comp__text"><b class="d-comp__name">DataVizBar</b><span class="d-comp__purpose">One bar; Background = the meter track.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DataVizBar"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DataVizBar"></span></span>
       </a></li>
       <li class="d-comp" data-name="DataVizGroupedBar"><a class="d-comp__link" href="data-viz-grouped-bar.html">
         <span class="d-comp__text"><b class="d-comp__name">DataVizGroupedBar</b><span class="d-comp__purpose">Grouped bars: compare series across the same categories (4 or fewer read best, rule 10.9); Progress=True = meter bar against a max.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DataVizGroupedBar"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DataVizGroupedBar"></span></span>
       </a></li>
       <li class="d-comp" data-name="DataVizLine"><a class="d-comp__link" href="data-viz-line.html">
         <span class="d-comp__text"><b class="d-comp__name">DataVizLine</b><span class="d-comp__purpose">Gridline / reference line; dashed for reference lines and the peer median.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DataVizLine"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DataVizLine"></span></span>
       </a></li>
       <li class="d-comp" data-name="DataVizIndicator"><a class="d-comp__link" href="data-viz-indicator.html">
         <span class="d-comp__text"><b class="d-comp__name">DataVizIndicator</b><span class="d-comp__purpose">A target or selection marker on a chart.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DataVizIndicator"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DataVizIndicator"></span></span>
       </a></li>
       </ul>
     </section>
@@ -421,75 +450,75 @@
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="NodeCard"><a class="d-comp__link" href="node-card.html">
         <span class="d-comp__text"><b class="d-comp__name">NodeCard</b><span class="d-comp__purpose">The node on the framework/map canvas — the named exception that earns its own component because of canvas behaviour (drag/connect, map-tied selection).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="NodeCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="NodeCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="SidebarNodeCard"><a class="d-comp__link" href="sidebar-node-card.html">
         <span class="d-comp__text"><b class="d-comp__name">SidebarNodeCard</b><span class="d-comp__purpose">Draggable node in a side list, dropped onto the canvas.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="SidebarNodeCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="SidebarNodeCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="AddNodeButton"><a class="d-comp__link" href="add-node-button.html">
         <span class="d-comp__text"><b class="d-comp__name">AddNodeButton</b><span class="d-comp__purpose">Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="AddNodeButton"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="AddNodeButton"></span></span>
       </a></li>
       <li class="d-comp" data-name="NodeHoverActions"><a class="d-comp__link" href="node-hover-actions.html">
         <span class="d-comp__text"><b class="d-comp__name">NodeHoverActions</b><span class="d-comp__purpose">Contextual control shown on hover over a framework node; the action depends on node type/state (collapsed → Expand, expanded → Collapse).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="NodeHoverActions"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="NodeHoverActions"></span></span>
       </a></li>
       <li class="d-comp" data-name="CanvasBackground"><a class="d-comp__link" href="canvas-background.html">
         <span class="d-comp__text"><b class="d-comp__name">CanvasBackground</b><span class="d-comp__purpose">The infinite, pannable, zoomable ground plane for map-first and node-graph views (Value framework, Explore map).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CanvasBackground"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CanvasBackground"></span></span>
       </a></li>
       <li class="d-comp" data-name="CanvasConnector"><a class="d-comp__link" href="canvas-connector.html">
         <span class="d-comp__text"><b class="d-comp__name">CanvasConnector</b><span class="d-comp__purpose">Connector between two canvas nodes (world coordinates).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CanvasConnector"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CanvasConnector"></span></span>
       </a></li>
       <li class="d-comp" data-name="DropZone"><a class="d-comp__link" href="drop-zone.html">
         <span class="d-comp__text"><b class="d-comp__name">DropZone</b><span class="d-comp__purpose">Dashboard edit mode: widgets become draggable tiles and the background shows the dashed drop zone.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DropZone"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DropZone"></span></span>
       </a></li>
       <li class="d-comp" data-name="Sankey"><a class="d-comp__link" href="sankey.html">
         <span class="d-comp__text"><b class="d-comp__name">Sankey</b><span class="d-comp__purpose">Flows between stages, drawn as bands between nodes.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Sankey"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="Sankey"></span></span>
       </a></li>
       <li class="d-comp" data-name="TimelineChart"><a class="d-comp__link" href="timeline-chart.html">
         <span class="d-comp__text"><b class="d-comp__name">TimelineChart</b><span class="d-comp__purpose">A Gantt chart: phases and tasks on a time axis.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="TimelineChart"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="TimelineChart"></span></span>
       </a></li>
       <li class="d-comp" data-name="MapPin"><a class="d-comp__link" href="map-pin.html">
         <span class="d-comp__text"><b class="d-comp__name">MapPin</b><span class="d-comp__purpose">Default location marker for one asset on an exact spot.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="MapPin"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="MapPin"></span></span>
       </a></li>
       <li class="d-comp" data-name="MapPinDot"><a class="d-comp__link" href="map-pin-dot.html">
         <span class="d-comp__text"><b class="d-comp__name">MapPinDot</b><span class="d-comp__purpose">A map pin dot for one asset or a cluster, coloured by status.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="MapPinDot"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="MapPinDot"></span></span>
       </a></li>
       <li class="d-comp" data-name="MapPinPole"><a class="d-comp__link" href="map-pin-pole.html">
         <span class="d-comp__text"><b class="d-comp__name">MapPinPole</b><span class="d-comp__purpose">A map pin for a pole asset.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="MapPinPole"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="MapPinPole"></span></span>
       </a></li>
       <li class="d-comp" data-name="MapPinFlow"><a class="d-comp__link" href="map-pin-flow.html">
         <span class="d-comp__text"><b class="d-comp__name">MapPinFlow</b><span class="d-comp__purpose">A map pin that shows flow direction.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="MapPinFlow"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="MapPinFlow"></span></span>
       </a></li>
       <li class="d-comp" data-name="MapPinDefect"><a class="d-comp__link" href="map-pin-defect.html">
         <span class="d-comp__text"><b class="d-comp__name">MapPinDefect</b><span class="d-comp__purpose">A map pin that marks a defect.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="MapPinDefect"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="MapPinDefect"></span></span>
       </a></li>
       <li class="d-comp" data-name="MapToolbar"><a class="d-comp__link" href="map-toolbar.html">
         <span class="d-comp__text"><b class="d-comp__name">MapToolbar</b><span class="d-comp__purpose">The Explore map's floating tool bar.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="MapToolbar"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="MapToolbar"></span></span>
       </a></li>
       <li class="d-comp" data-name="ValueMapButton"><a class="d-comp__link" href="value-map-button.html">
         <span class="d-comp__text"><b class="d-comp__name">ValueMapButton</b><span class="d-comp__purpose">Canvas view commands: Fit (zoom to show all, view only), Expand all, Collapse all.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ValueMapButton"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ValueMapButton"></span></span>
       </a></li>
       <li class="d-comp" data-name="ZoomSlider"><a class="d-comp__link" href="zoom-slider.html">
         <span class="d-comp__text"><b class="d-comp__name">ZoomSlider</b><span class="d-comp__purpose">Zooms the map or canvas in and out.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ZoomSlider"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ZoomSlider"></span></span>
       </a></li>
       <li class="d-comp" data-name="ToolGroup"><a class="d-comp__link" href="tool-group.html">
         <span class="d-comp__text"><b class="d-comp__name">ToolGroup</b><span class="d-comp__purpose">A group of tools on a map or canvas: ghost icon buttons in one box, to pick one tool or run actions.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ToolGroup"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ToolGroup"></span></span>
       </a></li>
       </ul>
     </section>
@@ -498,99 +527,99 @@
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="CooperChip"><a class="d-comp__link" href="cooper-chip.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperChip</b><span class="d-comp__purpose">Marks something Cooper has a recommendation for, and opens it.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CooperChip"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CooperChip"></span></span>
       </a></li>
       <li class="d-comp" data-name="PromptButton"><a class="d-comp__link" href="prompt-button.html">
         <span class="d-comp__text"><b class="d-comp__name">PromptButton</b><span class="d-comp__purpose">Quick prompt placed near the Cooper FAB for fast interaction.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="PromptButton"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="PromptButton"></span></span>
       </a></li>
       <li class="d-comp" data-name="FtaButton"><a class="d-comp__link" href="fta-button.html">
         <span class="d-comp__text"><b class="d-comp__name">FtaButton</b><span class="d-comp__purpose">The Cooper button: opens Cooper from the bottom of every screen.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FtaButton"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="FtaButton"></span></span>
       </a></li>
       <li class="d-comp" data-name="CooperFloat"><a class="d-comp__link" href="cooper-float.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperFloat</b><span class="d-comp__purpose">The floating Cooper button and prompts on a page with no bottom bar.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CooperFloat"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CooperFloat"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatHeader"><a class="d-comp__link" href="chat-header.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatHeader</b><span class="d-comp__purpose">The header of the Cooper chat: title, size and history controls.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ChatHeader"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ChatHeader"></span></span>
       </a></li>
       <li class="d-comp" data-name="UserMessage"><a class="d-comp__link" href="user-message.html">
         <span class="d-comp__text"><b class="d-comp__name">UserMessage</b><span class="d-comp__purpose">A message the person sent to Cooper.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="UserMessage"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="UserMessage"></span></span>
       </a></li>
       <li class="d-comp" data-name="Attachment"><a class="d-comp__link" href="attachment.html">
         <span class="d-comp__text"><b class="d-comp__name">Attachment</b><span class="d-comp__purpose">A file attached to a Cooper message.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Attachment"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="Attachment"></span></span>
       </a></li>
       <li class="d-comp" data-name="TextMessageInput"><a class="d-comp__link" href="text-message-input.html">
         <span class="d-comp__text"><b class="d-comp__name">TextMessageInput</b><span class="d-comp__purpose">Text input footer of Cooper chat.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="TextMessageInput"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="TextMessageInput"></span></span>
       </a></li>
       <li class="d-comp" data-name="VoiceMessageInput"><a class="d-comp__link" href="voice-message-input.html">
         <span class="d-comp__text"><b class="d-comp__name">VoiceMessageInput</b><span class="d-comp__purpose">Voice input: speak, pause, message auto-sends.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="VoiceMessageInput"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="VoiceMessageInput"></span></span>
       </a></li>
       <li class="d-comp" data-name="SpeakingControl"><a class="d-comp__link" href="speaking-control.html">
         <span class="d-comp__text"><b class="d-comp__name">SpeakingControl</b><span class="d-comp__purpose">Voice-conversation control; &quot;Paused&quot; stops speech while generation continues.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="SpeakingControl"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="SpeakingControl"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatCard"><a class="d-comp__link" href="chat-card.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatCard</b><span class="d-comp__purpose">A result card inside a Cooper answer, such as a scenario.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ChatCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ChatCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatLink"><a class="d-comp__link" href="chat-link.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatLink</b><span class="d-comp__purpose">A link inside a Cooper answer to a record or screen.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ChatLink"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ChatLink"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatCollapsedBar"><a class="d-comp__link" href="chat-collapsed-bar.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatCollapsedBar</b><span class="d-comp__purpose">Cooper chat size S — the default when chat opens; quick exchanges.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ChatCollapsedBar"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ChatCollapsedBar"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatCompactPanel"><a class="d-comp__link" href="chat-compact-panel.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatCompactPanel</b><span class="d-comp__purpose">Cooper chat size M — enlarged from S for longer threads.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ChatCompactPanel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ChatCompactPanel"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatFullPanel"><a class="d-comp__link" href="chat-full-panel.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatFullPanel</b><span class="d-comp__purpose">Cooper chat size L — full workspace with folders and history.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ChatFullPanel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ChatFullPanel"></span></span>
       </a></li>
       <li class="d-comp" data-name="FolderItem"><a class="d-comp__link" href="folder-item.html">
         <span class="d-comp__text"><b class="d-comp__name">FolderItem</b><span class="d-comp__purpose">One folder in the Cooper history.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FolderItem"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="FolderItem"></span></span>
       </a></li>
       <li class="d-comp" data-name="SectionHeader"><a class="d-comp__link" href="section-header.html">
         <span class="d-comp__text"><b class="d-comp__name">SectionHeader</b><span class="d-comp__purpose">A section heading in the Cooper history.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="SectionHeader"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="SectionHeader"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatHistoryCard"><a class="d-comp__link" href="chat-history-card.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatHistoryCard</b><span class="d-comp__purpose">One past chat in the Cooper history.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ChatHistoryCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ChatHistoryCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="SearchChatHistoryCard"><a class="d-comp__link" href="search-chat-history-card.html">
         <span class="d-comp__text"><b class="d-comp__name">SearchChatHistoryCard</b><span class="d-comp__purpose">One past chat in the history search results.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="SearchChatHistoryCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="SearchChatHistoryCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="ChatReminderCard"><a class="d-comp__link" href="chat-reminder-card.html">
         <span class="d-comp__text"><b class="d-comp__name">ChatReminderCard</b><span class="d-comp__purpose">A reminder Cooper set, in the history.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ChatReminderCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ChatReminderCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="HistoryPanel"><a class="d-comp__link" href="history-panel.html">
         <span class="d-comp__text"><b class="d-comp__name">HistoryPanel</b><span class="d-comp__purpose">The Cooper history beside the full chat: folders and past chats.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="HistoryPanel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="HistoryPanel"></span></span>
       </a></li>
       <li class="d-comp" data-name="FolderContent"><a class="d-comp__link" href="folder-content.html">
         <span class="d-comp__text"><b class="d-comp__name">FolderContent</b><span class="d-comp__purpose">The chats inside one history folder.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="FolderContent"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="FolderContent"></span></span>
       </a></li>
       <li class="d-comp" data-name="ConfirmDeleteCard"><a class="d-comp__link" href="confirm-delete-card.html">
         <span class="d-comp__text"><b class="d-comp__name">ConfirmDeleteCard</b><span class="d-comp__purpose">The list of chats in a delete or move dialog.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ConfirmDeleteCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ConfirmDeleteCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="AgentWindow"><a class="d-comp__link" href="agent-window.html">
         <span class="d-comp__text"><b class="d-comp__name">AgentWindow</b><span class="d-comp__purpose">The window where Cooper shows recommendations to accept or decline.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="AgentWindow"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="AgentWindow"></span></span>
       </a></li>
       </ul>
     </section>
@@ -599,23 +628,23 @@
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="CommentComposer"><a class="d-comp__link" href="comment-composer.html">
         <span class="d-comp__text"><b class="d-comp__name">CommentComposer</b><span class="d-comp__purpose">Molecule + stacked thread indicators; used at anchored threads with history.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CommentComposer"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CommentComposer"></span></span>
       </a></li>
       <li class="d-comp" data-name="CommentThread"><a class="d-comp__link" href="comment-thread.html">
         <span class="d-comp__text"><b class="d-comp__name">CommentThread</b><span class="d-comp__purpose">Full thread opened in place from a pin: header (ID, ⋯, resolve ✓, ✕), replies, input docked at the bottom.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CommentThread"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CommentThread"></span></span>
       </a></li>
       <li class="d-comp" data-name="CommentPin"><a class="d-comp__link" href="comment-pin.html">
         <span class="d-comp__text"><b class="d-comp__name">CommentPin</b><span class="d-comp__purpose">Canvas anchor for a thread, attached to an entity; hover = preview only, click opens the thread.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CommentPin"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CommentPin"></span></span>
       </a></li>
       <li class="d-comp" data-name="CommentDrawerCard"><a class="d-comp__link" href="comment-drawer-card.html">
         <span class="d-comp__text"><b class="d-comp__name">CommentDrawerCard</b><span class="d-comp__purpose">A thread entry in the Comments panel/drawer list.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CommentDrawerCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CommentDrawerCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="Collaborator"><a class="d-comp__link" href="collaborator.html">
         <span class="d-comp__text"><b class="d-comp__name">Collaborator</b><span class="d-comp__purpose">A collaborator row (legacy; use CollaboratorRow).</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Collaborator"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="Collaborator"></span></span>
       </a></li>
       </ul>
     </section>
@@ -624,52 +653,52 @@
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="CompareDropdownList"><a class="d-comp__link" href="compare-dropdown-list.html">
         <span class="d-comp__text"><b class="d-comp__name">CompareDropdownList</b><span class="d-comp__purpose">The list of versions to compare.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CompareDropdownList"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CompareDropdownList"></span></span>
       </a></li>
       <li class="d-comp" data-name="CompareDropdown"><a class="d-comp__link" href="compare-dropdown.html">
         <span class="d-comp__text"><b class="d-comp__name">CompareDropdown</b><span class="d-comp__purpose">Picks the version to compare with.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CompareDropdown"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CompareDropdown"></span></span>
       </a></li>
       <li class="d-comp" data-name="CompareHeader"><a class="d-comp__link" href="compare-header.html">
         <span class="d-comp__text"><b class="d-comp__name">CompareHeader</b><span class="d-comp__purpose">The header of the compare view: the two versions side by side.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="CompareHeader"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CompareHeader"></span></span>
       </a></li>
       <li class="d-comp" data-name="InvestmentValueImpact"><a class="d-comp__link" href="investment-value-impact.html">
         <span class="d-comp__text"><b class="d-comp__name">InvestmentValueImpact</b><span class="d-comp__purpose">A chart of how an investment changes value, from loss to gain.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="InvestmentValueImpact"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="InvestmentValueImpact"></span></span>
       </a></li>
       <li class="d-comp" data-name="TableReview"><a class="d-comp__link" href="table-review.html">
         <span class="d-comp__text"><b class="d-comp__name">TableReview</b><span class="d-comp__purpose">A review table of investments with their value change.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="TableReview"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="TableReview"></span></span>
       </a></li>
       <li class="d-comp" data-name="SourceCard"><a class="d-comp__link" href="source-card.html">
         <span class="d-comp__text"><b class="d-comp__name">SourceCard</b><span class="d-comp__purpose">Evidence/source behind a Cooper answer.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="SourceCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="SourceCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="PreviewWidgetCard"><a class="d-comp__link" href="preview-widget-card.html">
         <span class="d-comp__text"><b class="d-comp__name">PreviewWidgetCard</b><span class="d-comp__purpose">A widget preview in the widgets drawer.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="PreviewWidgetCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="PreviewWidgetCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="WidgetCard"><a class="d-comp__link" href="widget-card.html">
         <span class="d-comp__text"><b class="d-comp__name">WidgetCard</b><span class="d-comp__purpose">A widget on a dashboard or report.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="WidgetCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="WidgetCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="ResizeHandle"><a class="d-comp__link" href="resize-handle.html">
         <span class="d-comp__text"><b class="d-comp__name">ResizeHandle</b><span class="d-comp__purpose">The handle that resizes a widget.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ResizeHandle"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ResizeHandle"></span></span>
       </a></li>
       <li class="d-comp" data-name="DropIndicator"><a class="d-comp__link" href="drop-indicator.html">
         <span class="d-comp__text"><b class="d-comp__name">DropIndicator</b><span class="d-comp__purpose">The line that shows where a dragged item will land.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="DropIndicator"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DropIndicator"></span></span>
       </a></li>
       <li class="d-comp" data-name="WidgetViewChangePosition"><a class="d-comp__link" href="widget-view-change-position.html">
         <span class="d-comp__text"><b class="d-comp__name">WidgetViewChangePosition</b><span class="d-comp__purpose">Moves a widget with the keyboard or by dragging.</span></span>
-        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="WidgetViewChangePosition"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="WidgetViewChangePosition"></span></span>
       </a></li>
       </ul>
     </section>
     <section class="d-group" aria-labelledby="icons-imagery" data-group="13">
-      <div class="d-group__head"><h3 id="icons-imagery">Icons and imagery</h3><span class="d-softer">5</span></div>
+      <div class="d-group__head"><h3 id="icons-imagery">Icons and imagery</h3><span class="d-softer">10</span></div>
       <ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="Icon"><a class="d-comp__link" href="icon.html">
         <span class="d-comp__text"><b class="d-comp__name">Icon</b><span class="d-comp__purpose">Draws any icon from the Figma icon set, at 12, 16 or 24.</span></span>
@@ -679,6 +708,22 @@
         <span class="d-comp__text"><b class="d-comp__name">Logo</b><span class="d-comp__purpose">IFS Copperleaf logo in the nav bar and log-in screen.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Logo"></span></span>
       </a></li>
+      <li class="d-comp" data-name="BoxPlotChart"><a class="d-comp__link" href="box-plot-chart.html">
+        <span class="d-comp__text"><b class="d-comp__name">BoxPlotChart</b><span class="d-comp__purpose">Comparing distributions side by side.</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Beta: new, may change.">Beta · not reviewed</span><span class="d-review-badge" data-review-badge="BoxPlotChart"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="TreemapChart"><a class="d-comp__link" href="treemap-chart.html">
+        <span class="d-comp__text"><b class="d-comp__name">TreemapChart</b><span class="d-comp__purpose">Hierarchical part-to-whole by area.</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Beta: new, may change.">Beta · not reviewed</span><span class="d-review-badge" data-review-badge="TreemapChart"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="Status"><a class="d-comp__link" href="status.html">
+        <span class="d-comp__text"><b class="d-comp__name">Status</b><span class="d-comp__purpose">Labelled readiness row (label + readiness icon/text).</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="Status"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="AvatarGroup"><a class="d-comp__link" href="avatar-group.html">
+        <span class="d-comp__text"><b class="d-comp__name">AvatarGroup</b><span class="d-comp__purpose">A row of people that keeps a fixed width: at most max avatars (default 4), overlapping slightly, each with a ring of the surface colour so the overlaps read, then a &quot;+N&quot; chip the size of the avatars (Label medium,…</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="AvatarGroup"></span></span>
+      </a></li>
       <li class="d-comp" data-name="RegionState"><a class="d-comp__link" href="region-state.html">
         <span class="d-comp__text"><b class="d-comp__name">RegionState</b><span class="d-comp__purpose">Every state a region can be in when it has no content to show (G6-4, was EmptyState, an alias until 3.0): first run, empty, all done, error, no access, no results, loading.</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="RegionState"></span></span>
@@ -686,6 +731,10 @@
       <li class="d-comp" data-name="InlineLoading"><a class="d-comp__link" href="inline-loading.html">
         <span class="d-comp__text"><b class="d-comp__name">InlineLoading</b><span class="d-comp__purpose">A small loader and text in a line: the end of a list that is appending items (&quot;Loading more…&quot;), a panel row, saving (&quot;Saving…&quot;).</span></span>
         <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="InlineLoading"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="ToastNotification"><a class="d-comp__link" href="toast-notification.html">
+        <span class="d-comp__text"><b class="d-comp__name">ToastNotification</b><span class="d-comp__purpose">Rule 14.12; show one with IFS.toast.</span></span>
+        <span class="d-comp__badges"><span class="d-review-badge" data-review-badge="ToastNotification"></span></span>
       </a></li>
       <li class="d-comp" data-name="Liquid metal"><a class="d-comp__link" href="liquid-metal.html">
         <span class="d-comp__text"><b class="d-comp__name">Liquid metal</b><span class="d-comp__purpose">Moving metal backgrounds for heroes, banners and covers, in steel, purple and copper.</span></span>
@@ -701,275 +750,287 @@
     <details class="d-more-list" id="pattern-parts"><summary>Pattern parts <span class="d-softer">55</span></summary><ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="DataTable"><a class="d-comp__link" href="data-table.html">
         <span class="d-comp__text"><b class="d-comp__name">DataTable</b><span class="d-comp__purpose">The table with the Table pattern built in: filters, search, sort, ranking and preview.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="DataTable"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DataTable"></span></span>
       </a></li>
       <li class="d-comp" data-name="TruncatedText"><a class="d-comp__link" href="truncated-text.html">
         <span class="d-comp__text"><b class="d-comp__name">TruncatedText</b><span class="d-comp__purpose">A long name that shortens to fit, with the full name in a tooltip.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="TruncatedText"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="TruncatedText"></span></span>
       </a></li>
       <li class="d-comp" data-name="FilterPanel"><a class="d-comp__link" href="filter-panel.html">
         <span class="d-comp__text"><b class="d-comp__name">FilterPanel</b><span class="d-comp__purpose">The filter surface for a map or a special table that needs filters beyond its columns (rule 14.5, tables filter with their column filters).</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="FilterPanel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="FilterPanel"></span></span>
       </a></li>
       <li class="d-comp" data-name="RecordPreview"><a class="d-comp__link" href="record-preview.html">
         <span class="d-comp__text"><b class="d-comp__name">RecordPreview</b><span class="d-comp__purpose">A side panel with a record’s details, opened from a table row.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="RecordPreview"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="RecordPreview"></span></span>
       </a></li>
       <li class="d-comp" data-name="CooperRecommendations"><a class="d-comp__link" href="cooper-recommendations.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperRecommendations</b><span class="d-comp__purpose">The whole recommendation flow: Cooper’s chip, the window and each change.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CooperRecommendations"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CooperRecommendations"></span></span>
       </a></li>
       <li class="d-comp" data-name="CooperHistory"><a class="d-comp__link" href="cooper-history.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperHistory</b><span class="d-comp__purpose">The whole chat history: folders, search, pin, move and delete.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CooperHistory"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CooperHistory"></span></span>
       </a></li>
       <li class="d-comp" data-name="CooperLimitsNote"><a class="d-comp__link" href="cooper-limits-note.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperLimitsNote</b><span class="d-comp__purpose">The standing line under the chat input: Cooper can make mistakes; check the sources.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CooperLimitsNote"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CooperLimitsNote"></span></span>
       </a></li>
       <li class="d-comp" data-name="CooperProgress"><a class="d-comp__link" href="cooper-progress.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperProgress</b><span class="d-comp__purpose">The line that shows what Cooper is working on, step by step.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CooperProgress"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CooperProgress"></span></span>
       </a></li>
       <li class="d-comp" data-name="CooperMessage"><a class="d-comp__link" href="cooper-message.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperMessage</b><span class="d-comp__purpose">An answer from Cooper, with its steps, content and follow-ups.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CooperMessage"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CooperMessage"></span></span>
       </a></li>
       <li class="d-comp" data-name="HistorySearch"><a class="d-comp__link" href="history-search.html">
         <span class="d-comp__text"><b class="d-comp__name">HistorySearch</b><span class="d-comp__purpose">History search overlay (Patterns &quot;History- search&quot; 67:125364): search field + results grouped by time, matches highlighted.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="HistorySearch"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="HistorySearch"></span></span>
       </a></li>
       <li class="d-comp" data-name="RecommendationImpact"><a class="d-comp__link" href="recommendation-impact.html">
         <span class="d-comp__text"><b class="d-comp__name">RecommendationImpact</b><span class="d-comp__purpose">The two metrics a Cooper recommendation affects most.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="RecommendationImpact"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="RecommendationImpact"></span></span>
       </a></li>
       <li class="d-comp" data-name="RecommendationGroup"><a class="d-comp__link" href="recommendation-group.html">
         <span class="d-comp__text"><b class="d-comp__name">RecommendationGroup</b><span class="d-comp__purpose">A group of Cooper recommendations, by framework column.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="RecommendationGroup"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="RecommendationGroup"></span></span>
       </a></li>
       <li class="d-comp" data-name="RecommendationItem"><a class="d-comp__link" href="recommendation-item.html">
         <span class="d-comp__text"><b class="d-comp__name">RecommendationItem</b><span class="d-comp__purpose">One Cooper recommendation in the list, which expands.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="RecommendationItem"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="RecommendationItem"></span></span>
       </a></li>
       <li class="d-comp" data-name="RecommendationDetail"><a class="d-comp__link" href="recommendation-detail.html">
         <span class="d-comp__text"><b class="d-comp__name">RecommendationDetail</b><span class="d-comp__purpose">One recommendation in Shape mode: what changes, its impact, decline or apply.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="RecommendationDetail"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="RecommendationDetail"></span></span>
       </a></li>
       <li class="d-comp" data-name="CooperChat"><a class="d-comp__link" href="cooper-chat.html">
         <span class="d-comp__text"><b class="d-comp__name">CooperChat</b><span class="d-comp__purpose">The whole Cooper chat: sizes, sending, answers, stop and errors.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CooperChat"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CooperChat"></span></span>
       </a></li>
       <li class="d-comp" data-name="CommentCallout"><a class="d-comp__link" href="comment-callout.html">
         <span class="d-comp__text"><b class="d-comp__name">CommentCallout</b><span class="d-comp__purpose">A comment thread opened on the canvas, next to its pin.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CommentCallout"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CommentCallout"></span></span>
       </a></li>
       <li class="d-comp" data-name="CommentsPanel"><a class="d-comp__link" href="comments-panel.html">
         <span class="d-comp__text"><b class="d-comp__name">CommentsPanel</b><span class="d-comp__purpose">All comments on a record in a panel: filter, search and open.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CommentsPanel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CommentsPanel"></span></span>
       </a></li>
       <li class="d-comp" data-name="LiveCursors"><a class="d-comp__link" href="live-cursors.html">
         <span class="d-comp__text"><b class="d-comp__name">LiveCursors</b><span class="d-comp__purpose">Shows where other people are working, live.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="LiveCursors"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="LiveCursors"></span></span>
       </a></li>
       <li class="d-comp" data-name="CollaborationBadge"><a class="d-comp__link" href="collaboration-badge.html">
         <span class="d-comp__text"><b class="d-comp__name">CollaborationBadge</b><span class="d-comp__purpose">A request from a collaborator on a table row, which opens where it came from.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CollaborationBadge"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CollaborationBadge"></span></span>
       </a></li>
       <li class="d-comp" data-name="CollaboratorsButton"><a class="d-comp__link" href="collaborators-button.html">
         <span class="d-comp__text"><b class="d-comp__name">CollaboratorsButton</b><span class="d-comp__purpose">The collaborators button in a header: faces and a count.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CollaboratorsButton"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CollaboratorsButton"></span></span>
       </a></li>
       <li class="d-comp" data-name="RoleSelect"><a class="d-comp__link" href="role-select.html">
         <span class="d-comp__text"><b class="d-comp__name">RoleSelect</b><span class="d-comp__purpose">Picks a collaborator’s role.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="RoleSelect"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="RoleSelect"></span></span>
       </a></li>
       <li class="d-comp" data-name="CollaboratorRow"><a class="d-comp__link" href="collaborator-row.html">
         <span class="d-comp__text"><b class="d-comp__name">CollaboratorRow</b><span class="d-comp__purpose">Part of the collaboration and comments family.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CollaboratorRow"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CollaboratorRow"></span></span>
       </a></li>
       <li class="d-comp" data-name="CollaboratorSection"><a class="d-comp__link" href="collaborator-section.html">
         <span class="d-comp__text"><b class="d-comp__name">CollaboratorSection</b><span class="d-comp__purpose">A section in the collaborators panel.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CollaboratorSection"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CollaboratorSection"></span></span>
       </a></li>
       <li class="d-comp" data-name="RoleFilter"><a class="d-comp__link" href="role-filter.html">
         <span class="d-comp__text"><b class="d-comp__name">RoleFilter</b><span class="d-comp__purpose">Filters collaborators by role.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="RoleFilter"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="RoleFilter"></span></span>
       </a></li>
       <li class="d-comp" data-name="CollaboratorsPanel"><a class="d-comp__link" href="collaborators-panel.html">
         <span class="d-comp__text"><b class="d-comp__name">CollaboratorsPanel</b><span class="d-comp__purpose">Everyone on a record: joined, invited and suggested by Cooper.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CollaboratorsPanel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CollaboratorsPanel"></span></span>
       </a></li>
       <li class="d-comp" data-name="CollaboratorsMenu"><a class="d-comp__link" href="collaborators-menu.html">
         <span class="d-comp__text"><b class="d-comp__name">CollaboratorsMenu</b><span class="d-comp__purpose">The whole collaboration flow: the button, the panel, invite and remove.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CollaboratorsMenu"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CollaboratorsMenu"></span></span>
       </a></li>
       <li class="d-comp" data-name="InviteCollaboratorModal"><a class="d-comp__link" href="invite-collaborator-modal.html">
         <span class="d-comp__text"><b class="d-comp__name">InviteCollaboratorModal</b><span class="d-comp__purpose">Invites people to a record with a role and a brief.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="InviteCollaboratorModal"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="InviteCollaboratorModal"></span></span>
       </a></li>
       <li class="d-comp" data-name="RemoveCollaboratorModal"><a class="d-comp__link" href="remove-collaborator-modal.html">
         <span class="d-comp__text"><b class="d-comp__name">RemoveCollaboratorModal</b><span class="d-comp__purpose">Confirms removing a collaborator from a record.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="RemoveCollaboratorModal"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="RemoveCollaboratorModal"></span></span>
       </a></li>
       <li class="d-comp" data-name="CompareView"><a class="d-comp__link" href="compare-view.html">
         <span class="d-comp__text"><b class="d-comp__name">CompareView</b><span class="d-comp__purpose">Two versions of a record side by side, with the differences marked.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="CompareView"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="CompareView"></span></span>
       </a></li>
       <li class="d-comp" data-name="ActivityPanel"><a class="d-comp__link" href="activity-panel.html">
         <span class="d-comp__text"><b class="d-comp__name">ActivityPanel</b><span class="d-comp__purpose">The activity of a record: its version history and log, filtered by type or person.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="ActivityPanel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ActivityPanel"></span></span>
       </a></li>
       <li class="d-comp" data-name="ReadinessFacts"><a class="d-comp__link" href="readiness-facts.html">
         <span class="d-comp__text"><b class="d-comp__name">ReadinessFacts</b><span class="d-comp__purpose">The facts behind a readiness check.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="ReadinessFacts"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ReadinessFacts"></span></span>
       </a></li>
       <li class="d-comp" data-name="ReadinessSection"><a class="d-comp__link" href="readiness-section.html">
         <span class="d-comp__text"><b class="d-comp__name">ReadinessSection</b><span class="d-comp__purpose">One readiness card that folds open.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="ReadinessSection"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ReadinessSection"></span></span>
       </a></li>
       <li class="d-comp" data-name="ReadinessEvaluation"><a class="d-comp__link" href="readiness-evaluation.html">
         <span class="d-comp__text"><b class="d-comp__name">ReadinessEvaluation</b><span class="d-comp__purpose">Pattern helper: Readiness Evaluation sidebar content — built from ProgressRing, Status (kind readiness), ReadinessSection (place it in IFS.Panel).</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="ReadinessEvaluation"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ReadinessEvaluation"></span></span>
       </a></li>
       <li class="d-comp" data-name="ApprovalChainPanel"><a class="d-comp__link" href="approval-chain-panel.html">
         <span class="d-comp__text"><b class="d-comp__name">ApprovalChainPanel</b><span class="d-comp__purpose">The approval chain shown in a panel.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="ApprovalChainPanel"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ApprovalChainPanel"></span></span>
       </a></li>
       <li class="d-comp" data-name="ApprovalChainTable"><a class="d-comp__link" href="approval-chain-table.html">
         <span class="d-comp__text"><b class="d-comp__name">ApprovalChainTable</b><span class="d-comp__purpose">Pattern helper: the approval chain table with note/push/filter rules — built on the kit Table (IFS.Table in a table card) with Status (kind approval), Avatar, Button, Menu, Popover, Search, Chip, TextArea, Tooltip,…</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="ApprovalChainTable"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ApprovalChainTable"></span></span>
       </a></li>
       <li class="d-comp" data-name="DocumentRow"><a class="d-comp__link" href="document-row.html">
         <span class="d-comp__text"><b class="d-comp__name">DocumentRow</b><span class="d-comp__purpose">Pattern: DocumentRow — one document in the list: FileCard (middle-truncated name with tooltip) + a ⋮ Menu or a Download button.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="DocumentRow"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DocumentRow"></span></span>
       </a></li>
       <li class="d-comp" data-name="DocumentsPopover"><a class="d-comp__link" href="documents-popover.html">
         <span class="d-comp__text"><b class="d-comp__name">DocumentsPopover</b><span class="d-comp__purpose">The documents of a record in a popover: open, remove and upload.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="DocumentsPopover"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DocumentsPopover"></span></span>
       </a></li>
       <li class="d-comp" data-name="DocumentsContext"><a class="d-comp__link" href="documents-context.html">
         <span class="d-comp__text"><b class="d-comp__name">DocumentsContext</b><span class="d-comp__purpose">Cooper’s context in the bottom bar: the record’s documents and upload.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="DocumentsContext"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DocumentsContext"></span></span>
       </a></li>
       <li class="d-comp" data-name="DocumentsDropArea"><a class="d-comp__link" href="documents-drop-area.html">
         <span class="d-comp__text"><b class="d-comp__name">DocumentsDropArea</b><span class="d-comp__purpose">Lets people drop files anywhere on the page to upload them.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="DocumentsDropArea"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DocumentsDropArea"></span></span>
       </a></li>
       <li class="d-comp" data-name="DocumentsFeedback"><a class="d-comp__link" href="documents-feedback.html">
         <span class="d-comp__text"><b class="d-comp__name">DocumentsFeedback</b><span class="d-comp__purpose">Upload progress and results under the page header.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="DocumentsFeedback"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="DocumentsFeedback"></span></span>
       </a></li>
       <li class="d-comp" data-name="EvidenceSection"><a class="d-comp__link" href="evidence-section.html">
         <span class="d-comp__text"><b class="d-comp__name">EvidenceSection</b><span class="d-comp__purpose">A section of the evidence chain, such as why a value is flagged.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="EvidenceSection"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="EvidenceSection"></span></span>
       </a></li>
       <li class="d-comp" data-name="PeerBenchmark"><a class="d-comp__link" href="peer-benchmark.html">
         <span class="d-comp__text"><b class="d-comp__name">PeerBenchmark</b><span class="d-comp__purpose">How a value compares with peers, with the median marked.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="PeerBenchmark"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="PeerBenchmark"></span></span>
       </a></li>
       <li class="d-comp" data-name="EvidenceChainDrawer"><a class="d-comp__link" href="evidence-chain-drawer.html">
         <span class="d-comp__text"><b class="d-comp__name">EvidenceChainDrawer</b><span class="d-comp__purpose">Why a Cooper value is trusted: strength, rationale, sources and peers.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="EvidenceChainDrawer"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="EvidenceChainDrawer"></span></span>
       </a></li>
       <li class="d-comp" data-name="IssueSolution"><a class="d-comp__link" href="issue-solution.html">
         <span class="d-comp__text"><b class="d-comp__name">IssueSolution</b><span class="d-comp__purpose">One issue and its proposed solution in the trace report.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="IssueSolution"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="IssueSolution"></span></span>
       </a></li>
       <li class="d-comp" data-name="IssueListItem"><a class="d-comp__link" href="issue-list-item.html">
         <span class="d-comp__text"><b class="d-comp__name">IssueListItem</b><span class="d-comp__purpose">Pattern helper: &quot;All&quot; list row — built from ContentCard, Counter, Icon.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="IssueListItem"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="IssueListItem"></span></span>
       </a></li>
       <li class="d-comp" data-name="IssueAnswerField"><a class="d-comp__link" href="issue-answer-field.html">
         <span class="d-comp__text"><b class="d-comp__name">IssueAnswerField</b><span class="d-comp__purpose">Pattern helper: My-answer input — built from TextField M (State=Typing, ✕ + ✓ on the right).</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="IssueAnswerField"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="IssueAnswerField"></span></span>
       </a></li>
       <li class="d-comp" data-name="IssueKindSwitch"><a class="d-comp__link" href="issue-kind-switch.html">
         <span class="d-comp__text"><b class="d-comp__name">IssueKindSwitch</b><span class="d-comp__purpose">Segmented control between issue kinds (15).</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="IssueKindSwitch"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="IssueKindSwitch"></span></span>
       </a></li>
       <li class="d-comp" data-name="IssueNavigator"><a class="d-comp__link" href="issue-navigator.html">
         <span class="d-comp__text"><b class="d-comp__name">IssueNavigator</b><span class="d-comp__purpose">Pattern helper: item-by-item walkthrough — built from Pager (progress=&quot;resolved&quot;), IssueSolution, IssueListItem, IssueAnswerField, Button.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="IssueNavigator"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="IssueNavigator"></span></span>
       </a></li>
       <li class="d-comp" data-name="ConfidenceGates"><a class="d-comp__link" href="confidence-gates.html">
         <span class="d-comp__text"><b class="d-comp__name">ConfidenceGates</b><span class="d-comp__purpose">The confidence gates a record passes before it moves on.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="ConfidenceGates"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="ConfidenceGates"></span></span>
       </a></li>
       <li class="d-comp" data-name="SystemConfidence"><a class="d-comp__link" href="system-confidence.html">
         <span class="d-comp__text"><b class="d-comp__name">SystemConfidence</b><span class="d-comp__purpose">Pattern helper: System Confidence panel — built from Panel, ContentCard, ConfidenceGates, IssueKindSwitch, IssueNavigator.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="SystemConfidence"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="SystemConfidence"></span></span>
       </a></li>
       <li class="d-comp" data-name="TraceReport"><a class="d-comp__link" href="trace-report.html">
         <span class="d-comp__text"><b class="d-comp__name">TraceReport</b><span class="d-comp__purpose">Pattern helper: Trace Report — built from Drawer / Panel, IssueKindSwitch, IssueNavigator, Button.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="TraceReport"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="TraceReport"></span></span>
       </a></li>
       <li class="d-comp" data-name="WidgetFrame"><a class="d-comp__link" href="widget-frame.html">
         <span class="d-comp__text"><b class="d-comp__name">WidgetFrame</b><span class="d-comp__purpose">Pattern: WidgetFrame — the frame every widget on a dashboard / report is drawn in.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="WidgetFrame"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="WidgetFrame"></span></span>
       </a></li>
       <li class="d-comp" data-name="WidgetBoard"><a class="d-comp__link" href="widget-board.html">
         <span class="d-comp__text"><b class="d-comp__name">WidgetBoard</b><span class="d-comp__purpose">A dashboard or report made of widgets: add, move, resize and undo.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="WidgetBoard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="WidgetBoard"></span></span>
       </a></li>
       <li class="d-comp" data-name="WidgetsDrawer"><a class="d-comp__link" href="widgets-drawer.html">
         <span class="d-comp__text"><b class="d-comp__name">WidgetsDrawer</b><span class="d-comp__purpose">The drawer of widgets that can be added to a board.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="WidgetsDrawer"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span class="d-review-badge" data-review-badge="WidgetsDrawer"></span></span>
       </a></li>
       <li class="d-comp" data-name="NotificationTray"><a class="d-comp__link" href="notification-tray.html">
         <span class="d-comp__text"><b class="d-comp__name">NotificationTray</b><span class="d-comp__purpose">Pattern helper: the notification tray — built from Drawer + SegmentedControl + NotificationCard (+ RegionState when empty).</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--neutral">Pattern part</span><span class="d-review-badge" data-review-badge="NotificationTray"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--neutral" title="Pattern part: a working part of a pattern, used inside it rather than on its own.">Pattern part</span><span class="d-review-badge" data-review-badge="NotificationTray"></span></span>
       </a></li></ul></details>
-    <details class="d-more-list" id="legacy"><summary>Legacy <span class="d-softer">9</span></summary><ul class="d-comp-grid d-comp-grid--compact">
+    <details class="d-more-list" id="legacy"><summary>Legacy <span class="d-softer">12</span></summary><ul class="d-comp-grid d-comp-grid--compact">
       <li class="d-comp" data-name="Snackbar"><a class="d-comp__link" href="snackbar.html">
         <span class="d-comp__text"><b class="d-comp__name">Snackbar</b><span class="d-comp__purpose">The snackbar notification: the result of the person’s own action, or something done elsewhere or by someone else.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="Snackbar"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="Snackbar"></span></span>
       </a></li>
       <li class="d-comp" data-name="EmptyState"><a class="d-comp__link" href="empty-state.html">
         <span class="d-comp__text"><b class="d-comp__name">EmptyState</b><span class="d-comp__purpose">EmptyState: the old name of RegionState (G6-4), deprecated until 3.0 (warns once): use RegionState.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="EmptyState"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="EmptyState"></span></span>
       </a></li>
       <li class="d-comp" data-name="LoadingMore"><a class="d-comp__link" href="loading-more.html">
         <span class="d-comp__text"><b class="d-comp__name">LoadingMore</b><span class="d-comp__purpose">LoadingMore: the old name of InlineLoading (G6-4), deprecated until 3.0 (warns once): use InlineLoading.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="LoadingMore"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="LoadingMore"></span></span>
       </a></li>
       <li class="d-comp" data-name="LoadingRegion"><a class="d-comp__link" href="loading-region.html">
         <span class="d-comp__text"><b class="d-comp__name">LoadingRegion</b><span class="d-comp__purpose">Marks a region as loading and shows its skeleton, announced once to screen readers.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="LoadingRegion"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="LoadingRegion"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="StatusIndicator"><a class="d-comp__link" href="status-indicator.html">
+        <span class="d-comp__text"><b class="d-comp__name">StatusIndicator</b><span class="d-comp__purpose">StatusIndicator: the old name of Indicator with no text (G6-6), deprecated until 3.0 (warns once).</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="StatusIndicator"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="RiskStatus"><a class="d-comp__link" href="risk-status.html">
+        <span class="d-comp__text"><b class="d-comp__name">RiskStatus</b><span class="d-comp__purpose">RiskStatus: the old name of Status kind=&quot;risk&quot; (chip) (G6-7), deprecated until 3.0 (warns once).</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="RiskStatus"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="ReadinessStatus"><a class="d-comp__link" href="readiness-status.html">
+        <span class="d-comp__text"><b class="d-comp__name">ReadinessStatus</b><span class="d-comp__purpose">ReadinessStatus: the old name of Status kind=&quot;readiness&quot; (row) (G6-7), deprecated until 3.0 (warns once). type done = success.</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="ReadinessStatus"></span></span>
+      </a></li>
+      <li class="d-comp" data-name="ApprovalStatus"><a class="d-comp__link" href="approval-status.html">
+        <span class="d-comp__text"><b class="d-comp__name">ApprovalStatus</b><span class="d-comp__purpose">The approval state of a record: a status with who approved and when.</span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="ApprovalStatus"></span></span>
       </a></li>
       <li class="d-comp" data-name="VersionHistory"><a class="d-comp__link" href="version-history.html">
         <span class="d-comp__text"><b class="d-comp__name">VersionHistory</b><span class="d-comp__purpose">The versions of a record, each with its changes.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="VersionHistory"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="VersionHistory"></span></span>
       </a></li>
       <li class="d-comp" data-name="ApprovalChain"><a class="d-comp__link" href="approval-chain.html">
         <span class="d-comp__text"><b class="d-comp__name">ApprovalChain</b><span class="d-comp__purpose">The approval history of a record: who approved what, in order.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="ApprovalChain"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="ApprovalChain"></span></span>
       </a></li>
       <li class="d-comp" data-name="FileCard"><a class="d-comp__link" href="file-card.html">
         <span class="d-comp__text"><b class="d-comp__name">FileCard</b><span class="d-comp__purpose">An uploaded document.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="FileCard"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="FileCard"></span></span>
       </a></li>
       <li class="d-comp" data-name="VersionCard"><a class="d-comp__link" href="version-card.html">
         <span class="d-comp__text"><b class="d-comp__name">VersionCard</b><span class="d-comp__purpose">A version entry with change list.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="VersionCard"></span></span>
-      </a></li>
-      <li class="d-comp" data-name="ToastNotification"><a class="d-comp__link" href="toast-notification.html">
-        <span class="d-comp__text"><b class="d-comp__name">ToastNotification</b><span class="d-comp__purpose">Rule 14.12; show one with IFS.toast.</span></span>
-        <span class="d-comp__badges"><span class="d-status d-status--warning">Legacy</span><span class="d-review-badge" data-review-badge="ToastNotification"></span></span>
+        <span class="d-comp__badges"><span class="d-status d-status--warning" title="Legacy: kept for older screens; new screens use what this page names instead.">Legacy</span><span class="d-review-badge" data-review-badge="VersionCard"></span></span>
       </a></li></ul></details>
   </section>
-  <footer class="d-foot"><div>Generated from the kit 2.0.13 (<code>dist/api.md</code>, <code>guide/components.md</code>, the gallery). Groups follow the component review.</div></footer>
+  <footer class="d-foot"><div>Generated from the kit 2.0.14 (<code>dist/api.md</code>, <code>guide/components.md</code>, the gallery). Groups follow the component review.</div></footer>
 </div>
 
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
 </body>
 </html>

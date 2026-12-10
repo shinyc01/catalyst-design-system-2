@@ -26,6 +26,8 @@
 .d-tx-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-400); inline-size: 100%; max-inline-size: 24rem; padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); }
 .d-tx-row__name { display: flex; flex-direction: column; min-inline-size: 0; font: var(--font-body-m-regular); }
 .d-tx-row__name b { font: var(--font-label-m-medium); letter-spacing: var(--font-label-m-medium-tracking); }
+/* the "Don't" status dot inside a Badge, drawn from current parts (F6 B, owner Dec 10; the retired Badge indicator prop is gone) */
+.d-tx-dot .ifs-status-indicator { display: inline-block; vertical-align: middle; margin-inline-end: var(--space-100); }
 .d-tx-meta { color: var(--color-text-softer); }
 .d-tx-figs { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-100); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); min-inline-size: 10rem; }
 .d-tx-figs--prop { font-variant-numeric: normal; }

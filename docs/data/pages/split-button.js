@@ -34,7 +34,7 @@ window.CATALYST_PAGE = (function () {
       items: [
         { name: 'Rest', text: 'Two halves: the main action and the caret.', render: t => S({ type: t, items: APPROVE }, 'Approve') },
         { name: 'Disabled', text: 'Both halves, with a reason in a tooltip (rule 9.10).', render: t => S({ type: t, disabled: true, disabledReason: 'Only reviewers can approve', items: APPROVE }, 'Approve') },
-        { name: 'Done', text: 'After the action: disabled, with a check and the outcome as its label.', render: t => S({ type: t, disabled: true, iconLeft: 'system-check' }, 'Approved') },
+        { name: 'Done', text: 'After the action: disabled, with a check and the outcome as its label.', render: t => S({ type: t, disabled: true, disabledReason: false /* F5 (owner Dec 10): a plain disable, the done label says why */, iconLeft: 'system-check' }, 'Approved') },
       ],
     },
     anatomy: {

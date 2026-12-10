@@ -150,7 +150,7 @@
       { kind: 'dont', cap: 'Don’t put a status dot on a category tag.', why: 'It reads as a second status the object doesn’t have.',
         el: () => h('div', { className: 'd-tx-row', 'data-sample': '', 'data-density': dens },
           h('div', { className: 'd-tx-row__name' }, h('b', null, 'Substation 12 rebuild'), meta('FY27')),
-          h(IFS.Inline, { gap: '200', align: 'center' }, h(IFS.Badge, { color: 'white', indicator: 'success' }, 'Capital'), h(IFS.Indicator, { type: 'neutral', size: 's' }, 'Draft'))) },
+          h(IFS.Inline, { gap: '200', align: 'center' }, h(IFS.Badge, { color: 'white', className: 'd-tx-dot' }, h(IFS.Indicator, { type: 'success', 'aria-hidden': true }), 'Capital'), h(IFS.Indicator, { type: 'neutral', size: 's' }, 'Draft'))) },
     ],
     'tabular': [
       { kind: 'do', cap: 'Use tabular figures in columns people compare.',

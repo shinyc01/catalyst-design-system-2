@@ -1,19 +1,19 @@
 # Catalyst Design System 2.0
 
-The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.13**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
+The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.14**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
 
 ## Use it
 
 | What | Where |
 |---|---|
 | Prototype bundle (exposes `window.IFS` and `window.Catalyst`) | `dist/ifs-ds.js`, `dist/ifs-ds.css` |
-| Over the CDN, pinned (use this in a product) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.13/dist/ifs-ds.js` (and `.css`) |
+| Over the CDN, pinned (use this in a product) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.14/dist/ifs-ds.js` (and `.css`) |
 | Over the CDN, latest build (GitHub Pages on `main`; prototypes only, it changes with every merge) | `https://shinyc01.github.io/catalyst-design-system-2/dist/ifs-ds.js` (and `.css`) |
 | Prototype starter | `template.html` |
 | Storybook (every component, density switch in the toolbar) | https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/ |
 | Demo: six Catalyst screens, Display settings behind the gear icon | https://shinyc01.github.io/catalyst-design-system-2/demo/ |
 
-**Start here (2.0.13).** 1. Pin a version: the tag URL above, never the latest build ([guide/release.md](guide/release.md)). 2. Copy `template.html` and change the two kit URLs to the pinned ones. 3. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md), [dist/api.md](dist/api.md) for props and [guide/words.md](guide/words.md) for the words.
+**Start here (2.0.14).** 1. Pin a version: the tag URL above, never the latest build ([guide/release.md](guide/release.md)). 2. Copy `template.html` and change the two kit URLs to the pinned ones. 3. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md), [dist/api.md](dist/api.md) for props and [guide/words.md](guide/words.md) for the words.
 
 Every component is `IFS.<Name>` (for example `IFS.Button`, `IFS.DataTable`); `IFS.format` formats numbers, money and dates; `IFS.Stack` / `IFS.Inline` lay out screens.
 
@@ -213,13 +213,17 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Accessibility (post-build axe sweep): `CommentComposer` `aria-multiline`; `Combobox` keeps `aria-controls` valid while "Searching…"; an unnamed `Avatar` is `aria-hidden`; dimmed `DataVizBar` values and `MapPinDot` counts stay readable; `ExploreHeader` rises to the popover layer, so its lists are never drawn under the next element (A11Y L8); `PeerBenchmark` is a `dl`; `DocumentRow` names its rows; `BottomSheet` explore has no "{label}" default.
     - Stroke widths in components read the roles `--border-width-selected` (2) and `--border-width-emphasis` (4).
     - Audit round 4 (Nov 26 night): `--color-state-current` → `--color-state-selected` and `--color-state-hover-strong` → `--color-state-strong-hover` (rule 11.6; new in 2.0.7, so no alias), nested under `color.state` in tokens.json; the deprecated element-* state names point at the state tokens. The selected segment keeps its 40% outline on hover and press; the remaining cards, rows, options and toggles follow rule 7.1 (hover, pressed); hairlines read `--border-width-default`. The current nav-tree row keeps its focus ring; table filter buttons are named from plain text (`filterLabel`); a counted `SegmentedControl` warns when it has no name; the full Cooper panel and `HomeRowCard` reflow at 320; the keyboard-active option gets the inset ring; `NodeCard`'s button covers the card; a `FileCard` without `onClick` is no Tab stop; the gallery back buttons name their destination.
-- **2.0.14 (in progress)**: the owner's Dec 10 answers to the 2.0.13 follow-ups.
+- **2.0.14** (Dec 10): the owner's Dec 10 answers to the 2.0.13 follow-ups, the restored data components in `dist/api.md`, and a review status on every docs page.
   - **Changed**
     - Light chart hover (F2 C): the other marks keep 55% of their colour and mix in the card, solid (the look of opacity .55, never see-through, so gridlines never show through; rule 10.6). Every chart type, legend swatches, Sankey, timeline bars, map pins, `DataVizBar` and `MapPinDot`; new roles `--color-data-viz-dim-amount` and `--color-data-viz-dim-mix` (Dark keeps its look: brightness .45, saturate .7).
     - Red and info `Badge` text read their own roles, `--color-text-badge-danger` / `--color-text-badge-info`, one palette step stronger (Dark red danger 300; Light red danger 700, info info 800), so they keep 4.5:1 on hovered and pressed table rows (7-B1 B).
     - Dark `--color-border-on-overlay` core 300 (was core 120), so the Activity compare dropdown's field edge shows at rest; rule 1.4: Dark lines at rest are core 300 or lighter (lower steps only for pressed and disabled).
     - Demo map overview: the disabled "Add node" says "Active frameworks can’t be edited. Create a new version to make changes." (F4 C).
     - Plain disables (F5): `CollaboratorRow`'s "Notified" button and `HomeRowCard`'s Open arrow while loading pass `disabledReason={false}`, and the gallery's plain disabled examples (AddNodeButton, FloatingBar, Modal, SplitButton) are marked the same, so those pages no longer warn.
+  - **Fixed**
+    - `dist/api.md` had lost 14 data components since the Group 6 commit (`Badge`, `Indicator`, `StatusIndicator`, `Status`, `RiskStatus`, `ReadinessStatus`, `ApprovalStatus`, `Avatar`, `AvatarGroup`, `StatCard`, `ContentCard`, `Table`, `NotificationCard`, `ProgressBar`), so the 2.0.13 docs site left them out of the index and side nav. They are back, with their pages.
+  - **Docs website**
+    - Every component page shows a review status: Stable (review groups 1–6, plus Icon, Logo, InlineLoading, RegionState and ToastNotification), "Not reviewed yet" (groups 7–12, with a short note and a tooltip on the badge), "Beta · not reviewed" (BoxPlotChart, TreemapChart) or Legacy. The components index has a legend with the counts. Patterns built on components that are not reviewed yet say so too (Tables, Explore, Cooper). ToastNotification no longer shows as Legacy (its page read the Snackbar alias note), and Status (G6-7) shows Stable with the rest of group 6.
 - **2.0.13** (Dec 10): the owner decisions of Dec 10.
   - **Renamed (old names are aliases until 3.0, each warns once)**
     - Snackbar is renamed ToastNotification (owner Dec 10); Snackbar stays an alias until 3.0 (warns once); classes keep ifs-snackbar until the class-prefix sweep.

@@ -7,14 +7,14 @@
 <title>TreemapChart – Components – Catalyst Design System</title>
 <meta name="description" content="TreemapChart: Hierarchical part-to-whole by area.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102255">
 </head>
 <body data-root="../" data-page="treemap-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
     <h1>TreemapChart</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info">Beta · not reviewed</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.TreemapChart</code></span><span>Figma: chart-treemap — hierarchical part-to-whole by area: tiles grouped by `group` (the groups laid out first</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info" title="Beta: new, may change.">Beta · not reviewed</span><span>Updated Dec 10, 2026 (kit 2.0.14)</span><span><code>IFS.TreemapChart</code></span><span>Figma: chart-treemap — hierarchical part-to-whole by area: tiles grouped by `group` (the groups laid out first</span></div>
     <p class="d-lead">Hierarchical part-to-whole by area.</p>
     <div id="review-slot" data-component="TreemapChart"></div>
   </header>
@@ -44,7 +44,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Hierarchical part-to-whole by area. Squarified tiles, grouped by <code>group</code> (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (<code>groups[].color</code>, as <code>StackedColumnChart levels</code>); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in <code>--color-text</code> or <code>--color-text-inverse</code> by contrast (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>); hover or focus a tile and the others darken; the tooltip gives the value (with <code>delta</code>) and its <code>details</code> breakdown; arrow keys move between tiles. The table view lists item, group, value and share.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><b>Beta, not reviewed:</b> may change (built from the Figma shots, not yet through the data-viz review).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Hierarchical part-to-whole by area. Squarified tiles, grouped by <code>group</code> (groups laid out first, then their items, so a group stays together), a 1 card-colour gap between tiles. Each group takes a family (<code>groups[].color</code>, as <code>StackedColumnChart levels</code>); its biggest item takes the family's dark colour (the legend swatch) and the next ones step up the ramp. The legend names the groups (hovering one dims the others). Name and value sit inside a tile when they fit, in <code>--color-text</code> or <code>--color-text-inverse</code> by contrast (<a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>); hover or focus a tile and the others dim; the tooltip gives the value (with <code>delta</code>) and its <code>details</code> breakdown; arrow keys move between tiles. The table view lists item, group, value and share.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li><b>Beta, not reviewed:</b> may change (built from the Figma shots, not yet through the data-viz review).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -110,7 +110,7 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <p class="d-soft">No props: use it as it is.</p>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.TreemapChart</code></summary><div class="d-kitnotes"><p>BETA, not reviewed: may change after the data-viz review.</p><p>Figma: chart-treemap (9867:132) — hierarchical part-to-whole by area: tiles grouped by <code>group</code> (the groups laid out first, then the</p><p>items inside each, both squarified, so a group stays together), 1 px card-colour gap between tiles (<a href="../kit/guide/rules.html#r-10-9">rule 10.9</a>). Each group takes a</p><p>family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels, default the i-th family);</p><p>its biggest item takes the family's dark colour (sequential step 2, = the legend swatch) and the next ones step up its ramp (3, 4 …),</p><p>so neighbours in a group stay apart. The legend names the groups (hovering one dims the others). Name + value sit inside a tile when</p><p>they fit (the label in --color-text or --color-text-inverse by contrast, <a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>), otherwise the tile is unlabelled (tooltip and</p><p>table still give it). Hover or focus a tile: the others darken; the tooltip gives the value (and delta) and the item's breakdown</p><p>(details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.</p><p>Props: data = [{ label, value, group?, delta?, details?: [{ label, value }] }], groups = [{ key, label, color? }] (no groups = one</p><p>group, no legend), valueLabel (table, default &quot;Value&quot;), format, tooltip(datum, i). + shell props.</p><pre class="d-code"><code>function TreemapChart(props)</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.TreemapChart</code></summary><div class="d-kitnotes"><p>BETA, not reviewed: may change after the data-viz review.</p><p>Figma: chart-treemap (9867:132) — hierarchical part-to-whole by area: tiles grouped by <code>group</code> (the groups laid out first, then the</p><p>items inside each, both squarified, so a group stays together), 1 px card-colour gap between tiles (<a href="../kit/guide/rules.html#r-10-9">rule 10.9</a>). Each group takes a</p><p>family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels, default the i-th family);</p><p>its biggest item takes the family's dark colour (sequential step 2, = the legend swatch) and the next ones step up its ramp (3, 4 …),</p><p>so neighbours in a group stay apart. The legend names the groups (hovering one dims the others). Name + value sit inside a tile when</p><p>they fit (the label in --color-text or --color-text-inverse by contrast, <a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>), otherwise the tile is unlabelled (tooltip and</p><p>table still give it). Hover or focus a tile: the others dim; the tooltip gives the value (and delta) and the item's breakdown</p><p>(details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.</p><p>Props: data = [{ label, value, group?, delta?, details?: [{ label, value }] }], groups = [{ key, label, color? }] (no groups = one</p><p>group, no legend), valueLabel (table, default &quot;Value&quot;), format, tooltip(datum, i). + shell props.</p><pre class="d-code"><code>function TreemapChart(props)</code></pre></div></details>
   </section>
 
 
@@ -123,27 +123,27 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>they fit (the label in --color-text or --color-text-inverse by contrast, <a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>), otherwise the tile is unlabelled (tooltip and</li><li>table still give it). Hover or focus a tile: the others darken; the tooltip gives the value (and delta) and the item's breakdown</li><li>(details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>they fit (the label in --color-text or --color-text-inverse by contrast, <a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>), otherwise the tile is unlabelled (tooltip and</li><li>table still give it). Hover or focus a tile: the others dim; the tooltip gives the value (and delta) and the item's breakdown</li><li>(details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.14: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/curated.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
-<script src="../assets/component-page.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/curated.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
+<script src="../assets/component-page.js?v=202612102255"></script>
 </body>
 </html>

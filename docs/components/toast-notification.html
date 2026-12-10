@@ -7,14 +7,14 @@
 <title>ToastNotification – Components – Catalyst Design System</title>
 <meta name="description" content="ToastNotification: Rule 14.12; show one with `IFS.toast`.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102255">
 </head>
 <body data-root="../" data-page="toast-notification" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#legacy">Icons and imagery</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
     <h1>ToastNotification</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning">Legacy</span><span>Updated Dec 10, 2026 (kit 2.0.13)</span><span><code>IFS.ToastNotification</code></span><span>Figma: snackbar-organism; renamed ToastNotification. IFS.Snackbar is a deprecated alias until 3.0.</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.14)</span><span><code>IFS.ToastNotification</code></span><span>Figma: snackbar-organism; renamed ToastNotification. IFS.Snackbar is a deprecated alias until 3.0.</span></div>
     <p class="d-lead">Rule 14.12; show one with <code>IFS.toast</code>.</p>
     <div id="review-slot" data-component="ToastNotification"></div>
   </header>
@@ -44,7 +44,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>News the user didn't cause (approved, finished); not a success InlineNotification (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>Rule 14.12; show one with <code>IFS.toast</code>. The toast notification covers two cases: the result of your own action (a title, no avatar, e.g. &quot;Optimization completed&quot;, an optional action such as Undo) and something done elsewhere or by someone else (<code>avatar</code>, Avatar M 32, + title, when it closes by itself it stays in the tray as a <code>NotificationCard</code>). The title (Label/M/medium): no place or time. <code>children</code> is one body line, only when it helps, such as why an upload was refused (it was title only); it starts under the title, not under the icon. <code>status=&quot;warning&quot;|&quot;error&quot;</code> adds that status icon before the text (option A, muted: no bar or glow); default none. The icon, the avatar and the actions centre on the title's first line; the text takes all the room the actions leave. Its buttons are Secondary S, never Primary (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>), and sit below the text where the title starts; padding <code>--space-stack</code>, as the inline notification. The close is a ghost icon button, &quot;Dismiss&quot;. Width 25rem (400), at most 100%. Placement: the one top-end stack, <a href="../kit/guide/rules.html#r-4-2">rule 4.2</a> (one page margin in, below the header, 8 apart, newest on top).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Info / warning / error about this region, while you view it: use <a href="inline-notification.html">InlineNotification</a> (was <a href="inline-notification.html">Alert</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Timing (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>): with an action at least 10 s, then until the user's next command elsewhere (a click on a control, an edit, a navigation); without one 5 s by default (5–7 s); hover and focus hold it; Esc closes the newest one without moving focus (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>); one action toast at a time; <code>IFS.toast</code> with the same title and text as one still showing restarts that one's timer instead of adding a second. A pattern that renders its own <a href="toast-notification.html">ToastNotification</a> uses <code>IFS.useToastTiming({ action, duration, onClose })</code>. No live role of its own: <code>IFS.toast</code> announces it (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>).</li><li>Motion: slides in 16 from the end side over 100; closes with a fade and 16 back to the end side in 50 (<a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>News the user didn't cause (approved, finished); not a success InlineNotification (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>Rule 14.12; show one with <code>IFS.toast</code>. The toast notification covers two cases: the result of your own action (a title, no avatar, e.g. &quot;Optimization completed&quot;, an optional action such as Undo) and something done elsewhere or by someone else (<code>avatar</code>, Avatar M 32, + title, when it closes by itself it stays in the tray as a <a href="notification-card.html">NotificationCard</a>). The title (Label/M/medium): no place or time. <code>children</code> is one body line, only when it helps, such as why an upload was refused (it was title only); it starts under the title, not under the icon. <code>status=&quot;warning&quot;|&quot;error&quot;</code> adds that status icon before the text (option A, muted: no bar or glow); default none. The icon, the avatar and the actions centre on the title's first line; the text takes all the room the actions leave. Its buttons are Secondary S, never Primary (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>), and sit below the text where the title starts; padding <code>--space-stack</code>, as the inline notification. The close is a ghost icon button, &quot;Dismiss&quot;. Width 25rem (400), at most 100%. Placement: the one top-end stack, <a href="../kit/guide/rules.html#r-4-2">rule 4.2</a> (one page margin in, below the header, 8 apart, newest on top).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Info / warning / error about this region, while you view it: use <a href="inline-notification.html">InlineNotification</a> (was <a href="inline-notification.html">Alert</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Timing (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>): with an action at least 10 s, then until the user's next command elsewhere (a click on a control, an edit, a navigation); without one 5 s by default (5–7 s); hover and focus hold it; Esc closes the newest one without moving focus (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>); one action toast at a time; <code>IFS.toast</code> with the same title and text as one still showing restarts that one's timer instead of adding a second. A pattern that renders its own <a href="toast-notification.html">ToastNotification</a> uses <code>IFS.useToastTiming({ action, duration, onClose })</code>. No live role of its own: <code>IFS.toast</code> announces it (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>).</li><li>Motion: slides in 16 from the end side over 100; closes with a fade and 16 back to the end side in 50 (<a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>).</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -84,11 +84,11 @@
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">ToastNotification has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Info / warning / error about this region, while you view it.</td><td data-label="Use"><a href="inline-notification.html">InlineNotification</a> (was <a href="inline-notification.html">Alert</a>)</td></tr><tr><td data-label="When">News the user didn't cause (approved, finished).</td><td data-label="Use">Notification (<code>NotificationCard</code> in the tray) + a live <b>ToastNotification</b> with the person's avatar</td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Info / warning / error about this region, while you view it.</td><td data-label="Use"><a href="inline-notification.html">InlineNotification</a> (was <a href="inline-notification.html">Alert</a>)</td></tr><tr><td data-label="When">News the user didn't cause (approved, finished).</td><td data-label="Use">Notification (<a href="notification-card.html">NotificationCard</a> in the tray) + a live <b>ToastNotification</b> with the person's avatar</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="inline-notification.html">InlineNotification</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-9-19">9.19</a> Status messages</li><li><a href="../kit/guide/rules.html#r-14-12">14.12</a> Notifications: two components</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="notification-card.html">NotificationCard</a></li><li><a href="inline-notification.html">InlineNotification</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-9-19">9.19</a> Status messages</li><li><a href="../kit/guide/rules.html#r-14-12">14.12</a> Notifications: two components</li></ul></div></div>
   </section>
   </div>
 
@@ -128,21 +128,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.13: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.14: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/curated.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
-<script src="../assets/component-page.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/curated.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
+<script src="../assets/component-page.js?v=202612102255"></script>
 </body>
 </html>

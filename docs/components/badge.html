@@ -7,14 +7,14 @@
 <title>Badge – Components – Catalyst Design System</title>
 <meta name="description" content="Badge: A short, read-only label for a status or category.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102114">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102114">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102114">
+<link rel="stylesheet" href="../assets/light.css?v=202612102255">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612102255">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102114">
-<link rel="stylesheet" href="../assets/components.css?v=202612102114">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612102114">
+<link rel="stylesheet" href="../assets/site.css?v=202612102255">
+<link rel="stylesheet" href="../assets/components.css?v=202612102255">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612102255">
 </head>
 <body data-root="../" data-page="badge" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">6 · Feedback and status</a></div>
     <h1>Badge</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success">Stable</span><span>Updated Dec 9, 2026 (kit 2.0.12)</span><span><code>IFS.Badge</code></span><span>Figma: badge-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.14)</span><span><code>IFS.Badge</code></span><span>Figma: badge-atom</span></div>
     <p class="d-lead">A short, read-only label for a status or category.</p>
     <div id="review-slot" data-component="Badge"></div>
   </header>
@@ -94,11 +94,11 @@
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">Badge has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Applied filter value or suggestion, clickable.</td><td data-label="Use"><a href="chip.html">Chip</a></td></tr><tr><td data-label="When">Read-only status or category.</td><td data-label="Use"><b>Badge</b>, <a href="indicator.html">Indicator</a></td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Applied filter value or suggestion, clickable.</td><td data-label="Use"><a href="chip.html">Chip</a></td></tr><tr><td data-label="When">Read-only category (Badge) or status (Indicator, Status).</td><td data-label="Use"><b>Badge</b>, <a href="indicator.html">Indicator</a></td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="indicator.html">Indicator</a></li><li><a href="chip.html">Chip</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="indicator.html">Indicator</a></li><li><a href="status.html">Status</a></li><li><a href="chip.html">Chip</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-14-15">14.15</a> Product defaults</li></ul></div></div>
   </section>
   </div>
 
@@ -107,15 +107,15 @@
     <h2 id="code">Example code</h2>
     <p class="d-soft">The kit’s own example code for each example in the Usage tab. Load the kit as in <a href="../start/build.html">Get started for developers</a>.</p>
     <details class="d-code-more d-code-ex" data-pagefind-ignore open><summary>Badge</summary><div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>IFS_GALLERY.push({ name: 'Badge', figma: 'badge-atom (83:52162)', render: () =&gt; &lt;&gt;
-  {['white', 'black', 'red', 'green', 'orange'].map(c =&gt; (
+  {['white', 'red', 'green', 'orange'].map(c =&gt; ( /* owner Dec 10 (Badge-2): black is a deprecated alias of white, no row of its own */
     &lt;Row key={c} label={c}&gt;{['l', 'm', 's'].map(z =&gt; &lt;Badge key={z} color={c} size={z} iconLeft=&quot;system-star-favourite&quot;&gt;{'{label}'}&lt;/Badge&gt;)}&lt;/Row&gt;
   ))}
   &lt;Row label=&quot;info&quot;&gt;{['l', 'm', 's'].map(z =&gt; &lt;Badge key={z} color=&quot;info&quot; size={z} iconLeft=&quot;system-access-point&quot;&gt;{'{label}'}&lt;/Badge&gt;)}&lt;/Row&gt;
-  &lt;Row label=&quot;black borderless&quot;&gt;{['l', 'm', 's'].map(z =&gt; &lt;Badge key={z} color=&quot;black&quot; borderless size={z} iconLeft=&quot;system-star-favourite&quot;&gt;{'{label}'}&lt;/Badge&gt;)}&lt;/Row&gt;
   &lt;Row label=&quot;ghost&quot;&gt;&lt;Badge color=&quot;ghost&quot; iconLeft=&quot;system-star-favourite&quot;&gt;{'{label}'}&lt;/Badge&gt;&lt;/Row&gt;
   &lt;Row label=&quot;loading&quot;&gt;{['l', 'm', 's'].map(z =&gt; &lt;Badge key={z} color=&quot;loading&quot; size={z} /&gt;)}&lt;/Row&gt;
-  &lt;Row label=&quot;extras&quot;&gt;
-    &lt;Badge indicator=&quot;blue&quot;&gt;Indicator&lt;/Badge&gt;
+  &lt;Row label=&quot;long label (max 12.5rem, ellipsis + title while cut; 6-C)&quot;&gt;&lt;Badge size=&quot;m&quot;&gt;Distribution substation transformer replacement programme&lt;/Badge&gt;&lt;/Row&gt;
+  &lt;Row label=&quot;extras (status: an Indicator next to the badge, 6-H)&quot;&gt;
+    &lt;span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-100)' }}&gt;&lt;Badge&gt;Capital&lt;/Badge&gt;&lt;Indicator type=&quot;info&quot;&gt;In review&lt;/Indicator&gt;&lt;/span&gt;
     &lt;Badge avatar={{ initials: 'TN', type: 'blue' }}&gt;Avatar&lt;/Badge&gt;
     &lt;Badge iconRight=&quot;system-heart&quot;&gt;Icon right&lt;/Badge&gt;
   &lt;/Row&gt;
@@ -124,8 +124,8 @@
 
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
-    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>color</code></td><td><code>white</code></td><td>danger|success|warning|neutral (the status words, = red, green, orange, white) or white|black|red|green|orange|info|ghost|loading (ghost, was false: no fill, sentence-case Label/M/medium caption, info = black fill with --color-text-info + --color-icon-info, as the Patterns source-card draws it)</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>l|m|s (default s since 2.0.7, <a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>, was m)</td></tr><tr><td><code>borderless</code></td><td><span class="d-softer">—</span></td><td>(drops the black badge's --color-border edge — the library's Black variant has that stroke hidden)</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>/ iconRight (icon names, Figma default shows system-star-favourite on the left)</td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>(icon names, Figma default shows system-star-favourite on the left)</td></tr><tr><td><code>indicator</code></td><td><span class="d-softer">—</span></td><td>status-indicator state (show-indicator)</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (show-avatar, XS (20) in L, XXS (16) in M/S)</td></tr><tr><td><code>flag</code></td><td><span class="d-softer">—</span></td><td>node (show-flag)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Badge</code></summary><div class="d-kitnotes"><p>Figma: badge-atom (83:52162)</p><p>DD-1 (Figma refresh): color=&quot;ghost&quot; is the name of the no-fill badge (Figma Color=Ghost); &quot;false&quot; / false stay as aliases until 3.0.</p><p>Props: color danger|success|warning|neutral (the status words, = red, green, orange, white) or white|black|red|green|orange|info|ghost|loading (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill</p><p>with --color-text-info + --color-icon-info, as the Patterns source-card draws it), borderless (drops the black badge's --color-border edge —</p><p>the library's Black variant has that stroke hidden), size l|m|s (default s since 2.0.7, <a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>, was m), iconLeft / iconRight (icon names, Figma default shows system-star-favourite on the left),</p><p>indicator = status-indicator state (show-indicator), avatar = Avatar props (show-avatar, XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.</p><pre class="d-code"><code>function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, indicator, avatar, flag, children, className, ...rest })</code></pre></div></details>
+    <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>color</code></td><td><code>white</code></td><td>white|red|green|orange|info|ghost|loading, or the status words above (ghost, was false: no fill, sentence-case Label/M/medium caption, info = black fill with --color-text-info + --color-icon-info, as the Patterns source-card draws it)</td></tr><tr><td><code>size</code></td><td><code>s</code></td><td>l|m|s (default s since 2.0.7, <a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>, was m)</td></tr><tr><td><code>borderless</code></td><td><span class="d-softer">—</span></td><td>(kept for old calls, since Badge-2 no badge has an edge to drop)</td></tr><tr><td><code>iconLeft</code></td><td><span class="d-softer">—</span></td><td>/ iconRight (icon names, Figma default shows system-star-favourite on the left), One neutral badge (Badge-2, supersedes 6-D): the white look, no edge; fill --color-background-badge-neutral. indicator (show-indicator) is deprecated until 3.0 (6-H, still drawn, warns once): Badge = category</td></tr><tr><td><code>iconRight</code></td><td><span class="d-softer">—</span></td><td>(icon names, Figma default shows system-star-favourite on the left), One neutral badge (Badge-2, supersedes 6-D): the white look, no edge; fill --color-background-badge-neutral. indicator (show-indicator) is deprecated until 3.0 (6-H, still drawn, warns once): Badge = category</td></tr><tr><td><code>indicator</code></td><td><span class="d-softer">—</span></td><td>(show-indicator) is deprecated until 3.0 (6-H, still drawn, warns once): Badge = category</td></tr><tr><td><code>avatar</code></td><td><span class="d-softer">—</span></td><td>Avatar props (show-avatar, XS (20) in L, XXS (16) in M/S)</td></tr><tr><td><code>flag</code></td><td><span class="d-softer">—</span></td><td>node (show-flag)</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>label.</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.Badge</code></summary><div class="d-kitnotes"><p>Figma: badge-atom (83:52162)</p><p>DD-1 (Figma refresh): color=&quot;ghost&quot; is the name of the no-fill badge (Figma Color=Ghost); &quot;false&quot; / false stay as aliases until 3.0.</p><p>Badge = category (Badge-1): for status use Indicator (or Status for risk, readiness, approval). Its colours are category colours;</p><p>the status-word colour props still work (danger|success|warning|neutral = red, green, orange, white).</p><p>Props: color white|red|green|orange|info|ghost|loading, or the status words above (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill</p><p>with --color-text-info + --color-icon-info, as the Patterns source-card draws it), black = deprecated alias of white until 3.0 (Badge-2, warns once),</p><p>borderless (kept for old calls, since Badge-2 no badge has an edge to drop), size l|m|s (default s since 2.0.7, <a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>, was m), iconLeft / iconRight (icon names, Figma default shows system-star-favourite on the left),</p><p>One neutral badge (Badge-2, supersedes 6-D): the white look, no edge; fill --color-background-badge-neutral.</p><p>indicator (show-indicator) is deprecated until 3.0 (6-H, still drawn, warns once): Badge = category, Indicator = status, so put an</p><p>Indicator next to the badge instead. avatar = Avatar props (show-avatar, XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.</p><p>Width (6-C): at most 12.5rem; a longer label ends in an ellipsis (CSS, so the DOM text, and what a screen reader says, stays whole)</p><p>and the full text shows as the native title tooltip while it is cut (a badge is not focusable, so the kit Tooltip cannot be used, string labels only).</p><pre class="d-code"><code>function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, indicator, avatar, flag, children, className, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -144,21 +144,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.12: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.14: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102114"></script>
-<script src="../data/components.js?v=202612102114"></script>
+<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/components.js?v=202612102255"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102114"></script>
-<script src="../assets/shell.js?v=202612102114"></script>
-<script src="../assets/gallery.js?v=202612102114"></script>
-<script src="../assets/curated.js?v=202612102114"></script>
-<script src="../assets/components.js?v=202612102114"></script>
-<script src="../assets/component-page.js?v=202612102114"></script>
+<script src="../assets/decided-icons.js?v=202612102255"></script>
+<script src="../assets/shell.js?v=202612102255"></script>
+<script src="../assets/gallery.js?v=202612102255"></script>
+<script src="../assets/curated.js?v=202612102255"></script>
+<script src="../assets/components.js?v=202612102255"></script>
+<script src="../assets/component-page.js?v=202612102255"></script>
 </body>
 </html>
