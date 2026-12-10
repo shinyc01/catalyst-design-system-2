@@ -20,7 +20,7 @@
 /* Surfaces. Model: grey page, white see-through cards (D1). Raised = lighter, as in Dark; a white card cannot get lighter, so hover and nesting step down with black state fills (rule 7.1: hover dims a white fill). */
 --color-surface-primary:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
 --color-surface-page:var(--palette-lavender-100); /* Figma Light: @neutral/lavender/100 (Dec 3 draft: core-900) */
---color-surface-secondary:var(--palette-core-1000); /* Figma Light: spec "surface/card: solid white" (the Figma variable surface/secondary = muted purple 5% is the in-card tint) (Dec 3 draft: white-alpha-90) */
+--color-surface-secondary:var(--palette-white-alpha-50); /* owner Dec 10: Light cards white 50 on the page, one soft level above it like Dark (was solid white) */
 --color-surface-tertiary:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-surface-overlay:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: white-alpha-90) */
 --color-surface-map-glass:var(--color-surface-overlay); /* Figma Light: @color/surface/overlay (Dec 3 draft: white-alpha-40) */
@@ -33,7 +33,7 @@
 --color-surface-secondary-solid:var(--palette-core-1000); /* white 90 on the page = #fefefe, nearest step white */
 --color-surface-elevation-3:var(--palette-black-alpha-10); /* Figma Light: @black/alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-surface-canvas:var(--palette-black-alpha-5); /* Figma Light: @black/alpha-5 (Dec 3 draft: white-alpha-90) */
---color-surface-raised:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: white-alpha-90) */
+--color-surface-raised:var(--palette-white-alpha-50); /* owner Dec 10: Light cards white 50 on the page, one soft level above it like Dark (was solid white) */
 --color-surface-raised-hover:var(--palette-muted-purple-500-alpha-10); /* Figma Light: owner Dec 4: row hover = a see-through ink tint (the table card shows under it) (Dec 3 draft: black-alpha-3) */
 --color-surface-raised-pressed:var(--palette-muted-purple-500-alpha-15);
 --color-surface-table-card:var(--palette-white-alpha-50); /* owner Dec 4, levels B: the table card is white 50%, its rows white (--color-surface-nested) */
