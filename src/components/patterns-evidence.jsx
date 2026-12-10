@@ -81,7 +81,7 @@ function PeerBenchmark({ description, summary = [], scope, empty, emptyHeading =
   if (empty) {
     return (
       <div className={cx('ifs-peer-benchmark', 'ifs-peer-benchmark--empty', className)} {...rest}>
-        <IFS.EmptyState cause="empty-container" size="section" icon="node" heading={emptyHeading} body={emptyBody} />
+        <IFS.RegionState cause="empty-container" size="section" icon="node" heading={emptyHeading} body={emptyBody} />
       </div>
     );
   }

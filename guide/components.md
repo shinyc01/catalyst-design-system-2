@@ -31,8 +31,8 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Applied filter value or suggestion, clickable | `Chip` | `Badge` (read-only) |
 | A row of quick-filter chips (only where a table or map needs filters beyond its column filters, rule 14.5) | `ChipRow` (one line: quick filters scroll with a fade; removable set values `fold` into "+N", B5) | chips that wrap and push the content down; a row of applied-filter chips (they live behind the filter button, SR-4) |
 | Read-only status or category | `Badge`, `Indicator` | `Chip` |
-| Status that matters (risk, health) | `RiskStatus` | `StatusIndicator` (dot only) |
-| Readiness / completion gate | `ReadinessStatus` | `RiskStatus` |
+| Status that matters (risk, health) | `Status kind="risk"` | `Indicator` with no text (dot only) |
+| Readiness / completion gate | `Status kind="readiness"` | `Status kind="risk"` |
 | Stages (L1) / a stage's sections or one entity's own pages (L2, rule 14.19) | `NavBar` / `SideNav` | `Tabs` |
 | Peer views in a page; table filter on a library page | `Tabs` | `SegmentedControl` |
 | Where an item is in its lifecycle | `StageProgress` (non-interactive; was `Stepper`) | `Tabs`, `ProgressBar` |
@@ -51,8 +51,8 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Any content card | `ContentCard` (M main, S nested) | legacy card sets |
 | One key metric | `StatCard` (`cards` for a row of them) | `ContentCard` |
 | Records | `DataTable` (static: `Table`) | card lists |
-| Nothing to show | `EmptyState` | a blank region, an inline notification |
-| Loading | skeleton in the owning component; `Spinner` for unknown shape | — |
+| Nothing to show | `RegionState` | a blank region, an inline notification |
+| Loading | `Skeleton loading` in the owning component; `RegionState cause="loading"` for an unknown shape; `InlineLoading` at the end of a list or for saving | — |
 | Chart on a dashboard | `DataVizCard` + a core chart | legacy named charts |
 | Layout spacing in a screen | `Stack`, `Inline` | hand-written flex + gap |
 | Comment on a canvas object | `CommentPin` → `CommentThread` | `Tooltip` |
@@ -469,7 +469,7 @@ Recipes for the legacy sets (K13, owner Dec 8; CD-20, Dec 10): build them from k
 - create-card (1557:2849): `ContentCard` with `onClick`, the title saying what it does ("Upload a document") and a description of what happens next; the arrow shows on hover; disabled gives the reason (rule 9.10).
 - duplicate-framework-card (2479:26951): `ContentCard` with a `Checkbox` in `control` (named by the title) for picking one or several frameworks; disabled gives the reason.
 - capex-card (2095:9245): a folding `ContentCard` (caret + title + `Checkbox` in the head; open: description, a `Badge` for the goal it aligns with, then sections of `StatCard` S values and label / value rows).
-- impact-usage-card (1440:5297): `ReadinessStatus` for the state plus a `ProgressBar` (with its value) under a title; no card of its own.
+- impact-usage-card (1440:5297): `Status kind="readiness"` for the state plus a `ProgressBar` (with its value) under a title; no card of its own.
 - submodel-card (2670:6376): the `NodeCard` family on the canvas; in a side list, `SidebarNodeCard`.
 
 ### version-card · `VersionCard`
@@ -512,25 +512,29 @@ Use: A version-history entry.
 ### activity-timeline · `Timeline`
 Use: Activity feed entry.
 
-### status-indicator-atom · `StatusIndicator`
-Use: Colour-only dot for category/identity (legend, series marker, online dot); rule 1.1. `neutral` is the readable grey (`--color-icon-softer`).
+### status-indicator-atom · `Indicator` (no text)
+Use: Colour-only dot for category/identity (legend, series marker, online dot); rule 1.1. `neutral` is the readable grey (`--color-icon-softer`). It is `Indicator` with no children (G6-6, owner Dec 10; was `StatusIndicator`, an alias until 3.0 that keeps `state`, `stroke`, `label`): give it a `label` for screen readers, or `aria-hidden` when a word next to it carries the meaning (rule 9.3).
 
-### status-risk-atom · `RiskStatus`
+### status-risk-atom · `Status kind="risk"`
 Use: Icon + colour status for risk, health or process state; the default for meaningful status.
 
-### status-readiness-atom · `ReadinessStatus`
+### status-readiness-atom · `Status kind="readiness"`
 Use: Readiness/completion gates: ready, passed, waiting, not begun (StageProgress stages, checklists, approval gates).
 
 ### indicator-molecule · `Indicator`
-Use: Dot + text status label (e.g. "● Active" next to a page title). Types: the status words (rule 1.1; hue words still work); `archive` = neutral dot + `--color-text-softer`.
-`announce` (opt-in, DD-4, Dec 10; also on `ReadinessStatus` and `RiskStatus`): when the status changes or leaves loading after the first render, the new label is announced once, politely (WCAG 4.1.3). Use it where the change matters while the user is on the page.
+Use: Dot + text status label (e.g. "● Active" next to a page title), or the dot alone with no text (above). Types: the status words (rule 1.1; hue words still work); `archive` = neutral dot + `--color-text-softer`.
+`announce` (opt-in, DD-4, Dec 10; also on `Status`): when the status changes or leaves loading after the first render, the new label is announced once, politely (WCAG 4.1.3). Use it where the change matters while the user is on the page.
 
-### status-readiness-molecule · `ReadinessStatus`
+### status-readiness-molecule · `Status kind="readiness"` (layout row)
 Use: Labelled readiness row (label + readiness icon/text).
 Notes: the text at the row's end is `end` (2.0.7; `right` still works, deprecated until 3.0, rule 11.4); or `indicators` for XS status indicators.
 
-### status-risk-molecule · `RiskStatus`
+### status-risk-molecule · `Status kind="risk"` (layout chip)
 Use: Interactive risk status chip on cards, rows, assets.
+
+### status (Patterns 12:210060) · `Status kind="approval"` (layout mark)
+Use: The 32 state mark in the approval chain's first column: approved, needs revision (rejected), awaiting (time to notify), not acted yet (empty).
+Notes: One `Status` for all three (G6-7, owner Dec 10): `kind` risk | readiness | approval sets the words and marks, `layout` chip | row | mark where it sits (default per kind: chip, row, mark). `RiskStatus`, `ReadinessStatus` and `ApprovalStatus` are aliases until 3.0. One icon table, each mark one meaning (rule 1.1): `status-success-filled` done / approved · `status-warning-triangle-filled` at risk · `status-error-filled` failed / blocked / rejected · `clock-filled` waiting on a person · dashed ring in progress · dotted ring + dot the current step · `status-neutral-filled` no state yet (not acted, not begun) · a skeleton circle while loading. The approval timeline marker (`ApprovalChain`) reads the same table.
 
 ### hotkey-atom · `Hotkey`
 Folded into the Interaction foundation (owner Dec 7): see Interaction → Keyboard shortcuts (where each shortcut shows, how to write it, rule 8.41; the rules, 9.18). The kit keeps `IFS.Hotkey`, the key label inside the CircularMenu direction buttons.
@@ -749,17 +753,19 @@ Use: The Explore / Study map bar: map fields, zoom, last sync, map tools, the or
 
 ## Content States (pattern page)
 
-### empty-state-organism · `EmptyState`
-Use: A region with no content: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: rule 7.2; copy: rule 8.22. Errors (L3): a load failure shows `cause="error"` (section) in the frame of the region that failed, `size="full"` only when the whole page has nothing; partial data keeps its content with a warning `InlineNotification` above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (NQ1, rules section 15); 2.0.8 keeps today's look.
+### empty-state-organism · `RegionState`
+Use: Every state a region can be in when it has no content to show (G6-4, owner Dec 10; was `EmptyState`, an alias until 3.0): first run, empty, all done, error, no access, no results, loading. With content to show: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: rule 7.2; copy: rule 8.22. Errors (L3): a load failure shows `cause="error"` (section) in the frame of the region that failed, `size="full"` only when the whole page has nothing; partial data keeps its content with a warning `InlineNotification` above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (NQ1, rules section 15); 2.0.8 keeps today's look.
+The icon sits on a soft neutral radial disc (`--color-background-neutral` to transparent, both themes; G6-3, owner Dec 10).
 
-### Skeleton · `Skeleton`, `LoadingRegion`
-Use: One skeleton look for every loading variant (L1, Nov 24): static shapes on `--color-background-skeleton` (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on `--motion-loop-pulse` (1.6 s, linear); no shimmer. The class is `.ifs-sk`; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. `Skeleton` only for an owning component without a Loading variant; `LoadingRegion` around the component that owns the async data. Which indicator, when: rule 8.23.
+### Skeleton · `Skeleton`
+Use: One skeleton look for every loading variant (L1, Nov 24): static shapes on `--color-background-skeleton` (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on `--motion-loop-pulse` (1.6 s, linear); no shimmer. The class is `.ifs-sk`; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. `Skeleton` alone draws a shape, only for an owning component without a Loading variant; `Skeleton loading` wraps the component that owns the async data: it waits 300 ms, keeps the skeleton at least 300 ms, announces, then swaps in the content (G6-5, owner Dec 10; `LoadingRegion` is an alias until 3.0). The fill `--color-background-skeleton` reads `--color-background-neutral-soft` in both themes (G6-5). Which indicator, when: rule 8.23.
 
-### empty-state-spinner-molecule · `Spinner`
-Use: Indeterminate or shapeless waits where no layout can be previewed. `announce={false}` drops its live role inside a region that already announces (`LoadingRegion` does this, rule 9.9).
+### empty-state-spinner-molecule · `RegionState cause="loading"`
+Use: Indeterminate or shapeless waits where no layout can be previewed: the disc with the loader ring and the text below (default "Loading…"), no buttons, announced politely (G6-4, owner Dec 10). `announce={false}` drops its live role inside a region that already announces (`Skeleton loading` does this, rule 9.9).
+Notes: `Spinner ring` is the bare loader ring, the building block. `Spinner` with no options keeps its old output (disc + text, polite) for the callers that use it; new screens use `RegionState cause="loading"`.
 
-### empty-state-loading-more-molecule · `LoadingMore`
-Use: Appending items to an already visible list.
+### empty-state-loading-more-molecule · `InlineLoading`
+Use: A small loader and text in a line: the end of a list that is appending items ("Loading more…"), a panel row, saving ("Saving…"). Was `LoadingMore` (G6-4, owner Dec 10), an alias until 3.0.
 
 ### progress-bar-loading · `ProgressBar showValue`
 Use: Measurable work (uploads, steps, known duration).
@@ -906,7 +912,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Table
 
 **For:** any list of records (libraries such as Idea Pad, Strategy Framework, Value Framework, Value Models; relationship tables on detail pages). Use `DataTable`; bare `Table` only for a static table.
-**Parts:** `DataTable` card around `Table` · `TableToolbar` (40): the row filter at the start (`SegmentedControl` M in the card, or `Tabs` in `PageHeader` on library pages, rule 14.6), at the end `SmartSearch`, a divider and a Tertiary S `IconButton` (`system-filter-settings`) for the Columns drawer · `ColumnFilter` (list + `Chip`s; `DatePicker`, `Search` or From/To fields by column) · cells: `Indicator`, `Badge`, `CollaborationBadge`, `TruncatedText`, `Avatar`, `ProgressBar` · row controls: pin `IconButton` and drag handle (ranked), preview `IconButton` (eye), `Menu more`, `FollowButton`, `DropIndicator` while dragging · `RecordPreview` (`over` panel) · Columns drawer (`Drawer` + `ColumnSettings` with `ContentCard` S rows) · `EmptyState`, `Skeleton` cells, `LoadingMore`, `toast`.
+**Parts:** `DataTable` card around `Table` · `TableToolbar` (40): the row filter at the start (`SegmentedControl` M in the card, or `Tabs` in `PageHeader` on library pages, rule 14.6), at the end `SmartSearch`, a divider and a Tertiary S `IconButton` (`system-filter-settings`) for the Columns drawer · `ColumnFilter` (list + `Chip`s; `DatePicker`, `Search` or From/To fields by column) · cells: `Indicator`, `Badge`, `CollaborationBadge`, `TruncatedText`, `Avatar`, `ProgressBar` · row controls: pin `IconButton` and drag handle (ranked), preview `IconButton` (eye), `Menu more`, `FollowButton`, `DropIndicator` while dragging · `RecordPreview` (`over` panel) · Columns drawer (`Drawer` + `ColumnSettings` with `ContentCard` S rows) · `RegionState`, `Skeleton` cells, `InlineLoading`, `toast`.
 **Rules:**
 1. Display: a table that is the only or last block loads more rows as you scroll (`progressive`); with several tables or blocks, each sits in a 600 card with Show more / Show less (`fixedHeight`). Loading = skeleton rows in the card; toolbar, tabs and header stay live.
 2. Tab and segment counts follow the search; tabs with zero results hide while a search has results.
@@ -917,7 +923,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 7. Chips + period (Horizon, Modified) combine with AND. A horizon matches when it overlaps the period. Modified presets: Last 7 / 30 / 90 days and This year, from today in the user's time zone, one at a time. Custom periods include both ends and apply on Apply.
 8. Ranges: bounds optional and inclusive ("from X up", "up to X"); arrows step one unit (1, 0.1 for ratios, $0.1M for currency) and repeat while held; a value applies live and commits on blur.
 9. Clear filters resets every column filter, not the search or the tab. Filters also clear one column at a time.
-10. Search: suggested questions on a click or typing (never on Tab, SR-3) → type → Enter → "Searching…" row → results. No match: "No results for “{term}”" with suggestion chips, tabs disabled at 0, header hidden. Filters with no match keep the header and show `EmptyState` "No matches for these filters / Try a different term, or clear filters to see everything." + Clear filters; tab counts show 0 (rule 8.51).
+10. Search: suggested questions on a click or typing (never on Tab, SR-3) → type → Enter → "Searching…" row → results. No match: "No results for “{term}”" with suggestion chips, tabs disabled at 0, header hidden. Filters with no match keep the header and show `RegionState` "No matches for these filters / Try a different term, or clear filters to see everything." + Clear filters; tab counts show 0 (rule 8.51).
 11. Collaboration badge: opens the record where the request came from; the label names what's expected ("View reply"); its tooltip is read-only (who, what, when) and follows the badge; several requests show a count and open the newest.
 12. Name truncation is a per-tenant setting: end, middle (≈50/50), start, wrap to 2 lines, or segment (whole words removed from the middle). Display-only; every mode has the full-name tooltip; the INV code under the name never truncates.
 13. Row: hover highlights; click opens the record; double-click the name renames inline (the name must be unique, or the save is blocked with an error; confirm with a toast + Undo, rule 14.12); ⋯ opens more actions; the eye opens the preview.
@@ -998,7 +1004,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Comments
 
 **For:** threaded comments anchored to elements of a canvas (framework map): pins, a thread callout opened in place, and a Comments drawer listing every thread. Not for Cooper chat or activity history.
-**Parts:** `CommentPin`, `CommentDrawerCard`, `CommentThread`, `Comment`, `CommentComposer`, `Drawer`, `SegmentedControl`, `SmartSearch`, `EmptyState`, `Menu`, `Badge`, `NodeCard`, `NodeHoverActions` · helpers: `CommentsPanel` (drawer list, filter, search, empty states), `CommentCallout` (thread + ⋯ + @-mention picker + resolved look), `CommentMentionMenu`, `useCommentThreads`, `searchComments`.
+**Parts:** `CommentPin`, `CommentDrawerCard`, `CommentThread`, `Comment`, `CommentComposer`, `Drawer`, `SegmentedControl`, `SmartSearch`, `RegionState`, `Menu`, `Badge`, `NodeCard`, `NodeHoverActions` · helpers: `CommentsPanel` (drawer list, filter, search, empty states), `CommentCallout` (thread + ⋯ + @-mention picker + resolved look), `CommentMentionMenu`, `useCommentThreads`, `searchComments`.
 **Rules:**
 1. Comments mode: the header comment button or C opens the drawer; comment cursor over the canvas, default cursor over the drawer. The mode stays on after sending; closing the drawer (✕) turns it off.
 2. Place: click the canvas → composer at the click, anchored to the nearest node → Enter sends (new pin, new row on top with a blue dot); Esc cancels.
@@ -1015,7 +1021,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Approval chain
 
 **For:** the Approve stage of a framework or investment (Input → Shape → Review → Approve). Reviewers see the impact and a readiness evaluation and approve or request revisions; the owner follows each reviewer, nudges late ones, and publishes once all approve or sends back for review.
-**Parts:** `EntityHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCard cards` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `ReadinessStatus`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `ApprovalStatus` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
+**Parts:** `EntityHeader` (status `Indicator` xs: Draft / Shaping neutral, Pending approval warning, Needs revision danger, Ready to publish info, Active success; `SegmentedControl` S; `StageProgress`; actions "3/5", comments, "Approval chain" (reviewer only), `SplitButton`) · main column: `StatCard cards` (one `compare` card + three), `Tabs`, `InvestmentValueImpact`, `TableReview` · reviewer `Panel` "Readiness evaluation" (`ReadinessEvaluation`, `ReadinessSection`, `ReadinessFacts`, `ProgressRing`, `Status kind="readiness"`) · `ApprovalChainPanel` (forms and panel mode: rule 3.18) around `ApprovalChainTable` (on `Table`: `Status kind="approval"` rail, user cells, notes, filter, push) · `Modal` confirmations · `toast`.
 **Rules:**
 1. The readiness panel lists only the gates, checks and metrics that exist for this case.
 2. Approve and Request revisions always go through a confirm modal. Approve: "Approve this framework?" → toast "Framework approved" + Undo, the button becomes **Approved** (disabled), the row turns success; the Approval chain button stays. Request revisions (caret menu, G9 R26: was "Request more information") takes a note → status Needs revision, toast "Revisions requested" (description "Sent back to {author}.") + Undo, button **Revisions requested** (disabled) until the author sends it for approval again; the Approval chain button hides; the row turns rejected, the note becomes its comment and the author sees it in the activity log.
@@ -1031,7 +1037,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Confidence, trace & readiness
 
 **For:** three right-hand panels with the system's verdict on a framework. **System confidence**: for the author on the work steps inside an entity (where, and open at the start: rule 3.18): readiness by gate + open questions and warnings. **Trace report**: a reaction to a user change the system considers incorrect (errors, warnings, notes, one at a time). **Readiness evaluation**: for a stakeholder reviewing someone else's framework (see Approval chain).
-**Parts:** `useIssueReport({ issues, kinds, gates, onResolvedAll })` with `CONFIDENCE_KINDS` (Open questions, Warnings) or `TRACE_KINDS` (Errors, Warnings, Notes) · `SystemConfidence` = `Panel` + `ContentCard` with `ConfidenceGates` (`ProgressRing`, a `ReadinessStatus` per gate with XS `Indicator`s and tooltips), `IssueKindSwitch` (`SegmentedControl` M with counters), `IssueNavigator` · `TraceReport` `type="drawer"` (floating over the canvas, collapse only) or `type="sidebar"` (`Panel`), footer Undo (Tertiary L) · `IssueNavigator`: `Pager progress="resolved"`, issue title (H3) and description, then solutions (`IssueSolution`), Upload file / My answer (`IssueAnswerField`), a single **Mark as reviewed**, or the Applied / Answered card; "All" lists `IssueListItem`s · collapsed rail `Panel expanded={false}` with `dot`.
+**Parts:** `useIssueReport({ issues, kinds, gates, onResolvedAll })` with `CONFIDENCE_KINDS` (Open questions, Warnings) or `TRACE_KINDS` (Errors, Warnings, Notes) · `SystemConfidence` = `Panel` + `ContentCard` with `ConfidenceGates` (`ProgressRing`, a `Status kind="readiness"` per gate with XS `Indicator`s and tooltips), `IssueKindSwitch` (`SegmentedControl` M with counters), `IssueNavigator` · `TraceReport` `type="drawer"` (floating over the canvas, collapse only) or `type="sidebar"` (`Panel`), footer Undo (Tertiary L) · `IssueNavigator`: `Pager progress="resolved"`, issue title (H3) and description, then solutions (`IssueSolution`), Upload file / My answer (`IssueAnswerField`), a single **Mark as reviewed**, or the Applied / Answered card; "All" lists `IssueListItem`s · collapsed rail `Panel expanded={false}` with `dot`.
 **Rules:**
 1. Danger (red) = open questions or errors; warning (orange) = warnings. The rail dot follows (none when all is OK). The Approval readiness total matches the segmented counters.
 2. A kind with no items hides from the segmented control; Trace report hides the control once one kind is left.
@@ -1046,7 +1052,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Evidence chain
 
 **For:** Cooper's glass box: the sources and reasoning behind one value Cooper filled in, and how sure Cooper is. On every field, block or card Cooper wrote; not for human content or as a document viewer.
-**Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16, loops while hovered or focused: 1-E1 L6; in a card header via `DataVizCard header.slot` or `ContentCard iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` M full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `EmptyState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph; optional info `Badge`) · `evidenceZone(value)`.
+**Parts:** `EvidenceButton` (circle Tertiary S, `cooper-evidence-icon`, 16, loops while hovered or focused: 1-E1 L6; in a card header via `DataVizCard header.slot` or `ContentCard iconButton`; on a panel `Panel showEvidence onEvidence`) · `EvidenceChainDrawer` (`over`; title "Evidence chain", ✕ only): `EvidenceStrength` (captions `<70% Reject` · `{value}% Review` · `>90% Approve`), `SegmentedControl` M full width Rationale | Peer benchmark, `EvidenceSection`s of `SourceCard`s, `PeerBenchmark` (description, summary rows, "Typical scope" with `LegendSwatch` + `VerticalBarChartItem`; `RegionState` when there's too little data) · `SourceCard` (`type="file"` a Tertiary S button with the source name that opens the source, icon optional; `type="user"` avatar + name, for a person's input; `content="quote"` excerpt with a start rule, `content="text"` paragraph; optional info `Badge`) · `evidenceZone(value)`.
 **Rules:**
 1. The trigger shows wherever Cooper-written content exists, at every confidence level (never hidden because confidence is high).
 2. From a card: the drawer floats over the content area top-end, one `--layout-float-inset` (the page margin, rule 3.18) in from the page header, the end edge and the context bar; the screen places it (`Drawer floating` uses the same inset). Another card's button switches the chain; the same button, ✕ or Esc closes it and focus returns. From System confidence: it opens in the panel's place, below the nav bar, over the page header, ending one `--layout-float-inset` above the bottom sheet. One chain at a time; its trigger shows as expanded.
@@ -1059,7 +1065,7 @@ How components work together, from the Figma file IFS Design System Patterns. Ea
 ### Pattern: Activity & versions
 
 **For:** a record's history: the activity log, saved versions, the approval chain, and comparing two versions or benchmarks. `ActivityPanel` wherever a record offers "Activity"; `CompareView` for a framework's Compare view.
-**Parts:** `ActivityPanel` (`over` panel, 380, "Activity", ✕): `SegmentedControl` M Version history | Approval chain, `SmartSearch` with suggested questions, `VersionHistory` (version cards on the timeline base: title, "Current" `Badge`, description, last-activity author `Avatar` XS and time, ⋯ `Menu`; expanded: nested `Timeline` of entries with type `Badge` Comment / Action / Auto-action, Cooper `Avatar type="cooper"`), `ApprovalChain` (display only), `EmptyState`, `Modal`, `toast` · `CompareView`: `CompareHeader` + `CompareDropdown` (`CompareDropdownList`), four `StatCard`s with `compare`, `Sankey` with current and baseline sources.
+**Parts:** `ActivityPanel` (`over` panel, 380, "Activity", ✕): `SegmentedControl` M Version history | Approval chain, `SmartSearch` with suggested questions, `VersionHistory` (version cards on the timeline base: title, "Current" `Badge`, description, last-activity author `Avatar` XS and time, ⋯ `Menu`; expanded: nested `Timeline` of entries with type `Badge` Comment / Action / Auto-action, Cooper `Avatar type="cooper"`), `ApprovalChain` (display only), `RegionState`, `Modal`, `toast` · `CompareView`: `CompareHeader` + `CompareDropdown` (`CompareDropdownList`), four `StatCard`s with `compare`, `Sankey` with current and baseline sources.
 **Rules:**
 1. Open from a library row ⋯ › Activity, or the entity header's title menu ▾ (after the ID; rule 12.1).
 2. The segmented control exists only when both views have content. A record with no approval process (e.g. a study) opens on Version history with no control (`approvals={undefined}`). A record with a process but no chain yet keeps it and shows "No approval chain yet / Approvers appear here after you send this framework for approval.".

@@ -62,7 +62,7 @@ const reviewSections = [
 
 function ScreenReview({ bp, height }) {
   const { AppShell, NavBar, SideNav, EntityHeader, Indicator, SegmentedControl, StageProgress, CollaboratorsButton, CommentButton, Button,
-    SplitButton, StatCard, Tabs, InvestmentValueImpact, TableReview, Panel, ReadinessEvaluation, ContextBar, EmptyState } = IFS;
+    SplitButton, StatCard, Tabs, InvestmentValueImpact, TableReview, Panel, ReadinessEvaluation, ContextBar, RegionState } = IFS;
   const toast = useToast();
   const [tab, setTab] = React.useState('impact');
   const [approved, setApproved] = React.useState(false);
@@ -125,7 +125,7 @@ function ScreenReview({ bp, height }) {
                   format={b => `${b.label}: about ${IFS.format.plural(b.n, { one: `# ${IFS.term('investment')}`, other: `# ${IFS.term('investment', { count: 2 })}` })}`} />
                 <TableReview rows={reviewRows} defaultCollapsed={['Unchanged']} onFilter={k => toast(`Filter ${k === 'name' ? 'Investment' : 'Type'}`)} />
               </> : (
-                <EmptyState cause="empty-container" heading="Strategic alignment" body="This view is not part of this prototype." />
+                <RegionState cause="empty-container" heading="Strategic alignment" body="This view is not part of this prototype." />
               )}
             </IFS.Stack>
           </div>

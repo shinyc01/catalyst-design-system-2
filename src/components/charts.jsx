@@ -716,7 +716,7 @@ const STATE_COPY = {
 // valueTicks (2–8 value-axis intervals, default 4 = 5 labels, D3), tooltipFormat (the tooltip's full value, rule 10.6), emptyTitle / emptyText, noResultsTitle / noResultsText /
 // onClearFilters, errorTitle / errorText / onRetry, className, style.
 // States (D9): the card keeps its height in every state and the title stays; the switch, Evidence and the legend hide while there is no data.
-// Loading shows the skeleton after 300 ms; empty / no results / error show an EmptyState (section) inside the card.
+// Loading shows the skeleton after 300 ms; empty / no results / error show an RegionState (section) inside the card.
 function ChartShell({ title, subtitle, description, state, legend: legendIn, legendPosition, table, isEmpty, skeleton = 'bars', height, size, view, defaultView = 'chart', onViewChange,
   onCooper, onEditWithCooper, actions, menuItems, movable, onMove, onMoveEnd, onDragEnd, bare, emptyTitle, emptyText, noResultsTitle, noResultsText, onClearFilters, errorTitle, errorText, onRetry,
   className, style, children }) {
@@ -751,7 +751,7 @@ function ChartShell({ title, subtitle, description, state, legend: legendIn, leg
       legend={legendNode} legendPosition={legend && legend.beside ? 'beside' : 'below'}>
       {mode === 'loading' ? (skel ? <ChartSkeleton kind={skeleton} height={height} title={title} /> : <div className="ifs-chart__wait" aria-busy="true" style={height ? { height } : undefined} />)
         : copy ? <div className="ifs-chart__state" style={height ? { minHeight: height } : undefined}>
-            <IFS.EmptyState size="section" cause={copy.cause} icon={copy.icon} heading={heading || copy.heading} body={body || copy.body} primaryAction={action} />
+            <IFS.RegionState size="section" cause={copy.cause} icon={copy.icon} heading={heading || copy.heading} body={body || copy.body} primaryAction={action} />
           </div>
         : mode === 'table' ? <div className="ifs-chart__table" style={height ? { height } : undefined}>{description && <p className="ifs-sr-only">{description}</p>}<IFS.Table columns={table.columns.map((c, i) => ({ ...c, align: i ? 'right' : undefined }))} rows={table.rows} /></div>
         : <>{children}{tbl}</>}

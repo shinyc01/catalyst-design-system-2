@@ -162,14 +162,14 @@ function searchComments(threads = [], query = '') {
 
 /* ───────────────────────────── Comments drawer ───────────────────────────── */
 
-// Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + SmartSearch + CommentDrawerCard + EmptyState.
+// Pattern helper: Comments drawer list — built from Drawer + SegmentedControl + SmartSearch + CommentDrawerCard + RegionState.
 // The Comments panel (Figma "Map - Overview - Comments panel unresolved" 12:34047): kit Drawer titled "Comments" with an
 // Unresolved | Resolved SegmentedControl, the SmartSearch "Search comments", and one CommentDrawerCard per thread,
 // newest first. Rows never expand: a click opens the thread's callout on the canvas (onOpen).
 // Props: threads [{ id, number, place, type: action|question|info, unread, resolved, comments }], filter / defaultFilter /
 // onFilterChange ('unresolved' | 'resolved'), selectedId, onOpen(thread), onResolve(thread), onUnresolve(thread),
 // onCopyLink(thread), onClose, currentUser (marks "(you)"), search(threads, query) (default searchComments), style, className.
-// Empty states (EmptyState, section): all resolved → "All comments have been resolved / Ready to proceed to review.";
+// Empty states (RegionState, section): all resolved → "All comments have been resolved / Ready to proceed to review.";
 // search without match → No results for “<query>” + "You might be looking for" chip; nothing resolved yet → inferred copy.
 function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onFilterChange, selectedId, onOpen, onResolve, onUnresolve,
   onCopyLink, onClose, currentUser = { name: 'You' }, search = searchComments, className, style }) {
@@ -187,10 +187,10 @@ function CommentsPanel({ threads = [], filter, defaultFilter = 'unresolved', onF
   const first = t => t.comments[0] || {};
   let empty = null;
   if (!results.length) {
-    if (query) empty = <IFS.EmptyState cause="no-results-similar" icon={null} heading={`No results for “${query}”`} body={suggestion ? 'You might be looking for' : undefined}
+    if (query) empty = <IFS.RegionState cause="no-results-similar" icon={null} heading={`No results for “${query}”`} body={suggestion ? 'You might be looking for' : undefined}
       suggestions={suggestion ? [suggestion] : undefined} onSuggestion={run} />;
-    else if (view === 'unresolved') empty = <IFS.EmptyState cause="all-done" icon={null} heading="All comments have been resolved" body="Ready to proceed to review." />;
-    else empty = <IFS.EmptyState cause="empty-container" icon={null} heading="No resolved comments" body="Resolved threads are listed here." />;
+    else if (view === 'unresolved') empty = <IFS.RegionState cause="all-done" icon={null} heading="All comments have been resolved" body="Ready to proceed to review." />;
+    else empty = <IFS.RegionState cause="empty-container" icon={null} heading="No resolved comments" body="Resolved threads are listed here." />;
   }
   return (
     <IFS.Drawer inline title="Comments" collapsible={false} onOpenChange={o => { if (!o && onClose) onClose(); }}

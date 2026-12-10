@@ -248,10 +248,10 @@ export default IFS_GALLERY;
             <span className="t-heading-h3-medium">Approval readiness</span>
             <IFS.Inline as="span" gap="200" align="center"><IFS.ProgressRing value={50} size={16} label="Approval readiness" /><span className="t-heading-h3-medium">50%</span></IFS.Inline>
           </div>
-          <IFS.ReadinessStatus style={{ width: "100%" }} type="done" end="Passed">Objective weighting</IFS.ReadinessStatus>
-          <IFS.ReadinessStatus style={{ width: "100%" }} type="done" end="Passed">Strategic alignment</IFS.ReadinessStatus>
-          <IFS.ReadinessStatus style={{ width: "100%" }} type="in-progress" indicators={[{ type: 'red', label: '0/1' }]}>Risk balance</IFS.ReadinessStatus>
-          <IFS.ReadinessStatus style={{ width: "100%" }} type="in-progress" indicators={[{ type: 'red', label: '0/1' }, { type: 'orange', label: '0/2' }]}>Governance flags</IFS.ReadinessStatus>
+          <IFS.Status kind="readiness" style={{ width: "100%" }} type="done" end="Passed">Objective weighting</IFS.Status>
+          <IFS.Status kind="readiness" style={{ width: "100%" }} type="done" end="Passed">Strategic alignment</IFS.Status>
+          <IFS.Status kind="readiness" style={{ width: "100%" }} type="in-progress" indicators={[{ type: 'red', label: '0/1' }]}>Risk balance</IFS.Status>
+          <IFS.Status kind="readiness" style={{ width: "100%" }} type="in-progress" indicators={[{ type: 'red', label: '0/1' }, { type: 'orange', label: '0/2' }]}>Governance flags</IFS.Status>
           <IFS.SegmentedControl size="m" defaultValue="q" aria-label="Issue type" options={[{ value: 'q', label: 'Open questions', counter: 2 }, { value: 'w', label: 'Warnings', counter: 2 }]} />
           <IFS.Pager defaultPage={1} total={2} percent={0} onShowAll={noop} showAllLabel="All" />
           <div><div className="t-heading-h2-medium">Wildfire risk over-weighted</div><div className="t-body-l-regular" style={{ color: 'var(--color-text-soft)', marginTop: 'var(--space-100)' }}>V2 pulls capital into ignition mitigation</div></div>

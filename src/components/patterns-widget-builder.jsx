@@ -720,7 +720,7 @@ function WidgetsDrawer({ open, onOpenChange, items = [], onAdd, onGrab, title = 
           <WidgetCard key={it.id} title={it.title} description={it.description} preview={it.preview}
             onAdd={() => onAdd && onAdd(it)} onGrab={onGrab ? e => onGrab(it, e) : undefined} />
         ))}
-        {!list.length && <IFS.EmptyState cause="no-results" heading={`No widgets match “${q.trim()}”`} body="Try describing the data you want to see." />}
+        {!list.length && <IFS.RegionState cause="no-results" heading={`No widgets match “${q.trim()}”`} body="Try describing the data you want to see." />}
       </div>
     </IFS.Drawer>
   );

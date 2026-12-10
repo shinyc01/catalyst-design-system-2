@@ -218,6 +218,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - **Renamed (old names are aliases until 3.0, each warns once)**
     - `ExploreHeader` → `EntityHeader variant="map"`; `CanvasHeader` → `CanvasColumns`; `BottomSheet` → `ContextBar` (an entity's context documents), and its Explore type → `MapBar`; `SideNavTree` → `SideNav icons size="s"` (rows are the new `Tree`); `StatCardsRow` → `StatCard cards={[...]}`; SideNav `type: 'submenu'` items → rows with `children`; `Crumb type="next"` deprecated.
     - Snackbar is renamed ToastNotification (owner Dec 10); Snackbar stays an alias until 3.0 (warns once); classes keep ifs-snackbar until the class-prefix sweep.
+    - Group 6 (owner Dec 10; classes keep their names until the class-prefix sweep): `EmptyState` → `RegionState` (every state a region can be in: first run, empty, all done, error, no access, no results, and the new `cause="loading"`, the stacked spinner look: disc, ring, text below, polite, no buttons; G6-4); `LoadingMore` → `InlineLoading` (a small loader and text in a line: end of a list, a panel row, saving); `LoadingRegion` → `Skeleton loading` (one Skeleton: alone a shape, wrapped around content it waits 300 ms, stays at least 300 ms, announces and swaps; G6-5); `StatusIndicator` → `Indicator` with no text (needs `label`, or `aria-hidden` beside a word; G6-6); `RiskStatus`, `ReadinessStatus` and `ApprovalStatus` → one `Status` with `kind` risk | readiness | approval and `layout` chip | row | mark (G6-7). `Spinner` stays: `Spinner ring` is the bare loader ring; with no options it keeps its old disc + text output for old callers.
   - **Added**
     - `Tree` (any depth, folder icons, size s / m, the caret as its own button, groups with or without a page, elbow guide, `role="tree"` mode with arrow keys); `SideNav` draws its rows with it; `hasNew` dot on the collapsed rail.
     - `MapBar`, `CooperFloat` and `AppShell cooper` (the floating orb and prompts on a page with no entity, 4-E2).
@@ -235,6 +236,9 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Accessibility gaps in panels, popovers, cards and bars (A14): named regions and dialogs, FloatingBar as a toolbar, HomeRowCard and ContentCard keyboard reorder, ContentCard stretched target (5-C).
     - Figma alignment (A20): the Dec 9 Figma refresh list for actions, icons, navigation, feedback, surfaces, cards, data display and data visualisation.
     - Demo: Settings › Display settings › Theme (Dark / Light).
+    - Region state and spinner disc (G6-3 B, owner Dec 10): a soft neutral radial, `--color-background-neutral` to transparent, in both themes (was the dark-centre `--color-background-accent-grey-strong` radial that smudged behind the icon in Light).
+    - Skeleton in Light (G6-5 B): `--color-background-skeleton` reads `--color-background-neutral-soft` in both themes (Light was white 10, invisible on a white card).
+    - One status icon table (G6-7): each mark means one thing in every kind. Approval "not acted yet" is now `status-neutral-filled` (was the dashed ring, which means "in progress"); the approval timeline's rejected marker is `status-error-filled` like the rest (was `status-close-filled`); a loading readiness row shows a skeleton circle (was the dashed ring).
 
 - **2.0.11** (Dec 8): the Figma interaction specs for the fields, choices and pickers (the Dec 8 spec check: SC-, SO-, IF- gaps).
   - **Added**

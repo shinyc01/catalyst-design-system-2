@@ -414,7 +414,7 @@ function CollaboratorsPanel({ controller: c, open, defaultOpen, onOpenChange, tr
     onRoleChange={(x, r) => c.setAccess(x.id, r)} onRemove={onRemove} push={c.pushState(p)} onPush={onPush} {...extra} />;
   let body;
   if (query && results.length) body = <CollaboratorSection title={results.length === 1 ? 'Result' : 'Results'}>{results.map(p => row(p))}</CollaboratorSection>;
-  else if (query) body = <IFS.EmptyState cause="no-results-similar" size="section" icon={null} heading={`No results for “${query}”`} body="You might be looking for"
+  else if (query) body = <IFS.RegionState cause="no-results-similar" size="section" icon={null} heading={`No results for “${query}”`} body="You might be looking for"
     suggestions={pool.filter(byRole).slice(0, 3).map(p => p.name)} onSuggestion={s => setQ(s)} />;
   else if (focus) body = <>
     {c.suggested.filter(byRole).length > 0 && <CollaboratorSection cooper title="Suggested by Cooper">{c.suggested.filter(byRole).map(p => row(p))}</CollaboratorSection>}

@@ -223,7 +223,7 @@ function IssueNavigator({ controller: c, accept, className }) {
 }
 
 /* ------------------------------------------------------------------------------------------ */
-// Pattern helper: approval-readiness gates — built from ProgressRing, ReadinessStatus, Indicator, Tooltip. "Approval readiness" + one status-readiness-molecule per gate (Figma: content-card top slot, 30:73048). Passed gates read
+// Pattern helper: approval-readiness gates — built from ProgressRing, Status (kind readiness), Indicator, Tooltip. "Approval readiness" + one status-readiness-molecule per gate (Figma: content-card top slot, 30:73048). Passed gates read
 // "Passed"; open ones show an XS indicator per kind, "resolved/total", with the kind as tooltip ("The tooltip appears on hover").
 function ConfidenceGates({ controller: c, label = 'Approval readiness', className }) {
   return (
@@ -234,12 +234,12 @@ function ConfidenceGates({ controller: c, label = 'Approval readiness', classNam
       </div>
       <div className="ifs-trc-gates__list">
         {c.gates.map(g => g.done
-          ? <IFS.ReadinessStatus key={g.id} type="done" end="Passed">{g.label}</IFS.ReadinessStatus>
-          : <IFS.ReadinessStatus key={g.id} type="in-progress" right={<span className="ifs-trc-gates__inds">
+          ? <IFS.Status kind="readiness" key={g.id} type="done" end="Passed">{g.label}</IFS.Status>
+          : <IFS.Status kind="readiness" key={g.id} type="in-progress" end={<span className="ifs-trc-gates__inds">
             {g.indicators.map(d => <IFS.Tooltip key={d.kind} content={d.tooltip} type="top" arrow="right">
               <span tabIndex={0} className="ifs-trc-gates__ind"><IFS.Indicator size="xs" type={d.type}><span aria-hidden="true">{d.label}</span><span className="ifs-sr-only">{d.srLabel || d.label}</span></IFS.Indicator></span>
             </IFS.Tooltip>)}
-          </span>}>{g.label}</IFS.ReadinessStatus>)}
+          </span>}>{g.label}</IFS.Status>)}
       </div>
     </div>
   );

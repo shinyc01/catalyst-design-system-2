@@ -302,17 +302,17 @@ function ActivityPanel({ versions, defaultVersions = [], onVersionsChange, appro
             menu: <IFS.Menu more label={`${v.title} actions`} items={menuFor(v)} /> };
         })} />
     ) : (
-      <IFS.EmptyState cause="no-results" size="section" icon={null} heading={`No results for “${applied}”`} body="You might be looking for"
+      <IFS.RegionState cause="no-results" size="section" icon={null} heading={`No results for “${applied}”`} body="You might be looking for"
         suggestions={versionSuggestions.slice(0, 3)} onSuggestion={s => { setQ(s); setApplied(s); }} />
     );
   } else if (!approvals.length) {
-    body = <IFS.EmptyState cause="empty-container" size="section" icon={null} heading="No approval chain yet"
+    body = <IFS.RegionState cause="empty-container" size="section" icon={null} heading="No approval chain yet"
       body={`Approvers appear here after you send this ${recordLabel} for approval.`} />;
   } else {
     const shown = filterApprovals(approvals, applied);
     body = shown.length
       ? <IFS.ApprovalChain className="ifs-activity-panel__list" steps={shown.map(s => ({ ...s, actions: false }))} />
-      : <IFS.EmptyState cause="no-results" size="section" icon={null} heading={`No results for “${applied}”`} body="You might be looking for"
+      : <IFS.RegionState cause="no-results" size="section" icon={null} heading={`No results for “${applied}”`} body="You might be looking for"
           suggestions={['Who has approved so far?', 'Show me all the approvals', 'Which reviewers approved?']} onSuggestion={s => { setQ(s); setApplied(s); }} />;
   }
 

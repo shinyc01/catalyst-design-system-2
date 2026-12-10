@@ -603,7 +603,7 @@ function HistorySearch({ chats = [], query, defaultQuery = '', onQueryChange, on
         <Btn icon="system-close" label="Close search" size="s" onClick={onClose} />
       </div>
       <div className="ifs-history-search__list">
-        {hits.length === 0 && <IFS.EmptyState cause="no-results" heading={q.trim() ? `No results for “${q.trim()}”` : 'No chats yet'} body={q.trim() ? 'Try a different word or check the spelling.' : undefined} />}
+        {hits.length === 0 && <IFS.RegionState cause="no-results" heading={q.trim() ? `No results for “${q.trim()}”` : 'No chats yet'} body={q.trim() ? 'Try a different word or check the spelling.' : undefined} />}
         {groups.map(([g, label]) => {
           const list = hits.filter(c => (c.group || 'earlier') === g);
           return list.length ? <React.Fragment key={g}><div className="ifs-history__date">{label}</div>

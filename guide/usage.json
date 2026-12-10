@@ -2684,7 +2684,7 @@
    ],
    "inside": []
   },
-  "EmptyState": {
+  "RegionState": {
    "usual": [
     "Size frame 2147228119 100%"
    ],
@@ -3046,7 +3046,7 @@
   "ResizeHandle",
   "WidgetViewChangePosition",
   "Spinner",
-  "LoadingMore",
+  "InlineLoading",
   "Panel"
  ]
 }

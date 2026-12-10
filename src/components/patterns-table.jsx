@@ -845,17 +845,17 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   let body;
   if (loading) body = <IFS.Table columns={tableCols.map(c => ({ ...c, filter: undefined }))} rows={[]} loading rowKey={rowKey} />; /* DD-13: Table draws the skeleton cells */
   else if (searching) body = <div className="ifs-data-table__searching" role="status">Searching…</div>;
-  else if (noSearchMatch) body = <IFS.EmptyState cause="no-results-similar" heading={`No results for “${applied}”`} body="You might be looking for" suggestions={search.noResults || []}
+  else if (noSearchMatch) body = <IFS.RegionState cause="no-results-similar" heading={`No results for “${applied}”`} body="You might be looking for" suggestions={search.noResults || []}
     onSuggestion={l => runSearch(l)} />;
   else body = (
     <div className="ifs-data-table__table" ref={tableRef}>
       <IFS.Table columns={tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
         rowProps={drag ? r => (r[rowKey] === drag.id ? { className: 'ifs-data-table__row--dragged' } : null) : undefined}
         onRowClick={onOpen ? r => { if (editing) return; clearTimeout(clickTimer.current); clickTimer.current = setTimeout(() => onOpen(r), 220); } : undefined} />
-      {noFilterMatch && <div className="ifs-data-table__empty"><IFS.EmptyState cause="no-results" heading="No matches for these filters" body="Try a different term, or clear filters to see everything."
+      {noFilterMatch && <div className="ifs-data-table__empty"><IFS.RegionState cause="no-results" heading="No matches for these filters" body="Try a different term, or clear filters to see everything."
         primaryAction={{ label: 'Clear filters', type: 'secondary', onClick: clearFilters }} /></div>}
-      {!noFilterMatch && ordered.length === 0 && <div className="ifs-data-table__empty"><IFS.EmptyState cause="empty-container" heading={emptyText || 'No items yet'} /></div>}
-      {progressive && visible < ordered.length && <div ref={sentinel}>{loadingMore && <IFS.LoadingMore />}</div>}
+      {!noFilterMatch && ordered.length === 0 && <div className="ifs-data-table__empty"><IFS.RegionState cause="empty-container" heading={emptyText || 'No items yet'} /></div>}
+      {progressive && visible < ordered.length && <div ref={sentinel}>{loadingMore && <IFS.InlineLoading>Loading more…</IFS.InlineLoading>}</div>}
     </div>
   );
 

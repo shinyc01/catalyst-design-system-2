@@ -68,7 +68,7 @@ export default IFS_GALLERY;
   ];
   const Status = () => (
     <span className="t-label-m-medium" style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-100)', color: 'var(--color-text)' }}>
-      <IFS.StatusIndicator state="success" />Active
+      <IFS.Indicator type="success" aria-hidden />Active
     </span>
   );
   const stages = [{ value: 'command', label: 'Command' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' }, { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' }];

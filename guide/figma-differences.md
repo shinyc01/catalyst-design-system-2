@@ -155,6 +155,17 @@ The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec
 | Modal footer (5-A and SF-9, owner Dec 9; `Modal`) | the drawing stretches two 194 buttons across the footer (4169:208948); its Usage text says end-aligned | Secondary + Primary L, end-aligned, hugging their labels, as the Usage text | redraw the footer hugging at the end |
 | Notification card Read / Unread (CD-U2; `NotificationCard`) | the Usage line says unread has "higher contrast"; the variants draw the same text colours | the same text colours in both; the unread dot and a hidden "Unread" carry the difference (not colour alone, WCAG 1.4.1) | reword the Usage line: the dot marks unread |
 
+## Group 6 decisions built in 2.0.12 (owner Dec 10)
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Region state and spinner disc (G6-3 B; `RegionState`, `Spinner`) | the "avatarBase" disc: a grey radial darkest in the centre (grey 1000), the same in both modes | a soft neutral radial, `--color-background-neutral` to transparent, both themes (success and warning tones unchanged) | redraw the disc's radial on `background/neutral` |
+| Component names (G6-4 to G6-7) | empty-state-organism, empty-state-spinner-molecule, empty-state-loading-more-molecule, status-indicator-atom, status-risk-molecule, status-readiness-molecule, status | `RegionState` (the spinner molecule is its `cause="loading"`), `InlineLoading`, `Indicator` with no text, one `Status` (`kind` risk / readiness / approval, `layout` chip / row / mark); `Skeleton` also wraps content | rename the sets to match; the spinner molecule becomes a RegionState variant |
+| Skeleton fill in Light (G6-5 B; `--color-background-skeleton`) | Light `@white/alpha-10` | `--color-background-neutral-soft` in both themes | point the Light skeleton variable at `background/neutral-soft` |
+| Approval "not acted yet" (G6-7; `Status kind="approval" type="empty"`) | a dashed ring (the same ring means "in progress" in the readiness molecule) | `status-neutral-filled` (rule 1.1 neutral: no state yet); the dashed ring means "in progress" only | swap the empty variant's ring for the neutral status icon |
+| Approval timeline rejected (G6-7; `ApprovalChain` marker) | `status-close-filled` (the old "Frame" icon) | `status-error-filled`, as the approval mark and rule 1.1 (failed, blocked, rejected) | swap the icon in the rejected marker |
+| Readiness loading (G6-7; `Status kind="readiness" type="loading"`) | the dashed ring beside the skeleton label | a skeleton circle | draw the loading icon as a skeleton circle |
+
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 
 Where Figma has a raw, unbound number or colour and the kit uses the nearest token (these were `/* raw in Figma */` markers in the code until Nov 30). In the Figma pass, bind each to the kit's token, or leave it and keep the row.

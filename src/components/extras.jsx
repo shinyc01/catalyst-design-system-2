@@ -19,14 +19,14 @@ function Hotkey({ children = '⌘/', className, ...rest }) {
 }
 
 // Figma: counter-atom (88:24147)
-// Props: size s (18) | m (24), indicator (show-indicator: true = Blue, or a StatusIndicator state), children = number,
+// Props: size s (18) | m (24), indicator (show-indicator: true = info, or an Indicator type; drawn as the Indicator dot), children = number,
 // indicatorLabel (DD-19, Figma refresh Dec 9; WCAG 1.4.1): the dot said in words after the number, default "new" ("12, new").
 function Counter({ size = 's', indicator, indicatorLabel = 'new', children, className, ...rest }) {
   return (
     <span className={IFS.cx('ifs-counter', size === 'm' && 'ifs-counter--m', className)} {...rest}>
       {children}
       {indicator && indicatorLabel && <span className="ifs-sr-only">, {indicatorLabel}</span>}
-      {indicator && <IFS.StatusIndicator state={indicator === true ? 'blue' : indicator} />}
+      {indicator && <IFS.Indicator type={indicator === true ? 'info' : indicator} aria-hidden />}
     </span>
   );
 }
@@ -215,7 +215,7 @@ function ExtrasDotButton({ kind, icon, type, hasNew, dot, shape, label, classNam
       <IFS.IconButton icon={icon} type={type} size="s" shape={shape === 'round' ? 'circle' : undefined}
         label={tone ? `${label} (${tone === 'warning' ? 'warnings' : 'new'})` : label} {...rest} />
       {tone && (kind === 'notification'
-        ? <IFS.StatusIndicator state="error" stroke className="ifs-dot-button__dot" />
+        ? <IFS.Indicator type="danger" stroke aria-hidden className="ifs-dot-button__dot" />
         : <span className="ifs-dot-button__dot" aria-hidden="true" />)}
     </span>
   );

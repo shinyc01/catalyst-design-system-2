@@ -236,7 +236,7 @@
 /* D9: every state keeps the card height; no legend while there is no data */
 .ifs-chart__skeleton,.ifs-chart__wait{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
 .ifs-chart__state{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow:auto}
-/* the EmptyState section inside a chart card: one stack gap between its parts (the card is a fixed height, D9) */
+/* the RegionState section inside a chart card: one stack gap between its parts (the card is a fixed height, D9) */
 .ifs-chart__state .ifs-empty{gap:var(--space-stack);padding:0} /* the card already has the inset */
 .ifs-chart__state .ifs-empty__actions{margin-top:0}
 .ifs-chart__table{flex:1 1 auto;min-height:0;overflow:auto}

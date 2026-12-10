@@ -33,7 +33,7 @@ const invNav = [
 
 function ScreenInvestment({ bp, height }) {
   const { AppShell, NavBar, SideNav, Breadcrumb, EntityHeader, StageProgress, Indicator, CollaboratorsButton, CommentButton, Button, Tabs,
-    StatCard, ContentCard, ContextBar, DocumentsContext, useDocuments, Modal, Table, TextField, TextArea, Select, EmptyState, Stack } = IFS;
+    StatCard, ContentCard, ContextBar, DocumentsContext, useDocuments, Modal, Table, TextField, TextArea, Select, RegionState, Stack } = IFS;
   const toast = useToast();
   const [tab, setTab] = React.useState('overview');
   const [alts, setAlts] = React.useState(invAlternatives);
@@ -109,7 +109,7 @@ function ScreenInvestment({ bp, height }) {
           <div><Breadcrumb items={crumbs} /></div>
           <Tabs aria-label="Investment views" items={invTabs} value={tab} onChange={setTab} />
           {tab === 'overview' ? overview
-            : <EmptyState cause="empty-container" heading={invTabs.find(t => t.value === tab).label} body="This view isn’t part of this prototype." />}
+            : <RegionState cause="empty-container" heading={invTabs.find(t => t.value === tab).label} body="This view isn’t part of this prototype." />}
         </Stack>
       </AppShell>
 
