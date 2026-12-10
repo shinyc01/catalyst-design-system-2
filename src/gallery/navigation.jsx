@@ -198,7 +198,7 @@ export default IFS_GALLERY;
       <PageHeader title="Strategy framework" description="Published, archived, and draft strategy frameworks" actions={<CreateBtn />}
         tabs={{ items: FW_TABS, defaultValue: 'all' }} search={SEARCH} />
     </Frame>
-    <Frame label="cooper = true, Show button = false (Command home; the instance overrides the gap to 12)">
+    <Frame label="cooper = true, Show button = false (Home; the instance overrides the gap to 12)">
       <PageHeader eyebrow title="Welcome back, Jordan." description="2.8M simulations completed while you were away. Here are the items that require your input and attention right now."
         style={{ gap: 'var(--space-300)' }} tabs={{ items: [{ value: 'w', label: 'My works', count: 3 }, { value: 'd', label: 'Decisions', count: 6 }, { value: 'c', label: 'Conversations', count: 3 }, { value: 'f', label: 'Following', count: 3 }], defaultValue: 'd' }}
         search={{ placeholder: 'Search' }} />

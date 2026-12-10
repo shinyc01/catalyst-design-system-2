@@ -678,7 +678,7 @@ function useScrollFade(ref, enabled = true, deps = []) {
 
 // ---------- ChipRow ----------
 // A row of chips that stays on one line. By use (B5, owner Dec 9; rule 14.5):
-// - quick filters people click (the default; Command, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch,
+// - quick filters people click (the default; Home, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch,
 //   Tab to a chip) with a fade on the side that has more; never "+N", so every preset stays one click away and in place.
 // - fold: chips that show values already set and can only be removed (input chips with ✕, like the MultiSelect values in a field): the chips that
 //   fit show; the rest go behind a "+N" chip that opens a compact Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them,
@@ -1068,6 +1068,7 @@ function DatePicker({ value, defaultValue = null, onChange, open, defaultOpen = 
           <Calendar key={kbdOpen ? 'kbd' : 'ptr'} value={calValue} onChange={onPick} range={range} today={today} events={events} min={min} max={max} disabledDates={disabledDates}
             month={viewMonth} onMonthChange={setViewMonth} autoFocus={!state && (!typeable || kbdOpen)} />
           {showApply && <IFS.Button type="secondary" size="m" className="ifs-datepicker__apply" disabled={!canApply}
+            disabledReason={false} /* AC-U6, rule 9.10: a plain use (owner Dec 10): Apply waits for a date to be picked, which the open calendar shows */
             onClick={() => { setVal(draft); setText(null); setTypedErr(null); done(); }}>{applyLabel}</IFS.Button>}
         </div>
         </Floating>

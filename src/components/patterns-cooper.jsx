@@ -486,7 +486,7 @@ function ChatReminderCard({ title, badge, due, active, onClick, onMore, state, c
     <div data-state={state} className={IFS.cx('ifs-hrow', 'ifs-hrow--reminder', active && 'ifs-hrow--active', className)} {...rest}>
       <button type="button" className="ifs-hrow__main" aria-current={active ? 'true' : undefined} onClick={onClick}>
         <span className="ifs-hrow__line"><span className="ifs-hrow__label">{title}</span></span>
-        <span className="ifs-hrow__line">{badge && <IFS.Badge color="black" size="m">{badge}</IFS.Badge>}<span className="ifs-hrow__due">Due {due}</span></span>
+        <span className="ifs-hrow__line">{badge && <IFS.Badge color="white" size="m">{badge}</IFS.Badge>}<span className="ifs-hrow__due">Due {due}</span></span>
       </button>
       {onMore && <span className="ifs-hrow__hover"><Btn icon="system-dots-horizont" label="More" size="s" onClick={onMore} /></span>}
     </div>

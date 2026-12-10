@@ -212,6 +212,13 @@
 .ifs-chart__end-label{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);fill:var(--color-text-soft)} /* D4: line names at the line ends */
 .ifs-chart__point--on{stroke:var(--color-surface-page);stroke-width:2}
 .ifs-chart__cell--on{stroke:var(--color-data-viz-reference);stroke-width:1.5}
+/* BETA, not reviewed (owner Dec 10, DV-7 / DV-8): box plot and treemap marks. Whiskers and the outlier ring take the series colour (set in
+   charts.jsx); the median is the reference colour across the box (the card-colour gap colour on the white peer box) */
+.ifs-chart__whisker{stroke-width:var(--border-width-default)}
+.ifs-chart__median{stroke-width:var(--border-width-selected)}
+.ifs-chart__outlier{fill:none;stroke-width:var(--border-width-default)}
+.ifs-chart__tile-label{font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking);pointer-events:none} /* rule 10.11: in-chart data labels; fill by contrast (charts.jsx) */
+.ifs-chart__tile-value{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);pointer-events:none;font-variant-numeric:var(--font-numeric)}
 /* One chart text scale (rule 10.11): axis, legend and end labels Body/S; in-chart data labels Label/S/medium; tooltip title Label/M/medium, values Label/M;
    the donut and gauge centre metric = the StatCard S value (H3), its label Body/S */
 .ifs-chart__axis{font:var(--font-body-s-regular);letter-spacing:var(--font-body-s-regular-tracking);fill:var(--color-text-softer);font-variant-numeric:var(--font-numeric)}
@@ -291,6 +298,8 @@
   .ifs-chart svg :is(path.ifs-chart__mark,rect.ifs-chart__mark,.ifs-chart__slice,.ifs-chart__mark > path:not(.ifs-chart__line),.ifs-chart__gauge-track){
     fill:Canvas;stroke:CanvasText;stroke-width:var(--border-width-selected);fill-opacity:1}
   .ifs-chart svg .ifs-chart__line{stroke:CanvasText}
+  .ifs-chart svg :is(.ifs-chart__whisker,.ifs-chart__median,.ifs-chart__outlier){stroke:CanvasText} /* box plot (beta) */
+  .ifs-chart svg g.ifs-chart__mark > rect{fill:Canvas;stroke:CanvasText;stroke-width:var(--border-width-selected)}
   /* rule 10.13: the actual zone may disappear; the Today line and its label, the "Actual" label (ref-label above) and the plan line stay CanvasText */
   .ifs-chart svg .ifs-chart__actual-zone{fill:none}
   .ifs-chart svg .ifs-chart__plan{stroke:CanvasText}

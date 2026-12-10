@@ -1,4 +1,4 @@
-// Screen 07 — Home (Command). A page with no entity: PageHeader, no bar (the orb and prompts float), HomeRowCard queue with
+// Screen 07 — Home. A page with no entity: PageHeader, no bar (the orb and prompts float), HomeRowCard queue with
 // hover tools and reorder, clickable ContentCards with buttons (stretched title link), a long activity list in a ScrollArea,
 // and a long Menu for typeahead. Data: the Whistler decision queue (same names as the kit gallery and the Idea Pad).
 const homeQueue = [
@@ -57,7 +57,7 @@ function ScreenHome({ bp, height }) {
   return (
     <div style={{ width: '100%', height: '100%' }}>
       <AppShell height={height} title="Home" /* a module's landing page: no module in the tab title (rule 9.27) */
-        navBar={<NavBar stages={DEMO_STAGES} defaultValue="command" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
+        navBar={<NavBar stages={DEMO_STAGES} defaultValue="home" hasNotifications user={{ initials: 'JP', name: 'J. Parker' }}
           onChange={navStage} onSearch={() => toast('Search')} onSettings={() => toast('Settings')} onNotifications={() => toast('Notifications')} />}
         cooper={{ prompts: ['Brief me', 'What needs my input first?'], onPrompt: l => toast(`Asked Cooper: ${l}`), onCooper: () => toast('Opening Cooper') }}>
         <div className="pg-content pg-content--wide" style={{ paddingTop: 'var(--layout-page-gap)' }}>
@@ -109,4 +109,4 @@ function ScreenHome({ bp, height }) {
   );
 }
 
-SCREENS.push({ id: 'home', name: 'Home (Command)', Comp: ScreenHome });
+SCREENS.push({ id: 'home', name: 'Home', Comp: ScreenHome });

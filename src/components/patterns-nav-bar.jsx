@@ -24,7 +24,7 @@ function ExploreHeader(props) {
   return <IFS.EntityHeader variant="map" {...props} />;
 }
 
-// Figma: home-row-card-organism (key c497ce96…; Patterns copy 244:117301). One ranked item on the Command (home) list.
+// Figma: home-row-card-organism (key c497ce96…; Patterns copy 244:117301). One ranked item on the Home list.
 // Type=Primary (132 tall at every density: the top item; copper→white gradient stroke, metrics under the text, media on the right) |
 // Secondary (80 tall at every density: metrics in their own columns). State Default | Hover | Loading | Focus.
 // Props: type primary|secondary, rank (counter-atom S), title, badge (label → badge-atom White S), description,
@@ -204,7 +204,7 @@ function SideNavTree({ tree = [], sections = [], ...rest }) {
 // drawer on every stage, so it is one helper, not a per-screen build. Header: the title, "Mark all as read" (Tertiary S) and the filter
 // (FilterButton). Below: the category tabs (SegmentedControl, full width; owner Dec 10: at the drawer width they scroll sideways when they
 // don't fit, never wrap or squeeze, and the selected tab scrolls into view). Width --layout-region-panel; fill --color-surface-notification-tray;
-// layer popover. Updates only (owner Dec 10): the cards carry category tags, no "Action required" or buttons (to-dos live in Command home).
+// layer popover. Updates only (owner Dec 10): the cards carry category tags, no "Action required" or buttons (to-dos live on Home).
 // Content: the cards, one continuous list, newest first, no Today /
 // Yesterday labels; a grouped item is one NotificationCard with group; the end line says how far back the list goes.
 // The bell's dot (owner Dec 10) = new since the tray was last opened: the screen clears NavBar hasNotifications when the tray opens and sets
@@ -236,7 +236,7 @@ function NotificationTray({ open, defaultOpen, onOpenChange, title = 'Notificati
     if (r.left < b.left || r.right > b.right) box.scrollLeft += (r.left + r.width / 2) - (b.left + b.width / 2); // centred (clamped at the ends), clear of the fade
   }, [current]);
   const actions = <>
-    {onMarkAllRead && items.length > 0 && <IFS.Button type="tertiary" size="s" disabled={!hasUnread} onClick={onMarkAllRead}>{markAllLabel}</IFS.Button>}
+    {onMarkAllRead && items.length > 0 && <IFS.Button type="tertiary" size="s" disabled={!hasUnread} disabledReason={false} /* AC-U6, rule 9.10: a plain use (owner Dec 10): nothing in view is unread, which the cards show */ onClick={onMarkAllRead}>{markAllLabel}</IFS.Button>}
     {onFilter && <IFS.FilterButton hasNew={filtersApplied} onClick={onFilter} />}
   </>;
   return (

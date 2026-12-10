@@ -146,7 +146,7 @@ export default IFS_GALLERY;
   } });
 
   /* ---------------- pattern screens ---------------- */
-  const STAGES = [{ value: 'command', label: 'Command' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
+  const STAGES = [{ value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
     { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' }];
   const Screen = ({ children }) => <div style={{ position: 'relative', width: 1440, height: 900, maxWidth: '100%', overflow: 'hidden', border: '1px solid var(--color-border-soft)' }}>{children}</div>;
   const ConfidencePanel = () => (

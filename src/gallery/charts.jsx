@@ -7,7 +7,7 @@ export default IFS_GALLERY;
 {
   const { DataVizBar, DataVizGroupedBar, DataVizLine, DataVizIndicator, ValueLabel, LegendSwatch, DataVizHeader, DataVizCard, DataVizTooltip,
     ColumnChart, BarChart, GroupedColumnChart, StackedColumnChart, LineChart, AreaChart, PieChart, DonutChart, ScatterChart, BubbleChart,
-    GaugeChart, WaterfallChart, FunnelChart, HeatmapChart, HistogramChart, ProgressRing, EvidenceStrength } = IFS;
+    GaugeChart, WaterfallChart, FunnelChart, HeatmapChart, HistogramChart, BoxPlotChart, TreemapChart, ProgressRing, EvidenceStrength } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Grid = ({ children, w = 558 }) => <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, ${w}px)`, gap: 'var(--space-600)', alignItems: 'start' }}>{children}</div>;
   const STATES = ['default', 'hover', 'cooper', 'loading', 'empty', 'no-results', 'error']; // D9 (2.0.6): every state keeps the card height
@@ -182,6 +182,28 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'BubbleChart', figma: 'chart-bubble (9866:13788)', render: () => <Grid>
     <BubbleChart title="Cost vs duration, sized by customers" data={pts.filter(d => d.series === 'wip')} format={usdAxis} xUnit="days" xLabel="Duration" yLabel="Cost" sizeLabel="Customers (k)" />
   </Grid> });
+
+  // BETA, not reviewed (owner Dec 10, DV-7 / DV-8): built from the Figma shots; may change after the data-viz review.
+  const usdK = v => IFS.format.money(v, { unit: 'K' }); // $10K
+  const box = [
+    { label: 'North', min: 8.1e3, q1: 10.6e3, median: 12.1e3, q3: 14.2e3, max: 17.2e3, peer: { q1: 10.9e3, median: 11.8e3, q3: 13.1e3 } },
+    { label: 'Coastal', min: 9.4e3, q1: 11.6e3, median: 13.4e3, q3: 15.6e3, max: 18.4e3, outliers: [5.2e3], peer: { q1: 13.2e3, median: 14.6e3, q3: 15.8e3 } },
+    { label: 'Central', min: 7.2e3, q1: 8.8e3, median: 10.4e3, q3: 12.1e3, max: 14.9e3, peer: { q1: 9.1e3, median: 10.1e3, q3: 11.4e3 } },
+    { label: 'Mountain', min: 11.1e3, q1: 13.5e3, median: 15.8e3, q3: 18.4e3, max: 21.6e3, outliers: [25.4e3], peer: { q1: 15.2e3, median: 16.6e3, q3: 17.9e3 }, delta: { text: '+$2.2K vs all regions', direction: 'up', tone: 'negative' } },
+    { label: 'Urban', min: 10.2e3, q1: 12.4e3, median: 14.1e3, q3: 16.8e3, max: 19.5e3, peer: { q1: 12.1e3, median: 13.6e3, q3: 14.9e3 } },
+  ];
+  IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Beta · not reviewed', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
+    tooltipFormat: v => IFS.format.money(v, { unit: 'K' }), valueLabel: 'Cost per km', emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
+
+  const programSpend = [
+    { label: 'Substations', value: 48.2e6, group: 'net' }, { label: 'Overhead lines', value: 31.5e6, group: 'net' }, { label: 'Transformers', value: 14.8e6, group: 'net' },
+    { label: 'Underground cable', value: 22.4e6, group: 'field', delta: { text: '+3.1% vs plan', direction: 'up', tone: 'negative' },
+      details: [{ label: 'Cable replacement', value: 12.1e6 }, { label: 'New connections', value: 6.8e6 }, { label: 'Fault repair', value: 3.5e6 }] },
+    { label: 'Metering', value: 11.6e6, group: 'corp' }, { label: 'Vehicles', value: 7.9e6, group: 'corp' }, { label: 'IT', value: 4.2e6, group: 'corp' },
+  ];
+  IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Beta · not reviewed', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
+    groups: [{ key: 'net', label: 'Network assets' }, { key: 'field', label: 'Field operations', color: 'rose' }, { key: 'corp', label: 'Corporate', color: 'indigo' }],
+    emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
 
   /* ---------------- small molecules ---------------- */
   IFS_GALLERY.push({ name: 'ProgressRing', figma: 'progress-ring-molecule (4619:18187)', render: () => <>

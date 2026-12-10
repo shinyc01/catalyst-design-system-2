@@ -146,7 +146,7 @@ export default IFS_GALLERY;
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-300)', alignItems: 'start' }}>
           <IFS.Stack gap="300">
             {card('need', 'The need', <div className="t-body-l-regular" style={pad}>Fault frequency on these feeders are up 3.1× over 24 months, with two sustained outages this year. Health index has dropped from 74 to 41. Left alone, Cooper projects a likely in-service failure within 18-30 months, affecting about 9,400 customers, including a hospital.</div>)}
-            {card('goals', 'Aligned enterprise goals', <IFS.Inline gap="200" wrap style={{ ...pad }}>{GOALS.map(g => <IFS.Badge key={g} color="black" size="m">{g}</IFS.Badge>)}</IFS.Inline>)}
+            {card('goals', 'Aligned enterprise goals', <IFS.Inline gap="200" wrap style={{ ...pad }}>{GOALS.map(g => <IFS.Badge key={g} color="white" size="m">{g}</IFS.Badge>)}</IFS.Inline>)}
             {card('relevance', 'Strategic relevance', <IFS.Stack gap="400" style={{ ...pad }}>
               <IFS.Inline gap="50" style={{ height: 24 }}>{RELEVANCE.map(([l, v, c]) => <IFS.BarChartItem key={l} color={c} style={{ flex: `${v} 1 0`, minWidth: 0 }}>{`${v}%`}</IFS.BarChartItem>)}</IFS.Inline>
               <IFS.Inline gap="400" justify="center" wrap>{RELEVANCE.map(([l, , c]) => <IFS.LegendSwatch key={l} color={c} label={l} />)}</IFS.Inline>

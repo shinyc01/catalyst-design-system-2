@@ -71,7 +71,7 @@ export default IFS_GALLERY;
       <IFS.Indicator type="success" aria-hidden />Active
     </span>
   );
-  const stages = [{ value: 'command', label: 'Command' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' }, { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' }];
+  const stages = [{ value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' }, { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' }];
   const nodes = [['enterprise-goal', 'Enterprise goals', 5], ['value-framework', 'Value Framework v12'], ['strategic-objective', 'Strategic objectives', 5], ['value-model', 'Value models', 7], ['measure', 'Measures', 29]];
   function MapScreen({ children, sheet, recCount = 4, onRecs, recSelected, sideCollapsed = true }) {
     const [view, setView] = React.useState({ x: 30, y: 0, zoom: 0.72 });

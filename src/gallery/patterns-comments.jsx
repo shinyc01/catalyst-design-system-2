@@ -85,7 +85,7 @@ export default IFS_GALLERY;
   } });
 
   /* ---------------- pattern screens ---------------- */
-  const STAGES = [['home', 'Command'], ['value', 'Value'], ['explore', 'Explore'], ['build', 'Build'], ['plan', 'Plan'], ['results', 'Results']].map(([value, label]) => ({ value, label }));
+  const STAGES = [['home', 'Home'], ['value', 'Value'], ['explore', 'Explore'], ['build', 'Build'], ['plan', 'Plan'], ['results', 'Results']].map(([value, label]) => ({ value, label }));
   const COLS = ['Enterprise goals', 'Value framework', 'Strategic objectives', 'Value models', 'Measure output'];
   const TOP = [
     { id: 'eg', type: 'enterprise-goal', title: 'Enterprise goals', counter: 5 },

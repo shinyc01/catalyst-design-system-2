@@ -16,7 +16,7 @@ export default IFS_GALLERY;
   const grid = { marginBottom: 'var(--space-600)' };
   const QUESTIONS = ['Which investments address the Northgate cluster?', 'What was deferred in this planning cycle?', 'What changed since the last review?',
     'Which drafts haven’t moved in 30 days?', 'Drafts created by P. Nair'];
-  const STAGES = [{ value: 'command', label: 'Command' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
+  const STAGES = [{ value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
     { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' }];
   const Screen = ({ children, h = 900 }) => <div style={{ position: 'relative', width: 1440, height: h, overflow: 'hidden', background: 'var(--color-surface-primary)', transform: 'translateZ(0)' }}>{children}</div>;
   const PageHeader = ({ title, description, action, children }) => (

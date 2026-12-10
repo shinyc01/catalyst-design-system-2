@@ -815,7 +815,15 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     <BubbleChart title="Cost vs duration, sized by customers" data={pts.filter(d => d.series === 'wip')} format={usdAxis} xUnit="days" xLabel="Duration" yLabel="Cost" sizeLabel="Customers (k)" />
   </Grid> });
 
-  /* ---------------- small molecules ---------------- */
+  // BETA, not reviewed (owner Dec 10, DV-7 / DV-8): built from the Figma shots; may change after the data-viz review.
+  const usdK = v => IFS.format.money(v, { unit: 'K' }); // $10K
+  const box = [
+    { label: 'North', min: 8.1e3, q1: 10.6e3, median: 12.1e3, q3: 14.2e3, max: 17.2e3, peer: { q1: 10.9e3, median: 11.8e3, q3: 13.1e3 } },
+    { label: 'Coastal', min: 9.4e3, q1: 11.6e3, median: 13.4e3, q3: 15.6e3, max: 18.4e3, outliers: [5.2e3], peer: { q1: 13.2e3, median: 14.6e3, q3: 15.8e3 } },
+    { label: 'Central', min: 7.2e3, q1: 8.8e3, median: 10.4e3, q3: 12.1e3, max: 14.9e3, peer: { q1: 9.1e3, median: 10.1e3, q3: 11.4e3 } },
+    { label: 'Mountain', min: 11.1e3, q1: 13.5e3, median: 15.8e3, q3: 18.4e3, max: 21.6e3, outliers: [25.4e3], peer: { q1: 15.2e3, median: 16.6e3, q3: 17.9e3 }, delta: { text: '+$2.2K vs all regions', direction: 'up', tone: 'negative' } },
+    { label: 'Urban', min: 10.2e3, q1: 12.4e3, median: 14.1e3, q3: 16.8e3, max: 19.5e3, peer: { q1: 12.1e3, median: 13.6e3, q3: 14.9e3 } },
+  ];
 ```
 
 ### GaugeChart
@@ -846,6 +854,28 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
     lowLabel: 'Fewer outages', highLabel: 'More outages', valueLabel: 'outages', columnLabelEvery: 2 }, [3, 8]) });
 
   const durations = Array.from({ length: 160 }, (_, i) => Math.round(30 + 90 * Math.abs(Math.sin(i * 12.9898) * 0.5 + Math.sin(i * 4.1) * 0.5)));
+```
+
+### BoxPlotChart
+```jsx
+  IFS_GALLERY.push({ name: 'BoxPlotChart', figma: 'chart-box-plot (9866:14997) · Beta · not reviewed', render: states(BoxPlotChart, { title: 'Cost per km by region', data: box, format: usdK,
+    tooltipFormat: v => IFS.format.money(v, { unit: 'K' }), valueLabel: 'Cost per km', emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
+
+  const programSpend = [
+    { label: 'Substations', value: 48.2e6, group: 'net' }, { label: 'Overhead lines', value: 31.5e6, group: 'net' }, { label: 'Transformers', value: 14.8e6, group: 'net' },
+    { label: 'Underground cable', value: 22.4e6, group: 'field', delta: { text: '+3.1% vs plan', direction: 'up', tone: 'negative' },
+      details: [{ label: 'Cable replacement', value: 12.1e6 }, { label: 'New connections', value: 6.8e6 }, { label: 'Fault repair', value: 3.5e6 }] },
+    { label: 'Metering', value: 11.6e6, group: 'corp' }, { label: 'Vehicles', value: 7.9e6, group: 'corp' }, { label: 'IT', value: 4.2e6, group: 'corp' },
+  ];
+```
+
+### TreemapChart
+```jsx
+  IFS_GALLERY.push({ name: 'TreemapChart', figma: 'chart-treemap (9867:132) · Beta · not reviewed', render: states(TreemapChart, { title: 'Spend by program', data: programSpend, format: usd, valueLabel: 'Spend',
+    groups: [{ key: 'net', label: 'Network assets' }, { key: 'field', label: 'Field operations', color: 'rose' }, { key: 'corp', label: 'Corporate', color: 'indigo' }],
+    emptyTitle: 'Insufficient data', emptyText: 'Not enough data to display this chart yet.' }, 3) });
+
+  /* ---------------- small molecules ---------------- */
 ```
 
 ### ProgressRing
@@ -1574,7 +1604,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <PageHeader title="Strategy framework" description="Published, archived, and draft strategy frameworks" actions={<CreateBtn />}
         tabs={{ items: FW_TABS, defaultValue: 'all' }} search={SEARCH} />
     </Frame>
-    <Frame label="cooper = true, Show button = false (Command home; the instance overrides the gap to 12)">
+    <Frame label="cooper = true, Show button = false (Home; the instance overrides the gap to 12)">
       <PageHeader eyebrow title="Welcome back, Jordan." description="2.8M simulations completed while you were away. Here are the items that require your input and attention right now."
         style={{ gap: 'var(--space-300)' }} tabs={{ items: [{ value: 'w', label: 'My works', count: 3 }, { value: 'd', label: 'Decisions', count: 6 }, { value: 'c', label: 'Conversations', count: 3 }, { value: 'f', label: 'Following', count: 3 }], defaultValue: 'd' }}
         search={{ placeholder: 'Search' }} />

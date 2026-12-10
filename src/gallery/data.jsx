@@ -9,11 +9,10 @@ export default IFS_GALLERY;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
 
   IFS_GALLERY.push({ name: 'Badge', figma: 'badge-atom (83:52162)', render: () => <>
-    {['white', 'black', 'red', 'green', 'orange'].map(c => (
+    {['white', 'red', 'green', 'orange'].map(c => ( /* owner Dec 10 (Badge-2): black is a deprecated alias of white, no row of its own */
       <Row key={c} label={c}>{['l', 'm', 's'].map(z => <Badge key={z} color={c} size={z} iconLeft="system-star-favourite">{'{label}'}</Badge>)}</Row>
     ))}
     <Row label="info">{['l', 'm', 's'].map(z => <Badge key={z} color="info" size={z} iconLeft="system-access-point">{'{label}'}</Badge>)}</Row>
-    <Row label="black borderless">{['l', 'm', 's'].map(z => <Badge key={z} color="black" borderless size={z} iconLeft="system-star-favourite">{'{label}'}</Badge>)}</Row>
     <Row label="ghost"><Badge color="ghost" iconLeft="system-star-favourite">{'{label}'}</Badge></Row>
     <Row label="loading">{['l', 'm', 's'].map(z => <Badge key={z} color="loading" size={z} />)}</Row>
     <Row label="long label (max 12.5rem, ellipsis + title while cut; 6-C)"><Badge size="m">Distribution substation transformer replacement programme</Badge></Row>

@@ -125,7 +125,7 @@ export default IFS_GALLERY;
   } });
 
   /* ---------------- pattern screens ---------------- */
-  const STAGES = [{ value: 'command', label: 'Command' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
+  const STAGES = [{ value: 'home', label: 'Home' }, { value: 'value', label: 'Value' }, { value: 'explore', label: 'Explore' },
     { value: 'build', label: 'Build' }, { value: 'plan', label: 'Plan' }, { value: 'results', label: 'Results' }];
   const VALUE_NAV = [
     { id: 'active', label: 'Active framework' },

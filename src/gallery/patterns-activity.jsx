@@ -14,7 +14,7 @@ export default IFS_GALLERY;
     </IFS.Stack>
   );
   const grid = { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-600)', marginBottom: 'var(--space-600)', alignItems: 'flex-start' };
-  const STAGES = [['command', 'Command'], ['value', 'Value'], ['explore', 'Explore'], ['build', 'Build'], ['plan', 'Plan'], ['results', 'Results']].map(([value, label]) => ({ value, label }));
+  const STAGES = [['home', 'Home'], ['value', 'Value'], ['explore', 'Explore'], ['build', 'Build'], ['plan', 'Plan'], ['results', 'Results']].map(([value, label]) => ({ value, label }));
   const Screen = ({ children, h = 900 }) => <div style={{ position: 'relative', width: 1440, height: h, overflow: 'hidden', background: 'var(--color-surface-primary)', transform: 'translateZ(0)' }}>{children}</div>;
 
   // ───────────────────────── data ─────────────────────────

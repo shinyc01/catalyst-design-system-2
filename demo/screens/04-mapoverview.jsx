@@ -74,7 +74,7 @@ function MapovTree() {
     });
     const addY = o.children.length ? ys[ys.length - 1] + o.step : o.y + 26;
     out.push(<div key={'add' + oi} style={{ position: 'absolute', left: w(MAPOV_CHILD_X), top: w(addY) }}>
-      <AddNodeButton disabled label={'Add measure to ' + o.title} /></div>);
+      <AddNodeButton disabled disabledReason="The framework is active, so its map is read-only" /* AC-U6, rule 9.10: say why */ label={'Add measure to ' + o.title} /></div>);
   });
   return <>{lines}{out}</>;
 }

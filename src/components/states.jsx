@@ -181,12 +181,12 @@ function LoadingRegion({ loading, ...props }) {
 
 // Figma: FTA button (67:4758) — the Cooper FAB.
 // Props: stroke (Figma Stroke: true = 48px glass ring for non-black surfaces; false = bare 32px sphere for black footers/bottom sheets),
-// indicator (Show indicator), label (tooltip + accessible name, Figma tooltip "{label}" with a hotkey), hotkey (default IFS.cooperHotkey: Ctrl+. or
+// indicator (Show indicator), label (tooltip + accessible name; default "Ask Cooper", owner Dec 10 (W-1): the button names its action, the assistant stays "Cooper"; was "Cooper"; Figma tooltip "{label}" with a hotkey), hotkey (default IFS.cooperHotkey: Ctrl+. or
 // ⌘. by platform, Nov 25; Figma's "/" moved to search, rule 9.18), state hover|pressed|focus (gallery),
 // disabled, onClick. The FAB hides while Cooper chat is open (one entry point).
 // AC-10 (Figma refresh Dec 9): with `indicator` the accessible name adds ", new insight" (the dot alone is not read); the tooltip stays plain.
 // tooltipColor: "grey" on a black surface (FB-8; the bar's orb passes it).
-function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest }) {
+function FtaButton({ stroke = true, indicator = true, label = 'Ask Cooper' /* owner Dec 10 (W-1) */, hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest }) {
   const btn = (
     <button type="button" aria-label={indicator ? `${label}, new insight` : label} data-state={state} aria-keyshortcuts={hotkey === IFS.cooperHotkey ? (hotkey.startsWith('⌘') ? 'Meta+Period' : 'Control+Period') : undefined}
       className={IFS.cx('ifs-fta', stroke && 'ifs-fta--stroke', className)} {...rest}>
@@ -277,7 +277,7 @@ function BarShell({ kind, label, left, showCooper = true, prompts, onPrompt, sho
 // Figma: value-bottom-sheet-organism (789:37502); renamed ContextBar (owner Dec 9, 4-E; was BottomSheet).
 // One entity's context documents at the bottom of the content area (Cooper's context, N Documents, upload), 40 tall, full width,
 // in AppShell's `bottom` slot, on every page inside one entity (rule 14.18). The orb and prompts sit in it only so the two don't clash.
-// Pages with no entity (PageHeader pages: Command, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell `cooper`, 4-E2).
+// Pages with no entity (PageHeader pages: Home, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell `cooper`, 4-E2).
 // Props: prompts (labels → PromptButton M), onPrompt(label), showPrompts (default true), showCooper (default true), onCooper (FAB click),
 // cooperIndicator (FAB Show indicator; Figma bars turn it off), inProgress (shows the coverage bar), coverage 0–100, cooperContext (default true),
 // documents = { label, icon, onClick } (tertiary M), onUpload (omit on an Active framework = read-only), left (replaces the whole left side,

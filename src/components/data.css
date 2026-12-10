@@ -15,8 +15,7 @@
 .ifs-badge--l{height:var(--size-badge-l);padding:var(--space-200) var(--space-250)}
 .ifs-badge--m{height:var(--size-badge-m);padding:var(--space-100) var(--space-200)}
 .ifs-badge--s{height:var(--size-badge-s);padding:0 var(--space-150)}
-.ifs-badge--white{background:var(--color-background-neutral-soft)}
-.ifs-badge--black{background:var(--color-background-accent-black) /* keeps its edge: owner Dec 10, 6-D */;box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border)}
+.ifs-badge--white,.ifs-badge--black{background:var(--color-background-badge-neutral)} /* owner Dec 10 (Badge-2, supersedes 6-D): one neutral badge, the white look, no edge; the --black class is a deprecated alias until 3.0 */
 .ifs-badge--red{background:var(--color-background-danger-soft);color:var(--color-text-danger)}
 .ifs-badge--green{background:var(--color-background-success-soft);color:var(--color-text-success)}
 .ifs-badge--borderless{box-shadow:none}

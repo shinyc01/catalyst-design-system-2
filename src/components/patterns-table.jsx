@@ -685,12 +685,14 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const idx = new Map(ordered.map((r, i) => [r[rowKey], i]));
 
   // Tab counts follow the search; a filter combination that matches nothing shows 0 everywhere (Figma "Filter combination with no matches").
+  // NV-U3b (owner Dec 10): every tab stays visible and clickable with its count, 0 included, during a search too (no disabling every tab
+  // when a search finds nothing, no hiding 0-count tabs while it has results); a 0 tab opens the table's "No results" state.
   const noFilterMatch = anyFilter && filtered.length === 0 && searched.length > 0;
   const noSearchMatch = !!applied && searched.length === 0;
   const tabItems = filterTabs ? filterTabs.items.map(it => {
     const n = noFilterMatch || noSearchMatch ? 0 : searched.filter(r => !it.match || it.match(r)).length;
-    return { ...it, count: n, disabled: noFilterMatch || noSearchMatch };
-  }).filter((it, i) => i === 0 || !applied || it.count > 0 || noSearchMatch) : null;
+    return { ...it, count: n };
+  }) : null;
   React.useEffect(() => { if (tabItems && !tabItems.some(t => t.value === tab)) setTab(tabItems[0].value); });
 
   // ── sort cycle mapped onto the kit Table's asc → desc → off cycle ──
@@ -905,7 +907,9 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
         onRowClick={onOpen ? r => { if (editing) return; clearTimeout(clickTimer.current); clickTimer.current = setTimeout(() => onOpen(r), 220); } : undefined} />
       {noFilterMatch && <div className="ifs-data-table__empty"><IFS.RegionState cause="no-results" heading="No matches for these filters" body="Try a different term, or clear filters to see everything."
         primaryAction={{ label: 'Clear filters', type: 'secondary', onClick: clearFilters }} /></div>}
-      {!noFilterMatch && ordered.length === 0 && <div className="ifs-data-table__empty"><IFS.RegionState cause="empty-container" heading={emptyText || 'No items yet'} /></div>}
+      {!noFilterMatch && ordered.length === 0 && (applied || anyFilter) && filtered.length > 0
+        ? <div className="ifs-data-table__empty"><IFS.RegionState cause="no-results" heading={applied ? `No results for “${applied}”` : 'No results'} body="Try another tab." /></div> /* NV-U3b: a 0 tab during a search or filter */
+        : !noFilterMatch && ordered.length === 0 && <div className="ifs-data-table__empty"><IFS.RegionState cause="empty-container" heading={emptyText || 'No items yet'} /></div>}
       {progressive && visible < ordered.length && <div ref={sentinel}>{loadingMore && <IFS.InlineLoading>Loading more…</IFS.InlineLoading>}</div>}
     </div>
   );

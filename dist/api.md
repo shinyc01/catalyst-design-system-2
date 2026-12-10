@@ -858,8 +858,11 @@ Props: as LineChart (zeroBased defaults to true; points hidden unless series.poi
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-pie (9866:12309) — parts of one whole with few slices (prefer DonutChart). Slices largest → smallest clockwise from 12;
-up to 7, then "Other"; colours follow the displayed order. The legend is a list beside the chart with each slice's value (D4); share labels sit on the bigger slices.
-Props: data = [{ label, value, color?, opacity?, delta?, details? }], sort (default true), valueLabel, format, tooltip. + shell props.
+up to 7, then "Other"; colours follow the displayed order. The legend is a list beside the chart; share % labels sit on the bigger slices, so the
+list shows names only, plus the % of a slice too small for its label, or the amount when the value is an amount (DV-U4b, owner Dec 10; rule 10.5).
+The tooltip and the table view give every value.
+Props: data = [{ label, value, color?, opacity?, delta?, details? }], sort (default true), valueLabel, format, tooltip,
+legendValue auto (default, the rule above) | none (names only; small slices still show their %) | value (every row shows the formatted value). + shell props.
 `function PieChart(props) { return <RoundChart {...props} donut={false} />; }`
 
 ### DonutChart
@@ -924,6 +927,33 @@ Props: rows = [labels], columns = [labels], values = [[row][col] numbers], ramp 
 classes 5 | 9, color (legacy: one colour with opacity by value, Figma parity), columnLabelEvery (auto),
 lowLabel / highLabel (scale ends), valueLabel, format, tooltip(cell = { row, column, value, r, c }). + shell props.
 `function HeatmapChart(props)`
+
+### BoxPlotChart
+**Tier:** Component
+BETA, not reviewed (owner Dec 10, DV-7): may change after the data-viz review.
+Figma: chart-box-plot (9866:14997) — compare distributions side by side: per category a box from Q1 to Q3 with the median line, whiskers
+from min to max (outliers excluded) and outlier dots; an optional peer box beside it (Q1–Q3 + median, the white reference colour, as the
+peer-median tick of ColumnChart). Zero-based value axis like the column family; hover or focus a category: the others darken (rule 10.6)
+and the tooltip gives the median (and delta), Q1 to Q3, the outliers and the peer median.
+Props: data = [{ label, min, q1, median, q3, max, outliers?: number[], peer?: { q1, median, q3 }, delta?, details? }],
+valueLabel (legend + table, default "Value"; the legend reads "{valueLabel} · Q1 to Q3"), peerLabel (default "Peer"; legend
+"{peerLabel} Q1–Q3 · median"), color (categorical slot or data-viz token; default 1), format, tooltip(datum, i), valueTicks. + shell props.
+`function BoxPlotChart(props)`
+
+### TreemapChart
+**Tier:** Component
+BETA, not reviewed (owner Dec 10, DV-8): may change after the data-viz review.
+Figma: chart-treemap (9867:132) — hierarchical part-to-whole by area: tiles grouped by `group` (the groups laid out first, then the
+items inside each, both squarified, so a group stays together), 1 px card-colour gap between tiles (rule 10.9). Each group takes a
+family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels; default the i-th family);
+its biggest item takes the family's dark colour (sequential step 2, = the legend swatch) and the next ones step up its ramp (3, 4 …),
+so neighbours in a group stay apart. The legend names the groups (hovering one dims the others). Name + value sit inside a tile when
+they fit (the label in --color-text or --color-text-inverse by contrast, rule 10.11), otherwise the tile is unlabelled (tooltip and
+table still give it). Hover or focus a tile: the others darken; the tooltip gives the value (and delta) and the item's breakdown
+(details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.
+Props: data = [{ label, value, group?, delta?, details?: [{ label, value }] }], groups = [{ key, label, color? }] (no groups = one
+group, no legend), valueLabel (table, default "Value"), format, tooltip(datum, i). + shell props.
+`function TreemapChart(props)`
 
 ### ProgressRing
 **Tier:** Component
@@ -1448,7 +1478,7 @@ Figma: nav-bar-page-atom (69:4012) — one stage in the Level-1 bar. Props: acti
 ### NavBar
 **Tier:** Component
 **In handovers:** placed 2,355× (Value, Build, Explore, Plan, Command) · usual: page value 100% · Type default 100% · bottom panel no 100%
-Stage values: command | value | explore | build | plan | results ('home' is accepted as an alias of 'command').
+Stage values: home | value | explore | build | plan | results. The first stage is "Home" (owner Dec 10, W-3; was "Command"); 'command' stays accepted as an alias of 'home'.
 Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Collapsed (12:2340) and Collapsed opened (12:2352).
 One bar (2.0.3: replaces NavBarCollapsed and ResponsiveNavBar). It collapses by its own width: below collapseBelow (px,
 default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, A6 Dec 9; was secondary) that
@@ -2345,7 +2375,7 @@ Examples (read before using any component below — shows the data shapes props 
 ### HomeRowCard
 **Tier:** Component
 **In handovers:** placed 164× (Command) · usual: Type secondary 84%
-Figma: home-row-card-organism (key c497ce96…; Patterns copy 244:117301). One ranked item on the Command (home) list.
+Figma: home-row-card-organism (key c497ce96…; Patterns copy 244:117301). One ranked item on the Home list.
 Type=Primary (132 tall at every density: the top item; copper→white gradient stroke, metrics under the text, media on the right) |
 Secondary (80 tall at every density: metrics in their own columns). State Default | Hover | Loading | Focus.
 Props: type primary|secondary, rank (counter-atom S), title, badge (label → badge-atom White S), description,
@@ -2373,7 +2403,7 @@ Notifications handover (acAfLbn5qy49dNNMouadUR, "Drawer open" 2:111967, dev-note
 drawer on every stage, so it is one helper, not a per-screen build. Header: the title, "Mark all as read" (Tertiary S) and the filter
 (FilterButton). Below: the category tabs (SegmentedControl, full width; owner Dec 10: at the drawer width they scroll sideways when they
 don't fit, never wrap or squeeze, and the selected tab scrolls into view). Width --layout-region-panel; fill --color-surface-notification-tray;
-layer popover. Updates only (owner Dec 10): the cards carry category tags, no "Action required" or buttons (to-dos live in Command home).
+layer popover. Updates only (owner Dec 10): the cards carry category tags, no "Action required" or buttons (to-dos live on Home).
 Content: the cards, one continuous list, newest first, no Today /
 Yesterday labels; a grouped item is one NotificationCard with group; the end line says how far back the list goes.
 The bell's dot (owner Dec 10) = new since the tray was last opened: the screen clears NavBar hasNotifications when the tray opens and sets
@@ -2834,7 +2864,7 @@ A selection chip with onRemove is deprecated (until 3.0): it warns once and beha
 **Tier:** Component
 ---------- ChipRow ----------
 A row of chips that stays on one line. By use (B5, owner Dec 9; rule 14.5):
-- quick filters people click (the default; Command, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch,
+- quick filters people click (the default; Home, Study, the Global Search type chips): the row scrolls sideways (wheel, trackpad, touch,
   Tab to a chip) with a fade on the side that has more; never "+N", so every preset stays one click away and in place.
 - fold: chips that show values already set and can only be removed (input chips with ✕, like the MultiSelect values in a field): the chips that
   fit show; the rest go behind a "+N" chip that opens a compact Popover (size="s", "More filters" with the count and ✕, 3-B2) listing them,
@@ -2969,12 +2999,12 @@ LoadingRegion: the old name of Skeleton wrapped around content (owner Dec 10, G6
 **In handovers:** placed 239× (Explore, Value, Command) · usual: Stroke true 100% · style no 100%
 Figma: FTA button (67:4758) — the Cooper FAB.
 Props: stroke (Figma Stroke: true = 48px glass ring for non-black surfaces; false = bare 32px sphere for black footers/bottom sheets),
-indicator (Show indicator), label (tooltip + accessible name, Figma tooltip "{label}" with a hotkey), hotkey (default IFS.cooperHotkey: Ctrl+. or
+indicator (Show indicator), label (tooltip + accessible name; default "Ask Cooper", owner Dec 10 (W-1): the button names its action, the assistant stays "Cooper"; was "Cooper"; Figma tooltip "{label}" with a hotkey), hotkey (default IFS.cooperHotkey: Ctrl+. or
 ⌘. by platform, Nov 25; Figma's "/" moved to search, rule 9.18), state hover|pressed|focus (gallery),
 disabled, onClick. The FAB hides while Cooper chat is open (one entry point).
 AC-10 (Figma refresh Dec 9): with `indicator` the accessible name adds ", new insight" (the dot alone is not read); the tooltip stays plain.
 tooltipColor: "grey" on a black surface (FB-8; the bar's orb passes it).
-`function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest })`
+`function FtaButton({ stroke = true, indicator = true, label = 'Ask Cooper' /* owner Dec 10 (W-1) */, hotkey = IFS.cooperHotkey, tooltip = true, tooltipColor, state, className, ...rest })`
 
 ### PromptButton
 **Tier:** Component
@@ -3003,7 +3033,7 @@ zoom-slider-atom (3275:483), used in the Explore bottom sheet. value 0–100 (Fi
 Figma: value-bottom-sheet-organism (789:37502); renamed ContextBar (owner Dec 9, 4-E; was BottomSheet).
 One entity's context documents at the bottom of the content area (Cooper's context, N Documents, upload), 40 tall, full width,
 in AppShell's `bottom` slot, on every page inside one entity (rule 14.18). The orb and prompts sit in it only so the two don't clash.
-Pages with no entity (PageHeader pages: Command, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell `cooper`, 4-E2).
+Pages with no entity (PageHeader pages: Home, libraries, lists) have no bar: the orb and prompts float at the bottom end (AppShell `cooper`, 4-E2).
 Props: prompts (labels → PromptButton M), onPrompt(label), showPrompts (default true), showCooper (default true), onCooper (FAB click),
 cooperIndicator (FAB Show indicator; Figma bars turn it off), inProgress (shows the coverage bar), coverage 0–100, cooperContext (default true),
 documents = { label, icon, onClick } (tertiary M), onUpload (omit on an Active framework = read-only), left (replaces the whole left side,

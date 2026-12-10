@@ -579,7 +579,7 @@ function NavBarItem({ active, disabled, href, state, children, className, ...res
   );
 }
 
-// Stage values: command | value | explore | build | plan | results ('home' is accepted as an alias of 'command').
+// Stage values: home | value | explore | build | plan | results. The first stage is "Home" (owner Dec 10, W-3; was "Command"); 'command' stays accepted as an alias of 'home'.
 // Figma: global-header (69:3736) / nav-bar-organism (3412:29453) Type=Default, Collapsed (12:2340) and Collapsed opened (12:2352).
 // One bar (2.0.3: replaces NavBarCollapsed and ResponsiveNavBar). It collapses by its own width: below collapseBelow (px,
 // default 800, where logo + six tabs + actions stop fitting) the stage tabs become a hamburger (IconButton ghost S, A6 Dec 9; was secondary) that
@@ -589,8 +589,8 @@ function NavBarItem({ active, disabled, href, state, children, className, ...res
 // logo (node; defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
 // takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10),
 // user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
-const DEFAULT_STAGES = ['Command', 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
-const navStage = v => (v === 'home' ? 'command' : v);
+const DEFAULT_STAGES = ['Home' /* owner Dec 10 (W-3): was 'Command' */, 'Value', 'Explore', 'Build', 'Plan', 'Results'].map(l => ({ value: l.toLowerCase(), label: l }));
+const navStage = v => (v === 'command' ? 'home' : v); // 'command' (the old first-stage value) = 'home' (W-3)
 function useNavWidth() {
   const ref = React.useRef(null);
   const [w, setW] = React.useState(null);

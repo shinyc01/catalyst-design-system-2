@@ -30,7 +30,7 @@ html,body,#root{margin:0;height:100%;background:var(--color-surface-canvas);colo
 const SCREENS = [];   // each screen file pushes { id, name, Comp }
 // The six stages; a stage with a screen is a real link (4-A, Dec 9). Results has no screen in this prototype.
 const DEMO_STAGES = [
-  { value: 'command', label: 'Home', href: '#home' }, { value: 'value', label: 'Value', href: '#dashboard' }, { value: 'explore', label: 'Explore', href: '#explore' },
+  { value: 'home', label: 'Home', href: '#home' }, { value: 'value', label: 'Value', href: '#dashboard' }, { value: 'explore', label: 'Explore', href: '#explore' },
   { value: 'build', label: 'Build', href: '#filtering' }, { value: 'plan', label: 'Plan', href: '#investment' }, { value: 'results', label: 'Results' },
 ];
 const BP = { 1440: 900, 1920: 1080, 2560: 1440 };
@@ -43,7 +43,7 @@ function useToast() { return React.useContext(ToastCtx); }
 
 // In-app navigation between the screens (hash = screen id, e.g. #library)
 function goScreen(id) { location.hash = id; }
-const STAGE_SCREEN = { command: 'home', value: 'dashboard', explore: 'explore', build: 'filtering', plan: 'investment' };
+const STAGE_SCREEN = { home: 'home', value: 'dashboard', explore: 'explore', build: 'filtering', plan: 'investment' };
 function navStage(v) {
   if (STAGE_SCREEN[v]) goScreen(STAGE_SCREEN[v]);
   else window.__toast && window.__toast('This stage isn’t part of this prototype');

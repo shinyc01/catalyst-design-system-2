@@ -43,17 +43,24 @@ function StatusDot({ type = 'neutral', stroke, label, className, ...rest }) {
 
 // Figma: badge-atom (83:52162)
 // DD-1 (Figma refresh Dec 9): color="ghost" is the name of the no-fill badge (Figma Color=Ghost); "false" / false stay as aliases until 3.0.
-// Props: color danger|success|warning|neutral (the status words, C1; = red, green, orange, white) or white|black|red|green|orange|info|ghost|loading (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill
-// with --color-text-info + --color-icon-info, as the Patterns source-card draws it), borderless (drops the black badge's --color-border edge —
-// the library's Black variant has that stroke hidden), size l|m|s (default s since 2.0.7, rule 14.15; was m), iconLeft / iconRight (icon names; Figma default shows system-star-favourite on the left),
-// The black badge keeps its --color-border edge (owner Dec 10, 6-D: no change).
+// Badge = category (owner Dec 10, Badge-1): for status use Indicator (or Status for risk, readiness, approval). Its colours are category colours;
+// the status-word colour props still work (danger|success|warning|neutral = red, green, orange, white, C1).
+// Props: color white|red|green|orange|info|ghost|loading, or the status words above (ghost, was false: no fill, sentence-case Label/M/medium caption; info = black fill
+// with --color-text-info + --color-icon-info, as the Patterns source-card draws it), black = deprecated alias of white until 3.0 (owner Dec 10, Badge-2; warns once),
+// borderless (kept for old calls; since Badge-2 no badge has an edge to drop), size l|m|s (default s since 2.0.7, rule 14.15; was m), iconLeft / iconRight (icon names; Figma default shows system-star-favourite on the left),
+// One neutral badge (owner Dec 10, Badge-2, supersedes 6-D): the white look, no edge; fill --color-background-badge-neutral.
 // indicator (show-indicator) is deprecated until 3.0 (owner Dec 10, 6-H; still drawn, warns once): Badge = category, Indicator = status, so put an
 // Indicator next to the badge instead. avatar = Avatar props (show-avatar; XS (20) in L, XXS (16) in M/S), flag = node (show-flag), children = label.
 // Width (owner Dec 10, 6-C): at most 12.5rem; a longer label ends in an ellipsis (CSS, so the DOM text, and what a screen reader says, stays whole)
 // and the full text shows as the native title tooltip while it is cut (a badge is not focusable, so the kit Tooltip cannot be used; string labels only).
 let badgeIndicatorWarned = false;
+let badgeBlackWarned = false;
 function Badge({ color = 'white', size = 's', borderless, iconLeft, iconRight, indicator, avatar, flag, children, className, ...rest }) {
   color = color === false || color === 'ghost' ? 'false' : { danger: 'red', success: 'green', warning: 'orange', neutral: 'white' }[color] || color; // C1 status words (hue words stay as aliases); ghost → the .ifs-badge--false class
+  if (color === 'black') { // owner Dec 10 (Badge-2): one neutral badge; black is an alias of white until 3.0
+    if (!badgeBlackWarned && typeof console !== 'undefined') { badgeBlackWarned = true; console.warn('[IFS] Badge color="black" is deprecated (2.0.13, until 3.0): it draws the white badge. Use color="white".'); }
+    color = 'white';
+  }
   const sz = color === 'false' ? 's' : size;
   const iconSize = sz === 's' ? 12 : 16;
   const labelRef = React.useRef(null);
@@ -683,7 +690,7 @@ function Table({ columns = [], rows = [], groupBy, defaultCollapsed = [], collap
 // Figma: notification-card (9943:5373); grouped card + expanded group + states: Notifications handover (acAfLbn5qy49dNNMouadUR, 2:118507,
 // 2:113309, 2:116661). The tray card (A17, owner Dec 9): the toast notification's layout with the avatar; title Label/M/medium; no close;
 // keeps details, place, time and the unread dot. Updates only (owner Dec 10): no "Action required", no critical mark, no buttons; to-dos live
-// in Command home. Fill --color-surface-notification (hover -hover, pressed -pressed): one step lighter than a raised card, wherever it shows.
+// on Home. Fill --color-surface-notification (hover -hover, pressed -pressed): one step lighter than a raised card, wherever it shows.
 // Type = what happened: all (avatar), specific (avatar), grouped (the Cooper avatar by default).
 // read hides the unread dot. tag: the category tag in the title row ("My work", "Mentions", "Collaboration", "Follows"); the tray leaves it
 // out inside a category tab (the tab already says it).
@@ -713,7 +720,7 @@ let notifOldPropsWarned = false;
 function NotificationCard({ critical, status, actions, actionRequired, actionLabel, ...props }) {
   if (!notifOldPropsWarned && [critical, status, actions, actionRequired, actionLabel].some(v => v !== undefined) && typeof console !== 'undefined') {
     notifOldPropsWarned = true;
-    console.warn('[IFS] NotificationCard: critical, status, actions, actionRequired and actionLabel are no longer shown (owner Dec 10: the tray shows updates only; to-dos live in Command home). Use tag for the category.');
+    console.warn('[IFS] NotificationCard: critical, status, actions, actionRequired and actionLabel are no longer shown (owner Dec 10: the tray shows updates only; to-dos live on Home). Use tag for the category.');
   }
   if (props.group) return <NotificationGroup {...props} />;
   return <NotificationCardBase {...props} />;
