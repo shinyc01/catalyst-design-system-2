@@ -193,7 +193,7 @@ function SplitButton({ children, type = 'primary', size = 's', iconLeft, disable
       <IFS.Button type={type} size={size} iconLeft={iconLeft} disabled={disabled} disabledReason={disabledReason} onClick={onClick}>{children}</IFS.Button>
       {hasMenu && <IFS.Menu open={open} onOpenChange={setOpen} size="l" align="end" label={menuLabel}
         items={items.map(it => ({ label: it.label, description: it.description, icon: it.icon, disabled: it.disabled, danger: it.danger, onClick: it.onClick ? () => it.onClick() : undefined }))}
-        trigger={<IFS.IconButton type={type} size={size} icon="arrow-caret-down-filled" label={menuLabel} disabled={disabled} />} />}
+        trigger={<IFS.IconButton type={type} size={size} icon="arrow-caret-down-filled" label={menuLabel} disabled={disabled} disabledReason={false} /* AC-U6: disabled with the main button, which carries the reason, rule 9.10 */ />} />}
     </span>
   );
 }

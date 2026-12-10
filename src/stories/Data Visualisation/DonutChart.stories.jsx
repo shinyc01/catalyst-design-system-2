@@ -9,7 +9,7 @@ export default {
   component: IFS["DonutChart"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** chart-donut (9866:12774)\n\n\nUse: Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart with each slice's value (rule 10.5); up to 7 slices + \"Other\"; colours follow the displayed order (slot 1 = largest)." } },
+    docs: { description: { component: "**Figma:** chart-donut (9866:12774)\n\n\nUse: Share of a whole; slices largest → smallest clockwise from top; the legend is a list beside the chart with each slice's value (rule 10.5); up to 7 slices + \"Other\"; colours follow the displayed order (slot 1 = largest). One layout for every donut, whatever its slice count: the list, never names and values on the ring (DV-U4, owner Dec 10; Figma's 2–3 slice layout is not used). Hover: the hovered slice stays in place and the others darken, no pop-out (DV-U5, rule 10.6)." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=9866-12774"},
     
   },

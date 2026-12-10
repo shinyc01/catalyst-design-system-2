@@ -153,7 +153,7 @@ function IssueAnswerField({ value, defaultValue = '', onChange, onSubmit, onCanc
       aria-label="My answer" onKeyDown={e => { if (e.key === 'Enter') submit(); if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; onCancel && onCancel(); } }}
       suffix={<span className="ifs-trc-answer__actions">
         <IFS.IconButton icon="system-close" label="Cancel" type="ghost" size="s" onClick={onCancel} />
-        <IFS.IconButton icon="system-check" label="Save answer" type="ghost" size="s" disabled={!v.trim()} onClick={submit} />
+        <IFS.IconButton icon="system-check" label="Save answer" type="ghost" size="s" disabled={!v.trim()} disabledReason={false} /* AC-U6: an empty answer box, rule 9.10 */ onClick={submit} />
       </span>} />
   );
 }

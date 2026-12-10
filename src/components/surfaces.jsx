@@ -315,8 +315,8 @@ function ToastNotification({ title, children, avatar, status: s, secondaryAction
         </div>
       </div>
       {(secondaryAction || primaryAction) && <div className="ifs-snackbar__actions">
-        {secondaryAction && <IFS.Button type="secondary" size="s" iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
-        {primaryAction && <IFS.Button type="secondary" size="s" iconLeft={primaryAction.iconLeft} disabled={primaryAction.disabled} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
+        {secondaryAction && <IFS.Button type="secondary" size="s" iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} disabledReason={secondaryAction.disabledReason} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
+        {primaryAction && <IFS.Button type="secondary" size="s" iconLeft={primaryAction.iconLeft} disabled={primaryAction.disabled} disabledReason={primaryAction.disabledReason} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
       </div>}
       {showClose && <span className="ifs-snackbar__dismiss"><IFS.IconButton className="ifs-snackbar__close" icon="system-close" label="Dismiss" type="ghost" size="s" onClick={onClose} /></span>}
     </div>
@@ -513,7 +513,7 @@ function Overlay({ type = 'strong', inline, className, ...rest }) {
 
 // Figma: modal-organism (4169:208596)
 // Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),
-// secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
+// secondaryAction / primaryAction = { label, onClick, disabled, disabledReason (AC-U6, rule 9.10), iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
 // footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,
 // overlay strong|base (the one overlay; both draw the same) | none, size s|m|l (5-B, owner Dec 9, by task; rule 3.17): s 400 (default; a confirmation or one decision, at most 1–2 fields),
 // m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin.
@@ -538,8 +538,8 @@ function Modal({ open, defaultOpen, onOpenChange, title, children, secondaryActi
       <div className="ifs-modal__body ifs-scroll">{children}</div>
       {(footer || secondaryAction || primaryAction) && <div className="ifs-modal__footer">
         {footer || <>
-          {secondaryAction && <IFS.Button type="secondary" size="l" /* 5-A (owner Dec 9): Secondary + Primary, no Tertiary */ iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
-          {primaryAction && <IFS.Button type="primary" size="l" iconLeft={primaryAction.iconLeft} disabled={primaryAction.disabled} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
+          {secondaryAction && <IFS.Button type="secondary" size="l" /* 5-A (owner Dec 9): Secondary + Primary, no Tertiary */ iconLeft={secondaryAction.iconLeft} disabled={secondaryAction.disabled} disabledReason={secondaryAction.disabledReason} onClick={secondaryAction.onClick}>{secondaryAction.label}</IFS.Button>}
+          {primaryAction && <IFS.Button type="primary" size="l" iconLeft={primaryAction.iconLeft} disabled={primaryAction.disabled} disabledReason={primaryAction.disabledReason} onClick={primaryAction.onClick}>{primaryAction.label}</IFS.Button>}
         </>}
       </div>}
     </div>

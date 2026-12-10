@@ -414,7 +414,7 @@ function Search({ placeholder = 'Search', value, defaultValue = '', onChange, on
         {...rest} />
       {filled && !disabled && <IFS.IconButton icon="system-close" label="Clear search" type="ghost" size="s" className="ifs-search__clear"
         onClick={e => { setVal('', e); ref.current && ref.current.focus(); }} />}
-      {filter && <IFS.FilterButton hasNew={!!filtersApplied} disabled={disabled} onClick={onFilter} />}
+      {filter && <IFS.FilterButton hasNew={!!filtersApplied} disabled={disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ onClick={onFilter} />}
     </div>
   );
 }

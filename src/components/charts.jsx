@@ -1288,6 +1288,29 @@ function StackedColumnChart(props) {
 /* ------------------------------------------------------------------ line / area */
 
 const linePath = pts => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join('');
+// DV-U3 (owner Dec 10): curve="smooth" draws monotone cubic interpolation along x (Fritsch–Carlson, the monotone-X curve): the curve passes
+// through every point and never overshoots it, so it never shows a peak or dip the data doesn't have. Works in either x direction (the
+// band's lower edge runs backwards). Fewer than 3 points stay straight. `lead` = 'L' continues an open path.
+const sgn = v => (v > 0 ? 1 : v < 0 ? -1 : 0);
+function smoothPath(pts, lead = 'M') {
+  const n = pts.length;
+  if (n < 3) return pts.map(([x, y], i) => `${i ? 'L' : lead}${x},${y}`).join('');
+  const h = [], s = [];
+  for (let i = 0; i < n - 1; i++) { h[i] = pts[i + 1][0] - pts[i][0]; s[i] = h[i] ? (pts[i + 1][1] - pts[i][1]) / h[i] : 0; }
+  const t = new Array(n);
+  for (let i = 1; i < n - 1; i++) { // interior tangent: the weighted mean, limited so the curve stays within its neighbours
+    const p = (s[i - 1] * h[i] + s[i] * h[i - 1]) / (h[i - 1] + h[i]);
+    t[i] = (sgn(s[i - 1]) + sgn(s[i])) * Math.min(Math.abs(s[i - 1]), Math.abs(s[i]), 0.5 * Math.abs(p)) || 0;
+  }
+  t[0] = (3 * s[0] - t[1]) / 2; t[n - 1] = (3 * s[n - 2] - t[n - 2]) / 2; // end tangents (one-sided)
+  if (sgn(t[0]) !== sgn(s[0])) t[0] = 0; if (sgn(t[n - 1]) !== sgn(s[n - 2])) t[n - 1] = 0;
+  let d = `${lead}${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < n - 1; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], dx = h[i] / 3;
+    d += `C${x0 + dx},${y0 + dx * t[i]} ${x1 - dx},${y1 - dx * t[i + 1]} ${x1},${y1}`;
+  }
+  return d;
+}
 
 // Figma: chart-line (9863:11650) — change over time; every line solid in its series colour, forecast is the default and unmarked
 // (rule 10.13, decided Nov 27); optional peer band + dashed median.
@@ -1305,9 +1328,14 @@ const linePath = pts => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join
 // (a data index or label): a "Today" line stands there and a faint "Actual" zone lies behind the past points (only when there are points on
 // both sides); every line stays solid; the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel,
 // actualSuffix rename the words, rule 11.8).
+// curve (DV-U3, owner Dec 10) 'straight' (default: period data, straight segments never invent values between points) | 'smooth' (monotone
+// cubic along x, never overshooting a point: for continuous trends, not period totals). It shapes the lines, the area fill, the peer band and
+// the reference line; a dotted connectGaps bridge stays straight. AreaChart takes it too.
+// A KPI headline above the chart (Figma draws one, DV-U2) is screen content: the chart's subtitle or a StatCard, not a chart part.
 function LineChart(props) {
   const { data = [], band, referenceKey, referenceLabel = 'Peer median', zeroBased = false, format = defaultFormat, tooltip, area = false, valueTicks,
-    connectGaps = false, forecastFrom, actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)' } = props;
+    connectGaps = false, forecastFrom, actualLabel = 'Actual', todayLabel = 'Today', actualSuffix = '(actual)', curve = 'straight' } = props;
+  const path = (q, lead) => (curve === 'smooth' ? smoothPath(q, lead) : lead === 'L' ? `L${q.map(v => v.join(',')).join('L')}` : linePath(q));
   const endLabels = props.endLabels !== false && !props.legendPosition;
   const refs = refList(props.references);
   const all = props.series || [];
@@ -1408,21 +1436,21 @@ function LineChart(props) {
         <YAxis L={L} ticks={ticks} format={format} />
         {data.map((d, i) => (shown(i) ? <text key={i} x={X(i)} y={L.labelY} textAnchor="middle" className="ifs-chart__axis">{d.label}</text> : null))}
         {split && <TodayLine L={L} x={X(fi)} label={todayLabel} />}
-        {band && (() => { const up = pts(band.high), dn = pts(band.low).reverse(); return up.length ? <path d={`${linePath(up)}L${dn.map(q => q.join(',')).join('L')}Z`} fill={DV_SPECIAL.band} /> : null; })()}
-        {band && band.mid && <path d={linePath(pts(band.mid))} fill="none" className="ifs-chart__refline" />}
+        {band && (() => { const up = pts(band.high), dn = pts(band.low).reverse(); return up.length ? <path d={`${path(up)}${path(dn, 'L')}Z`} fill={DV_SPECIAL.band} /> : null; })()}
+        {band && band.mid && <path d={path(pts(band.mid))} fill="none" className="ifs-chart__refline" />}
         {area && series.map((s, k) => !s.plan && (
           <g key={s.key} className={dimS(s.key)}>
             <defs><linearGradient id={`${uid}-${k}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={colorOf(s, k)} stopOpacity="0.45" /><stop offset="1" stopColor={colorOf(s, k)} stopOpacity="0" /></linearGradient></defs>
-            {parts(s).runs.filter(r => r.length > 1).map((r, j) => <path key={j} d={`${linePath(r)}L${r[r.length - 1][0]},${base}L${r[0][0]},${base}Z`} fill={`url(#${uid}-${k})`} />)}
+            {parts(s).runs.filter(r => r.length > 1).map((r, j) => <path key={j} d={`${path(r)}L${r[r.length - 1][0]},${base}L${r[0][0]},${base}Z`} fill={`url(#${uid}-${k})`} />)}
           </g>
         ))}
-        {referenceKey && <path d={linePath(pts(referenceKey))} fill="none" className="ifs-chart__refline" />}
+        {referenceKey && <path d={path(pts(referenceKey))} fill="none" className="ifs-chart__refline" />}
         <RefLines refs={refs} L={L} />
         {series.map((s, k) => {
           const pr = parts(s);
           return (
             <g key={s.key} className={dimS(s.key)}>
-              {pr.lines.map((ln, j) => <path key={j} d={linePath(ln.pts)} fill="none" stroke={ink(s, k)} strokeWidth={s.plan ? 1 : 2} strokeLinejoin="round" strokeLinecap="round" className="ifs-chart__line"
+              {pr.lines.map((ln, j) => <path key={j} d={ln.kind === 'bridge' ? linePath(ln.pts) : path(ln.pts)} fill="none" stroke={ink(s, k)} strokeWidth={s.plan ? 1 : 2} strokeLinejoin="round" strokeLinecap="round" className="ifs-chart__line"
                 strokeDasharray={ln.kind === 'bridge' ? (fc ? FC_BRIDGE : '2 4') : fc ? FC_DASH[k % FC_DASH.length] : s.dashed ? '6 4' : undefined} />)}
               {fc ? pts(s).map(([x, y], i) => <FcPoint key={i} kind={FC_SHAPES[k % FC_SHAPES.length]} x={x} y={y} />)
                 : <>{s.points && pts(s).map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={ink(s, k)} />)}
@@ -1447,7 +1475,7 @@ function LineChart(props) {
 }
 
 // Figma: chart-area (9863:12167) — cumulative volume over time; zero-based; series fill fades from 45% to 0 of its colour.
-// Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34).
+// Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34; curve straight|smooth, DV-U3).
 function AreaChart(props) {
   return <LineChart zeroBased {...props} area />;
 }
@@ -1517,6 +1545,8 @@ function RoundChart(props) {
 function PieChart(props) { return <RoundChart {...props} donut={false} />; }
 
 // Figma: chart-donut (9866:12774) — share of a whole; one legend beside it; the hole carries the total.
+// One layout for every donut, whatever the slice count: the list beside it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5).
+// Hover: the others darken, the hovered slice stays in place (no pop-out; DV-U5, owner Dec 10; rule 10.6).
 // Props: as PieChart + centerValue (big number) + centerLabel (caption under it).
 function DonutChart(props) { return <RoundChart {...props} donut />; }
 

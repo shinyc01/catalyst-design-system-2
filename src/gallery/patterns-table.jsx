@@ -349,4 +349,29 @@ export default IFS_GALLERY;
       </IFS.Stack>
     );
   } });
+
+  // DD-A5 (owner Dec 10): row selection + batch actions, an optional DataTable variant (Carbon / Cloudscape / Polaris).
+  IFS_GALLERY.push({ name: 'Pattern: Table row selection (batch actions)', figma: 'Table section, no Figma art yet (DD-A5, owner Dec 10) [patterns] (95:106476)', render: () => {
+    const cols = ideaCols(() => {}).slice(0, 4);
+    const [rows, setRows] = React.useState(IDEAS.slice(0, 6));
+    const [selected, setSelected] = React.useState([]);
+    return (
+      <IFS.Stack gap="600" style={{ width: 1100 }}>
+        <Cell title="Tick rows (or the header box for every row shown); the batch bar replaces the toolbar; Cancel or Esc clears" w={1100}>
+          <DataTable variant="standard" defaultSort={{ key: 'modified', dir: 'desc' }} rows={rows} onRowsChange={setRows} columns={cols} filterTabs={ideaTabs}
+            search={{ placeholder: 'Search ideas' }} onOpen={r => IFS.toast({ title: `Opening ${r.name}` })}
+            selectable selected={selected} onSelectionChange={setSelected}
+            batchActions={[
+              { label: 'Export', icon: 'system-download', onClick: ids => IFS.toast({ title: `Exporting ${ids.length} ideas` }) },
+              { label: 'Archive', icon: 'chat-archive', onClick: (ids, { clear }) => { IFS.toast({ title: `${ids.length} ideas archived` }); clear(); } },
+              { label: 'Delete', icon: 'system-trash-delete', danger: true, onClick: (ids, { clear }) => { setRows(rs => rs.filter(r => !ids.includes(r.id))); clear(); IFS.toast({ title: `${ids.length} ideas deleted` }); } },
+            ]} />
+        </Cell>
+        <Cell title="Uncontrolled, with two rows selected (defaultSelected)" w={1100}>
+          <DataTable variant="ranked" defaultRows={IDEAS.slice(0, 4)} columns={cols} selectable defaultSelected={[IDEAS[0].id, IDEAS[2].id]}
+            batchActions={[{ label: 'Move to program', icon: 'chat-folder-move', onClick: ids => IFS.toast({ title: `Moving ${ids.length} ideas` }) }]} />
+        </Cell>
+      </IFS.Stack>
+    );
+  } });
 }

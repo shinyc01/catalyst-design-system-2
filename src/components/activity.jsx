@@ -214,7 +214,7 @@ function VersionEntry({ title, badge, description, author, time, activity, expan
     setRen(false); onRename && onRename(v);
   };
   const badgeProps = badge == null ? null : (typeof badge === 'object' ? badge : { children: badge });
-  const apply = <IFS.IconButton type="ghost" size="s" icon="system-check" label="Save name" disabled={blocked} onClick={save} />;
+  const apply = <IFS.IconButton type="ghost" size="s" icon="system-check" label="Save name" disabled={blocked} disabledReason={false} /* AC-U6: an empty name, rule 9.10 */ onClick={save} />;
   const card = (
     <div className={actCx('ifs-version__card', isRen && 'ifs-version__card--rename', onOpen && !isRen && 'ifs-version__card--link')}
       data-state={state === 'hover' ? 'hover' : undefined}
@@ -419,13 +419,13 @@ function CommentComposer({ mode, defaultMode = 'text', onModeChange, value, defa
   const switchMode = next => { setM(next); ref.current && ref.current.focus(); };
   const sendBtn = cooper && generating
     ? <IFS.IconButton type="primary" shape="circle" size="m" icon="player-stop-filled" label="Stop generating" onClick={onStop} />
-    : <IFS.IconButton type="primary" shape="circle" size="m" icon="arrow-up" label="Send comment" disabled={!has || disabled} onClick={submit} />;
+    : <IFS.IconButton type="primary" shape="circle" size="m" icon="arrow-up" label="Send comment" disabled={!has || disabled} disabledReason={false} /* AC-U6: an empty send box, rule 9.10 */ onClick={submit} />;
   const buttons = (
     <div className="ifs-composer__buttons">
-      {!cooper && <IFS.IconButton type="ghost" size="m" icon="cooper-system-icon" label="Draft with Cooper" disabled={disabled} onClick={() => switchMode('cooper')} />}
+      {!cooper && <IFS.IconButton type="ghost" size="m" icon="cooper-system-icon" label="Draft with Cooper" disabled={disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ onClick={() => switchMode('cooper')} />}
       {(!cooper || multi) && (m === 'voice'
-        ? <IFS.IconButton type="ghost" size="m" icon="chat-keyboard-text" label="Type instead" disabled={disabled} onClick={() => switchMode('text')} />
-        : <IFS.IconButton type="ghost" size="m" icon="chat-microphone-voice" label="Dictate" disabled={disabled} onClick={() => switchMode('voice')} />)}
+        ? <IFS.IconButton type="ghost" size="m" icon="chat-keyboard-text" label="Type instead" disabled={disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ onClick={() => switchMode('text')} />
+        : <IFS.IconButton type="ghost" size="m" icon="chat-microphone-voice" label="Dictate" disabled={disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ onClick={() => switchMode('voice')} />)}
       {sendBtn}
     </div>
   );
@@ -481,7 +481,7 @@ function CommentEditor({ defaultValue, avatar, onSave, onCancel }) {
         <div className="ifs-comment-edit__actions">
           <div className="ifs-comment-edit__buttons">
             <IFS.Button type="secondary" size="s" onClick={onCancel}>Cancel</IFS.Button>
-            <IFS.Button type="primary" size="s" disabled={!v.trim()} onClick={save}>Send</IFS.Button>
+            <IFS.Button type="primary" size="s" disabled={!v.trim()} disabledReason={false} /* AC-U6: an empty send box, rule 9.10 */ onClick={save}>Send</IFS.Button>
           </div>
         </div>
       </div>

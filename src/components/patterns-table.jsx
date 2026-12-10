@@ -134,7 +134,7 @@ function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = '
         </span>
         {filled && !disabled
           ? <IFS.IconButton icon="system-close" label="Clear" type="ghost" size="s" className="ifs-smart-search__clear" onClick={clear} />
-          : <IFS.IconButton icon={mode === 'voice' ? 'chat-keyboard-text' : 'chat-microphone-voice'} shape="circle" type="tertiary" size="s" disabled={disabled}
+          : <IFS.IconButton icon={mode === 'voice' ? 'chat-keyboard-text' : 'chat-microphone-voice'} shape="circle" type="tertiary" size="s" disabled={disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */
               label={mode === 'voice' ? 'Type instead' : 'Ask by voice'} onClick={() => { setHeard(mode !== 'voice'); setMode(mode === 'voice' ? 'text' : 'voice'); input.current && input.current.focus(); }} />}
       </div>
       {showList && <SearchModal id={listId} title={suggestionsTitle} items={items} activeIndex={active}
@@ -583,10 +583,19 @@ const ptDayMs = 864e5;
 //   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
 //   loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),
 //   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
+//   Row selection + batch actions (DD-A5, owner Dec 10; the Carbon / Cloudscape / Polaris pattern), an optional variant, off by default:
+//     selectable adds a leading checkbox column: the header checkbox selects every row shown (indeterminate while only some are selected);
+//     each row's checkbox is named "Select {name}". selected (array of row ids) + onSelectionChange(ids), or defaultSelected (uncontrolled).
+//     With one or more selected, the batch bar takes the toolbar's place at the top of the card: "{n} selected" (said politely when it
+//     changes), batchActions [{ label, icon, onClick(ids, { clear }), danger, primary }] as kit Buttons S (Secondary; at most one primary:
+//     true is Primary, rule 14.2; danger ones last, rule 14.9) and Cancel (clears the selection; so does Esc in the bar).
+//     Selected rows take the selected fill (--color-state-selected, rule 7.1). Ids not in the rows are ignored.
 function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort,
   filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false,
-  headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, className, style }) {
+  headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText,
+  selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], className, style }) {
   const [data, setData] = usePtValue(rows, defaultRows, onRowsChange);
+  const [selectedRaw, setSelected] = usePtValue(selectedProp, defaultSelected, onSelectionChange);
   const ranked = variant === 'ranked';
   const [cols, setCols] = React.useState(() => colsProp.map(c => ({ ...c })));
   const [added, setAdded] = React.useState({}); // key → loading flag for Cooper-added columns
@@ -807,6 +816,47 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   });
   const rowsShown = progressive ? ordered.slice(0, visible) : ordered;
 
+  // ── row selection + batch bar (DD-A5) ──
+  const dataIds = new Set(data.map(r => r[rowKey]));
+  const selIds = selectable ? (selectedRaw || []).filter(id => dataIds.has(id)) : [];
+  const selSet = new Set(selIds);
+  const shownIds = rowsShown.map(r => r[rowKey]);
+  const allShown = shownIds.length > 0 && shownIds.every(id => selSet.has(id));
+  const someShown = !allShown && shownIds.some(id => selSet.has(id));
+  const toggleRow = id => setSelected(selSet.has(id) ? selIds.filter(x => x !== id) : [...selIds, id]);
+  const toggleAll = () => setSelected(allShown ? selIds.filter(id => !shownIds.includes(id)) : [...selIds, ...shownIds.filter(id => !selSet.has(id))]);
+  const focusSelectAll = () => { const el = wrapRef.current && wrapRef.current.querySelector('.ifs-data-table__select-all input'); if (el) el.focus(); };
+  const clearSelection = (refocus = true) => { setSelected([]); if (refocus) setTimeout(focusSelectAll, 0); }; // the bar goes away: focus moves to the select-all box
+  const selCount = selIds.length;
+  const lastCount = React.useRef(selCount);
+  React.useEffect(() => { // politely, once per change (never at mount)
+    if (lastCount.current === selCount) return;
+    if (IFS.announce) IFS.announce(selCount ? `${selCount} selected` : 'Selection cleared');
+    lastCount.current = selCount;
+  }, [selCount]);
+  const nameOf = r => { const c = cols.find(x => x.name) || cols[0] || {}; return String(ptText(r[c.key]) || r[rowKey]); };
+  const selectCol = selectable && {
+    key: '__select', type: 'select', width: 48 /* layout geometry: the 16 box + the cell's table-x padding */, sortable: false,
+    title: <span className="ifs-data-table__select ifs-data-table__select-all">
+      <IFS.Checkbox checked={allShown} indeterminate={someShown} disabled={!shownIds.length} onChange={toggleAll} aria-label="Select all rows" /></span>,
+    render: r => <span className="ifs-data-table__select" onClick={e => e.stopPropagation()} onKeyDown={e => e.stopPropagation()}>
+      <IFS.Checkbox checked={selSet.has(r[rowKey])} onChange={() => toggleRow(r[rowKey])} aria-label={`Select ${nameOf(r)}`} /></span>,
+  };
+  const batchList = [...batchActions.filter(a => !a.danger), ...batchActions.filter(a => a.danger)]; // destructive last (rule 14.9)
+  const primaryAt = batchList.findIndex(a => a.primary); // one Primary at most (rule 14.2)
+  const batchBar = selectable && selCount > 0 && (
+    <div className="ifs-table-toolbar ifs-data-table__batch" role="group" aria-label="Batch actions"
+      onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); clearSelection(); } }}>
+      <span className="ifs-data-table__batch-count">{selCount} selected</span>
+      <div className="ifs-table-toolbar__stack">
+        {batchList.map((a, i) => <IFS.Button key={a.label} type={i === primaryAt ? 'primary' : 'secondary'} size="s" iconLeft={a.icon}
+          onClick={() => a.onClick && a.onClick(selIds, { clear: () => clearSelection() })}>{a.label}</IFS.Button>)}
+        {batchList.length > 0 && <span className="ifs-table-toolbar__divider" role="separator" aria-orientation="vertical" />}
+        <IFS.Button type="ghost" size="s" aria-label="Cancel selection" onClick={() => clearSelection()}>Cancel</IFS.Button>
+      </div>
+    </div>
+  );
+
   const filterCol = openFilter && colOf(openFilter.key);
   const filterPanel = filterCol && (() => {
     const k = filterCol.key; const fk = filterKind(filterCol); const f = filters[k] || {};
@@ -844,14 +894,14 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
   const toolbar = (tabsNode || searchNode || configurable) && <TableToolbar filter={tabsNode} search={searchNode} onConfigure={configurable && !toolbarOutside ? () => setSettingsOpen(true) : undefined} />;
 
   let body;
-  if (loading) body = <IFS.Table columns={tableCols.map(c => ({ ...c, filter: undefined }))} rows={[]} loading rowKey={rowKey} />; /* DD-13: Table draws the skeleton cells */
+  if (loading) body = <IFS.Table columns={(selectCol ? [{ ...selectCol, title: '' }, ...tableCols] : tableCols).map(c => ({ ...c, filter: undefined }))} rows={[]} loading rowKey={rowKey} />; /* DD-13: Table draws the skeleton cells */
   else if (searching) body = <div className="ifs-data-table__searching" role="status">Searching…</div>;
   else if (noSearchMatch) body = <IFS.RegionState cause="no-results-similar" heading={`No results for “${applied}”`} body="You might be looking for" suggestions={search.noResults || []}
     onSuggestion={l => runSearch(l)} />;
   else body = (
     <div className="ifs-data-table__table" ref={tableRef}>
-      <IFS.Table columns={tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
-        rowProps={drag ? r => (r[rowKey] === drag.id ? { className: 'ifs-data-table__row--dragged' } : null) : undefined}
+      <IFS.Table columns={selectCol ? [selectCol, ...tableCols] : tableCols} rows={rowsShown} rowKey={rowKey} sort={sort} onSortChange={onSortChange} selectedId={previewId}
+        rowProps={drag || selCount ? r => ({ className: ptCx(drag && r[rowKey] === drag.id && 'ifs-data-table__row--dragged', selSet.has(r[rowKey]) && 'ifs-data-table__row--checked') }) : undefined}
         onRowClick={onOpen ? r => { if (editing) return; clearTimeout(clickTimer.current); clickTimer.current = setTimeout(() => onOpen(r), 220); } : undefined} />
       {noFilterMatch && <div className="ifs-data-table__empty"><IFS.RegionState cause="no-results" heading="No matches for these filters" body="Try a different term, or clear filters to see everything."
         primaryAction={{ label: 'Clear filters', type: 'secondary', onClick: clearFilters }} /></div>}
@@ -862,7 +912,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
 
   const capped = fixedHeight && !expanded;
   const card = (
-    <section className={ptCx('ifs-table-card', 'ifs-data-table', ranked && 'ifs-data-table--ranked', drag && 'ifs-data-table--dragging', capped && 'ifs-data-table--capped', className)}
+    <section className={ptCx('ifs-table-card', 'ifs-data-table', ranked && 'ifs-data-table--ranked', selectable && 'ifs-data-table--selectable', drag && 'ifs-data-table--dragging', capped && 'ifs-data-table--capped', className)}
       style={{ ...(capped ? { maxHeight } : null), ...style }} ref={wrapRef} aria-label={typeof title === 'string' ? title : undefined}>
       {title && <div className="ifs-data-table__header">
         <button type="button" className="ifs-data-table__title" aria-expanded={!collapsed} onClick={collapsible ? () => setCollapsed(!collapsed) : undefined} disabled={!collapsible}>
@@ -870,7 +920,7 @@ function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChang
         {headerAction}
       </div>}
       {!collapsed && <>
-        {!toolbarOutside && !pageTop && toolbar}
+        {batchBar || (!toolbarOutside && !pageTop && toolbar)}{/* DD-A5: the batch bar takes the toolbar's place while rows are selected */}
         <div className="ifs-data-table__scroll">{body}</div>
         {drag && drag.y != null && <IFS.DropIndicator style={{ position: 'absolute', insetInlineStart: 'var(--space-table-x)', insetInlineEnd: 'var(--space-table-x)', top: drag.y }} />}        {fixedHeight && ordered.length > 0 && !searching && <div className="ifs-data-table__more">
           <IFS.Button type="ghost" size="s" iconRight={expanded ? 'arrow-caret-up-filled' : 'arrow-caret-down-filled'} onClick={() => setExpanded(!expanded)}>{expanded ? 'Show less' : 'Show more'}</IFS.Button>

@@ -475,7 +475,7 @@ function Slider({ label, hint, description, showValue = true, formatValue, icon,
         {showValue && <output className="ifs-slider__value">{shown}</output>}
       </div>}
       <div className="ifs-slider__row">
-        {icon && <IFS.IconButton icon={icon} label={iconLabel || 'Reset'} type="ghost" size="s" shape="circle" disabled={track.disabled} onClick={onIconClick} />}
+        {icon && <IFS.IconButton icon={icon} label={iconLabel || 'Reset'} type="ghost" size="s" shape="circle" disabled={track.disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ onClick={onIconClick} />}
         {control}
       </div>
       {description != null && <p className="ifs-slider__desc">{description}</p>}

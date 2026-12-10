@@ -177,8 +177,8 @@
 .ifs-data-table__filter-pop{position:absolute;z-index:var(--z-index-popover)}
 /* Name cell: pin / drag lead, optional icon, name + code */
 .ifs-data-table__name{display:flex;align-items:center;gap:var(--space-100);min-width:0;flex:1}
-.ifs-data-table--ranked .ifs-table__td:first-child{padding-inline-start:var(--space-50)}
-.ifs-data-table--ranked .ifs-table__th:first-child{padding-inline-start:calc(var(--space-50) + var(--size-24) + var(--space-100)) /* 2px cell pad + 24px pin + 4px gap */}
+.ifs-data-table--ranked:not(.ifs-data-table--selectable) .ifs-table__td:first-child,.ifs-data-table--ranked.ifs-data-table--selectable .ifs-table__td:nth-child(2){padding-inline-start:var(--space-50)}
+.ifs-data-table--ranked:not(.ifs-data-table--selectable) .ifs-table__th:first-child,.ifs-data-table--ranked.ifs-data-table--selectable .ifs-table__th:nth-child(2){padding-inline-start:calc(var(--space-50) + var(--size-24) + var(--space-100)) /* 2px cell pad + 24px pin + 4px gap */} /* DD-A5: the name column is second when rows are selectable */
 .ifs-data-table__lead{position:relative;display:flex;align-items:center;flex:none}
 .ifs-data-table__handle{position:absolute;inset-inline-end:100%;margin-inline-end:var(--space-50);display:inline-flex;align-items:center;justify-content:center;width:var(--size-target-min);height:var(--size-target-min) /* 24 box; the icon stays where it was */;color:var(--color-icon-softer);cursor:grab;touch-action:none}
 .ifs-data-table__icon{flex:none;color:var(--color-icon)}
@@ -195,6 +195,15 @@
 .ifs-data-table__drawer .ifs-drawer__subtitle{color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);text-transform:none}
 .ifs-data-table__hover:has([aria-expanded=true]){opacity:1} /* keep an open menu visible when the pointer leaves the row */
 .ifs-tooltip-anchor:has(> .ifs-truncate){display:flex;min-width:0;max-width:100%} /* let a truncated name keep its cell width inside the tooltip anchor */
+
+/* Row selection + batch bar (DD-A5, owner Dec 10; Carbon / Cloudscape / Polaris). The checkbox column leads; a checked row takes the selected
+   fill over its row surface (rule 7.1; hover still shows over it). The batch bar takes the toolbar's 40 row: "{n} selected" at the start,
+   the batch actions, a divider and Cancel at the end, on the selected fill so it reads with the rows it acts on. */
+.ifs-data-table__select{display:inline-flex;align-items:center}
+.ifs-table__th-label:has(> .ifs-data-table__select){overflow:visible} /* the header checkbox's focus ring is not clipped */
+.ifs-table__row--content.ifs-data-table__row--checked{background-image:linear-gradient(var(--color-state-selected),var(--color-state-selected))}
+.ifs-data-table__batch{padding-inline:var(--space-200);border-radius:var(--radius-control);background:var(--color-state-selected)}
+.ifs-data-table__batch-count{color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking);font-variant-numeric:var(--font-numeric);white-space:nowrap} /* Label/M/medium */
 
 /* Drag handles look like ghost icon buttons (Nov 19): 24 box, hover fill, focus ring, grab cursor */
 .ifs-data-table__handle,.ifs-column-settings__handle{border-radius:var(--radius-control)}

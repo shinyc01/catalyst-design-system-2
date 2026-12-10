@@ -69,7 +69,7 @@ function UserMessage({ children, size, onEdit, onCopy, editing, defaultEditing =
           onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; setEditing(false); } if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (draft.trim()) { onEdit && onEdit(draft.trim()); setEditing(false); } } }} />
         <div className="ifs-user-msg__edit-actions">
           <IFS.Button size="s" type="secondary" onClick={() => { setDraft(text); setEditing(false); }}>Cancel</IFS.Button>
-          <IFS.Button size="s" type="primary" disabled={!draft.trim()} onClick={() => { onEdit && onEdit(draft.trim()); setEditing(false); }}>Save</IFS.Button>
+          <IFS.Button size="s" type="primary" disabled={!draft.trim()} disabledReason={false} /* AC-U6: an empty box, rule 9.10 */ onClick={() => { onEdit && onEdit(draft.trim()); setEditing(false); }}>Save</IFS.Button>
         </div>
       </div>
     </div>
@@ -121,7 +121,7 @@ function TextMessageInput({ value, defaultValue = '', onChange, onSend, analyzin
     <span className="ifs-msg-input__end">
       <Btn icon="chat-microphone-voice" label="Switch to voice" onClick={onVoice} />
       {busy ? <Btn icon="player-stop-filled" label="Stop" type="primary" shape="circle" onClick={onStop} />
-        : (text.trim() || attachments.length || state === 'typing' || state === 'multi') ? <Btn icon="arrow-up" label="Send" type="primary" shape="circle" disabled={!canSend && !state} onClick={send} /> : null}
+        : (text.trim() || attachments.length || state === 'typing' || state === 'multi') ? <Btn icon="arrow-up" label="Send" type="primary" shape="circle" disabled={!canSend && !state} disabledReason={false} /* AC-U6: an empty send box, rule 9.10 */ onClick={send} /> : null}
     </span>
   );
   return (

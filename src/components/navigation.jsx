@@ -48,7 +48,7 @@ function NavItem({ type = 'parent', active, disabled, cooper, action, expanded, 
   return (
     <div className={IFS.cx('ifs-nav-row', `ifs-nav-row--${type}`)} data-state={state}>
       {btn}
-      <IFS.IconButton icon={action.icon || 'system-pencil-plus'} label={action.label} size="s" onClick={action.onClick} disabled={disabled} />
+      <IFS.IconButton icon={action.icon || 'system-pencil-plus'} label={action.label} size="s" onClick={action.onClick} disabled={disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ />
     </div>
   );
 }
@@ -150,7 +150,7 @@ function Tree({ items = [], value, defaultValue, onSelect, expanded, defaultExpa
         <div className={IFS.cx('ifs-tree__line', depth > 0 && 'ifs-tree__line--nested')}>
           {caret}
           {rowEl}
-          {n.action && !isTree && <IFS.IconButton icon={n.action.icon || 'system-pencil-plus'} label={n.action.label} size="s" onClick={n.action.onClick} disabled={n.disabled} className="ifs-tree__action" />}
+          {n.action && !isTree && <IFS.IconButton icon={n.action.icon || 'system-pencil-plus'} label={n.action.label} size="s" onClick={n.action.onClick} disabled={n.disabled} disabledReason={false} /* AC-U6: disabled with its whole control, rule 9.10 */ className="ifs-tree__action" />}
         </div>
         {isOpen && <ul className="ifs-tree__children" role={isTree ? 'group' : undefined}>{kids.map(c => row(c, depth + 1, n.id))}</ul>}
       </li>

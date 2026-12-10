@@ -815,7 +815,7 @@ function useProgressAnnounce(on, value, label, off) {
 }
 
 // Figma: progress-bar-molecule (1674:1902); showValue = progress-bar-loading (5530:11867, bar + rounded percentage).
-// Props: value 0–100 (Figma % variants 0/10/20/40/50/60/80/100 — any value works), label = accessible name,
+// Props: value 0–100 (Figma % variants 0/10/20/40/50/60/80/100 — any value works; DV-U7, owner Dec 10: the real value, never snapped to those steps), label = accessible name,
 // showValue (adds the percentage; replaces ProgressLoading, 2.0.3).
 // Long tasks (owner Dec 10, 6-B; rule 8.23: over 10 s, say what is happening and how far it is): title (visible, Label/M/medium, above the bar
 // at the start; the accessible name, else label), valueText (at the end of the same row, text soft, tabular, e.g. "520 of 1,240"; also the

@@ -177,7 +177,8 @@ function NodeHoverActions({ type = 'expand', actions, onAction, onEscape, label 
 // Creates a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.
 // Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.
 // Props: onAdd(name), onCancel, placeholder (none by default; an example name only, rule 8.46), disabled, disabledReason (AC-18, rule 9.10:
-// with `disabled` it stays focusable, aria-disabled, the tooltip says why and the reason is its description), editing / defaultEditing /
+// with `disabled` it stays focusable, aria-disabled, the tooltip says why and the reason is its description; with no disabledReason it
+// warns once per page, AC-U6, owner Dec 10, as Button), editing / defaultEditing /
 // onEditingChange, state hover|pressed|typing (forced, gallery), label (accessible name, default "Add node").
 // AC-17 (Figma refresh Dec 9): after confirm or cancel, focus goes back to the Add node button when it was in the field.
 function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason, editing, defaultEditing = false, onEditingChange,
@@ -192,6 +193,7 @@ function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason,
   const wasIn = () => { const box = input.current && input.current.parentElement; back.current = !!box && box.contains(document.activeElement); };
   const close = () => { wasIn(); setOpen(false); setText(''); if (onCancel) onCancel(); };
   const confirm = () => { const v = text.trim(); if (!v) return; wasIn(); if (onAdd) onAdd(v); setOpen(false); setText(''); };
+  if (IFS.warnNoReason) IFS.warnNoReason('AddNodeButton', disabled, disabledReason, label);
   const soft = disabled && disabledReason;
   if (open && !disabled) return (
     <div className={IFS.cx('ifs-add-node', 'ifs-add-node--typing', className)} {...rest}>
@@ -200,7 +202,7 @@ function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason,
         onKeyDown={e => { if (e.key === 'Enter') confirm(); if (e.key === 'Escape') { e.preventDefault() /* A11Y M1 */; close(); } }} />
       <span className="ifs-add-node__stack">
         <IFS.IconButton icon="system-close" label="Cancel" type="ghost" size="s" onClick={close} />
-        <IFS.IconButton icon="system-check" label="Confirm" type="ghost" size="s" disabled={!text.trim()} onClick={confirm} />
+        <IFS.IconButton icon="system-check" label="Confirm" type="ghost" size="s" disabled={!text.trim()} disabledReason={false} /* AC-U6: an empty name, rule 9.10 */ onClick={confirm} />
       </span>
     </div>
   );

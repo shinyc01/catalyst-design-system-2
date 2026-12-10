@@ -178,6 +178,33 @@ Flags from `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
 | Avatar group (DD-U1 + DD-A2; `AvatarGroup`) | the Usage text describes a group; the drawing is one avatar | at most 4 overlapping avatars with a surface ring, then "+N" ("and N more") opening the rest in the compact popover | draw the group with "+N" |
 | Add node edge (AC-U5; `AddNodeButton`) | asks for 3:1 | the dashed edge at rest is `--color-border-input-strong` (3:1), hover `--color-border-input-strong-hover` | bind the dashed strokes to border/input-strong (and -hover) |
 
+## Smaller Figma flags answered Dec 10 (owner, built in 2.0.13)
+
+The "Others" flags in `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Disabled with no reason (AC-U6; `Button`, `LinkButton`, `IconButton`, `AddNodeButton`) | "always say why in a tooltip" | `disabledReason` shows why; with no reason the kit warns once per page in the console; the plain uses rule 9.10 allows stay (`disabledReason={false}`) | none |
+| Prompt label (AC-A1, 10-C A; `PromptButton`) | white label on Hover and on Pressed | white on hover; `--color-text-soft` while pressed, the buttons' press cue (1-B4), for consistency. Pressed differs from Figma | set the Pressed label to text/soft |
+| Filter tab with 0 items (NV-U3; `Tabs`, `SegmentedControl` counts) | a disabled "0" tab | enabled and clickable, shows "0" (rule 14.6) | drop the disabled "0" tab from the filter examples |
+| Table row selection (DD-A5; `DataTable selectable`) | none | an optional variant: a checkbox column, the selected fill, a batch bar ("{n} selected", batch actions, Cancel) in the toolbar's place | draw it from the kit when the table page is next updated |
+| Sort disabled (DD-U5; `Table` sort) | a Disabled variant of table-sort-atom | none: a column that can't sort has no sort control | drop the Disabled variant (clean-up list below) |
+| Line chart headline (DV-U2; `LineChart`) | a KPI headline above the plot | not a chart part: the screen says it in the chart subtitle or a `StatCard` | move the headline out of the chart example |
+| Line shape (DV-U3; `LineChart`, `AreaChart`) | smooth lines | straight by default (period data never invents values); `curve="smooth"` (monotone, never overshoots) for continuous trends | redraw the examples straight; a smooth variant may stay for trends |
+| Donut layout (DV-U4; `DonutChart`) | labels on the ring for 2–3 slices | one layout for every donut: the list beside it (rule 10.5) | drop the ring-label layout |
+| Donut hover (DV-U5; `DonutChart`) | the hovered slice pops out (hidden ring) | the others darken, the slice stays in place (rule 10.6) | drop the pop-out ring |
+| Progress values (DV-U7; `ProgressBar`) | fixed steps 0 / 10 / 20 / 40 / 50 / 60 / 80 / 100 | any real value 0–100 | keep the steps as examples only; note that any value works |
+
+## Figma clean-up list (archive at the Figma clean-up)
+
+Hidden or leftover layers and variants the kit doesn't build. They are not parts of the component; archive them at the Figma clean-up (BUILD-2.0.12 A13, owner Dec 9).
+
+| Component (Figma) | Leftover | Decision |
+|---|---|---|
+| Node card, User type (`NodeCard`) | hidden second badge, error icon and capex-card layers | CD-U1, owner Dec 10: leftovers, not built |
+| Source card (`SourceCard`) | hidden "Label" layer | CD-U4, owner Dec 10: never shown and not a variant, not built |
+| table-sort-atom (`Table`) | the Disabled variant | DD-U5, owner Dec 10: not built |
+
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 
 Where Figma has a raw, unbound number or colour and the kit uses the nearest token (these were `/* raw in Figma */` markers in the code until Nov 30). In the Figma pass, bind each to the kit's token, or leave it and keep the row.

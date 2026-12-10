@@ -11,12 +11,25 @@ import { IFS } from './registry.js';
 // it ("Only portfolio owners can publish"). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).
 // The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it
 // without the tooltip (audit run 2 A11Y M1). A permanent reason (a permission) also shows as visible text near the control (rule 9.10).
+// AC-U6 (owner Dec 10): `disabled` with no `disabledReason` warns once per page load in the console (one shared flag for Button,
+// LinkButton, IconButton and AddNodeButton), naming the component and its label. No visual change. The plain uses rule 9.10 allows (an
+// empty send or save box, a control disabled because its whole field is) stay allowed: pass disabledReason={false} to mark one as plain on
+// purpose, which also keeps the warning quiet.
 // Button is for actions on this screen (rule 14.1, owner Dec 7, 1-L1). A move to another page is a LinkButton (below).
 // href: deprecated since 2.0.9 (1-L1, owner Dec 7): use LinkButton. It keeps working until 3.0 (renders the same <a href> with the Ghost
 // look by default, no arrow added) and warns once in the console.
 // A down caret as iconRight (arrow-caret-down-filled, arrow-chevron-down) on a menu trigger turns up while the menu is open (1-S1 Flip, button.css).
 const BUTTON_CARETS = new Set(['arrow-caret-down-filled', 'arrow-chevron-down']);
 let buttonHrefWarned = false;
+// AC-U6 (owner Dec 10): one shared flag, so a page hears it once, whichever component trips it first.
+let disabledReasonWarned = false;
+function warnNoReason(component, disabled, disabledReason, label) {
+  if (!disabled || disabledReason !== undefined || disabledReasonWarned || typeof console === 'undefined') return;
+  disabledReasonWarned = true;
+  const name = typeof label === 'string' && label ? ` "${label}"` : '';
+  console.warn(`[IFS] ${component}${name} is disabled with no disabledReason: a disabled action should say why and what unlocks it (rule 9.10). `
+    + 'Pass disabledReason, or disabledReason={false} for a plain use rule 9.10 allows. (Warned once per page.)');
+}
 // Announce once, politely, when `loading` turns on (AC-1, AC-4); at mount and on re-renders it says nothing.
 function useLoadingAnnounce(loading, label) {
   const was = React.useRef(!!loading);
@@ -27,6 +40,7 @@ function useLoadingAnnounce(loading, label) {
 }
 function Button({ type, size = 'm', iconLeft, iconRight, loading, children, state, className, onClick, disabled, disabledReason, href, ...rest }) {
   const rid = 'ifs-dr-' + React.useId().replace(/:/g, '');
+  warnNoReason('Button', disabled, disabledReason, typeof children === 'string' ? children : rest['aria-label']);
   if (href) {
     if (!buttonHrefWarned && typeof console !== 'undefined') { buttonHrefWarned = true; console.warn('[IFS] Button href is deprecated (2.0.9, until 3.0): a move to another page is IFS.LinkButton (rule 14.1).'); }
     return buttonLink({ type: type || 'ghost', size, iconLeft, iconRight, children, state, className, onClick, disabled, disabledReason, href, rid, rest });
@@ -80,6 +94,7 @@ function buttonLink({ type, size, iconLeft, iconRight, children, state, classNam
 // plus any <a> attribute.
 function LinkButton({ href, type = 'ghost', size = 'm', iconLeft, external, children, state, className, onClick, disabled, disabledReason, target, rel, ...rest }) {
   const rid = 'ifs-dr-' + React.useId().replace(/:/g, '');
+  warnNoReason('LinkButton', disabled, disabledReason, typeof children === 'string' ? children : rest['aria-label']);
   const ext = !!external || target === '_blank';
   const attrs = ext ? { ...rest, target: '_blank', rel: rel || 'noopener noreferrer' } : { ...rest, target, rel };
   return buttonLink({ type, size, iconLeft, iconRight: ext ? 'chat-external-link' : 'arrow-right', children, state, className, onClick, disabled, disabledReason,
@@ -95,13 +110,14 @@ function LinkButton({ href, type = 'ghost', size = 'm', iconLeft, external, chil
 // The tooltip hides while the button's own menu or popover is open (aria-expanded=true).
 // AC-4: loading = the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, "{label}, loading" announced once.
 // AC-5: disabledReason (rule 9.10), as on Button: with `disabled` it stays focusable (aria-disabled), the tooltip shows the label and the
-// reason, and the reason is its description at all times (a hidden copy, aria-describedby).
+// reason, and the reason is its description at all times (a hidden copy, aria-describedby). With no disabledReason it warns once (AC-U6, as Button).
 const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className,
   tooltip, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref) {
   const own = React.useRef(null);
   const setRef = React.useCallback(n => { own.current = n; if (typeof ref === 'function') ref(n); else if (ref) ref.current = n; }, [ref]);
   const rid = 'ifs-dr-' + React.useId().replace(/:/g, '');
   useLoadingAnnounce(loading, label);
+  warnNoReason('IconButton', disabled, disabledReason, label);
   const soft = disabled && disabledReason;
   const tip = soft ? <span className="ifs-tooltip__lines"><span>{label}</span><span>{disabledReason}</span></span>
     : tooltip === false ? null : tooltip == null || tooltip === true ? label : tooltip;
@@ -130,5 +146,5 @@ function EvidenceButton({ onClick, active, label = 'Evidence chain', className, 
     data-state={active ? 'pressed' : undefined} className={className} onClick={onClick} {...rest} />;
 }
 
-Object.assign(IFS, { Button, LinkButton, IconButton, EvidenceButton });
+Object.assign(IFS, { Button, LinkButton, IconButton, EvidenceButton, warnNoReason });
 export { Button, LinkButton, IconButton, EvidenceButton };

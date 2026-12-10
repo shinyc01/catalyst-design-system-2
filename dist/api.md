@@ -297,6 +297,10 @@ disabledReason (rule 9.10, Nov 26): with `disabled`, the button stays focusable 
 it ("Only portfolio owners can publish"). Only for reasons the person can't fix on this screen; an incomplete form never disables (14.4).
 The reason is also the button's description at all times (a hidden copy, aria-describedby), so a screen reader in browse mode hears it
 without the tooltip (audit run 2 A11Y M1). A permanent reason (a permission) also shows as visible text near the control (rule 9.10).
+AC-U6 (owner Dec 10): `disabled` with no `disabledReason` warns once per page load in the console (one shared flag for Button,
+LinkButton, IconButton and AddNodeButton), naming the component and its label. No visual change. The plain uses rule 9.10 allows (an
+empty send or save box, a control disabled because its whole field is) stay allowed: pass disabledReason={false} to mark one as plain on
+purpose, which also keeps the warning quiet.
 Button is for actions on this screen (rule 14.1, owner Dec 7, 1-L1). A move to another page is a LinkButton (below).
 href: deprecated since 2.0.9 (1-L1, owner Dec 7): use LinkButton. It keeps working until 3.0 (renders the same <a href> with the Ghost
 look by default, no arrow added) and warns once in the console.
@@ -327,7 +331,7 @@ node to show instead of the label; hotkey (tooltip hotkey text); tooltipColor "g
 The tooltip hides while the button's own menu or popover is open (aria-expanded=true).
 AC-4: loading = the loader (system-loader 16) in place of the icon, aria-busy, clicks ignored, "{label}, loading" announced once.
 AC-5: disabledReason (rule 9.10), as on Button: with `disabled` it stays focusable (aria-disabled), the tooltip shows the label and the
-reason, and the reason is its description at all times (a hidden copy, aria-describedby).
+reason, and the reason is its description at all times (a hidden copy, aria-describedby). With no disabledReason it warns once (AC-U6, as Button).
 `const IconButton = React.forwardRef(function IconButton({ icon, iconVariant, label, type = 'ghost', size = 's', shape = 'square', state, className, tooltip, hotkey, tooltipColor, loading, disabled, disabledReason, onClick, ...rest }, ref)`
 
 ### EvidenceButton
@@ -472,7 +476,8 @@ Figma: add-node-button (2879:7311)
 Creates a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon.
 Click → typing state (Figma Pressed/Typing): Enter or ✓ confirms, Esc or ✕ cancels.
 Props: onAdd(name), onCancel, placeholder (none by default; an example name only, rule 8.46), disabled, disabledReason (AC-18, rule 9.10:
-with `disabled` it stays focusable, aria-disabled, the tooltip says why and the reason is its description), editing / defaultEditing /
+with `disabled` it stays focusable, aria-disabled, the tooltip says why and the reason is its description; with no disabledReason it
+warns once per page, AC-U6, owner Dec 10, as Button), editing / defaultEditing /
 onEditingChange, state hover|pressed|typing (forced, gallery), label (accessible name, default "Add node").
 AC-17 (Figma refresh Dec 9): after confirm or cancel, focus goes back to the Add node button when it was in the field.
 `function AddNodeButton({ onAdd, onCancel, placeholder, disabled, disabledReason, editing, defaultEditing = false, onEditingChange, state, label = 'Add node', defaultValue = '', className, ...rest })`
@@ -836,13 +841,17 @@ references = [{ value, label }] (rule 10.13: budget cap, target, threshold lines
 (a data index or label): a "Today" line stands there and a faint "Actual" zone lies behind the past points (only when there are points on
 both sides); every line stays solid; the tooltip says "Actual" and the table marks those rows "(actual)" (actualLabel, todayLabel,
 actualSuffix rename the words, rule 11.8).
+curve (DV-U3, owner Dec 10) 'straight' (default: period data, straight segments never invent values between points) | 'smooth' (monotone
+cubic along x, never overshooting a point: for continuous trends, not period totals). It shapes the lines, the area fill, the peer band and
+the reference line; a dotted connectGaps bridge stays straight. AreaChart takes it too.
+A KPI headline above the chart (Figma draws one, DV-U2) is screen content: the chart's subtitle or a StatCard, not a chart part.
 `function LineChart(props)`
 
 ### AreaChart
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-area (9863:12167) — cumulative volume over time; zero-based; series fill fades from 45% to 0 of its colour.
-Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34).
+Props: as LineChart (zeroBased defaults to true; points hidden unless series.points, like every line: A34; curve straight|smooth, DV-U3).
 `function AreaChart(props)`
 
 ### PieChart
@@ -857,6 +866,8 @@ Props: data = [{ label, value, color?, opacity?, delta?, details? }], sort (defa
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: chart-donut (9866:12774) — share of a whole; one legend beside it; the hole carries the total.
+One layout for every donut, whatever the slice count: the list beside it, never names and values on the ring (DV-U4, owner Dec 10; rule 10.5).
+Hover: the others darken, the hovered slice stays in place (no pop-out; DV-U5, owner Dec 10; rule 10.6).
 Props: as PieChart + centerValue (big number) + centerLabel (caption under it).
 `function DonutChart(props) { return <RoundChart {...props} donut />; }`
 
@@ -2520,7 +2531,14 @@ Props:
   maxHeight (fixed-height card, default 600 when `fixedHeight`) + Show more / Show less, progressive { pageSize } (single-table pages),
   loading (skeleton rows), toolbarOutside (library pages: tabs + search sit above the card),
   pageTop { title, description, eyebrow, actions } (library pages: render IFS.PageHeader above the card with the table's tab filter and search in it).
-`function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, className, style })`
+  Row selection + batch actions (DD-A5, owner Dec 10; the Carbon / Cloudscape / Polaris pattern), an optional variant, off by default:
+    selectable adds a leading checkbox column: the header checkbox selects every row shown (indeterminate while only some are selected);
+    each row's checkbox is named "Select {name}". selected (array of row ids) + onSelectionChange(ids), or defaultSelected (uncontrolled).
+    With one or more selected, the batch bar takes the toolbar's place at the top of the card: "{n} selected" (said politely when it
+    changes), batchActions [{ label, icon, onClick(ids, { clear }), danger, primary }] as kit Buttons S (Secondary; at most one primary:
+    true is Primary, rule 14.2; danger ones last, rule 14.9) and Cancel (clears the selection; so does Esc in the bar).
+    Selected rows take the selected fill (--color-state-selected, rule 7.1). Ids not in the rows are ignored.
+`function DataTable({ columns: colsProp = [], rows, defaultRows = [], onRowsChange, rowKey = 'id', variant = 'standard', defaultSort, filterTabs, search, onOpen, onPreview, previewId, rowActions, follow, onRename, configurable, title, collapsible, defaultCollapsed = false, headerAction, fixedHeight, maxHeight = 600, progressive, loading, toolbarOutside, pageTop, emptyText, selectable, selected: selectedProp, defaultSelected = [], onSelectionChange, batchActions = [], className, style })`
 
 ## patterns-trace
 
@@ -2963,6 +2981,7 @@ tooltipColor: "grey" on a black surface (FB-8; the bar's orb passes it).
 **In handovers:** placed 53× (Value) · usual: size m 75%
 Figma: prompt-button (67:2937) — quick Cooper prompt next to the FAB.
 Props: size l|m, children = Prompt label, state hover|pressed|focus (gallery), disabled, onClick.
+AC-A1 (owner Dec 10, 10-C A): the label behaves as Button's (1-B4): the rest colour on hover, --color-text-soft while pressed (states.css).
 `function PromptButton({ size = 'm', state, children, className, ...rest })`
 
 ### CooperChip
@@ -3121,7 +3140,7 @@ One overlay (SF-7, owner Dec 9): --color-overlay-screen, no blur. Props: type st
 **In handovers:** placed 93× (Build, Explore, Plan) · usual: Color modal 100%
 Figma: modal-organism (4169:208596)
 Props: open / defaultOpen / onOpenChange, title (Header Slot), children (Content slot),
-secondaryAction / primaryAction = { label, onClick, disabled, iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
+secondaryAction / primaryAction = { label, onClick, disabled, disabledReason (AC-U6, rule 9.10), iconLeft } (Secondary L + Primary L, 5-A owner Dec 9; split footer),
 footer (custom footer node, replaces the two buttons), dismissible=false hides ✕ and blocks Esc/overlay close,
 overlay strong|base (the one overlay; both draw the same) | none, size s|m|l (5-B, owner Dec 9, by task; rule 3.17): s 400 (default; a confirmation or one decision, at most 1–2 fields),
 m 600 (a form with several fields), l 880 (wide content: a table, a compare view); every size caps at the viewport minus the page margin.

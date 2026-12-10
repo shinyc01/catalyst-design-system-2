@@ -202,6 +202,7 @@ function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey =
 
 // Figma: prompt-button (67:2937) — quick Cooper prompt next to the FAB.
 // Props: size l|m, children = Prompt label, state hover|pressed|focus (gallery), disabled, onClick.
+// AC-A1 (owner Dec 10, 10-C A): the label behaves as Button's (1-B4): the rest colour on hover, --color-text-soft while pressed (states.css).
 function PromptButton({ size = 'm', state, children, className, ...rest }) {
   return (
     <button type="button" data-state={state} className={IFS.cx('ifs-prompt', `ifs-prompt--${size}`, className)} {...rest}>{children}</button>

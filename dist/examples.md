@@ -773,6 +773,9 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       series: [{ key: 'ty', label: 'This year' }, { key: 'ly', label: 'Last year' }], band: { low: 'lo', high: 'hi', mid: 'avg', label: 'Peer avg ±1σ' } }, 7)()}
     <Grid>
       <LineChart title="Outage minutes vs plan" data={plan} forecastFrom="Jul" series={[{ key: 'ty', label: 'This year' }, { key: 'plan', label: 'Plan', plan: true }]} />
+      {/* DV-U3 (owner Dec 10): curve="smooth", monotone along x, for a continuous trend; never for period totals */}
+      <LineChart title="Outage minutes trend" subtitle="Smooth line (curve smooth): a continuous trend" curve="smooth" data={trend}
+        series={[{ key: 'ty', label: 'This year' }, { key: 'ly', label: 'Last year' }]} band={{ low: 'lo', high: 'hi', mid: 'avg', label: 'Peer avg ±1σ' }} />
     </Grid>
   </> });
 ```
