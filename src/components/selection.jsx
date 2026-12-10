@@ -195,7 +195,7 @@ function OptionList({ id, opts, isSelected, active, onPick, multi, listPosition,
         <div key={`sk${k}`} className="ifs-select__option ifs-select__option--loading" aria-hidden="true">
           <IFS.Skeleton width={['70%', '55%', '80%'][k % 3]} height="0.75rem" />
         </div>))}
-      {IFS.Tooltip && <IFS.Tooltip anchor={labelEl} listen={false} escape={false} content={tipOpt && tipOpt.label} active={!!tipOpt && !tipOpt.divider && tipOpt.title == null}
+      {IFS.Tooltip && <IFS.Tooltip anchor={labelEl} type="top" /* owner Dec 10 (FB-U1): the list fallback keeps below, then above (rule 14.11) */ listen={false} escape={false} content={tipOpt && tipOpt.label} active={!!tipOpt && !tipOpt.divider && tipOpt.title == null}
         when={el => IFS.isTruncated(el)} beside={() => listRef && listRef.current}
         onBubbleHover={on => { if (on) clearTimeout(hideTimer.current); else hideTip(); }} />}
     </div>
@@ -1259,7 +1259,8 @@ function MenuList({ items, label, width, size = 's', onRun, listRef, sub, setSub
 // or inline (just the list, in place: galleries and custom popovers),
 // open / defaultOpen / onOpenChange, onSelect(item), align end|start, position down|up (flips when there is no room),
 // size s (200, action menus) | l (320 = popover width, items with descriptions), label (accessible name).
-// more (true or a label): the standard "more actions" trigger, a ghost S IconButton with ⋯ (system-dots-horizont).
+// more (true or a label): the standard "more actions" trigger, a ghost S IconButton with ⋯ (system-dots-horizont; owner Dec 10, DD-U6: kept,
+// Figma's ⋮ swaps in the Figma pass).
 // Item extras: destructive (red, moved last after a divider), copy (a "Copy link" item: shows "Copied" ✓ for 2 s and stays open),
 // submenu (same as items), href (4-A, Dec 9: the item is a link, for a menu of pages). width (px) only for a one-off fixed width; prefer size.
 // The one menu of the kit (2.0.3: replaces ActionMenu, CommentMenu, CooperMenu and the comment/thread ⋯ menus).

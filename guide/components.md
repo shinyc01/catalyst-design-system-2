@@ -133,6 +133,7 @@ Don't: Global toolbar actions.
 
 ### add-node-button · `AddNodeButton`
 Use: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button (AC-17). `disabled` + `disabledReason`: focusable, the reason in a tooltip and as its description (AC-18, rule 9.10).
+Edge (owner Dec 10, AC-U5; WCAG 1.4.11): the dashed edge at rest is `--color-border-input-strong` (4.04 Dark, 3.54 Light on the page; was `--color-border`, 2.04 / 1.26); hover `--color-border-input-strong-hover`, at least as strong; disabled keeps `--color-border`.
 
 ## Inputs
 
@@ -291,7 +292,7 @@ Its own group (owner Dec 8): `Search` and `SmartSearch`.
 
 ### search-regular-organism · `Search`
 Use: Simple keyword/name search where the use case needs no AI (column filters, small lists). The default search is `SmartSearch`; which one is the screen's call by use case (Nov 20).
-Every surface (5-P1, owner Dec 9): a search in a popover, panel, drawer, modal or a list menu (the PhoneField country list, Cooper's chat search) is this `Search`, full width there, never a hand-made field; it shows the in-field `FilterButton` (`filter`, `filtersApplied` for the dot) only when that list has filters, none in a pick list. `Popover search` and `onFilter` draw it. `inputRef` and `onKeyDown` let a list search keep its own keys (↑ ↓ Enter run first).
+Every surface (5-P1, owner Dec 9): a search in a popover, panel, drawer, modal or a list menu (the PhoneField country list, Cooper's chat search) is this `Search`, full width there, never a hand-made field; it shows the in-field `FilterButton` (`filter`, `filtersApplied` for the dot) only when that list has filters, none in a pick list. `Popover search` and `onFilter` draw it. `inputRef` and `onKeyDown` let a list search keep its own keys (↑ ↓ Enter run first). 5-P1 covers `Search` only (owner Dec 10, NV-19): `SmartSearch` (the 248 pill in the map bar, with voice and clear) keeps the filter button beside it, as Figma draws it.
 Scope filter (2-E, owner Dec 8; SR-4, owner Dec 9: Global Search only): `scope` is the Global Search type pill at the start of the field (only "Assets", set by a type chip, Tab or a prefix), drawn as the kit's removable `Chip`; its ✕, Delete on the chip or Backspace in the empty field call `onScopeRemove`. Part of Search, not its own component; no other search shows a chip in the field.
 Filter button (SR-1, SR-9, owner Dec 9): `filter` draws the kit `FilterButton` (Tertiary S, 16 icon); `filtersApplied` shows its dot while any filter is on, popover open or closed (SR-4: applied filters live behind the button, never as chips). The magnifier is 16 (SR-7).
 Width (SR-6, owner Dec 9; rule 3.17): 360 by default and in a page or table toolbar, 248 in the map bar, full width inside a panel, drawer, popover or column filter. The same for `SmartSearch`.
@@ -300,6 +301,7 @@ Boundary (SR-8, owner Dec 9): a full 1 px inside edge in the field line colours 
 ### smart-search-organism · `SmartSearch`
 Use: The default search (AI search): keywords or natural-language queries, where the system interprets intent instead of only matching names.
 Dec 9 (owner): the focus ring on any focus, a click included (SR-5, rule 7.3); suggestions open on a click, typing, ↓ or Alt+↓, never when focus arrives by Tab or by code (SR-3, rule 14.26); the voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9); width and boundary as `Search` (SR-6, SR-8).
+Filter (owner Dec 10, NV-19): the filter button sits beside `SmartSearch`, never in the field (the pill already holds voice and clear); the in-field `FilterButton` of 5-P1 is `Search` only.
 Notes: Keep it visually distinct from column filters.
 2.0.11: "Listening" and "Stopped listening" are said (IF-10); `recording` keeps the listening look with a trailing "…" while words arrive (IF-11). `Search` takes `resultCount` (said politely, IF-9).
 
@@ -358,9 +360,10 @@ Notes (2.0.7): `item` (default "issue") names what it pages: buttons "Previous {
 Use: A short non-interactive label on hover and focus (text, status, date, avatar, metadata), 4 from its trigger, `--z-index-tooltip` above toasts. Rules 14.11, 9.2.
 Motion: fades in over 100 after the 300 pointer wait; at once on keyboard focus; closes at once (rule 5.1) after a 100 grace once the pointer has left the trigger and the bubble.
 Behaviour (2.0.7, WCAG 1.4.13): hoverable (the pointer can rest on the bubble), Esc closes it from anywhere while shown (rule 14.11, UI version).
-Text (rule 8.48): 1–2 short sentences, about 150 characters at most; it wraps inside the 20rem bubble (2.0.7, was one line); a disabled reason says why and what unlocks it ("Only portfolio owners can publish").
+Text (rule 8.48): 1–2 short sentences, about 150 characters at most; it wraps inside the 20rem bubble (2.0.7, was one line); a disabled reason says why and what unlocks it ("Only portfolio owners can publish"). Body/M/regular (owner Dec 10, FB-1): Figma uses Label/M/medium; the kit keeps regular because tooltips are sentences.
+Side (owner Dec 10, FB-U1): one default, above the trigger, in both modes (wrapped and anchored); it flips below when there is no room above. A screen may pick another side (`type`) when the bubble would cover what people need to read there (it depends on what is around). The option tooltip of a list keeps its own place (beside the list, rule 14.11).
 Don't: Essential content, headings, links, buttons or forms (→ popover).
-Anchored mode (2.0.11): `anchor` (an element, ref or function) shows the bubble for that element without wrapping it, in a portal that flips above when there is no room; `when(el)` (e.g. `IFS.isTruncated`) and `active` (keyboard focus) decide when. Used for cut-off values, "+N" tags and icon-only segments.
+Anchored mode (2.0.11): `anchor` (an element, ref or function) shows the bubble for that element without wrapping it, in a portal; above by default (FB-U1, owner Dec 10; was below), below when there is no room; `when(el)` (e.g. `IFS.isTruncated`) and `active` (keyboard focus) decide when. Used for cut-off values, "+N" tags and icon-only segments.
 Figma refresh (Dec 10): bubble padding `--space-100` `--space-200` (28 high, FB-2), `--space-150` before the hotkey (FB-3), hotkey Body/S/regular (FB-4), no blur on the bubble or arrow (FB-9). A top / bottom wrapped tooltip flips and keeps 8 from the window edge like the anchored one (FB-5); it shows at once only on keyboard focus, a click waits like hover (FB-7). An anchored tooltip adds itself to its trigger's description unless it repeats the name (FB-6). On black surfaces (ContextBar, MapBar, the bar's Cooper orb) the tooltip is `grey` (FB-8).
 
 ### alert-organism · `InlineNotification`
@@ -406,6 +409,7 @@ Use: The one shared list (owner Dec 8): the items, groups, dividers, checks and 
 Options (3-E, 3-E4, 3-E5): 1 line, or 2 lines with a `description` (pick by content; size `l` for descriptions); text in `--color-text` at rest, on hover and when picked; only the row fill marks hover (`--color-state-menu-hover`: Dark white 20, Light the normal hover) and only the check marks the pick, on the first line of a 2-line row; descriptions `--color-text-soft`, unchanged on hover.
 Groups (3-E, 3-E2): `{ title }` draws a list group title (12 bold capitals, tracking +0.3, `--color-text-group-title`: Dark #999, Light core 450; extra space above, not hoverable) and the list adds a divider before every group title but the first.
 Trigger: gets `aria-haspopup="menu"` and `aria-expanded`; its open look is the menu trigger open look (buttons).
+Overflow icon (owner Dec 10, DD-U6): `more` draws the horizontal ⋯ (`system-dots-horizont`), as every kit overflow; Figma's vertical ⋮ swaps to ⋯ in the Figma pass.
 
 ### drawer-organism · `Drawer`
 Use: Rule 14.14. Example: node details on the map. Three states (SF-U1, owner Dec 9; the Cooper chat's logic, orb → small → large): folded (header only), small (380, `--layout-region-panel`) and large (600, the large panel width `--layout-region-panel-l`); a second header button switches small ↔ large (`size` / `defaultSize` / `onSizeChange`, `resizable`). It never fills the content area. `floating` sits one `--layout-float-inset` in, below the header and above the context bar (rule 3.18).
@@ -439,6 +443,7 @@ Use: The avatar face (initials colour, image, Cooper); building block.
 
 ### avatar-organism · `Avatar`
 Use: A person or Cooper anywhere in the UI (header user menu, cards, comments).
+`AvatarGroup` (owner Dec 10, DD-U1 + DD-A2; part of Avatar, Figma's Usage text): several people in a fixed width. At most `max` avatars (default 4), overlapping slightly, each with a ring of the surface colour (`--avatar-group-ring`, default `--color-surface-primary`), then a "+N" chip the size of the avatars (Label medium, `--color-background-neutral-soft`) named "and N more". "+N" is a button that opens the compact `Popover` listing the hidden people (avatar + name). Props: `people` (Avatar props: `name`, `initials`, `type`, `src`), `size` (as Avatar), `max`, `onPersonClick(person, index)` (optional: the avatars and listed people become buttons), `label` (the group's name, default "People"; also the popover title). The group is `role="group"`; each visible avatar keeps its name for screen readers.
 
 ### cursor-atom · `CollaboratorCursor`, `LiveCursors`
 Use: Live multiplayer cursor with name label; one stable colour per user (rule 10.1). Real positions (`positions`, or `x` / `y`) follow each update in 100 ms; `simulate` (made-up movement) glides 1.4 s, for demos only (rule 5.1).
@@ -661,6 +666,7 @@ Use: One phase row of the Gantt; building block.
 Use: Gantt: tasks/phases on a time axis (e.g. investment phases across a 5-year plan); shows sequential vs parallel work.
 Notes: A phase row expands and collapses with a caret `IconButton` S; the phase name is plain text, not a button (rule 6.2).
 Figma refresh (Dec 10): the phase header can take `sort` + `onSort`, `filter` ({ applied, onClick }) and `hint`, all off by default (DV-16); a bar is focusable and shows the kit Tooltip with its name and "start – end" on hover and focus, the other bars darken (DV-17); rows take the hover fill (DV-18); each phase and task row says its dates in hidden text, "Q1 2027 to Q2 2027", from the axis or `startLabel` / `endLabel` (DV-19).
+The DS timeline / Gantt (owner Dec 10, DV-A1): Catalyst needs it for investments, so it is in the DS (rule 14.16 no longer lists it). Editing in the chart (dragging or resizing bars) is not built yet: open: editable timeline (owner Dec 10), to design in group 9.
 
 Core chart types. All share the states Default, Hover, Cooper, Loading, Empty (no data), No results and Error, each at the card's height (rule 10.10; `state`, `onRetry`, `onClearFilters`), and the props `title`, `subtitle`, `description` (screen-reader only), `size` (default | large), `valueTicks` (2–8 value-axis intervals, default 4), `view` / `onViewChange`, `onCooper`, `onEditWithCooper`, `actions`, `menuItems`, `movable` / `onMove` / `onMoveEnd` / `onDragEnd`, `bare`, `height` (escape hatch), `legendPosition` (2.0.7: `below` | `beside`; unset = the type's default, rule 10.5). Column, bar, grouped, stacked, line and area charts take `references = [{ value, label }]`: dashed `--color-border-strong` lines labelled at the end, in the legend and the table (rule 10.13). Give the same entity the same `color` on every chart of a screen (rule 10.12). Series take the categorical slots in order (keep it to 8: guidance; lines colour up to 12; stacks and slices fold into "Other", rule 10.7). Types with no kit component: box plot, radar, treemap.
 

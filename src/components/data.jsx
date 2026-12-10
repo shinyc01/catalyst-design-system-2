@@ -95,7 +95,7 @@ function RiskAtom({ type = 'check', className }) {
 // Props: initials (Figma Label, e.g. "UN") or name (initials derived), size xxs (16)|xs (20)|s (24)|m (32)|l (40)|xl (56),
 // type black|red|dark-orange|orange|yellow|brown|dark-blue|blue|light-blue|green|lime|dark-purple|purple|light-purple|dark-pink|light-pink|image|awaiting|cooper|inactive|loading
 //   or "auto" (picks a collaboration colour from the name), src (Type=Image), status = risk-atom type check|online|offline|warning|error (Figma show-status; absent = hidden),
-// onClick makes it a button with Figma Hover/Pressed/Focus states.
+// onClick makes it a button with Figma Hover/Pressed/Focus states. Several people in a row: IFS.AvatarGroup (below; owner Dec 10, DD-U1 + DD-A2).
 const AVATAR_COLOURS = ['black', 'red', 'dark-orange', 'orange', 'yellow', 'brown', 'dark-blue', 'blue', 'light-blue', 'green', 'lime', 'dark-purple', 'purple', 'light-purple', 'dark-pink', 'light-pink'];
 const initialsOf = name => String(name || '').trim().split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
 function Avatar({ initials, name, type = 'black', src, size = 'm', status, state, onClick, label, className, ...rest }) {
@@ -116,6 +116,39 @@ function Avatar({ initials, name, type = 'black', src, size = 'm', status, state
       </Base>
       {status && <span className="ifs-avatar__status"><RiskAtom type={status} /></span>}
     </span>
+  );
+}
+
+// AvatarGroup (owner Dec 10, DD-U1 + DD-A2; Figma avatar-organism Usage text): part of the Avatar component. A row of people that keeps
+// a fixed width: at most `max` avatars (default 4), overlapping slightly, each with a ring of the surface colour so the overlaps read,
+// then a "+N" chip the size of the avatars (Label medium, neutral fill) whose accessible name is "and N more". "+N" is a button: it opens
+// the compact Popover (size s, as ChipRow's "+N") listing the hidden people (avatar + name).
+// Props: people = array of Avatar props (name / initials / type / src), size (as Avatar: xxs|xs|s|m|l|xl, default m), max (default 4),
+// onPersonClick(person, index) optional (each avatar and each listed person becomes a button), label (the group's name, default "People";
+// also the popover title). The group is role="group"; each visible avatar keeps its own name for screen readers.
+function AvatarGroup({ people = [], size = 'm', max = 4, onPersonClick, label = 'People', className, ...rest }) {
+  const cap = Math.max(1, max);
+  const shown = people.length > cap ? people.slice(0, cap) : people;
+  const hidden = people.slice(shown.length);
+  const nameOf = p => p.label || p.name || p.initials || '';
+  const click = (p, i) => (onPersonClick ? () => onPersonClick(p, i) : undefined);
+  return (
+    <div role="group" aria-label={label} className={IFS.cx('ifs-avatar-group', `ifs-avatar-group--${size}`, className)} {...rest}>
+      {shown.map((p, i) => <Avatar key={p.id || nameOf(p) || i} size={size} {...p} onClick={click(p, i)} />)}
+      {hidden.length > 0 && IFS.Popover && (
+        <IFS.Popover size="s" title={label} count={hidden.length}
+          trigger={<button type="button" className={IFS.cx('ifs-avatar-group__more', `ifs-avatar--${size}`)} aria-label={`and ${hidden.length} more`}>+{hidden.length}</button>}>
+          <ul className="ifs-avatar-group__list">
+            {hidden.map((p, k) => {
+              const i = shown.length + k, row = <><Avatar size="s" {...p} onClick={undefined} aria-hidden="true" /><span className="ifs-avatar-group__name">{nameOf(p)}</span></>;
+              return <li key={p.id || nameOf(p) || i}>{onPersonClick
+                ? <button type="button" className="ifs-avatar-group__person ifs-avatar-group__person--button" onClick={click(p, i)}>{row}</button>
+                : <span className="ifs-avatar-group__person">{row}</span>}</li>;
+            })}
+          </ul>
+        </IFS.Popover>
+      )}
+    </div>
   );
 }
 
@@ -830,6 +863,6 @@ function ProgressBar({ value = 0, label = 'Progress', showValue, title, valueTex
   );
 }
 
-Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, StatCard, ContentCard, Table, NotificationCard, ProgressBar });
+Object.assign(IFS, { statusMark, Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, StatCard, ContentCard, Table, NotificationCard, ProgressBar });
 export { counterParts, useProgressAnnounce };
-export { Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, StatCard, ContentCard, Table, NotificationCard, ProgressBar };
+export { Badge, Indicator, StatusIndicator, Status, RiskStatus, ReadinessStatus, ApprovalStatus, Avatar, AvatarGroup, StatCard, ContentCard, Table, NotificationCard, ProgressBar };

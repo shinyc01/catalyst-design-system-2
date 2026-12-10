@@ -108,6 +108,28 @@ button.ifs-avatar__base:active .ifs-avatar__overlay,.ifs-avatar__base[data-state
 .ifs-avatar__base:focus-visible,.ifs-avatar__base[data-state=focus]{outline:none;--ring:var(--focus-ring)}
 .ifs-avatar__status{position:absolute;inset-inline-end:0;bottom:0;z-index:4;width:var(--av-status);height:var(--av-status)}
 .ifs-avatar__status .ifs-risk-atom{width:100%;height:100%}
+/* AvatarGroup (owner Dec 10, DD-U1 + DD-A2): part of Avatar. At most 4 avatars overlapping (--space-100 for xxs-s, --space-200 from m, as the
+   comment pin's avatars), each with a ring of the surface colour (the kit ring of the status dot: --color-surface-primary; a screen on
+   another surface sets --avatar-group-ring), then the "+N" chip the size of the avatars. */
+.ifs-avatar-group{--avatar-group-overlap:var(--space-200);display:inline-flex;align-items:center;flex:none}
+.ifs-avatar-group--xxs,.ifs-avatar-group--xs,.ifs-avatar-group--s{--avatar-group-overlap:var(--space-100)}
+.ifs-avatar-group > * + *{margin-inline-start:calc(-1 * var(--avatar-group-overlap))}
+.ifs-avatar-group > .ifs-avatar,.ifs-avatar-group__more{border-radius:var(--radius-pill);box-shadow:0 0 0 var(--border-width-200) var(--avatar-group-ring,var(--color-surface-primary))}
+.ifs-avatar-group__more{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--av);height:var(--av);box-sizing:border-box;margin:0;padding:0;border:0;
+  cursor:pointer;color:var(--color-text);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */;
+  background-color:var(--avatar-group-ring,var(--color-surface-primary)) /* solid under the soft fill, so the avatar it overlaps does not show through */;
+  background-image:linear-gradient(var(--color-background-neutral-soft),var(--color-background-neutral-soft))}
+.ifs-avatar-group__more.ifs-avatar--xxs,.ifs-avatar-group__more.ifs-avatar--xs,.ifs-avatar-group__more.ifs-avatar--s{font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking)} /* Label/S/medium: "+N" fits the small avatars */
+.ifs-avatar-group__more:hover{background-image:linear-gradient(var(--color-state-hover),var(--color-state-hover)),linear-gradient(var(--color-background-neutral-soft),var(--color-background-neutral-soft))} /* rule 7.1 */
+.ifs-avatar-group__more:active{background-image:linear-gradient(var(--color-state-pressed),var(--color-state-pressed)),linear-gradient(var(--color-background-neutral-soft),var(--color-background-neutral-soft))}
+.ifs-avatar-group__more:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ifs-avatar-group__list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.ifs-avatar-group__person{display:flex;align-items:center;gap:var(--space-200);width:100%;box-sizing:border-box;margin:0;padding:var(--space-100) 0;border:0;background:none;
+  color:var(--color-text);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking);text-align:start}
+.ifs-avatar-group__person--button{padding-inline:var(--space-100);border-radius:var(--radius-control);cursor:pointer}
+.ifs-avatar-group__person--button:hover{background:var(--color-state-menu-hover)}
+.ifs-avatar-group__person--button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ifs-avatar-group__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---- status-risk-atom (260:18430): 16 box; circle 8 (online/offline) or 14 filled disc ---- */
 .ifs-risk-atom{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-16);height:var(--size-16);color:var(--color-icon)}

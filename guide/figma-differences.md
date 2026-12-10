@@ -166,6 +166,18 @@ The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec
 | Approval timeline rejected (G6-7; `ApprovalChain` marker) | `status-close-filled` (the old "Frame" icon) | `status-error-filled`, as the approval mark and rule 1.1 (failed, blocked, rejected) | swap the icon in the rejected marker |
 | Readiness loading (G6-7; `Status kind="readiness" type="loading"`) | the dashed ring beside the skeleton label | a skeleton circle | draw the loading icon as a skeleton circle |
 
+## Figma flags answered Dec 10 (owner, built in 2.0.12)
+
+Flags from `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
+
+| Where | Figma | Kit | Figma pass |
+|---|---|---|---|
+| Tooltip text (FB-1; `Tooltip`) | Label/M/medium | Body/M/regular: tooltips are sentences | set the tooltip text to Body/M/regular |
+| Tooltip side (FB-U1; `Tooltip`) | the Usage text says below; the default variant is above | above by default in both modes, below when there is no room; a screen may pick another side | change the Usage text to "above, below when there is no room" |
+| Overflow icon (DD-U6; `Menu more`, every ⋯) | vertical ⋮ | horizontal ⋯ (`system-dots-horizont`) | swap ⋮ for ⋯ |
+| Avatar group (DD-U1 + DD-A2; `AvatarGroup`) | the Usage text describes a group; the drawing is one avatar | at most 4 overlapping avatars with a surface ring, then "+N" ("and N more") opening the rest in the compact popover | draw the group with "+N" |
+| Add node edge (AC-U5; `AddNodeButton`) | asks for 3:1 | the dashed edge at rest is `--color-border-input-strong` (3:1), hover `--color-border-input-strong-hover` | bind the dashed strokes to border/input-strong (and -hover) |
+
 ## Raw values in Figma (K-N2, decided Nov 30; rule 11.1)
 
 Where Figma has a raw, unbound number or colour and the kit uses the nearest token (these were `/* raw in Figma */` markers in the code until Nov 30). In the Figma pass, bind each to the kit's token, or leave it and keep the row.

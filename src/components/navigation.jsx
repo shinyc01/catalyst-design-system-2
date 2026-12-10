@@ -828,7 +828,7 @@ function ThinHeader({ title, id, onBack, backLabel = 'Back', onTitleMenu, status
 
 // EntityHeader variant="map" — Figma: explore-header (key ae9026ad…; Patterns copy 12:175111): the bar under the nav bar on the Explore map; its
 // height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
-// control height --size-control-s, "Search") + icon-button-filter (round, same height). End ("container-left"): collaborators button (Button
+// control height --size-control-s, "Search") + icon-button-filter (round, same height; beside the search, owner Dec 10, NV-19: 5-P1's in-field filter is IFS.Search only). End ("container-left"): collaborators button (Button
 // Tertiary S, users-group, "3/5") + icon-button-comment.
 // Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
 // default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).

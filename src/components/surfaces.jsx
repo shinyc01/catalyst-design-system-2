@@ -87,7 +87,8 @@ function useSurfaceId(p) { return React.useMemo(() => `${p}-${++surfUid}`, []); 
 // and no children: nothing is wrapped, and the bubble renders at the end of <body>, fixed to the anchor, so a scrolling or clipped parent
 // (a select list, the tags in a field) never cuts it. It listens to the anchor's own hover (the same 300 wait and 100 grace, and the bubble is
 // hoverable); `active` shows it at once while true (keyboard focus on a field, the keyboard-active option); `when(el)` is checked at show
-// time (IFS.isTruncated for a cut-off value). Default side: under the anchor (type "top", arrow at the start), above it when there is no room.
+// time (IFS.isTruncated for a cut-off value). Default side (owner Dec 10, FB-U1): above the anchor (type "bottom", arrow at the start), below
+// it when there is no room; pass type="top" for below (a screen picks another side when the bubble would cover what people need to read).
 // beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
 // side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
 // host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).
@@ -100,7 +101,7 @@ function Tooltip(props) {
 // Is the text in `el` cut off (ellipsis)? For anchored tooltips on truncated values (SC-1, SC-2, SC-13).
 function isTruncated(el) { return !!el && (el.scrollWidth > el.clientWidth + 1); }
 // listen={false}: only `active` shows it (a host that tracks hover itself); escape={false}: Esc is left to the host (a list that closes on Esc).
-function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'top', arrow = 'left', when, active, listen = true, escape = true, className, beside, onBubbleHover,
+function TooltipAt({ anchor, content, hotkey, color = 'black', type = 'bottom' /* owner Dec 10 (FB-U1): above by default, as TooltipWrap (was 'top', below) */, arrow = 'left', when, active, listen = true, escape = true, className, beside, onBubbleHover,
   describe = true, id: idIn, point, delay = IFS.motionMs('--motion-duration-300', 300) }) {
   const getEl = () => (typeof anchor === 'function' ? anchor() : anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor);
   const [hover, setHover] = React.useState(false);

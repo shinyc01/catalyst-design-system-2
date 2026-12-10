@@ -9,7 +9,7 @@ export default {
   component: IFS["Avatar"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** avatar-atom (260:17144), avatar-organism (260:19923)\n\n\nUse: The avatar face (initials colour, image, Cooper); building block.\n\n\nUse: A person or Cooper anywhere in the UI (header user menu, cards, comments)." } },
+    docs: { description: { component: "**Figma:** avatar-atom (260:17144), avatar-organism (260:19923)\n\n\nUse: The avatar face (initials colour, image, Cooper); building block.\n\n\nUse: A person or Cooper anywhere in the UI (header user menu, cards, comments).\n\n`AvatarGroup` (owner Dec 10, DD-U1 + DD-A2; part of Avatar, Figma's Usage text): several people in a fixed width. At most `max` avatars (default 4), overlapping slightly, each with a ring of the surface colour (`--avatar-group-ring`, default `--color-surface-primary`), then a \"+N\" chip the size of the avatars (Label medium, `--color-background-neutral-soft`) named \"and N more\". \"+N\" is a button that opens the compact `Popover` listing the hidden people (avatar + name). Props: `people` (Avatar props: `name`, `initials`, `type`, `src`), `size` (as Avatar), `max`, `onPersonClick(person, index)` (optional: the avatars and listed people become buttons), `label` (the group's name, default \"People\"; also the popover title). The group is `role=\"group\"`; each visible avatar keeps its name for screen readers." } },
     design: [{"name":"avatar-atom","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=260-17144"},{"name":"avatar-organism","type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=260-19923"}],
     
   },

@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { Badge, Avatar, Status, Indicator, StatCard, ContentCard, Table, NotificationCard, ProgressBar } = IFS;
+  const { Badge, Avatar, AvatarGroup, Status, Indicator, StatCard, ContentCard, Table, NotificationCard, ProgressBar } = IFS;
   const Row = ({ label, children, style }) => <div className="g-row" style={style}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
 
   IFS_GALLERY.push({ name: 'Badge', figma: 'badge-atom (83:52162)', render: () => <>
@@ -25,6 +25,7 @@ export default IFS_GALLERY;
   </> });
 
   const types = ['awaiting', 'black', 'red', 'dark-orange', 'orange', 'yellow', 'brown', 'dark-blue', 'blue', 'light-blue', 'green', 'lime', 'dark-purple', 'purple', 'light-purple', 'dark-pink', 'light-pink', 'cooper', 'inactive'];
+  const groupPeople = ['Ava Lindqvist', 'Ben Okafor', 'Chloe Martin', 'Dev Patel', 'Emma Rossi', 'Farid Haddad', 'Grace Kim'].map(name => ({ name, type: 'auto' }));
   IFS_GALLERY.push({ name: 'Avatar', figma: 'avatar-atom (260:17144), avatar-organism (260:19923)', render: () => <>
     {[undefined, 'hover', 'pressed', 'focus'].map(s => (
       <Row key={s || 'default'} label={s || 'default'} style={{ gap: 'var(--space-600)' }}>
@@ -34,6 +35,10 @@ export default IFS_GALLERY;
     <Row label="loading"><Avatar type="loading" /></Row>
     <Row label="sizes + status">{['xs', 's', 'm', 'l', 'xl'].map(z => <Avatar key={z} size={z} initials="UN" status="check" />)}</Row>
     <Row label="status types">{['check', 'online', 'offline', 'warning', 'error'].map(st => <Avatar key={st} size="l" type="auto" name={`Tom ${st}`} status={st} />)}</Row>
+    {/* AvatarGroup (owner Dec 10, DD-U1 + DD-A2): part of Avatar; at most 4, then "+N" ("and N more") opening the hidden people */}
+    <Row label="AvatarGroup (max 4, +N opens the rest)"><AvatarGroup label="Collaborators" people={groupPeople} /></Row>
+    <Row label="AvatarGroup sizes">{['xs', 's', 'm', 'l'].map(z => <AvatarGroup key={z} size={z} people={groupPeople.slice(0, 6)} />)}</Row>
+    <Row label="AvatarGroup clickable, 3 people"><AvatarGroup people={groupPeople.slice(0, 3)} onPersonClick={() => {}} /></Row>
   </> });
 
   IFS_GALLERY.push({ name: 'Status', figma: 'status-risk-molecule (69:1729), status-readiness-molecule (1440:5273), Patterns status (12:210060); was RiskStatus / ReadinessStatus / ApprovalStatus (G6-7, owner Dec 10)', render: () => <>

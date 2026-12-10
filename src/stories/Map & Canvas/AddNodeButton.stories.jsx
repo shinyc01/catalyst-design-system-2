@@ -9,7 +9,7 @@ export default {
   component: IFS["AddNodeButton"],
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "**Figma:** add-node-button (2879:7311)\n\n\nUse: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button (AC-17). `disabled` + `disabledReason`: focusable, the reason in a tooltip and as its description (AC-18, rule 9.10)." } },
+    docs: { description: { component: "**Figma:** add-node-button (2879:7311)\n\n\nUse: Creating a new (grey, provisional) subnode on the framework canvas; confirmed via its check icon. After confirm or cancel, focus goes back to the button (AC-17). `disabled` + `disabledReason`: focusable, the reason in a tooltip and as its description (AC-18, rule 9.10).\n\nEdge (owner Dec 10, AC-U5; WCAG 1.4.11): the dashed edge at rest is `--color-border-input-strong` (4.04 Dark, 3.54 Light on the page; was `--color-border`, 2.04 / 1.26); hover `--color-border-input-strong-hover`, at least as strong; disabled keeps `--color-border`." } },
     design: {"type":"figma","url":"https://www.figma.com/design/atgUmwcA1AE5sjFoWBT7ar/IFS-Design-System?node-id=2879-7311"},
     
   },

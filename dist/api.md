@@ -616,7 +616,8 @@ old group names → the same step-3 targets charts use (audit run 2 T2-14), so o
 **Tier:** Component
 **In handovers:** no handover screen uses it yet (may be newer than the handovers)
 Figma: timeline-chart-organism (3967:38286) — "use this". Gantt: phases on a time axis (e.g. investment phases
-across a 5-year plan); shows sequential vs parallel work.
+across a 5-year plan); shows sequential vs parallel work. In the DS (owner Dec 10, DV-A1: Catalyst needs a timeline / Gantt for
+investments; rule 14.16 no longer lists it). Editing in the chart (dragging or resizing bars) is not built: open, to design in group 9.
 Props: groups = [{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis), phases = TimelinePhase props[] (+ id),
 title ("Phase"), onAddPhase (shows the header + on hover, Figma State=Hover), slot positions are global indexes
 across all groups (Q1 2027 = 0, Q2 2027 = 1, … ).
@@ -1453,7 +1454,7 @@ user = { initials, name } or avatar (node), actions (node: replaces the default 
 **In handovers:** placed 1,023× (Build, Value, Plan, Command) · usual: status progress bar 67%
 EntityHeader variant="map" — Figma: explore-header (key ae9026ad…; Patterns copy 12:175111): the bar under the nav bar on the Explore map; its
 height follows the tallest part + 4 top and bottom, so 36 / 32 / 32. Start (Figma "Content right slot"): smart-search-organism (248 wide, small
-control height --size-control-s, "Search") + icon-button-filter (round, same height). End ("container-left"): collaborators button (Button
+control height --size-control-s, "Search") + icon-button-filter (round, same height; beside the search, owner Dec 10, NV-19: 5-P1's in-field filter is IFS.Search only). End ("container-left"): collaborators button (Button
 Tertiary S, users-group, "3/5") + icon-button-comment.
 Props: search = SmartSearch props (placeholder, onSubmit, suggestions…), onFilter, filtersApplied (filter dot), collaborators (label,
 default "3/5"; null hides), onCollaborators, onComments, hasNewComments, children (extra start content), actions (node: replaces the end side).
@@ -2392,6 +2393,7 @@ disabled, width (default 360, Figma; SR-6, Dec 9: 360 in a page or table toolbar
 The focus ring shows on any focus, a click included (SR-5, Dec 9, rule 7.3). The voice / keyboard button is the kit Tertiary S, round, 16 icon (SR-9).
 state hover|focus|pressed (gallery only), aria-label, keyshortcut (aria-keyshortcuts on the input; PageHeader and EntityHeader variant="map" pass "/", rule 9.18).
 The default search (AI search: keywords or natural language). IFS.Search (search-regular-organism) is the simple keyword search, when the use case needs no AI.
+No in-field filter (owner Dec 10, NV-19): the filter button sits beside SmartSearch (the pill holds voice and clear); 5-P1's in-field FilterButton is IFS.Search only.
 `function SmartSearch({ type, defaultType = 'text', onTypeChange, placeholder = 'Search', value, defaultValue = '', onChange, onSubmit, onClear, suggestions, suggestionsTitle = 'Suggested questions', listening, recording, disabled, width = 360, size = 'l', state, className, style, 'aria-label': ariaLabel, keyshortcut, ...rest })`
 
 ### SearchModal
@@ -2727,7 +2729,8 @@ trigger (element; gets aria-haspopup/aria-expanded and the pressed look) or anch
 or inline (just the list, in place: galleries and custom popovers),
 open / defaultOpen / onOpenChange, onSelect(item), align end|start, position down|up (flips when there is no room),
 size s (200, action menus) | l (320 = popover width, items with descriptions), label (accessible name).
-more (true or a label): the standard "more actions" trigger, a ghost S IconButton with ⋯ (system-dots-horizont).
+more (true or a label): the standard "more actions" trigger, a ghost S IconButton with ⋯ (system-dots-horizont; owner Dec 10, DD-U6: kept,
+Figma's ⋮ swaps in the Figma pass).
 Item extras: destructive (red, moved last after a divider), copy (a "Copy link" item: shows "Copied" ✓ for 2 s and stays open),
 submenu (same as items), href (4-A, Dec 9: the item is a link, for a menu of pages). width (px) only for a one-off fixed width; prefer size.
 The one menu of the kit (2.0.3: replaces ActionMenu, CommentMenu, CooperMenu and the comment/thread ⋯ menus).
@@ -3031,7 +3034,8 @@ Anchored mode (2.0.11, Figma spec check SC-1 / SC-2 / SC-7 / IF-4): pass `anchor
 and no children: nothing is wrapped, and the bubble renders at the end of <body>, fixed to the anchor, so a scrolling or clipped parent
 (a select list, the tags in a field) never cuts it. It listens to the anchor's own hover (the same 300 wait and 100 grace, and the bubble is
 hoverable); `active` shows it at once while true (keyboard focus on a field, the keyboard-active option); `when(el)` is checked at show
-time (IFS.isTruncated for a cut-off value). Default side: under the anchor (type "top", arrow at the start), above it when there is no room.
+time (IFS.isTruncated for a cut-off value). Default side (owner Dec 10, FB-U1): above the anchor (type "bottom", arrow at the start), below
+it when there is no room; pass type="top" for below (a screen picks another side when the bubble would cover what people need to read).
 beside (SC-2, owner Dec 8): an element (or a function that returns it), such as the select list: the bubble sits beside it on its end
 side, level with the anchor, so it covers no other rows; with no room there it falls back to below / above. onBubbleHover(bool) tells a
 host that tracks hover itself (listen={false}) when the pointer is on the bubble, so the bubble stays hoverable (WCAG 1.4.13).

@@ -38,9 +38,9 @@
 /* ---------- add-node-button (2879:7311) ---------- */
 .ifs-add-node{display:flex;align-items:center;justify-content:center;gap:var(--space-100);width:12.5rem;height:var(--size-40);box-sizing:border-box;margin:0;border:0;
   padding:var(--space-200);border-radius:var(--radius-control);cursor:pointer;color:var(--color-icon);
-  background:var(--color-background-neutral-soft-inverse);outline:var(--border-width-default) dashed var(--color-border);outline-offset:calc(-1 * var(--border-width-default));
+  background:var(--color-background-neutral-soft-inverse);outline:var(--border-width-default) dashed var(--color-border-input-strong) /* owner Dec 10 (AC-U5): the dashed edge at rest reaches 3:1 (WCAG 1.4.11; was --color-border, 2.04 Dark / 1.26 Light); hover --color-border-strong is as strong (Dark) or stronger (Light) */;outline-offset:calc(-1 * var(--border-width-default));
   backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
-.ifs-add-node:hover,.ifs-add-node[data-state=hover]{background:var(--color-state-hover) /* rule 7.1 */;outline-color:var(--color-border-strong);
+.ifs-add-node:hover,.ifs-add-node[data-state=hover]{background:var(--color-state-hover) /* rule 7.1 */;outline-color:var(--color-border-input-strong-hover) /* owner Dec 10 (AC-U5): hover stays at least as strong as the new rest edge (Dark: --color-border-strong equalled rest and read weaker on the lighter hover fill; Light: the same core 450 as before) */;
   backdrop-filter:blur(var(--blur-glass-soft))}
 .ifs-add-node:active{background:var(--color-state-pressed)}
 .ifs-add-node:is(:disabled,[aria-disabled=true]){cursor:not-allowed;color:var(--color-icon-disabled);background:var(--color-background-neutral-soft-inverse);outline-color:var(--color-border)}

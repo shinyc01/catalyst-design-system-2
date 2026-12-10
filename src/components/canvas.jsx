@@ -819,7 +819,8 @@ function TimelineBar({ className, left, width, name, range, shown, said }) {
 }
 
 // Figma: timeline-chart-organism (3967:38286) — "use this". Gantt: phases on a time axis (e.g. investment phases
-// across a 5-year plan); shows sequential vs parallel work.
+// across a 5-year plan); shows sequential vs parallel work. In the DS (owner Dec 10, DV-A1: Catalyst needs a timeline / Gantt for
+// investments; rule 14.16 no longer lists it). Editing in the chart (dragging or resizing bars) is not built: open, to design in group 9.
 // Props: groups = [{ label: '2027', slots: ['Q1','Q2','Q3','Q4'] }] (the axis), phases = TimelinePhase props[] (+ id),
 // title ("Phase"), onAddPhase (shows the header + on hover, Figma State=Hover), slot positions are global indexes
 // across all groups (Q1 2027 = 0, Q2 2027 = 1, … ).
