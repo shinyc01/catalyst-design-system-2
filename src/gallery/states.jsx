@@ -5,7 +5,7 @@ const IFS_GALLERY = [];
 export default IFS_GALLERY;
 
 {
-  const { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ContextBar, MapBar, Button, StatCard } = IFS;
+  const { RegionState, Spinner, InlineLoading, Skeleton, FtaButton, PromptButton, CooperChip, ContextBar, MapBar, Button, StatCard } = IFS;
   const states = [undefined, 'hover', 'pressed', 'focus'];
   const Row = ({ label, children }) => <div className="g-row"><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
   const Cell = ({ title, children, h }) => (
@@ -16,44 +16,49 @@ export default IFS_GALLERY;
   );
   const grid = { marginBottom: 'var(--space-600)' };
 
-  IFS_GALLERY.push({ name: 'EmptyState', figma: 'empty-state-organism (3782:18464)', render: () => <>
+  IFS_GALLERY.push({ name: 'RegionState', figma: 'empty-state-organism (3782:18464) + empty-state-spinner-molecule (3782:24081); was EmptyState (G6-4, owner Dec 10)', render: () => <>
     <IFS.Inline gap="600" wrap style={grid}>
-      <Cell title="cause=first-run" h={180}><EmptyState cause="first-run" heading="No value frameworks yet" body="Create your first framework to start planning." primaryAction={{ label: 'Create framework' }} /></Cell>
-      <Cell title="cause=empty-container" h={180}><EmptyState cause="empty-container" heading="No models in this framework" body="Add a model to start scoring investments." primaryAction={{ label: 'Add model' }} /></Cell>
-      <Cell title="cause=all-done" h={180}><EmptyState cause="all-done" heading="All caught up" body="No frameworks are pending approval right now." /></Cell>
-      <Cell title="cause=error" h={180}><EmptyState cause="error" heading="Couldn’t load frameworks" body="The server didn’t respond. Try again in a minute." primaryAction={{}} /></Cell>
-      <Cell title="cause=no-access" h={180}><EmptyState cause="no-access" heading="You don’t have access to this framework" body="Ask the framework owner to share it with you." primaryAction={{}} /></Cell>
-      <Cell title="cause=no-results-similar" h={180}><EmptyState cause="no-results-similar" heading="No results for “WDRM-2”" body="You might be looking for" suggestions={['WDRM-1', 'WDRM-5', 'WDRM-6']} /></Cell>
-      <Cell title="cause=no-results" h={180}><EmptyState cause="no-results" heading="No frameworks match your filters" body="Try a different term, or clear filters to see all frameworks." primaryAction={{}} /></Cell>
-      <Cell title="all parts (anatomy)" h={180}><EmptyState heading="Heading" body="One or two sentences: why it’s empty and what to do." suggestions={['{label}', '{label} ', '{label}  ']} secondaryAction={{ label: '{label}', icon: 'system-star-favourite' }} primaryAction={{ label: '{label}', icon: 'system-star-favourite' }} /></Cell>
+      <Cell title="cause=first-run" h={180}><RegionState cause="first-run" heading="No value frameworks yet" body="Create your first framework to start planning." primaryAction={{ label: 'Create framework' }} /></Cell>
+      <Cell title="cause=empty-container" h={180}><RegionState cause="empty-container" heading="No models in this framework" body="Add a model to start scoring investments." primaryAction={{ label: 'Add model' }} /></Cell>
+      <Cell title="cause=all-done" h={180}><RegionState cause="all-done" heading="All caught up" body="No frameworks are pending approval right now." /></Cell>
+      <Cell title="cause=error" h={180}><RegionState cause="error" heading="Couldn’t load frameworks" body="The server didn’t respond. Try again in a minute." primaryAction={{}} /></Cell>
+      <Cell title="cause=no-access" h={180}><RegionState cause="no-access" heading="You don’t have access to this framework" body="Ask the framework owner to share it with you." primaryAction={{}} /></Cell>
+      <Cell title="cause=no-results-similar" h={180}><RegionState cause="no-results-similar" heading="No results for “WDRM-2”" body="You might be looking for" suggestions={['WDRM-1', 'WDRM-5', 'WDRM-6']} /></Cell>
+      <Cell title="cause=no-results" h={180}><RegionState cause="no-results" heading="No frameworks match your filters" body="Try a different term, or clear filters to see all frameworks." primaryAction={{}} /></Cell>
+      <Cell title="cause=loading" h={180}><RegionState cause="loading" heading="Loading frameworks…" /></Cell>
+      <Cell title="all parts (anatomy)" h={180}><RegionState heading="Heading" body="One or two sentences: why it’s empty and what to do." suggestions={['{label}', '{label} ', '{label}  ']} secondaryAction={{ label: '{label}', icon: 'system-star-favourite' }} primaryAction={{ label: '{label}', icon: 'system-star-favourite' }} /></Cell>
     </IFS.Inline>
     <Row label="size=full">
       <div style={{ width: 640, height: 300, display: 'flex', background: 'var(--color-background-neutral-soft)', borderRadius: 'var(--radius-floating)' }}>
-        <EmptyState size="full" cause="empty-container" heading="No models in this framework" body="Add a model to start scoring investments." primaryAction={{ label: 'Add model' }} />
+        <RegionState size="full" cause="empty-container" heading="No models in this framework" body="Add a model to start scoring investments." primaryAction={{ label: 'Add model' }} />
       </div>
     </Row>
   </> });
 
-  IFS_GALLERY.push({ name: 'Spinner', figma: 'empty-state-spinner-molecule (3782:24081)', render: () => <>
-    <Row label="show-text"><Spinner /><Spinner showText={false} /></Row>
+  IFS_GALLERY.push({ name: 'Spinner', figma: 'the loader ring (system-loader); the stacked look is RegionState cause="loading" (G6-4)', render: () => <>
+    <Row label="ring (the building block)"><Spinner ring size={12} /><Spinner ring /><Spinner ring size={24} /></Row>
+    <Row label="no options (kept for old callers)"><Spinner /><Spinner showText={false} /></Row>
   </> });
 
-  IFS_GALLERY.push({ name: 'LoadingMore', figma: 'empty-state-loading-more-molecule (3782:24082)', render: () => <Row label="default"><LoadingMore /></Row> });
+  IFS_GALLERY.push({ name: 'InlineLoading', figma: 'empty-state-loading-more-molecule (3782:24082); was LoadingMore (G6-4, owner Dec 10)', render: () => <>
+    <Row label="end of a list"><InlineLoading>Loading more…</InlineLoading></Row>
+    <Row label="saving"><InlineLoading>Saving…</InlineLoading></Row>
+  </> });
 
 
-  IFS_GALLERY.push({ name: 'Skeleton', figma: 'Content States › Skeleton (4759:9600)', render: () => {
+  IFS_GALLERY.push({ name: 'Skeleton', figma: 'Content States › Skeleton (4759:9600); wraps content with loading (was LoadingRegion, G6-5)', render: () => {
     function Demo() {
       const [loading, setLoading] = React.useState(true);
       return <>
-        <Row label="LoadingRegion"><Button size="s" onClick={() => setLoading(l => !l)}>{loading ? 'Finish loading' : 'Reload'}</Button></Row>
-        <Row label="owning component">
-          <div style={{ width: 286 }}><LoadingRegion loading={loading} label="stat" skeleton={<StatCard size="s" loading />}><StatCard size="s" title="Total capex" value="$4.2M" trend="+4%" /></LoadingRegion></div>
-          <div style={{ width: 286 }}><LoadingRegion loading={loading} label="results" /></div>
+        <Row label="loading"><Button size="s" onClick={() => setLoading(l => !l)}>{loading ? 'Finish loading' : 'Reload'}</Button></Row>
+        <Row label="wrapped around content">
+          <div style={{ width: 286 }}><Skeleton loading={loading} label="stat" skeleton={<StatCard size="s" loading />}><StatCard size="s" title="Total capex" value="$4.2M" trend="+4%" /></Skeleton></div>
+          <div style={{ width: 286 }}><Skeleton loading={loading} label="results" /></div>
         </Row>
       </>;
     }
     return <>
-      <Row label="shapes"><Skeleton width={180} height={14} /><Skeleton shape="circle" width={32} height={32} /><Skeleton shape="block" width={180} height={56} /></Row>
+      <Row label="alone: shapes"><Skeleton width={180} height={14} /><Skeleton shape="circle" width={32} height={32} /><Skeleton shape="block" width={180} height={56} /></Row>
       <Demo />
     </>;
   } });

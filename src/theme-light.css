@@ -192,7 +192,7 @@
 --color-background-accent-grey-strong:var(--palette-grey-1000);
 --color-background-accent-dark-amber-strong:var(--palette-warning-700);
 --color-background-comment-pin:var(--palette-info-400); /* Figma Light: @system/info/400 (Dec 3 draft: info-600) */
---color-background-skeleton:var(--palette-white-alpha-10); /* Figma Light: @white/alpha-10 (Dec 3 draft: var(--color-background-neutral-soft) */
+--color-background-skeleton:var(--color-background-neutral-soft); /* G6-5 B (owner Dec 10): both themes read --color-background-neutral-soft (Figma Light @white/alpha-10 was invisible on a white card, 1.00:1); restated so it re-resolves inside a Light container */
 --color-background-sheen:var(--palette-white-alpha-40); /* avatar rim */
 --color-background-sheen-from:var(--palette-black-alpha-20);
 --color-background-sheen-to:var(--palette-core-400-alpha-20);

@@ -11,7 +11,7 @@ function useStatesControlled(value, defaultValue, onChange) {
   return [v, set];
 }
 
-// Media disc used by the empty state and the spinner (Figma layer "avatarBase", 40px).
+// Media disc used by the region state and the spinner (Figma layer "avatarBase", 40px).
 function StateMedia({ icon, tone = 'neutral', className }) {
   return (
     <span aria-hidden="true" className={IFS.cx('ifs-state-media', tone !== 'neutral' && `ifs-state-media--${tone}`, className)}>
@@ -20,15 +20,18 @@ function StateMedia({ icon, tone = 'neutral', className }) {
   );
 }
 
-// Figma: empty-state-organism (3782:18464)
+// Figma: empty-state-organism (3782:18464); renamed RegionState (G6-4, owner Dec 10: it covers every state a region can be in, not only
+// empty). IFS.EmptyState is a deprecated alias until 3.0. Classes keep ifs-empty until the class-prefix sweep.
 // Figma has no cause/size variants (one placeholder axis "Size=Frame 2147228119" + six booleans); the canvas notes define
 // the causes and two sizes, so they are props here. Each cause sets the defaults Figma draws for it; any part can be overridden.
-// Props: cause first-run|empty-container|all-done|error|no-access|no-results-similar|no-results (notes' "When" column),
+// Props: cause first-run|empty-container|all-done|error|no-access|no-results-similar|no-results|loading (notes' "When" column),
 // size section|full (Section = inside a card/panel, hugs; Full = page/main region, fills and centres),
-// heading (required), body, icon (media icon name; null hides media = show-media-icon), tone neutral|success|warning,
+// heading (required; with cause="loading" it is the loading text, default "Loading…"), body, icon (media icon name; null hides media = show-media-icon), tone neutral|success|warning,
 // suggestions (array of labels → chips = show-suggestion-chips), onSuggestion(label),
 // primaryAction / secondaryAction = { label, icon, onClick, type } (show-primary-button / show-tertiary-button; secondary is Tertiary).
-const EMPTY_CAUSES = {
+// cause="loading" (G6-4, Dec 10; was the stacked Spinner, empty-state-spinner-molecule 3782:24081): the disc with the loader ring and
+// the text below, no buttons, announced politely; announce={false} drops the live role inside a region that already announces (Skeleton loading).
+const REGION_CAUSES = {
   'first-run':          { icon: 'system-plus', tone: 'neutral', action: { icon: 'system-plus' } },
   'empty-container':    { icon: 'node', tone: 'neutral', action: { icon: 'system-pencil-plus' } },
   'all-done':           { icon: 'status-success-filled', tone: 'success' },
@@ -36,11 +39,19 @@ const EMPTY_CAUSES = {
   'no-access':          { icon: 'lock', tone: 'neutral', action: { label: 'Request access' } },
   'no-results-similar': { icon: null },
   'no-results':         { icon: null, action: { type: 'secondary', label: 'Clear filters' } },
+  'loading':            { icon: 'system-loader', tone: 'neutral' },
 };
 
-function EmptyState({ cause = 'first-run', size = 'section', heading, body, icon, tone, suggestions, onSuggestion,
-  primaryAction, secondaryAction, className, ...rest }) {
-  const preset = EMPTY_CAUSES[cause] || EMPTY_CAUSES['first-run'];
+function RegionState({ cause = 'first-run', size = 'section', heading, body, icon, tone, suggestions, onSuggestion,
+  primaryAction, secondaryAction, announce = true, className, ...rest }) {
+  if (cause === 'loading') return (
+    <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined}
+      className={IFS.cx('ifs-empty', `ifs-empty--${size}`, 'ifs-empty--loading', className)} {...rest}>
+      <StateMedia icon="system-loader" />
+      <span className="ifs-spinner__text">{heading != null ? heading : 'Loading…'}</span>
+    </div>
+  );
+  const preset = REGION_CAUSES[cause] || REGION_CAUSES['first-run'];
   const mediaIcon = icon !== undefined ? icon : preset.icon;
   const mediaTone = tone || preset.tone || 'neutral';
   const primary = primaryAction && { ...(preset.action || {}), ...primaryAction };
@@ -71,11 +82,21 @@ function EmptyState({ cause = 'first-run', size = 'section', heading, body, icon
   );
 }
 
-// Figma: empty-state-spinner-molecule (3782:24081)
-// Indeterminate or shapeless wait where no layout can be previewed. Props: text (Figma "Loading..."; the kit uses the
-// ellipsis character, guide/rules.md 8.23), showText (show-text).
-// announce=false: no live role of its own, for a Spinner inside a region that already announces (LoadingRegion; G5, rule 9.19).
-function Spinner({ text = 'Loading…', showText = true, announce = true, className, ...rest }) {
+let emptyStateWarned = false, loadingMoreWarned = false, loadingRegionWarned = false;
+// EmptyState: the old name of RegionState (owner Dec 10, G6-4), deprecated until 3.0 (warns once): use RegionState.
+function EmptyState(props) {
+  if (!emptyStateWarned && typeof console !== 'undefined') { emptyStateWarned = true; console.warn('[IFS] EmptyState is deprecated (2.0.12, until 3.0): it is renamed RegionState (every state a region can be in, loading included); use IFS.RegionState.'); }
+  return <RegionState {...props} />;
+}
+
+// The loader ring (system-loader): eight still lines, one at a time grows outward (rule 7.2). The building block of InlineLoading,
+// RegionState cause="loading" and Button loading.
+// Props: ring (G6-4, Dec 10: the bare ring only, aria-hidden; size 12 | 16 | 24, default 16).
+// Without ring, Spinner keeps its old output for the callers that use it (the 40 disc + ring + text below, polite): that stacked look is
+// RegionState cause="loading" now; use that in new screens. text (default "Loading…", the ellipsis character, rule 8.23), showText,
+// announce=false (no live role of its own inside a region that already announces; rule 9.9).
+function Spinner({ ring, size = 16, text = 'Loading…', showText = true, announce = true, className, ...rest }) {
+  if (ring) return <IFS.Icon name="system-loader" size={size} className={className} />;
   return (
     <div role={announce ? 'status' : undefined} aria-live={announce ? 'polite' : undefined} className={IFS.cx('ifs-spinner', className)} {...rest}>
       <StateMedia icon="system-loader" />
@@ -84,25 +105,41 @@ function Spinner({ text = 'Loading…', showText = true, announce = true, classN
   );
 }
 
-// Figma: empty-state-loading-more-molecule (3782:24082) — appending items to a list that is already visible.
-function LoadingMore({ children = 'Loading more…', className, ...rest }) {
+// Figma: empty-state-loading-more-molecule (3782:24082); renamed InlineLoading (G6-4, owner Dec 10). A small loader and text in a line:
+// the end of a list that is appending items ("Loading more…"), a panel row, saving ("Saving…"). Polite.
+// Props: children = the text (default "Loading…"). IFS.LoadingMore is a deprecated alias until 3.0 (its default text stays "Loading more…").
+function InlineLoading({ children = 'Loading…', className, ...rest }) {
   return (
     <div role="status" aria-live="polite" className={IFS.cx('ifs-loading-more', className)} {...rest}>
-      <IFS.Icon name="system-loader" size={16} />
+      <Spinner ring size={16} />
       <span>{children}</span>
     </div>
   );
 }
+// LoadingMore: the old name of InlineLoading (owner Dec 10, G6-4), deprecated until 3.0 (warns once): use InlineLoading.
+function LoadingMore({ children = 'Loading more…', ...props }) {
+  if (!loadingMoreWarned && typeof console !== 'undefined') { loadingMoreWarned = true; console.warn('[IFS] LoadingMore is deprecated (2.0.12, until 3.0): it is renamed InlineLoading; use <IFS.InlineLoading>Loading more…</IFS.InlineLoading>.'); }
+  return <InlineLoading {...props}>{children}</InlineLoading>;
+}
 
-
-// Skeleton block — not a Figma component. Content States › Skeleton defines skeletons as blank shapes built inside the
-// component that owns the async data (stat card, content card, table cells already have Figma Loading variants: use those).
-// Use this only to compose a skeleton for an owning component that has no Loading variant.
-// One skeleton look (L1, Nov 24): static shapes on the skeleton fill with a slow pulse (.ifs-sk); every Loading variant uses the same.
-// Props: width, height, shape bar|circle|block|field. Always aria-hidden, never focusable, never contains text.
+// Skeleton (G6-5, owner Dec 10: one component; LoadingRegion folded in). Not a Figma component. Content States › Skeleton defines
+// skeletons as blank shapes built inside the component that owns the async data (stat card, content card, table cells already have
+// Figma Loading variants: use those).
+// One skeleton look (L1, Nov 24): static shapes on the skeleton fill (--color-background-skeleton, which reads --color-background-neutral-soft
+// in both themes, G6-5) with a slow pulse (.ifs-sk); every Loading variant uses the same.
+// Alone: a shape. Props: width, height, shape bar|circle|block|field. Always aria-hidden, never focusable, never contains text.
 // shape="field" (2.0.11, IF-19; Figma Form card "loading shows skeletons in place of the fields"): a label bar over a box at the field
 // height; size l (default) | m picks the box height (--size-control-l / -m); width = the field width.
-function Skeleton({ width = '100%', height = 16, shape = 'bar', size = 'l', className, style }) {
+// Wrapped around content (rule 7.2: skeletons only in the component that owns the data; rule 8.23): pass `loading` and the loaded content
+// as children. Props: loading, skeleton (node shown while loading — a Loading variant or Skeleton shapes; omit for an unknown shape →
+// RegionState cause="loading"), delay (ms before the skeleton shows; fast loads never flash, default 300), minDuration (ms it stays once
+// shown, default 300), label (announced "Loading <label>" / "Loaded"), children = loaded content (or the region state — decided by the
+// caller after loading).
+// Which indicator, when (L2, rule 8.23): under 300 ms nothing · 300 ms–10 s with a known layout → skeleton, kept at least 300 ms ·
+// unknown shape → RegionState cause="loading" (an action → Button loading) · over 10 s → determinate progress saying what and how far,
+// Cancel where possible, the page stays usable · appending to a list → InlineLoading.
+function Skeleton({ loading, children, width = '100%', height = 16, shape = 'bar', size = 'l', className, style, ...rest }) {
+  if (loading !== undefined || children !== undefined) return <SkeletonRegion loading={!!loading} className={className} style={style} {...rest}>{children}</SkeletonRegion>;
   if (shape === 'field') return (
     <span aria-hidden="true" className={IFS.cx('ifs-sk-field', `ifs-sk-field--${size === 'm' ? 'm' : 'l'}`, className)} style={{ width, ...style }}>
       <span className="ifs-sk ifs-sk--bar ifs-sk-field__label" />
@@ -111,14 +148,8 @@ function Skeleton({ width = '100%', height = 16, shape = 'bar', size = 'l', clas
   return <span aria-hidden="true" className={IFS.cx('ifs-sk', `ifs-sk--${shape}`, className)} style={{ width, height, ...style }} />;
 }
 
-// Loading wrapper for the component that owns async data (rule 7.2: skeletons only in the component that owns the data; rule 8.23).
-// Props: loading, skeleton (node shown while loading — a Loading variant or Skeleton blocks; omit for an unknown shape → Spinner),
-// delay (ms before the skeleton shows; fast loads never flash, default 300), minDuration (ms it stays once shown, default 300),
-// label (announced "Loading <label>" / "Loaded"), children = loaded content (or the empty state — decided by the caller after loading).
-// Which indicator, when (L2, rule 8.23): under 300 ms nothing · 300 ms–10 s with a known layout → skeleton, kept at least 300 ms ·
-// unknown shape → Spinner (an action → Button loading) · over 10 s → determinate progress saying what and how far, Cancel where possible,
-// the page stays usable · appending to a list → LoadingMore.
-function LoadingRegion({ loading, skeleton, delay = 300, minDuration = 300, label = '', children, className, ...rest }) {
+// The wrapping half of Skeleton: wait, show the skeleton, keep it the minimum, announce, then swap in the content.
+function SkeletonRegion({ loading, skeleton, delay = 300, minDuration = 300, label = '', children, className, ...rest }) {
   const [visible, setVisible] = useState(false);
   const [announce, setAnnounce] = useState('');
   const shownAt = useRef(0), was = useRef(false);
@@ -136,9 +167,16 @@ function LoadingRegion({ loading, skeleton, delay = 300, minDuration = 300, labe
   return (
     <div aria-busy={busy || undefined} className={IFS.cx('ifs-loading-region', className)} {...rest}>
       <span className="ifs-sr-only" aria-live="polite">{announce}</span>
-      {visible ? (skeleton || <Spinner announce={false} />) : (busy ? null : children)}
+      {visible ? (skeleton || <RegionState cause="loading" announce={false} />) : (busy ? null : children)}
     </div>
   );
+}
+
+// LoadingRegion: the old name of Skeleton wrapped around content (owner Dec 10, G6-5), deprecated until 3.0 (warns once): use
+// <Skeleton loading={…} skeleton={…}>content</Skeleton>.
+function LoadingRegion({ loading, ...props }) {
+  if (!loadingRegionWarned && typeof console !== 'undefined') { loadingRegionWarned = true; console.warn('[IFS] LoadingRegion is deprecated (2.0.12, until 3.0): Skeleton wraps content now; use <IFS.Skeleton loading={…} skeleton={…}>content</IFS.Skeleton>.'); }
+  return <SkeletonRegion loading={!!loading} {...props} />;
 }
 
 // Figma: FTA button (67:4758) — the Cooper FAB.
@@ -155,7 +193,7 @@ function FtaButton({ stroke = true, indicator = true, label = 'Cooper', hotkey =
       <span className="ifs-fta__orb">
         <IFS.Icon name="cooper-visual-icon" variant="sphere" size={32} className="ifs-fta__sphere" />
         <IFS.Icon name="cooper-system-icon" variant="Default" size={16} className="ifs-fta__mark" />
-        {indicator && <IFS.StatusIndicator state="cooper" stroke className="ifs-fta__dot" />}
+        {indicator && <IFS.Indicator type="cooper" stroke aria-hidden className="ifs-fta__dot" />}
       </span>
     </button>
   );
@@ -335,5 +373,5 @@ function CooperFloat({ prompts = [], onPrompt, showPrompts = true, onCooper, coo
   );
 }
 
-Object.assign(IFS, { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ZoomSlider, ContextBar, MapBar, BottomSheet, CooperFloat });
-export { EmptyState, Spinner, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ZoomSlider, ContextBar, MapBar, BottomSheet, CooperFloat };
+Object.assign(IFS, { RegionState, EmptyState, Spinner, InlineLoading, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ZoomSlider, ContextBar, MapBar, BottomSheet, CooperFloat });
+export { RegionState, EmptyState, Spinner, InlineLoading, LoadingMore, Skeleton, LoadingRegion, FtaButton, PromptButton, CooperChip, ZoomSlider, ContextBar, MapBar, BottomSheet, CooperFloat };
