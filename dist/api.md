@@ -1612,9 +1612,10 @@ default 800, where logo + six tabs + actions stop fitting) the stage tabs become
 opens a Menu of the stages with a check on the current one. The stage value is the same in both looks.
 Props: stages [{ value, label, disabled, href }] (href: the stage tab is a link, 4-A), value / defaultValue / onChange, collapsed (force true/false; omit = by width),
 collapseBelow, menuOpen / defaultMenuOpen / onMenuOpenChange (the collapsed list), menuLabel (default "Stages"),
-logo (node; defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications,
+logo (node; defaults to IFS.Logo), onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen (the tray is open: the bell
+takes the open look, --color-state-control-open, with aria-haspopup=dialog + aria-expanded; owner Dec 10),
 user = { initials, name } or avatar (node), actions (node: replaces the default search/settings/bell buttons).
-`function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, onSearch, onSettings, onNotifications, hasNotifications, user, avatar, actions, className, ...rest })`
+`function NavBar({ stages = DEFAULT_STAGES, value, defaultValue, onChange, collapsed, collapseBelow = 800, menuOpen, defaultMenuOpen = false, onMenuOpenChange, menuLabel = 'Stages', logo, onSearch, onSettings, onNotifications, hasNotifications, notificationsOpen, user, avatar, actions, className, ...rest })`
 
 ### EntityHeader
 **Tier:** Component

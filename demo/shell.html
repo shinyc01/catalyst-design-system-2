@@ -62,6 +62,7 @@ function initialTheme() { const q = (location.search + location.hash).match(/[?&
 function applyTheme(t) { IFS.setTheme(t); try { localStorage.setItem('catalyst-demo-theme', t); } catch (e) {} }
 IFS.setTheme(initialTheme());
 const currentTheme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+function notificationsOpen() { return !!window.__notifsOpen; }
 function openNotifications(e) { window.__openNotifications && window.__openNotifications(e); }
 // The bell opens the notification tray (owner Dec 10): one tray on every screen, under the nav bar. Plain stack + Cooper summary groups.
 const NOTIF_TABS = ['All', 'My work', 'Mentions', 'Collaboration', 'Follows'].map(l => ({ value: l, label: l }));
@@ -143,6 +144,7 @@ function App() {
   window.__openSettings = () => setSettings(true);
   const [notifs, setNotifs] = React.useState(() => /~notifications/.test(location.hash));
   const [bell, setBell] = React.useState(null);
+  window.__notifsOpen = notifs;
   window.__openNotifications = e => { setBell(e && e.currentTarget ? e.currentTarget : document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); setNotifs(o => !o); };
   React.useEffect(() => { if (notifs && !bell) setBell(document.querySelector('.ifs-navbar [aria-label^="Notifications"]')); }, [notifs, id]);
   React.useEffect(() => { const on = () => { setVw(window.innerWidth); setVh(window.innerHeight); }; window.addEventListener('resize', on);
