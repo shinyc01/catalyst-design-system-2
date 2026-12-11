@@ -44,7 +44,7 @@
   }
   if (getTheme() === 'light') document.documentElement.setAttribute('data-theme', 'light');
 
-  /* ---------- Density (Dec 7): the site reads at Spacious, live examples at the product's Comfortable ----------
+  /* ---------- Density (Dec 7; owner Dec 11: the site opens at Comfortable, was Spacious) ----------
      The kit scopes density by the data-density attribute on any element (IFS.setDensity sets it on <html>). <html> stays
      Comfortable, so anything the kit opens at the end of <body> (menus, tooltips from an example) keeps product size; the top
      bar, side nav and main column are Spacious; every live example container is set back to Comfortable here, also when it
@@ -52,7 +52,7 @@
   // Site density switch (owner Dec 7): one pick sets the whole site, reading text and every live example alike; remembered.
   const DENSITY_KEY = 'catalyst-docs-density';
   const DENSITIES = ['compact', 'comfortable', 'spacious'];
-  function getDensity() { try { const v = localStorage.getItem(DENSITY_KEY); return DENSITIES.includes(v) ? v : 'spacious'; } catch (e) { return 'spacious'; } }
+  function getDensity() { try { const v = localStorage.getItem(DENSITY_KEY); return DENSITIES.includes(v) ? v : 'comfortable'; } catch (e) { return 'comfortable'; } }
   let siteDensity = getDensity();
   const EXAMPLES = '.d-stage, .d-dd__stage, .d-hero__stage, .d-showcase__stage, [data-sample], .d-level__stage, .d-levels, .d-comp__thumb, [data-chart], [data-t], .d-ic-stage, .d-mo-stage, .d-mo-box__stage, .d-mo-dist, .d-mo-arrive, .d-mo-skel, .d-ct-stage, .d-ct-col, .d-ct-cooper, .d-ct-limits, .d-ix-stage, .d-ix-ladder';
   // (the foundation pages' own example hosts: charts, target sizes, icon, motion, content and interaction stages)
