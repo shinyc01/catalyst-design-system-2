@@ -155,7 +155,7 @@ The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec
 | Modal footer (5-A and SF-9, owner Dec 9; `Modal`) | the drawing stretches two 194 buttons across the footer (4169:208948); its Usage text says end-aligned | Secondary + Primary L, end-aligned, hugging their labels, as the Usage text | redraw the footer hugging at the end |
 | Notification card Read / Unread (CD-U2; `NotificationCard`) | the Usage line says unread has "higher contrast"; the variants draw the same text colours | the same text colours in both; the unread dot and a hidden "Unread" carry the difference (not colour alone, WCAG 1.4.1) | reword the Usage line: the dot marks unread |
 
-## Group 6 decisions built in 2.0.12 (owner Dec 10)
+## Group 6 decisions built in 2.0.13 (owner Dec 10)
 
 | Where | Figma | Kit | Figma pass |
 |---|---|---|---|
@@ -166,7 +166,7 @@ The Dec 9 Figma refresh (reports in `prototypes/phase1-prep/figma-spec-check-dec
 | Approval timeline rejected (G6-7; `ApprovalChain` marker) | `status-close-filled` (the old "Frame" icon) | `status-error-filled`, as the approval mark and rule 1.1 (failed, blocked, rejected) | swap the icon in the rejected marker |
 | Readiness loading (G6-7; `Status kind="readiness" type="loading"`) | the dashed ring beside the skeleton label | a skeleton circle | draw the loading icon as a skeleton circle |
 
-## Figma flags answered Dec 10 (owner, built in 2.0.12)
+## Figma flags answered Dec 10 (owner, built in 2.0.13)
 
 Flags from `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
 
@@ -194,7 +194,7 @@ The "Others" flags in `prototypes/phase1-prep/figma-spec-check-dec9/FLAGS.md`.
 | Donut layout (DV-U4; `DonutChart`) | labels on the ring for 2–3 slices | one layout for every donut: the list beside it (rule 10.5) | drop the ring-label layout |
 | Donut hover (DV-U5; `DonutChart`) | the hovered slice pops out (hidden ring) | the others dim, the slice stays in place (rule 10.6) | drop the pop-out ring |
 | Progress values (DV-U7; `ProgressBar`) | fixed steps 0 / 10 / 20 / 40 / 50 / 60 / 80 / 100 | any real value 0–100 | keep the steps as examples only; note that any value works |
-| Dark lines (DD-U3, option C; `--color-border-soft`, `--color-border`, `--color-border-floating`) | soft `core/200`, base `core/300`, floating edge `core/200` | one step lighter: soft and floating `core/300`, base `core/400`, soft hover `core/400` (Light got the same move the same day) | point the Dark border variables at the new steps |
+| Dark lines (DD-U3, option C; `--color-border-soft`, `--color-border`, `--color-border-floating`) | soft `core/200`, base `core/300`, floating edge `core/200` | one step lighter: floating `core/300`, base `core/400`, soft hover `core/400` (Light got the same move the same day); soft stays `core/200` (it went to `core/300` and back the same evening, 2.0.15) | point the Dark border variables at the new steps |
 | Neutral badge (Badge-2; `Badge`) | White and Black variants; Black with a hidden stroke | one neutral badge, the white look with no edge; Dark fill `--color-background-neutral` (white 15), Light unchanged; `color="black"` is an alias of white until 3.0 | drop the Black variant; set the Dark White fill to background/neutral |
 | Cooper entry label (W-1; `FtaButton`) | tooltip "{label}" = "Cooper" | "Ask Cooper" with the shortcut (Ctrl+. / ⌘.); the assistant itself stays "Cooper" | rename the button label and tooltip |
 | Pie and donut legend (DV-U4b; `PieChart`, `DonutChart`) | the list beside the chart with each slice's value | names only (the % sits on the slice); a slice too small for its label shows its % in its row; an amount (not a share) shows in every row | drop the values from the legend rows of share donuts |

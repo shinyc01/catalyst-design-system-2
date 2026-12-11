@@ -662,11 +662,10 @@ So a 4-letter button ("Save") can need 3 times the room; check short labels, tab
 - Status sizes XS and S share a text style: merge into one size.
 - Truncation: the kit has about 47 hand-written truncation rules; move them onto `.t-truncate` + tooltip and check none truncates a number, status or error.
 - H1 / H2 still used inside panels (Cooper recommendation detail, widget-builder section, the Cooper voice transcript H1, some prototype titles): pick per case.
-- Status dots: size 8 / 6 / 4 (Badge's `indicator` dot: retired, owner Dec 10, 6-H: an `Indicator` next to the badge; the prop is deprecated until 3.0). Look-alike status components: review.
+- Status dots: size 8 / 6 / 4 (Badge's `indicator` dot: retired, owner Dec 10, 6-H: an `Indicator` next to the badge; the prop is deprecated until 3.0).
 - Catalyst voice-check glossary: brought in as the word list (rule 8.43, words.md); what's left is a product-owner pass on the 30 definitions marked `confirmed: false`.
 - Map: details panel in two columns or stacked; Build → map preview entry; the folded Study rail looks poor.
 - Sizes not yet on tokens: table filter popover (240), risk pill heights, ApprovalChainPanel collapsed rail (84 vs 48), fixed heights (Cooper compact chat 360, history 400).
-- `Counter` height: decided (owner Dec 10, 6-E): it hugs its text, the line height of Label/S or Label/M.
 - Links that render as buttons (rule 14.1): table rows and cards: component review. (`NavItem`, the tree rows, `NavBarItem` and `Crumb` render `<a href>` when given `href` since 2.0.12, 4-A.)
 - Auto-reminder interval "N days" (Collaboration rule 8, Approval chain rule 8): a Figma placeholder; per tenant, not decided.
 - Data viz: Light chart colours (light-mode D5 / 8-C1, open). The legend control in the widget builder's chart editor is phase 2. Component review: in a narrow chart card (about 240) the title truncates beside the Chart / Table switch (DV-N2, Nov 30).
