@@ -94,11 +94,11 @@
 --color-icon-warning:var(--palette-warning-500);
 --color-icon-completed:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed StageProgress check: one step back from the current step (its bar is --color-border-completed) */
 /* Borders (softer · soft · base · strong; control, selected, input) */
---color-border-soft:var(--palette-core-200); /* owner Dec 10, evening: back to core 200 (core 300 from DD-U3 read too bright on cards; Dec 3: solid, the old white 10 look on a card) */
---color-border:var(--palette-core-400); /* owner Dec 10 (DD-U3, option C): Dark lines one step lighter (was core-300; Dec 3: solid, the old white 20 look on a card) */
+--color-border-soft:var(--palette-core-200); /* Dec 3 (owner, rule 1.4): solid, the old white 10 look on a card. Owner Dec 11: Dark lines back to their Dec 3 steps (DD-U3, Dec 10, taken back); no line at rest below core 200 */
+--color-border:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, the old white 20 look on a card. Owner Dec 11: back to core 300 (core 400 from DD-U3, Dec 10, taken back) */
 --color-border-strong:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look on the page; 3.19+ on every surface (was white 40) */
 --color-scroll-thumb:var(--palette-core-450); /* DD-U2 (owner Dec 9): the scrollbar thumb (ScrollArea and the kit scrollbar .ifs-scroll); 4.04 page, 3.63 raised, 3.18 raised in raised, 4.38 drawer / popover glass (WCAG 1.4.11; was --color-background-neutral, 1.26–1.62) */
---color-border-floating:var(--palette-core-300); /* Q2 (owner, Dec 1): the solid 1 px edge of the level 2 glass surfaces (menus, popovers, select lists, date picker, toast notification, floating drawer and bar, compare list, search modal). Solid, so it looks the same over light content, where a see-through edge would vanish (rule 4.2). owner Dec 10 (DD-U3, option C): one step lighter with the other Dark lines (was core-200) */
+--color-border-floating:var(--palette-core-200); /* Q2 (owner, Dec 1): the solid 1 px edge of the level 2 glass surfaces (menus, popovers, select lists, date picker, toast notification, floating drawer and bar, compare list, search modal). Solid, so it looks the same over light content, where a see-through edge would vanish (rule 4.2). Owner Dec 11: back to core 200 (core 300 from DD-U3, Dec 10, taken back) */
 --color-border-soft-inverse:var(--palette-black-alpha-10); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-inverse:var(--palette-black-alpha-20); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
 --color-border-strong-inverse:var(--palette-black-alpha-40); /* reserved (Figma role): not read by the kit yet (final check TK-27) */
@@ -117,12 +117,12 @@
 --color-border-accent-blue:var(--palette-info-500); /* reserved (Figma role): not read by the kit yet (final check TK-27); Nov 30: was the held --border-blue */
 --color-border-selected:var(--palette-core-1000);
 --color-border-transparent:var(--palette-white-alpha-0);
---color-border-softer:var(--palette-core-200); /* owner Dec 4: core 150 was too faint to see (was core 150). Disabled edges (exempt). owner Dec 10 (DD-U3): stays put; the same step as --color-border-soft again since the soft line went back to core 200 (Dec 10, evening; softer ≤ soft) */
+--color-border-softer:var(--palette-core-200); /* owner Dec 4: core 150 was too faint to see (was core 150). Disabled edges (exempt). the same step as --color-border-soft (softer ≤ soft) */
 --color-border-button:var(--palette-core-600); /* the Secondary button edge at rest: 1-B5 F toned down by 1-B7 I (owner Dec 7), core 600 (was the base edge, core 300); the Tertiary has its own edge roles since 1-B1 */
 --color-border-button-hover:var(--palette-core-750); /* the Secondary button edge on hover: 1-B7 I (owner Dec 7), core 750 (was the strong edge) */
---color-border-button-tertiary:var(--color-border); /* 1-B1 B3 (owner Dec 7): the Tertiary edge at rest, its own role (no longer shared with the Secondary); follows --color-border (one step lighter, owner Dec 10 (DD-U3)) */
+--color-border-button-tertiary:var(--color-border); /* 1-B1 B3 (owner Dec 7): the Tertiary edge at rest, its own role (no longer shared with the Secondary); follows --color-border */
 --color-border-button-tertiary-hover:var(--color-border-strong); /* 1-B1 B3: the Tertiary edge on hover; Dark unchanged */
---color-border-button-tertiary-pressed:var(--color-border-soft); /* 1-B1 B3: the Tertiary edge while pressed; follows --color-border-soft (owner Dec 10 (DD-U3)) */
+--color-border-button-tertiary-pressed:var(--color-border-soft); /* 1-B1 B3: the Tertiary edge while pressed; follows --color-border-soft */
 --color-border-input:var(--palette-core-300); /* Dec 3 (owner, rule 1.4): solid, the base edge step #4d4d4d (was white 10): the edge sits on the field's own fill, so the soft step vanished on a card (1.02); base gives 1.30 to 1.77 against the fill */
 --color-border-input-hover:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look; 3.19+ (was white 40) */ /* Nov 30: 20 → 40, so hover reads apart from the rest border. The field families draw only the bottom line (strong-hover), so this shows on popover search, RoleSelect and select-list rows */
 --color-border-input-focus:var(--palette-core-600); /* Dec 3 (owner, rule 1.4): solid, the active line and the TextArea typing edge (was white 55); 5.31:1 or more on every surface */
@@ -335,8 +335,8 @@
 --color-background-accent-purple-glow:var(--palette-indigo-400-alpha-25); /* file preview tile art */
 --color-icon-handle:var(--color-icon-soft); /* drag handle on chart cards: the soft icon grey, like every other drag handle (owner Dec 4; was lavender 350) */
 --color-border-chart-gap:var(--palette-core-60); /* the gap stroke between pie and donut slices */
---color-border-on-overlay:var(--palette-core-300); /* field edge on an overlay surface (compare dropdown). Owner Dec 10: core 300 so the edge shows at rest (was core 120; rule 1.4: no Dark line below core 300 at rest) */
---color-border-soft-hover:var(--palette-core-400); /* owner Dec 10 (DD-U3, option C): one step above the soft line at rest, = --color-border, as in Light (was core-200, which would now sit below its rest) */
+--color-border-on-overlay:var(--palette-core-200); /* field edge on an overlay surface (compare dropdown). Owner Dec 11: core 200, the soft line's step (rule 1.4: no line at rest below core 200; was core 120, then core 300 on Dec 10) */
+--color-border-soft-hover:var(--palette-core-400); /* owner Dec 10 (F3): two steps above the soft line at rest, so a hover edge shows (was core-200, the same as rest). Kept on Dec 11 when the other Dark lines went back; owner to confirm */
 --color-border-pin-label:var(--palette-slate-700);--color-shadow-label:var(--palette-black-alpha-70); /* text outline and glow on map pin labels */
 --color-text-on-solid-softer:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* tertiary text on a solid fill */
 --color-shadow-soft:var(--palette-black-alpha-15);--color-shadow-softer:var(--palette-black-alpha-4);--color-shadow-cursor:var(--palette-black-alpha-16);
