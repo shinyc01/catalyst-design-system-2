@@ -22,7 +22,7 @@ Kit 2.0.17, synced into this site 2026-12-11. Links are relative to this file.
 - [Make a prototype](start/prototype.html): the alloy-prototype skill for any product: what it does, setup in Claude or another AI, prompts
 - [Foundations](foundations/index.html): the 11 foundations: colour, type, space, shape, motion, icons, states, content, accessibility, charts, tokens
 - [Token explorer](tokens.html): every token with its value per density, and deprecated names with their replacement
-- [Components](components/index.html): 216 pages at components/<kebab-name>.html (Button → components/button.html), each with Usage, Code (#code: example code, props, tokens) and Accessibility tabs
+- [Components](components/index.html): one page per component (and some of its parts) at components/<kebab-name>.html (Button → components/button.html), each with Usage, Code (#code: example code, props, tokens) and Accessibility tabs
 - [Patterns](patterns/index.html): how components work together: Explore, Cooper, page headers, tables
 - [What’s new](resources/whats-new.html): release notes, newest first
 
