@@ -7,14 +7,14 @@
 <title>Status – Components – Catalyst Design System</title>
 <meta name="description" content="Status: Labelled readiness row (label + readiness icon/text).">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612111738">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612111738">
+<link rel="stylesheet" href="../assets/light.css?v=202612112135">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112135">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612111738">
-<link rel="stylesheet" href="../assets/components.css?v=202612111738">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612111738">
+<link rel="stylesheet" href="../assets/site.css?v=202612112135">
+<link rel="stylesheet" href="../assets/components.css?v=202612112135">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612112135">
 </head>
 <body data-root="../" data-page="status" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Status</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.0.16)</span><span><code>IFS.Status</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.Status</code></span></div>
     <p class="d-lead">Labelled readiness row (label + readiness icon/text).</p>
     <div id="review-slot" data-component="Status"></div>
   </header>
@@ -44,7 +44,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Status that matters (risk, health); not Indicator with no text (dot only).</li><li>Readiness / completion gate; not Status kind=&quot;risk&quot;.</li><li>Labelled readiness row (label + readiness icon/text).</li><li>Interactive risk status chip on cards, rows, assets.</li><li>The 32 state mark in the approval chain's first column: approved, needs revision (rejected), awaiting (time to notify), not acted yet (empty).</li><li>Icon + colour status for risk, health or process state; the default for meaningful status.</li><li>Readiness/completion gates: ready, passed, waiting, not begun (StageProgress stages, checklists, approval gates).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>the text at the row's end is <code>end</code> (<code>right</code> still works, deprecated until 3.0, <a href="../kit/guide/rules.html#r-11-4">rule 11.4</a>); or <code>indicators</code> for XS status indicators.</li><li>One <a href="status.html">Status</a> for all three (G6-7): <code>kind</code> risk | readiness | approval sets the words and marks, <code>layout</code> chip | row | mark where it sits (default per kind: chip, row, mark). <a href="risk-status.html">RiskStatus</a>, <a href="readiness-status.html">ReadinessStatus</a> and <a href="approval-status.html">ApprovalStatus</a> are aliases until 3.0. One icon table, each mark one meaning (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>): <code>status-success-filled</code> done / approved · <code>status-warning-triangle-filled</code> at risk · <code>status-error-filled</code> failed / blocked / rejected · <code>clock-filled</code> waiting on a person · dashed ring in progress · dotted ring + dot the current step · <code>status-neutral-filled</code> no state yet (not acted, not begun) · a skeleton circle while loading. The approval timeline marker (<a href="approval-chain.html">ApprovalChain</a>) reads the same table.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Status that matters (risk, health); not Indicator with no text (dot only).</li><li>Readiness / completion gate; not Status kind=&quot;risk&quot;.</li><li>Labelled readiness row (label + readiness icon/text).</li><li>Interactive risk status chip on cards, rows, assets.</li><li>The 32 state mark in the approval chain's first column: approved, needs revision (rejected), awaiting (time to notify), not acted yet (empty).</li><li>Icon + colour status for risk, health or process state; the default for meaningful status.</li><li>Readiness/completion gates: ready, passed, waiting, not begun (StageProgress stages, checklists, approval gates).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>the text at the row's end is <code>end</code> (<code>right</code> still works, deprecated until 3.0, <a href="../kit/guide/rules.html#r-11-4">rule 11.4</a>); or <code>indicators</code> for XS status indicators.</li><li>One <a href="status.html">Status</a> for all three (G6-7): <code>kind</code> risk | readiness | approval sets the words and marks, <code>layout</code> chip | row | mark where it sits (default per kind: chip, row, mark). <a href="status.html">RiskStatus</a>, <a href="status.html">ReadinessStatus</a> and <a href="status.html">ApprovalStatus</a> are aliases until 3.0. One icon table, each mark one meaning (<a href="../kit/guide/rules.html#r-1-1">rule 1.1</a>): <code>status-success-filled</code> done / approved · <code>status-warning-triangle-filled</code> at risk · <code>status-error-filled</code> failed / blocked / rejected · <code>clock-filled</code> waiting on a person · dashed ring in progress · dotted ring + dot the current step · <code>status-neutral-filled</code> no state yet (not acted, not begun) · a skeleton circle while loading. The approval timeline marker (<a href="approval-chain.html">ApprovalChain</a>) reads the same table.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -93,7 +93,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="risk-status.html">RiskStatus</a></li><li><a href="readiness-status.html">ReadinessStatus</a></li><li><a href="approval-status.html">ApprovalStatus</a></li><li><a href="approval-chain.html">ApprovalChain</a></li><li><a href="indicator.html">Indicator</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="approval-chain.html">ApprovalChain</a></li><li><a href="indicator.html">Indicator</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div></div>
   </section>
   </div>
 
@@ -144,21 +144,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.16: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612111738"></script>
-<script src="../data/components.js?v=202612111738"></script>
+<script src="../data/tokens.js?v=202612112135"></script>
+<script src="../data/components.js?v=202612112135"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612111738"></script>
-<script src="../assets/shell.js?v=202612111738"></script>
-<script src="../assets/gallery.js?v=202612111738"></script>
-<script src="../assets/curated.js?v=202612111738"></script>
-<script src="../assets/components.js?v=202612111738"></script>
-<script src="../assets/component-page.js?v=202612111738"></script>
+<script src="../assets/decided-icons.js?v=202612112135"></script>
+<script src="../assets/shell.js?v=202612112135"></script>
+<script src="../assets/gallery.js?v=202612112135"></script>
+<script src="../assets/curated.js?v=202612112135"></script>
+<script src="../assets/components.js?v=202612112135"></script>
+<script src="../assets/component-page.js?v=202612112135"></script>
 </body>
 </html>

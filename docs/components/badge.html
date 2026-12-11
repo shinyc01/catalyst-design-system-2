@@ -5,16 +5,16 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Badge – Components – Catalyst Design System</title>
-<meta name="description" content="Badge: A short, read-only label for a status or category.">
+<meta name="description" content="Badge: A small, read-only marker of a category on another object: a goal, a type, a tag.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612111738">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612111738">
+<link rel="stylesheet" href="../assets/light.css?v=202612112135">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112135">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612111738">
-<link rel="stylesheet" href="../assets/components.css?v=202612111738">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612111738">
+<link rel="stylesheet" href="../assets/site.css?v=202612112135">
+<link rel="stylesheet" href="../assets/components.css?v=202612112135">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612112135">
 </head>
 <body data-root="../" data-page="badge" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,10 +25,10 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">6 · Feedback and status</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Badge</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.0.16)</span><span><code>IFS.Badge</code></span><span>Figma: badge-atom</span></div>
-    <p class="d-lead">A short, read-only label for a status or category.</p>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.Badge</code></span><span>Figma: badge-atom</span></div>
+    <p class="d-lead">A small, read-only marker of a category on another object: a goal, a type, a tag.</p>
     <div id="review-slot" data-component="Badge"></div>
   </header>
 
@@ -44,7 +44,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Status or category on a row, card or header, read-only.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Something people click or remove: use <a href="chip.html">Chip</a>.</li><li>A status that matters, such as risk: use <a href="risk-status.html">RiskStatus</a>.</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>A category on a row, card or header, read-only: “Critical”, “Recommended”, “Capital”.</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>A status: use <a href="indicator.html">Indicator</a>, or <a href="status.html">Status</a> for risk, readiness and approval.</li><li>Something people click or remove: use <a href="chip.html">Chip</a>.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -85,7 +85,7 @@
     <h2 id="placement">Placement and alignment</h2>
     <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
     <h3 id="formatting">Formatting</h3>
-    <ul class="d-list d-soft"><li>One or two words in sentence case: “In review”, “Capital”.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <ul class="d-list d-soft"><li>One or two words in sentence case: “Recommended”, “Capital”.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
   <section class="d-section" aria-labelledby="in-context">
     <h2 id="in-context">In context</h2>
@@ -94,7 +94,7 @@
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
 <p class="d-soft">Badge has close neighbours. Find the line that fits.</p>
-    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Applied filter value or suggestion, clickable.</td><td data-label="Use"><a href="chip.html">Chip</a></td></tr><tr><td data-label="When">Read-only category (Badge) or status (Indicator, Status).</td><td data-label="Use"><b>Badge</b>, <a href="indicator.html">Indicator</a></td></tr></tbody></table></div>
+    <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Filter choice, chosen value or suggestion, clickable (never applied filters).</td><td data-label="Use"><a href="chip.html">Chip</a></td></tr><tr><td data-label="When">Read-only category (Badge) or status (Indicator, Status).</td><td data-label="Use"><b>Badge</b>, <a href="indicator.html">Indicator</a></td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -138,27 +138,27 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>Status badges say the status in words, never colour alone.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>The category is in the words, never in the colour alone; a cut-off label still reads in full to screen readers.</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.16: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612111738"></script>
-<script src="../data/components.js?v=202612111738"></script>
+<script src="../data/tokens.js?v=202612112135"></script>
+<script src="../data/components.js?v=202612112135"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612111738"></script>
-<script src="../assets/shell.js?v=202612111738"></script>
-<script src="../assets/gallery.js?v=202612111738"></script>
-<script src="../assets/curated.js?v=202612111738"></script>
-<script src="../assets/components.js?v=202612111738"></script>
-<script src="../assets/component-page.js?v=202612111738"></script>
+<script src="../assets/decided-icons.js?v=202612112135"></script>
+<script src="../assets/shell.js?v=202612112135"></script>
+<script src="../assets/gallery.js?v=202612112135"></script>
+<script src="../assets/curated.js?v=202612112135"></script>
+<script src="../assets/components.js?v=202612112135"></script>
+<script src="../assets/component-page.js?v=202612112135"></script>
 </body>
 </html>

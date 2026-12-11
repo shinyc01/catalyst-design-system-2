@@ -229,18 +229,16 @@
       const wasOpen = React.useRef(new Map(folds.map(f => [f, f.open])));
       React.useEffect(() => {
         const s = q.trim().toLowerCase(); let n = 0;
-        document.querySelectorAll('.d-comp').forEach(li => { const show = !s || li.textContent.toLowerCase().includes(s); li.hidden = !show; if (show) n++; });
+        document.querySelectorAll('.d-comp').forEach(li => { const show = !s || li.textContent.toLowerCase().includes(s) || (li.dataset.name || '').toLowerCase().includes(s); li.hidden = !show; if (show) n++; });
         document.querySelectorAll('.d-group').forEach(g => { g.hidden = ![...g.querySelectorAll('.d-comp')].some(li => !li.hidden); });
         folds.forEach(f => { const any = [...f.querySelectorAll('.d-comp')].some(li => !li.hidden); f.hidden = !!s && !any; if (!s) { f.open = wasOpen.current.get(f); } else if (any) f.open = true; });
         setCount(n);
       }, [q]);
       window.DOCS.useAnnounceCount(`${count} components`);
-      const onPage = C.groups.filter(g => document.getElementById(g.id));
       return h('div', { className: 'd-filter__row' },
         h('div', { className: 'd-filter__field' }, h(IFS.Search, { placeholder: 'Filter components', value: q, onChange: v => setQ(typeof v === 'string' ? v : ''), 'aria-label': 'Filter components' })),
-        h('span', { className: 'd-softer' }, q.trim() ? `${count} of ${C.components.length}` : `${filterHost.dataset.core || C.components.length} components, ${C.components.length} with parts`),
-        h('nav', { className: 'd-filter__jump', 'aria-label': 'Groups' }, onPage.map(g => h('a', { key: g.n, href: '#' + g.id }, g.n <= 12 ? `${g.n} · ${g.title}` : g.title)),
-          h('a', { href: '#more' }, 'Pattern parts and legacy')));
+        h('span', { className: 'd-softer' }, q.trim() ? `${count} of ${C.components.length}` : `${filterHost.dataset.core || C.components.length} components`));
+        // Owner Dec 11: no group links under the filter; the table of contents has them.
     }
     ReactDOM.createRoot(filterHost).render(h(Filter));
   }
@@ -371,13 +369,13 @@
       data.groups.filter(g => shown.some(x => x.group === g.n)).map(g => {
         const gr = shown.filter(x => x.group === g.n);
         return h('section', { key: g.n, className: 'd-section d-rv-group', 'aria-labelledby': 'g-' + g.n },
-          h('div', { className: 'd-group__head' }, h('h2', { id: 'g-' + g.n }, g.n <= 12 ? `${g.n} · ${g.title}` : g.title),
+          h('div', { className: 'd-group__head' }, h('h2', { id: 'g-' + g.n }, g.num ? `${g.num} · ${g.title}` : g.title),
             h('span', { className: 'd-softer' }, `${gr.filter(x => x.r.status === 'approved').length} of ${gr.length} approved`),
             g.page ? h('a', { href: pageUrl(g.page), target: '_blank', rel: 'noopener' }, 'Group review page') : null),
           h('div', { className: 'd-table-wrap' }, h('table', { className: 'd-table d-table--stack' },
             h('thead', null, h('tr', null, ['Component', 'Status', 'Decisions', 'Reviewed', 'Notes'].map(t => h('th', { key: t, scope: 'col' }, t)))),
             h('tbody', null, gr.map(x => h('tr', { key: x.name },
-              h('td', { 'data-label': 'Component' }, h('a', { href: ROOT + 'components/' + x.slug + '.html' }, x.name)),
+              h('td', { 'data-label': 'Component' }, h('a', { href: ROOT + 'components/' + x.slug + '.html' }, x.label || x.name)),
               h('td', { 'data-label': 'Status' }, h(StatusBadge, { status: x.r.status })),
               h('td', { 'data-label': 'Decisions' }, (x.r.decisions || []).map(d => d.id).join(', ') || h('span', { className: 'd-softer' }, '—')),
               h('td', { 'data-label': 'Reviewed' }, fmtDate(x.r.reviewed) || h('span', { className: 'd-softer' }, '—')),

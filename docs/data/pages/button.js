@@ -1,5 +1,5 @@
 /* Button page spec for the component page template (draft Dec 9). Every visual is the real kit (IFS.*).
-   Labels come from the kit's own rules and demo ("Send for approval", "Save draft", "Create", "Let’s do it with Cooper"). */
+   Labels come from the kit's own rules and demo ("Send for approval", "Save draft", "Create", "Ask Cooper"). */
 window.CATALYST_PAGE = (function () {
   const h = React.createElement;
   const I = IFS;
@@ -11,7 +11,7 @@ window.CATALYST_PAGE = (function () {
     secondary: { label: 'Save draft', icon: 'system-download' },
     tertiary: { label: 'Export', icon: 'system-download' },
     ghost: { label: 'Cancel', icon: 'system-close' },
-    cooper: { label: 'Let’s do it with Cooper', icon: null }, // no arrow: the arrow at the end is LinkButton's (Dec 10)
+    cooper: { label: 'Ask Cooper', icon: null }, // no arrow: the arrow at the end is LinkButton's (Dec 10)
   };
   const VARIANTS = [{ value: 'primary', label: 'Primary' }, { value: 'secondary', label: 'Secondary' }, { value: 'tertiary', label: 'Tertiary' }, { value: 'ghost', label: 'Ghost' }, { value: 'cooper', label: 'Cooper' }];
 

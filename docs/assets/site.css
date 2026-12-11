@@ -102,7 +102,7 @@ body:not(.d-ready) .d-content { visibility: hidden; animation: d-show 0s linear 
 /* Current page: the kit's current state (rule 7.1): white 10 fill + a 1px strong line on the start edge, clipped by the corners */
 /* ltr: background-position has no start/end keyword, so RTL flips it here */
 
-.d-main { min-inline-size: 0; display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: var(--space-800); padding: var(--space-800) var(--space-800) var(--space-1100); max-inline-size: 76rem; }
+.d-main { min-inline-size: 0; display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: var(--space-800); padding: var(--space-800) var(--space-800) var(--space-1100); } /* owner Dec 11: the content uses all the room up to "On this page", which sits at the window's end edge (was max 76rem, so both stopped mid-screen on wide screens). Running text keeps its own reading width (.d-lead and friends). */
 .d-main--wide { grid-template-columns: minmax(0, 1fr); max-inline-size: none; }
 .d-content { min-inline-size: 0; display: flex; flex-direction: column; gap: var(--space-1000); }
 .d-toc { position: sticky; inset-block-start: calc(var(--layout-global-header-height) + var(--space-800)); align-self: start; display: flex; flex-direction: column; gap: var(--space-100); font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); }
@@ -161,9 +161,10 @@ details.d-more[open] > summary { margin-block-end: var(--space-500); }
 .d-role__txt span { font: var(--font-body-m-regular); letter-spacing: var(--font-body-m-regular-tracking); color: var(--color-text-softer); }
 
 /* Tables */
-.d-table-wrap { overflow-x: auto; border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.d-table-wrap { overflow-x: auto; border-radius: var(--radius-card); border: var(--border-width-default) solid var(--color-border-soft); } /* a border, not an inset shadow: the header fill never covers the outline (owner Dec 11) */
 table.d-table { inline-size: 100%; border-collapse: collapse; font: var(--font-body-m-regular); }
 .d-table th { text-align: start; font: var(--font-label-m-medium); color: var(--color-text-soft); padding: var(--space-300) var(--space-400); background: var(--color-surface-raised); white-space: nowrap; }
+:root[data-theme="light"] .d-table th { background: var(--palette-white-alpha-30); } /* owner Dec 11: a light header in Light (white 30), the outline still shows */
 .d-table td { padding: var(--space-300) var(--space-400); vertical-align: middle; box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); }
 .d-table td code { overflow-wrap: anywhere; }
 .d-table .d-namecell code, .d-table td.d-val code { white-space: nowrap; overflow-wrap: normal; }
@@ -333,6 +334,7 @@ a.d-door:hover .d-door__title { text-decoration: underline; text-underline-offse
 .d-stepnum { display: inline-block; min-inline-size: 1.5em; color: var(--color-text-softer); font-variant-numeric: var(--font-numeric); }
 .d-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-200) var(--space-300); padding: var(--space-400); border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); color: var(--color-text-soft); max-inline-size: 45rem; } /* reading column: 720 (75ch of the 18px lead would be 852) */
 .d-note > span:last-child { flex: 1 1 20rem; }
+.d-kit-notice { max-inline-size: 45rem; } /* the kit's InlineNotification on a page: the reading column, like .d-note */
 .d-prompts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-300); max-inline-size: var(--font-measure); }
 .d-prompts li { padding: var(--space-400); border-radius: var(--radius-card); background: var(--color-surface-raised); color: var(--color-text); }
 .d-showcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); }
@@ -351,3 +353,14 @@ html[data-review] .d-public-only { display: none; }
 .d-settings { display: flex; flex-direction: column; gap: var(--space-stack); }
 .d-settings__row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-200); }
 .d-settings__label { margin: 0; color: var(--color-text); font: var(--font-label-m-medium); letter-spacing: var(--font-label-m-medium-tracking); }
+
+/* Card edge (kit rule B1, owner Dec 9: every card has the thin --color-border-soft line), on the site's own cards too (owner Dec 11).
+   Clickable cards follow the kit's clickable card states (7-D C): hover raised-hover with the --color-border-soft-hover edge, pressed raised-pressed. */
+.d-card, .d-tile, .d-entry__card, .d-door, .lp-c .lp-door, .d-principles li, details.d-more, .d-role, .d-dd, .d-roadmap > div, .d-prompts li,
+.cp-when__col, .cp-wf, .d-rv, .d-rv-count, .d-anatomy li, .ix-panel { box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+a.d-card:hover, a.d-tile:hover, a.d-entry__card:hover, a.d-door:hover, .lp-c .lp-door:hover { box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover); }
+a.d-card:active, a.d-tile:active, a.d-entry__card:active, a.d-door:active, .lp-c .lp-door:active { background: var(--color-surface-raised-pressed); }
+.d-toc a.d-toc__sub { padding-inline-start: var(--space-600); } /* group headings under their section (Components overview) */
+/* Owner Dec 11: on the public site the pattern tiles show what is coming but can't be opened (make-public.mjs). */
+.d-tile--disabled { cursor: default; }
+.d-tile--disabled b { color: var(--color-text-soft); }

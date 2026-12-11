@@ -54,10 +54,10 @@
   const chrome = k => [rect('w-chrome', 0, 0, W, bar, k + 'b'), rect('w-chrome', 0, bar, nav, H - bar, k + 'n')];
   const lines = (x, y, w, n, k) => Array.from({ length: n }, (_, i) => h('line', { key: k + i, className: 'w-rule', x1: x, x2: x + w, y1: y + i * 12, y2: y + i * 12 }));
   const TPL = [
-    ['List page', 'Broad pages: lists of investments, portfolios or reports. PageTop, filters, Table.',
+    ['List page', 'Broad pages: lists of investments, portfolios or reports. PageHeader, filters, Table.',
       [...chrome('l'), rect('w-title', nav + 8, bar + 8, 110, 8, 't'), rect('w-line', nav + 8, bar + 20, 170, 5, 'd'), rect('w-line', nav + 8, bar + 34, 60, 8, 'f'),
         rect('w-card', nav + 8, bar + 48, W - nav - 16, H - bar - 56, 'tb'), ...lines(nav + 12, bar + 62, W - nav - 24, 9, 'r')]],
-    ['Dashboard', 'An overview with numbers and charts. PageTop, a row of stat cards, chart cards on the grid.',
+    ['Dashboard', 'An overview with numbers and charts. PageHeader, a row of stat cards, chart cards on the grid.',
       [...chrome('d'), rect('w-title', nav + 8, bar + 8, 100, 8, 't'), ...[0, 1, 2, 3].map(i => rect('w-card', nav + 8 + i * 58, bar + 24, 54, 26, 's' + i)),
         rect('w-card', nav + 8, bar + 54, 112, 104, 'c1'), rect('w-card', nav + 124, bar + 54, 112, 104, 'c2')]],
     ['Entity page', 'Inside one investment or scenario. A thin PageHeader, Tabs, content, a pushed Panel.',

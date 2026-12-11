@@ -10,16 +10,20 @@
   // "rule x.y" links open the synced copy of the kit's rules (tools/sync-kit.mjs → kit/guide/), one anchor per rule (#r-7-3).
   const RULES_URL = ROOT + 'kit/guide/rules.html';
   // The release status every page shows. One place: flip it at each release.
-  const STATUS = { label: 'Stable · 2.0.16', type: 'success' };
+  // The kit's own version (IFS.version), so the badge never drifts from the kit the site was built with.
+  const KIT_VERSION = (window.IFS && window.IFS.version) || '';
+  const STATUS = { label: 'Stable · ' + KIT_VERSION, type: 'success' };
   // Kept for the foundation pages that read it. The site's own links say "Figma library: link at launch" until the
   // library's company-wide address is set (no internal links on the public site).
   const FIGMA_URL = 'https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB';
+  // The public copy (the kit's docs/, made by tools/make-public.mjs) sets this to true: the safe, stable site to send to anyone.
+  const PUBLIC_SITE = true;
   const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
   /* ---------- Review mode (internal, temporary): on by default on this machine, remembered ---------- */
   const REVIEW_KEY = 'catalyst-docs-review';
   // The public copy (the kit's docs/, data/components.js public: true) ships no review data, so review mode never turns on there.
-  const isPublic = !!(window.CATALYST_COMPONENTS && window.CATALYST_COMPONENTS.public);
+  const isPublic = PUBLIC_SITE || !!(window.CATALYST_COMPONENTS && window.CATALYST_COMPONENTS.public);
   const reviewAllowed = !isPublic && (IS_LOCAL || /[?&]review=1\b/.test(location.search));
   function reviewOn() {
     if (!reviewAllowed) return false;
@@ -95,6 +99,8 @@
     { id: 'cooper', label: 'Cooper', href: 'patterns/cooper.html', built: true },
     { id: 'page-headers', label: 'Page headers', href: 'patterns/page-headers.html', built: true },
     { id: 'tables', label: 'Tables', href: 'patterns/tables.html', built: true },
+    { id: 'forms', label: 'Forms', href: 'patterns/forms.html', built: true },
+    { id: 'app-shell', label: 'App shell', href: 'patterns/app-shell.html', built: true },
     { id: 'p-nav', label: 'Nav bar and shell', later: true }, { id: 'p-approval', label: 'Approval chain', later: true },
     { id: 'p-comments', label: 'Comments and collaboration', later: true }, { id: 'p-documents', label: 'Documents and evidence', later: true },
     { id: 'p-widgets', label: 'Widget builder', later: true }, { id: 'p-activity', label: 'Activity and versions', later: true },
@@ -107,11 +113,12 @@
       { id: 'start-design', label: 'For designers', href: 'start/design.html', built: true },
       { id: 'start-build', label: 'For developers', href: 'start/build.html', built: true },
       { id: 'start-prototype', label: 'Make a prototype', href: 'start/prototype.html', built: true },
-      { id: 'start-tour', label: 'Just looking around', href: 'start/tour.html', built: true },
     ] },
     { id: 'foundations', title: 'Foundations', href: 'foundations/index.html', overview: { id: 'foundations', label: 'Overview', href: 'foundations/index.html', built: true }, subs: FOUNDATIONS },
     { id: 'components', title: 'Components', href: 'components/index.html', items: [{ id: 'components', label: 'Overview', href: 'components/index.html', built: true }] },
-    { id: 'patterns', title: 'Patterns', href: 'patterns/index.html', items: PATTERNS },
+    // Owner Dec 11: the public copy (tools/make-public.mjs) keeps only the Patterns overview; every pattern page shows as a
+    // disabled row there until the pattern review.
+    { id: 'patterns', title: 'Patterns', href: 'patterns/index.html', items: PUBLIC_SITE ? PATTERNS.map(it => it.id === 'patterns' || !it.built ? it : { ...it, built: false }) : PATTERNS },
     { id: 'resources', title: 'Resources', href: 'resources/index.html', items: [
       { id: 'resources', label: 'Overview', href: 'resources/index.html', built: true },
       { id: 'whats-new', label: 'What’s new', href: 'resources/whats-new.html', built: true },
@@ -139,7 +146,7 @@
     const C = window.CATALYST_COMPONENTS;
     if (sec.id === 'components' && C) items = items.concat(C.groups.map(g => ({ id: 'g-' + g.n, label: g.title,
       children: C.components.filter(c => c.group === g.n).concat((C.extras || []).filter(c => c.group === g.n))
-        .map(c => navRow({ id: c.slug, label: c.name, href: 'components/' + c.slug + '.html', built: true })) })));
+        .map(c => navRow({ id: c.slug, label: c.label || c.name, href: 'components/' + c.slug + '.html', built: true })) })));
     if (sec.id === 'review' && C) items = [navRow({ id: 'review', label: 'All components', href: 'review/index.html', built: true }),
       { type: 'section', id: 'sub-groups', label: 'Groups', items: C.groups.map(g => navRow({ id: 'rg-' + g.n, label: g.title, href: 'review/index.html#g-' + g.n, built: true })) }];
     return items;
@@ -270,7 +277,7 @@
   const actions = h(React.Fragment, null,
     h(IFS.IconButton, { icon: 'system-search', label: 'Search the docs', size: 's', onClick: openSearch, 'aria-keyshortcuts': isMac ? 'Meta+K /' : 'Control+K /' }),
     h(SettingsDialog),
-    reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, '2.0.16')));
+    reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, KIT_VERSION)));
   ReactDOM.createRoot(top).render(h(IFS.NavBar, { stages, value: SECTION, logo, actions, collapseBelow: 1180 }));
   document.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
@@ -284,9 +291,9 @@
   let tocIo = null;
   function buildToc() {
     if (!toc) return;
-    const hs = [...document.querySelectorAll('.d-content h2[id]')].filter(x => !x.closest('[hidden]'));
+    const hs = [...document.querySelectorAll('.d-content h2[id], .d-content .d-group__head h3[id]')].filter(x => !x.closest('[hidden]')); // group headings too (Components overview, owner Dec 11)
     toc.setAttribute('aria-label', 'On this page');
-    toc.innerHTML = hs.length ? '<div class="d-toc__title">On this page</div>' + hs.map(x => `<a href="#${x.id}">${[...x.childNodes].filter(n => !(n.classList && n.classList.contains('d-stepnum'))).map(n => n.textContent).join('').trim()}</a>`).join('') : '';
+    toc.innerHTML = hs.length ? '<div class="d-toc__title">On this page</div>' + hs.map(x => `<a href="#${x.id}"${x.tagName === 'H3' ? ' class="d-toc__sub"' : ''}>${[...x.childNodes].filter(n => !(n.classList && (n.classList.contains('d-stepnum') || n.classList.contains('d-group__n')))).map(n => n.textContent).join('').trim()}</a>`).join('') : '';
     const links = [...toc.querySelectorAll('a')];
     if (tocIo) tocIo.disconnect();
     tocIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '0px 0px -70% 0px' });

@@ -1,8 +1,8 @@
 # Catalyst Design System 2.0 (IFS Copperleaf)
 
-> The design system for IFS Copperleaf, enterprise investment planning software: a coded React kit (window.IFS) with tokens, components, rules and patterns. Build screens from IFS.* components and var(--…) tokens only, never raw values. Dark is the default theme; three densities (spacious, comfortable, compact). Light is a draft and not in the kit yet.
+> The design system for IFS Copperleaf, enterprise investment planning software: a coded design reference (a React kit, window.IFS) with tokens, components, rules and patterns. It is not a production library: its code hasn't been reviewed by a developer, so never ship it in a product. Use it for prototypes and as the spec a build must match. In a prototype, use IFS.* components and var(--…) tokens only, never raw values. Dark is the default theme and Light is built in (IFS.setTheme('light')); three densities (spacious, comfortable, compact).
 
-Kit 2.0.16, synced into this site 2026-12-11. Links are relative to this file.
+Kit 2.0.17, synced into this site 2026-12-11. Links are relative to this file.
 
 ## Kit files (plain text; read these first)
 
@@ -19,10 +19,10 @@ Kit 2.0.16, synced into this site 2026-12-11. Links are relative to this file.
 
 - [Get started](get-started.html): what Alloy is, using the site, design, develop, prototype
 - [Get started for developers](start/build.html): load the kit, theme and density, formatting, layout helpers, checks
-- [Make a prototype](start/prototype.html): the catalyst-prototype skill: what it does, setup, prompts
+- [Make a prototype](start/prototype.html): the alloy-prototype skill for any product: what it does, setup in Claude or another AI, prompts
 - [Foundations](foundations/index.html): the 11 foundations: colour, type, space, shape, motion, icons, states, content, accessibility, charts, tokens
 - [Token explorer](tokens.html): every token with its value per density, and deprecated names with their replacement
-- [Components](components/index.html): 225 pages at components/<kebab-name>.html (Button → components/button.html), each with Usage, Code (#code: example code, props, tokens) and Accessibility tabs
+- [Components](components/index.html): 216 pages at components/<kebab-name>.html (Button → components/button.html), each with Usage, Code (#code: example code, props, tokens) and Accessibility tabs
 - [Patterns](patterns/index.html): how components work together: Explore, Cooper, page headers, tables
 - [What’s new](resources/whats-new.html): release notes, newest first
 

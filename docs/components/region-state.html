@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RegionState – Components – Catalyst Design System</title>
-<meta name="description" content="RegionState: Every state a region can be in when it has no content to show (G6-4, was `EmptyState`, an alias until 3.0): first run, empty, all done, error, no access, no results, loading.">
+<title>Region state – Components – Catalyst Design System</title>
+<meta name="description" content="Region state: Every state a region can be in when it has no content to show (G6-4, was `EmptyState`, an alias until 3.0): first run, empty, all done, error, no access, no results, loading.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612111738">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612111738">
+<link rel="stylesheet" href="../assets/light.css?v=202612112135">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112135">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612111738">
-<link rel="stylesheet" href="../assets/components.css?v=202612111738">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612111738">
+<link rel="stylesheet" href="../assets/site.css?v=202612112135">
+<link rel="stylesheet" href="../assets/components.css?v=202612112135">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612112135">
 </head>
 <body data-root="../" data-page="region-state" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
-    <h1>RegionState</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.16)</span><span><code>IFS.RegionState</code></span><span>Figma: empty-state-organism; renamed RegionState (G6-4</span></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
+    <h1>Region state</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.RegionState</code></span><span>Figma: empty-state-organism; renamed RegionState (G6-4</span></div>
     <p class="d-lead">Every state a region can be in when it has no content to show (G6-4, was <code>EmptyState</code>, an alias until 3.0): first run, empty, all done, error, no access, no results, loading.</p>
     <div id="review-slot" data-component="RegionState"></div>
   </header>
@@ -44,11 +44,11 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Nothing to show; not a blank region, an inline notification.</li><li>Loading.</li><li>Every state a region can be in when it has no content to show (G6-4, was <a href="empty-state.html">EmptyState</a>, an alias until 3.0): first run, empty, all done, error, no access, no results, loading. With content to show: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: <a href="../kit/guide/rules.html#r-7-2">rule 7.2</a>; copy: <a href="../kit/guide/rules.html#r-8-22">rule 8.22</a>. Errors: a load failure shows <code>cause=&quot;error&quot;</code> (section) in the frame of the region that failed, <code>size=&quot;full&quot;</code> only when the whole page has nothing; partial data keeps its content with a warning <a href="inline-notification.html">InlineNotification</a> above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (rules section 15); 2.0.8 keeps today's look.</li><li>Indeterminate or shapeless waits where no layout can be previewed: the disc with the loader ring and the text below (default &quot;Loading…&quot;), no buttons, announced politely (G6-4). <code>announce={false}</code> drops its live role inside a region that already announces (<code>Skeleton loading</code> does this, <a href="../kit/guide/rules.html#r-9-9">rule 9.9</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>The icon sits on a soft neutral radial disc (<code>--color-background-neutral</code> to transparent, both themes, G6-3).</li><li><code>Spinner ring</code> is the bare loader ring, the building block. <a href="spinner.html">Spinner</a> with no options keeps its old output (disc + text, polite) for the callers that use it; new screens use <code>RegionState cause=&quot;loading&quot;</code>.</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Nothing to show; not a blank region, an inline notification.</li><li>Loading.</li><li>Every state a region can be in when it has no content to show (G6-4, was <a href="region-state.html">EmptyState</a>, an alias until 3.0): first run, empty, all done, error, no access, no results, loading. With content to show: heading (required) + optional icon, body, suggestion chips, one primary + one secondary action. Cause and size: <a href="../kit/guide/rules.html#r-7-2">rule 7.2</a>; copy: <a href="../kit/guide/rules.html#r-8-22">rule 8.22</a>. Errors: a load failure shows <code>cause=&quot;error&quot;</code> (section) in the frame of the region that failed, <code>size=&quot;full&quot;</code> only when the whole page has nothing; partial data keeps its content with a warning <a href="inline-notification.html">InlineNotification</a> above it; load errors keep the warning icon and tone, danger is for destructive actions and field validation. The look of these states is part of the phase 2 icon and small-visual language (rules section 15); 2.0.8 keeps today's look.</li><li>Indeterminate or shapeless waits where no layout can be previewed: the disc with the loader ring and the text below (default &quot;Loading…&quot;), no buttons, announced politely (G6-4). <code>announce={false}</code> drops its live role inside a region that already announces (<code>Skeleton loading</code> does this, <a href="../kit/guide/rules.html#r-9-9">rule 9.9</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>The icon sits on a soft neutral radial disc (<code>--color-background-neutral</code> to transparent, both themes, G6-3).</li><li><code>Spinner ring</code> is the bare loader ring, the building block. <a href="spinner.html">Spinner</a> with no options keeps its old output (disc + text, polite) for the callers that use it; new screens use <code>RegionState cause=&quot;loading&quot;</code>.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of RegionState the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <p class="d-soft">The kinds of Region state the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
     <div class="d-example" data-rows-of="variants">
       
       <div class="d-stage" data-sample data-rows="variants" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
@@ -57,12 +57,12 @@
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <p class="d-soft">RegionState has a <code>size</code> prop; its values are under Props in the Code tab.</p>
+    <p class="d-soft">Region state has a <code>size</code> prop; its values are under Props in the Code tab.</p>
     <div class="d-example" data-rows-of="sizes">
       
       <div class="d-stage" data-sample data-rows="sizes" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState sizes, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
-    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for RegionState yet.</p>
+    <p class="d-soft cp-na" data-rows-none="sizes" hidden>The kit gallery has no size row for Region state yet.</p>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
@@ -71,7 +71,7 @@
       
       <div class="d-stage" data-sample data-rows="states" data-gallery="states.jsx" data-index="0" data-name="RegionState" role="region" aria-label="RegionState states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for RegionState yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Region state yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -93,12 +93,12 @@
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">RegionState has close neighbours. Find the line that fits.</p>
+<p class="d-soft">Region state has close neighbours. Find the line that fits.</p>
     <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Nothing to show.</td><td data-label="Use"><b>RegionState</b></td></tr><tr><td data-label="When">Loading.</td><td data-label="Use"><a href="skeleton.html">Skeleton loading</a> in the owning component; <b>RegionState cause=&quot;loading&quot;</b> for an unknown shape; <a href="inline-loading.html">InlineLoading</a> at the end of a list or for saving</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="empty-state.html">EmptyState</a></li><li><a href="inline-notification.html">InlineNotification</a></li><li><a href="skeleton.html">Skeleton</a></li><li><a href="spinner.html">Spinner</a></li><li><a href="inline-loading.html">InlineLoading</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-7-2">7.2</a> Loading and empty</li><li><a href="../kit/guide/rules.html#r-8-18">8.18</a> Errors (<code>InlineNotification type=&quot;error&quot;</code>, field errors, <code>RegionState cause=&quot;error&quot;</code>): what went wrong in the user's terms and how to fix it; no blame (&quot;You entered…&quot;); never a code alone (a code may follow the sentence when support needs it)</li><li><a href="../kit/guide/rules.html#r-9-9">9.9</a> <code>Skeleton loading</code> (wrapped around content, was <code>LoadingRegion</code>) announces &quot;Loading &lt;label&gt;&quot; and &quot;Loaded&quot;; the <code>RegionState cause=&quot;loading&quot;</code> it shows for an unknown shape has no live role of its own (<code>announce={false}</code>), so nothing is read twice (a standalone <code>RegionState cause=&quot;loading&quot;</code> keeps its polite role)</li><li><a href="../kit/guide/rules.html#r-10-10">10.10</a> States</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="inline-notification.html">InlineNotification</a></li><li><a href="skeleton.html">Skeleton</a></li><li><a href="spinner.html">Spinner</a></li><li><a href="inline-loading.html">InlineLoading</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-7-2">7.2</a> Loading and empty</li><li><a href="../kit/guide/rules.html#r-8-18">8.18</a> Errors (<code>InlineNotification type=&quot;error&quot;</code>, field errors, <code>RegionState cause=&quot;error&quot;</code>): what went wrong in the user's terms and how to fix it; no blame (&quot;You entered…&quot;); never a code alone (a code may follow the sentence when support needs it)</li><li><a href="../kit/guide/rules.html#r-9-9">9.9</a> <code>Skeleton loading</code> (wrapped around content, was <code>LoadingRegion</code>) announces &quot;Loading &lt;label&gt;&quot; and &quot;Loaded&quot;; the <code>RegionState cause=&quot;loading&quot;</code> it shows for an unknown shape has no live role of its own (<code>announce={false}</code>), so nothing is read twice (a standalone <code>RegionState cause=&quot;loading&quot;</code> keeps its polite role)</li><li><a href="../kit/guide/rules.html#r-10-10">10.10</a> States</li></ul></div></div>
   </section>
   </div>
 
@@ -148,21 +148,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.16: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612111738"></script>
-<script src="../data/components.js?v=202612111738"></script>
+<script src="../data/tokens.js?v=202612112135"></script>
+<script src="../data/components.js?v=202612112135"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612111738"></script>
-<script src="../assets/shell.js?v=202612111738"></script>
-<script src="../assets/gallery.js?v=202612111738"></script>
-<script src="../assets/curated.js?v=202612111738"></script>
-<script src="../assets/components.js?v=202612111738"></script>
-<script src="../assets/component-page.js?v=202612111738"></script>
+<script src="../assets/decided-icons.js?v=202612112135"></script>
+<script src="../assets/shell.js?v=202612112135"></script>
+<script src="../assets/gallery.js?v=202612112135"></script>
+<script src="../assets/curated.js?v=202612112135"></script>
+<script src="../assets/components.js?v=202612112135"></script>
+<script src="../assets/component-page.js?v=202612112135"></script>
 </body>
 </html>

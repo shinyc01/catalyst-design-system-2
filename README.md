@@ -1,23 +1,28 @@
 # Catalyst Design System 2.0
 
-The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.16**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
+> **A design reference, not a production library.** This kit shows in code how IFS Copperleaf screens should look and
+> behave: the tokens, components, states and rules. The code has not been reviewed by a developer. Use it to see and
+> match the design, and to make prototypes. Don't load it in a product or ship its code: build in your own stack and
+> match what it shows.
 
-## Use it
+The coded Catalyst Design System 2.0, the source of truth from Nov 30: it starts from the IFS Design System Figma library (`atgUmwcA1AE5sjFoWBT7ar`); where a decision differs, the kit wins, new components come only when decided, and each difference is recorded in [guide/figma-differences.md](guide/figma-differences.md) (rule 11.5). With user-selectable density and a type and spacing scale set against best-in-class design systems. Current version: **2.0.17**. Releases follow [guide/release.md](guide/release.md) (SemVer from 2.1.0).
+
+## Use it (as a reference and for prototypes)
 
 | What | Where |
 |---|---|
 | Prototype bundle (exposes `window.IFS` and `window.Catalyst`) | `dist/ifs-ds.js`, `dist/ifs-ds.css` |
-| Over the CDN, pinned (use this in a product) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.16/dist/ifs-ds.js` (and `.css`) |
+| Over the CDN, pinned (a prototype that must not change) | `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.17/dist/ifs-ds.js` (and `.css`) |
 | Over the CDN, latest build (GitHub Pages on `main`; prototypes only, it changes with every merge) | `https://shinyc01.github.io/catalyst-design-system-2/dist/ifs-ds.js` (and `.css`) |
 | Prototype starter | `template.html` |
 | Storybook (every component, density switch in the toolbar) | https://shinyc01.github.io/catalyst-design-system-2/dist/storybook/ |
 | Demo: six Catalyst screens, Display settings behind the gear icon | https://shinyc01.github.io/catalyst-design-system-2/demo/ |
 
-**Start here (2.0.16).** 1. Pin a version: the tag URL above, never the latest build ([guide/release.md](guide/release.md)). 2. Copy `template.html` and change the two kit URLs to the pinned ones. 3. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md), [dist/api.md](dist/api.md) for props and [guide/words.md](guide/words.md) for the words.
+**Start here (2.0.17).** 1. Read [guide/rules.md](guide/rules.md), then [guide/components.md](guide/components.md) and [guide/words.md](guide/words.md): they say what each screen should do. 2. For the exact look, see each component in Storybook and its props, sizes and states in [dist/api.md](dist/api.md); every value is a token in [dist/tokens.txt](dist/tokens.txt). 3. To make a clickable prototype, copy `template.html` (pin the tag URL above if it must not change; [guide/release.md](guide/release.md)).
 
 Every component is `IFS.<Name>` (for example `IFS.Button`, `IFS.DataTable`); `IFS.format` formats numbers, money and dates; `IFS.Stack` / `IFS.Inline` lay out screens.
 
-**Load it** (as in `template.html`): React, then the kit, then your screen.
+**Load it in a prototype** (as in `template.html`; prototypes and reference only, never a product): React, then the kit, then your screen.
 
 ```html
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
@@ -214,6 +219,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Accessibility (post-build axe sweep): `CommentComposer` `aria-multiline`; `Combobox` keeps `aria-controls` valid while "Searching…"; an unnamed `Avatar` is `aria-hidden`; dimmed `DataVizBar` values and `MapPinDot` counts stay readable; `ExploreHeader` rises to the popover layer, so its lists are never drawn under the next element (A11Y L8); `PeerBenchmark` is a `dl`; `DocumentRow` names its rows; `BottomSheet` explore has no "{label}" default.
     - Stroke widths in components read the roles `--border-width-selected` (2) and `--border-width-emphasis` (4).
     - Audit round 4 (Nov 26 night): `--color-state-current` → `--color-state-selected` and `--color-state-hover-strong` → `--color-state-strong-hover` (rule 11.6; new in 2.0.7, so no alias), nested under `color.state` in tokens.json; the deprecated element-* state names point at the state tokens. The selected segment keeps its 40% outline on hover and press; the remaining cards, rows, options and toggles follow rule 7.1 (hover, pressed); hairlines read `--border-width-default`. The current nav-tree row keeps its focus ring; table filter buttons are named from plain text (`filterLabel`); a counted `SegmentedControl` warns when it has no name; the full Cooper panel and `HomeRowCard` reflow at 320; the keyboard-active option gets the inset ring; `NodeCard`'s button covers the card; a `FileCard` without `onClick` is no Tab stop; the gallery back buttons name their destination.
+- **2.0.17** (Dec 11, evening): Light table card white 30; a whole example `Form` (RequiredNote part of it) and a new `Label`; a required example on every field; Chip rows by kind (selection, input, suggestion; never applied filters); rule 8.52 status = Indicator / Status, the tray updates only; the `alloy-prototype` and `alloy-check` skills (`dist/*.zip`, `skill/`); docs website: components named in words, status on every card, Patterns overview only (pages to come), made with `make-public.mjs`.
 - **2.0.16** (Dec 11): Dark lines back to their Dec 3 steps; one state set for clickable cards; chart labels that fit or move to the legend, inked by the mark colour; Light cards white 60 with darker chart colours on a plain lavender page; side nav spacing.
   - **Changed**
     - Dark `--color-border` core 300 (was core 400) and `--color-border-floating` core 200 (was core 300): owner Dec 11 took back DD-U3 (Dec 10). `--color-border-soft` stays core 200.

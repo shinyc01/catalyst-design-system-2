@@ -5,15 +5,15 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make a prototype – Get started – Catalyst Design System</title>
-<meta name="description" content="Make a clickable Catalyst prototype with Claude and the catalyst-prototype skill: what it does, setup, example prompts, sharing and when to involve a designer.">
+<meta name="description" content="Make a clickable prototype of any product screen with the design system’s prototype skill: what it does, setup in Claude or another AI, example prompts, sharing and when to involve a designer.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612111738">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612111738">
+<link rel="stylesheet" href="../assets/light.css?v=202612112135">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112135">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612111738">
-<link rel="stylesheet" href="../assets/components.css?v=202612111738">
+<link rel="stylesheet" href="../assets/site.css?v=202612112135">
+<link rel="stylesheet" href="../assets/components.css?v=202612112135">
 </head>
 <body data-root="../" data-page="start-prototype" data-section="start">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,69 +27,91 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="../get-started.html">Get started</a></div>
     <h1>Make a prototype</h1>
-    <p class="d-lead">Describe a screen or a flow to Claude and get a clickable prototype built with the real kit. You don’t need to read the rest of these docs: the skill reads them for you.</p>
+    <p class="d-lead">Describe a screen or a flow and get a clickable prototype built with the real kit, for any product. You don’t need to read the rest of these docs: the skill reads them for you.</p>
   </header>
-  <div class="d-note"><span class="d-status d-status--warning">Moving to 2.0</span><span>The prototype skill is moving from the 1.0 kit to the 2.0 kit. Until it moves, prototypes use the 1.0 components and look.</span></div>
   
   <section class="d-section" aria-labelledby="what">
     <h2 id="what"><span class="d-stepnum">1</span>What the skill does</h2>
     <ol class="d-steps">
-      <li><b>It asks first.</b> One batch of questions about who uses the screen, which screens and moves, the data, the actions and the states that matter. It skips anything you already said.</li>
+      <li><b>It asks first.</b> One batch of questions about the product, who uses the screen, which screens and moves, the data, the actions and the states that matter. It skips anything you already said.</li>
       <li><b>It writes a plan in plain words.</b> Each screen and what is on it, its assumptions, anything the design system doesn’t have and any clash with the rules. It builds nothing until you approve.</li>
-      <li><b>It builds a clickable prototype.</b> An HTML file made only from the real kit’s components, filled with the Whistler demo data (the standard Copperleaf demo), so every prototype shows the same investments and totals. It checks its own screenshots before showing you.</li>
+      <li><b>It builds a clickable prototype.</b> An HTML file made only from the real kit’s components, with made-up sample data in your product’s terms (or your own examples). It checks its own screenshots before showing you.</li>
     </ol>
   </section>
   
   <section class="d-section" aria-labelledby="setup">
     <h2 id="setup"><span class="d-stepnum">2</span>Set it up</h2>
+    <h3>In Claude (recommended)</h3>
+    <div class="d-gs__go"><a class="ifs-button ifs-button--primary ifs-button--l" href="../kit/alloy-prototype.zip" download><span class="ifs-button__label">Download the skill</span></a></div>
     <ol class="d-steps">
-      <li>Use Claude: the desktop app or Claude Code.</li>
-      <li>Ask the design system team for the <code>catalyst-prototype</code> skill and add it to Claude. It is a small loader: each time it runs it fetches the current kit instructions, so you never update it yourself.</li>
+      <li><b>Claude app or claude.ai:</b> open Settings, find Skills (under Capabilities), and upload the <code>alloy-prototype.zip</code> file as it is.</li>
+      <li><b>Claude Code:</b> unzip it into <code>~/.claude/skills/</code>, so the skill sits at <code>~/.claude/skills/alloy-prototype/</code>.</li>
       <li>Optional: install Google Chrome, which the skill uses to screenshot and check its own work.</li>
-      <li>Start a conversation and describe your idea. Saying “prototype this” or “make this clickable” is enough.</li>
+      <li>Start a conversation and describe your idea. “Prototype this” or “make this clickable” is enough.</li>
     </ol>
+    <p class="d-soft">The skill is a small loader: each time it runs it reads the current instructions and kit from this site, so you never update it yourself.</p>
+    <h3>In another AI assistant</h3>
+    <p class="d-soft">Copy this prompt into your AI assistant, then replace the last line with your idea. It works best in an assistant that can read web pages and run commands; one that can’t gives you the HTML to save and open yourself.</p>
+    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>Build a clickable prototype with the Alloy design system.
+First read https://shinyc01.github.io/catalyst-design-system-2/skill/INSTRUCTIONS.md in full
+and follow it exactly: ask your questions, show me the plan, and build only after I approve.
+My idea: &lt;describe the screens, who uses them and what they do&gt;</code></pre></div>
+    <p class="d-soft">For other AI work with the design system, <a href="../llms.txt">llms.txt</a> lists the kit’s rules, component API, examples and tokens as plain-text files your assistant can read.</p>
   </section>
   
   <section class="d-section" aria-labelledby="prompts">
     <h2 id="prompts"><span class="d-stepnum">3</span>Example prompts</h2>
     <ul class="d-prompts">
-      <li>Prototype an investment list for a portfolio manager: a table with status and cost, tabs for Draft and Submitted, and a detail page for each investment.</li>
-      <li>Make this clickable: a modal to request revisions on an investment, with a comment and a confirmation.</li>
-      <li>Show the approval flow for a capital plan: submit, review and approve, with what each person sees.</li>
-      <li>Add an empty state, a loading state and an error to the scenarios page.</li>
+      <li>Prototype a request list for a team lead: a table with status, owner and due date, tabs for Open and Closed, and a detail page for each request.</li>
+      <li>Make this clickable: a modal to ask for changes on a submission, with a comment and a confirmation.</li>
+      <li>Show an approval flow: submit, review and approve, with what each person sees.</li>
+      <li>Add an empty state, a loading state and an error to the dashboard.</li>
     </ul>
   </section>
   
+  <section class="d-section" aria-labelledby="check">
+    <h2 id="check"><span class="d-stepnum">4</span>Check it before you share it</h2>
+    <p class="d-soft">A second skill, <b>alloy-check</b>, checks a finished prototype against the design system. It runs four checks and reports what to fix; it changes nothing until you say yes.</p>
+    <ol class="d-steps">
+      <li><b>Tokens.</b> No raw hard-coded values: every colour, space, size, radius, font and shadow comes from a token.</li>
+      <li><b>Components.</b> The screens are built from kit components. Anything that isn’t either gets the right component, or is flagged as something the design system doesn’t have yet, so you know.</li>
+      <li><b>Accessibility.</b> WCAG 2.2 AA, on every screen. The kit components and tokens already meet it, so this mostly catches what was added around them.</li>
+      <li><b>Content.</b> The words follow the design system’s tone, voice and way of writing.</li>
+    </ol>
+    <p class="d-soft"><b>When to run it:</b> right after the prototype is built, so what you review is already close to what should be built; or once at the end, before you send it for review or show it to others.</p>
+    <div class="d-gs__go"><a class="ifs-button ifs-button--secondary ifs-button--l" href="../kit/alloy-check.zip" download><span class="ifs-button__label">Download the check skill</span></a></div>
+    <p class="d-soft">Add it the same way as the prototype skill, then say “check my prototype”. In another AI assistant, copy this prompt:</p>
+    <div class="d-code-wrap"><span data-copy-code></span><pre class="d-code"><code>Check my prototype with the Alloy design system.
+First read https://shinyc01.github.io/catalyst-design-system-2/skill/CHECK.md in full
+and follow it exactly: run all four checks and report before changing anything.
+My prototype: &lt;the file, or paste it here&gt;</code></pre></div>
+  </section>
+  
   <section class="d-section" aria-labelledby="share">
-    <h2 id="share"><span class="d-stepnum">4</span>Share it</h2>
+    <h2 id="share"><span class="d-stepnum">5</span>Share it</h2>
     <p class="d-soft">The skill makes one standalone <code>.html</code> file. It opens in any browser and keeps its look even after the kit changes, so you can send the file as it is. Every screen has its own link (for example <code>#detail</code>) to point people at. Claude can also publish it as a private page you can share.</p>
   </section>
   
   <section class="d-section" aria-labelledby="designer">
-    <h2 id="designer"><span class="d-stepnum">5</span>When to involve a designer</h2>
+    <h2 id="designer"><span class="d-stepnum">6</span>When to involve a designer</h2>
     <ul class="d-list d-soft">
       <li>Before the prototype goes to customers or becomes a spec for developers.</li>
-      <li>When the plan lists something the design system doesn’t have. The prototype shows it as a dashed “Not in DS” box, never a look-alike.</li>
+      <li>When the plan or the check lists something the design system doesn’t have. The prototype shows it as a dashed “Not in DS” box, never a look-alike.</li>
       <li>When the plan flags a clash with the rules, or the idea needs a new pattern or flow.</li>
     </ul>
-  </section>
-  
-  <section class="d-section" aria-labelledby="agents">
-    <h2 id="agents"><span class="d-stepnum">6</span>For AI agents</h2>
-    <p class="d-soft">AI agents read the kit’s own files: the rules, the component API and examples, and the token list. <a href="../llms.txt">llms.txt</a> at the root of this site lists them.</p>
   </section>
   <footer class="d-foot"><div>Feedback on this page: message the design system team. A feedback form is on the roadmap.</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612111738"></script>
+<script src="../data/tokens.js?v=202612112135"></script>
 
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612111738"></script>
-<script src="../assets/shell.js?v=202612111738"></script>
-<script src="../assets/frame.js?v=202612111738"></script>
+<script src="../assets/decided-icons.js?v=202612112135"></script>
+<script src="../assets/shell.js?v=202612112135"></script>
+<script src="../assets/frame.js?v=202612112135"></script>
 </body>
 </html>

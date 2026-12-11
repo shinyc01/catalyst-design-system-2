@@ -211,7 +211,7 @@
 "--color-surface-raised": "Cards and docked panels.",
 "--color-surface-raised-hover": "A clickable card on hover.",
 "--color-surface-raised-pressed": "A clickable card while pressed.",
-"--color-surface-elevation-1": "Floating glass: menus, popovers, the snackbar and drawer.",
+"--color-surface-elevation-1": "Floating glass: menus, popovers, the toast and drawer.",
 "--color-surface-elevation-1-solid": "Floating glass with reduced transparency.",
 "--color-surface-elevation-2": "The grey tooltip and the progress-ring track.",
 "--color-surface-elevation-2-solid": "The solid twin of level 2 glass.",
@@ -239,7 +239,7 @@
 "--color-icon-warning": "Warning icon and dot.",
 "--color-icon-danger": "Danger icon and dot.",
 "--color-border-soft": "Dividers and quiet edges.",
-"--color-border-floating": "The solid 1px edge of every level 2 glass surface (menus, popovers, the snackbar).",
+"--color-border-floating": "The solid 1px edge of every level 2 glass surface (menus, popovers, the toast).",
 "--color-border": "Default outlines and chart gridlines.",
 "--color-border-strong": "Strong edges: selected cards, the zero line, the “current” line.",
 "--color-border-input-strong": "The bottom line of a field.",
@@ -395,8 +395,7 @@
     return h('div', { className: 'fk-tabs' }, h(IFS.Tabs, { id: 'pal-tabs', 'aria-label': 'Palette groups', value: v, onChange: setV, items }),
       h(IFS.TabPanel, { tabsId: 'pal-tabs', value: v }, v === 'gradients'
         ? h('div', { className: 'fk-tabpanel' }, h('p', { className: 'd-soft' }, 'The gradients built into components, drawn from their stop roles. Use the component; don’t make new gradients. The stop roles are in ', h('a', { href: '#colour-roles' }, 'Colour roles'), ', Gradients tab.'),
-            h('div', { className: 'fk-t' }, h(ThemeTable, { rows: PGRAD, useTitle: 'Used on' })),
-            h('p', { className: 'd-small d-softer' }, 'The Light page gradient from Figma is not in the kit yet.'))
+            h('div', { className: 'fk-t' }, h(ThemeTable, { rows: PGRAD, useTitle: 'Used on' })))
         : h('div', { className: 'd-families', dangerouslySetInnerHTML: { __html: ramps(v) } })));
   }
   $('#unused').textContent = 'Not in use, being removed at 3.0, don’t use: ' + UNUSED.map(f => f === 'teal' ? 'neutral teal' : f.replace('-', ' ')).join(', ') + '.';

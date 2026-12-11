@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ToastNotification – Components – Catalyst Design System</title>
-<meta name="description" content="ToastNotification: Rule 14.12; show one with `IFS.toast`.">
+<title>Toast notification – Components – Catalyst Design System</title>
+<meta name="description" content="Toast notification: The toast notification: the result of the person’s own action, or something done elsewhere or by someone else.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612111738">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612111738">
+<link rel="stylesheet" href="../assets/light.css?v=202612112135">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112135">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612111738">
-<link rel="stylesheet" href="../assets/components.css?v=202612111738">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612111738">
+<link rel="stylesheet" href="../assets/site.css?v=202612112135">
+<link rel="stylesheet" href="../assets/components.css?v=202612112135">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612112135">
 </head>
 <body data-root="../" data-page="toast-notification" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,10 +25,10 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#icons-imagery">Icons and imagery</a></div>
-    <h1>ToastNotification</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.16)</span><span><code>IFS.ToastNotification</code></span><span>Figma: snackbar-organism; renamed ToastNotification. IFS.Snackbar is a deprecated alias until 3.0.</span></div>
-    <p class="d-lead">Rule 14.12; show one with <code>IFS.toast</code>.</p>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
+    <h1>Toast notification</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.ToastNotification</code></span><span>Figma: snackbar-organism; renamed ToastNotification. IFS.Snackbar is a deprecated alias until 3.0.</span></div>
+    <p class="d-lead">The toast notification: the result of the person’s own action, or something done elsewhere or by someone else.</p>
     <div id="review-slot" data-component="ToastNotification"></div>
   </header>
 
@@ -44,11 +44,11 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>News the user didn't cause (approved, finished); not a success InlineNotification (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>Rule 14.12; show one with <code>IFS.toast</code>. The toast notification covers two cases: the result of your own action (a title, no avatar, e.g. &quot;Optimization completed&quot;, an optional action such as Undo) and something done elsewhere or by someone else (<code>avatar</code>, Avatar M 32, + title, when it closes by itself it stays in the tray as a <a href="notification-card.html">NotificationCard</a>). The title (Label/M/medium): no place or time. <code>children</code> is one body line, only when it helps, such as why an upload was refused (it was title only); it starts under the title, not under the icon. <code>status=&quot;warning&quot;|&quot;error&quot;</code> adds that status icon before the text (option A, muted: no bar or glow); default none. The icon, the avatar and the actions centre on the title's first line; the text takes all the room the actions leave. Its buttons are Secondary S, never Primary (<a href="../kit/guide/rules.html#r-14-2">rule 14.2</a>), and sit below the text where the title starts; padding <code>--space-stack</code>, as the inline notification. The close is a ghost icon button, &quot;Dismiss&quot;. Width 25rem (400), at most 100%. Placement: the one top-end stack, <a href="../kit/guide/rules.html#r-4-2">rule 4.2</a> (one page margin in, below the header, 8 apart, newest on top).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Info / warning / error about this region, while you view it: use <a href="inline-notification.html">InlineNotification</a> (was <a href="inline-notification.html">Alert</a>).</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Timing (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>): with an action at least 10 s, then until the user's next command elsewhere (a click on a control, an edit, a navigation); without one 5 s by default (5–7 s); hover and focus hold it; Esc closes the newest one without moving focus (<a href="../kit/guide/rules.html#r-9-6">rule 9.6</a>); one action toast at a time; <code>IFS.toast</code> with the same title and text as one still showing restarts that one's timer instead of adding a second. A pattern that renders its own <a href="toast-notification.html">ToastNotification</a> uses <code>IFS.useToastTiming({ action, duration, onClose })</code>. No live role of its own: <code>IFS.toast</code> announces it (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>).</li><li>Motion: slides in 16 from the end side over 100; closes with a fade and 16 back to the end side in 50 (<a href="../kit/guide/rules.html#r-5-1">rule 5.1</a>).</li></ul>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Confirming the person’s own action: saved, published, removed, renamed (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>). Title only, no avatar, often with Undo. Show it with <code>IFS.toast</code>.</li><li>Something done elsewhere or by someone else: their avatar and the title. When it closes it stays in the tray as a <a href="notification-card.html">NotificationCard</a>.</li><li>Offering Undo instead of asking for confirmation (<a href="../kit/guide/rules.html#r-8-24">rule 8.24</a>).</li></ul></div><div class="cp-when__col cp-when__col--no"><h3><span data-live-icon="no"></span>When not to use</h3><ul class="d-list d-soft"><li>Something on the page that needs attention while the person views it: use <a href="inline-notification.html">InlineNotification</a>.</li></ul></div></div><h3 id="how-it-behaves">How it behaves</h3><ul class="d-list d-soft"><li>Styles: default, warning and error. Warning and error add only the status icon before the title.</li><li>The title only: no details, place or time. The close icon button dismisses it.</li></ul>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of ToastNotification the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <p class="d-soft">The kinds of Toast notification the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
     <div class="d-example" data-rows-of="variants">
       
       <div class="d-stage" data-sample data-rows="variants" data-gallery="surfaces.jsx" data-index="2" data-name="ToastNotification" role="region" aria-label="ToastNotification variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
@@ -57,11 +57,11 @@
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <p class="d-soft cp-na">One size: ToastNotification has no <code>size</code> prop.</p>
+    <p class="d-soft cp-na">One size: Toast notification has no <code>size</code> prop.</p>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
-    <p class="d-soft cp-na">The kit gallery has no separate state row for ToastNotification yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <p class="d-soft cp-na">The kit gallery has no separate state row for Toast notification yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
@@ -75,7 +75,7 @@
     <h2 id="placement">Placement and alignment</h2>
     <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
     <h3 id="formatting">Formatting</h3>
-    <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
+    <ul class="d-list d-soft"><li>Past tense, short: “Scenario deleted”. One or two actions at most.</li></ul><p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
   </section>
   <section class="d-section" aria-labelledby="in-context">
     <h2 id="in-context">In context</h2>
@@ -83,7 +83,7 @@
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-<p class="d-soft">ToastNotification has close neighbours. Find the line that fits.</p>
+<p class="d-soft">Toast notification has close neighbours. Find the line that fits.</p>
     <div class="d-table-wrap"><table class="d-table d-table--stack cp-compare"><thead><tr><th scope="col">When</th><th scope="col">Use</th></tr></thead><tbody><tr><td data-label="When">Info / warning / error about this region, while you view it.</td><td data-label="Use"><a href="inline-notification.html">InlineNotification</a> (was <a href="inline-notification.html">Alert</a>)</td></tr><tr><td data-label="When">News the user didn't cause (approved, finished).</td><td data-label="Use">Notification (<a href="notification-card.html">NotificationCard</a> in the tray) + a live <b>ToastNotification</b> with the person's avatar</td></tr></tbody></table></div>
   </section>
   <section class="d-section" aria-labelledby="related">
@@ -122,27 +122,27 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>message reaches screen readers through IFS.announce (the always-present live regions, <a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>), so it is never read twice or missed.</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-19">Rule 9.19</a> Status messages</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>With an action it stays at least 10 seconds, then until the next command; without one about 5 seconds. Hover and focus hold it (<a href="../kit/guide/rules.html#r-14-12">rule 14.12</a>).</li><li>It reaches screen readers through the kit’s live regions, so it is read once (<a href="../kit/guide/rules.html#r-9-19">rule 9.19</a>).</li></ul><ul class="d-rulelist"><li><a href="../kit/guide/rules.html#r-9-19">Rule 9.19</a> Status messages</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.16: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612111738"></script>
-<script src="../data/components.js?v=202612111738"></script>
+<script src="../data/tokens.js?v=202612112135"></script>
+<script src="../data/components.js?v=202612112135"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612111738"></script>
-<script src="../assets/shell.js?v=202612111738"></script>
-<script src="../assets/gallery.js?v=202612111738"></script>
-<script src="../assets/curated.js?v=202612111738"></script>
-<script src="../assets/components.js?v=202612111738"></script>
-<script src="../assets/component-page.js?v=202612111738"></script>
+<script src="../assets/decided-icons.js?v=202612112135"></script>
+<script src="../assets/shell.js?v=202612112135"></script>
+<script src="../assets/gallery.js?v=202612112135"></script>
+<script src="../assets/curated.js?v=202612112135"></script>
+<script src="../assets/components.js?v=202612112135"></script>
+<script src="../assets/component-page.js?v=202612112135"></script>
 </body>
 </html>

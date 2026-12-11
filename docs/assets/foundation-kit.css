@@ -14,8 +14,8 @@
 .fk-t col.fk-c-name { inline-size: 28%; }
 .fk-t--one col.fk-c-theme { inline-size: 36%; }
 .fk-t .d-table td { vertical-align: middle; }
-.fk-t .d-table .fk-cell { background: var(--color-surface-page); color: var(--color-text); }
-.fk-t .d-table .fk-cell--site { background: transparent; }
+.fk-t .d-table td.fk-cell { background: var(--color-surface-page); color: var(--color-text); }
+.fk-t .d-table td.fk-cell--site { background: transparent; }
 .fk-t .d-table td.fk-cell { box-shadow: none; block-size: var(--size-64); font: var(--font-body-s-regular); padding: var(--space-200) var(--space-300); }
 .fk-t .d-table td.fk-cell--site { box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); }
 .fk-cell__in { display: flex; align-items: center; gap: var(--space-100); flex-wrap: wrap; min-inline-size: 0; }

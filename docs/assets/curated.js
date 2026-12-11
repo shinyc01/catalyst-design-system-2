@@ -26,7 +26,7 @@
     Modal: [
       { kind: 'do', cap: 'Ask, then name the consequence', why: 'Title as a question, the short verb on the button (rule 8.24).',
         render: () => h(I.Modal, { inline: true, title: 'Delete this scenario?', secondaryAction: { label: 'Cancel' }, primaryAction: { label: 'Delete' } }, h('p', null, 'Its 4 alternatives are deleted too. This cannot be undone.')) },
-      { kind: 'dont', cap: 'Confirm something you can undo', why: 'Act at once and offer Undo in a snackbar instead.',
+      { kind: 'dont', cap: 'Confirm something you can undo', why: 'Act at once and offer Undo in a toast instead.',
         render: () => h(I.Modal, { inline: true, title: 'Rename this scenario?', secondaryAction: { label: 'Cancel' }, primaryAction: { label: 'Yes, rename' } }, h('p', null, 'Are you sure you want to rename it?')) },
     ],
   };

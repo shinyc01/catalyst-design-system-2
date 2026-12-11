@@ -1,4 +1,4 @@
-/* Home and the "Just looking" page: a small sample screen drawn by the kit (neutral demo data), in the hero and in every
+/* Home: a small sample screen drawn by the kit (neutral demo data), in the hero and in every
    [data-sample-screen] (the showcase sets each one's theme). The landing's doors are plain links; their icons are drawn here. */
 (function () {
   const { h, T } = window.DOCS;

@@ -58,8 +58,9 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 .d-group__head h3 { font: var(--font-heading-h3-medium); letter-spacing: var(--font-heading-h3-medium-tracking); display: flex; align-items: baseline; gap: var(--space-300); }
 .d-group__n { color: var(--color-text-softer); }
 .d-comp-grid { list-style: none; margin: var(--space-200) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-300); }
-.d-comp__link { display: flex; flex-direction: column; block-size: 100%; border-radius: var(--radius-card); background: var(--color-surface-raised); color: var(--color-text); text-decoration: none; overflow: hidden; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-softer); }
-.d-comp__link:hover { background: var(--color-surface-raised-hover); }
+.d-comp__link { display: flex; flex-direction: column; block-size: 100%; border-radius: var(--radius-card); background: var(--color-surface-raised); color: var(--color-text); text-decoration: none; overflow: hidden; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.d-comp__link:hover { background: var(--color-surface-raised-hover); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover); }
+.d-comp__link:active { background: var(--color-surface-raised-pressed); }
 .d-comp__link:hover .d-comp__name { text-decoration: underline; text-underline-offset: 0.2em; }
 /* Thumbnail: the component's first gallery row, drawn live by the kit at half size; inert (the card is the link) */
 .d-comp__thumb { position: relative; display: block; block-size: 7.5rem; margin: var(--space-200) var(--space-200) 0; border-radius: var(--radius-control); overflow: hidden; background: var(--color-surface-page); pointer-events: none; }
@@ -75,11 +76,6 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 .d-review-badge:empty { display: none; }
 
 /* Overview, Dec 7: Find by task (rows of the kit's "pick the right component" table) and a compact grid without thumbnails */
-.d-tasks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-800); }
-.d-task { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-50) var(--space-400); align-content: start; padding-block: var(--space-300); box-shadow: inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft); }
-.d-task__need { grid-row: span 2; }
-.d-task__not { color: var(--color-text-softer); }
-.d-task__not:empty { display: none; }
 .d-comp-grid--compact { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--space-200); }
 .d-comp-grid--compact .d-comp__text { padding: var(--space-300) var(--space-400); }
 .d-comp-grid--compact .d-comp__badges { margin-block-start: 0; padding: 0 var(--space-400) var(--space-300); }
@@ -148,7 +144,7 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
 .d-steps li::marker { color: var(--color-text-softer); font-variant-numeric: var(--font-numeric); }
 .d-inprogress { display: flex; gap: var(--space-300); align-items: flex-start; padding: var(--space-400); border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); color: var(--color-text-soft); }
 
-@media (max-width: 1023px) { .d-preview-pair, .d-tasks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1023px) { .d-preview-pair { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 719px) {
   .d-stage { padding: var(--space-400); }
   .d-stage .g-label { inline-size: 100%; }
@@ -156,10 +152,11 @@ details.d-code-more[open] > summary { margin-block-end: var(--space-300); }
   .d-rv { padding: var(--space-400); }
   .d-rulelist li { flex-direction: column; gap: var(--space-50); }
   .d-comp-grid { grid-template-columns: minmax(0, 1fr); }
-  .d-task { grid-template-columns: minmax(0, 1fr); }
-  .d-task__need { grid-row: auto; font: var(--font-label-m-medium); letter-spacing: var(--font-label-m-medium-tracking); }
   .d-filter { position: static; }
 }
 /* Status legend on the overview (owner Dec 10): what each component badge means, with its count. */
 .d-status-legend { display: flex; flex-direction: column; gap: var(--space-200); margin: var(--space-400) 0 0; padding: 0; list-style: none; }
 .d-status-legend li { display: grid; grid-template-columns: 10rem 1fr auto; align-items: baseline; gap: var(--space-400); max-inline-size: 48rem; }
+/* Owner Dec 11: the status sits on the title line of every card, at the end side. */
+.d-comp__title { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-200); }
+.d-comp__title .d-status { flex: none; }

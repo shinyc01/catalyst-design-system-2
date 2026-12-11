@@ -7,14 +7,14 @@
 <title>Skeleton – Components – Catalyst Design System</title>
 <meta name="description" content="Skeleton: A grey placeholder in the shape of content that is loading.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612111738">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612111738">
+<link rel="stylesheet" href="../assets/light.css?v=202612112135">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112135">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612111738">
-<link rel="stylesheet" href="../assets/components.css?v=202612111738">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612111738">
+<link rel="stylesheet" href="../assets/site.css?v=202612112135">
+<link rel="stylesheet" href="../assets/components.css?v=202612112135">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612112135">
 </head>
 <body data-root="../" data-page="skeleton" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">6 · Feedback and status</a></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#feedback">5 · Feedback and status</a></div>
     <h1>Skeleton</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.16)</span><span><code>IFS.Skeleton</code></span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--success" title="Stable: reviewed and ready to use.">Stable</span><span>Updated Dec 10, 2026 (kit 2.0.17)</span><span><code>IFS.Skeleton</code></span></div>
     <p class="d-lead">A grey placeholder in the shape of content that is loading.</p>
     <div id="review-slot" data-component="Skeleton"></div>
   </header>
@@ -44,7 +44,7 @@
   <div class="d-tabpanel" id="tab-usage" data-tab="usage" data-label="Usage" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
-<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Loading.</li><li>One skeleton look for every loading variant: static shapes on <code>--color-background-skeleton</code> (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on <code>--motion-loop-pulse</code> (1.6 s, linear); no shimmer. The class is <code>.ifs-sk</code>; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. <a href="skeleton.html">Skeleton</a> alone draws a shape, only for an owning component without a Loading variant; <code>Skeleton loading</code> wraps the component that owns the async data: it waits 300 ms, keeps the skeleton at least 300 ms, announces, then swaps in the content (G6-5, <a href="loading-region.html">LoadingRegion</a> is an alias until 3.0). The fill <code>--color-background-skeleton</code> reads <code>--color-background-neutral-soft</code> in both themes (G6-5). Which indicator, when: <a href="../kit/guide/rules.html#r-8-23">rule 8.23</a>.</li></ul></div></div>
+<div class="cp-when"><div class="cp-when__col cp-when__col--yes"><h3><span data-live-icon="yes"></span>When to use</h3><ul class="d-list d-soft"><li>Loading.</li><li>One skeleton look for every loading variant: static shapes on <code>--color-background-skeleton</code> (Figma background/elevation-1/secondary) with a slow pulse, opacity 1 → 0.5 → 1 on <code>--motion-loop-pulse</code> (1.6 s, linear); no shimmer. The class is <code>.ifs-sk</code>; every Loading variant (stat, content, file, user and version cards, avatar, badge, indicator, readiness, chart, home-row card, node card, trace solution, table cells) uses it. Reduced motion: no pulse, the shapes stay. <a href="skeleton.html">Skeleton</a> alone draws a shape, only for an owning component without a Loading variant; <code>Skeleton loading</code> wraps the component that owns the async data: it waits 300 ms, keeps the skeleton at least 300 ms, announces, then swaps in the content (G6-5, <a href="skeleton.html">LoadingRegion</a> is an alias until 3.0). The fill <code>--color-background-skeleton</code> reads <code>--color-background-neutral-soft</code> in both themes (G6-5). Which indicator, when: <a href="../kit/guide/rules.html#r-8-23">rule 8.23</a>.</li></ul></div></div>
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
@@ -98,7 +98,7 @@
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
-<div class="cp-related"><div><h3>Components</h3><ul><li><a href="loading-region.html">LoadingRegion</a></li><li><a href="region-state.html">RegionState</a></li><li><a href="inline-loading.html">InlineLoading</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-8-23">8.23</a> Loading: prefer a skeleton</li><li><a href="../kit/guide/rules.html#r-9-9">9.9</a> <code>Skeleton loading</code> (wrapped around content, was <code>LoadingRegion</code>) announces &quot;Loading &lt;label&gt;&quot; and &quot;Loaded&quot;; the <code>RegionState cause=&quot;loading&quot;</code> it shows for an unknown shape has no live role of its own (<code>announce={false}</code>), so nothing is read twice (a standalone <code>RegionState cause=&quot;loading&quot;</code> keeps its polite role)</li></ul></div></div>
+<div class="cp-related"><div><h3>Components</h3><ul><li><a href="region-state.html">RegionState</a></li><li><a href="inline-loading.html">InlineLoading</a></li></ul></div><div><h3>Foundations</h3><ul><li><a href="../foundations/content.html">Content</a>: labels and messages</li><li><a href="../foundations/interaction.html">Interaction</a>: states and the focus ring</li><li><a href="../foundations/a11y.html">Accessibility</a></li></ul></div><div><h3>Rules</h3><ul><li><a href="../kit/guide/rules.html#r-8-23">8.23</a> Loading: prefer a skeleton</li><li><a href="../kit/guide/rules.html#r-9-9">9.9</a> <code>Skeleton loading</code> (wrapped around content, was <code>LoadingRegion</code>) announces &quot;Loading &lt;label&gt;&quot; and &quot;Loaded&quot;; the <code>RegionState cause=&quot;loading&quot;</code> it shows for an unknown shape has no live role of its own (<code>announce={false}</code>), so nothing is read twice (a standalone <code>RegionState cause=&quot;loading&quot;</code> keeps its polite role)</li></ul></div></div>
   </section>
   </div>
 
@@ -146,21 +146,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.16: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612111738"></script>
-<script src="../data/components.js?v=202612111738"></script>
+<script src="../data/tokens.js?v=202612112135"></script>
+<script src="../data/components.js?v=202612112135"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612111738"></script>
-<script src="../assets/shell.js?v=202612111738"></script>
-<script src="../assets/gallery.js?v=202612111738"></script>
-<script src="../assets/curated.js?v=202612111738"></script>
-<script src="../assets/components.js?v=202612111738"></script>
-<script src="../assets/component-page.js?v=202612111738"></script>
+<script src="../assets/decided-icons.js?v=202612112135"></script>
+<script src="../assets/shell.js?v=202612112135"></script>
+<script src="../assets/gallery.js?v=202612112135"></script>
+<script src="../assets/curated.js?v=202612112135"></script>
+<script src="../assets/components.js?v=202612112135"></script>
+<script src="../assets/component-page.js?v=202612112135"></script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+/* Overview pages (owner Dec 11, option B): pictures on the Components, Foundations and Patterns overview cards. Tokens only. */
+.ov-pic { position: relative; flex: none; block-size: 7.5rem; overflow: hidden; border-radius: var(--radius-control); background: var(--color-surface-secondary); pointer-events: none; }
+.d-comp .ov-pic { block-size: 6.5rem; border-radius: 0; border-block-end: var(--border-width-default) solid var(--color-border-softer); }
+.ov-pic__in { position: absolute; inset-block-start: var(--space-300); inset-inline-start: var(--space-300); transform: scale(.5); transform-origin: top left; inline-size: 200%; }
+.ov-pic--center { display: flex; align-items: center; justify-content: center; gap: var(--space-200); padding: var(--space-300); }
+/* small drawings */
+.ov-sw { inline-size: 1.75rem; block-size: 3rem; border-radius: var(--radius-control); }
+.ov-aa { font: var(--font-heading-h1-medium); color: var(--color-text); }
+.ov-lines { display: flex; flex-direction: column; gap: var(--space-100); }
+.ov-lines i { display: block; block-size: var(--space-100); border-radius: var(--radius-control); background: var(--color-border); }
+.ov-cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-100); inline-size: 70%; block-size: 70%; }
+.ov-cols i { background: var(--color-data-viz-categorical-1); opacity: .35; border-radius: var(--radius-control); }
+.ov-shape { inline-size: 2.5rem; block-size: 2.5rem; background: var(--color-surface-raised); box-shadow: inset 0 0 0 var(--border-width-emphasis) var(--color-border-strong); }
+.ov-bars { display: flex; align-items: flex-end; gap: var(--space-100); block-size: 70%; }
+.ov-bars i { inline-size: 1rem; border-radius: var(--radius-control) var(--radius-control) 0 0; }
+.ov-chip { padding: var(--space-100) var(--space-200); border-radius: var(--radius-control); background: var(--color-surface-raised); color: var(--color-text); font: var(--font-code-m-regular, var(--font-body-s-regular)); }
+/* pattern wireframes */
+.ov-wire { position: absolute; inset: var(--space-300); display: grid; gap: var(--space-100); }
+.ov-wire i { display: block; border-radius: var(--radius-control); background: var(--color-surface-raised); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.ov-wire i.ov-acc { background: var(--color-data-viz-categorical-1); opacity: .5; box-shadow: none; }
+.ov-pic__one { flex: none; transform-origin: center; pointer-events: none; }
+.ov-pic__one > * { margin: 0 !important; }
+.d-tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-400); } /* owner Dec 11: three to a row, bigger tiles */
+@media (max-width: 1023px) { .d-tiles--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .d-tiles--3 { grid-template-columns: minmax(0, 1fr); } }
+/* Owner Dec 11: bigger cards on the Components overview, three to a row (two below 1024, one on phones). */
+body[data-overview="components"] .d-comp-grid--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-400); }
+@media (max-width: 1023px) { body[data-overview="components"] .d-comp-grid--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { body[data-overview="components"] .d-comp-grid--compact { grid-template-columns: minmax(0, 1fr); } }

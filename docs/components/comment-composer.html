@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CommentComposer – Components – Catalyst Design System</title>
-<meta name="description" content="CommentComposer: Molecule + stacked thread indicators; used at anchored threads with history.">
+<title>Comment composer – Components – Catalyst Design System</title>
+<meta name="description" content="Comment composer: Molecule + stacked thread indicators; used at anchored threads with history.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612111738">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612111738">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612111738">
+<link rel="stylesheet" href="../assets/light.css?v=202612112135">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112135">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112135">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612111738">
-<link rel="stylesheet" href="../assets/components.css?v=202612111738">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612111738">
+<link rel="stylesheet" href="../assets/site.css?v=202612112135">
+<link rel="stylesheet" href="../assets/components.css?v=202612112135">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612112135">
 </head>
 <body data-root="../" data-page="comment-composer" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -25,9 +25,9 @@
 <div class="d-content">
 
   <header class="d-head">
-    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#collaboration">11 · Collaboration and comments</a></div>
-    <h1>CommentComposer</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 11, 2026 (kit 2.0.16)</span><span><code>IFS.CommentComposer</code></span><span>Figma: comment-input-atom</span></div>
+    <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#collaboration">10 · Collaboration and comments</a></div>
+    <h1>Comment composer</h1>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--warning" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 11, 2026 (kit 2.0.17)</span><span><code>IFS.CommentComposer</code></span><span>Figma: comment-input-atom</span></div>
     <p class="d-lead">Molecule + stacked thread indicators; used at anchored threads with history.</p>
     <div id="review-slot" data-component="CommentComposer"></div>
   </header>
@@ -48,7 +48,7 @@
   </section>
   <section class="d-section" aria-labelledby="variants">
     <h2 id="variants">Variants</h2>
-    <p class="d-soft">The kinds of CommentComposer the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
+    <p class="d-soft">The kinds of Comment composer the kit has, drawn live. Sizes and states have their own sections; the code for each example is in the Code tab.</p>
     <div class="d-example" data-rows-of="variants">
       
       <div class="d-stage" data-sample data-rows="variants" data-gallery="activity.jsx" data-index="4" data-name="CommentComposer" role="region" aria-label="CommentComposer variants, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
@@ -57,7 +57,7 @@
   </section>
   <section class="d-section" aria-labelledby="sizes">
     <h2 id="sizes">Sizes</h2>
-    <p class="d-soft cp-na">One size: CommentComposer has no <code>size</code> prop.</p>
+    <p class="d-soft cp-na">One size: Comment composer has no <code>size</code> prop.</p>
   </section>
   <section class="d-section" aria-labelledby="states">
     <h2 id="states">States</h2>
@@ -66,11 +66,11 @@
       
       <div class="d-stage" data-sample data-rows="states" data-gallery="activity.jsx" data-index="4" data-name="CommentComposer" role="region" aria-label="CommentComposer states, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div>
     </div>
-    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for CommentComposer yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
+    <p class="d-soft cp-na" data-rows-none="states" hidden>The kit gallery has no separate state row for Comment composer yet. Its hover, pressed, focus and disabled looks follow the <a href="../foundations/interaction.html">Interaction foundation</a>.</p>
   </section>
   <section class="d-section" aria-labelledby="anatomy">
     <h2 id="anatomy">Anatomy</h2>
-    <p class="d-soft">CommentComposer is built from these parts. Each is part of it and is never placed on its own.</p>
+    <p class="d-soft">Comment composer is built from these parts. Each is part of it and is never placed on its own.</p>
     <h3 id="comment-mention-menu">CommentMentionMenu</h3>
     <p class="d-soft">The list of people that opens when you type @ in a comment. In the kit as <code>IFS.CommentMentionMenu</code>.</p>
     <div class="d-example"><div class="d-stage" data-gallery="patterns-comments.jsx" data-index="2" data-name="CommentMentionMenu" role="region" aria-label="CommentMentionMenu example, live" tabindex="0"><p class="d-softer d-stage__fallback">Live examples load with JavaScript.</p></div></div>
@@ -93,7 +93,7 @@
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
-    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for CommentComposer yet. The Overview says when to use it.</p>
+    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for Comment composer yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -149,21 +149,21 @@
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.16: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.17: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612111738"></script>
-<script src="../data/components.js?v=202612111738"></script>
+<script src="../data/tokens.js?v=202612112135"></script>
+<script src="../data/components.js?v=202612112135"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612111738"></script>
-<script src="../assets/shell.js?v=202612111738"></script>
-<script src="../assets/gallery.js?v=202612111738"></script>
-<script src="../assets/curated.js?v=202612111738"></script>
-<script src="../assets/components.js?v=202612111738"></script>
-<script src="../assets/component-page.js?v=202612111738"></script>
+<script src="../assets/decided-icons.js?v=202612112135"></script>
+<script src="../assets/shell.js?v=202612112135"></script>
+<script src="../assets/gallery.js?v=202612112135"></script>
+<script src="../assets/curated.js?v=202612112135"></script>
+<script src="../assets/components.js?v=202612112135"></script>
+<script src="../assets/component-page.js?v=202612112135"></script>
 </body>
 </html>

@@ -17,6 +17,7 @@ Decided Nov 25, 2026 (G7). One page: what each kind of release may change, how l
 | 2.0.14 | Dec 10 | The owner's answers to the 2.0.13 follow-ups: Light chart hover dims solidly (never see-through), stronger red and info badge text on table rows, the Dark compare-dropdown edge (Dark lines below core 300 only for states), plain-disable marks; the 14 data components back in `dist/api.md` and on the site; a review status on every docs page (full list: README › 2.0.14) |
 | 2.0.15 | Dec 10 | The owner's Dec 10 evening answers: the Dark soft line back to core 200 (the one Dark line at rest below core 300), no divider between side nav groups, a see-through Light side nav title; every docs foundation page rewritten for non-designers, and the docs site drawn with the kit's NavBar and SideNav (full list: README › 2.0.15) |
 | 2.0.16 | Dec 11 | The owner's Dec 11 answers: Dark lines back to their Dec 3 steps (no line at rest below core 200), one state set for clickable cards, chart labels that fit or move to the legend and take white or black by the mark colour, Light cards white 60 with darker chart colours (8-C1 E) on a plain lavender page, side nav spacing |
+| 2.0.17 | Dec 11 | The owner's Dec 11 evening answers: Light table card white 30, a whole example Form and a Label component, required examples on every field, Chip kinds, Badge for categories, the prototype and check skills, and the docs site's public / review split |
 | 2.1.0 | Dec 4 | Phase 1 done; the first release judged by this policy (SemVer from here; KP2, decided Nov 30) |
 
 ## Semantic versioning, from 2.1.0
@@ -39,13 +40,15 @@ Releases before 2.1.0 (2.0.0–2.0.6, 2.0.7, 2.0.8, 2.0.9, 2.0.10, 2.0.11, 2.0.1
 
 Every release in the README "Versions" list uses these headings, in this order, and leaves out the empty ones: **Added · Changed · Deprecated · Removed · Fixed**.
 
-## Starting (another product)
+## Starting (a prototype for another product)
+
+The kit is a design reference, not a production library (owner Dec 11): its code hasn't been reviewed by a developer, so a product builds in its own stack and matches the kit; only prototypes load it.
 
 - Pin a version: the `dist/` of tag `v2.0.12` (for example `https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.12/dist/ifs-ds.js` and `.css`), never the GitHub Pages build on `main`.
 - Start from `template.html` with the pinned URLs.
 - Read `guide/rules.md`, then `guide/components.md`, `dist/api.md` (props) and `guide/words.md` (words).
 
-## Upgrading (another product)
+## Upgrading (a prototype for another product)
 
 - Pin an exact version (for example the `dist/` of tag `v2.1.0`), never "latest".
 - Read the changelog between your version and the new one; act on Deprecated and Removed.

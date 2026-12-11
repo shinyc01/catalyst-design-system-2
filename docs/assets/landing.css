@@ -154,7 +154,7 @@
 .lp-d .lp-hero__foot { display: flex; justify-content: space-between; align-items: end; gap: var(--space-800); flex-wrap: wrap; }
 .lp-d .lp-hero .lp-lead { color: var(--color-text); }
 .lp-d .lp-reveal { transition-duration: 900ms; }
-.lp-d .lp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); border-radius: var(--radius-card); overflow: hidden; }
+.lp-d .lp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); /* three doors (owner Dec 11: no Just looking around) */ box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); border-radius: var(--radius-card); overflow: hidden; }
 .lp-d .lp-tile { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-800); min-block-size: 14rem; padding: var(--space-600); text-decoration: none; box-shadow: inset calc(-1 * var(--border-width-default)) calc(-1 * var(--border-width-default)) 0 var(--color-border-soft); transition: background var(--motion-duration-200) var(--motion-ease-standard), opacity 900ms var(--motion-ease-enter), transform 900ms var(--motion-ease-enter); }
 .lp-d .lp-tile:hover { background: var(--color-surface-raised-hover); }
 .lp-d .lp-tile__text { display: flex; flex-direction: column; gap: var(--space-200); }
@@ -194,7 +194,6 @@
 .lp-d .proto__who { font: var(--font-label-s-medium); color: var(--color-text-softer); }
 .lp-d .proto__screen { align-self: stretch; padding: var(--space-400); border-radius: var(--radius-floating); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
 @media (max-width: 1023px) {
-  .lp-d .lp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-d .lp-row, .lp-d .lp-row:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: var(--space-600); }
   .lp-d .lp-row:nth-child(even) .lp-row__text { order: 0; }
 }
