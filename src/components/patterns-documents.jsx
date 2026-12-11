@@ -100,7 +100,7 @@ function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = t
 /* ------------------------------------------------------------------------------------------ */
 // Figma: bar-chart-item (key 44fcce06…; Patterns copy 12:107849). One filled segment of a bar chart.
 // Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
-// colour token — overrides color; with fill on a light colour set --bar-ink to --color-text-inverse), number (Figma bool, show the label, default true), children = label (default "40%").
+// colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%").
 // A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
 // the screen keeps the value visible elsewhere: the chart's table view, or a `.ifs-bar-values` line under the row, which shows in a narrow
 // content area (A11Y H4, Dec 1; a `title` alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so
@@ -108,6 +108,21 @@ function MapPinPole({ symbol = 'pin', number = '235', showNumber = true, pin = t
 function BarChartItem({ color = 1, fill, number = true, children = '40%', className, style, ...rest }) {
   const ref = React.useRef(null), labelRef = React.useRef(null);
   const [fits, setFits] = React.useState(true);
+  // 8-B1 C (owner Dec 11): the label ink is measured on the bar's own colour, white (--color-text-on-solid) or black (--color-text-on-solid-dark),
+  // whichever contrasts more; the same colour gets the same ink in both themes (was --color-text / --color-text-inverse by slot, which flipped in Light)
+  const [ink, setInk] = React.useState(undefined);
+  React.useLayoutEffect(() => {
+    const el = ref.current; if (!el || !number || typeof getComputedStyle === 'undefined') return;
+    const lum = c => { const s = String(c).trim(); let v;
+      if (s[0] === '#') { const x = s.length === 4 ? s.slice(1).split('').map(ch => ch + ch).join('') : s.slice(1, 7); v = [0, 2, 4].map(i => parseInt(x.slice(i, i + 2), 16)); }
+      else v = (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+      if (v.length < 3 || v.some(isNaN)) return null;
+      const [r, g, b] = v.map(n => { n /= 255; return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const cs = getComputedStyle(el), f = lum(cs.backgroundColor), w = lum(cs.getPropertyValue('--color-text-on-solid')), k = lum(cs.getPropertyValue('--color-text-on-solid-dark'));
+    if (f == null || w == null || k == null) return;
+    const cr = (a, b2) => (Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05);
+    setInk(cr(f, w) >= cr(f, k) ? 'var(--color-text-on-solid)' : 'var(--color-text-on-solid-dark)');
+  });
   React.useLayoutEffect(() => {
     const el = ref.current, lab = labelRef.current;
     if (!el || !lab) return undefined;
@@ -124,7 +139,7 @@ function BarChartItem({ color = 1, fill, number = true, children = '40%', classN
     return () => ro.disconnect();
   }, [number, children]);
   return (
-    <div ref={ref} className={cx('ifs-bar-item', `ifs-bar-item--c${color}`, (!number || !fits) && 'ifs-bar-item--bare', className)} style={{ ...(fill ? { '--bar-fill': fill } : null), ...style }} {...rest}>
+    <div ref={ref} className={cx('ifs-bar-item', `ifs-bar-item--c${color}`, (!number || !fits) && 'ifs-bar-item--bare', className)} style={{ ...(fill ? { '--bar-fill': fill } : null), ...(ink ? { '--bar-ink': ink } : null), ...style }} {...rest}>
       {number && <span ref={labelRef} className={fits ? 'ifs-bar-item__label' : 'ifs-sr-only'}>{children}</span>}
     </div>
   );

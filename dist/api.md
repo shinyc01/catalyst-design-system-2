@@ -943,7 +943,7 @@ items inside each, both squarified, so a group stays together), 1 px card-colour
 family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels; default the i-th family);
 its biggest item takes the family's dark colour (sequential step 2, = the legend swatch) and the next ones step up its ramp (3, 4 …),
 so neighbours in a group stay apart. The legend names the groups (hovering one dims the others). Name + value sit inside a tile when
-they fit (the label in --color-text or --color-text-inverse by contrast, rule 10.11), otherwise the tile is unlabelled (tooltip and
+they fit (the label in --color-text-on-solid or -on-solid-dark by contrast, rule 10.11), otherwise the tile is unlabelled (tooltip and
 table still give it). Hover or focus a tile: the others dim; the tooltip gives the value (and delta) and the item's breakdown
 (details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.
 Props: data = [{ label, value, group?, delta?, details?: [{ label, value }] }], groups = [{ key, label, color? }] (no groups = one
@@ -2416,7 +2416,7 @@ defect = MapPinDefect props (symbol=defect), state default|selected (forced, gal
 ------------------------------------------------------------------------------------------ 
 Figma: bar-chart-item (key 44fcce06…; Patterns copy 12:107849). One filled segment of a bar chart.
 Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
-colour token — overrides color; with fill on a light colour set --bar-ink to --color-text-inverse), number (Figma bool, show the label, default true), children = label (default "40%").
+colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%").
 A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
 the screen keeps the value visible elsewhere: the chart's table view, or a `.ifs-bar-values` line under the row, which shows in a narrow
 content area (A11Y H4, Dec 1; a `title` alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so

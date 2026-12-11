@@ -91,19 +91,20 @@ button.ifs-pin-defect{cursor:pointer}
 .ifs-bar-values{display:none;margin:0;margin-block-start:var(--space-100);color:var(--color-text-soft);font:var(--font-body-m-regular);letter-spacing:var(--font-body-m-regular-tracking)}
 @container content (max-width:37.4375rem){.ifs-bar-values{display:block}}
 /* 2.0.6 (D8): the colour index is the categorical slot (1–12, rule 10.7); the old dark solid set data-N is deprecated. In-bar labels pass 4.5:1:
-   white on the dark slots (odd, 4.6–5.1:1), black on the light slots (even, 12.8–14.7:1). */
-.ifs-bar-item--c1{--bar-fill:var(--color-data-viz-categorical-1)}
-.ifs-bar-item--c2{--bar-fill:var(--color-data-viz-categorical-2);--bar-ink:var(--color-text-inverse)}
-.ifs-bar-item--c3{--bar-fill:var(--color-data-viz-categorical-3)}
-.ifs-bar-item--c4{--bar-fill:var(--color-data-viz-categorical-4);--bar-ink:var(--color-text-inverse)}
-.ifs-bar-item--c5{--bar-fill:var(--color-data-viz-categorical-5)}
-.ifs-bar-item--c6{--bar-fill:var(--color-data-viz-categorical-6);--bar-ink:var(--color-text-inverse)}
-.ifs-bar-item--c7{--bar-fill:var(--color-data-viz-categorical-7)}
-.ifs-bar-item--c8{--bar-fill:var(--color-data-viz-categorical-8);--bar-ink:var(--color-text-inverse)}
-.ifs-bar-item--c9{--bar-fill:var(--color-data-viz-categorical-9)}
-.ifs-bar-item--c10{--bar-fill:var(--color-data-viz-categorical-10);--bar-ink:var(--color-text-inverse)}
-.ifs-bar-item--c11{--bar-fill:var(--color-data-viz-categorical-11)}
-.ifs-bar-item--c12{--bar-fill:var(--color-data-viz-categorical-12);--bar-ink:var(--color-text-inverse)}
+   white on the dark slots, black on the light slots, the same in both themes (8-B1 C, owner Dec 11; fixed on-solid inks). These are the
+   fallback before paint: BarChartItem measures its own fill and sets --bar-ink to whichever of the two contrasts more. */
+.ifs-bar-item--c1{--bar-fill:var(--color-data-viz-categorical-1);--bar-ink:var(--color-text-on-solid)}
+.ifs-bar-item--c2{--bar-fill:var(--color-data-viz-categorical-2);--bar-ink:var(--color-text-on-solid-dark)}
+.ifs-bar-item--c3{--bar-fill:var(--color-data-viz-categorical-3);--bar-ink:var(--color-text-on-solid)}
+.ifs-bar-item--c4{--bar-fill:var(--color-data-viz-categorical-4);--bar-ink:var(--color-text-on-solid-dark)}
+.ifs-bar-item--c5{--bar-fill:var(--color-data-viz-categorical-5);--bar-ink:var(--color-text-on-solid)}
+.ifs-bar-item--c6{--bar-fill:var(--color-data-viz-categorical-6);--bar-ink:var(--color-text-on-solid-dark)}
+.ifs-bar-item--c7{--bar-fill:var(--color-data-viz-categorical-7);--bar-ink:var(--color-text-on-solid)}
+.ifs-bar-item--c8{--bar-fill:var(--color-data-viz-categorical-8);--bar-ink:var(--color-text-on-solid-dark)}
+.ifs-bar-item--c9{--bar-fill:var(--color-data-viz-categorical-9);--bar-ink:var(--color-text-on-solid)}
+.ifs-bar-item--c10{--bar-fill:var(--color-data-viz-categorical-10);--bar-ink:var(--color-text-on-solid-dark)}
+.ifs-bar-item--c11{--bar-fill:var(--color-data-viz-categorical-11);--bar-ink:var(--color-text-on-solid)}
+.ifs-bar-item--c12{--bar-fill:var(--color-data-viz-categorical-12);--bar-ink:var(--color-text-on-solid-dark)}
 .ifs-vbar{display:inline-flex;flex-direction:column;justify-content:flex-end;gap:var(--space-50);box-sizing:border-box;width:104px;height:200px;
   padding:var(--space-50);border-radius:var(--radius-control);margin:0;border:0;background:none;outline:none}
 .ifs-vbar > .ifs-bar-item{height:auto;flex:var(--seg) 1 0;min-height:4px}

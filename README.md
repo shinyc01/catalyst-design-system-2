@@ -222,6 +222,8 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Donut and pie: a share % sits on its slice only when its whole label fits inside the slice, otherwise it moves to the legend row. Labels on chart marks (slices, bars, treemap tiles) pick white or black from the mark's colour alone, so Light matches Dark (was flipped with the theme).
     - Donut centre value one step smaller (Heading/H4) when the H3 would touch the ring; a pie whose slices mostly can't hold their % shows every % in the legend.
     - Light: every card white 60 (was white 40; the table card was white 50), and every chart colour darker (8-C1 E: dark slots step 1, light slots step 4 of their family), so every chart mark passes 3:1 on the card. The Light page stays plain lavender 100, no gradient.
+    - `BarChartItem`: the label ink is measured on the bar colour (white or black, whichever passes; 8-B1 C), the same in both themes (was flipped in Light).
+    - Light notification cards: white 60 at rest like every card, hover 75, pressed 50 (were 40 / 75 / 60).
     - `SideNav`: 8 above the title (was 16), about twice the room between the title and the first row (20, was 12), and rows sit close: space only comes with a section title or between sections (top-level rows were 8 apart).
     - `CompareHeader`: the "Compare to" label reads `--color-text-soft` (Light core 300, was core 750; Dark unchanged).
 - **2.0.15** (Dec 10): the Dark soft line back to core 200; no divider between side nav groups; no white box behind the Light side nav title; every docs foundation page rewritten.

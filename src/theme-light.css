@@ -40,12 +40,12 @@
 --color-background-badge-neutral:var(--color-background-neutral-soft); /* owner Dec 10 (Badge-2): Light keeps the neutral badge where it was */
 --color-background-counter:var(--palette-muted-purple-500-alpha-10); /* owner Dec 4: badges and counters muted purple 10% everywhere (were solid white) */ /* Figma Light: owner Dec 4, levels B: pressed darker than hover (Dec 3 draft: white-alpha-90) */
 --color-surface-row:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: white-alpha-90) */
-/* Notification tray (owner Dec 10): the page colour at 85% with blur (the screen shows through, tinted like the page); cards white 50 (as
-   --color-surface-table-card), hover one step stronger on the white ladder (75), pressed one step under hover (60) */
+/* Notification tray (owner Dec 10): the page colour at 85% with blur (the screen shows through, tinted like the page); cards white 60 like
+   every Light card (owner Dec 11), hover one step stronger on the white ladder (75), pressed one step under rest (50) */
 --color-surface-notification-tray:color-mix(in srgb,var(--color-surface-page) 85%,var(--color-background-transparent));
---color-surface-notification:var(--palette-white-alpha-40); /* owner Dec 10: as the Light page cards (white 40) */
+--color-surface-notification:var(--palette-white-alpha-60); /* owner Dec 11: white 60 like every Light card (was white 40) */
 --color-surface-notification-hover:var(--palette-white-alpha-75);
---color-surface-notification-pressed:var(--palette-white-alpha-60);
+--color-surface-notification-pressed:var(--palette-white-alpha-50); /* owner Dec 11: one step under rest (white 60), so pressed still shows (was white 60) */
 --color-surface-notification-layer:var(--palette-white-alpha-20); /* owner Dec 10: the layers behind a collapsed group sit lower than the white 40 card, closer to the tray */
 --color-background-notification-count:var(--palette-core-1000); /* owner Dec 10: the group counter is solid white, no see-through */
 /* Text (ladder: the Dark page and text swap ends; soft and softer mirror #cccccc -> #333333, #999999 -> #666666) */

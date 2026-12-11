@@ -506,7 +506,7 @@ function DataVizTooltip({ title, subtitle, value, delta, items = [], showValue =
   );
 }
 
-// Text on a mark (slice labels): --color-text or --color-text-inverse, whichever has the higher contrast on that fill (both resolved from the
+// Text on a mark (slice labels, bar values, tiles): --color-text-on-solid or -on-solid-dark, whichever has the higher contrast on that fill (both resolved from the
 // tokens at run time, so a palette swap stays right). Slots 1–12 + Other all reach 4.5:1 with their pick (rule 10.11).
 const lumOf = c => {
   const m = String(c).trim().match(/^#([0-9a-f]{6})$/i) || String(c).match(/rgba?\(([^)]+)\)/);
@@ -1997,7 +1997,7 @@ function squarify(values, rect) {
 // family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels; default the i-th family);
 // its biggest item takes the family's dark colour (sequential step 2, = the legend swatch) and the next ones step up its ramp (3, 4 …),
 // so neighbours in a group stay apart. The legend names the groups (hovering one dims the others). Name + value sit inside a tile when
-// they fit (the label in --color-text or --color-text-inverse by contrast, rule 10.11), otherwise the tile is unlabelled (tooltip and
+// they fit (the label in --color-text-on-solid or -on-solid-dark by contrast, rule 10.11), otherwise the tile is unlabelled (tooltip and
 // table still give it). Hover or focus a tile: the others dim; the tooltip gives the value (and delta) and the item's breakdown
 // (details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.
 // Props: data = [{ label, value, group?, delta?, details?: [{ label, value }] }], groups = [{ key, label, color? }] (no groups = one
