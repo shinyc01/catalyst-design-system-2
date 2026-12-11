@@ -30,7 +30,7 @@
 --color-surface-page:var(--palette-core-60);
 --color-surface-raised:var(--palette-white-alpha-5);
 --color-surface-raised-hover:var(--palette-white-alpha-8); /* Dec 3 (owner, Y): was 15; 8 keeps the hovered card in a card the lightest surface text sits on (#2d2d2d), and matches the common hover state layer (Material 3, Atlassian) */
---color-surface-table-card:var(--color-surface-raised); /* L01 (owner Dec 4, levels B): the table card; Dark = the raised card, Light white 50 so its white rows show */
+--color-surface-table-card:var(--color-surface-raised); /* L01 (owner Dec 4, levels B): the table card; Dark = the raised card (rows stack a step lighter), Light white 30 so its white rows show */
 --color-background-badge-neutral:var(--color-background-neutral); /* owner Dec 10 (Badge-2): the one neutral (white) badge; Dark one step up from --color-background-neutral-soft, Light stays there */
 --color-background-counter:var(--color-surface-secondary); /* L01 (owner Dec 4): counters and tab counters; Dark = white 5, Light muted purple 10 */
 --color-surface-raised-pressed:var(--palette-white-alpha-5); /* Dec 3 (owner, Y): was 10; under hover (8), the same as the card at rest */

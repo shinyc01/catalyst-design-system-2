@@ -221,7 +221,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - Clickable cards (7-D C): `UserCard`, `FileCard` and `VersionCard` take the `ContentCard` state set (rest raised, hover raised-hover, pressed raised-pressed); on hover every clickable card's edge steps up to `--color-border-soft-hover`; `FileCard` no longer moves on hover.
     - Donut and pie: a share % sits on its slice only when its whole label fits inside the slice, otherwise it moves to the legend row. Labels on chart marks (slices, bars, treemap tiles) pick white or black from the mark's colour alone, so Light matches Dark (was flipped with the theme).
     - Donut centre value one step smaller (Heading/H4) when the H3 would touch the ring; a pie whose slices mostly can't hold their % shows every % in the legend.
-    - Light: every card white 60 (was white 40; the table card was white 50), and every chart colour darker (8-C1 E: dark slots step 1, light slots step 4 of their family), so every chart mark passes 3:1 on the card. The Light page stays plain lavender 100, no gradient.
+    - Light: every card white 60 (was white 40), except the table card: white 30 (was white 50) so its white rows stand out, and every chart colour darker (8-C1 E: dark slots step 1, light slots step 4 of their family), so every chart mark passes 3:1 on the card. The Light page stays plain lavender 100, no gradient.
     - `BarChartItem`: the label ink is measured on the bar colour (white or black, whichever passes; 8-B1 C), the same in both themes (was flipped in Light).
     - Light notification cards: white 60 at rest like every card, hover 75, pressed 50 (were 40 / 75 / 60).
     - `SideNav`: 8 above the title (was 16), about twice the room between the title and the first row (20, was 12), and rows sit close: space only comes with a section title or between sections (top-level rows were 8 apart).
@@ -345,7 +345,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
 
 - **2.0.9** (Dec 8): every owner decision since 2.0.8 (Dec 3 dark theme, Dec 4 Light theme, Dec 7–8 component review).
   - **Added**
-    - The Light theme (L01, owner Dec 4; rule 1.5): `IFS.setTheme('light')` re-points every colour role (`src/theme-light.css`, loaded last). Lavender 100 page, white cards, levels B (white rows on a white 50% table card), solid Light lines (owner Dec 7), dark lavender 900 primary and checked controls, chrome on the page background, overlay panels white 85% glass. New roles `--color-surface-table-card`, `--color-background-counter`.
+    - The Light theme (L01, owner Dec 4; rule 1.5): `IFS.setTheme('light')` re-points every colour role (`src/theme-light.css`, loaded last). Lavender 100 page, white cards, levels B (white rows on a white 30% table card), solid Light lines (owner Dec 7), dark lavender 900 primary and checked controls, chrome on the page background, overlay panels white 85% glass. New roles `--color-surface-table-card`, `--color-background-counter`.
     - `LinkButton` (1-L1): the Button look on `<a href>`, `arrow-right` for moves inside Catalyst, the external icon + hidden "(opens in a new tab)" for a new tab (rules 8.10, 14.1).
     - `NumberField` (2-B; rule 14.22): tabular figures, grouping on leaving the field, the compact amount under it, a true minus, ↑ / ↓ steps, range errors, start-aligned.
     - Field `warning` message (2-C; rule 14.21): the new `status-warning-triangle-filled` icon + warning text, edge unchanged, saving allowed.

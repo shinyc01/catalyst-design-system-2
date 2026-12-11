@@ -36,7 +36,7 @@
 --color-surface-raised:var(--palette-white-alpha-60); /* owner Dec 11: every Light card white 60 (white 40 from Dec 10; tried 30 and 50), so the Light chart colours pass 3:1 on the card */
 --color-surface-raised-hover:var(--palette-muted-purple-500-alpha-10); /* Figma Light: owner Dec 4: row hover = a see-through ink tint (the table card shows under it) (Dec 3 draft: black-alpha-3) */
 --color-surface-raised-pressed:var(--palette-muted-purple-500-alpha-15);
---color-surface-table-card:var(--palette-white-alpha-60); /* owner Dec 11: white 60 like every card (was white 50, owner Dec 4 levels B); its rows white (--color-surface-nested) */
+--color-surface-table-card:var(--palette-white-alpha-30); /* owner Dec 11 (evening): white 30, so its white rows (--color-surface-nested) stand out; the one Light card under white 60 (was white 60 that morning, white 50 from Dec 4) */
 --color-background-badge-neutral:var(--color-background-neutral-soft); /* owner Dec 10 (Badge-2): Light keeps the neutral badge where it was */
 --color-background-counter:var(--palette-muted-purple-500-alpha-10); /* owner Dec 4: badges and counters muted purple 10% everywhere (were solid white) */ /* Figma Light: owner Dec 4, levels B: pressed darker than hover (Dec 3 draft: white-alpha-90) */
 --color-surface-row:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: white-alpha-90) */
