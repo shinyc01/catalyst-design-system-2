@@ -68,7 +68,7 @@ code.forEach((l, i) => {
     add('2 components', i, `plain <${m[1]}>`, `is there a kit component for it? ${NATIVE[m[1]]}. If none fits, flag it as "Not in DS"`);
   if (/\brole=["'{](button|tab|dialog|menu|switch|checkbox)\b/.test(l)) add('2 components', i, 'own control with a role', 'build it from the kit component with that role');
   if (/onClick=/.test(l) && /<(div|span|li|p)\b/.test(l)) add('2 components', i, 'clickable div / span', 'use a kit Button, LinkButton or a clickable kit card / row');
-  for (const m of l.matchAll(/className=["'{`][^"'}`]*\b(ifs-[a-z0-9_-]+)/g)) add('2 components', i, `kit class ${m[1]} used by hand`, 'render the component (IFS.…) instead of copying its classes');
+  for (const m of l.matchAll(/className=["'{`][^"'}`]*\b(ifs-[a-z0-9_-]+)/g)) if (!/^ifs-(page|grid|span|sr-only)/.test(m[1])) add('2 components', i, `kit class ${m[1]} used by hand`, 'render the component (IFS.…) instead of copying its classes');
   for (const m of l.matchAll(/className=["'{`]([^"'}`]*)/g)) for (const c of m[1].split(/\s+/).filter(c => /^(t|fx)-/.test(c)))
     if (CLASSES.size && !CLASSES.has(c)) add('1 tokens', i, `unknown class .${c}`, 'not in tokens.txt: check the name');
   for (const m of l.matchAll(/\bIFS\.([A-Z]\w+)/g)) if (NAMES.size && !NAMES.has(m[1])) add('2 components', i, `IFS.${m[1]} doesn't exist`, 'check the name in api.md');

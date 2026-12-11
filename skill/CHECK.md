@@ -23,7 +23,7 @@ end, before sending the prototype for review or showing it to others. Either way
 skill may have made it already; download again anyway, so the check uses the current kit) and fetch in one command:
 
 ```
-mkdir -p .ifs && cd .ifs && for f in guide/rules.md guide/components.md guide/words.md guide/words.json dist/api.md dist/tokens.txt dist/icons.txt skill/scripts/check.mjs skill/scripts/a11y.mjs skill/scripts/shot.sh; do curl -fsSLO "$BASE/$f"; done; cd ..
+mkdir -p .ifs && cd .ifs && for f in guide/rules.md guide/components.md guide/words.md guide/words.json dist/api.md dist/tokens.txt dist/icons.txt skill/scripts/check.mjs skill/scripts/a11y.mjs skill/scripts/shot.sh skill/scripts/inline.sh; do curl -fsSLO "$BASE/$f"; done; cd ..
 ```
 
 Find the prototype: the `<name>.src.html` the user names or the newest one in the folder (default `./prototypes/`). Check
@@ -59,7 +59,7 @@ component") and `dist/api.md` open:
   tooltip; one primary button per area.
 
 ## 3 · Accessibility
-1. Build the standalone file if it's out of date (`bash .ifs/inline.sh` from the alloy-prototype skill, or ask the user).
+1. Build the standalone file if it's out of date (`bash .ifs/inline.sh`).
 2. Run axe on every screen: `node .ifs/a11y.mjs <name>.html '#screen1' '#screen2' …` (Node 22+ and Google Chrome; set
    `CHROME=` if it isn't found). No Node 22 or Chrome: use a browser tool if you have one (open each screen, load
    `https://cdn.jsdelivr.net/npm/axe-core@4.10.2/axe.min.js`, run `axe.run` with the `wcag2a`, `wcag2aa`, `wcag21aa` and
