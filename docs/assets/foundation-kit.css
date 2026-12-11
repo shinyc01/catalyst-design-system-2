@@ -1,0 +1,56 @@
+/* Foundation page kit (Dec 10, the approved Colour v7 format). Placement only, on top of site.css and component-page.css. Tokens only.
+   Dark · Light tables: each theme column (header cell included) carries its own data-theme, so every sample is seen on its
+   real page, edge to edge. No box in a box: samples sit straight on the cell; fills and lines fill the cell. */
+
+/* Tabs: the kit Tabs measures its overflow off to the side; clip that so the page never scrolls sideways */
+.fk-tabs { display: flex; flex-direction: column; gap: var(--space-300); min-inline-size: 0; overflow-x: clip; overflow-clip-margin: var(--space-100); }
+.fk-tabpanel { display: flex; flex-direction: column; gap: var(--space-300); }
+.fk-all { display: flex; flex-direction: column; gap: var(--space-300); align-items: flex-start; }
+.fk-all > .fk-t { align-self: stretch; }
+
+/* Dark · Light tables */
+.fk-t table.d-table { table-layout: fixed; }
+.fk-t col.fk-c-theme { inline-size: 22%; }
+.fk-t col.fk-c-name { inline-size: 28%; }
+.fk-t--one col.fk-c-theme { inline-size: 36%; }
+.fk-t .d-table td { vertical-align: middle; }
+.fk-t .d-table .fk-cell { background: var(--color-surface-page); color: var(--color-text); }
+.fk-t .d-table .fk-cell--site { background: transparent; }
+.fk-t .d-table td.fk-cell { box-shadow: none; block-size: var(--size-64); font: var(--font-body-s-regular); padding: var(--space-200) var(--space-300); }
+.fk-t .d-table td.fk-cell--site { box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); }
+.fk-cell__in { display: flex; align-items: center; gap: var(--space-100); flex-wrap: wrap; min-inline-size: 0; }
+.fk-t .d-table td code { white-space: normal; }
+.fk-target:target td { box-shadow: inset 0 0 0 var(--border-width-selected) var(--color-focus-outer); }
+
+/* Name cell: plain name first, token small after */
+.fk-name { display: flex; flex-direction: column; gap: var(--space-50); min-inline-size: 0; }
+.fk-name b { font: var(--font-label-m-medium); }
+.fk-name code { font: var(--font-code-s-regular); color: var(--color-text-softer); overflow-wrap: anywhere; }
+.fk-name--role code { color: var(--color-text); }
+.fk-use-inline { display: none; color: var(--color-text-soft); font: var(--font-body-s-regular); }
+.fk-code { font: var(--font-code-s-regular); color: var(--color-text); white-space: nowrap; }
+.fk-ex { display: flex; align-items: center; gap: var(--space-200); flex-wrap: wrap; min-inline-size: 0; }
+.fk-sw { display: inline-block; flex: none; inline-size: var(--size-24); block-size: var(--size-24); border-radius: var(--radius-control); }
+
+/* Do / don't with a Dark half and a Light half, edge to edge */
+.fk-split .d-dd__stage { padding: 0; align-items: stretch; justify-content: stretch; }
+.fk-halves { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fk-half { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-100);
+  padding: var(--space-400); background: var(--color-surface-page); color: var(--color-text); font: var(--font-body-s-regular); }
+.fk-half__label { color: var(--color-text-softer); font: var(--font-label-s-medium); }
+
+/* Section rhythm for sub-heads inside a section */
+.fk-section h3 { margin-block-start: var(--space-500); }
+
+/* Narrow screens: each row = the name on top, then Dark and Light side by side, full width */
+@media (max-width: 767px) {
+  .fk-t table.d-table, .fk-t thead, .fk-t tbody { display: block; }
+  .fk-t colgroup { display: none; }
+  .fk-t tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fk-t--one tr { grid-template-columns: minmax(0, 1fr); }
+  .fk-t td.fk-name-cell { grid-column: 1 / -1; order: -1; }
+  .fk-t th.fk-name-cell, .fk-t .fk-use { display: none; }
+  .fk-t .fk-use-inline { display: block; }
+  .fk-t .d-table td { padding: var(--space-200); }
+  .fk-halves { grid-template-columns: minmax(0, 1fr); }
+}

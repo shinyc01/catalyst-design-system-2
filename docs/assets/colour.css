@@ -1,0 +1,7 @@
+/* Colour foundation page: table variants on top of foundation-kit.css. Tokens only. */
+.fk-t--ref col.fk-c-theme { inline-size: 12%; }
+.fk-t--ref col.fk-c-name { inline-size: 40%; }
+.fk-t--wide col.fk-c-theme { inline-size: 28%; }
+.fk-t--wide col.fk-c-name { inline-size: 22%; }
+.fk-t--wide .fk-cell__in { justify-content: center; }
+.fk-t .d-table td.fk-chart { block-size: auto; vertical-align: top; padding: var(--space-300); }

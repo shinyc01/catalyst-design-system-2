@@ -1,69 +1,59 @@
-/* Motion page: duration bars, curve plots, distance and loop samples. Kit tokens only; logical properties.
-   --d-mo-slow is the page's slow-view factor (1, or 10 when "Slow view" is on); it only multiplies kit motion tokens. */
-:root { --d-mo-slow: 1; }
+/* Motion foundation page (Dec 10, the Colour v7 format): motion samples on top of foundation-kit.css. Kit tokens only; logical properties.
+   --mo-slow is the page's slow-view factor (1, or 10 when "Slow view" is on); it only multiplies kit motion tokens.
+   Samples are drawn in their end state and replay when Play adds .is-playing again. Reduced motion: they jump (rule 9.11). */
+:root { --mo-slow: 1; }
+.mo-controls { margin-block-end: var(--space-300); }
 
-.d-mo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-300) var(--space-500); }
+/* A bar that fills for its duration (linear); the track is 300 ms long */
+.mo-bar { position: relative; display: block; flex: 1 1 auto; inline-size: 100%; min-inline-size: var(--size-64); block-size: var(--space-200); border-radius: var(--radius-control); background: var(--color-background-neutral-soft); overflow: hidden; }
+.mo-bar__fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 0; border-radius: var(--radius-control); background: var(--color-background-neutral-strong); }
+.mo-bar__fill--wait { background: transparent; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-strong); }
+.mo-bar.is-playing > .mo-bar__fill { inline-size: var(--to); transition: inline-size calc(var(--d) * var(--mo-slow)) var(--motion-ease-linear); }
+.mo-bar__fill--instant, .mo-bar.is-playing > .mo-bar__fill--instant { inline-size: var(--border-width-selected); background: var(--color-border-strong); transition: none; }
+.fk-ex .mo-bar { inline-size: var(--size-64); flex: none; }
 
-/* Durations: the track is 300 ms long; each bar fills at the same speed and stops at its duration */
-.d-mo-durations { display: flex; flex-direction: column; gap: var(--space-300); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); }
-.d-mo-dur { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-100) var(--space-400); align-items: center; }
-.d-mo-dur__name { display: flex; flex-direction: column; }
-.d-mo-dur__name b { font: var(--font-label-m-medium); }
-.d-mo-dur__name span { font: var(--font-body-s-regular); color: var(--color-text-softer); }
-.d-mo-dur__track { position: relative; block-size: var(--size-control-s); border-radius: var(--radius-control); background: var(--color-background-neutral-soft); overflow: hidden; }
-.d-mo-dur__fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 0; border-radius: var(--radius-control); background: var(--color-background-neutral-strong); }
-.d-mo-dur__fill--wait { background: transparent; box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-strong); }
-.d-mo-dur__fill--instant { inline-size: var(--border-width-selected); background: var(--color-border-strong); }
-.d-mo-dur__use { grid-column: 2; font: var(--font-body-s-regular); color: var(--color-text-softer); }
-.is-playing .d-mo-dur__fill { inline-size: var(--to); transition: inline-size calc(var(--dur) * var(--d-mo-slow)) var(--motion-ease-linear); }
-.is-playing .d-mo-dur__fill--instant { inline-size: var(--border-width-selected); transition: none; }
+/* A dot that crosses its track on a curve */
+.mo-run { position: relative; display: block; flex: 1 1 auto; min-inline-size: var(--size-64); block-size: var(--space-200); border-radius: var(--radius-control); background: var(--color-background-neutral-soft); }
+.mo-run i { position: absolute; inset-block-start: 50%; inset-inline-start: 0; inline-size: var(--space-300); block-size: var(--space-300); margin-block-start: calc(var(--space-300) / -2); border-radius: var(--radius-full); background: var(--color-surface-primary-inverse); }
+.mo-run.is-playing i { inset-inline-start: calc(100% - var(--space-300)); transition: inset-inline-start calc(var(--d) * var(--mo-slow)) var(--ease); }
 
-/* Curves: a plot of the token's cubic-bezier and a dot that travels with it (200 ms, times the slow view) */
-.d-mo-curves { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-300); }
-.d-mo-curve { display: flex; flex-direction: column; gap: var(--space-300); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); }
-.d-mo-curve svg { inline-size: 100%; max-inline-size: 7rem; block-size: auto; overflow: visible; }
-.d-mo-curve .ax { stroke: var(--color-border); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-.d-mo-curve .cv { stroke: var(--color-text); stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
-.d-mo-curve__txt { display: flex; flex-direction: column; gap: var(--space-50); }
-.d-mo-curve__txt b { font: var(--font-label-m-medium); }
-.d-mo-curve__txt span { font: var(--font-body-s-regular); color: var(--color-text-softer); }
-.d-mo-run { position: relative; block-size: var(--size-control-s); border-radius: var(--radius-control); background: var(--color-background-neutral-soft); }
-.d-mo-run i { position: absolute; inset-block-start: 50%; inset-inline-start: 0; inline-size: var(--size-control-s); block-size: var(--size-control-s); margin-block-start: calc(var(--size-control-s) / -2); border-radius: var(--radius-full); background: var(--color-surface-primary-inverse); }
-.d-mo-run.is-playing i { inset-inline-start: calc(100% - var(--size-control-s)); transition: inset-inline-start calc(var(--motion-duration-200) * var(--d-mo-slow)) var(--ease); }
+/* A curve plot */
+.mo-curve { display: block; flex: none; inline-size: var(--size-control-xl); block-size: var(--size-control-xl); overflow: visible; }
+.mo-curve--s { inline-size: var(--size-24); block-size: var(--size-24); }
+.mo-curve .ax { stroke: var(--color-border); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.mo-curve .cv { stroke: var(--color-text); stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
 
-/* Distances and loops: real kit components in a framed stage */
-.d-mo-distances { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--space-300); }
-.d-mo-loops { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--space-300); }
-.d-mo-box { display: flex; flex-direction: column; gap: var(--space-300); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); min-inline-size: 0; }
-.d-mo-box__stage { display: flex; align-items: flex-start; justify-content: center; min-block-size: 9rem; padding: var(--space-400); border-radius: var(--radius-control); background: var(--color-surface-page); overflow: hidden; }
-.d-mo-box__stage--center { align-items: center; }
-.d-mo-box__txt { display: flex; flex-direction: column; gap: var(--space-50); }
-.d-mo-box__txt b { font: var(--font-label-m-medium); }
-.d-mo-box__txt span { font: var(--font-body-s-regular); color: var(--color-text-softer); }
-.d-mo-box__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-300); }
-/* The slow view stretches the kit's own entrance animations inside these samples only */
-.d-mo-dist .ifs-menu__list { animation-duration: calc(var(--motion-duration-100) * var(--d-mo-slow)); }
-.d-mo-arrive { animation: ifs-arrive calc(var(--motion-duration-100) * var(--d-mo-slow)) var(--motion-ease-enter); max-inline-size: 100%; }
-.d-mo-skel { display: flex; flex-direction: column; gap: var(--space-200); inline-size: 100%; }
+/* A small surface that enters or exits with its row's tokens */
+.mo-stage { display: flex; align-items: center; min-block-size: var(--size-control-l); }
+.mo-surf { display: inline-flex; align-items: center; padding: var(--space-100) var(--space-300); border-radius: var(--radius-control);
+  background: var(--color-surface-elevation-1); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-floating); color: var(--color-text); font: var(--font-body-s-regular); }
+.is-playing > .mo-surf--enter { animation: mo-drop calc(var(--d) * var(--mo-slow)) var(--ease) both; }
+.is-playing > .mo-surf--rise { animation: mo-rise calc(var(--d) * var(--mo-slow)) var(--ease) both; }
+.is-playing > .mo-surf--tip { animation: mo-fade calc(var(--d) * var(--mo-slow)) var(--ease) calc(var(--motion-duration-300) * var(--mo-slow)) both; }
+.is-playing > .mo-surf--arrive { animation: mo-arrive calc(var(--d) * var(--mo-slow)) var(--ease) both; }
+.is-playing > .mo-surf--exit { animation: mo-out calc(var(--d) * var(--mo-slow)) var(--ease); }
+@keyframes mo-drop { from { opacity: 0; transform: translateY(calc(var(--dist) * -1)); } }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(var(--motion-distance-2)); } }
+@keyframes mo-fade { from { opacity: 0; } }
+@keyframes mo-arrive { from { opacity: 0; transform: translateX(calc(var(--dist) * var(--motion-end))); } }
+@keyframes mo-out { to { opacity: 0; } }
 
-/* Rule samples */
-.d-mo-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-300); padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
-.d-mo-stage--table { display: block; padding: var(--space-400); }
-.d-mo-replay { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-300); inline-size: 100%; max-inline-size: 18rem; }
+.mo-skel { display: flex; flex-direction: column; gap: var(--space-100); inline-size: 100%; }
+.mo-times { display: flex; flex-direction: column; gap: var(--space-300); inline-size: 100%; max-inline-size: 22rem; }
+.mo-times__row { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 3.5rem; gap: var(--space-300); align-items: center; }
+.mo-replay { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-300); inline-size: 100%; max-inline-size: 18rem; }
+.mo-replay > :first-child { align-self: stretch; }
 
-/* Tokens table previews */
-.d-mo-prev-bar { display: block; block-size: var(--space-200); border-radius: var(--radius-mark); background: var(--color-text-soft); }
-.d-mo-prev-curve { display: block; inline-size: var(--size-control-m); block-size: var(--size-control-m); }
-.d-mo-prev-curve .ax { stroke: var(--color-border); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-.d-mo-prev-curve .cv { stroke: var(--color-text); stroke-width: 1.5; fill: none; vector-effect: non-scaling-stroke; }
+/* The motion scale */
+.mo-scale { display: flex; flex-direction: column; gap: var(--space-300); }
+.mo-scale__row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-400); align-items: center; }
+.mo-curves { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-500); margin-block-start: var(--space-500); }
+.mo-curves__item { display: flex; flex-direction: column; gap: var(--space-300); }
 
-/* Reduced motion: the samples jump to their end instead of moving (rule 9.11) */
 @media (prefers-reduced-motion: reduce) {
-  .is-playing .d-mo-dur__fill, .d-mo-run.is-playing i { transition: none; }
-  .d-mo-arrive { animation: none; }
+  .mo-bar.is-playing > .mo-bar__fill, .mo-run.is-playing i { transition: none; }
+  .is-playing > .mo-surf { animation: none; }
 }
-
 @media (max-width: 719px) {
-  .d-mo-dur { grid-template-columns: minmax(0, 1fr); }
-  .d-mo-dur__use { grid-column: 1; }
+  .mo-scale__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-100); }
 }

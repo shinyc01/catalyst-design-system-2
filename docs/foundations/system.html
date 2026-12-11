@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tokens and system – Foundations – Catalyst Design System</title>
-<meta name="description" content="Tokens and system in the Catalyst Design System 2.0: how tokens are layered and named, modes, how to use the kit, rules for code, releases and versions.">
+<title>Tokens and system – Foundations – Alloy Design System</title>
+<meta name="description" content="Tokens in Alloy: which token to use, do and don’t, tokens by type, and how tokens are layered, named and changed by density.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/light.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102255">
-<link rel="stylesheet" href="../assets/system.css?v=202612102255">
+<link rel="stylesheet" href="../assets/site.css?v=202612110352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612110352">
+<link rel="stylesheet" href="../assets/system.css?v=202612110352">
 </head>
 <body data-root="../" data-page="system">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,281 +24,46 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
-  <!-- 1 · Header -->
   <header class="d-head">
     <div class="d-eyebrow">Foundations · System-wide · 11 of 11</div>
     <h1>Tokens and system</h1>
-    <p class="d-lead">Tokens are the named values every screen is built from. The coded kit is the source of truth; Figma is a reference.</p>
+    <p class="d-lead">Tokens are the named values every Alloy screen is built from: colour, space, type, shape and motion. Components read role tokens, so a change of theme or density reaches every screen at once, without redesign.</p>
     <div class="d-meta">
       <a href="../kit/guide/rules.html#11-tokens-and-system" target="_blank" rel="noopener">Kit rules, section 11<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="../kit/guide/release.html" target="_blank" rel="noopener">Release policy<span class="ifs-sr-only"> (opens in a new tab)</span></a>
+      <a href="../tokens.html">Token explorer</a>
     </div>
   </header>
 
-  <!-- 2 · Principles -->
-  <section class="d-section" aria-labelledby="principles">
-    <h2 id="principles">Principles</h2>
-    <ul class="d-principles">
-      <li><b>One name, everywhere</b><span class="d-soft">The code name is the Figma path. A name says what kind of value it is and what it is for.</span></li>
-      <li><b>Values live in one place</b><span class="d-soft">Raw values sit only in the foundation files, so a theme or a fix changes every screen at once.</span></li>
-      <li><b>Safe to build on</b><span class="d-soft">Names are frozen, old names keep working until 3.0, and a written policy says what each release may change.</span></li>
-    </ul>
+  <section class="d-section" aria-labelledby="which-token">
+    <h2 id="which-token">Which token to use</h2>
+    <div id="order"></div>
   </section>
 
-  <!-- 3 · Layers -->
-  <section class="d-section" aria-labelledby="layers">
-    <h2 id="layers">How tokens are layered</h2>
-    <p class="d-soft">Three layers, so a value changes in one place and its meaning stays put:</p>
-    <ol class="d-list d-soft">
-      <li><b>Primitives</b> (<code>--palette-*</code>) are the raw colours. Only roles read them.</li>
-      <li><b>Roles</b> (<code>--color-*</code>, <code>--space-*</code>, <code>--font-*</code> …) name a job. Components and screens read only these.</li>
-      <li><b>Components</b> use the roles. A theme or a density changes what the roles point at, not the components.</li>
-    </ol>
-    <p class="d-soft">Some live examples, read from the kit:</p>
-    <div class="d-table-wrap">
-      <table class="d-table d-table--stack" id="chains">
-        <thead><tr><th scope="col" class="d-prev"><span class="ifs-sr-only">Preview</span></th><th scope="col">Primitive or step</th><th scope="col">Role</th><th scope="col">Used for</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <div id="pairs"></div>
   </section>
 
-  <!-- 4 · Names -->
-  <section class="d-section" aria-labelledby="names">
-    <h2 id="names">How names are built</h2>
-    <p class="d-soft">Every token starts with a type word from one list. The CSS name is the Figma path with <code>/</code> turned into <code>-</code> and no prefix: <code>color/text/soft</code> is <code>--color-text-soft</code>. The counts below are the tokens in the kit today.</p>
-    <div class="d-table-wrap">
-      <table class="d-table" id="type-words">
-        <thead><tr><th scope="col">Type word</th><th scope="col">What it holds</th><th scope="col">Example</th><th scope="col">Tokens</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <h3>Colour names</h3>
-    <p class="d-soft">Colour names follow one order: <code>--color-&lt;what&gt;-&lt;role&gt;-&lt;strength&gt;-&lt;state&gt;</code>, such as <code>--color-background-danger-strong-hover</code>. Strength and state words are on the <a href="colour.html#roles">Colour page</a>.</p>
-    <ul class="d-list d-soft">
-      <li><code>-solid</code> is the opaque twin of a glass role, for reduced transparency. <code>-on-solid</code> is different: content on a solid fill.</li>
-      <li>A filter token ends in <code>-filter</code>: <code>--color-data-viz-dim-filter</code>.</li>
-      <li>Same names, not the same colours: the UI primitives <code>--palette-violet-*</code>, <code>-teal-*</code>, <code>-rose-*</code> and <code>-cyan-*</code> are not the chart families of those names.</li>
-    </ul>
+  <section class="d-section fk-section" aria-labelledby="tokens">
+    <h2 id="tokens">Tokens by type</h2>
+    <p class="d-soft">Find the type, then the job. Each tab shows the tokens used most; the full list and every value per density are in the <a href="../tokens.html">Token explorer</a>.</p>
+    <div id="types"></div>
   </section>
 
-  <!-- 5 · Modes -->
-  <section class="d-section" aria-labelledby="modes">
-    <h2 id="modes">Modes</h2>
-    <p class="d-soft">A token can have a value per mode. There are two kinds:</p>
-    <ul class="d-list d-soft">
-      <li><b>Theme.</b> Dark is the only theme today. Light values come right after phase 1; every colour already sits on a role.</li>
-      <li><b>Density.</b> Spacious, Comfortable (the default) and Compact, a user setting. Density changes type, component heights, the room inside containers and fixed table column widths. It never changes the page frame, icons, radius, borders, the focus ring, elevation, colour, motion or the 24 minimum target.</li>
-    </ul>
-    <div class="d-table-wrap">
-      <table class="d-table d-table--stack" id="density">
-        <thead><tr><th scope="col">Token</th><th scope="col">Spacious</th><th scope="col">Comfortable</th><th scope="col">Compact</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="d-small d-softer">Set density with <code>data-density</code> on <code>&lt;html&gt;</code> or any container, or <code>IFS.setDensity('compact')</code> (<a href="../kit/guide/rules.html#r-3-11" target="_blank" rel="noopener">rule 3.11</a>). Every value per density is in the <a href="../tokens.html">token explorer</a>.</p>
-  </section>
-
-  <!-- 6 · How to use it -->
-  <section class="d-section" aria-labelledby="how-to-use">
-    <h2 id="how-to-use">How to use the kit</h2>
-    <ol class="d-list d-soft">
-      <li><b>Pin a version.</b> Use the <code>dist/</code> of a release tag, never the latest build.</li>
-      <li><b>Start from <code>template.html</code></b> and change its two kit URLs to the pinned ones.</li>
-      <li><b>Read the rules</b> (<code>guide/rules.md</code>), then the components (<code>guide/components.md</code>), the props (<code>dist/api.md</code>) and the words (<code>guide/words.md</code>).</li>
-    </ol>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">What you need</th><th scope="col">Where</th></tr></thead>
-        <tbody>
-          <tr><td>The kit: every component as <code>IFS.&lt;Name&gt;</code>, plus <code>IFS.format</code>, <code>IFS.Stack</code>, <code>IFS.Inline</code></td><td><code>dist/ifs-ds.js</code> · <code>dist/ifs-ds.css</code></td></tr>
-          <tr><td>A pinned version for a product</td><td><code>https://cdn.jsdelivr.net/gh/shinyc01/catalyst-design-system-2@v2.0.7/dist/ifs-ds.js</code> (and <code>.css</code>)</td></tr>
-          <tr><td>Every token with its value: new names, then old names</td><td><code>dist/tokens.txt</code></td></tr>
-          <tr><td>The same tokens for other tools (DTCG 2025.10, old names marked <code>$deprecated</code>)</td><td><code>dist/tokens.json</code></td></tr>
-          <tr><td>Every old name and its new name</td><td><code>tools/figma/rename-map.tsv</code></td></tr>
-          <tr><td>Where Figma and the kit differ</td><td><code>guide/figma-differences.md</code></td></tr>
-          <tr><td>Component props</td><td><code>dist/api.md</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="d-small d-softer">Load React first, then the kit, then your screen. See the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2#use-it" target="_blank" rel="noopener">README</a> and <a href="../kit/guide/release.html" target="_blank" rel="noopener">release.md</a>.</p>
-  </section>
-
-  <!-- 7 · Rules -->
-  <section class="d-section" aria-labelledby="rules">
-    <h2 id="rules">Rules</h2>
-    <div class="d-rules">
-
-      <article class="d-rule" aria-labelledby="keep-raw-values-in-the-foundations">
-        <div class="d-rule__head"><h3 id="keep-raw-values-in-the-foundations"><a class="d-anchor" href="#keep-raw-values-in-the-foundations">Keep raw values in the foundations</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-1" target="_blank" rel="noopener">rule 11.1</a></span></div>
-        <p class="d-soft">Each value lives in one place, so a theme or a fix changes it everywhere at once. Colour, spacing, radius, type and shadow values live only in <code>src/tokens.css</code> and <code>src/foundations/*.css</code>; everything else uses <code>var(--…)</code>. A raw value is allowed only for geometry no token describes, such as a chart dash, with a comment saying what it is.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="record-figma-differences-in-one-list">
-        <div class="d-rule__head"><h3 id="record-figma-differences-in-one-list"><a class="d-anchor" href="#record-figma-differences-in-one-list">Record Figma differences in one list, not in the code</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-1" target="_blank" rel="noopener">rule 11.1</a></span></div>
-        <p class="d-soft">The kit is the source of truth and Figma a reference, so the code carries no Figma markers. Where Figma differs, such as a raw number where the kit reads a token, or a decision Figma doesn’t have yet, add a row to <code>guide/figma-differences.md</code>. That one list is what the next Figma pass and audits work from.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-semantic-tokens-not-numbers">
-        <div class="d-rule__head"><h3 id="use-semantic-tokens-not-numbers"><a class="d-anchor" href="#use-semantic-tokens-not-numbers">Use semantic tokens, not numbers</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-2" target="_blank" rel="noopener">rule 11.2</a></span></div>
-        <p class="d-soft">A number can’t follow density or a theme; a token can. Spacing uses the <code>--space-*</code> roles and steps. Type uses the style’s font token and its tracking. Never write a size, weight, letter-spacing, padding, gap or margin as a number.</p>
-        <div class="d-pairs" data-pair="semantic"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-px-in-figma-rem-in-code">
-        <div class="d-rule__head"><h3 id="use-px-in-figma-rem-in-code"><a class="d-anchor" href="#use-px-in-figma-rem-in-code">Use px in Figma, rem in code</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-3" target="_blank" rel="noopener">rule 11.3</a></span></div>
-        <p class="d-soft">rem lets text and controls grow when someone raises the browser text size; Figma only works in px. Code ships every size that holds text or icons in rem at a 16px base (16px = <code>1rem</code>). These stay px: 1–3px lines, radius, letter-spacing, breakpoints, and chart, map-pin and canvas geometry. Guides give numbers in px.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-start-and-end-never-left-and-right">
-        <div class="d-rule__head"><h3 id="use-start-and-end-never-left-and-right"><a class="d-anchor" href="#use-start-and-end-never-left-and-right">Use start and end, never left and right</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-4" target="_blank" rel="noopener">rule 11.4</a></span></div>
-        <p class="d-soft">Layouts then mirror for right-to-left languages without a second stylesheet. All new and changed code uses logical properties. Geometry that must not mirror, such as chart time axes, keeps physical values with a <code>/* ltr: reason */</code> comment. In right-to-left, the side nav moves to the right and directional icons flip; numbers, chart time axes, check marks, clocks and logos never mirror.</p>
-        <div class="d-pairs" data-pair="logical"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="start-every-token-with-its-type-word">
-        <div class="d-rule__head"><h3 id="start-every-token-with-its-type-word"><a class="d-anchor" href="#start-every-token-with-its-type-word">Start every token with its type word</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-6" target="_blank" rel="noopener">rule 11.6</a></span></div>
-        <p class="d-soft">The first word says what kind of value it is, so a name can be guessed and read the same way everywhere. Names were frozen on Nov 23. Loose names, such as the page frame, shadows and focus rings, now sit under their type word; the old names keep working as aliases until 3.0. Some of them:</p>
-        <div class="d-table-wrap">
-          <table class="d-table d-table--stack" id="renames">
-            <thead><tr><th scope="col">Old name</th><th scope="col">Use instead</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="d-soft">Custom properties a component or foundation sets for itself, such as <code>--fill</code>, <code>--slot-*</code> or <code>--span-*</code>, are local helpers, not tokens. They carry no type word and are left out of <code>tokens.txt</code> and <code>tokens.json</code>.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-the-new-names-in-new-code">
-        <div class="d-rule__head"><h3 id="use-the-new-names-in-new-code"><a class="d-anchor" href="#use-the-new-names-in-new-code">Use the new names in new code</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-6" target="_blank" rel="noopener">rule 11.6</a></span></div>
-        <p class="d-soft">Old names still work as aliases until 3.0, so nothing built earlier breaks, but they are on their way out. Components use colour roles only: never primitives, the old <code>--element-*</code> names or a component-only colour. <span id="old-count"></span></p>
-        <div class="d-pairs" data-pair="names"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="build-kit-components-the-kits-way">
-        <div class="d-rule__head"><h3 id="build-kit-components-the-kits-way"><a class="d-anchor" href="#build-kit-components-the-kits-way">Build kit components the kit’s way</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-5" target="_blank" rel="noopener">rule 11.5</a></span></div>
-        <p class="d-soft">The coded kit is the source of truth and Figma is a reference, so builders start from Figma and let the kit’s decisions win. For builders adding to the kit, one pair of files per Figma family, <code>src/components/&lt;family&gt;.css</code> and <code>.jsx</code>:</p>
-        <ul class="d-list d-soft">
-          <li>Start from the Figma component and its exact specs. Where a decision differs from Figma, the kit wins. Add a new component only when it’s decided.</li>
-          <li>Class names are <code>.ifs-&lt;component&gt;</code>, with <code>--&lt;modifier&gt;</code> per Figma variant.</li>
-          <li>Props mirror Figma properties in camelCase with lowercase values: <code>Size=M (32)</code> is <code>size="m"</code>.</li>
-          <li>Strokes keep the Figma box, with a <code>--border-width-*</code> role. The focus ring is <code>var(--focus-ring)</code>, never written out.</li>
-          <li>Icons are always <code>IFS.Icon</code> with a Figma icon name, never inline SVG or an icon font.</li>
-          <li>Add every variant and state to the gallery and compare it with Figma, and with the decision where it differs, before calling it done.</li>
-          <li>Record each difference from Figma as a row in <a href="../kit/guide/figma-differences.html" target="_blank" rel="noopener">figma-differences.md<span class="ifs-sr-only"> (opens in a new tab)</span></a>, never as a marker in the code.</li>
-        </ul>
-      </article>
-
-      <article class="d-rule" aria-labelledby="build-strings-for-translation">
-        <div class="d-rule__head"><h3 id="build-strings-for-translation"><a class="d-anchor" href="#build-strings-for-translation">Build every string to be translated</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-8" target="_blank" rel="noopener">rule 11.8</a></span></div>
-        <p class="d-soft">Copperleaf sells outside English, and the shorter the English, the more it grows. Labels, buttons, tabs, headers and chips grow with their text; fixed widths are for numbers only. Never join pieces into a sentence, write plurals in ICU form, keep text out of images and icons, and format numbers, dates and money only through <code>IFS.format</code>.</p>
-        <div class="d-table-wrap">
-          <table class="d-table">
-            <thead><tr><th scope="col">English length</th><th scope="col">Can grow by</th></tr></thead>
-            <tbody>
-              <tr><td>Up to 10 characters</td><td class="d-num">100–300%</td></tr>
-              <tr><td>11–20</td><td class="d-num">about 80–100%</td></tr>
-              <tr><td>21–30</td><td class="d-num">about 60–80%</td></tr>
-              <tr><td>31–50</td><td class="d-num">about 40–60%</td></tr>
-              <tr><td>Over 50</td><td class="d-num">about 30–40%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="d-pairs" data-pair="strings"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="pin-an-exact-version">
-        <div class="d-rule__head"><h3 id="pin-an-exact-version"><a class="d-anchor" href="#pin-an-exact-version">Pin an exact version</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-7" target="_blank" rel="noopener">rule 11.7</a></span></div>
-        <p class="d-soft">A change on the main branch must never break a product. Other products use the <code>dist/</code> of a release tag, never “latest”. Before upgrading, read the changelog between the two versions and act on Deprecated and Removed. Before crossing a major, run the colour lint or search for the deprecated names.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 8 · Releases -->
-  <section class="d-section" aria-labelledby="releases">
-    <h2 id="releases">Releases and versions</h2>
-    <p class="d-soft">SemVer applies from 2.1.0. Releases before it built the foundations and changed values in patch numbers.</p>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">Release</th><th scope="col">When</th><th scope="col">What</th></tr></thead>
-        <tbody>
-          <tr><td class="d-num">2.0.8</td><td>On the owner’s sign-off of the Nov 30 foundation review</td><td>The foundations cleaned up, with the Nov 30 decisions.</td></tr>
-          <tr><td class="d-num">2.1.0</td><td>Dec 4</td><td>Phase 1 done. The first release judged by SemVer.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">Kind</th><th scope="col">Example</th><th scope="col">May change</th></tr></thead>
-        <tbody>
-          <tr><td>Patch</td><td class="d-num">2.1.1</td><td>Bug fixes that restore the intended look or behaviour. No new look, no API change.</td></tr>
-          <tr><td>Minor</td><td class="d-num">2.2</td><td>New components, decided visual changes, behaviour changes, renames that keep the old name as an alias.</td></tr>
-          <tr><td>Major</td><td class="d-num">3.0</td><td>Removing a token or component, or changing what a token means.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul class="d-list d-soft">
-      <li>A deprecated name keeps working for at least <b>2 minor releases and 60 days</b>, whichever is longer, and is removed only in a major.</li>
-      <li>Changelogs use these headings, in this order: <b>Added · Changed · Deprecated · Removed · Fixed</b>.</li>
-    </ul>
-  </section>
-
-  <!-- 9 · Checks -->
-  <section class="d-section" aria-labelledby="checks">
-    <h2 id="checks">The checks</h2>
-    <p class="d-soft">The rules are checked on the code, so they can’t drift back.</p>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">Check</th><th scope="col">What it catches</th></tr></thead>
-        <tbody>
-          <tr><td><code>node tools/color-lint.mjs</code></td><td>A component that uses a primitive, an <code>--element-*</code> name, a deprecated name or a raw value, including names built at run time.</td></tr>
-          <tr><td><code>node tools/gen-token-names.mjs --check</code></td><td>Lists every old name, so each points straight at its current name.</td></tr>
-          <tr><td><code>node tools/check-direction.mjs</code></td><td>Progress on start and end: left and right left in component CSS and JSX.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 10 · Tokens -->
-  <section class="d-section" aria-labelledby="tokens">
-    <h2 id="tokens">Tokens</h2>
-    <p class="d-soft">Every token, with its value in each density, is in the <a href="../tokens.html">token explorer</a>. Jump to a section:</p>
-    <div class="d-cards" id="sections"></div>
-  </section>
-
-  <!-- 11 · Related -->
-  <section class="d-section" aria-labelledby="related">
-    <h2 id="related">Related</h2>
-    <div class="d-cards">
-      <a class="d-card" href="../tokens.html"><b>Token explorer</b><span>Search every token and old name.</span></a>
-      <a class="d-card" href="colour.html"><b>Colour</b><span>Roles, strength and state words.</span></a>
-      <a class="d-card" href="../kit/guide/rules.html#11-tokens-and-system" target="_blank" rel="noopener"><b>Kit rules, section 11</b><span>The full rules, for builders.<span class="ifs-sr-only"> (opens in a new tab)</span></span></a>
-      <a class="d-card" href="../kit/guide/release.html" target="_blank" rel="noopener"><b>Release policy</b><span>SemVer, deprecation, upgrades.<span class="ifs-sr-only"> (opens in a new tab)</span></span></a>
-      <a class="d-card" href="../kit/guide/figma-differences.html" target="_blank" rel="noopener"><b>Figma differences</b><span>Where Figma and the kit differ.<span class="ifs-sr-only"> (opens in a new tab)</span></span></a>
-      <a class="d-card" href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener"><b>Component API</b><span>Every component’s props.<span class="ifs-sr-only"> (opens in a new tab)</span></span></a>
-    </div>
-  </section>
-
-  <!-- 12 · Coming later -->
-  <section class="d-section" aria-labelledby="later">
-    <h2 id="later">Coming later</h2>
-    <ul class="d-list">
-      <li><b>Light mode values.</b> The modes and roles are ready; values come right after phase 1.</li>
-      <li>The Figma pass renames the Figma variables to match the Nov 30 names (<code>tools/figma/rename-map.tsv</code>).</li>
-      <li>Old names are removed at 3.0, with the unused colour families.</li>
-      <li>The rest of the code moves to start and end; new and changed code already uses them.</li>
-      <li>Two old colours are held, with their names, for the phase 2 component review: <code>--white-500</code> and <code>--white-alpha-50</code>.</li>
-    </ul>
+  <section class="d-section fk-section" aria-labelledby="how-tokens-work">
+    <h2 id="how-tokens-work">How tokens work</h2>
+    <h3 id="layers">Tiers</h3>
+    <p class="d-soft">Three tiers, so a value changes in one place and its meaning stays put. <b>Primitives</b> (<code>--palette-*</code>, <code>--space-100</code> …) are the raw values. <b>Roles</b> (<code>--color-*</code>, <code>--space-inset</code>, <code>--font-*</code> …) name a job and point at a primitive. <b>Components</b> read only roles. A theme or a density changes what a role points at, never the component.</p>
+    <div id="chains"></div>
+    <h3 id="names">Names</h3>
+    <p class="d-soft">Every token starts with one type word from the list below (<a href="../kit/guide/rules.html#r-11-6" target="_blank" rel="noopener">rule 11.6<span class="ifs-sr-only"> (opens in a new tab)</span></a>). The CSS name is the Figma path with <code>/</code> turned into <code>-</code>: <code>color/text/soft</code> is <code>--color-text-soft</code>. Colour names then follow one order: <code>--color-&lt;what&gt;-&lt;role&gt;-&lt;strength&gt;-&lt;state&gt;</code>, such as <code>--color-background-danger-strong-hover</code>.</p>
+    <div id="type-words"></div>
+    <h3 id="modes">Themes and densities</h3>
+    <p class="d-soft">A token can have a value per mode. <b>Theme</b> is Dark or Light. <b>Density</b> is Spacious, Comfortable (the default) or Compact, a user setting: it changes type, component heights, the room inside containers and table columns, never the page frame, icons, radius, lines, the focus ring, colour or motion. Set it with <code>data-density</code> on <code>&lt;html&gt;</code> or any container (<a href="../kit/guide/rules.html#r-3-11" target="_blank" rel="noopener">rule 3.11<span class="ifs-sr-only"> (opens in a new tab)</span></a>).</p>
+    <div id="density"></div>
+    <h3 id="releases">Versions and old names</h3>
+    <p class="d-soft">Products pin an exact release of the kit, never the latest build. From 2.1.0 releases follow SemVer: a patch fixes, a minor adds, and only a major (3.0) removes a token or changes what it means. An old name keeps working for at least two minor releases and 60 days, and is removed only in a major. See the <a href="../kit/guide/release.html" target="_blank" rel="noopener">release policy<span class="ifs-sr-only"> (opens in a new tab)</span></a>.</p>
   </section>
 
   <footer class="d-foot">
@@ -308,12 +75,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/tokens.js?v=202612110352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102255"></script>
-<script src="../assets/shell.js?v=202612102255"></script>
-<script src="../assets/system.js?v=202612102255"></script>
+<script src="../assets/decided-icons.js?v=202612110352"></script>
+<script src="../assets/shell.js?v=202612110352"></script>
+<script src="../assets/foundation-kit.js?v=202612110352"></script>
+<script src="../assets/system.js?v=202612110352"></script>
 </body>
 </html>

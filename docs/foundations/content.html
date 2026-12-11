@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Content – Foundations – Catalyst Design System</title>
-<meta name="description" content="Writing in the Catalyst Design System 2.0: voice, case, buttons, messages, empty states, help text, numbers and dates, grammar, Cooper's voice and the word list.">
+<title>Content – Foundations – Alloy Design System</title>
+<meta name="description" content="Writing in Alloy: which words to use, do and don’t, and the words and patterns by job: voice, buttons, messages, empty states, help text, numbers and dates, Cooper and the word list.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/light.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102255">
-<link rel="stylesheet" href="../assets/content.css?v=202612102255">
+<link rel="stylesheet" href="../assets/site.css?v=202612110352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612110352">
+<link rel="stylesheet" href="../assets/content.css?v=202612110352">
 </head>
 <body data-root="../" data-page="content">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,468 +24,35 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
-  <!-- 1 · Header -->
   <header class="d-head">
     <div class="d-eyebrow">Foundations · System-wide · 8 of 11</div>
     <h1>Content</h1>
-    <p class="d-lead">Readers are experts short of time, making decisions worth millions. Catalyst words are exact, short and calm: the key point first, the evidence ready, the decision left to the reader.</p>
+    <p class="d-lead">Content in Alloy is the words on the screen: labels, messages, help text and Cooper’s answers. Our readers are experts short of time, so the words are exact, short and calm: the key point first, the evidence ready, and the decision left to the reader.</p>
     <div class="d-meta">
       <a href="../kit/guide/rules.html#8-content" target="_blank" rel="noopener">Kit rules, section 8<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="../kit/guide/words.html" target="_blank" rel="noopener">Word list<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
   </header>
 
-  <!-- 2 · Principles -->
-  <section class="d-section" aria-labelledby="principles">
-    <h2 id="principles">Principles</h2>
-    <ul class="d-principles">
-      <li><b>Trustworthy</b><span class="d-soft">Calm and plain. Bad news comes with the reason and the way out, never softened.</span></li>
-      <li><b>Precise</b><span class="d-soft">Name the thing, the number and the time. One term for each idea, and no filler.</span></li>
-      <li><b>Empowering</b><span class="d-soft">Conclusion first, the evidence one click away, and the decision left to the person.</span></li>
-    </ul>
-    <p class="d-small d-softer">Text in components (dialog titles, empty states, alerts, labels) is the screen’s content, passed as props. The words in the kit’s samples are samples, not rules. These rules describe English; other languages follow their locale.</p>
+  <section class="d-section" aria-labelledby="which-words">
+    <h2 id="which-words">Which words to use</h2>
+    <div id="order"></div>
   </section>
 
-  <!-- 3 · How to use it: where a message goes -->
-  <section class="d-section" aria-labelledby="how-to-use">
-    <h2 id="how-to-use">Which message goes where</h2>
-    <p class="d-soft">Ask in order and use the first surface that fits. One message, one surface.</p>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">If the message is…</th><th scope="col">Surface</th><th scope="col">Pattern</th><th scope="col">Example</th></tr></thead>
-        <tbody>
-          <tr><td>The result of your own action, just now</td><td>Snackbar (<code>IFS.toast</code>)</td><td>2–5 words, past tense, object first; an action only if useful</td><td>“3 investments deferred” · Undo</td></tr>
-          <tr><td>A problem here that blocks you or puts you at risk</td><td>Alert, error or warning, in the region</td><td>Title = the problem; body = consequence and fix; one fixing action</td><td>“Capex is over the FY29 cap” · Review constraints</td></tr>
-          <tr><td>Something that happened elsewhere or later, or needs someone’s action</td><td>Notification and a live snackbar (<code>NotificationCard</code>)</td><td>Who did what to what; the outcome in one line</td><td>“Mia Chen approved Substation 12 rebuild”</td></tr>
-          <tr><td>A lasting state of one object</td><td>Status on the object (<code>Badge</code>, <code>StatusIndicator</code>)</td><td>An adjective or past participle; may start with “Needs”</td><td>“Locked for review” · “Needs revision”</td></tr>
-          <tr><td>A condition of the whole page</td><td>Warning alert at the top of the page content</td><td>The condition, the consequence and the way out</td><td>“You’re viewing version 12” · Restore version</td></tr>
-          <tr><td>An action that can’t be undone or affects others</td><td>Confirmation dialog (<code>Modal</code>)</td><td>A question; the consequence; the short verb</td><td>“Delete this scenario?” · Delete</td></tr>
-          <tr><td>A field that needs fixing</td><td>Field error (<code>TextField error</code>)</td><td>What’s needed</td><td>“Enter a cap above $0.”</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="d-small d-softer">A condition of the whole app (a banner) is parked for phase 2. Timing and placement: <a href="../kit/guide/rules.html#r-14-12" target="_blank" rel="noopener">rule 14.12</a>. Kit rule <a href="../kit/guide/rules.html#r-8-52" target="_blank" rel="noopener">8.52</a>.</p>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <div class="ct-pairs" id="pairs"></div>
   </section>
 
-  <section class="d-section" aria-labelledby="voice-and-tone">
-    <h2 id="voice-and-tone">Voice and tone</h2>
-    <p class="d-soft">The voice never changes; the tone shifts with the moment: routine briefs are plain, warnings are direct about the consequence, errors are serious and helpful.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="lead-with-the-conclusion-then-the-one-reason">
-        <div class="d-rule__head"><h3 id="lead-with-the-conclusion-then-the-one-reason"><a class="d-anchor" href="#lead-with-the-conclusion-then-the-one-reason">Lead with the conclusion, then the one reason</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-1" target="_blank" rel="noopener">rule 8.1</a></span></div>
-        <p class="d-soft">Copperleaf reads like a well-prepared briefing: everything assembled, the key point first, the evidence ready and the decision left to the reader.</p><ul class="d-ct-say"><li data-say="do">“Reliability is 1.1 min over target. The June storm caused most of it.”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="name-the-thing-the-number-and-the-time">
-        <div class="d-rule__head"><h3 id="name-the-thing-the-number-and-the-time"><a class="d-anchor" href="#name-the-thing-the-number-and-the-time">Name the thing, the number and the time</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-2" target="_blank" rel="noopener">rule 8.2</a></span></div>
-        <p class="d-soft">Say exactly what, how many and when, and give the exact next step. Leave out filler.</p><ul class="d-ct-say"><li data-say="do">“6 investments are 10 weeks late”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="use-the-words-your-readers-use">
-        <div class="d-rule__head"><h3 id="use-the-words-your-readers-use"><a class="d-anchor" href="#use-the-words-your-readers-use">Use the words your readers use</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-3" target="_blank" rel="noopener">rule 8.3</a></span></div>
-        <p class="d-soft">Use everyday words and sentences of about 20 words at most. Readers are experts: use their field terms (SAIDI, capex, NPV) and never explain them. Explain only Copperleaf’s own concepts, such as value framework, with a hint tooltip. No internal jargon, and no invented names for things the industry already names.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="talk-to-you-and-use-short-forms">
-        <div class="d-rule__head"><h3 id="talk-to-you-and-use-short-forms"><a class="d-anchor" href="#talk-to-you-and-use-short-forms">Talk to “you”, and use short forms</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-4" target="_blank" rel="noopener">rule 8.4</a></span></div>
-        <p class="d-soft">Short forms (can’t, don’t, you’re) sound natural everywhere. Use full forms in legal text, formal confirmations, money commitments and actions with serious consequences. A confirmation for an action that can’t be undone says “This cannot be undone.” in full. Use “we” only for the company, and rarely.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="stay-calm-and-give-bad-news-with-the-way-out">
-        <div class="d-rule__head"><h3 id="stay-calm-and-give-bad-news-with-the-way-out"><a class="d-anchor" href="#stay-calm-and-give-bad-news-with-the-way-out">Stay calm, and give bad news with the way out</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-5" target="_blank" rel="noopener">rule 8.5</a></span></div>
-        <p class="d-soft">No exclamation marks, hype or emoji; success is stated, not celebrated. Suggest with the reason, and let the person decide. Bad news says what happened, the one reason and the next step, and is never softened.</p>
-        <div class="d-pairs" data-pair="bad-news"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="leave-out-the-words-on-the-avoid-list">
-        <div class="d-rule__head"><h3 id="leave-out-the-words-on-the-avoid-list"><a class="d-anchor" href="#leave-out-the-words-on-the-avoid-list">Leave out the words on the avoid list</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-7" target="_blank" rel="noopener">rule 8.7</a></span></div>
-        <p class="d-soft">Say the fact and the next step instead. The full list is in <a href="#word-list">Words we don’t use</a>. A quoted file or system name is the only exception.</p>
-        <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Instead of</th><th scope="col">Write</th></tr></thead><tbody><tr><td>please, sorry, oops</td><td>The fact and the next step. “Sorry” once, only when the product truly failed.</td></tr><tr><td>simply, just, easy, obviously</td><td>(leave it out)</td></tr><tr><td>seamless, powerful, robust, magic, smart, AI-powered</td><td>What it does</td></tr><tr><td>leverage, utilize, facilitate, empower</td><td>use, help, let</td></tr><tr><td>click here, here, a bare “learn more”</td><td>Where the link goes</td></tr><tr><td>invalid, illegal, failed, fatal, abort, a bare “error”</td><td>What’s wrong and how to fix it</td></tr><tr><td>!, emoji, ALL CAPS</td><td>A full stop, sentence case</td></tr></tbody></table></div>
-      </article>
-      <article class="d-rule" aria-labelledby="write-for-everyone">
-        <div class="d-rule__head"><h3 id="write-for-everyone"><a class="d-anchor" href="#write-for-everyone">Write for everyone</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-8" target="_blank" rel="noopener">rule 8.8</a></span></div>
-        <p class="d-soft">Use gender-neutral words, and “select” and “choose” in instructions. No idioms, sports metaphors or culture-specific jokes. One idea per sentence.</p>
-      </article>
-    </div>
-  </section>
-  <section class="d-section" aria-labelledby="words-and-case">
-    <h2 id="words-and-case">Words and capitalisation</h2>
-    <p class="d-soft">One word for each idea, and sentence case for every string.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="use-sentence-case-everywhere">
-        <div class="d-rule__head"><h3 id="use-sentence-case-everywhere"><a class="d-anchor" href="#use-sentence-case-everywhere">Use sentence case everywhere</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-2-9" target="_blank" rel="noopener">rule 2.9</a></span></div>
-        <p class="d-soft">Capitalise the first word and proper nouns only: people, products, modules (Value, Plan), Cooper, acronyms (FY27, SAIDI) and records as entered. That covers titles, headings, tabs, buttons, menu items, labels, statuses and column headers. Tags, badges and chips keep the case their text is written in. Case is a change to the string, not CSS.</p>
-        <div class="d-pairs" data-pair="case"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="use-one-term-for-each-idea">
-        <div class="d-rule__head"><h3 id="use-one-term-for-each-idea"><a class="d-anchor" href="#use-one-term-for-each-idea">Use one term for each idea</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-9" target="_blank" rel="noopener">rule 8.9</a> · <a href="../kit/guide/rules.html#r-8-43" target="_blank" rel="noopener">rule 8.43</a></span></div>
-        <p class="d-soft">The <a href="#word-list">word list</a> is the one list of terms, UI verbs and words we don’t use. Use US spelling (optimization, prioritize). An organisation may rename “investment” to “project”: copy takes the name from the setting through <code>IFS.term('investment')</code> and never hard-codes either word. Value is a score, not money: never with a currency symbol.</p><ul class="d-ct-say"><li data-say="do">“Select an alternative for Substation 12 rebuild.”</li><li data-say="do">“Value 15.85M”</li><li data-say="dont">“Select an option for Substation 12 rebuild.”</li><li data-say="dont">“$15.85M value”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="write-names-as-their-owners-do">
-        <div class="d-rule__head"><h3 id="write-names-as-their-owners-do"><a class="d-anchor" href="#write-names-as-their-owners-do">Write names as their owners do</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-33" target="_blank" rel="noopener">rule 8.33</a></span></div>
-        <p class="d-soft">Products, modules and Cooper are proper nouns; features and object types are lowercase mid-sentence, so “Value” is the module and “value” is the score. Role names are sentence case as labels (“Portfolio owner”) and lowercase mid-sentence. Record names stay as entered, in curly quotes in messages. In help text, write a UI label as it appears on screen, in bold.</p><ul class="d-ct-say"><li data-say="do">“Open the value framework in Value.”</li><li data-say="do">Scenario “02_Optimized” duplicated</li><li data-say="dont">“Open the Value Framework in value.”</li><li data-say="dont">Select “Send For Approval”</li></ul>
-      </article>
-    </div>
-  </section>
-  <section class="d-section" aria-labelledby="buttons-and-labels">
-    <h2 id="buttons-and-labels">Buttons and labels</h2>
-    <p class="d-soft">A button says what happens when you select it.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="start-buttons-with-a-verb-name-the-change-when-it-isnt-obvious">
-        <div class="d-rule__head"><h3 id="start-buttons-with-a-verb-name-the-change-when-it-isnt-obvious"><a class="d-anchor" href="#start-buttons-with-a-verb-name-the-change-when-it-isnt-obvious">Start buttons with a verb; name the change when it isn’t obvious</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-10" target="_blank" rel="noopener">rule 8.10</a> · <a href="../kit/guide/rules.html#r-8-60" target="_blank" rel="noopener">rule 8.60</a></span></div>
-        <p class="d-soft">Inside the thing you’re editing, or in a dialog whose title names it, the button is the short verb: “Save”, “Send for approval”, “Delete”. When the effect isn’t obvious from where you are, name the change in full: Cooper’s suggestions, bulk actions and actions on other items (“Defer 3 investments”). A Cooper suggestion or bulk action is never “Apply”, “Do it” or “OK”.</p>
-        <div class="d-pairs" data-pair="button-verb"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="never-use-ok-submit-or-yes-and-no-alone">
-        <div class="d-rule__head"><h3 id="never-use-ok-submit-or-yes-and-no-alone"><a class="d-anchor" href="#never-use-ok-submit-or-yes-and-no-alone">Never use OK, Submit, or Yes and No alone</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-11" target="_blank" rel="noopener">rule 8.11</a></span></div>
-        <p class="d-soft">They don’t say what will happen. A dialog’s second action is “Cancel” or a real alternative, such as “Keep draft”. <code>FormCard</code> has no “Submit” default: pass the label, or it falls back to “Save”.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="use-the-same-word-for-the-same-action">
-        <div class="d-rule__head"><h3 id="use-the-same-word-for-the-same-action"><a class="d-anchor" href="#use-the-same-word-for-the-same-action">Use the same word for the same action</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-12" target="_blank" rel="noopener">rule 8.12</a></span></div>
-        <p class="d-soft">Each verb has one meaning, so people know what will happen before they select it.</p>
-        <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Word</th><th scope="col">Means</th></tr></thead><tbody><tr><td>Delete</td><td>Removes for good.</td></tr><tr><td>Remove</td><td>Takes out of a group.</td></tr><tr><td>Archive</td><td>Hides, and can be undone (Restore).</td></tr><tr><td>Create</td><td>Makes a standalone record: a framework, a scenario.</td></tr><tr><td>Add</td><td>Puts an item inside the object on screen: a model in a framework, a document in an investment.</td></tr></tbody></table></div>
-      </article>
-      <article class="d-rule" aria-labelledby="add-an-ellipsis-only-when-the-action-needs-more-input">
-        <div class="d-rule__head"><h3 id="add-an-ellipsis-only-when-the-action-needs-more-input"><a class="d-anchor" href="#add-an-ellipsis-only-when-the-action-needs-more-input">Add an ellipsis only when the action needs more input</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-13" target="_blank" rel="noopener">rule 8.13</a></span></div>
-        <p class="d-soft">“Rename…” opens a field to fill in, so it ends with the <code>…</code> character. A menu item whose dialog has nothing to fill in has no ellipsis.</p>
-        <div class="d-ct-stage" id="ct-ellipsis"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="write-link-text-that-makes-sense-on-its-own">
-        <div class="d-rule__head"><h3 id="write-link-text-that-makes-sense-on-its-own"><a class="d-anchor" href="#write-link-text-that-makes-sense-on-its-own">Write link text that makes sense on its own</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-14" target="_blank" rel="noopener">rule 8.14</a> · <a href="../kit/guide/rules.html#r-14-1" target="_blank" rel="noopener">rule 14.1</a></span></div>
-        <p class="d-soft">Links are rare: moves look like ghost buttons. Link text says where it goes or what it does. Say when it opens a new tab or downloads, link only the meaningful words, and keep a link in a sentence part of the sentence. A text link takes the colour of the text around it and is always underlined (<code>--color-text-link</code>).</p><ul class="d-ct-say"><li data-say="do">“See the storm report”</li><li data-say="do">“Learn about value frameworks”</li><li data-say="do">“Export plan (CSV)”</li><li data-say="dont">“To see the storm report, click here.”</li><li data-say="dont">“Learn more”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="name-icon-only-buttons-with-a-verb-and-an-object">
-        <div class="d-rule__head"><h3 id="name-icon-only-buttons-with-a-verb-and-an-object"><a class="d-anchor" href="#name-icon-only-buttons-with-a-verb-and-an-object">Name icon-only buttons with a verb and an object</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-15" target="_blank" rel="noopener">rule 8.15</a></span></div>
-        <p class="d-soft">The label is the tooltip and the name a screen reader reads: “Delete file”, “Previous month”. See <a href="icons.html#name-icon-only-controls">Iconography</a>.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="leave-end-punctuation-off-buttons-labels-and-titles">
-        <div class="d-rule__head"><h3 id="leave-end-punctuation-off-buttons-labels-and-titles"><a class="d-anchor" href="#leave-end-punctuation-off-buttons-labels-and-titles">Leave end punctuation off buttons, labels and titles</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-17" target="_blank" rel="noopener">rule 8.17</a></span></div>
-        <p class="d-soft">No full stop on buttons, labels, titles, tabs or menu items. Full sentences in body text, descriptions, messages and tooltips end with a full stop; a tooltip of 1–3 words needs none.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="label-checkboxes-and-switches-with-whats-true-when-on">
-        <div class="d-rule__head"><h3 id="label-checkboxes-and-switches-with-whats-true-when-on"><a class="d-anchor" href="#label-checkboxes-and-switches-with-whats-true-when-on">Label checkboxes and switches with what’s true when on</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-68" target="_blank" rel="noopener">rule 8.68</a></span></div>
-        <p class="d-soft">Write the label positively, so on means yes. A switch is a setting that takes effect at once; a checkbox is a choice saved with the form.</p>
-        <div class="d-pairs" data-pair="switch"></div>
-      </article>
-    </div>
-  </section>
-  <section class="d-section" aria-labelledby="messages">
-    <h2 id="messages">Messages</h2>
-    <p class="d-soft">A message says what happened, why if it helps, and what to do next, with the important words first. <a href="#how-to-use">Which surface to use</a> is in the table above.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="say-what-went-wrong-and-how-to-fix-it">
-        <div class="d-rule__head"><h3 id="say-what-went-wrong-and-how-to-fix-it"><a class="d-anchor" href="#say-what-went-wrong-and-how-to-fix-it">Say what went wrong and how to fix it</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-18" target="_blank" rel="noopener">rule 8.18</a></span></div>
-        <p class="d-soft">Use the reader’s terms and don’t blame them. Never show a code alone; a code may follow the sentence when support needs it. A field error says what’s needed. The button is “Try again”, not “Retry”. A load failure uses the warning tone in the part that failed (rule 7.2).</p>
-        <div class="d-pairs" data-pair="error"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="give-a-warning-the-risk-its-consequence-and-the-way-out">
-        <div class="d-rule__head"><h3 id="give-a-warning-the-risk-its-consequence-and-the-way-out"><a class="d-anchor" href="#give-a-warning-the-risk-its-consequence-and-the-way-out">Give a warning the risk, its consequence and the way out</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-19" target="_blank" rel="noopener">rule 8.19</a></span></div>
-        <p class="d-soft">Say what is at risk, what will happen, and the action that fixes it.</p><ul class="d-ct-say"><li data-say="do">“Weighting is no longer balanced.” + “Rebalance weights”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="write-success-in-the-past-tense-object-first">
-        <div class="d-rule__head"><h3 id="write-success-in-the-past-tense-object-first"><a class="d-anchor" href="#write-success-in-the-past-tense-object-first">Write success in the past tense, object first</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-20" target="_blank" rel="noopener">rule 8.20</a> · <a href="../kit/guide/rules.html#r-8-54" target="_blank" rel="noopener">rule 8.54</a></span></div>
-        <p class="d-soft">Use 2–5 words: “Investment saved”, “3 investments moved to Plan”. Add a description only if it says something new. Offer Undo instead of a confirmation for actions that can be undone, and don’t show a snackbar for what the screen already shows. The tone shows in the icon and the title, never in a prefix such as “Success!” or “Error:”.</p>
-        <div class="d-pairs" data-pair="success"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="say-neutral-information-only-where-it-changes-the-next-step">
-        <div class="d-rule__head"><h3 id="say-neutral-information-only-where-it-changes-the-next-step"><a class="d-anchor" href="#say-neutral-information-only-where-it-changes-the-next-step">Say neutral information only where it changes the next step</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-21" target="_blank" rel="noopener">rule 8.21</a></span></div>
-        <p class="d-soft">There is no info alert. Say it in a field description, as a status on the object, or, when a condition of the whole page limits what people can do, in a warning alert at the top of the page.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="confirm-only-what-cant-be-undone">
-        <div class="d-rule__head"><h3 id="confirm-only-what-cant-be-undone"><a class="d-anchor" href="#confirm-only-what-cant-be-undone">Confirm only what can’t be undone</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-24" target="_blank" rel="noopener">rule 8.24</a></span></div>
-        <p class="d-soft">Ask only when the action can’t be undone or affects other people; otherwise act, and offer Undo. The title is the action and object as a question. The body gives the specific consequence. The primary button is the short verb, and the second is “Cancel”. There is no danger button. Never “Are you sure?”.</p>
-        <div class="d-pairs" data-pair="confirm"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="show-one-message-in-one-place">
-        <div class="d-rule__head"><h3 id="show-one-message-in-one-place"><a class="d-anchor" href="#show-one-message-in-one-place">Show one message in one place</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-53" target="_blank" rel="noopener">rule 8.53</a></span></div>
-        <p class="d-soft">Never show the same message in two places at once. The two exceptions: a notification and its live snackbar, and Cooper’s chat line after it acts plus the snackbar with Undo. Nothing important exists only in a snackbar; errors are never snackbars.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="keep-message-titles-short-and-bodies-to-2-sentences">
-        <div class="d-rule__head"><h3 id="keep-message-titles-short-and-bodies-to-2-sentences"><a class="d-anchor" href="#keep-message-titles-short-and-bodies-to-2-sentences">Keep message titles short and bodies to 2 sentences</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-55" target="_blank" rel="noopener">rule 8.55</a></span></div>
-        <p class="d-soft">Snackbar, alert and notification titles are sentence case with no full stop. Bodies are 2 sentences at most; actions are a verb and an object. Notifications name people by display name and records by name.</p><ul class="d-ct-say"><li data-say="do">“Reminder sent” + “You can send another in 24 hours.”</li><li data-say="dont">“Reminder Sent.”</li><li data-say="dont">A body of 4 sentences</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="group-notifications-by-count-what-and-where">
-        <div class="d-rule__head"><h3 id="group-notifications-by-count-what-and-where"><a class="d-anchor" href="#group-notifications-by-count-what-and-where">Group notifications by count, what and where</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-56" target="_blank" rel="noopener">rule 8.56</a></span></div>
-        <p class="d-soft">Use numerals, and list the items in the details.</p><ul class="d-ct-say"><li data-say="do">“Cooper finished 3 optimizations in Demo Portfolio”</li><li data-say="do">“4 comments on 02_Optimized”</li><li data-say="dont">“You have several new updates”</li></ul>
-      </article>
-    </div>
-  </section>
-  <section class="d-section" aria-labelledby="empty-states-and-loading">
-    <h2 id="empty-states-and-loading">Empty states and loading</h2>
-    <p class="d-soft">The empty state is chosen by its cause, never by where it sits.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="state-the-situation-then-the-next-step">
-        <div class="d-rule__head"><h3 id="state-the-situation-then-the-next-step"><a class="d-anchor" href="#state-the-situation-then-the-next-step">State the situation, then the next step</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-22" target="_blank" rel="noopener">rule 8.22</a> · <a href="../kit/guide/rules.html#r-8-51" target="_blank" rel="noopener">rule 8.51</a></span></div>
-        <p class="d-soft">The heading states the situation, the body gives the next step, and the button does it. A first-run body says in one sentence what the thing is for. A no-results state names the search term or the filters. Never “Nothing here”, “No data” or “No results found”.</p>
-        <div class="d-table-wrap"><table class="d-table"><thead><tr><th scope="col">Cause</th><th scope="col">Heading</th><th scope="col">Body</th><th scope="col">Button</th></tr></thead><tbody><tr><td>First run</td><td>No value frameworks yet</td><td>Create your first framework to start planning.</td><td>Create framework</td></tr><tr><td>Empty container</td><td>No models in this framework</td><td>Add a model to start scoring investments.</td><td>Add model</td></tr><tr><td>All done</td><td>All caught up</td><td>No frameworks are waiting for approval.</td><td>—</td></tr><tr><td>Error</td><td>Couldn’t load frameworks</td><td>The server didn’t respond. Try again in a minute.</td><td>Try again</td></tr><tr><td>No access</td><td>You don’t have access to this framework</td><td>Ask the framework owner to share it with you.</td><td>Request access</td></tr><tr><td>No results</td><td>No matches for these filters</td><td>Try a different term, or clear filters to see all frameworks.</td><td>Clear filters</td></tr><tr><td>No results, with suggestions</td><td>No results for “WDRM-2”</td><td>You might be looking for + chips</td><td>—</td></tr></tbody></table></div>
-        <div class="d-pairs" data-pair="empty"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="say-what-is-loading">
-        <div class="d-rule__head"><h3 id="say-what-is-loading"><a class="d-anchor" href="#say-what-is-loading">Say what is loading</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-23" target="_blank" rel="noopener">rule 8.23</a></span></div>
-        <p class="d-soft">Prefer a skeleton. Loading text is “Loading…” or “Loading investments…”, with the <code>…</code> character. Long jobs say what and how far: “Re-scoring 1,621 investments… 40%”. Give <code>LoadingRegion</code> a <code>label</code> that names the content. Which indicator to show, and when, is on <a href="interaction.html#show-a-skeleton-in-the-part-that-loads">Interaction and states</a>.</p>
-        <div class="d-ct-stage" id="ct-loading"></div>
-      </article>
-    </div>
-  </section>
-  <section class="d-section" aria-labelledby="help-text">
-    <h2 id="help-text">Help text</h2>
-    <p class="d-soft">Use the first step that’s enough: a clear label, a description under the field, a hint tooltip, then a help link.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="use-the-help-ladder">
-        <div class="d-rule__head"><h3 id="use-the-help-ladder"><a class="d-anchor" href="#use-the-help-ladder">Use the help ladder</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-45" target="_blank" rel="noopener">rule 8.45</a></span></div>
-        <p class="d-soft">A clear <b>label</b> first. A <b>description</b> under the field for anything needed to fill it in. A <b>hint tooltip</b> for optional background. A <b>help link</b> for anything over 2 sentences. Essential information is never only in a tooltip or a placeholder.</p>
-        <div class="d-ct-stage" id="ct-ladder"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="use-placeholders-only-for-example-values">
-        <div class="d-rule__head"><h3 id="use-placeholders-only-for-example-values"><a class="d-anchor" href="#use-placeholders-only-for-example-values">Use placeholders only for example values</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-46" target="_blank" rel="noopener">rule 8.46</a></span></div>
-        <p class="d-soft">A placeholder disappears when you type, so it never holds an instruction or a label: no hints, no “e.g.”, no “Enter…” or “Please”. A search field with no visible label names what it searches (“Search investments”). An empty select shows nothing; its label says what to pick. The one exception is a message input, which may say who or what it asks: “Ask Cooper”, “Add a comment”.</p>
-        <div class="d-pairs" data-pair="placeholder"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="keep-field-descriptions-to-one-sentence">
-        <div class="d-rule__head"><h3 id="keep-field-descriptions-to-one-sentence"><a class="d-anchor" href="#keep-field-descriptions-to-one-sentence">Keep field descriptions to one sentence</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-47" target="_blank" rel="noopener">rule 8.47</a></span></div>
-        <p class="d-soft">About 80 characters at most, with a full stop: the format, the limit or what the value changes, never repeating the label. An error replaces the description and says what’s needed.</p><ul class="d-ct-say"><li data-say="do">“The optimization won’t plan capex above this amount.”</li><li data-say="do">error “Enter a cap above $0.”</li><li data-say="dont">“Capex constraint for FY27”</li><li data-say="dont">error “Invalid input”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="use-tooltips-to-name-or-clarify-never-to-hold-the-only-copy">
-        <div class="d-rule__head"><h3 id="use-tooltips-to-name-or-clarify-never-to-hold-the-only-copy"><a class="d-anchor" href="#use-tooltips-to-name-or-clarify-never-to-hold-the-only-copy">Use tooltips to name or clarify, never to hold the only copy</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-48" target="_blank" rel="noopener">rule 8.48</a> · <a href="../kit/guide/rules.html#r-14-11" target="_blank" rel="noopener">rule 14.11</a></span></div>
-        <p class="d-soft">A tooltip names an icon-only control, or clarifies a term, a cut-off value or why something is disabled, in 1–2 short sentences (about 150 characters). It never repeats the label and never contains links or actions. A disabled action’s tooltip says why and what unlocks it.</p><ul class="d-ct-say"><li data-say="do">“Delete alternative”</li><li data-say="do">“Only portfolio owners can publish”</li><li data-say="dont">“Click this button to delete”</li><li data-say="dont">“Required: must be above 0. See docs here”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="define-a-term-once-per-screen-word-for-word">
-        <div class="d-rule__head"><h3 id="define-a-term-once-per-screen-word-for-word"><a class="d-anchor" href="#define-a-term-once-per-screen-word-for-word">Define a term once per screen, word for word</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-49" target="_blank" rel="noopener">rule 8.49</a></span></div>
-        <p class="d-soft">A Copperleaf term that needs explaining gets a hint tooltip with the word-list definition, word for word, at its first appearance on the screen (usually the column header or field label). Field terms such as SAIDI never do.</p><ul class="d-ct-say"><li data-say="do">“Value” header tooltip “A score from the value framework, not money. Higher is better.”</li><li data-say="dont">A different definition on each screen</li><li data-say="dont">“Value = $ benefit”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="teach-with-the-first-run-empty-state">
-        <div class="d-rule__head"><h3 id="teach-with-the-first-run-empty-state"><a class="d-anchor" href="#teach-with-the-first-run-empty-state">Teach with the first-run empty state</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-50" target="_blank" rel="noopener">rule 8.50</a></span></div>
-        <p class="d-soft">The first-run empty state is the main way to teach. A one-time tip is 2 sentences at most: the benefit, then one action. It can be dismissed and never comes back. No tours, and no “Welcome!”, “New!” or “Did you know?”.</p><ul class="d-ct-say"><li data-say="do">“Compare two scenarios side by side. Select a second scenario to start.”</li><li data-say="dont">“🎉 New! Check out our powerful compare feature!”</li></ul>
-      </article>
-    </div>
-  </section>
-  <section class="d-section" aria-labelledby="numbers-and-dates">
-    <h2 id="numbers-and-dates">Numbers and dates</h2>
-    <p class="d-soft">Format every value with <code>IFS.format</code>, so numbers, dates and missing values look the same on every screen. It follows the person’s locale (en-US by default). The outputs below are made live by the kit’s formatter.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="show-money-in-full-under-10-000-then-k-m-b-and-t">
-        <div class="d-rule__head"><h3 id="show-money-in-full-under-10-000-then-k-m-b-and-t"><a class="d-anchor" href="#show-money-in-full-under-10-000-then-k-m-b-and-t">Show money in full under $10,000, then K, M, B and T</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-25" target="_blank" rel="noopener">rule 8.25</a> · <a href="../kit/guide/rules.html#r-8-26" target="_blank" rel="noopener">rule 8.26</a></span></div>
-        <p class="d-soft">From $10,000, use 3 significant digits with K, M, B or T: capitals, no space, no full stop, in every English locale. Never MM, mn or bn. A negative uses the true minus sign (−), never a hyphen; a user setting can switch finance values to parentheses. Changes are always signed. Zero is “$0”. A missing value is “—”, only from the formatter, and zero is never a dash.</p>
-        <div class="d-ct-stage d-ct-stage--table" id="ct-money"></div>
-        <div class="d-pairs" data-pair="column"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="use-numerals-and-thousands-separators">
-        <div class="d-rule__head"><h3 id="use-numerals-and-thousands-separators"><a class="d-anchor" href="#use-numerals-and-thousands-separators">Use numerals and thousands separators</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-27" target="_blank" rel="noopener">rule 8.27</a> · <a href="../kit/guide/rules.html#r-8-28" target="_blank" rel="noopener">rule 8.28</a> · <a href="../kit/guide/rules.html#r-8-35" target="_blank" rel="noopener">rule 8.35</a></span></div>
-        <p class="d-soft">Numerals for all numbers, including one to nine. Thousands separators from 1,000. Decimals as the decision needs, the same within a column. Percentages have no space before % and up to 1 decimal; a change in a percentage is in points (“+3 pts”). Ranges use an en dash with no spaces (“28–35%”). Rounded numbers take “about”, not “~”.</p><ul class="d-ct-say"><li data-say="do">“3 investments deferred”</li><li data-say="do">“2 of 5 sources”</li><li data-say="do">“about $1.2M”</li><li data-say="dont">“Three investments deferred”</li><li data-say="dont">“2/5 sources”</li><li data-say="dont">“~$1.2M”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="write-dates-as-nov-12-2026">
-        <div class="d-rule__head"><h3 id="write-dates-as-nov-12-2026"><a class="d-anchor" href="#write-dates-as-nov-12-2026">Write dates as “Nov 12, 2026”</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-29" target="_blank" rel="noopener">rule 8.29</a> · <a href="../kit/guide/rules.html#r-8-30" target="_blank" rel="noopener">rule 8.30</a> · <a href="../kit/guide/rules.html#r-8-36" target="_blank" rel="noopener">rule 8.36</a></span></div>
-        <p class="d-soft">Never all-numeric dates in English UI: they mean different days in different countries. Use relative time for recent activity, with the exact time in a tooltip, and absolute dates for deadlines and anything legal or financial. Add the time zone when several zones share a deadline.</p>
-        <div class="d-ct-stage d-ct-stage--table" id="ct-dates"></div><ul class="d-ct-say"><li data-say="do">“Send for approval by Nov 12”</li><li data-say="do">“in Q2 FY27”</li><li data-say="dont">“Due 12th Nov”</li><li data-say="dont">“Due 11/12/2026”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="write-fiscal-years-as-fy27">
-        <div class="d-rule__head"><h3 id="write-fiscal-years-as-fy27"><a class="d-anchor" href="#write-fiscal-years-as-fy27">Write fiscal years as FY27</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-31" target="_blank" rel="noopener">rule 8.31</a></span></div>
-        <p class="d-soft">A fiscal year is named for the calendar year it ends in. Its start month is an admin setting. Ranges are FY27–FY31; quarters are Q2 FY27. Use FY2027 only where two digits are unclear. A fiscal-year header’s tooltip shows only its dates.</p><ul class="d-ct-say"><li data-say="do">“FY27”</li><li data-say="do">“FY27–FY31”</li><li data-say="do">“Q2 FY27”</li><li data-say="dont">“FY 2027”</li><li data-say="dont">“FY’27”</li><li data-say="dont">“FY27-31”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="keep-numbers-as-numbers-in-mock-data">
-        <div class="d-rule__head"><h3 id="keep-numbers-as-numbers-in-mock-data"><a class="d-anchor" href="#keep-numbers-as-numbers-in-mock-data">Keep numbers as numbers in mock data</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-32" target="_blank" rel="noopener">rule 8.32</a></span></div>
-        <p class="d-soft">Mock data stores numbers and formats them when the screen renders, so the formatting is tested on every screen. Stories and demos use made-up people and organisations.</p>
-      </article>
-    </div>
-  </section>
-  <section class="d-section" aria-labelledby="grammar-and-punctuation">
-    <h2 id="grammar-and-punctuation">Grammar and punctuation</h2>
-    <p class="d-soft">One set of mechanics for every screen.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="spell-out-abbreviations-the-reader-doesnt-know">
-        <div class="d-rule__head"><h3 id="spell-out-abbreviations-the-reader-doesnt-know"><a class="d-anchor" href="#spell-out-abbreviations-the-reader-doesnt-know">Spell out abbreviations the reader doesn’t know</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-34" target="_blank" rel="noopener">rule 8.34</a></span></div>
-        <p class="d-soft">Terms the reader knows need no expansion (capex, opex, NPV, SAIDI, FY, KPI, CSV). Others are spelled out on first use or get a hint tooltip. No full stops in acronyms, plain-s plurals, and no e.g., i.e., etc. or vs. in sentences. Write “capex” in running text and “Capex” to start a label, never CAPEX or CapEx.</p><ul class="d-ct-say"><li data-say="do">“KPIs”</li><li data-say="do">“for example”</li><li data-say="do">“02_Optimized vs 01_Requested”</li><li data-say="dont">“KPI’s”</li><li data-say="dont">“e.g.”</li><li data-say="dont">“CAPEX”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="keep-list-items-parallel">
-        <div class="d-rule__head"><h3 id="keep-list-items-parallel"><a class="d-anchor" href="#keep-list-items-parallel">Keep list items parallel</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-37" target="_blank" rel="noopener">rule 8.37</a></span></div>
-        <p class="d-soft">Bullets for 3 or more items, numbers only for steps, about 6 items at most. A lead-in ends with a colon. Items start with a capital and have no commas or semicolons at the end; fragments take no full stop.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="write-and-not">
-        <div class="d-rule__head"><h3 id="write-and-not"><a class="d-anchor" href="#write-and-not">Write “and”, not “&”</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-38" target="_blank" rel="noopener">rule 8.38</a></span></div>
-        <p class="d-soft">Use “&” only inside a name its owner writes that way. Never use it to save space: shorten the words instead.</p><ul class="d-ct-say"><li data-say="do">“Risk and value”</li><li data-say="do">record “Operations & Maintenance”</li><li data-say="dont">“Risk & Value”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="dont-use-a-slash-for-or-or-n-a-for-a-missing-value">
-        <div class="d-rule__head"><h3 id="dont-use-a-slash-for-or-or-n-a-for-a-missing-value"><a class="d-anchor" href="#dont-use-a-slash-for-or-or-n-a-for-a-missing-value">Don’t use a slash for “or”, or N/A for a missing value</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-39" target="_blank" rel="noopener">rule 8.39</a></span></div>
-        <p class="d-soft">A slash is only for units and rates ($/MWh), a field’s own term (benefit/cost ratio) and file paths. A missing value is “—”; a field that doesn’t apply says “Doesn’t apply” or is left out.</p><ul class="d-ct-say"><li data-say="do">“investment or alternative”</li><li data-say="do">“—”</li><li data-say="dont">“investment/alternative”</li><li data-say="dont">“and/or”</li><li data-say="dont">“N/A”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="use-the-oxford-comma-curly-quotes-and-the-character">
-        <div class="d-rule__head"><h3 id="use-the-oxford-comma-curly-quotes-and-the-character"><a class="d-anchor" href="#use-the-oxford-comma-curly-quotes-and-the-character">Use the Oxford comma, curly quotes and the … character</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-40" target="_blank" rel="noopener">rule 8.40</a></span></div>
-        <p class="d-soft">A colon introduces a list or a value but never ends a label or heading. The em dash only means a missing value. Parentheses only for units, codes, short IDs, a keyboard shortcut, a short note on how a number was worked out, and short status marks. A question mark only on real questions; no exclamation marks.</p><ul class="d-ct-say"><li data-say="do">“capex, opex, and value”</li><li data-say="do">“Cost (CAD)”</li><li data-say="do">“Loading…”</li><li data-say="dont">“Owner:” as a field label</li><li data-say="dont">“Search for...”</li><li data-say="dont">“Saved!”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="show-keyboard-shortcuts-as-the-platform-writes-them">
-        <div class="d-rule__head"><h3 id="show-keyboard-shortcuts-as-the-platform-writes-them"><a class="d-anchor" href="#show-keyboard-shortcuts-as-the-platform-writes-them">Show keyboard shortcuts as the platform writes them</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-41" target="_blank" rel="noopener">rule 8.41</a> · <a href="../kit/guide/rules.html#r-9-18" target="_blank" rel="noopener">rule 9.18</a></span></div>
-        <p class="d-soft">After the label, in the kit’s <code>Hotkey</code> style: Ctrl+Z on Windows, ⌘Z on Mac, a single key as itself. Single-key shortcuts can be turned off, so a menu never relies on them and help text names the action first.</p>
-        <div class="d-ct-stage" id="ct-hotkey"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="hyphenate-the-products-own-re-verbs">
-        <div class="d-rule__head"><h3 id="hyphenate-the-products-own-re-verbs"><a class="d-anchor" href="#hyphenate-the-products-own-re-verbs">Hyphenate the product’s own re- verbs</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-42" target="_blank" rel="noopener">rule 8.42</a></span></div>
-        <p class="d-soft">Re-score and re-optimize take a hyphen. Common words close up: rename, restore, reorder, rebalance.</p><ul class="d-ct-say"><li data-say="do">“Re-scoring 1,621 investments…”</li><li data-say="do">“Rename…”</li><li data-say="dont">“Rescoring”</li><li data-say="dont">“Re-name”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="use-other-and-no-data-only-in-charts">
-        <div class="d-rule__head"><h3 id="use-other-and-no-data-only-in-charts"><a class="d-anchor" href="#use-other-and-no-data-only-in-charts">Use “Other” and “No data” only in charts</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-44" target="_blank" rel="noopener">rule 8.44</a> · <a href="../kit/guide/rules.html#r-10-7" target="_blank" rel="noopener">rule 10.7</a></span></div>
-        <p class="d-soft">A chart’s grouped remainder is “Other”; a missing data point’s tooltip says “No data”. Empty states never say “No data”.</p>
-      </article>
-    </div>
-  </section>
-  <section class="d-section" aria-labelledby="coopers-voice">
-    <h2 id="coopers-voice">Cooper’s voice</h2>
-    <p class="d-soft">Cooper is a sidekick, not a junior: it does the finding, analysing and assembling so you can decide with everything in front of you. In the chat it says “I” only for its own actions and limits; outside the chat it is named in the third person.</p>
-    <div class="d-rules">
-      <article class="d-rule" aria-labelledby="call-cooper-cooper-and-never-pretend-it-is-a-person">
-        <div class="d-rule__head"><h3 id="call-cooper-cooper-and-never-pretend-it-is-a-person"><a class="d-anchor" href="#call-cooper-cooper-and-never-pretend-it-is-a-person">Call Cooper Cooper, and never pretend it is a person</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-6" target="_blank" rel="noopener">rule 8.6</a> · <a href="../kit/guide/rules.html#r-8-61" target="_blank" rel="noopener">rule 8.61</a></span></div>
-        <p class="d-soft">Always “Cooper”, never chatbot, bot or “the AI”. No human name, face, emoji or backstory, and no “As an AI…” disclaimers: the label and sources do that job. Cooper calls people by their first name. It is just enthusiastic enough about its own findings, never about you, and never flatters. When questioned, it holds its finding and shows the evidence, or says what changed its mind.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="answer-first-then-the-reason-then-the-evidence">
-        <div class="d-rule__head"><h3 id="answer-first-then-the-reason-then-the-evidence"><a class="d-anchor" href="#answer-first-then-the-reason-then-the-evidence">Answer first, then the reason, then the evidence</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-57" target="_blank" rel="noopener">rule 8.57</a> · <a href="../kit/guide/rules.html#r-8-59" target="_blank" rel="noopener">rule 8.59</a></span></div>
-        <p class="d-soft">No preamble, no restating the question, no sign-off; about 3 short paragraphs before cards or tables. Every answer that states facts lists its sources under <b>Supporting evidence</b>.</p>
-        <div class="d-ct-stage d-ct-stage--block" id="ct-cooper"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="mark-an-inference-with-one-hedge-word">
-        <div class="d-rule__head"><h3 id="mark-an-inference-with-one-hedge-word"><a class="d-anchor" href="#mark-an-inference-with-one-hedge-word">Mark an inference with one hedge word</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-58" target="_blank" rel="noopener">rule 8.58</a></span></div>
-        <p class="d-soft">State facts from your data plainly and say how Cooper calculated a number. Mark an inference with one hedge, its basis and, where the pattern exists, the confidence. Never stack hedges or invent a number; if data is missing, say what is missing.</p><ul class="d-ct-say"><li data-say="do">“Likely to slip again: 3 of the last 4 storms delayed this region (confidence Medium).”</li><li data-say="dont">“It might possibly be costs, perhaps.”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="suggest-then-act-only-on-a-confirm-that-names-the-change">
-        <div class="d-rule__head"><h3 id="suggest-then-act-only-on-a-confirm-that-names-the-change"><a class="d-anchor" href="#suggest-then-act-only-on-a-confirm-that-names-the-change">Suggest, then act only on a confirm that names the change</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-60" target="_blank" rel="noopener">rule 8.60</a></span></div>
-        <p class="d-soft">Any change to data and anything that reaches people waits for your confirm, and the button names the change in full. After acting: one line in the chat plus a snackbar with Undo. Cooper never approves, rejects or signs in for you.</p><ul class="d-ct-say"><li data-say="do">“Deferring these 3 brings FY29 under the cap.” [Defer 3 investments] [Show the 3]</li><li data-say="dont">“I’ve gone ahead and moved them for you.”</li><li data-say="dont">[Do it]</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="give-coopers-errors-and-limits-a-next-step">
-        <div class="d-rule__head"><h3 id="give-coopers-errors-and-limits-a-next-step"><a class="d-anchor" href="#give-coopers-errors-and-limits-a-next-step">Give Cooper’s errors and limits a next step</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-62" target="_blank" rel="noopener">rule 8.62</a> · <a href="../kit/guide/rules.html#r-8-63" target="_blank" rel="noopener">rule 8.63</a></span></div>
-        <p class="d-soft">Say what happened, then the next step; the subject is Cooper or the system, never you. For a limit, say what Cooper can’t do, why in one clause, and the nearest thing it can do. No lecturing and no apology chains.</p><ul class="d-ct-say"><li data-say="do">“Cooper couldn’t finish this answer. The scoring service didn’t respond.” + Try again</li><li data-say="do">“I can’t approve investments. You can send this one for approval from its page.”</li><li data-say="dont">“Something went wrong on our side”</li><li data-say="dont">“Request was interrupted by the user.”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="ask-one-question-instead-of-guessing">
-        <div class="d-rule__head"><h3 id="ask-one-question-instead-of-guessing"><a class="d-anchor" href="#ask-one-question-instead-of-guessing">Ask one question instead of guessing</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-64" target="_blank" rel="noopener">rule 8.64</a> · <a href="../kit/guide/rules.html#r-8-65" target="_blank" rel="noopener">rule 8.65</a> · <a href="../kit/guide/rules.html#r-8-16" target="_blank" rel="noopener">rule 8.16</a></span></div>
-        <p class="d-soft">When the answer depends on something unclear, Cooper asks one question with options. Follow-ups are at most 3, written as your next question and specific to this answer. Prompt chips relate to this screen (the Cooper bar always shows two).</p><ul class="d-ct-say"><li data-say="do">“Which scenario should I compare with?” [01_Requested] [05_Re-Optimized]</li><li data-say="do">“Which investments move to FY30?”</li><li data-say="dont">“Tell me more”</li><li data-say="dont">“Anything else?”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="say-what-cooper-can-and-cant-do">
-        <div class="d-rule__head"><h3 id="say-what-cooper-can-and-cant-do"><a class="d-anchor" href="#say-what-cooper-can-and-cant-do">Say what Cooper can and can’t do</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-66" target="_blank" rel="noopener">rule 8.66</a></span></div>
-        <p class="d-soft">A standing line sits under the Cooper chat input in the compact and full panels, always there and never dismissible. A one-time card the first time a person opens Cooper says what it can do, that it sees only what you can see, and that it never changes data or reaches people without your confirmation.</p>
-        <div class="d-ct-stage" id="ct-limits"></div>
-      </article>
-      <article class="d-rule" aria-labelledby="mark-coopers-work-outside-the-chat">
-        <div class="d-rule__head"><h3 id="mark-coopers-work-outside-the-chat"><a class="d-anchor" href="#mark-coopers-work-outside-the-chat">Mark Cooper’s work outside the chat</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-69" target="_blank" rel="noopener">rule 8.69</a></span></div>
-        <p class="d-soft">Anything Cooper made that appears outside the chat carries the Cooper mark and a short “by Cooper” label with the kind of content (“Suggested by Cooper”, “Brief by Cooper”, “Drafted by Cooper”). The label stays until a person edits or accepts it. Never “AI-generated”.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="speak-first-only-when-it-changes-the-next-step">
-        <div class="d-rule__head"><h3 id="speak-first-only-when-it-changes-the-next-step"><a class="d-anchor" href="#speak-first-only-when-it-changes-the-next-step">Speak first only when it changes the next step</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-70" target="_blank" rel="noopener">rule 8.70</a></span></div>
-        <p class="d-soft">Cooper offers something unasked only when it is about what the person is doing now: at most one at a time, never over the work, always dismissible. A dismissed suggestion doesn’t come back for the same thing, and people can turn these suggestions off.</p>
-      </article>
-      <article class="d-rule" aria-labelledby="name-the-real-step-in-progress-text">
-        <div class="d-rule__head"><h3 id="name-the-real-step-in-progress-text"><a class="d-anchor" href="#name-the-real-step-in-progress-text">Name the real step in progress text</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-71" target="_blank" rel="noopener">rule 8.71</a></span></div>
-        <p class="d-soft">A progress line names the step Cooper is really doing, with the object and, for long jobs, how far. Never filler, a made-up step or a personality line.</p>
-        <div class="d-ct-stage" id="ct-progress"></div><ul class="d-ct-say"><li data-say="do">“Reading 4 outage reports…”</li><li data-say="do">“Comparing 02_Optimized with 01_Requested…”</li><li data-say="dont">“Working my magic…”</li><li data-say="dont">“Crunching the numbers…”</li></ul>
-      </article>
-      <article class="d-rule" aria-labelledby="let-people-rate-an-answer-without-a-form">
-        <div class="d-rule__head"><h3 id="let-people-rate-an-answer-without-a-form"><a class="d-anchor" href="#let-people-rate-an-answer-without-a-form">Let people rate an answer without a form</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-67" target="_blank" rel="noopener">rule 8.67</a></span></div>
-        <p class="d-soft">Under each finished answer: thumbs up and thumbs down buttons, named “Rate as helpful” and “Rate as not helpful”. After a thumbs down, optional reasons as chips. When a rating is sent, the buttons are replaced by “Feedback sent”, with no snackbar. Not in the kit yet.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Accessibility -->
-  <section class="d-section" aria-labelledby="accessibility">
-    <h2 id="accessibility">Accessibility</h2>
-    <ul class="d-list">
-      <li><b>Link and button names make sense alone</b> (WCAG 2.4.4): never “click here” or a bare “Learn more”.</li>
-      <li><b>Screen readers hear the visible words</b> and nothing more: the snackbar title, an error alert’s title, a form’s error count, a result count or the loading label. Never just “Error”, and never on every keystroke (rule 9.19).</li>
-      <li><b>Required fields</b> carry the * marker drawn by the field, and the form says “Fields marked * are required.” at the top (WCAG 3.3.2).</li>
-      <li><b>A disabled action says why</b> in its tooltip and in its description for screen readers (rule 9.10).</li>
-      <li><b>Images and icons</b> have alt text that says what they mean (rule 9.22).</li>
-      <li><b>Plain words translate better.</b> Leave room for text to grow; strings are built to be translated (rule 11.8).</li>
-      <li><b>Placeholder text</b> reads <code>--color-text-placeholder</code> (4.51:1 in a field on a card; a field in a card in a card is an open decision since the #0f0f0f page), and becomes <code>--color-text-soft</code> on hover surfaces.</li>
-    </ul>
-    <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-9-10" target="_blank" rel="noopener">9.10, 9.19 and 9.22</a>, <a href="../kit/guide/rules.html#r-11-8" target="_blank" rel="noopener">11.8</a>, <a href="../kit/guide/rules.html#r-14-4" target="_blank" rel="noopener">14.4</a>.</p>
-  </section>
-
-  <!-- Word list -->
-  <section class="d-section" aria-labelledby="word-list">
-    <h2 id="word-list">Word list</h2>
-    <p class="d-soft">The one list of domain terms, UI verbs and words we don’t use (rule 8.43). A term’s definition is also its hint-tooltip text. A definition not yet confirmed is a draft: the term is settled, so use it, and treat the wording as provisional. Tools can read the same list as <code>words.json</code>.</p>
-    <div id="ct-words"></div>
-  </section>
-
-  <!-- Related -->
-  <section class="d-section" aria-labelledby="related">
-    <h2 id="related">Related components</h2>
-    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>.</p>
-    <div class="d-cards">
-      <div class="d-card"><b>IFS.format</b><span>Money, numbers, dates, fiscal years and the missing value.</span></div>
-      <div class="d-card"><b>IFS.term</b><span>The organisation’s name for an investment.</span></div>
-      <div class="d-card"><b>toast, Snackbar</b><span>The result of your own action.</span></div>
-      <div class="d-card"><b>Alert</b><span>Error and warning only.</span></div>
-      <div class="d-card"><b>Modal</b><span>Confirmations, with the short verb.</span></div>
-      <div class="d-card"><b>EmptyState</b><span>Seven causes with set wording.</span></div>
-      <div class="d-card"><b>TextField, Select</b><span>Labels, descriptions, placeholders and errors.</span></div>
-      <div class="d-card"><b>CooperMessage</b><span>Answers, sources and follow-ups.</span></div>
-    </div>
-  </section>
-
-  <!-- Coming later -->
-  <section class="d-section" aria-labelledby="later">
-    <h2 id="later">Coming later</h2>
-    <ul class="d-list">
-      <li>A banner for conditions of the whole app is parked for phase 2.</li>
-      <li>The Cooper first-open card and answer rating need Figma components before the kit builds them.</li>
-      <li>Legal is to confirm whether the EU AI Act needs its own notice beyond Cooper’s standing line and first-open card.</li>
-      <li>A product-owner pass on the word-list definitions that aren’t confirmed yet.</li>
-      <li>The “Cooper suggestions” setting has no kit hook yet.</li>
-    </ul>
+  <section class="d-section fk-section" aria-labelledby="by-job">
+    <h2 id="by-job">Words and patterns by job</h2>
+    <p class="d-soft">Find the job, then follow the pattern. Each tab shows the patterns used most; the full list has every rule for that job.</p>
+    <div id="jobs"></div>
+    <p class="d-small d-softer" id="later">Coming later: a banner for conditions of the whole app (phase 2); the Cooper first-open card and answer rating, once Figma has the components; Legal to confirm whether the EU AI Act needs its own notice beyond Cooper’s standing line and first-open card; a product-owner pass on the word-list definitions that aren’t confirmed yet; a kit hook for the “Cooper suggestions” setting.</p>
   </section>
 
   <footer class="d-foot">
-    <div><b>Changelog.</b> Nov 30, 2026 (2.0.8): trillions are “$1.2T” (rule 8.26); capex is never CAPEX or CapEx (rule 8.34); a comment input may say “Add a comment” (rule 8.46); a snackbar without an action closes after 5 s (rule 14.12).</div>
+    <div><b>Changelog.</b> Dec 10, 2026: the page follows the foundation format (which words to use, do and don’t, words and patterns by job); no rule changed. Nov 30, 2026 (2.0.8): trillions are “$1.2T” (rule 8.26); capex is never CAPEX or CapEx (rule 8.34); a comment input may say “Add a comment” (rule 8.46); a snackbar without an action closes after 5 s (rule 14.12).</div>
     <div id="kit-line"></div>
     <div><a href="https://github.com/shinyc01/catalyst-design-system-2/issues" target="_blank" rel="noopener">Give feedback on this page</a></div>
   </footer>
@@ -491,13 +60,14 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102255"></script>
-<script src="../data/words.js?v=202612102255"></script>
+<script src="../data/tokens.js?v=202612110352"></script>
+<script src="../data/words.js?v=202612110352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102255"></script>
-<script src="../assets/shell.js?v=202612102255"></script>
-<script src="../assets/content.js?v=202612102255"></script>
+<script src="../assets/decided-icons.js?v=202612110352"></script>
+<script src="../assets/shell.js?v=202612110352"></script>
+<script src="../assets/foundation-kit.js?v=202612110352"></script>
+<script src="../assets/content.js?v=202612110352"></script>
 </body>
 </html>

@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data visualisation – Foundations – Catalyst Design System</title>
-<meta name="description" content="Data visualisation in the Catalyst Design System 2.0: the chart card, chart colours, which chart to use, rules, accessibility and tokens.">
+<title>Data visualisation – Foundations – Alloy Design System</title>
+<meta name="description" content="Data visualisation in Alloy: which chart to use, do and don’t, charts and chart colours by job, and the data-viz palette.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/light.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dataviz.css?v=202612102255">
+<link rel="stylesheet" href="../assets/site.css?v=202612110352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dataviz.css?v=202612110352">
 </head>
 <body data-root="../" data-page="dataviz">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,315 +24,40 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
-  <!-- 1 · Header -->
   <header class="d-head">
     <div class="d-eyebrow">Foundations · System-wide · 10 of 11</div>
     <h1>Data visualisation</h1>
-    <p class="d-lead">Charts help people compare, plan and decide. Every chart sits in one chart card, uses the chart colours only, and keeps every value one switch away.</p>
+    <p class="d-lead">Charts in Alloy are kit components. Each chart chooses its own colours, axes, legend and tooltip, and offers every value as a table, so data reads the same way on every screen and in both themes.</p>
     <div class="d-meta">
       <a href="../kit/guide/rules.html#10-data-visualisation" target="_blank" rel="noopener">Kit rules, section 10<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
   </header>
 
-  <!-- 2 · Principles -->
-  <section class="d-section" aria-labelledby="principles">
-    <h2 id="principles">Principles</h2>
-    <ul class="d-principles">
-      <li><b>Exact values, always</b><span class="d-soft">The tooltip, the table view and a screen-reader table give every value. The chart shows the shape.</span></li>
-      <li><b>One colour key per screen</b><span class="d-soft">An entity keeps its colour in every chart on a screen, and that colour belongs to it only.</span></li>
-      <li><b>Forecast is the normal case</b><span class="d-soft">Our software is for planning. Bars and lines are always solid; only actuals and plan get a mark.</span></li>
-    </ul>
+  <section class="d-section" aria-labelledby="which-chart">
+    <h2 id="which-chart">Which chart to use</h2>
+    <div id="order"></div>
   </section>
 
-  <!-- 3 · The chart card -->
-  <section class="d-section" aria-labelledby="chart-card">
-    <h2 id="chart-card">The chart card</h2>
-    <p class="d-soft">Every core chart draws its own card. The card has a fixed height and the plot fills what the header and legend leave. Hover or Tab to the chart to see the tooltip; use the arrow keys to move between columns.</p>
-    <div class="dv-grid dv-grid--2">
-      <div data-chart="anatomy"></div>
-      <ol class="d-list d-soft">
-        <li><b>Title</b>: H4, sentence case. It names the measure.</li>
-        <li><b>Subtitle</b> (optional): one line on what the chart is for.</li>
-        <li><b>The chart’s own control</b>, such as Year / Quarter, when it has one.</li>
-        <li><b>On hover or focus</b>: Edit with Cooper and ⋯, which take no room until shown.</li>
-        <li><b>Chart / Table switch</b>, always visible. The table holds every value.</li>
-        <li><b>Evidence button</b>, always visible.</li>
-        <li><b>Plot</b>, then the legend where the chart type puts it.</li>
-      </ol>
-    </div>
-    <p class="d-soft">The card height is built from the dashboard row unit, the height of a dashboard stat card: 116 / 100 / 84 (Spacious / Comfortable / Compact). The default card is three rows plus two page gaps, so three stat cards stacked beside a chart are exactly its height. The large card is two default cards plus the page gap, for heatmaps, many bars and long legends.</p>
-    <div class="d-rule__tokens"><code>--size-data-viz-row</code><code>--size-data-viz-card</code><code>--size-data-viz-card-large</code></div>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <div id="pairs"></div>
   </section>
 
-  <!-- 4 · Chart colours -->
-  <section class="d-section" aria-labelledby="chart-colours">
-    <h2 id="chart-colours">Chart colours</h2>
-    <p class="d-soft">Charts and their legends use the data-viz colours only (<code>--color-data-viz-*</code>), never status or brand colours. The swatches below are drawn live from the kit. The values live in one file, <code>foundations/palette.css</code>, the one place to swap them.</p>
-    <div class="d-families" id="dv-palette"></div>
+  <section class="d-section fk-section" aria-labelledby="chart-colours">
+    <h2 id="chart-colours">Charts and chart colours</h2>
+    <p class="d-soft">Pick the chart by what the data has to show. Use the colour roles only when no chart component fits; names read <code>--color-data-viz</code>, then the job, then the step: <code>--color-data-viz-categorical-1</code>.</p>
+    <div id="jobs"></div>
   </section>
 
-  <!-- 5 · How to use it -->
-  <section class="d-section" aria-labelledby="how-to-use">
-    <h2 id="how-to-use">Which chart to use</h2>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">Chart</th><th scope="col">Use it for</th><th scope="col">Component</th></tr></thead>
-        <tbody>
-          <tr><td>Column</td><td>One measure across a few categories or periods.</td><td><code>ColumnChart</code></td></tr>
-          <tr><td>Bar</td><td>Many categories, long labels or a ranking, biggest first.</td><td><code>BarChart</code></td></tr>
-          <tr><td>Grouped column</td><td>Series side by side in each category. 4 or fewer read best.</td><td><code>GroupedColumnChart</code></td></tr>
-          <tr><td>Stacked column</td><td>How a total is made up. 5 or fewer segments read best.</td><td><code>StackedColumnChart</code></td></tr>
-          <tr><td>Line</td><td>Change over time.</td><td><code>LineChart</code></td></tr>
-          <tr><td>Area</td><td>Volume that adds up over time.</td><td><code>AreaChart</code></td></tr>
-          <tr><td>Donut, pie</td><td>Shares of one whole, with few slices. Prefer the donut.</td><td><code>DonutChart</code> · <code>PieChart</code></td></tr>
-          <tr><td>Scatter, bubble</td><td>How two measures relate; clusters and outliers. Bubbles add a third.</td><td><code>ScatterChart</code> · <code>BubbleChart</code></td></tr>
-          <tr><td>Heatmap</td><td>A measure across a grid, in one colour ramp.</td><td><code>HeatmapChart</code></td></tr>
-          <tr><td>Waterfall</td><td>How a start value becomes an end value, step by step.</td><td><code>WaterfallChart</code></td></tr>
-          <tr><td>Funnel</td><td>Drop-off across ordered stages.</td><td><code>FunnelChart</code></td></tr>
-          <tr><td>Gauge</td><td>One KPI against one reference value.</td><td><code>GaugeChart</code></td></tr>
-          <tr><td>Histogram</td><td>How one measure is spread across ranges.</td><td><code>HistogramChart</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="d-small d-softer"><code>BarChartItem</code> and <code>VerticalBarChartItem</code> have two live uses: comparing 2–4 alternatives and the Evidence peer benchmark. Otherwise they are legacy (<a href="../kit/guide/rules.html#r-10-9" target="_blank" rel="noopener">rule 10.9</a>).</p>
-  </section>
-
-  <!-- 6 · Rules -->
-  <section class="d-section" aria-labelledby="rules">
-    <h2 id="rules">Rules</h2>
-    <div class="d-rules">
-
-      <article class="d-rule" aria-labelledby="put-every-chart-in-the-chart-card">
-        <div class="d-rule__head"><h3 id="put-every-chart-in-the-chart-card"><a class="d-anchor" href="#put-every-chart-in-the-chart-card">Put every chart in the chart card</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-2" target="_blank" rel="noopener">rule 10.2</a> · <a href="../kit/guide/rules.html#r-10-3" target="_blank" rel="noopener">rule 10.3</a></span></div>
-        <p class="d-soft">One card for every chart keeps a dashboard of many charts lined up and readable. Every core chart already draws it. Use the default size; the large size is for heatmaps, many bars and long legends. Inside side panels and other cards, use the same default card.</p>
-        <div class="d-rule__tokens"><code>DataVizCard variant="chart"</code><code>size="large"</code><code>--space-inset</code><code>--space-stack</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="name-and-describe-every-chart">
-        <div class="d-rule__head"><h3 id="name-and-describe-every-chart"><a class="d-anchor" href="#name-and-describe-every-chart">Name and describe every chart</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-23" target="_blank" rel="noopener">rule 9.23</a> · <a href="../kit/guide/rules.html#r-10-2" target="_blank" rel="noopener">rule 10.2</a></span></div>
-        <p class="d-soft">The title is the chart’s name. The <code>description</code> is one or two screen-reader sentences: the chart type, what it shows and the takeaway, never every value and never colours. It is not shown on the card. The optional subtitle says what the chart is for, in one line of about 60 characters, with no full stop.</p>
-        <div class="d-pairs" data-pair="naming"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-one-colour-for-one-measure">
-        <div class="d-rule__head"><h3 id="use-one-colour-for-one-measure"><a class="d-anchor" href="#use-one-colour-for-one-measure">Use one colour for one measure</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-1" target="_blank" rel="noopener">rule 10.1</a> · <a href="../kit/guide/rules.html#r-10-7" target="_blank" rel="noopener">rule 10.7</a></span></div>
-        <p class="d-soft">A chart of one measure uses categorical slot 1, violet. A colour per bar only when the colour means something, or to highlight one bar. With one series there is no legend: the title names the measure.</p>
-        <div class="d-rule__tokens"><code>--color-data-viz-categorical-1</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="take-the-colours-in-order">
-        <div class="d-rule__head"><h3 id="take-the-colours-in-order"><a class="d-anchor" href="#take-the-colours-in-order">Take the colours in order, and fold the rest into Other</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-1" target="_blank" rel="noopener">rule 10.1</a> · <a href="../kit/guide/rules.html#r-10-7" target="_blank" rel="noopener">rule 10.7</a></span></div>
-        <p class="d-soft">Series take the categorical slots in order, so neighbours alternate dark and light and stay easy to tell apart. Keep a chart to 8 series where you can. Past that, totals stay true and colours stay distinct:</p>
-        <ul class="d-list d-soft">
-          <li>Lines and areas give up to 12 series their own colour; the 13th and later are grey “Other”.</li>
-          <li>Stacks show up to 8 named segments, then one grey “Other” segment that sums the rest.</li>
-          <li>Donut and pie show up to 7 slices, then “Other”. Slot 1 is the first, largest slice.</li>
-        </ul>
-        <p class="d-soft">The tooltip lists “Other” with its total and each folded series under it.</p>
-        <div class="dv-grid">
-          <figure class="dv-fig"><div data-chart="order"></div><figcaption>5 series in slot order, most important on the baseline.</figcaption></figure>
-          <figure class="dv-fig"><div data-chart="other"></div><figcaption>11 series: 8 named segments and “Other”. Hover a column to see it.</figcaption></figure>
-        </div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="give-each-entity-one-colour">
-        <div class="d-rule__head"><h3 id="give-each-entity-one-colour"><a class="d-anchor" href="#give-each-entity-one-colour">Give each entity one colour on the screen</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-12" target="_blank" rel="noopener">rule 10.12</a></span></div>
-        <p class="d-soft">People learn a colour once per screen. Assign colours once for the whole screen and pass an explicit <code>color</code> on each series or slice; it always wins over the default order.</p>
-        <ol class="d-list d-soft">
-          <li>An entity shown in more than one chart takes the dark slots first: 1 · 3 · 5 · 7 · 9 · 11. It also owns that family’s ramp.</li>
-          <li>Everything else takes the free slots, lowest first.</li>
-          <li>Reuse a slot only when all 12 are taken, and only in an unrelated chart with its own legend.</li>
-        </ol>
-        <div class="d-pairs dv-pairs--wide" data-pair="entity"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-the-entitys-ramp">
-        <div class="d-rule__head"><h3 id="use-the-entitys-ramp"><a class="d-anchor" href="#use-the-entitys-ramp">Use the entity’s own ramp for one-hue charts</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-8" target="_blank" rel="noopener">rule 10.8</a></span></div>
-        <p class="d-soft">A heatmap, or one measure in shades, uses the ramp of the entity it shows when that entity has a dark slot. Otherwise it takes a family not used on the screen, violet first. More is lighter. Use 5 classes (steps 1 · 3 · 5 · 7 · 9), or 9 when a heatmap is dense. Labels are white on steps 1–2 and black from step 3.</p>
-        <div class="dv-grid"><figure class="dv-fig"><div data-chart="heatmap"></div><figcaption>Risk for one value driver, on its violet ramp, 5 classes.</figcaption></figure></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="show-better-and-worse-with-azure-and-rose">
-        <div class="d-rule__head"><h3 id="show-better-and-worse-with-azure-and-rose"><a class="d-anchor" href="#show-better-and-worse-with-azure-and-rose">Show better and worse with azure and rose</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-8" target="_blank" rel="noopener">rule 10.8</a></span></div>
-        <p class="d-soft">The diverging palette meets at a light midpoint. Better is azure and worse is rose; when the data has no good or bad, an increase is rose and a decrease azure. Always add ▲▼ or + / − and a legend naming both sides. Red and green are only a setting: the organisation sets the default and each person can change it. Screens never pick red and green for one chart.</p>
-        <div class="dv-grid"><figure class="dv-fig"><div data-chart="waterfall"></div><figcaption>A spend bridge: less spend is better, so savings are azure.</figcaption></figure></div>
-        <div class="d-rule__tokens"><code>--color-data-viz-diverging-*</code><code>WaterfallChart better</code><code>IFS.setOrgDiverging</code><code>IFS.setDiverging</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="place-the-legend-by-chart-type">
-        <div class="d-rule__head"><h3 id="place-the-legend-by-chart-type"><a class="d-anchor" href="#place-the-legend-by-chart-type">Place the legend where the chart type needs it</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-5" target="_blank" rel="noopener">rule 10.5</a></span></div>
-        <p class="d-soft">A legend never sits between the title and the chart. Lines and areas name each line at its end; when names collide, a list on the end side, in the order the lines end. Bars go below, centred; stacks below in stack order; donut and pie a list beside with values; heatmaps a scale bar. The swatch matches the mark. Long legends stop at 2 lines, then “+N more”.</p>
-        <div class="dv-grid">
-          <figure class="dv-fig"><div data-chart="legend-line"></div><figcaption>Line: names at the line ends.</figcaption></figure>
-          <figure class="dv-fig"><div data-chart="legend-grouped"></div><figcaption>Grouped columns: legend below, centred.</figcaption></figure>
-          <figure class="dv-fig"><div data-chart="legend-donut"></div><figcaption>Donut: a list beside, with values.</figcaption></figure>
-        </div>
-        <div class="d-rule__tokens"><code>legendPosition</code><code>LegendSwatch shape</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-axes-quiet-and-bars-at-zero">
-        <div class="d-rule__head"><h3 id="keep-axes-quiet-and-bars-at-zero"><a class="d-anchor" href="#keep-axes-quiet-and-bars-at-zero">Keep axes quiet and bars at zero</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-4" target="_blank" rel="noopener">rule 10.4</a></span></div>
-        <p class="d-soft">Bars, columns and areas start at zero, so their lengths compare truly; lines may crop. Gridlines are solid 1px on the value axis only, with 5 value labels by default. Category labels thin out until none overlap and are never rotated: switch to a bar chart instead. Time axes don’t mirror in right-to-left languages.</p>
-        <div class="d-rule__tokens"><code>--color-border</code><code>--color-border-strong</code><code>valueTicks</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-the-tooltip-beside-the-mark">
-        <div class="d-rule__head"><h3 id="keep-the-tooltip-beside-the-mark"><a class="d-anchor" href="#keep-the-tooltip-beside-the-mark">Keep the tooltip beside the mark</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-6" target="_blank" rel="noopener">rule 10.6</a></span></div>
-        <p class="d-soft">The whole column is the hit area. The hovered mark keeps its colour and the others darken, never turn see-through. The tooltip sits beside the mark, inside the card, and shows full values with their unit while the axis stays short. It stays while the pointer is on it, and Esc closes it. Lines show no points until hover; then every line shows its point where the tooltip reads. The tooltip is never the only place for a value.</p>
-        <div class="d-rule__tokens"><code>--color-data-viz-dim-filter</code><code>tooltipFormat</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="mark-actuals-with-a-zone-and-a-today-line">
-        <div class="d-rule__head"><h3 id="mark-actuals-with-a-zone-and-a-today-line"><a class="d-anchor" href="#mark-actuals-with-a-zone-and-a-today-line">Mark actuals with a zone and a Today line</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-13" target="_blank" rel="noopener">rule 10.13</a></span></div>
-        <p class="d-soft">Forecast is the default, so it is never marked. When a chart over time shows actuals, a 1px “Today” line splits it and a faint zone labelled “Actual” sits behind the past periods. Both appear only when the chart has past and future periods. Set <code>forecastFrom</code> to the last actual point on column, stacked, grouped, line and area charts. The tooltip and table say “Actual” in words.</p>
-        <div class="dv-grid">
-          <figure class="dv-fig"><div data-chart="actual-column"></div><figcaption>Column: actuals to Q3 FY26, then forecast.</figcaption></figure>
-          <figure class="dv-fig"><div data-chart="actual-stacked"></div><figcaption>Stacked column, the same split.</figcaption></figure>
-        </div>
-        <div class="d-rule__tokens"><code>forecastFrom</code><code>--color-data-viz-actual-zone</code><code>--color-border-strong</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="show-plan-as-a-neutral-line">
-        <div class="d-rule__head"><h3 id="show-plan-as-a-neutral-line"><a class="d-anchor" href="#show-plan-as-a-neutral-line">Show plan as a neutral line</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-13" target="_blank" rel="noopener">rule 10.13</a></span></div>
-        <p class="d-soft">Plan is a short 3px line across each bar, like a bullet-chart target, in the strong neutral text colour, never a chart colour. A 1px edge in the card colour on each side (<code>--color-border-chart-gap</code>) keeps it visible over the light chart colours. On a grouped chart it crosses the whole group. On a line chart, plan is a thin 1px line in the same neutral. For more than two measures, use a variance chart or the table, not more marks.</p>
-        <div class="dv-grid">
-          <figure class="dv-fig"><div data-chart="plan-column"></div><figcaption>Column: plan across each bar.</figcaption></figure>
-          <figure class="dv-fig"><div data-chart="plan-line"></div><figcaption>Line: actuals, Today and a plan line.</figcaption></figure>
-        </div>
-        <div class="d-rule__tokens"><code>plan</code><code>planLabel</code><code>--color-text</code><code>--color-border-chart-gap</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="never-dash-a-line-to-mean-forecast">
-        <div class="d-rule__head"><h3 id="never-dash-a-line-to-mean-forecast"><a class="d-anchor" href="#never-dash-a-line-to-mean-forecast">Never dash a line to mean forecast</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-13" target="_blank" rel="noopener">rule 10.13</a></span></div>
-        <p class="d-soft">Every line is solid by default and the kit never dashes a data line itself. A dash (<code>series.dashed</code>) is a choice the person makes when they customise a chart, so it never stands for forecast or plan.</p>
-        <div class="d-pairs" data-pair="dash"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="draw-reference-lines-dashed-and-neutral">
-        <div class="d-rule__head"><h3 id="draw-reference-lines-dashed-and-neutral"><a class="d-anchor" href="#draw-reference-lines-dashed-and-neutral">Draw reference lines dashed and neutral</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-13" target="_blank" rel="noopener">rule 10.13</a></span></div>
-        <p class="d-soft">A budget cap, target or threshold is a 1px dashed line in the strong edge colour, labelled at its end, listed in the legend and as a column of the table. It is never a chart colour, so it never reads as a series. The value axis widens to include it.</p>
-        <div class="dv-grid"><figure class="dv-fig"><div data-chart="reference"></div><figcaption>A budget cap, labelled at its end and in the legend.</figcaption></figure></div>
-        <div class="d-rule__tokens"><code>references</code><code>--color-border-strong</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="let-narrow-cards-fall-back">
-        <div class="d-rule__head"><h3 id="let-narrow-cards-fall-back"><a class="d-anchor" href="#let-narrow-cards-fall-back">Let narrow cards fall back</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-5" target="_blank" rel="noopener">rules 10.5, 10.6, 10.13</a></span></div>
-        <p class="d-soft">In a narrow card, about 240 wide, the kit keeps the plot readable on its own:</p>
-        <ul class="d-list d-soft">
-          <li>When a line legend would leave the plot under half the card, the legend goes below, centred.</li>
-          <li>When neither side has room for the tooltip, it sits above the mark, centred on it. It may rise past the card’s top edge, inside the window, so it never covers the hovered points.</li>
-          <li>When the zone is too narrow for “Actual” beside “Today”, the “Actual” label is dropped. The tooltip and table still say Actual.</li>
-          <li>Below 320 wide, the impact distribution (<code>InvestmentValueImpact</code>) turns its seven thin columns into horizontal bars (<code>BarChart</code>), with every label and value showing, in the same loss, no change and gain colours.</li>
-        </ul>
-        <div class="dv-grid dv-grid--narrow">
-          <figure class="dv-fig"><div data-chart="narrow-line"></div><figcaption>Legend below the plot.</figcaption></figure>
-          <figure class="dv-fig"><div data-chart="narrow-actual"></div><figcaption>One actual quarter: no “Actual” label. Hover a column: the tooltip sits above.</figcaption></figure>
-          <figure class="dv-fig"><div data-chart="narrow-impact"></div><figcaption>The impact distribution below 320: horizontal bars, label and value on every row.</figcaption></figure>
-        </div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-the-card-height-in-every-state">
-        <div class="d-rule__head"><h3 id="keep-the-card-height-in-every-state"><a class="d-anchor" href="#keep-the-card-height-in-every-state">Keep the card height in every state</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-10" target="_blank" rel="noopener">rule 10.10</a></span></div>
-        <p class="d-soft">A dashboard never jumps when data arrives. Loading, empty, no results and error keep the card’s height and title; the switch, Evidence and the legend hide while there is nothing to show. Loading is the one skeleton, after a 300 ms wait. Error has Try again.</p>
-        <div class="dv-grid">
-          <figure class="dv-fig"><div data-chart="state-loading"></div><figcaption>Loading.</figcaption></figure>
-          <figure class="dv-fig"><div data-chart="state-error"></div><figcaption>Error, with Try again.</figcaption></figure>
-        </div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="break-the-line-where-data-is-missing">
-        <div class="d-rule__head"><h3 id="break-the-line-where-data-is-missing"><a class="d-anchor" href="#break-the-line-where-data-is-missing">Break the line where data is missing</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-10" target="_blank" rel="noopener">rule 10.10</a></span></div>
-        <p class="d-soft">Joining across a gap makes up values that look real. A missing value breaks the line, a value with no neighbours is a dot, and the tooltip says “No data”. Joining is opt-in (<code>connectGaps</code>) and drawn dotted, so it never reads as data.</p>
-        <div class="dv-grid"><figure class="dv-fig"><div data-chart="gaps"></div><figcaption>FY26 and FY28 are missing: the lines break.</figcaption></figure></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-one-gap-one-corner-and-one-text-scale">
-        <div class="d-rule__head"><h3 id="use-one-gap-one-corner-and-one-text-scale"><a class="d-anchor" href="#use-one-gap-one-corner-and-one-text-scale">Use one gap, one corner and one text scale</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-10-9" target="_blank" rel="noopener">rule 10.9</a> · <a href="../kit/guide/rules.html#r-10-11" target="_blank" rel="noopener">rule 10.11</a></span></div>
-        <p class="d-soft">Wherever parts of a chart touch, they are split by the same 1px gap in the card colour. Bars round only the end away from the baseline (2px), so the baseline reads true; in a stack only the outer end is rounded. Axis, legend, line-end and Today labels are Body/S; in-chart data labels are Label/S/medium; the tooltip is Label/M.</p>
-        <div class="d-rule__tokens"><code>--border-width-default</code><code>--radius-mark</code><code>--font-body-s-regular</code><code>--font-label-s-medium</code><code>--size-data-viz-bar-min</code><code>--size-data-viz-group-gap-min</code></div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 7 · Accessibility -->
-  <section class="d-section" aria-labelledby="accessibility">
-    <h2 id="accessibility">Accessibility</h2>
-    <p class="d-soft">Charts meet <b>WCAG 2.2 AA</b> like the rest of the kit. Chart marks need at least <b>3:1</b> against the card, and text on a mark at least <b>4.5:1</b>.</p>
-    <ul class="d-list">
-      <li><b>Keyboard.</b> The plot is one tab stop. The arrow keys move between marks, Home and End go to the ends, and the active mark is announced.</li>
-      <li><b>Every value in text.</b> The Chart / Table switch shows every value. Screen readers also get the description and a hidden table.</li>
-      <li><b>Never colour alone.</b> Legends, labels, the tooltip and ▲▼ or + / − carry identity and direction too.</li>
-      <li><b>Targets.</b> Points answer within 12px of their centre, a 24px hit area. Where marks crowd, the table view and the arrow keys are the equivalent.</li>
-      <li><b>Windows High Contrast.</b> Marks draw in the system text colour, bars and slices get an outline, and each line gets its own dash and point shape. The Today line, its labels and the plan line stay.</li>
-      <li><b>Moving a card.</b> A card is a tab stop: Space picks it up, the arrow keys move it, Space drops it and Esc cancels. Every step is announced.</li>
-    </ul>
-    <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-3-9" target="_blank" rel="noopener">3.9, 9.13, 9.23</a>, 10.6 and 10.11. The table below is measured by this page from the kit’s token values, on the chart card.</p>
-    <div class="d-table-wrap">
-      <table class="d-table" id="dv-contrast">
-        <thead><tr><th scope="col">Slot</th><th scope="col">Mark on the card (3:1)</th><th scope="col">Label on the mark (4.5:1)</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 8 · Tokens -->
-  <section class="d-section" aria-labelledby="tokens">
-    <h2 id="tokens">Tokens</h2>
-    <p class="d-soft">The chart tokens in the kit, Dark theme. Colours are the same in every density. <a href="../tokens.html?section=data-viz">Open all data visualisation tokens in the explorer</a>, including old names and what to use instead.</p>
-    <div id="tokens-groups" class="d-families"></div>
-  </section>
-
-  <!-- 9 · Related -->
-  <section class="d-section" aria-labelledby="related">
-    <h2 id="related">Related components</h2>
-    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>.</p>
-    <div class="d-cards">
-      <div class="d-card"><b>DataVizCard</b><span>The chart card every core chart draws.</span></div>
-      <div class="d-card"><b>ColumnChart, BarChart</b><span>One measure; plan, references and actuals.</span></div>
-      <div class="d-card"><b>StackedColumnChart</b><span>Composition, up to 8 + Other; groups with levels.</span></div>
-      <div class="d-card"><b>GroupedColumnChart</b><span>Series side by side; plan across the group.</span></div>
-      <div class="d-card"><b>LineChart, AreaChart</b><span>Change over time; end labels, gaps, plan lines.</span></div>
-      <div class="d-card"><b>DonutChart, PieChart</b><span>Shares, up to 7 + Other, a list beside.</span></div>
-      <div class="d-card"><b>HeatmapChart</b><span>One ramp, 5 or 9 classes, a scale bar.</span></div>
-      <div class="d-card"><b>Legend, LegendSwatch</b><span>Swatches that match the mark.</span></div>
-      <div class="d-card"><b>StatCard</b><span>The dashboard row unit beside charts.</span></div>
-    </div>
-  </section>
-
-  <!-- 10 · Coming later -->
-  <section class="d-section" aria-labelledby="later">
-    <h2 id="later">Coming later</h2>
-    <ul class="d-list">
-      <li><b>Light mode chart colours</b>, with the Light values right after phase 1.</li>
-      <li>Phase 2: the dashboard grid (placing, dragging and resizing cards) and the legend control in the widget builder’s chart editor.</li>
-      <li>Component review: the chart title truncates beside the Chart / Table switch in a 240 card.</li>
-      <li>Checks on real Windows before 2.1.0 for charts in High Contrast.</li>
-      <li>Other uncertainty bands. The peer range band on a line chart is already a rule.</li>
-    </ul>
+  <section class="d-section" aria-labelledby="palette">
+    <h2 id="palette">Palette</h2>
+    <p class="d-soft">The raw data-viz colours under the roles. Charts read the roles; if no role fits, ask the design system team.</p>
+    <div class="d-families" id="palette-ref"></div>
   </section>
 
   <footer class="d-foot">
-    <div><b>Changelog.</b> Dec 1, 2026 (2.0.8): the impact distribution turns into horizontal bars below 320; the default sequential ramp is Stable. Nov 30, 2026 (2.0.8): lines are solid by default and a dash is the person’s choice (rule 10.13); no points until hover, then every line shows its point (rule 10.6); the visible “show descriptions” setting is removed, the screen-reader description and table view stay (rule 10.2); <code>forecastFrom</code> on stacked and grouped columns, plan on grouped columns (rule 10.13); narrow-card fallbacks (rules 10.5, 10.6, 10.13).</div>
+    <div><b>Changelog.</b> Dec 1, 2026 (2.0.8): the impact distribution turns into horizontal bars below 320; the default sequential ramp is Stable. Nov 30, 2026 (2.0.8): lines are solid by default and a dash is the person’s choice (rule 10.13); no points until hover, then every line shows its point (rule 10.6); the visible “show descriptions” setting is removed, the screen-reader description and table view stay (rule 10.2); forecastFrom on stacked and grouped columns, plan on grouped columns (rule 10.13); narrow-card fallbacks (rules 10.5, 10.6, 10.13).</div>
     <div id="kit-line"></div>
     <div><a href="https://github.com/shinyc01/catalyst-design-system-2/issues" target="_blank" rel="noopener">Give feedback on this page</a></div>
   </footer>
@@ -338,12 +65,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/tokens.js?v=202612110352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102255"></script>
-<script src="../assets/shell.js?v=202612102255"></script>
-<script src="../assets/dataviz.js?v=202612102255"></script>
+<script src="../assets/decided-icons.js?v=202612110352"></script>
+<script src="../assets/shell.js?v=202612110352"></script>
+<script src="../assets/foundation-kit.js?v=202612110352"></script>
+<script src="../assets/dataviz.js?v=202612110352"></script>
 </body>
 </html>

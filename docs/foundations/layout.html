@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Layout and space – Foundations – Catalyst Design System</title>
-<meta name="description" content="Layout and space in the Catalyst Design System 2.0: the spacing scale, roles per density, the height ladder, the page grid, rules, accessibility and tokens.">
+<title>Layout and space – Foundations – Alloy Design System</title>
+<meta name="description" content="Layout and space in Alloy: which space to use, do and don’t, spacing and layout tokens by job, and the scales.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/light.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102255">
-<link rel="stylesheet" href="../assets/layout.css?v=202612102255">
+<link rel="stylesheet" href="../assets/site.css?v=202612110352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612110352">
+<link rel="stylesheet" href="../assets/layout.css?v=202612110352">
 </head>
 <body data-root="../" data-page="layout">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,319 +24,65 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
-  <!-- 1 · Header -->
   <header class="d-head">
     <div class="d-eyebrow">Foundations · Visual · 3 of 11</div>
     <h1>Layout and space</h1>
-    <p class="d-lead">Space and size set the rhythm of every screen. Catalyst uses one spacing scale, a few roles that follow density, one height ladder, and a page grid that follows the screen width.</p>
+    <p class="d-lead">Layout and space in Alloy are set through spacing and layout roles: named sizes for each job, such as the padding of a card, the gap between sections or the width of a panel. Roles keep every screen aligned and in rhythm, and let it follow each person’s density setting and screen width without redesign.</p>
     <div class="d-meta">
       <a href="../kit/guide/rules.html#3-layout-and-space" target="_blank" rel="noopener">Kit rules, section 3<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
-    <div data-dens-switch></div>
   </header>
 
-  <!-- 2 · Principles -->
-  <section class="d-section" aria-labelledby="principles">
-    <h2 id="principles">Principles</h2>
-    <ul class="d-principles">
-      <li><b>One scale</b><span class="d-soft">Every gap and padding is a step on one scale, and every height is a step on one ladder.</span></li>
-      <li><b>Density changes the room</b><span class="d-soft">Density changes type, heights and the room inside containers. The page frame follows the screen, never density.</span></li>
-      <li><b>Height from content</b><span class="d-soft">Containers get their height from padding and content, so nothing clips at a larger text size.</span></li>
-    </ul>
-  </section>
-
-  <!-- 3 · The scale -->
-  <section class="d-section" aria-labelledby="scale">
-    <h2 id="scale">The spacing scale</h2>
-    <p class="d-soft">One scale for padding, gap and margin: <code>--space-0</code> to <code>--space-1100</code>, where 100 is 4px. Dimensions use the size ruler, <code>--size-*</code>. Neither changes with density. The bars are drawn at the kit’s own values.</p>
-    <div class="d-space" id="space-scale" role="img" aria-label="The spacing scale, 15 steps from 0 to 80"></div>
-  </section>
-
-  <!-- 4 · Roles -->
-  <section class="d-section" aria-labelledby="roles">
-    <h2 id="roles">Spacing roles</h2>
-    <p class="d-soft">A <b>role</b> is a spacing step named by its job. Roles change with density, so containers get more or less room. Values are px.</p>
-    <div class="d-table-wrap">
-      <table class="d-table d-table--stack">
-        <thead><tr><th scope="col">Role</th><th scope="col">Spacious</th><th scope="col">Comfortable</th><th scope="col">Compact</th><th scope="col">Use for</th></tr></thead>
-        <tbody id="space-roles"></tbody>
-      </table>
-    </div>
-    <p class="d-soft">Switch the density: the padding inside the cards and the table follows it, while the gap between the cards, which is part of the page frame, stays.</p>
-    <div data-dens-switch></div>
-    <div class="d-stage" data-sample data-density="comfortable" id="roles-sample"></div>
-  </section>
-
-  <!-- 5 · Heights -->
-  <section class="d-section" aria-labelledby="heights">
-    <h2 id="heights">The height ladder</h2>
-    <p class="d-soft">Five steps give every component height. A control’s S, M and L are the s, m and l steps. Rows keep their own tokens. Each bar below is drawn in its own density.</p>
-    <div class="d-table-wrap">
-      <table class="d-table d-table--stack d-ladder">
-        <thead><tr><th scope="col">Step</th><th scope="col">Spacious</th><th scope="col">Comfortable</th><th scope="col">Compact</th><th scope="col">Used by</th></tr></thead>
-        <tbody id="ladder"></tbody>
-      </table>
-    </div>
-    <div data-dens-switch></div>
-    <div class="d-stage" data-sample data-density="comfortable" id="ladder-sample"></div>
-  </section>
-
-  <!-- 6 · Density -->
-  <section class="d-section" aria-labelledby="density">
-    <h2 id="density">Density</h2>
-    <p class="d-soft">People pick Spacious, Comfortable (the default) or Compact as a setting, because some want more on a screen and others want more room. Figma builds Comfortable and Compact; the code also has Spacious.</p>
-    <div class="d-dens-cols">
-      <div class="d-card"><b>Density changes</b>
-        <ul class="d-list d-soft">
-          <li>Type</li>
-          <li>Component heights: the ladder and the row tokens</li>
-          <li>The room inside containers: inset, inset-l, table-x, stack, section</li>
-          <li>Fixed table column widths (× 1.2 / 1.05 / 0.95)</li>
-        </ul></div>
-      <div class="d-card"><b>Density never changes</b>
-        <ul class="d-list d-soft">
-          <li>The page frame: grid, margins, gaps</li>
-          <li>Panel and overlay widths, app chrome</li>
-          <li>Icons, avatars, radius, borders, the focus ring</li>
-          <li>Elevation, blur, z-index, colour, motion</li>
-          <li>The 24 minimum target</li>
-        </ul></div>
-    </div>
-    <p class="d-soft">Set it with <code>data-density="spacious|comfortable|compact"</code> on <code>&lt;html&gt;</code> or any container. <code>IFS.setDensity('compact')</code> sets and remembers it; <code>IFS.getDensity()</code> reads it.</p>
-  </section>
-
-  <!-- 7 · Page grid -->
-  <section class="d-section" aria-labelledby="grid">
-    <h2 id="grid">The page grid</h2>
-    <p class="d-soft">Breakpoints, columns and margins follow the screen width. Designs use a 1440 × 810 desktop frame and are checked again at 1280 × 720: nothing may clip, overlap or scroll sideways there that doesn’t at 1440.</p>
-    <div class="d-table-wrap">
-      <table class="d-table d-table--stack">
-        <thead><tr><th scope="col">Name</th><th scope="col">Width</th><th scope="col">Columns</th><th scope="col">Page margin</th><th scope="col">Page gap</th></tr></thead>
-        <tbody>
-          <tr><td><b>xs</b></td><td data-label="Width">&lt; 600</td><td data-label="Columns">4</td><td data-label="Page margin">16</td><td data-label="Page gap">16</td></tr>
-          <tr><td><b>sm</b></td><td data-label="Width">600–1023</td><td data-label="Columns">8</td><td data-label="Page margin">24</td><td data-label="Page gap">16</td></tr>
-          <tr><td><b>md</b></td><td data-label="Width">1024–1439</td><td data-label="Columns">12</td><td data-label="Page margin">24</td><td data-label="Page gap">16</td></tr>
-          <tr><td><b>lg</b></td><td data-label="Width">1440–1919</td><td data-label="Columns">12</td><td data-label="Page margin">24</td><td data-label="Page gap">20</td></tr>
-          <tr><td><b>xl</b></td><td data-label="Width">1920+</td><td data-label="Columns">12</td><td data-label="Page margin">32</td><td data-label="Page gap">32</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="d-small d-softer">The margin follows the window. Inside the app shell, the page gap follows the content area (rule 3.16). Tokens: <code>--layout-page-margin</code>, <code>--layout-page-gap</code>, <code>--layout-columns</code>.</p>
-    <p class="d-soft">The grid below is the kit’s <code>.ifs-grid</code>, live in this window. <span id="grid-now"></span></p>
-    <div class="d-stage d-stage--grid"><div class="ifs-grid d-cols" id="grid-cols" aria-hidden="true"></div></div>
-  </section>
-
-  <!-- Layout helpers (A12, owner Dec 9: Stack and Inline are not components) -->
-  <section class="d-section" aria-labelledby="layout-helpers">
-    <h2 id="layout-helpers">Layout helpers</h2>
+  <section class="d-section fk-section" aria-labelledby="which-space">
+    <h2 id="which-space">Which space to use</h2>
+    <div id="order"></div>
+    <h3 id="templates">Page templates</h3>
+    <p class="d-soft">Most screens are one of four. Start from the closest one; its frame, grid and spacing are already set.</p>
+    <div class="cp-wfs" id="templates-list"></div>
+    <h3 id="layout-helpers">Layout helpers: Stack and Inline</h3>
     <p class="d-soft">Space things on a screen with two helpers from the kit, never hand-written flex and gap (rule 3.12). They are part of the spacing system, not components.</p>
-    <ul class="d-anatomy">
-      <li><code>IFS.Stack</code><span>Things one above another. <code>gap</code> takes a spacing role (<code>stack</code>, <code>inset</code>, <code>section</code>) or a scale step.</span></li>
-      <li><code>IFS.Inline</code><span>Things side by side, with the same <code>gap</code> values; <code>wrap</code> lets them wrap to a new line.</span></li>
+    <ul class="d-list d-soft">
+      <li><code>IFS.Stack</code>: things one above another. <code>gap</code> takes a spacing role (<code>stack</code>, <code>inset</code>, <code>section</code>, <code>page-gap</code>) or a scale step such as <code>"200"</code>; the default is <code>stack</code>.</li>
+      <li><code>IFS.Inline</code>: things side by side in reading order, so it flips for right-to-left. Same <code>gap</code> values; <code>wrap</code> lets them wrap to a new line.</li>
     </ul>
   </section>
 
-  <!-- Scrollbar (A12 B9 + DD-U2, owner Dec 9: ScrollArea / ScrollBar are helpers, not components) -->
-  <section class="d-section" aria-labelledby="scrollbar">
-    <h2 id="scrollbar">Scrollbar</h2>
-    <p class="d-soft">Scrolling surfaces (panels, drawers, popovers, modals) show the kit’s thin scrollbar: an 8 wide track with a 4 wide thumb, in the colour role <code>--color-scroll-thumb</code> (Dark core 450, Light core 550), so it has at least 3:1 against the surface (WCAG 1.4.11). The thumb can be dragged. <code>IFS.ScrollArea</code> draws it in a box you size; <code>IFS.ScrollBar</code> draws the bar alone for static mocks. Both are helpers in the kit, not components.</p>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <div class="d-pairs" id="pairs-a"></div>
+    <div class="d-pairs" id="pairs-b"></div>
+    <div class="d-pairs" id="pairs-c"></div>
+    <div class="d-pairs" id="pairs-d"></div>
+    <div class="d-pairs" id="pairs-e"></div>
+    <div class="d-pairs" id="pairs-f"></div>
   </section>
 
-  <!-- 8 · Rules -->
-  <section class="d-section" aria-labelledby="rules">
-    <h2 id="rules">Rules</h2>
-    <div class="d-rules">
-
-      <article class="d-rule" aria-labelledby="pad-every-part-the-same">
-        <div class="d-rule__head"><h3 id="pad-every-part-the-same"><a class="d-anchor" href="#pad-every-part-the-same">Pad every part of a container the same</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-3" target="_blank" rel="noopener">rule 3.3</a></span></div>
-        <p class="d-soft">Header, tabs, body and footer all have the same inset on all four sides, so containers line up with each other. A container’s height comes from its padding, never a fixed height. Chat, history and agent headers pad top and bottom by the inset minus 4: 16 / 12 / 8.</p>
-        <div class="d-pairs" data-pair="container"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-roles-for-room">
-        <div class="d-rule__head"><h3 id="use-roles-for-room"><a class="d-anchor" href="#use-roles-for-room">Use a role for room, a scale step inside a part</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-2" target="_blank" rel="noopener">rule 3.2</a> · <a href="../kit/guide/rules.html#r-3-4" target="_blank" rel="noopener">rule 3.4</a></span></div>
-        <p class="d-soft">Containers and the gaps between blocks use a role, so they follow density. A fixed scale step is only for parts that scale by their own height: inside controls, the nav bar and side nav, chart geometry, table-like rows and cells, and gaps of 8 or less (icon to label, label to field). Never a raw px value.</p>
-        <div class="d-pairs" data-pair="roles"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="lay-out-with-stack-and-inline">
-        <div class="d-rule__head"><h3 id="lay-out-with-stack-and-inline"><a class="d-anchor" href="#lay-out-with-stack-and-inline">Lay out screens with Stack and Inline</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-12" target="_blank" rel="noopener">rule 3.12</a></span></div>
-        <p class="d-soft"><code>IFS.Stack</code> lays out top to bottom and <code>IFS.Inline</code> side by side, in reading order, so it flips for right-to-left. The <code>gap</code> is a role (<code>inset</code>, <code>stack</code>, <code>section</code>, <code>page-gap</code>) or a scale step such as <code>"200"</code>; the default is <code>stack</code>. Alignment uses logical values only. Components keep their own CSS.</p>
-        <div class="d-pairs" data-pair="stack"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="put-every-height-on-the-ladder">
-        <div class="d-rule__head"><h3 id="put-every-height-on-the-ladder"><a class="d-anchor" href="#put-every-height-on-the-ladder">Put every height on the ladder</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-5" target="_blank" rel="noopener">rule 3.5</a> · <a href="../kit/guide/rules.html#r-3-6" target="_blank" rel="noopener">rule 3.6</a></span></div>
-        <p class="d-soft">Every component height is a ladder step or a row token, so controls change together with density. The small segmented control’s options sit at the s height, so the whole control is 4 taller (32 / 28 / 28). A card’s title row is at least the s step, 28 / 24 / 24, with or without its S icon button.</p>
-        <p class="d-soft">Only these stay a fixed size in every density: app chrome (nav bar 48, side nav, rail, Cooper button), avatars and media, chart and map geometry, calendar dates, and the old <code>FileCard</code> (42).</p>
-        <div class="d-rule__tokens"><code>--size-control-xs|s|m|l|xl</code><code>--size-tab-m|l</code><code>--size-nav-row</code><code>--size-table-row</code><code>--size-table-header</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="size-header-bars-from-content">
-        <div class="d-rule__head"><h3 id="size-header-bars-from-content"><a class="d-anchor" href="#size-header-bars-from-content">Size header bars from their content</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-4" target="_blank" rel="noopener">rule 3.4</a></span></div>
-        <p class="d-soft"><code>PageHeader</code> and <code>ExploreHeader</code> are the tallest part plus 4 above and below, with the page margin at the sides, never a fixed height. So the thin header is 50 / 46 / 42 with a stepper and 36 / 32 / 32 without one; the Explore header is 36 / 32 / 32.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="give-tables-their-row-heights">
-        <div class="d-rule__head"><h3 id="give-tables-their-row-heights"><a class="d-anchor" href="#give-tables-their-row-heights">Give tables their own row heights</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-7" target="_blank" rel="noopener">rule 3.7</a></span></div>
-        <p class="d-soft">Rows are 64 / 52 / 40 with the content centred; the header is 40 / 32 / 24 with no vertical padding. Cells have no top or bottom padding, and row separators are hairlines at most. One density per table. Every table sits in the one table card (<code>.ifs-table-card</code>, radius 4), filled like every card with <code>--color-surface-raised</code>. Switch the density to see it.</p>
-        <div class="d-stage" data-sample data-density="comfortable" id="table-sample"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="open-menus-close-to-the-trigger">
-        <div class="d-rule__head"><h3 id="open-menus-close-to-the-trigger"><a class="d-anchor" href="#open-menus-close-to-the-trigger">Open menus 4 from the trigger</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-8" target="_blank" rel="noopener">rule 3.8</a></span></div>
-        <p class="d-soft">Menus, dropdowns and popovers sit 4 from the trigger with 4 inside the list, in every density; tooltips also sit 4 from their trigger. Items are the m step (large lists: l). A <code>Menu</code> is S, 200 wide, for actions, or L, 320 wide, for items with descriptions.</p>
-        <div class="d-stage" data-sample data-density="comfortable" id="menu-sample"></div>
-        <div class="d-rule__tokens"><code>--space-100</code><code>--layout-menu-width-s</code><code>--layout-menu-width-l</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="make-targets-at-least-24">
-        <div class="d-rule__head"><h3 id="make-targets-at-least-24"><a class="d-anchor" href="#make-targets-at-least-24">Make everything clickable at least 24 × 24</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-9" target="_blank" rel="noopener">rule 3.9</a></span></div>
-        <p class="d-soft">The clickable component’s own box is at least 24, while its icon keeps its size; hover and focus fill the box (WCAG 2.5.8). An invisible 24 hit area is only for controls that must look smaller: the bare checkbox, the small switch, the slider thumb and the range-field stepper. Chart point marks answer within 12 of their centre; where marks sit closer than 24, the chart’s table view and arrow keys are the way in.</p>
-        <div class="d-rule__tokens"><code>--size-target-min</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-the-named-small-gaps">
-        <div class="d-rule__head"><h3 id="use-the-named-small-gaps"><a class="d-anchor" href="#use-the-named-small-gaps">Use the named small gaps</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-10" target="_blank" rel="noopener">rule 3.10</a></span></div>
-        <p class="d-soft">Stat card title to number: 4 (on a dashboard, with the description inline: one inset). Empty state: the icon, heading and text sit one inset apart, and the buttons one section below the text. Cooper’s empty chat text sits two sections above the bottom (80 / 64 / 48).</p>
-        <div class="d-stage" data-sample data-density="comfortable" id="empty-sample"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="snap-cards-to-the-columns">
-        <div class="d-rule__head"><h3 id="snap-cards-to-the-columns"><a class="d-anchor" href="#snap-cards-to-the-columns">Snap cards to the columns</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-14" target="_blank" rel="noopener">rule 3.14</a></span></div>
-        <p class="d-soft">Cards and page regions sit on <code>.ifs-grid</code> with <code>.ifs-span-N</code>, a page gap apart, so they line up across a dashboard. A side column that is part of the page uses <code>.ifs-span-panel</code> and <code>.ifs-span-rest</code>. Below 1024 quarters become halves and wider spans go full width; below 600 everything is full width. Content inside a card follows the card, not the grid.</p>
-        <div class="d-pairs" data-pair="grid"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="wrap-each-page">
-        <div class="d-rule__head"><h3 id="wrap-each-page"><a class="d-anchor" href="#wrap-each-page">Wrap each page in the page container</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-15" target="_blank" rel="noopener">rule 3.15</a></span></div>
-        <p class="d-soft"><code>.ifs-page</code> puts the page margin on all four sides, caps the content at 1600 and centres it, and spaces blocks a page gap apart. Tables, dashboards and maps add <code>.ifs-page--wide</code>, which caps at 2240 so data screens use a large screen’s width. Text-led pages keep the 1600 cap. Docked panels sit outside it.</p>
-        <div class="d-rule__tokens"><code>.ifs-page</code><code>.ifs-page--wide</code><code>--layout-max-content-width</code><code>--layout-max-content-width-wide</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="let-the-grid-follow-the-content-area">
-        <div class="d-rule__head"><h3 id="let-the-grid-follow-the-content-area"><a class="d-anchor" href="#let-the-grid-follow-the-content-area">Let the grid follow the content area</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-16" target="_blank" rel="noopener">rule 3.16</a></span></div>
-        <p class="d-soft">The content area is the space beside the side nav and any pushed panel. A pushed panel shrinks it, so the columns step down (12, 8, 4) like a smaller screen. The page gap (16 / 20 / 32) and the side-column span step with the content area too, while the page margin stays on the window. A panel or overlay that opens over the page never changes the grid.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-the-fixed-widths">
-        <div class="d-rule__head"><h3 id="use-the-fixed-widths"><a class="d-anchor" href="#use-the-fixed-widths">Use the fixed widths for panels and overlays</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-17" target="_blank" rel="noopener">rule 3.17</a></span></div>
-        <p class="d-soft">Cards sit on columns; panels and overlays keep a fixed, readable width from one list. Docked panels sit flush against the content-area edge; the page beside them keeps its margin.</p>
-        <div class="d-table-wrap">
-          <table class="d-table d-table--stack d-how">
-            <thead><tr><th scope="col">Surface</th><th scope="col">Width</th><th scope="col">Token</th></tr></thead>
-            <tbody>
-              <tr><td>Side nav / rail</td><td data-label="Width">240 / 48</td><td data-label="Token"><code>--layout-region-sidenav</code> / <code>--layout-region-rail</code></td></tr>
-              <tr><td>Side panel, drawer, widgets drawer</td><td data-label="Width">380 (min 320, max half the content area: 600 at 1440 with the side nav)</td><td data-label="Token"><code>--layout-region-panel</code></td></tr>
-              <tr><td>Cooper full chat</td><td data-label="Width">380, resizable by drag up to 720</td><td data-label="Token"><code>--layout-region-panel</code> … <code>--layout-chat-width-max</code></td></tr>
-              <tr><td>Large panel (Study)</td><td data-label="Width">600</td><td data-label="Token"><code>--layout-region-panel-l</code></td></tr>
-              <tr><td>Popover (never under 160; wider only at 440 or 600), collaborators panel, Layers popover</td><td data-label="Width">320</td><td data-label="Token"><code>--layout-popover-width</code></td></tr>
-              <tr><td>Modal by task (<code>size</code>): s, a confirmation or one decision (default) / m, a form with several fields / l, wide content such as a table</td><td data-label="Width">400 / 600 / 880, never wider than the window minus the page margin</td><td data-label="Token"><code>--layout-modal-size-s</code> / <code>-m</code> / <code>-l</code></td></tr>
-              <tr><td>Approval chain popover</td><td data-label="Width">440</td><td data-label="Token"><code>--layout-modal-width-m</code></td></tr>
-              <tr><td>Cooper history column</td><td data-label="Width">240</td><td data-label="Token">the side-nav width</td></tr>
-              <tr><td>Form card</td><td data-label="Width">464–680, content slot at least 400</td><td data-label="Token">—</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="pick-the-panel-mode-by-job">
-        <div class="d-rule__head"><h3 id="pick-the-panel-mode-by-job"><a class="d-anchor" href="#pick-the-panel-mode-by-job">Pick the panel mode by the job</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-18" target="_blank" rel="noopener">rule 3.18</a></span></div>
-        <p class="d-soft">Each component has a panel mode; a screen overrides it only with <code>AppShell panelMode</code>. There is no third mode.</p>
-        <ul class="d-list d-soft">
-          <li><b>Push</b>: people work with the panel and the page together, so the content shrinks and reflows. Panel, readiness evaluation, comments, widgets drawer, Trace report, the record preview, and the approval chain as a sidebar.</li>
-          <li><b>Over</b>: the panel is the focus and the page is context. No scrim; the page stays usable; an outside click or Esc closes it. Evidence chain drawer, activity panel, Cooper full chat. Floating surfaces sit one <code>--layout-float-inset</code> in from the edges.</li>
-          <li><b>Open or folded at the start</b>: a pushed panel that is part of the workflow, a checkpoint people go through before they submit, starts open. A panel with extra information starts folded to its 48 rail. Every panel can fold.</li>
-        </ul>
-      </article>
-
-      <article class="d-rule" aria-labelledby="fold-the-side-nav">
-        <div class="d-rule__head"><h3 id="fold-the-side-nav"><a class="d-anchor" href="#fold-the-side-nav">Fold the side nav to its rail when room runs out</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-19" target="_blank" rel="noopener">rule 3.19</a></span></div>
-        <p class="d-soft">The side nav folds to its rail below 1024, and whenever a pushed panel would leave the page area under 800 (with a 380 panel, that is below 1440). The rail expands over the content; an outside click or Esc folds it back. Below 1024 a pushed panel also becomes a rail that expands over the content.</p>
-        <div class="d-rule__tokens"><code>--layout-content-min</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-the-shell-still">
-        <div class="d-rule__head"><h3 id="keep-the-shell-still"><a class="d-anchor" href="#keep-the-shell-still">Keep the shell still; only content scrolls</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-20" target="_blank" rel="noopener">rule 3.20</a> · <a href="../kit/guide/rules.html#r-3-21" target="_blank" rel="noopener">rule 3.21</a></span></div>
-        <p class="d-soft">The nav bar (48, sticky, full width) is on top, the side nav (240) below it on the start side, the page header at the top of the content area, and the bottom sheet (40) at its bottom, with the Cooper button in the end-bottom corner. Bars, side nav, header and panels stay put. Map and canvas views fill the space between the header and the bottom sheet; their floating panels go in map slots. The log-in screen has no product chrome.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="let-tables-scroll">
-        <div class="d-rule__head"><h3 id="let-tables-scroll"><a class="d-anchor" href="#let-tables-scroll">Let wide tables scroll; never squeeze columns</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-3-22" target="_blank" rel="noopener">rule 3.22</a></span></div>
-        <p class="d-soft">Squeezed columns cut numbers. Flexible columns never go below 120, or 160 when the user’s text size is larger than the default. Fixed-width columns keep their width, scaled by density. When the columns don’t fit, the table scrolls sideways inside its card.</p>
-        <div class="d-rule__tokens"><code>--layout-table-col-short-min</code><code>--layout-table-col-flex-min</code><code>--layout-table-col-*</code><code>--layout-density-scale</code></div>
-      </article>
-
-    </div>
+  <section class="d-section fk-section" aria-labelledby="space-by-job">
+    <h2 id="space-by-job">Space and layout by job</h2>
+    <p class="d-soft">Use a token only when no component or template fits. Find the job, then pick the level. Space inside things and heights follow density; the page frame follows the screen width, never density. Switch the site’s density at the top to see the samples change.</p>
+    <h3 id="space-example">Example: a page</h3>
+    <p class="d-soft">Kit components with their spacing marked. Switch the density: the room inside changes, the widths don’t.</p>
+    <div id="redline"></div>
+    <h3 id="tokens-by-job">Tokens by job</h3>
+    <div id="jobs"></div>
+    <h3 id="scrollbar">Scrollbar</h3>
+    <p class="d-soft">Scrolling surfaces (panels, drawers, popovers, modals) show the kit’s thin scrollbar: an 8 wide track with a 4 wide thumb, in the colour role <code>--color-scroll-thumb</code>, so it has at least 3:1 against the surface (WCAG 1.4.11). The thumb can be dragged. <code>IFS.ScrollArea</code> draws it in a box you size; <code>IFS.ScrollBar</code> draws the bar alone for static mocks. Both are helpers in the kit, not components.</p>
+    <div id="scroll-sample"></div>
   </section>
 
-  <!-- 9 · Accessibility -->
-  <section class="d-section" aria-labelledby="accessibility">
-    <h2 id="accessibility">Accessibility</h2>
-    <p class="d-soft">Catalyst meets <b>WCAG 2.2 AA</b>. For layout that means:</p>
-    <ul class="d-list">
-      <li>Nothing clickable is smaller than <b>24 × 24</b> (WCAG 2.5.8). The small step never goes below 24.</li>
-      <li>Reflow at 400% zoom and 320 wide is in scope (WCAG 1.4.10). The page frame reflows; tables, maps and canvases may scroll sideways.</li>
-      <li>Space and sizes are in rem, so they grow with the browser text size (WCAG 1.4.4). Fold points follow the text size too. Lines, radius and breakpoints stay px.</li>
-      <li>Heights come from content, so nothing clips at a larger text size.</li>
-      <li>Below 720 the bottom sheet hides its prompts; the Cooper button stays.</li>
-    </ul>
-    <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-3-9" target="_blank" rel="noopener">3.9 and 3.23</a>, and <a href="../kit/guide/rules.html#r-11-3" target="_blank" rel="noopener">11.3</a>. Touch targets (44–48) come with the tablet and mobile work.</p>
-  </section>
-
-  <!-- 10 · Tokens -->
-  <section class="d-section" aria-labelledby="tokens">
-    <h2 id="tokens">Tokens</h2>
-    <p class="d-soft">The layout and space tokens in the kit, in px, per density where they change. <a href="../tokens.html?section=layout">Open all layout tokens in the explorer</a>, including old names and what to use instead.</p>
-    <div id="tokens-groups" class="d-families"></div>
-  </section>
-
-  <!-- 11 · Related -->
-  <section class="d-section" aria-labelledby="related">
-    <h2 id="related">Related components</h2>
-    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>.</p>
-    <div class="d-cards">
-      <div class="d-card"><b>Stack, Inline</b><span>Layout spacing in screens, from the roles.</span></div>
-      <div class="d-card"><b>AppShell</b><span>Nav bar, side nav, header, content and panels.</span></div>
-      <div class="d-card"><b>Panel</b><span>Pushed panels that fold to a 48 rail.</span></div>
-      <div class="d-card"><b>PageHeader, ExploreHeader</b><span>Header bars sized from their content.</span></div>
-      <div class="d-card"><b>Table</b><span>Row and header heights per density.</span></div>
-      <div class="d-card"><b>Menu</b><span>Two widths: S 200 and L 320.</span></div>
-      <div class="d-card"><b>StatCard, ContentCard</b><span>Cards on the grid, inset on all sides.</span></div>
-      <div class="d-card"><b>EmptyState</b><span>Named gaps: one inset, one section.</span></div>
-    </div>
-  </section>
-
-  <!-- 12 · Coming later -->
-  <section class="d-section" aria-labelledby="later">
-    <h2 id="later">Coming later</h2>
-    <ul class="d-list">
-      <li><b>Figma pass.</b> Add the page margin and gap for xl (32 / 32) and md (24 / 16, the 1280 check frame); xs and sm are marked code-only. Bind the card title row to <code>size/control-s</code>. Frames with a pushed panel use the gap for the content area’s width.</li>
-      <li>Touch targets (44–48) come with the tablet and mobile work.</li>
-      <li>Map pin targets are part of the phase 2 Explore work; until then the hierarchy list is their way in.</li>
-      <li>Old token names (<code>--page-*</code>, <code>--region-*</code>, <code>--table-col-*</code> and others) keep working as aliases until 3.0.</li>
-      <li>Some sizes aren’t on tokens yet: the table filter popover (240), the risk pill heights, the approval chain’s folded rail (84), and the fixed heights of the compact Cooper chat (360) and its history (400).</li>
-      <li>The <code>Counter</code> height isn’t on the size ladder yet. It’s settled in the component review.</li>
-    </ul>
-    <p class="d-small d-softer">From the kit rules’ <a href="../kit/guide/rules.html#15-open" target="_blank" rel="noopener">open list</a>.</p>
+  <section class="d-section fk-section" aria-labelledby="scales">
+    <h2 id="scales">Scales</h2>
+    <p class="d-soft">The steps under the roles. Use a role instead; if no role fits, use a step and tell the design system team.</p>
+    <h3 id="scale">Space scale</h3>
+    <p class="d-soft">One scale for padding, gap and margin, where 100 is 4. The same in every density. Use a step directly only inside a control or for a gap of 8 or less.</p>
+    <div class="d-space" id="space-scale" role="img" aria-label="The space scale, 15 steps from 0 to 80"></div>
+    <h3 id="size-ruler">Size ruler</h3>
+    <p class="d-soft">The steps under widths and heights, <code>--size-*</code>. The same in every density.</p>
+    <div class="d-space" id="size-ruler-bars" role="img" aria-label="The size ruler, from 0 to 80"></div>
+    <h3 id="breakpoints">Breakpoints</h3>
+    <p class="d-soft">Columns and margins follow the window; the page gap follows the content area beside the side nav and any pushed panel. Designs use a 1440 × 810 frame and are checked again at 1280 × 720.</p>
+    <div id="bps"></div>
   </section>
 
   <footer class="d-foot">
@@ -346,12 +94,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/tokens.js?v=202612110352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102255"></script>
-<script src="../assets/shell.js?v=202612102255"></script>
-<script src="../assets/layout.js?v=202612102255"></script>
+<script src="../assets/decided-icons.js?v=202612110352"></script>
+<script src="../assets/shell.js?v=202612110352"></script>
+<script src="../assets/foundation-kit.js?v=202612110352"></script>
+<script src="../assets/layout.js?v=202612110352"></script>
 </body>
 </html>

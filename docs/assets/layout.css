@@ -1,43 +1,64 @@
-/* Layout and space page only. Kit tokens only; widths are plain rem (layout geometry). Logical properties throughout. */
+/* Layout and space page only (Dec 10, Colour v7 format), on top of site.css, component-page.css and foundation-kit.css.
+   Tokens only; rem only for layout geometry (sample widths). Logical properties throughout.
+   Diagram pieces with no kit equivalent: gap and padding marks, the redline overlay, the scaled app frame, the template wireframes. */
 
-/* Sample density switch (shared look on the foundation pages) */
-.d-dens { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-300); }
-.d-dens__label { font: var(--font-label-m-medium); color: var(--color-text-soft); }
+.ly-stack { display: flex; flex-direction: column; gap: var(--space-300); min-inline-size: 0; }
+.ly-flat { margin: 0; }
+.ly-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-400); }
+.ly-bar__label { font: var(--font-label-m-medium); color: var(--color-text-soft); }
+.ly-fill { inline-size: 100%; max-inline-size: 22rem; }
+.ly-fixed { block-size: var(--size-64); overflow: hidden; }
+.ly-ex-card { inline-size: 100%; min-inline-size: 0; }
 
-/* A live sample on the page background */
-.d-stage { padding: var(--space-600); border-radius: var(--radius-card); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); min-inline-size: 0; }
-.d-stage--grid { padding: var(--space-400); }
-.d-rule .d-list { max-inline-size: var(--font-measure); }
+/* Samples: neutral blocks, and the measured space in the info tint (the same look as the anatomy pins) */
+.ly-gap { display: inline-flex; align-items: stretch; }
+.ly-blk { display: block; flex: none; inline-size: var(--size-24); block-size: var(--size-24); border-radius: var(--radius-mark); background: var(--color-background-neutral); }
+.ly-blk--wide { inline-size: var(--size-48); block-size: var(--size-16); }
+.ly-band { display: block; flex: none; background: var(--color-background-info); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-info); }
+.ly-pad { display: inline-flex; background: var(--color-background-info); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-info); border-radius: var(--radius-mark); }
+.ly-w { display: block; max-inline-size: 100%; block-size: var(--size-8); border-radius: var(--radius-mark); background: var(--color-icon-info); }
+.ly-hrow { display: inline-flex; align-items: center; gap: var(--space-300); }
+.ly-h { display: block; flex: none; inline-size: var(--size-8); border-radius: var(--radius-mark); background: var(--color-icon-info); }
+.ly-cols { display: flex; gap: var(--space-50); inline-size: 100%; block-size: var(--size-24); }
+.ly-cols i { flex: 1; border-radius: var(--radius-mark); background: var(--color-background-info); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-info); }
+.ly-target { display: inline-flex; box-shadow: 0 0 0 var(--border-width-default) var(--color-border-info); border-radius: var(--radius-mark); }
 
-/* Spacing scale: vertical bars at the token's size */
-.d-space { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-400) var(--space-300); padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-raised); }
+/* Space scale and size ruler: bars at the token's size, straight on the page */
+.d-space { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-400) var(--space-300); }
 .d-space__step { display: flex; flex-direction: column; align-items: center; gap: var(--space-100); min-inline-size: var(--size-32); font: var(--font-body-m-regular); color: var(--color-text-softer); font-variant-numeric: var(--font-numeric); }
 .d-space__step code { color: var(--color-text-soft); }
-.d-space__bar { display: block; inline-size: var(--size-8); min-block-size: var(--size-1); border-radius: var(--radius-mark); background: var(--color-text-soft); }
+.d-space__bar { display: block; inline-size: var(--size-8); min-block-size: var(--size-1); border-radius: var(--radius-mark); background: var(--color-icon-info); }
 
-/* Role and ladder bars, each in its own density */
-.d-rbar { display: block; block-size: var(--size-8); border-radius: var(--radius-mark); background: var(--color-text-soft); margin-block-end: var(--space-100); }
-.d-hbar { display: block; inline-size: var(--size-48); border-radius: var(--radius-control); background: var(--color-background-neutral); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); margin-block-end: var(--space-100); }
-.d-ladder td { vertical-align: bottom; }
-.d-ladder__rows td { box-shadow: inset 0 var(--border-width-selected) 0 var(--color-border-soft); }
+/* Redline overlay: neutral bands exactly the token wide, labelled with a kit Badge */
+.ly-rl-host { position: relative; display: block; }
+.ly-rl { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.ly-rl__pad, .ly-rl__gap { position: absolute; }
+.ly-rl__pad { box-shadow: inset 0 0 0 var(--ly-pad) var(--color-background-info), inset 0 0 0 var(--border-width-default) var(--color-border-info); border-radius: var(--radius-card); }
+.ly-rl__gap { background: var(--color-background-info); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-info); }
+.ly-rl__tag { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
+[dir="rtl"] .ly-rl__tag { transform: translate(50%, -50%); }
 
-/* Density lists */
-.d-dens-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-400); }
+/* Scaled app frame: regions drawn like the site's wireframes */
+.ly-frame-host { inline-size: 100%; }
+.ly-frame { position: relative; overflow: hidden; border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.ly-reg { position: absolute; display: flex; flex-direction: column; padding: var(--space-100) var(--space-150); overflow: hidden; background: var(--color-surface-raised);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); color: var(--color-text-soft); font: var(--font-label-s-medium); }
+.ly-reg b { color: var(--color-text); font: var(--font-label-s-medium); }
+.ly-reg--card { border-radius: var(--radius-card); }
+.ly-reg--clear { background: transparent; box-shadow: none; }
+.ly-reg--float { box-shadow: var(--elevation-floating), inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
+.ly-col { position: absolute; background: var(--color-background-info-soft); pointer-events: none; }
 
-/* Live grid: one cell per column */
-.d-cols__c { block-size: var(--size-40); display: grid; place-items: center; border-radius: var(--radius-mark); background: var(--color-background-neutral-soft); color: var(--color-text-softer); font: var(--font-body-m-regular); font-variant-numeric: var(--font-numeric); }
+/* Template and panel wireframes: SVG in the site's wireframe colours */
+.ly-wf { display: block; inline-size: 100%; block-size: auto; }
+.ly-wf .w-chrome { fill: var(--color-surface-raised); }
+.ly-wf .w-card { fill: var(--color-surface-raised); stroke: var(--color-border-soft); }
+.ly-wf .w-line { fill: var(--color-background-neutral-soft); }
+.ly-wf .w-title { fill: var(--color-background-neutral); }
+.ly-wf .w-rule { stroke: var(--color-border-soft); }
+.ly-wf .w-map { fill: var(--color-surface-canvas); }
+.ly-wf .w-dot { fill: var(--color-icon-softer); }
 
-/* Do / Don't stages */
-.d-lp-fill { inline-size: 100%; max-inline-size: 24rem; }
-.d-lp-fixed { block-size: var(--size-64); overflow: hidden; }
-.d-lp-card { border-radius: var(--radius-card); background: var(--color-surface-raised); padding: var(--space-inset); }
-
-/* Tokens table: the use sits under the name, so per-density columns fit */
-.d-tok__use { display: block; font: var(--font-body-m-regular); color: var(--color-text-softer); margin-block-start: var(--space-50); }
-
-@media (max-width: 1023px) { .d-dens-cols { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 719px) {
-  .d-stage, .d-space { padding: var(--space-400); }
-}
-.d-how td:last-child code { white-space: nowrap; }
-.d-ladder td:first-child code { white-space: nowrap; }
+/* Scrollbar sample */
+.ly-scroll { max-inline-size: 22rem; }
+.ly-scroll__row { display: flex; align-items: center; min-block-size: var(--size-control-m); padding-inline: var(--space-300); color: var(--color-text-soft); box-shadow: inset 0 calc(-1 * var(--border-width-default)) 0 var(--color-border-soft); }

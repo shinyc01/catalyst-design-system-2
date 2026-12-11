@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motion – Foundations – Catalyst Design System</title>
-<meta name="description" content="Motion in the Catalyst Design System 2.0: durations, curves, distances, loops, what moves and what never does, and reduced motion.">
+<title>Motion – Foundations – Alloy Design System</title>
+<meta name="description" content="Motion in Alloy: which motion to use, do and don’t, the motion tokens by job, and the motion scale.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/light.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102255">
-<link rel="stylesheet" href="../assets/motion.css?v=202612102255">
+<link rel="stylesheet" href="../assets/site.css?v=202612110352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612110352">
+<link rel="stylesheet" href="../assets/motion.css?v=202612110352">
 </head>
 <body data-root="../" data-page="motion">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,205 +24,43 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
-  <!-- 1 · Header -->
   <header class="d-head">
     <div class="d-eyebrow">Foundations · Visual · 5 of 11</div>
     <h1>Motion</h1>
-    <p class="d-lead">Motion shows where something came from and where it went. Catalyst motion is quick and quiet: colours change in 50 ms, and nothing on screen moves for longer than 200 ms.</p>
+    <p class="d-lead">Motion in Alloy is applied through motion tokens: set durations, curves and distances for each kind of change on screen. They keep feedback quick and consistent across the product, show where things come from and go to, and step aside for people who ask for less motion.</p>
     <div class="d-meta">
       <a href="../kit/guide/rules.html#5-motion" target="_blank" rel="noopener">Kit rules, section 5<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
   </header>
 
-  <!-- 2 · Principles -->
-  <section class="d-section" aria-labelledby="principles">
-    <h2 id="principles">Principles</h2>
-    <ul class="d-principles">
-      <li><b>Quick and quiet</b><span class="d-soft">People work in Catalyst all day. Feedback feels instant, and nothing makes them wait.</span></li>
-      <li><b>Faster out than in</b><span class="d-soft">Closing is one step faster than opening, so people aren’t kept waiting once they’re done.</span></li>
-      <li><b>Data never moves</b><span class="d-soft">Numbers, chart data and page changes appear at once, so a decision reads right the moment it shows.</span></li>
-    </ul>
+  <section class="d-section" aria-labelledby="which-motion">
+    <h2 id="which-motion">Which motion to use</h2>
+    <div id="order"></div>
   </section>
 
-  <!-- 3 · The scale -->
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <div class="d-pairs" id="pairs-tokens"></div>
+    <div class="d-pairs" id="pairs-close"></div>
+    <div class="d-pairs" id="pairs-numbers"></div>
+    <div class="d-pairs" id="pairs-reduced"></div>
+    <div class="d-pairs" id="pairs-focus"></div>
+  </section>
+
+  <section class="d-section fk-section" aria-labelledby="motion-tokens">
+    <h2 id="motion-tokens">Motion tokens</h2>
+    <p class="d-soft">Use a token only when no component fits. Find the job, then pick the token. Motion is the same in every theme and density. Press <b>Play</b> to watch the samples; the slow view shows the curves.</p>
+    <div class="mo-controls" id="mo-controls"></div>
+    <p class="d-small d-softer" id="mo-reduced" hidden>Your system asks for less motion, so these samples jump to the end instead of moving. That is the reduced-motion rule at work.</p>
+    <div id="motion-ref"></div>
+  </section>
+
   <section class="d-section" aria-labelledby="scale">
     <h2 id="scale">The motion scale</h2>
-    <p class="d-soft">Five durations, four curves, two distances and three loops. Everything below is drawn and played from the kit’s motion tokens. Press <b>Play</b> to watch it; turn on the slow view to see the curves.</p>
-    <div class="d-mo-controls" id="mo-controls"></div>
-    <p class="d-small d-softer d-mo-reduced" id="mo-reduced" hidden>Your system asks for less motion, so these samples jump to the end instead of moving. That is the reduced-motion rule at work.</p>
-
-    <h3>Durations</h3>
-    <p class="d-soft">Each bar fills at the same speed and stops at its duration, so length is time. The track is 300 ms long.</p>
-    <div class="d-mo-durations" id="mo-durations"></div>
-
-    <h3>Curves</h3>
-    <p class="d-soft">A curve says how a change speeds up and slows down. Each one is named for its job.</p>
-    <div class="d-mo-curves" id="mo-curves"></div>
-
-    <h3>Distances</h3>
-    <p class="d-soft">Two distances only. Anything that opens drops or rises 2 px. Snackbars and notifications arrive 16 px from the end side.</p>
-    <div class="d-mo-distances" id="mo-distances"></div>
-
-    <h3>Loops</h3>
-    <p class="d-soft">Three loops, each with one job. These are the kit’s own components, running live.</p>
-    <div class="d-mo-loops" id="mo-loops"></div>
-  </section>
-
-  <!-- 4 · How to use it -->
-  <section class="d-section" aria-labelledby="how-to-use">
-    <h2 id="how-to-use">How to use it</h2>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">What changes</th><th scope="col">Duration</th><th scope="col">Curve and distance</th></tr></thead>
-        <tbody>
-          <tr><td>A press, the focus ring</td><td class="d-num">0 · instant</td><td>None. They never animate.</td></tr>
-          <tr><td>Every colour change: hover, selected, disabled</td><td class="d-num">50</td><td>Standard</td></tr>
-          <tr><td>Small movement: switch knob, tick, chevron</td><td class="d-num">100</td><td>Standard</td></tr>
-          <tr><td>Opening a small surface: menu, select list, popover, date picker</td><td class="d-num">100</td><td>Enter, with a 2 px drop</td></tr>
-          <tr><td>Opening a tooltip</td><td class="d-num">300 wait, then 100</td><td>Enter, a fade only. On keyboard focus it shows at once.</td></tr>
-          <tr><td>Opening a snackbar or notification</td><td class="d-num">100</td><td>Enter, sliding 16 px from the end side</td></tr>
-          <tr><td>Closing a small surface</td><td class="d-num">50</td><td>Exit, a fade. Snackbars slide back 16 px.</td></tr>
-          <tr><td>Closing a tooltip</td><td class="d-num">100 grace, then 0</td><td>None. It closes at once after the grace.</td></tr>
-          <tr><td>Opening a large surface: modal, drawer, over panel, Cooper chat</td><td class="d-num">200</td><td>Enter. The modal rises 2 px; drawers slide from their edge.</td></tr>
-          <tr><td>Closing a large surface</td><td class="d-num">100</td><td>Exit</td></tr>
-          <tr><td>Size and layout: table height, push panels, progress, a deleted row, widget re-flow</td><td class="d-num">200</td><td>Standard. Push panels take 200 both ways.</td></tr>
-          <tr><td>Another person’s cursor</td><td class="d-num">100</td><td>Follows each position update</td></tr>
-          <tr><td>The loader, skeletons, the Cooper caret</td><td class="d-num">1600 · 1600 · 1000</td><td>Linear loops</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="d-small d-softer">Durations are in milliseconds. The Cooper chat grows out of the Cooper orb (from 90%): a Cooper pattern, not a token.</p>
-  </section>
-
-  <!-- 5 · Rules -->
-  <section class="d-section" aria-labelledby="rules">
-    <h2 id="rules">Rules</h2>
-    <div class="d-rules">
-
-      <article class="d-rule" aria-labelledby="use-the-motion-tokens">
-        <div class="d-rule__head"><h3 id="use-the-motion-tokens"><a class="d-anchor" href="#use-the-motion-tokens">Use the motion tokens, never your own timings</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a></span></div>
-        <p class="d-soft">One set of timings makes every component feel the same, and a token change reaches them all. Script timers read the same tokens through <code>IFS.motionMs()</code>.</p>
-        <div class="d-pairs" data-pair="tokens"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="change-colour-in-50">
-        <div class="d-rule__head"><h3 id="change-colour-in-50"><a class="d-anchor" href="#change-colour-in-50">Change colour in 50 ms; press and focus at once</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a> · <a href="../kit/guide/rules.html#r-7-3" target="_blank" rel="noopener">rule 7.3</a></span></div>
-        <p class="d-soft">Hover, selected and disabled colours change almost at once, so feedback feels instant. A press and the focus ring don’t animate at all: a ring that fades in is briefly hard to see. Hover, press and Tab through these.</p>
-        <div class="d-mo-stage" id="mo-colour"></div>
-        <div class="d-rule__tokens"><code>--motion-duration-50</code><code>--motion-ease-standard</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="open-small-in-100-large-in-200">
-        <div class="d-rule__head"><h3 id="open-small-in-100-large-in-200"><a class="d-anchor" href="#open-small-in-100-large-in-200">Open small surfaces in 100 ms, large ones in 200 ms</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a></span></div>
-        <p class="d-soft">A short fade and a 2 px drop show where a menu came from without slowing anyone down. A modal or drawer is bigger, so it takes a little longer. Open each one; close it to see the exit.</p>
-        <div class="d-mo-stage" id="mo-surfaces"></div>
-        <div class="d-rule__tokens"><code>--motion-duration-100</code><code>--motion-duration-200</code><code>--motion-ease-enter</code><code>--motion-distance-2</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="close-one-step-faster">
-        <div class="d-rule__head"><h3 id="close-one-step-faster"><a class="d-anchor" href="#close-one-step-faster">Close one step faster than you open</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a></span></div>
-        <p class="d-soft">People are done with a surface when they close it, so it leaves quickly: small surfaces in 50, large ones in 100. Push panels are the one exception: they glide 200 both ways. The kit keeps a closing surface on screen for its exit with <code>IFS.useExit(open, ms)</code>.</p>
-        <div class="d-rule__tokens"><code>--motion-duration-50</code><code>--motion-duration-100</code><code>--motion-ease-exit</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="slide-from-where-it-lives">
-        <div class="d-rule__head"><h3 id="slide-from-where-it-lives"><a class="d-anchor" href="#slide-from-where-it-lives">Slide snackbars from the end side, drawers from their edge</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a> · <a href="../kit/guide/rules.html#r-14-12" target="_blank" rel="noopener">rule 14.12</a></span></div>
-        <p class="d-soft">A snackbar slides 16 px in from the end side, so it reads as something new arriving; in a right-to-left language it comes from the left. A drawer slides fully in from its own edge, so people see where it lives. The <b>Show snackbar</b> and <b>Open drawer</b> buttons above show both.</p>
-        <div class="d-rule__tokens"><code>--motion-distance-16</code><code>--motion-end</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="glide-the-height-swap-the-rows">
-        <div class="d-rule__head"><h3 id="glide-the-height-swap-the-rows"><a class="d-anchor" href="#glide-the-height-swap-the-rows">Swap rows at once; let only the table height glide</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a></span></div>
-        <p class="d-soft">When the rows change, the new rows show at once and only the height moves, in 200 ms. Fading rows left a blank moment that read as a jump. Switch the filter to see it.</p>
-        <div class="d-mo-stage d-mo-stage--table" id="mo-table"></div>
-        <div class="d-rule__tokens"><code>--motion-duration-200</code><code>--motion-ease-standard</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="never-animate-data">
-        <div class="d-rule__head"><h3 id="never-animate-data"><a class="d-anchor" href="#never-animate-data">Never animate numbers, chart data or page changes</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a></span></div>
-        <p class="d-soft">Decision data must read right the moment it appears, and moving between pages should be instant. Numbers never count up. The focus ring never animates either. Press <b>Replay</b> in each card.</p>
-        <div class="d-pairs" data-pair="numbers"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="follow-real-cursors-in-100">
-        <div class="d-rule__head"><h3 id="follow-real-cursors-in-100"><a class="d-anchor" href="#follow-real-cursors-in-100">Follow real cursor positions in 100 ms</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a></span></div>
-        <p class="d-soft">Another person’s cursor follows each position update in 100 ms. Updates arrive every 16–100 ms, so short smoothing keeps the lag under about 260 ms. The slow 1.4 s wander is only for <code>LiveCursors simulate</code>, made-up movement for demos, never for real presence data. With reduced motion the cursor jumps.</p>
-        <div class="d-rule__tokens"><code>--motion-duration-100</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="cooper-hover-is-the-second-exception">
-        <div class="d-rule__head"><h3 id="cooper-hover-is-the-second-exception"><a class="d-anchor" href="#cooper-hover-is-the-second-exception">Let the Cooper hover run on its own timing</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a></span></div>
-        <p class="d-soft">The Cooper hover is the second named exception, after the cursor glide. It runs 0.5 s, past the 300 ms the motion tokens reach, on its own curves: x <code>cubic-bezier(.65,0,.35,1)</code>, y <code>cubic-bezier(.25,.6,.35,1)</code>. With reduced motion it is off. There are no new tokens for it; the hover is built with the Cooper components.</p>
-        <div class="d-rule__tokens"><code>calc(var(--motion-duration-300) + var(--motion-duration-200))</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="use-the-kits-three-loops">
-        <div class="d-rule__head"><h3 id="use-the-kits-three-loops"><a class="d-anchor" href="#use-the-kits-three-loops">Use the kit’s three loops</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-5-1" target="_blank" rel="noopener">rule 5.1</a> · <a href="../kit/guide/rules.html#r-7-2" target="_blank" rel="noopener">rule 7.2</a></span></div>
-        <p class="d-soft">The loader goes round once every 1.6 s without rotating (eight still lines; one at a time grows outward and brightens, then fades back), skeletons pulse every 1.6 s, and the Cooper caret blinks every second. Components use the kit’s one copy of each; there are no copies of their own. Which loader to show, and when, is on <a href="interaction.html#show-a-skeleton-in-the-part-that-loads">Interaction and states</a>.</p>
-        <div class="d-rule__tokens"><code>--motion-loop-spin</code><code>--motion-loop-pulse</code><code>--motion-loop-blink</code></div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 6 · Accessibility -->
-  <section class="d-section" aria-labelledby="accessibility">
-    <h2 id="accessibility">Accessibility</h2>
-    <p class="d-soft">When someone asks their system for less motion (<code>prefers-reduced-motion</code>), the whole kit follows one rule. Components need no rule of their own.</p>
-    <ul class="d-list">
-      <li><b>Movement snaps or fades.</b> The 2 and 16 px distances go to 0. Drawers and the Cooper chat fade instead of sliding or growing.</li>
-      <li><b>Size changes happen at once.</b> The switch knob, slider, progress bar and push-panel widths jump to their end.</li>
-      <li><b>Colour and opacity fades stay.</b> They aren’t movement.</li>
-      <li><b>Loops stop, except the loader.</b> Skeletons stop pulsing, the Cooper caret stops blinking and the “thinking” shimmer stops. The loader keeps moving at a third of its speed, because it is the only sign that work is happening.</li>
-      <li><b>Focus shows at once.</b> The focus ring never animates, so it is never briefly hard to see (WCAG 2.4.7).</li>
-      <li><b>Tooltips can be read.</b> A 100 ms grace lets the pointer cross onto the tooltip and rest there (WCAG 1.4.13).</li>
-      <li><b>Snackbars stay long enough.</b> One with an action stays at least 10 s and then waits for your next command; one without closes after 5 s. Hover or focus holds both (rule 14.12, WCAG 2.2.1).</li>
-    </ul>
-    <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-9-11" target="_blank" rel="noopener">9.11</a>, <a href="../kit/guide/rules.html#r-14-11" target="_blank" rel="noopener">14.11 and 14.12</a>. Reduced motion meets WCAG 2.3.3. The samples on this page follow your system’s setting too.</p>
-  </section>
-
-  <!-- 7 · Tokens -->
-  <section class="d-section" aria-labelledby="tokens">
-    <h2 id="tokens">Tokens</h2>
-    <p class="d-soft">The motion tokens in the kit. Motion is the same in every density and theme. <a href="../tokens.html?section=motion">Open all motion tokens in the explorer</a>.</p>
-    <div id="tokens-groups" class="d-families"></div>
-  </section>
-
-  <!-- 8 · Related -->
-  <section class="d-section" aria-labelledby="related">
-    <h2 id="related">Related components</h2>
-    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>.</p>
-    <div class="d-cards">
-      <div class="d-card"><b>Menu, Select, Popover</b><span>Open in 100 with a 2 px drop; close in 50.</span></div>
-      <div class="d-card"><b>Tooltip</b><span>A 300 wait for the pointer, at once on focus, a 100 grace.</span></div>
-      <div class="d-card"><b>Modal, Drawer</b><span>Open in 200, close in 100.</span></div>
-      <div class="d-card"><b>toast, Snackbar</b><span>Arrive 16 px from the end side.</span></div>
-      <div class="d-card"><b>AppShell panels</b><span>Push panels glide 200 both ways.</span></div>
-      <div class="d-card"><b>Table</b><span>Rows swap at once; the height glides.</span></div>
-      <div class="d-card"><b>Spinner, Skeleton</b><span>The loader and the skeleton pulse.</span></div>
-      <div class="d-card"><b>useExit, motionMs</b><span>Keep a closing surface mounted; read a token in script.</span></div>
-    </div>
-  </section>
-
-  <!-- 9 · Coming later -->
-  <section class="d-section" aria-labelledby="later">
-    <h2 id="later">Coming later</h2>
-    <ul class="d-list">
-      <li><b>Still to build in the kit:</b> the chevron turn and the side-nav fold width.</li>
-      <li>Three surfaces open with motion but close at once today: the compact Cooper chat, the Evidence drawer and the floating bar.</li>
-      <li>In Figma, the old Motion Specs frames move to the archive page; only the current frames stay.</li>
-    </ul>
+    <p class="d-soft">Five durations and four curves, the whole scale. Every bar fills at the same speed and stops at its duration, so length is time; the track is 300 ms. If no token fits, ask the design system team.</p>
+    <div class="mo-scale" id="mo-durations" data-play></div>
+    <div class="mo-curves" id="mo-curves"></div>
   </section>
 
   <footer class="d-foot">
@@ -232,12 +72,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/tokens.js?v=202612110352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102255"></script>
-<script src="../assets/shell.js?v=202612102255"></script>
-<script src="../assets/motion.js?v=202612102255"></script>
+<script src="../assets/decided-icons.js?v=202612110352"></script>
+<script src="../assets/shell.js?v=202612110352"></script>
+<script src="../assets/foundation-kit.js?v=202612110352"></script>
+<script src="../assets/motion.js?v=202612110352"></script>
 </body>
 </html>

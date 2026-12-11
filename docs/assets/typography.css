@@ -1,49 +1,31 @@
-/* Typography page only. Kit tokens only; widths are plain rem (layout geometry). Logical properties throughout. */
+/* Typography foundation page (Colour v7 format), on top of site.css, component-page.css and foundation-kit.css.
+   Tokens only; widths in rem are layout geometry. Logical properties throughout. No box in a box: samples sit straight on the stage or cell. */
 
-/* Sample density switch (shared look on the foundation pages) */
-.d-dens { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-300); }
-.d-dens__label { font: var(--font-label-m-medium); color: var(--color-text-soft); }
+/* Samples in table cells and do/don't stages */
+.ty-sample { color: var(--color-text); min-inline-size: 0; overflow-wrap: anywhere; }
+.ty-caps { text-transform: uppercase; } /* the list group title: the component sets capitals (rule 2.9 exception) */
+.ty-fill { inline-size: 100%; max-inline-size: 24rem; min-inline-size: 0; }
+.ty-fill--wide { max-inline-size: none; }
+.ty-nowrap { white-space: nowrap; }
+.ty-narrow { inline-size: 100%; max-inline-size: 15rem; min-inline-size: 0; }
+.ty-figs { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-100); color: var(--color-text); }
+.ty-figs--prop { font-variant-numeric: normal; }
+.ty-tiny { font: var(--font-weight-regular) var(--size-8) var(--font-family-text); color: var(--color-text-soft); } /* the "don't": below the scale on purpose */
+.ty-cut { max-inline-size: 7.5rem; min-inline-size: 0; overflow: hidden; justify-content: flex-start; }
+.ty-cut .t-truncate { display: block; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ty-cut * { min-inline-size: 0; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+/* The worked example */
+.ty-anat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-stack); align-items: start; }
+#anat .cp-anat__kit { padding-block-start: var(--space-600); }
 
 /* Type scale: one cell per density, each drawn in its own density */
-.d-tsz { display: flex; align-items: baseline; gap: var(--space-300); min-inline-size: 0; }
-.d-tsz__aa { color: var(--color-text); white-space: nowrap; }
-.d-tsz__v { font: var(--font-body-m-regular); color: var(--color-text-softer); font-variant-numeric: var(--font-numeric); white-space: nowrap; }
-.d-tscale td { vertical-align: baseline; }
+.ty-scale td { vertical-align: middle; }
+.ty-sz { display: flex; align-items: baseline; gap: var(--space-300); min-inline-size: 0; }
+.ty-sz__aa { color: var(--color-text); white-space: nowrap; }
+.ty-sz__v { font: var(--font-body-m-regular); color: var(--color-text-softer); font-variant-numeric: var(--font-numeric); white-space: nowrap; }
 
-/* Specimens */
-.d-spec { display: flex; flex-direction: column; gap: var(--space-600); }
-.d-spec__group { display: flex; flex-direction: column; border-radius: var(--radius-card); background: var(--color-surface-raised); padding-inline: var(--space-inset); }
-.d-spec__gname { font: var(--font-label-m-medium); color: var(--color-text-soft); padding-block: var(--space-300); }
-.d-spec__row { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--space-300) var(--space-600); align-items: baseline; padding-block: var(--space-400); box-shadow: inset 0 var(--border-width-default) 0 var(--color-border-soft); }
-.d-spec__sample { color: var(--color-text); min-inline-size: 0; overflow-wrap: anywhere; }
-.d-spec__meta { display: flex; flex-direction: column; gap: var(--space-50); min-inline-size: 0; font: var(--font-body-m-regular); color: var(--color-text-soft); }
-.d-spec__meta b { font: var(--font-label-m-medium); color: var(--color-text); }
-.d-spec__meta code { color: var(--color-text-soft); overflow-wrap: anywhere; }
-
-/* Do / Don't stages */
-.d-dd-fill { inline-size: 100%; max-inline-size: 24rem; }
-.d-m0 { margin: 0; }
-.d-tx-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-400); inline-size: 100%; max-inline-size: 24rem; padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); }
-.d-tx-row__name { display: flex; flex-direction: column; min-inline-size: 0; font: var(--font-body-m-regular); }
-.d-tx-row__name b { font: var(--font-label-m-medium); letter-spacing: var(--font-label-m-medium-tracking); }
-/* the "Don't" status dot inside a Badge, drawn from current parts (F6 B, owner Dec 10; the retired Badge indicator prop is gone) */
-.d-tx-dot .ifs-status-indicator { display: inline-block; vertical-align: middle; margin-inline-end: var(--space-100); }
-.d-tx-meta { color: var(--color-text-softer); }
-.d-tx-figs { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-100); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); min-inline-size: 10rem; }
-.d-tx-figs--prop { font-variant-numeric: normal; }
-.d-tx-narrow { inline-size: 100%; max-inline-size: 15rem; padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); }
-.d-tx-cut { max-inline-size: 7.5rem; min-inline-size: 0; }
-.d-tx-cut .t-truncate { min-inline-size: 0; }
-
-@media (max-width: 719px) {
-  .d-spec__row { grid-template-columns: minmax(0, 1fr); }
-  .d-tsz { flex-wrap: wrap; }
+@media (max-width: 767px) {
+  .ty-anat-grid { grid-template-columns: minmax(0, 1fr); }
+  .ty-sz { flex-wrap: wrap; }
 }
-
-/* Tokens table: the use sits under the name, so per-density columns fit */
-.d-tok__use { display: block; font: var(--font-body-m-regular); color: var(--color-text-softer); margin-block-start: var(--space-50); }
-.d-how td:last-child code { white-space: nowrap; }
-.d-rule .d-list { max-inline-size: var(--font-measure); }
-.d-tx-cut { overflow: hidden; justify-content: flex-start; }
-.d-tx-cut .t-truncate { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.d-tx-cut * { min-inline-size: 0; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }

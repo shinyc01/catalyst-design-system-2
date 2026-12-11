@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accessibility – Foundations – Catalyst Design System</title>
-<meta name="description" content="Accessibility in the Catalyst Design System 2.0: the WCAG 2.2 AA targets, how the kit meets them, rules for screens and tokens.">
+<title>Accessibility – Foundations – Alloy Design System</title>
+<meta name="description" content="Accessibility in Alloy: how to meet WCAG 2.2 AA, do and don’t, what to check by job (contrast, keyboard and focus, names, messages, motion, zoom, High Contrast), and the tokens.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/light.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102255">
-<link rel="stylesheet" href="../assets/a11y.css?v=202612102255">
+<link rel="stylesheet" href="../assets/site.css?v=202612110352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612110352">
+<link rel="stylesheet" href="../assets/a11y.css?v=202612110352">
 </head>
 <body data-root="../" data-page="a11y">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,273 +24,42 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
-  <!-- 1 · Header -->
   <header class="d-head">
     <div class="d-eyebrow">Foundations · System-wide · 9 of 11</div>
     <h1>Accessibility</h1>
-    <p class="d-lead">Catalyst is built to meet WCAG 2.2 AA. Most of the work is done once, in the kit, so every screen built on it starts accessible.</p>
+    <p class="d-lead">Alloy is built to meet WCAG 2.2 AA. The components carry most of the work, so a screen built from them starts accessible; what remains is the content and anything custom, which this page shows how to check.</p>
     <div class="d-meta">
       <a href="../kit/guide/rules.html#9-accessibility" target="_blank" rel="noopener">Kit rules, section 9<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
   </header>
 
-  <!-- 2 · Principles -->
-  <section class="d-section" aria-labelledby="principles">
-    <h2 id="principles">Principles</h2>
-    <ul class="d-principles">
-      <li><b>Built in, not added on</b><span class="d-soft">Focus, target size, motion and High Contrast are solved once in the kit, so components need no rules of their own.</span></li>
-      <li><b>Never one sense alone</b><span class="d-soft">Meaning never rests on colour, shape or position. There is always a word, an icon or a name.</span></li>
-      <li><b>People’s settings win</b><span class="d-soft">Text size, reduced motion, High Contrast and reduced transparency all change the kit, not just the page.</span></li>
-    </ul>
+  <section class="d-section" aria-labelledby="how-to-meet-it">
+    <h2 id="how-to-meet-it">How to meet it</h2>
+    <div id="order"></div>
   </section>
 
-  <!-- 3 · The targets -->
-  <section class="d-section" aria-labelledby="targets">
-    <h2 id="targets">The targets we meet</h2>
-    <p class="d-soft">The target is <b>WCAG 2.2 AA</b>, the level buyers check in accessibility reports. These are the criteria the kit’s rules are written against.</p>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">WCAG 2.2</th><th scope="col">Level</th><th scope="col">What we do</th><th scope="col">Rule</th></tr></thead>
-        <tbody>
-          <tr><td>1.1.1 Non-text content</td><td>A</td><td>Alt text says what an image means. Every chart has a description and a table view.</td><td class="d-num">9.22 · 9.23</td></tr>
-          <tr><td>1.3.3 Sensory characteristics</td><td>A</td><td>Instructions never point by colour, shape or position.</td><td class="d-num">9.26</td></tr>
-          <tr><td>1.4.1 Use of colour</td><td>A</td><td>Status always has an icon or a word; negatives keep the minus sign.</td><td class="d-num">9.3</td></tr>
-          <tr><td>1.4.3, 1.4.11 Contrast</td><td>AA</td><td>Text 4.5:1, large text 3:1, interface parts, the focus ring and chart marks 3:1. Measured on the <a href="colour.html#accessibility">Colour page</a>.</td><td class="d-num">9.14</td></tr>
-          <tr><td>1.4.4 Resize text</td><td>AA</td><td>Sizes are in rem, so the whole kit grows with the browser’s text size.</td><td class="d-num">11.3</td></tr>
-          <tr><td>1.4.10 Reflow</td><td>AA</td><td>Pages reflow at 400% zoom, 320 wide. Only tables, maps and canvases scroll sideways.</td><td class="d-num">3.23</td></tr>
-          <tr><td>1.4.12 Text spacing</td><td>AA</td><td>Wider line, letter and word spacing never cuts text off.</td><td class="d-num">9.14</td></tr>
-          <tr><td>1.4.13 Content on hover or focus</td><td>AA</td><td>Tooltips also show on keyboard focus. Chart tooltips stay while hovered and close with Esc.</td><td class="d-num">9.4 · 14.11 · 10.6</td></tr>
-          <tr><td>2.1.1 Keyboard</td><td>A</td><td>Everything works with the keyboard, tables with Tab and Enter.</td><td class="d-num">9.7 · 9.20</td></tr>
-          <tr><td>2.1.4 Character key shortcuts</td><td>A</td><td>Single-key shortcuts can be turned off and never fire while typing.</td><td class="d-num">9.18</td></tr>
-          <tr><td>2.2.1 Timing adjustable</td><td>A</td><td>A snackbar with an action never closes on time alone.</td><td class="d-num">14.12</td></tr>
-          <tr><td>2.4.1 Bypass blocks</td><td>A</td><td>“Skip to content” is the first tab stop of every page.</td><td class="d-num">9.16</td></tr>
-          <tr><td>2.4.2 Page titled</td><td>A</td><td>The tab title names the page first.</td><td class="d-num">9.27</td></tr>
-          <tr><td>2.4.3 Focus order</td><td>A</td><td>Tab follows the reading order; dialogs focus where the task starts.</td><td class="d-num">9.15 · 9.17</td></tr>
-          <tr><td>2.4.7 Focus visible</td><td>AA</td><td>One focus ring on every control. It also meets 2.4.13 Focus appearance (AAA).</td><td class="d-num">9.4 · 7.3</td></tr>
-          <tr><td>2.5.3 Label in name</td><td>A</td><td>Accessible names start with the visible label.</td><td class="d-num">9.21</td></tr>
-          <tr><td>2.5.8 Target size (minimum)</td><td>AA</td><td>Nothing clickable is smaller than 24 × 24.</td><td class="d-num">3.9</td></tr>
-          <tr><td>4.1.3 Status messages</td><td>AA</td><td>Messages are announced from live regions that are always in the page.</td><td class="d-num">9.19</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <div class="a-pairs" id="pairs"></div>
   </section>
 
-  <!-- 4 · How the kit meets them -->
-  <section class="d-section" aria-labelledby="built-in">
-    <h2 id="built-in">How the kit meets them</h2>
-    <p class="d-soft">These come with the kit. A screen built from kit components gets them without extra work. The samples below are the real kit.</p>
-    <div class="a-settings" id="your-settings" aria-label="Your settings right now"></div>
-
-    <div class="a-feature">
-      <h3 id="focus-ring">Focus ring</h3>
-      <p class="d-soft">One ring for every control at every size (2.0.12): a 2px blue ring on the control's edge, 1px outside and 1px inside, with no gap, drawn above the control's own edge. A control that already has a ring of its own (the Cooper field) takes the 2px ring right outside it. It appears at once and is never animated, because a fading ring is briefly invisible. Inside clipped lists and scroll areas, the ring is drawn inset. Press Tab to move through these controls.</p>
-      <div class="a-stage" data-sample="focus"></div>
-      <div class="d-rule__tokens"><code>--focus-ring</code><code>--focus-ring-inset</code><code>--focus-ring-offset</code><code>--color-focus-inner</code><code>--color-focus-outer</code></div>
-      <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-7-3" target="_blank" rel="noopener">7.3</a> and 9.4.</p>
-    </div>
-
-    <div class="a-feature">
-      <h3 id="target-size">Target size</h3>
-      <p class="d-soft">Nothing clickable is smaller than 24 × 24, in every density. Small controls get a real 24 box, so hover and focus fill the whole target. Only four controls that must look smaller use an invisible 24 hit layer: the bare checkbox, the small switch, the slider thumb and the range-field stepper. Chart points answer within 12px of their centre. The sizes below are measured live.</p>
-      <div class="d-table-wrap">
-        <table class="d-table" id="target-table">
-          <thead><tr><th scope="col">Control</th><th scope="col">Sample</th><th scope="col">Measured box</th><th scope="col">Minimum</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div class="d-rule__tokens"><code>--size-target-min</code></div>
-      <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-3-9" target="_blank" rel="noopener">3.9</a> and 9.1.</p>
-    </div>
-
-    <div class="a-feature">
-      <h3 id="reduced-motion">Reduced motion</h3>
-      <p class="d-soft">When someone turns on reduced motion, one rule covers the whole kit: movement snaps or fades. Drawers and the Cooper chat fade instead of sliding; chevrons, switch knobs, sliders and progress change at once. Colour and opacity fades stay. Loops stop, except the loader, which slows to a third of its speed.</p>
-      <p class="d-small d-softer">Kit rule <a href="../kit/guide/rules.html#r-9-11" target="_blank" rel="noopener">9.11</a>, built in <code>foundations/motion.css</code>.</p>
-    </div>
-
-    <div class="a-feature">
-      <h3 id="forced-colours">Forced colours (Windows High Contrast)</h3>
-      <p class="d-soft">High Contrast drops shadows, so one block in the kit redraws what would disappear:</p>
-      <ul class="d-list d-soft">
-        <li>Edges become a 1px system outline inside the box, with no change to layout.</li>
-        <li>Selected and current items use the system highlight. Tabs get an underline, never a fill change alone.</li>
-        <li>Disabled things use the system grey. Glass turns solid with no blur.</li>
-        <li>Status dots and map pins keep their colour, with an edge.</li>
-        <li>Focus stays a highlight outline, and wins over the edge outline.</li>
-        <li>Charts follow Power BI’s model: outlined marks, a dash style per line, and the Today and plan lines stay.</li>
-      </ul>
-      <p class="d-small d-softer">Kit rule <a href="../kit/guide/rules.html#r-9-13" target="_blank" rel="noopener">9.13</a>. Checked in simulation; real Windows comes before 2.1.0.</p>
-    </div>
-
-    <div class="a-feature">
-      <h3 id="reduced-transparency">Reduced transparency</h3>
-      <p class="d-soft">When someone asks their system for less transparency, every glass surface switches to its solid twin, with no blur. The modal and a lifted chart card use <code>--color-surface-secondary-solid</code>. Glass over light content, such as a photo or a document preview, uses the solid twin too, so its text stays readable. Lite glass is a separate setting for slow machines and remote desktops: every glass blur drops to 10.</p>
-      <div class="d-rule__tokens"><code>--color-surface-elevation-1-solid</code><code>--color-surface-elevation-2-solid</code><code>--color-surface-secondary-solid</code><code>IFS.setOrgGlass</code><code>IFS.setGlass</code></div>
-      <p class="d-small d-softer">Kit rule <a href="../kit/guide/rules.html#r-4-2" target="_blank" rel="noopener">4.2</a>.</p>
-    </div>
-
-    <div class="a-feature">
-      <h3 id="status-messages">Screen-reader status messages</h3>
-      <p class="d-soft">Two live regions, one polite and one assertive, are in the page from the moment it loads, so a message is never missed. <code>IFS.announce</code> writes into them. Snackbars, loading regions and form error counts use them, and nothing is read twice. Try the buttons: each snackbar is announced politely.</p>
-      <div class="a-stage" data-sample="announce"></div>
-      <ul class="d-list d-soft">
-        <li><b>Polite:</b> success, undo snackbars, background jobs and notifications, “Loaded”, a form’s error count.</li>
-        <li><b>Assertive:</b> an error alert, and any other blocking error that appears without focus moving.</li>
-      </ul>
-      <p class="d-small d-softer">Kit rule <a href="../kit/guide/rules.html#r-9-19" target="_blank" rel="noopener">9.19</a>.</p>
-    </div>
+  <section class="d-section fk-section" aria-labelledby="by-job">
+    <h2 id="by-job">What to check, by job</h2>
+    <p class="d-soft">Find the job, then check each line. Each tab shows the checks first; the full list has the WCAG 2.2 criteria behind them. The Full checklist tab has all of them.</p>
+    <div id="your-settings"></div>
+    <div id="jobs"></div>
+    <p class="d-small d-softer" id="later">Coming later: checks on real machines before 2.1.0 (Windows High Contrast in Edge, Chrome and Firefox; NVDA, JAWS and VoiceOver for messages and form focus); support for the browser’s “more contrast” setting, with Light mode; in phase 2, arrow keys in the table grid and on the map, and 24 targets for main-map pins (until then the hierarchy list is the pins’ equivalent); touch targets of 44–48, with the tablet and mobile work.</p>
   </section>
 
-  <!-- 5 · Rules -->
-  <section class="d-section" aria-labelledby="rules">
-    <h2 id="rules">Rules</h2>
-    <p class="d-soft">What screens and their content must do. The kit can’t decide these for you.</p>
-    <div class="d-rules">
-
-      <article class="d-rule" aria-labelledby="never-show-meaning-by-colour-alone">
-        <div class="d-rule__head"><h3 id="never-show-meaning-by-colour-alone"><a class="d-anchor" href="#never-show-meaning-by-colour-alone">Never show meaning by colour alone</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-3" target="_blank" rel="noopener">rule 9.3</a></span></div>
-        <p class="d-soft">Some people can’t tell colours apart. A status has an icon, negatives keep the minus sign, and errors have an icon and text. Examples are on the Colour page: <a href="colour.html#never-show-status-by-colour-alone">Never show status by colour alone</a>.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="name-icon-only-controls">
-        <div class="d-rule__head"><h3 id="name-icon-only-controls"><a class="d-anchor" href="#name-icon-only-controls">Name every control by what it does</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-2" target="_blank" rel="noopener">rule 9.2</a> · <a href="../kit/guide/rules.html#r-9-21" target="_blank" rel="noopener">rule 9.21</a></span></div>
-        <p class="d-soft">Voice users say what they see, and screen readers read the name. An accessible name starts with the visible label. An icon-only control has a tooltip and an <code>aria-label</code> with the same verb and object. A repeated row or card action names its object. Never add the role (“button”) or “click”.</p>
-        <div class="d-pairs" data-pair="names"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="say-why-an-action-is-disabled">
-        <div class="d-rule__head"><h3 id="say-why-an-action-is-disabled"><a class="d-anchor" href="#say-why-an-action-is-disabled">Say why an action is disabled</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-10" target="_blank" rel="noopener">rule 9.10</a></span></div>
-        <p class="d-soft">Disable an action only when the person can’t fix the reason from this screen: a permission, something in progress, a send button for an empty message, or a bulk action with nothing selected. The reason is the tooltip and the button’s description (<code>Button disabledReason</code>), so it stays focusable. A permanent reason also shows as text nearby. An incomplete form never disables its primary action, and an action that never applies is left out, not greyed.</p>
-        <div class="d-pairs" data-pair="disabled"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-tab-in-reading-order">
-        <div class="d-rule__head"><h3 id="keep-tab-in-reading-order"><a class="d-anchor" href="#keep-tab-in-reading-order">Keep Tab in reading order</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-15" target="_blank" rel="noopener">rule 9.15</a> · <a href="../kit/guide/rules.html#r-9-16" target="_blank" rel="noopener">rule 9.16</a></span></div>
-        <p class="d-soft">Keyboard users move in the order they read. Never use a positive <code>tabindex</code>. A composite, such as tabs, a segmented control, a menu or a chart’s plot, is one tab stop; the arrow keys move inside it. <code>AppShell</code> puts “Skip to content” first on every page.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="move-focus-where-the-task-starts">
-        <div class="d-rule__head"><h3 id="move-focus-where-the-task-starts"><a class="d-anchor" href="#move-focus-where-the-task-starts">Move focus where the task starts</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-6" target="_blank" rel="noopener">rule 9.6</a> · <a href="../kit/guide/rules.html#r-9-17" target="_blank" rel="noopener">rules 9.17, 9.18</a></span></div>
-        <p class="d-soft">A dialog or drawer focuses its first field; with no field, its title, never the ✕. Esc closes popovers, menus, drawers, panels that open over the page, the end panel over a narrow map, the expanded side-nav rail, Layers and comment callouts, and focus returns to the trigger, or to its nearest container if the trigger is gone. When none of these is open, Esc closes the newest snackbar and focus stays where it is. A modal, and a drawer with a scrim, keep Tab inside and make the rest of the page unreachable; panels and popovers never trap.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="let-people-turn-off-single-key-shortcuts">
-        <div class="d-rule__head"><h3 id="let-people-turn-off-single-key-shortcuts"><a class="d-anchor" href="#let-people-turn-off-single-key-shortcuts">Let people turn off single-key shortcuts</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-18" target="_blank" rel="noopener">rule 9.18</a></span></div>
-        <p class="d-soft">A single key can fire by accident, for speech users most of all. Single-key shortcuts work only when focus is not in a text field and no modifier is held, and a user setting turns them off. “/” focuses the global search. Cooper opens with Ctrl+. on Windows and ⌘. on Mac.</p>
-        <div class="d-rule__tokens"><code>IFS.setShortcuts('off')</code><code>IFS.shortcutAllowed(e)</code><code>IFS.cooperHotkey</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="make-tables-work-with-tab-and-enter">
-        <div class="d-rule__head"><h3 id="make-tables-work-with-tab-and-enter"><a class="d-anchor" href="#make-tables-work-with-tab-and-enter">Make tables work with Tab and Enter</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-20" target="_blank" rel="noopener">rule 9.20</a></span></div>
-        <p class="d-soft">Until the phase 2 grid brings arrow keys between cells, Tab reaches every row action, including actions that show on hover. Sort and filter are real buttons in the header, and sort sets <code>aria-sort</code>. A row that opens something is one tab stop, and Enter or Space opens it. <code>Table</code> and <code>DataTable</code> do this.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="announce-what-the-screen-shows-once">
-        <div class="d-rule__head"><h3 id="announce-what-the-screen-shows-once"><a class="d-anchor" href="#announce-what-the-screen-shows-once">Announce what the screen shows, once</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-19" target="_blank" rel="noopener">rule 9.19</a></span></div>
-        <p class="d-soft">An announcement says the visible message’s words and nothing more. Never announce on every keystroke or filter change: announce the result count once, after typing stops. On submit, a form moves focus to the first invalid field and announces one count.</p>
-        <div class="d-pairs" data-pair="announce"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="give-snackbars-time">
-        <div class="d-rule__head"><h3 id="give-snackbars-time"><a class="d-anchor" href="#give-snackbars-time">Give people time to read and undo</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-14-12" target="_blank" rel="noopener">rule 14.12</a></span></div>
-        <p class="d-soft">Time alone must never take away the chance to act. The kit’s snackbar timing does this for you (<code>IFS.toast</code>, <code>IFS.useSnackbarTiming</code>):</p>
-        <ul class="d-list d-soft">
-          <li>A snackbar with an action, such as Undo, stays at least 10 s. After that it closes on the person’s next command, never on time alone.</li>
-          <li>A snackbar without an action closes after 5 s by default, within 5–7 s.</li>
-          <li>Hover or keyboard focus holds either one. Moving focus, Tab, F6 and scrolling are not commands.</li>
-          <li>One action snackbar at a time. The replaced one’s action stays in the screen’s undo.</li>
-          <li>Anything a snackbar can undo can also be undone where the change shows: the item’s menu, or Ctrl+Z. The snackbar is never the only way back.</li>
-        </ul>
-      </article>
-
-      <article class="d-rule" aria-labelledby="never-point-by-colour-shape-or-position">
-        <div class="d-rule__head"><h3 id="never-point-by-colour-shape-or-position"><a class="d-anchor" href="#never-point-by-colour-shape-or-position">Never point by colour, shape or position</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-26" target="_blank" rel="noopener">rule 9.26</a> · <a href="../kit/guide/rules.html#r-9-25" target="_blank" rel="noopener">rule 9.25</a></span></div>
-        <p class="d-soft">“The green button on the right” means nothing to someone who can’t see it, or on a narrow screen. Name the label or the section, and say “select”, not “click” or “tap”. Screen-reader-only text only adds what sighted people get from layout, such as “Status: At risk”, and never gives directions.</p>
-        <div class="d-pairs" data-pair="sensory"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="say-what-an-image-means">
-        <div class="d-rule__head"><h3 id="say-what-an-image-means"><a class="d-anchor" href="#say-what-an-image-means">Say what an image means, not how it looks</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-22" target="_blank" rel="noopener">rule 9.22</a> · <a href="../kit/guide/rules.html#r-9-23" target="_blank" rel="noopener">rules 9.23, 9.24</a></span></div>
-        <p class="d-soft">Alt text says what the image means here, without “image of”. Hide decorative images, and icons next to the same words. A status icon on its own carries its status as text. Charts and maps have their own text rules: <a href="dataviz.html#name-and-describe-every-chart">Name and describe every chart</a>.</p>
-        <ul class="d-list d-soft">
-          <li>Do: “Pole 4471 with a cracked crossarm, taken Oct 3, 2026.” A status icon: “At risk”.</li>
-          <li>Don’t: “IMG_2231.jpg”, “Photo”, “red triangle”.</li>
-        </ul>
-      </article>
-
-      <article class="d-rule" aria-labelledby="name-the-page-first-in-the-tab-title">
-        <div class="d-rule__head"><h3 id="name-the-page-first-in-the-tab-title"><a class="d-anchor" href="#name-the-page-first-in-the-tab-title">Name the page first in the tab title</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-27" target="_blank" rel="noopener">rule 9.27</a></span></div>
-        <p class="d-soft">People with many tabs, and screen readers, hear the title first. The title is “{page} – {module} – IFS Copperleaf”, most specific first, with en dashes. Leave the module out on a module’s own landing page. An error or empty page says so first. <code>AppShell title module</code> sets it.</p>
-        <ul class="d-list d-soft">
-          <li>“Q1 2026 Strategy Framework – Value – IFS Copperleaf”</li>
-          <li>“Couldn’t load frameworks – Value – IFS Copperleaf”</li>
-        </ul>
-      </article>
-
-      <article class="d-rule" aria-labelledby="follow-the-heading-outline">
-        <div class="d-rule__head"><h3 id="follow-the-heading-outline"><a class="d-anchor" href="#follow-the-heading-outline">Follow the heading outline</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-5" target="_blank" rel="noopener">rule 9.5</a></span></div>
-        <p class="d-soft">Screen-reader users move by headings. Heading levels follow the page outline, whatever the heading looks like: pick <code>&lt;h1&gt;</code>–<code>&lt;h4&gt;</code> for the outline and the type style for the look. Don’t skip a level.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="let-text-grow-and-reflow">
-        <div class="d-rule__head"><h3 id="let-text-grow-and-reflow"><a class="d-anchor" href="#let-text-grow-and-reflow">Let text grow and reflow</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-14" target="_blank" rel="noopener">rule 9.14</a> · <a href="../kit/guide/rules.html#r-3-23" target="_blank" rel="noopener">rule 3.23</a> · <a href="../kit/guide/rules.html#r-11-3" target="_blank" rel="noopener">rule 11.3</a></span></div>
-        <p class="d-soft">Sizes that hold text or icons are in rem, so they follow the person’s own text size. Pages reflow to one column at 400% zoom, 320 wide. With wider line, paragraph, letter and word spacing, no text is cut off: fixed heights hold a 1.5 × line, and text that may grow wraps or truncates on purpose, with the full text in a tooltip.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 6 · Tokens -->
   <section class="d-section" aria-labelledby="tokens">
     <h2 id="tokens">Tokens</h2>
-    <p class="d-soft">The tokens the kit’s accessibility rules rely on, Dark theme. <a href="../tokens.html?q=focus">Open them in the explorer</a>. Contrast for every text and edge colour is on the <a href="colour.html#accessibility">Colour page</a>.</p>
-    <div id="tokens-groups" class="d-families"></div>
-  </section>
-
-  <!-- 7 · Related -->
-  <section class="d-section" aria-labelledby="related">
-    <h2 id="related">Related components</h2>
-    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>.</p>
-    <div class="d-cards">
-      <div class="d-card"><b>AppShell</b><span>The skip link and the page title.</span></div>
-      <div class="d-card"><b>Button</b><span><code>disabledReason</code> keeps a greyed action focusable.</span></div>
-      <div class="d-card"><b>IconButton, Tooltip</b><span>Icon-only controls with a label and a tooltip.</span></div>
-      <div class="d-card"><b>Snackbar, toast</b><span>The one snackbar timing, announced politely.</span></div>
-      <div class="d-card"><b>Alert</b><span>An error alert is announced at once.</span></div>
-      <div class="d-card"><b>LoadingRegion</b><span>Announces “Loading” and “Loaded”, once.</span></div>
-      <div class="d-card"><b>FormCard</b><span>Focus to the first error, one error count.</span></div>
-      <div class="d-card"><b>Table, DataTable</b><span>Tab and Enter until the phase 2 grid.</span></div>
-    </div>
-  </section>
-
-  <!-- 8 · Coming later -->
-  <section class="d-section" aria-labelledby="later">
-    <h2 id="later">Coming later</h2>
-    <ul class="d-list">
-      <li>Checks on real machines before 2.1.0: Windows High Contrast (Edge, Chrome, Firefox), and NVDA, JAWS and VoiceOver for messages and form focus.</li>
-      <li>Support for the browser’s “more contrast” setting, with Light mode.</li>
-      <li>Phase 2: arrow keys in the table grid and on the map, and 24 targets for main-map pins. Until then the hierarchy list is the pins’ equivalent.</li>
-      <li>Touch targets of 44–48, with the tablet and mobile work.</li>
-    </ul>
+    <p class="d-soft">The tokens the accessibility rules rely on, with their Dark values. Components use them for you. <a href="../tokens.html?q=focus">Open them in the explorer</a>.</p>
+    <div id="tokens-ref"></div>
   </section>
 
   <footer class="d-foot">
-    <div><b>Changelog.</b> Dec 1, 2026 (2.0.8): anything a snackbar can undo can also be undone where the change shows (rule 14.12). Nov 30, 2026 (2.0.8): a snackbar without an action closes after 5 s, not 6 (rule 14.12); a snackbar with an action closes on the next command (rule 14.12); the focus ring is its own rule, with an offset ring outside other rings (rule 7.3); the visible chart description setting is removed, the screen-reader description stays (rule 10.2).</div>
+    <div><b>Changelog.</b> Dec 10, 2026: the page follows the foundation format (how to meet it, do and don’t, what to check by job, tokens); no rule changed. Dec 1, 2026 (2.0.8): anything a snackbar can undo can also be undone where the change shows (rule 14.12). Nov 30, 2026 (2.0.8): a snackbar without an action closes after 5 s, not 6 (rule 14.12); a snackbar with an action closes on the next command (rule 14.12); the focus ring is its own rule, with an offset ring outside other rings (rule 7.3); the visible chart description setting is removed, the screen-reader description stays (rule 10.2).</div>
     <div id="kit-line"></div>
     <div><a href="https://github.com/shinyc01/catalyst-design-system-2/issues" target="_blank" rel="noopener">Give feedback on this page</a></div>
   </footer>
@@ -296,12 +67,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/tokens.js?v=202612110352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102255"></script>
-<script src="../assets/shell.js?v=202612102255"></script>
-<script src="../assets/a11y.js?v=202612102255"></script>
+<script src="../assets/decided-icons.js?v=202612110352"></script>
+<script src="../assets/shell.js?v=202612110352"></script>
+<script src="../assets/foundation-kit.js?v=202612110352"></script>
+<script src="../assets/a11y.js?v=202612110352"></script>
 </body>
 </html>

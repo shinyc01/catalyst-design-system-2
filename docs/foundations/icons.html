@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iconography and imagery – Foundations – Catalyst Design System</title>
-<meta name="description" content="Icons and images in the Catalyst Design System 2.0: the icon set, the three sizes, icon buttons, right-to-left, alt text and rules.">
+<title>Iconography and imagery – Foundations – Alloy Design System</title>
+<meta name="description" content="Icons and images in Alloy: which icon to use, do and don’t, icon sizes and colours by job, and the icon set.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/light.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102255">
-<link rel="stylesheet" href="../assets/icons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/site.css?v=202612110352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612110352">
+<link rel="stylesheet" href="../assets/icons.css?v=202612110352">
 </head>
 <body data-root="../" data-page="icons">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,177 +24,36 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
-  <!-- 1 · Header -->
   <header class="d-head">
     <div class="d-eyebrow">Foundations · Visual · 6 of 11</div>
     <h1>Iconography and imagery</h1>
-    <p class="d-lead">Icons help people scan a screen and act on it. Catalyst uses one set of icons from the Figma library, drawn at 12, 16 and 24.</p>
+    <p class="d-lead">Icons in Alloy come from one set of simple drawings, each drawn at three sizes. They help people scan a screen and spot actions and statuses quickly. Icons and images always carry their meaning in words as well, so everyone can use them.</p>
     <div class="d-meta">
       <a href="../kit/guide/rules.html#6-iconography-and-imagery" target="_blank" rel="noopener">Kit rules, section 6<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
   </header>
 
-  <!-- 2 · Principles -->
-  <section class="d-section" aria-labelledby="principles">
-    <h2 id="principles">Principles</h2>
-    <ul class="d-principles">
-      <li><b>Drawn, never scaled</b><span class="d-soft">Each size has its own artwork, so icons stay sharp. Density never changes an icon.</span></li>
-      <li><b>Sized by the component</b><span class="d-soft">Small buttons get small icons, so the icon and its label stay balanced.</span></li>
-      <li><b>Meaning in words too</b><span class="d-soft">An icon that stands alone has a name. One next to the same words is hidden from screen readers.</span></li>
-    </ul>
+  <section class="d-section" aria-labelledby="which-icon">
+    <h2 id="which-icon">Which icon to use</h2>
+    <div id="order"></div>
   </section>
 
-  <!-- 3 · The scale -->
-  <section class="d-section" aria-labelledby="sizes">
-    <h2 id="sizes">The three sizes</h2>
-    <p class="d-soft">Every icon is drawn at 12, 16 and 24 in every density. Pick the size with <code>IFS.Icon({ name, size })</code>; the kit uses the artwork drawn for that size.</p>
-    <div class="d-ic-sizes" id="ic-sizes"></div>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <div id="pairs"></div>
+  </section>
+
+  <section class="d-section fk-section" aria-labelledby="icon-roles">
+    <h2 id="icon-roles">Icon sizes and colours</h2>
+    <p class="d-soft">Use these only when no component fits. Find the job, then pick the level. Size is a prop: <code>IFS.Icon({ name, size })</code> with 12, 16 or 24. Colour is an icon role: <code>--color-icon</code>, then strength or status.</p>
+    <div id="roles-ref"></div>
   </section>
 
   <section class="d-section" aria-labelledby="set">
-    <h2 id="set">The icon set</h2>
-    <p class="d-soft">All the icons in the kit, drawn live at 16, with their Figma names. Search by name; select a name to copy it.</p>
+    <h2 id="set">Icon set</h2>
+    <p class="d-soft">Every icon in the kit, drawn live at 16, with its Figma name. Search by name; select an icon to copy its name. If the icon you need isn’t here, don’t draw or import one: ask the design system team.</p>
     <div id="ic-set"></div>
-  </section>
-
-  <!-- 4 · How to use it -->
-  <section class="d-section" aria-labelledby="how-to-use">
-    <h2 id="how-to-use">How to use it</h2>
-    <p class="d-soft">The size follows the component, never the density.</p>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">Where</th><th scope="col">Size</th><th scope="col">In the kit</th></tr></thead>
-        <tbody>
-          <tr><td>Small button</td><td class="d-num">12</td><td><code>Button size="s"</code></td></tr>
-          <tr><td>Medium and large buttons</td><td class="d-num">16</td><td><code>Button size="m"</code> · <code>"l"</code></td></tr>
-          <tr><td>Icon buttons, at every size</td><td class="d-num">16</td><td><code>IconButton</code></td></tr>
-          <tr><td>Dense rows: tables, lists, menus</td><td class="d-num">16</td><td><code>Table</code> · <code>Menu</code></td></tr>
-          <tr><td>Badges and chips</td><td class="d-num">12</td><td><code>Badge</code> · <code>Chip</code></td></tr>
-          <tr><td>Every expand, collapse and dropdown caret</td><td class="d-num">16</td><td><code>Select</code> · <code>Table</code> group rows</td></tr>
-          <tr><td>Trend arrows next to numbers</td><td class="d-num">12</td><td><code>StatCard trend</code> · <code>Table</code> counters</td></tr>
-          <tr><td>Standalone icons only, such as empty states</td><td class="d-num">24</td><td><code>EmptyState</code></td></tr>
-          <tr><td>Drag grips</td><td class="d-num">16 in a 24 box</td><td>Table rows and column settings</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="d-small d-softer">Icon colours are colour roles (<code>--color-icon-*</code>), on the <a href="colour.html#how-to-use">Colour page</a>, with their measured contrast.</p>
-  </section>
-
-  <!-- 5 · Rules -->
-  <section class="d-section" aria-labelledby="rules">
-    <h2 id="rules">Rules</h2>
-    <div class="d-rules">
-
-      <article class="d-rule" aria-labelledby="draw-icons-at-12-16-or-24">
-        <div class="d-rule__head"><h3 id="draw-icons-at-12-16-or-24"><a class="d-anchor" href="#draw-icons-at-12-16-or-24">Use icons at 12, 16 or 24; never scale them</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-6-1" target="_blank" rel="noopener">rule 6.1</a></span></div>
-        <p class="d-soft">Figma draws each size as its own artwork. A scaled icon blurs and its lines no longer match the text beside it. 24 is only for standalone icons, such as an empty state.</p>
-        <div class="d-pairs" data-pair="scale"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="let-the-component-pick-the-size">
-        <div class="d-rule__head"><h3 id="let-the-component-pick-the-size"><a class="d-anchor" href="#let-the-component-pick-the-size">Let the component pick the icon size</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-6-1" target="_blank" rel="noopener">rule 6.1</a></span></div>
-        <p class="d-soft">Small buttons get small icons, so the icon and the label stay balanced. Pass an icon name to the component and it picks the size: a small button 12, medium and large 16, a badge or chip 12.</p>
-        <div class="d-ic-stage" id="ic-component-sizes"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="make-icon-only-controls-icon-buttons">
-        <div class="d-rule__head"><h3 id="make-icon-only-controls-icon-buttons"><a class="d-anchor" href="#make-icon-only-controls-icon-buttons">Make every icon-only control an icon button</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-6-2" target="_blank" rel="noopener">rule 6.2</a> · <a href="../kit/guide/rules.html#r-3-9" target="_blank" rel="noopener">rule 3.9</a></span></div>
-        <p class="d-soft">An <code>IconButton</code> (ghost, size S by default) gives every clickable icon the same hover, the focus ring and a target of at least 24 × 24. That covers the select clear ×, the table filter, node-card actions and the timeline phase toggle.</p>
-        <div class="d-pairs" data-pair="icon-button"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="name-icon-only-controls">
-        <div class="d-rule__head"><h3 id="name-icon-only-controls"><a class="d-anchor" href="#name-icon-only-controls">Name every icon-only control with a verb and an object</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-8-15" target="_blank" rel="noopener">rule 8.15</a> · <a href="../kit/guide/rules.html#r-14-11" target="_blank" rel="noopener">rule 14.11</a></span></div>
-        <p class="d-soft">The <code>label</code> is both the tooltip and the name a screen reader reads, so it says what happens: “Delete file”, “Previous month”. Point at the buttons below to read them.</p>
-        <div class="d-pairs" data-pair="icon-name"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="fit-grips-in-a-24-box">
-        <div class="d-rule__head"><h3 id="fit-grips-in-a-24-box"><a class="d-anchor" href="#fit-grips-in-a-24-box">Put drag grips in a 24 box</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-6-2" target="_blank" rel="noopener">rule 6.2</a></span></div>
-        <p class="d-soft">A drag grip is a 16 icon in a 24 box with the ghost-button hover fill. It takes the focus ring where the handle can be reached with the keyboard (table rows and column settings). The node-card grip is pointer-only, because the card itself takes keyboard focus.</p>
-      </article>
-
-      <article class="d-rule" aria-labelledby="flip-directional-icons">
-        <div class="d-rule__head"><h3 id="flip-directional-icons"><a class="d-anchor" href="#flip-directional-icons">Flip directional icons in right-to-left languages</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-4" target="_blank" rel="noopener">rule 11.4</a></span></div>
-        <p class="d-soft">Arrows, chevrons, side carets and back point along the reading direction, so they flip in Arabic or Hebrew. Check marks, media controls, clocks, trends and logos never flip. The kit flips the right icons for you. Switch the direction to see it.</p>
-        <div class="d-ic-stage d-ic-stage--col" id="ic-rtl"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="write-alt-text-for-meaning">
-        <div class="d-rule__head"><h3 id="write-alt-text-for-meaning"><a class="d-anchor" href="#write-alt-text-for-meaning">Write alt text that says what the image means</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-22" target="_blank" rel="noopener">rule 9.22</a></span></div>
-        <p class="d-soft">Alt text says what the image means here, not what it looks like, and never starts with “image of”. An avatar’s name is the person’s name (Cooper’s is “Cooper”); a logo’s is the organisation’s name.</p>
-        <div class="d-pairs" data-pair="alt"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="hide-icons-that-repeat-words">
-        <div class="d-rule__head"><h3 id="hide-icons-that-repeat-words"><a class="d-anchor" href="#hide-icons-that-repeat-words">Hide icons that repeat the words beside them</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-22" target="_blank" rel="noopener">rule 9.22</a> · <a href="../kit/guide/rules.html#r-9-3" target="_blank" rel="noopener">rule 9.3</a></span></div>
-        <p class="d-soft">Decorative images and icons next to the same words are hidden, so nothing is read twice. Kit icons are hidden unless you give them a <code>title</code>. A status icon on its own carries its status as text, such as “At risk”.</p>
-        <div class="d-ic-stage" id="ic-status"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-text-out-of-images">
-        <div class="d-rule__head"><h3 id="keep-text-out-of-images"><a class="d-anchor" href="#keep-text-out-of-images">Keep text out of images and icons</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-11-8" target="_blank" rel="noopener">rule 11.8</a></span></div>
-        <p class="d-soft">Text drawn into an image can’t be translated, resized or read by a screen reader. Put it in real text beside the image.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 6 · Accessibility -->
-  <section class="d-section" aria-labelledby="accessibility">
-    <h2 id="accessibility">Accessibility</h2>
-    <ul class="d-list">
-      <li><b>Targets:</b> nothing clickable is smaller than 24 × 24 (<code>--size-target-min</code>, WCAG 2.5.8). Icons keep their size; hover and focus fill the box.</li>
-      <li><b>Text alternatives:</b> alt text says what an image means (WCAG 1.1.1). Kit icons are hidden from screen readers unless they are given a name.</li>
-      <li><b>Never colour alone:</b> a status icon has a shape and a word, not just a colour (rule 9.3).</li>
-      <li><b>Text size:</b> icon sizes are in rem, so icons grow with the person’s own browser text size, like the text beside them (WCAG 1.4.4).</li>
-      <li><b>Contrast:</b> icons, status dots and map pins meet 3:1 against what they sit on. The measured numbers are on the <a href="colour.html#accessibility">Colour page</a>.</li>
-      <li><b>Windows High Contrast:</b> status dots and map pins keep their colour with an edge, and the focus ring stays visible (rule 9.13).</li>
-    </ul>
-    <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-3-9" target="_blank" rel="noopener">3.9</a>, <a href="../kit/guide/rules.html#r-9-3" target="_blank" rel="noopener">9.3, 9.13 and 9.22</a>.</p>
-  </section>
-
-  <!-- 7 · Tokens -->
-  <section class="d-section" aria-labelledby="tokens">
-    <h2 id="tokens">Tokens</h2>
-    <p class="d-soft">Icon sizes aren’t tokens: the component picks 12, 16 or 24. These are the tokens icons use. <a href="../tokens.html?q=icon">Open the icon tokens in the explorer</a>.</p>
-    <div id="tokens-groups" class="d-families"></div>
-  </section>
-
-  <!-- 8 · Related -->
-  <section class="d-section" aria-labelledby="related">
-    <h2 id="related">Related components</h2>
-    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>; the names are in <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/icons.txt" target="_blank" rel="noopener">icons.txt</a>.</p>
-    <div class="d-cards">
-      <div class="d-card"><b>Icon</b><span>One icon at 12, 16 or 24, by its Figma name.</span></div>
-      <div class="d-card"><b>IconButton</b><span>Every icon-only control. Ghost S by default.</span></div>
-      <div class="d-card"><b>Button</b><span>Picks 12 or 16 by its size.</span></div>
-      <div class="d-card"><b>Badge, Chip</b><span>Icons at 12.</span></div>
-      <div class="d-card"><b>EmptyState</b><span>A standalone icon at 24.</span></div>
-      <div class="d-card"><b>Avatar</b><span>Its name is the person’s name.</span></div>
-      <div class="d-card"><b>Spinner</b><span>The one loader: eight still lines, one at a time grows and brightens.</span></div>
-    </div>
-  </section>
-
-  <!-- 9 · Coming later -->
-  <section class="d-section" aria-labelledby="later">
-    <h2 id="later">Coming later</h2>
-    <ul class="d-list">
-      <li><b>Phase 2:</b> how icons are drawn (grid, stroke, metaphor, naming, and how to add an icon), one visual language for small visuals (the loader, step icons, status icons) and empty-state art. 2.0.8 keeps today’s look.</li>
-      <li>Who draws it is decided then, by who is available. One option is an AI first pass that the owner refines.</li>
-      <li>Touch targets of 44–48 come with the tablet and mobile work. Map pins get their target in the phase 2 Explore work.</li>
-      <li>In Figma, the old Icon Rules frame moves to the archive page; only the current frames stay.</li>
-    </ul>
   </section>
 
   <footer class="d-foot">
@@ -204,12 +65,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/tokens.js?v=202612110352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102255"></script>
-<script src="../assets/shell.js?v=202612102255"></script>
-<script src="../assets/icons.js?v=202612102255"></script>
+<script src="../assets/decided-icons.js?v=202612110352"></script>
+<script src="../assets/shell.js?v=202612110352"></script>
+<script src="../assets/foundation-kit.js?v=202612110352"></script>
+<script src="../assets/icons.js?v=202612110352"></script>
 </body>
 </html>

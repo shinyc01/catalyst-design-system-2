@@ -1,39 +1,34 @@
-/* Content page: Write / Not lines, live stages, the formatter table and the word list. Kit tokens only; logical properties. */
+/* Content foundation page (Dec 10, Colour v7 format): placement only, on top of site.css, component-page.css and
+   foundation-kit.css. Tokens only; rem widths are layout geometry. Logical properties. */
 
-/* Write / Not: short text examples from the rule (icon + word, never colour alone) */
-.d-ct-say { display: flex; flex-direction: column; gap: var(--space-150); margin: 0; padding: var(--space-300) var(--space-400); list-style: none; border-radius: var(--radius-card); background: var(--color-surface-raised); max-inline-size: var(--font-measure); }
-.d-ct-say li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-200); align-items: baseline; }
-.d-ct-say__k { display: inline-flex; align-items: center; gap: var(--space-100); font: var(--font-label-s-medium); align-self: center; }
-.d-ct-say__k--do { color: var(--color-text-success); }
-.d-ct-say__k--dont { color: var(--color-text-danger); }
-.d-ct-say__t { color: var(--color-text); overflow-wrap: anywhere; }
+/* Do and don't: one pair per row, the section's rhythm between pairs */
+.ct-pairs { display: flex; flex-direction: column; gap: var(--space-400); }
+.ct-pairs > .d-pairs { margin-block-start: 0; }
+.ct-field, .ct-card { inline-size: 100%; max-inline-size: 22rem; }
+.ct-modal { inline-size: 100%; max-inline-size: 26rem; }
+.ct-modal .ifs-modal { inline-size: 100%; max-inline-size: 100%; }
+.ct-cooper { max-inline-size: 36rem; }
 
-/* Live stages */
-.d-ct-stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-400) var(--space-600); padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
-.d-ct-stage--block { display: block; }
-.d-ct-stage--table { display: block; padding: 0; box-shadow: none; background: none; }
-.d-ct-field { inline-size: 100%; max-inline-size: 22rem; }
-.d-ct-col { display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; }
-.d-ct-col > span { font: var(--font-body-s-regular); color: var(--color-text-softer); }
-.d-ct-shortcut { display: flex; align-items: center; gap: var(--space-300); }
-.d-ct-cooper { max-inline-size: 36rem; }
-.d-ct-limits { inline-size: 100%; max-inline-size: 26rem; }
-.d-ct-card { inline-size: 100%; max-inline-size: 24rem; }
-.d-ct-snack { inline-size: 100%; max-inline-size: 26rem; }
-.d-ct-modal { inline-size: 100%; max-inline-size: 26rem; }
-.d-ct-modal .ifs-modal { inline-size: 100%; max-inline-size: 100%; }
+/* By-job tables: one site-themed Example column, wide enough for a kit sample */
+#jobs .fk-t--one col.fk-c-theme { inline-size: 36%; }
+#jobs .fk-t--one col.fk-c-name { inline-size: 24%; }
+#jobs .fk-t .d-table td { vertical-align: top; }
+#jobs .fk-t .d-table td.fk-cell { padding: var(--space-300); block-size: auto; min-block-size: var(--size-64); }
+.ct-vis { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-200); inline-size: 100%; min-inline-size: 0; }
+.ct-vis > * { max-inline-size: 100%; }
+.ct-head { font: var(--font-label-m-medium); color: var(--color-text); }
+.ct-q { font: var(--font-body-m-regular); color: var(--color-text); }
+.ct-link { color: inherit; text-decoration: underline; }
+.ct-out { font: var(--font-body-m-regular); font-variant-numeric: var(--font-numeric); color: var(--color-text); }
+.ct-ref { display: inline-flex; flex-wrap: wrap; gap: var(--space-50); }
+.ct-use { display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; }
+.ct-use p { margin: 0; }
+.ct-list { margin: 0; padding-inline-start: var(--space-400); display: flex; flex-direction: column; gap: var(--space-100); }
 
-/* Formatter table: output column in the numeric style */
-.d-ct-out { font-variant-numeric: var(--font-numeric); white-space: nowrap; color: var(--color-text); }
-
-/* Word list */
-.d-ct-words__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-300) var(--space-400); margin-block-end: var(--space-400); }
-.d-ct-words__search { flex: 1 1 16rem; max-inline-size: 24rem; }
-.d-ct-words__count { font: var(--font-body-s-regular); color: var(--color-text-softer); }
-.d-ct-words .d-more + .d-more { margin-block-start: var(--space-400); }
-.d-ct-avoid { color: var(--color-text-soft); }
-.d-ct-term { font: var(--font-label-m-medium); white-space: nowrap; }
-
-@media (max-width: 719px) {
-  .d-ct-say li { grid-template-columns: minmax(0, 1fr); gap: var(--space-50); }
-}
+/* Write / Not lines: an icon and a word, never colour alone */
+.ct-say { display: flex; flex-direction: column; gap: var(--space-100); margin: 0; padding: 0; list-style: none; min-inline-size: 0; }
+.ct-say li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-150); align-items: baseline; }
+.ct-say__k { display: inline-flex; align-items: center; gap: var(--space-50); font: var(--font-label-s-medium); }
+.ct-say__k--do { color: var(--color-text-success); }
+.ct-say__k--dont { color: var(--color-text-danger); }
+.ct-say__t { color: var(--color-text); overflow-wrap: anywhere; }

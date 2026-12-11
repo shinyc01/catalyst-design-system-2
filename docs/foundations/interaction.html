@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interaction and states – Foundations – Catalyst Design System</title>
-<meta name="description" content="Interaction and states in the Catalyst Design System 2.0: hover, pressed, selected, focus, disabled, loading, empty and error.">
+<title>Interaction and states – Foundations – Alloy Design System</title>
+<meta name="description" content="Interaction and states in Alloy: which state to use, do and don’t, the state tokens by job, keyboard shortcuts and the state scale.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612102255">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612102255">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612102255">
+<link rel="stylesheet" href="../assets/light.css?v=202612110352">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612102255">
-<link rel="stylesheet" href="../assets/interaction.css?v=202612102255">
+<link rel="stylesheet" href="../assets/site.css?v=202612110352">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/foundation-kit.css?v=202612110352">
+<link rel="stylesheet" href="../assets/interaction.css?v=202612110352">
 </head>
 <body data-root="../" data-page="interaction">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -22,168 +24,38 @@
 <main class="d-main" id="main" tabindex="-1" data-density="spacious">
 <div class="d-content">
 
-  <!-- 1 · Header -->
   <header class="d-head">
     <div class="d-eyebrow">Foundations · Behaviour · 7 of 11</div>
     <h1>Interaction and states</h1>
-    <p class="d-lead">Every control shows its state the same way: four state colours for hover, pressed and selected, one focus ring, and one way to show loading, empty and error.</p>
+    <p class="d-lead">States show what a control is doing: under the pointer, pressed, selected, focused, unavailable or loading. Alloy draws each state the same way in every component, from a small set of state tokens and one focus ring, so people learn the product once and can always see where they are.</p>
     <div class="d-meta">
       <a href="../kit/guide/rules.html#7-interaction-and-states" target="_blank" rel="noopener">Kit rules, section 7<span class="ifs-sr-only"> (opens in a new tab)</span></a>
       <a href="https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB" target="_blank" rel="noopener">Figma library<span class="ifs-sr-only"> (opens in a new tab)</span></a>
     </div>
   </header>
 
-  <!-- 2 · Principles -->
-  <section class="d-section" aria-labelledby="principles">
-    <h2 id="principles">Principles</h2>
-    <ul class="d-principles">
-      <li><b>One pattern</b><span class="d-soft">Hover, pressed and selected come from the same four state colours in every component.</span></li>
-      <li><b>Pressed sinks</b><span class="d-soft">A press always steps back from hover toward the canvas, so it reads as pushed in. Hover is the strongest step.</span></li>
-      <li><b>Focus is the ring</b><span class="d-soft">Keyboard focus is always the blue ring, never only a fill change, so it can’t be mistaken for hover.</span></li>
-    </ul>
+  <section class="d-section" aria-labelledby="which-state">
+    <h2 id="which-state">Which state to use</h2>
+    <div id="order"></div>
   </section>
 
-  <!-- 3 · The scale -->
-  <section class="d-section" aria-labelledby="states">
-    <h2 id="states">The state pattern</h2>
-    <p class="d-soft">Each component keeps only its own rest fill. Hover, pressed and selected come from four state tokens. These are the kit’s components, each shown in one state.</p>
-    <div class="d-ix-ladder" id="ix-ladder" role="region" aria-label="The state pattern" tabindex="0"></div>
-    <h3>Try it</h3>
-    <p class="d-soft">The same components, live. Hover, press, and press <b>Tab</b> to move through them with the keyboard.</p>
-    <div class="d-ix-stage" id="ix-try"></div>
+  <section class="d-section" aria-labelledby="do-and-dont">
+    <h2 id="do-and-dont">Do and don’t</h2>
+    <div class="d-pairs fk-split" id="pairs-tokens"></div>
+    <div class="d-pairs" id="pairs-pressed"></div>
+    <div class="d-pairs" id="pairs-focus"></div>
+    <div class="d-pairs" id="pairs-current"></div>
+    <div class="d-pairs" id="pairs-disabled"></div>
+    <div class="d-pairs" id="show-a-skeleton-in-the-part-that-loads"></div>
+    <div class="d-pairs" id="pairs-failure"></div>
   </section>
 
-  <!-- 4 · How to use it -->
-  <section class="d-section" aria-labelledby="how-to-use">
-    <h2 id="how-to-use">How to use it</h2>
-    <div class="d-table-wrap">
-      <table class="d-table">
-        <thead><tr><th scope="col">State</th><th scope="col">What it looks like</th><th scope="col">Token</th></tr></thead>
-        <tbody>
-          <tr><td>Default</td><td>The component’s own rest fill.</td><td>—</td></tr>
-          <tr><td>Hover</td><td>White 8. On a rest fill of 10 or 15, white 20. A white fill dims to 75%. Ghost and Tertiary buttons: white 15 (Light muted purple 15; decided Dec 7).</td><td><code>--color-state-hover</code> · <code>--color-state-strong-hover</code></td></tr>
-          <tr><td>Pressed</td><td>White 5, below rest and hover. A white fill dims to 60%. Ghost and Tertiary buttons: white 10 (Light muted purple 20), below hover but not the same as their empty rest (decided Dec 7).</td><td><code>--color-state-pressed</code></td></tr>
-          <tr><td>Selected or current</td><td>White 5 with a white label. The current nav item, nav bar item and nav-tree row, also get a 1px line on the start edge, and so do the selected list row and the current and selected Cooper history rows. A selected calendar day keeps its strong edge outline. A selected chip, checkbox, radio or switch is white with its own edge. A tool toggle that is on (map tools) shows a solid fill instead: Dark core 750 with a black icon, Light muted purple 400 with a white icon (decided Dec 7).</td><td><code>--color-state-selected</code> · <code>--color-border-strong</code> · <code>--color-border-selected</code></td></tr>
-          <tr><td>Focus</td><td>The focus ring only. The fill doesn’t change.</td><td><code>--focus-ring</code> · <code>--focus-ring-inset</code></td></tr>
-          <tr><td>Disabled</td><td>Its own disabled fill, never the rest fill. Text and icon in the disabled grey. No hover. A tooltip says why. Chips are the one exception: an off chip stays clear and only its edge fades; a selected chip drops to white 10.</td><td><code>--color-background-neutral-softer</code> · <code>--color-text-disabled</code> · <code>--color-icon-disabled</code></td></tr>
-          <tr><td>Loading</td><td>Keeps its size. Data shows a skeleton; an action shows the loader in place of its icon. Not clickable.</td><td><code>--motion-loop-spin</code> · <code>--motion-loop-pulse</code></td></tr>
-          <tr><td>Error</td><td>Input fields and selection groups: a danger edge, the error icon and a message.</td><td><code>--color-border-danger</code></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <details class="d-more">
-      <summary>Which states each family has</summary>
-      <div class="d-table-wrap">
-        <table class="d-table">
-          <thead><tr><th scope="col">Family</th><th scope="col">Members</th><th scope="col">States</th></tr></thead>
-          <tbody>
-            <tr><td>Actions</td><td>Button, IconButton, CircularButton, FTA, Prompt</td><td>Hover, pressed, focus, disabled; loading on Button. A toggle button’s pressed state is its selected state. Commands never stay on: the canvas view tools (Collapse all, Expand all, Fit) are plain buttons in a box with no selected state; the map’s pick-one selection tools (lasso, select area) stay toggles.</td></tr>
-            <tr><td>Selection controls</td><td>Checkbox, Radio, Switch, Chip, SegmentedControl</td><td>Hover, pressed, selected, focus, disabled; error for the group.</td></tr>
-            <tr><td>Inputs</td><td>TextField, TextArea, Select, Search, SmartSearch, DatePicker</td><td>Hover on the edge, focus (typing is focus), disabled, error; loading on Select options.</td></tr>
-            <tr><td>Nav items</td><td>NavItem, Tab, NavBar item, nav-tree row, Breadcrumb crumb, header item</td><td>Hover, pressed, current, focus, disabled.</td></tr>
-            <tr><td>Cards and rows</td><td>ContentCard, NodeCard, Table row, HomeRowCard, Notification</td><td>Hover and pressed when clickable; selected, focus, disabled, loading.</td></tr>
-            <tr><td>Read-only display</td><td>StatCard, Badge, Status, Indicator</td><td>Loading only.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="d-small d-softer">Not on the neutral fills, so they keep their own steps: white fills (primary, and checkbox, radio, chip and switch when on) 100 → 75 → 60; checkbox and radio edges when off; cards on surfaces; Cooper fills; fields (the fill stays, the line steps up); map and document pins.</p>
-    </details>
+  <section class="d-section fk-section" aria-labelledby="state-tokens">
+    <h2 id="state-tokens">State tokens</h2>
+    <p class="d-soft">Use a token only when no component fits. Find the state, then pick the token. Each component keeps only its own rest fill; hover, pressed and selected come from the state tokens, which change with the theme. The examples are real components, forced into each state.</p>
+    <div id="state-ref"></div>
   </section>
 
-  <!-- 5 · Rules -->
-  <section class="d-section" aria-labelledby="rules">
-    <h2 id="rules">Rules</h2>
-    <div class="d-rules">
-
-      <article class="d-rule" aria-labelledby="use-the-four-state-tokens">
-        <div class="d-rule__head"><h3 id="use-the-four-state-tokens"><a class="d-anchor" href="#use-the-four-state-tokens">Use the four state tokens for hover, pressed and selected</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-1" target="_blank" rel="noopener">rule 7.1</a></span></div>
-        <p class="d-soft">One pattern means every control answers the pointer the same way, and no component can end up with a press that looks like hover.</p>
-        <div class="d-pairs" data-pair="tokens"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="make-hover-the-strongest-step">
-        <div class="d-rule__head"><h3 id="make-hover-the-strongest-step"><a class="d-anchor" href="#make-hover-the-strongest-step">Make hover the strongest step; let pressed sink below it</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-1" target="_blank" rel="noopener">rule 7.1</a></span></div>
-        <p class="d-soft">Pressed is never equal to hover, so a press always gives feedback. It sinks toward the canvas: dark fills drop to 5, white fills dim to 60%. So hover brightens a dark fill but dims a white one, which can’t get brighter. Press and hold the buttons in <a href="#states">Try it</a> to feel it.</p>
-        <div class="d-rule__tokens"><code>--color-state-hover</code><code>--color-state-strong-hover</code><code>--color-state-pressed</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="brighten-selected-on-hover">
-        <div class="d-rule__head"><h3 id="brighten-selected-on-hover"><a class="d-anchor" href="#brighten-selected-on-hover">Show selected with one fill, and brighten it on hover</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-1" target="_blank" rel="noopener">rule 7.1</a></span></div>
-        <p class="d-soft">The current nav item, the selected segment and the selected row share one selected fill, white 5. Hovering a selected item brightens it, never dims it, so it never looks switched off. The fill alone is too faint to see (1.11:1), so current nav items, the selected list row and the current and selected Cooper history rows also get a 1px line on the start edge, which stays on hover and press. The selected segment keeps its outline, and a selected calendar day its strong edge outline.</p>
-        <div class="d-ix-stage d-ix-stage--split" id="ix-selected"></div>
-        <div class="d-rule__tokens"><code>--color-state-selected</code><code>--color-border-strong</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="show-focus-with-the-ring-only">
-        <div class="d-rule__head"><h3 id="show-focus-with-the-ring-only"><a class="d-anchor" href="#show-focus-with-the-ring-only">Show focus with the ring only</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-3" target="_blank" rel="noopener">rule 7.3</a></span></div>
-        <p class="d-soft">One ring fits every control at every size: a 2 px black gap and a 2 px blue band, outside the control. Items inside clipped lists and scroll areas use the inset ring. A ring drawn outside another ring (the Cooper field and comment composer) uses the offset ring. Never write the ring out, and never animate it.</p>
-        <div class="d-pairs" data-pair="focus"></div>
-        <div class="d-rule__tokens"><code>--focus-ring</code><code>--focus-ring-inset</code><code>--focus-ring-offset</code><code>--focus-ring-offset-s</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-focus-colours-for-focus">
-        <div class="d-rule__head"><h3 id="keep-focus-colours-for-focus"><a class="d-anchor" href="#keep-focus-colours-for-focus">Keep focus colours for keyboard focus</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-3" target="_blank" rel="noopener">rule 7.3</a></span></div>
-        <p class="d-soft">Rings that aren’t focus (the Cooper ring, a selected node or chip, the selected documents bar) draw their black gap with <code>--color-ring-gap</code>, not the focus colour, so they can’t be mistaken for focus.</p>
-        <div class="d-rule__tokens"><code>--color-ring-gap</code><code>--color-focus-inner</code><code>--color-focus-outer</code></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="disable-only-what-cant-be-fixed-here">
-        <div class="d-rule__head"><h3 id="disable-only-what-cant-be-fixed-here"><a class="d-anchor" href="#disable-only-what-cant-be-fixed-here">Disable only what people can’t fix here, and say why</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-9-10" target="_blank" rel="noopener">rule 9.10</a> · <a href="../kit/guide/rules.html#r-7-1" target="_blank" rel="noopener">rule 7.1</a> · <a href="../kit/guide/rules.html#r-14-4" target="_blank" rel="noopener">rule 14.4</a></span></div>
-        <p class="d-soft">A grey button doesn’t say what to fix. Disable an action only for a permission, something in progress, an empty single text box (chat, comment), or a bulk action with nothing selected. It has its own disabled fill and a tooltip that says why and what unlocks it (<code>Button disabledReason</code>). A permanent reason also shows as text near the control. An action that never applies is left out.</p>
-        <div class="d-pairs" data-pair="disabled"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-the-size-while-loading">
-        <div class="d-rule__head"><h3 id="keep-the-size-while-loading"><a class="d-anchor" href="#keep-the-size-while-loading">Keep the size while an action works</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-1" target="_blank" rel="noopener">rule 7.1</a> · <a href="../kit/guide/rules.html#r-7-2" target="_blank" rel="noopener">rule 7.2</a></span></div>
-        <p class="d-soft">A button doing work shows the dotted loader in place of its icon (<code>Button loading</code>), keeps its size and label, and can’t be pressed twice. Press the button to see it.</p>
-        <div class="d-ix-stage" id="ix-loading"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="show-a-skeleton-in-the-part-that-loads">
-        <div class="d-rule__head"><h3 id="show-a-skeleton-in-the-part-that-loads"><a class="d-anchor" href="#show-a-skeleton-in-the-part-that-loads">Show a skeleton only in the part that loads</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-2" target="_blank" rel="noopener">rule 7.2</a> · <a href="../kit/guide/rules.html#r-8-23" target="_blank" rel="noopener">rule 8.23</a></span></div>
-        <p class="d-soft">The shell, nav, header and labels show at once; only the component that owns the data shows a skeleton. Hold the skeleton until the final state is known: never loading, then empty, then content. Press <b>Reload</b> to see the card’s own skeleton.</p>
-        <div class="d-ix-stage d-ix-stage--block" id="ix-skeleton"></div>
-        <div class="d-table-wrap">
-          <table class="d-table">
-            <thead><tr><th scope="col">Wait</th><th scope="col">Show</th><th scope="col">Kit</th></tr></thead>
-            <tbody>
-              <tr><td>Under 300 ms</td><td>Nothing, so nothing flashes.</td><td><code>LoadingRegion delay</code></td></tr>
-              <tr><td>300 ms to 10 s, known layout</td><td>A skeleton of that layout, kept at least 300 ms.</td><td><code>LoadingRegion skeleton</code> · <code>minDuration</code></td></tr>
-              <tr><td>300 ms to 10 s, unknown shape or an action</td><td>The dotted loader; for an action, in its button.</td><td><code>Spinner</code> · <code>Button loading</code></td></tr>
-              <tr><td>Over 10 s</td><td>Progress that says what and how far, with Cancel where possible. The page stays usable.</td><td><code>ProgressBar showValue</code></td></tr>
-              <tr><td>Adding to a list</td><td>A loader at the end of the list.</td><td><code>LoadingMore</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="keep-a-failure-where-it-happened">
-        <div class="d-rule__head"><h3 id="keep-a-failure-where-it-happened"><a class="d-anchor" href="#keep-a-failure-where-it-happened">Keep a failure inside the part that failed</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-2" target="_blank" rel="noopener">rule 7.2</a></span></div>
-        <p class="d-soft">A widget, card, panel or table that can’t load shows its error in its own frame, and the rest of the page keeps working. Partial data keeps what loaded, with a warning above it. A load failure uses the warning tone: it isn’t the person’s fault. Danger red stays for destructive actions and field errors. Empty, error, no access and no results stay distinct; their words are on the <a href="content.html#empty-states-and-loading">Content page</a>.</p>
-        <div class="d-pairs" data-pair="failure"></div>
-      </article>
-
-      <article class="d-rule" aria-labelledby="show-field-errors-with-icon-and-words">
-        <div class="d-rule__head"><h3 id="show-field-errors-with-icon-and-words"><a class="d-anchor" href="#show-field-errors-with-icon-and-words">Show a field error with an edge, an icon and a message</a></h3>
-          <span class="d-rule__ref"><a href="../kit/guide/rules.html#r-7-1" target="_blank" rel="noopener">rule 7.1</a> · <a href="../kit/guide/rules.html#r-9-3" target="_blank" rel="noopener">rule 9.3</a></span></div>
-        <p class="d-soft">Only input fields and selection groups have an error state, and it never relies on colour alone: the danger edge, the error icon (16) before the message, and the message itself. Every kit field draws the icon for you (<code>IFS.FieldErrorIcon</code>).</p>
-        <div class="d-ix-stage" id="ix-error"></div>
-        <div class="d-rule__tokens"><code>--color-border-danger</code><code>--color-text-danger</code><code>--color-icon-danger</code></div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- 5b · Keyboard shortcuts (owner Dec 7: Hotkey folded in here from its component page) -->
   <section class="d-section" aria-labelledby="keyboard-shortcuts">
     <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
     <p class="d-soft">A few actions have a keyboard shortcut. The shortcut always sits next to the action it runs, written the way the platform writes it, and never replaces the button or menu item.</p>
@@ -218,7 +90,7 @@
     </ul>
     <h3 id="hotkey">Hotkey</h3>
     <p class="d-soft"><code>IFS.Hotkey</code> is the key label itself, the same one the CircularMenu buttons use. Place it yourself only where a tooltip, menu item or CircularMenu doesn’t already show the shortcut.</p>
-    <div class="d-ix-stage" id="ix-keys" role="region" aria-label="Hotkey, live" tabindex="0"></div>
+    <div class="ix-keys" id="ix-keys"></div>
     <div class="d-table-wrap">
       <table class="d-table">
         <thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
@@ -236,53 +108,11 @@
     </ul>
   </section>
 
-  <!-- 6 · Accessibility -->
-  <section class="d-section" aria-labelledby="accessibility">
-    <h2 id="accessibility">Accessibility</h2>
-    <ul class="d-list">
-      <li><b>Focus appearance:</b> the ring is a 2 px gap and a 2 px blue band around every control, which meets WCAG 2.4.13. It never animates, so it shows at once.</li>
-      <li><b>Focus isn’t hover:</b> the keyboard-active option in a list is hover plus the inset ring, so it shows without the pointer.</li>
-      <li><b>“Current” has a second cue:</b> the selected fill alone is 1.21:1, so current items also get a line: 3.81:1 on the fill, 4.58:1 on the page (WCAG 1.4.11).</li>
-      <li><b>Disabled reasons are read out:</b> the reason is the button’s description for screen readers at all times, not only in the tooltip.</li>
-      <li><b>Loading is announced:</b> a loading region is <code>aria-busy</code> and says what it loads.</li>
-      <li><b>Targets:</b> nothing clickable is smaller than 24 × 24 (rule 3.9, WCAG 2.5.8).</li>
-      <li><b>Windows High Contrast:</b> focus stays a <code>Highlight</code> outline, selected items use the system highlight, tabs get an underline, and disabled is <code>GrayText</code> (rule 9.13).</li>
-    </ul>
-    <p class="d-small d-softer">Kit rules <a href="../kit/guide/rules.html#r-7-1" target="_blank" rel="noopener">7.1 and 7.3</a>, <a href="../kit/guide/rules.html#r-9-10" target="_blank" rel="noopener">9.10 and 9.13</a>.</p>
-  </section>
 
-  <!-- 7 · Tokens -->
-  <section class="d-section" aria-labelledby="tokens">
-    <h2 id="tokens">Tokens</h2>
-    <p class="d-soft">The state and focus tokens in the kit, Dark theme. They are the same in every density. <a href="../tokens.html?q=state">Open the state tokens in the explorer</a>.</p>
-    <div id="tokens-groups" class="d-families"></div>
-  </section>
-
-  <!-- 8 · Related -->
-  <section class="d-section" aria-labelledby="related">
-    <h2 id="related">Related components</h2>
-    <p class="d-soft">Component pages come later. Until then, props are in the kit’s <a href="https://github.com/shinyc01/catalyst-design-system-2/blob/main/dist/api.md" target="_blank" rel="noopener">component API</a>.</p>
-    <div class="d-cards">
-      <div class="d-card"><b>Button, IconButton</b><span>Hover, pressed, disabled with a reason, loading.</span></div>
-      <div class="d-card"><b>Chip, SegmentedControl</b><span>Selected, and hover on selected.</span></div>
-      <div class="d-card"><b>NavItem, SideNav</b><span>Current: the fill and the start-edge line.</span></div>
-      <div class="d-card"><b>TextField, Select</b><span>The edge steps up on hover; the error icon and message.</span></div>
-      <div class="d-card"><b>LoadingRegion, Skeleton</b><span>The skeleton in the part that owns the data.</span></div>
-      <div class="d-card"><b>Spinner, LoadingMore</b><span>The one dotted loader.</span></div>
-      <div class="d-card"><b>EmptyState</b><span>Error, empty and no access, inside the region.</span></div>
-      <div class="d-card"><b>Alert</b><span>The warning above partial data.</span></div>
-    </div>
-  </section>
-
-  <!-- 9 · Coming later -->
-  <section class="d-section" aria-labelledby="later">
-    <h2 id="later">Coming later</h2>
-    <ul class="d-list">
-      <li>The look of loading, empty and error states is part of the phase 2 icon and small-visual language. 2.0.8 keeps today’s look (<a href="../kit/guide/rules.html#r-7-2" target="_blank" rel="noopener">rule 7.2<span class="ifs-sr-only"> (opens in a new tab)</span></a>).</li>
-      <li>Nav items, crumbs, table rows and cards still render as buttons; moves become links (rule 14.1).</li>
-      <li>The table grid keyboard model and map keyboard access are phase 2.</li>
-      <li>Windows High Contrast is checked on real machines (Edge, Chrome, Firefox) before release.</li>
-    </ul>
+  <section class="d-section" aria-labelledby="states">
+    <h2 id="states">The state scale</h2>
+    <p class="d-soft">Every family on one ladder: rest, hover, pressed, selected, disabled. In Dark, hover is the strongest step and pressed sinks below it, toward the page; in Light, pressed is darker than hover. The steps are see-through white in Dark (and muted purple in Light), so one token lifts any surface. If no step fits, ask the design system team.</p>
+    <div id="ix-ladder"></div>
   </section>
 
   <footer class="d-foot">
@@ -294,12 +124,13 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612102255"></script>
+<script src="../data/tokens.js?v=202612110352"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612102255"></script>
-<script src="../assets/shell.js?v=202612102255"></script>
-<script src="../assets/interaction.js?v=202612102255"></script>
+<script src="../assets/decided-icons.js?v=202612110352"></script>
+<script src="../assets/shell.js?v=202612110352"></script>
+<script src="../assets/foundation-kit.js?v=202612110352"></script>
+<script src="../assets/interaction.js?v=202612110352"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   // "rule x.y" links open the synced copy of the kit's rules (tools/sync-kit.mjs → kit/guide/), one anchor per rule (#r-7-3).
   const RULES_URL = ROOT + 'kit/guide/rules.html';
   // The release status every page shows. One place: flip it at each release.
-  const STATUS = { label: 'Stable · 2.0.14', type: 'success' };
+  const STATUS = { label: 'Stable · 2.0.15', type: 'success' };
   // Kept for the foundation pages that read it. The site's own links say "Figma library: link at launch" until the
   // library's company-wide address is set (no internal links on the public site).
   const FIGMA_URL = 'https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB';
@@ -124,65 +124,53 @@
   const SECTION = document.body.dataset.section || (foundationIds.includes(PAGE) ? 'foundations' : PAGE === 'home' ? 'home' : '');
   document.body.dataset.section = SECTION;
 
-  function navItem(it) {
-    const num = it.n ? `<span class="d-nav__num">${it.n}</span>` : it.indent ? '<span class="d-nav__num" aria-hidden="true"></span>' : '';
-    if (it.ext) return `<li><a class="d-nav__item" href="${it.ext}" target="_blank" rel="noopener">${it.label}<span class="d-nav__ext" data-icon="arrow-diagonal-expand"></span><span class="ifs-sr-only"> (opens in a new tab)</span></a></li>`;
-    if (!it.built) return `<li><span class="d-nav__item d-nav__item--soon" aria-disabled="true">${num}${it.label}<span class="d-nav__soon">${it.later ? 'Later' : 'Coming next'}</span></span></li>`;
-    const current = it.id === PAGE && !it.href.includes('#');
-    return `<li><a class="d-nav__item" href="${ROOT}${it.href}"${current ? ' aria-current="page"' : ''}>${num}${it.label}</a></li>`;
+  /* ---------- Chrome (Dec 10, round 2): the kit's own NavBar and SideNav, drawn by the kit, untouched ----------
+     The site only places them: the bar sticks to the top, the side nav sticks below it as tall as the window.
+     Below md (1024) the side nav works like the kit AppShell's: a rail that expands over the content (outside click / Esc close it).
+     The SideNav has no numbers prop, so the foundation numbers live in each page's eyebrow only. */
+  function navRow(it) {
+    if (it.ext) return { id: 'ext-' + it.id, href: it.ext, label: it.label };
+    if (!it.built) return { id: 'soon-' + it.id, disabled: true, label: it.label + (it.later ? ' (later)' : ' (coming next)') };
+    return { id: it.href.includes('#') ? it.id + '#' : it.id, href: ROOT + it.href, label: it.label };
   }
-  function sectionNav(sec) {
-    if (sec.subs) return (sec.overview ? `<ul>${navItem(sec.overview)}</ul>` : '') + sec.subs.map(s => `<div class="d-nav__sub">${s.sub}</div><ul>${s.items.map(navItem).join('')}</ul>`).join('');
-    let html = `<ul>${sec.items.map(navItem).join('')}</ul>`;
+  function sectionItems(sec) {
+    if (sec.subs) return (sec.overview ? [navRow(sec.overview)] : []).concat(sec.subs.map(s => ({ type: 'section', id: 'sub-' + s.sub, label: s.sub, items: s.items.map(navRow) })));
+    let items = sec.items.map(navRow);
     const C = window.CATALYST_COMPONENTS;
-    if (sec.id === 'components' && C) {
-      const here = C.components.concat(C.extras || []).find(c => c.slug === PAGE);
-      html += C.groups.map(g => {
-        const items = C.components.filter(c => c.group === g.n).concat((C.extras || []).filter(c => c.group === g.n));
-        return `<details class="d-nav__fold"${here && here.group === g.n ? ' open' : ''}><summary>${g.n <= 12 ? `<span class="d-nav__num">${g.n}</span>` : ''}${g.title}</summary><ul>${
-          items.map(c => navItem({ id: c.slug, label: c.name, href: 'components/' + c.slug + '.html', built: true })).join('')}</ul></details>`;
-      }).join('');
-    }
-    if (sec.id === 'review' && C) html = `<ul>${navItem({ id: 'review', label: 'All components', href: 'review/index.html', built: true })}</ul>` +
-      `<div class="d-nav__sub">Groups</div><ul>${C.groups.map(g => `<li><a class="d-nav__item" href="${ROOT}review/index.html#g-${g.n}">${g.n <= 12 ? `<span class="d-nav__num">${g.n}</span>` : ''}${g.title}</a></li>`).join('')}</ul>`;
-    return html;
+    if (sec.id === 'components' && C) items = items.concat(C.groups.map(g => ({ id: 'g-' + g.n, label: g.title,
+      children: C.components.filter(c => c.group === g.n).concat((C.extras || []).filter(c => c.group === g.n))
+        .map(c => navRow({ id: c.slug, label: c.name, href: 'components/' + c.slug + '.html', built: true })) })));
+    if (sec.id === 'review' && C) items = [navRow({ id: 'review', label: 'All components', href: 'review/index.html', built: true }),
+      { type: 'section', id: 'sub-groups', label: 'Groups', items: C.groups.map(g => navRow({ id: 'rg-' + g.n, label: g.title, href: 'review/index.html#g-' + g.n, built: true })) }];
+    return items;
   }
-
-  /* ---------- Top bar ---------- */
-  const top = document.getElementById('d-top');
-  const sectionLinks = NAV.filter(s => s.id !== 'home').map(s =>
-    `<a class="d-topnav__item" href="${ROOT}${s.href}"${s.id === SECTION ? ' aria-current="true"' : ''}>${s.title}</a>`).join('') +
-    (reviewOn() ? `<a class="d-topnav__item d-topnav__item--review" href="${ROOT}review/index.html"${SECTION === 'review' ? ' aria-current="true"' : ''}>Review</a>` : '');
-  top.innerHTML = `<span class="d-menu-btn" id="d-menu-btn"></span>
-    <a class="d-brand" href="${ROOT}index.html"><span class="d-brand__logo" id="d-brand-logo"></span><span class="d-brand__name">Alloy</span><small>Design System</small></a>
-    <nav class="d-topnav" aria-label="Sections">${sectionLinks}</nav>
-    <div class="d-top__end"><span id="d-search-btn"></span><span id="d-density-switch" class="d-density-switch"></span><span id="d-theme-switch" class="d-theme-switch"></span>${reviewAllowed ? '<span id="d-review-switch" class="d-review-switch"></span>' : ''}<span id="d-version" class="d-top__version"></span></div>`;
-
-  const nav = document.getElementById('d-nav');
-  nav.setAttribute('aria-label', 'Section');
+  const narrowMq = window.matchMedia('(max-width: 1023.98px)');
+  function DocsSideNav({ sec, host }) {
+    const [collapsed, setCollapsed] = React.useState(narrowMq.matches);
+    React.useEffect(() => { const f = () => setCollapsed(narrowMq.matches); narrowMq.addEventListener('change', f); return () => narrowMq.removeEventListener('change', f); }, []);
+    React.useEffect(() => {
+      host.querySelectorAll('a.ifs-tree__row[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      if (collapsed || !narrowMq.matches) return undefined;
+      const out = e => { if (!host.contains(e.target)) setCollapsed(true); };
+      const esc = e => { if (e.key === 'Escape') setCollapsed(true); };
+      document.addEventListener('pointerdown', out); document.addEventListener('keydown', esc);
+      return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc); };
+    }, [collapsed]);
+    React.useEffect(() => { // the current row in view
+      const cur = host.querySelector('[aria-current="page"]'), box = host.querySelector('.ifs-sidenav');
+      if (cur && box) { const r = cur.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.bottom > b.bottom - 40) box.scrollTop += r.top - b.top - b.height / 3; }
+    }, []);
+    return h(IFS.SideNav, { title: sec.title, items: sectionItems(sec), defaultValue: PAGE, collapsed, onCollapsedChange: setCollapsed });
+  }
+  // The page markup has <header id="d-top"> and <nav id="d-nav">; the kit draws its own <header> and <nav>, so these become plain holders.
+  const holder = id => { const old = document.getElementById(id); const el = document.createElement('div'); el.id = id; el.className = old.className;
+    if (old.dataset.density) el.setAttribute('data-density', old.dataset.density); old.replaceWith(el); return el; };
+  const top = holder('d-top');
+  const nav = holder('d-nav');
   const sec = NAV.find(s => s.id === SECTION) || (SECTION === 'review' ? { id: 'review', title: 'Review', items: [] } : null);
-  // Narrow screens: the menu opens this panel, which also lists the sections (the top links hide).
-  // Phones: the theme switch moves from the top bar into this menu (no room beside the brand, search and review switch).
-  const mobileSections = `<div class="d-nav__group d-nav__sections"><div class="d-nav__theme"><span class="d-nav__title">Theme</span><span id="d-theme-switch-m"></span></div><div class="d-nav__theme"><span class="d-nav__title">Density</span><span id="d-density-switch-m"></span></div><div class="d-nav__title">Sections</div><ul>${NAV.map(s =>
-    `<li><a class="d-nav__item" href="${ROOT}${s.href}"${s.id === SECTION ? ' aria-current="true"' : ''}>${s.title}</a></li>`).join('')}${reviewOn() ? `<li><a class="d-nav__item" href="${ROOT}review/index.html">Review</a></li>` : ''}</ul></div>`;
-  // The section's own nav, without its name on top (the top bar already shows the current section).
-  nav.innerHTML = mobileSections + (sec && SECTION !== 'home' ? `<div class="d-nav__group" aria-label="${sec.title}" role="group">${sectionNav(sec)}</div>` : '');
-  if (!sec || SECTION === 'home') document.body.classList.add('d-no-nav');
-  nav.querySelectorAll('[data-icon]').forEach(el => ReactDOM.createRoot(el).render(h(IFS.Icon, { name: el.dataset.icon, size: 12 })));
-  const cur = nav.querySelector('[aria-current="page"]');
-  if (cur && cur.closest('.d-nav__fold')) requestAnimationFrame(() => { const r = cur.getBoundingClientRect(); if (r.bottom > window.innerHeight - 40) nav.scrollTop += r.top - window.innerHeight / 3; });
-
-  // The IFS mark: the kit logo (IFS.Logo, Figma logo 788:52389) at the Catalyst nav-bar size (30 high), clipped by CSS to its
-  // round mark (the first 30 of its 156 units). Icon colour, so it follows the theme.
-  ReactDOM.createRoot(document.getElementById('d-brand-logo')).render(h(IFS.Logo, { height: 30, label: 'IFS' }));
-  ReactDOM.createRoot(document.getElementById('d-version')).render(h(IFS.Badge, { color: 'white', size: 's' }, '2.0.14'));
-  function MenuButton() {
-    const [open, setOpen] = React.useState(false);
-    React.useEffect(() => { nav.classList.toggle('is-open', open); document.body.classList.toggle('d-menu-open', open); if (open) window.scrollTo(0, 0); }, [open]);
-    React.useEffect(() => { const k = e => { if (e.key === 'Escape') setOpen(false); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, []);
-    return h(IFS.IconButton, { icon: open ? 'system-close' : 'system-hamburger-menu', label: open ? 'Close menu' : 'Open menu', size: 'm', 'aria-expanded': open, 'aria-controls': 'd-nav', onClick: () => setOpen(!open) });
-  }
-  ReactDOM.createRoot(document.getElementById('d-menu-btn')).render(h(MenuButton));
+  const hasSide = sec && SECTION !== 'home';
+  if (!hasSide) document.body.classList.add('d-no-nav');
+  else ReactDOM.createRoot(nav).render(h(DocsSideNav, { sec, host: nav }));
 
   function ThemeSwitch() {
     const [t, setT] = React.useState(getTheme());
@@ -196,13 +184,6 @@
     return h(IFS.Select, { variant: 'quiet', value: d, clearable: false, 'aria-label': 'Site density', onChange: v => { if (v) { setD(v); setSiteDensity(v); } },
       options: [{ value: 'compact', label: 'Compact' }, { value: 'comfortable', label: 'Comfortable' }, { value: 'spacious', label: 'Spacious' }] });
   }
-  ReactDOM.createRoot(document.getElementById('d-theme-switch')).render(h(ThemeSwitch));
-  ReactDOM.createRoot(document.getElementById('d-density-switch')).render(h(DensityPick));
-  const densityM = document.getElementById('d-density-switch-m');
-  if (densityM) ReactDOM.createRoot(densityM).render(h(DensityPick));
-  const themeM = document.getElementById('d-theme-switch-m');
-  if (themeM) ReactDOM.createRoot(themeM).render(h(ThemeSwitch));
-
   if (reviewAllowed) {
     function ReviewSwitch() {
       const [on, setOn] = React.useState(reviewOn());
@@ -212,7 +193,6 @@
         location.reload();
       } }, 'Review');
     }
-    ReactDOM.createRoot(document.getElementById('d-review-switch')).render(h(ReviewSwitch));
   }
 
   /* ---------- Search: Pagefind index (built by tools/build-search.sh), "/" or Ctrl/Cmd K ---------- */
@@ -278,9 +258,22 @@
   let lastFocus = null;
   function openSearch() { lastFocus = document.activeElement; searchRoot.render(h(SearchDialog, { onClose: closeSearch })); document.body.classList.add('d-search-open'); }
   function closeSearch() { searchRoot.render(null); document.body.classList.remove('d-search-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
-  ReactDOM.createRoot(document.getElementById('d-search-btn')).render(
-    h('button', { type: 'button', className: 'd-search-btn', onClick: openSearch, 'aria-label': 'Search the docs', 'aria-keyshortcuts': isMac ? 'Meta+K /' : 'Control+K /' },
-      h(IFS.Icon, { name: 'system-search', size: 16 }), h('span', { className: 'd-search-btn__label' }, 'Search'), h('kbd', null, isMac ? '⌘K' : 'Ctrl K')));
+  /* The bar: IFS.NavBar with the site sections as its stages (links) and the site's controls in its actions slot.
+     Theme and density sit in the bar from md up; below md they move into a Settings menu (the NavBar's own settings button look). */
+  function SettingsMenu() {
+    const [t, setT] = React.useState(getTheme()), [d, setD] = React.useState(siteDensity);
+    return h(IFS.Menu, { align: 'end', label: 'Site settings', trigger: h(IFS.IconButton, { icon: 'system-settings', label: 'Site settings', size: 's' }),
+      items: [{ title: 'Theme' }, ...[['dark', 'Dark'], ['light', 'Light']].map(([v, l]) => ({ label: l, selected: t === v, onClick: () => { setT(v); setTheme(v); } })),
+        { title: 'Density' }, ...[['compact', 'Compact'], ['comfortable', 'Comfortable'], ['spacious', 'Spacious']].map(([v, l]) => ({ label: l, selected: d === v, onClick: () => { setD(v); setSiteDensity(v); } }))] });
+  }
+  const stages = NAV.filter(s => s.id !== 'home').map(s => ({ value: s.id, label: s.title, href: ROOT + s.href }))
+    .concat(reviewOn() ? [{ value: 'review', label: 'Review', href: ROOT + 'review/index.html' }] : []);
+  const logo = h('a', { className: 'd-brand', href: ROOT + 'index.html' }, h('span', { className: 'd-brand__logo' }, h(IFS.Logo, { height: 30, label: 'IFS' })), h('span', null, 'Alloy'));
+  const actions = h(React.Fragment, null,
+    h(IFS.IconButton, { icon: 'system-search', label: 'Search the docs', size: 's', onClick: openSearch, 'aria-keyshortcuts': isMac ? 'Meta+K /' : 'Control+K /' }),
+    h('span', { className: 'd-wide' }, h(DensityPick)), h('span', { className: 'd-wide' }, h(ThemeSwitch)), h('span', { className: 'd-narrow' }, h(SettingsMenu)),
+    reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, '2.0.15')));
+  ReactDOM.createRoot(top).render(h(IFS.NavBar, { stages, value: SECTION, logo, actions, collapseBelow: 1180 }));
   document.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); openSearch(); }
@@ -362,4 +355,14 @@
     STATUS, buildToc, getTheme, setTheme, status: () => h(IFS.Indicator, { type: STATUS.type, size: 's' }, STATUS.label), reviewOn, IS_LOCAL, openSearch,
     rule: n => `${RULES_URL}#r-${String(n).replace('.', '-')}`, value: name => (byName.get(name) || {}).values?.comfortable };
   mountCopy();
+  // Show the page body once the page's live blocks have mounted (see site.css .d-ready): after load, the Light theme file the
+  // foundation tables read, and two frames for React to draw.
+  const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => window.addEventListener('load', r, { once: true }));
+  loaded.then(() => Promise.race([Promise.resolve(window.FK && window.FK.lightReady), new Promise(r => setTimeout(r, 1500))]))
+    .then(() => new Promise(r => { // then wait until the body's height holds still for 4 frames (blocks that fetch data draw late), at most 1.5 s
+      const box = document.querySelector('.d-content'), t0 = performance.now(); let last = -1, still = 0;
+      const tick = () => { const hh = box ? box.scrollHeight : 0; still = hh === last ? still + 1 : 0; last = hh;
+        if (still >= 4 || performance.now() - t0 > 1500) r(); else requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); }))
+    .then(() => document.body.classList.add('d-ready'));
 })();

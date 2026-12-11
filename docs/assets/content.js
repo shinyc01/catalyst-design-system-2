@@ -1,198 +1,313 @@
-/* Content page: Write / Not lines, live kit samples, Do / Don't pairs with real kit components, the live formatter table
-   (every output is IFS.format run in this page), and the word list. The word list is the kit's dist/words.json, which
-   tools/sync-kit.mjs copies into data/words.js on every sync, so it never lags the kit. */
+/* Content foundation page (Dec 10, the Colour v7 format, adapted: a page of words, not tokens).
+   Order: Which words to use (Steps) → Do and don't (real kit pairs) → Words and patterns by job (FK.JobTabs: each tab
+   shows its common patterns first, then "Show all N … rules" with every rule of that job; the Word list tab shows the common
+   terms, then every entry of data/words.js) → Coming later.
+   Adaptations to the v7 format: the by-job tables use one site-themed "Example" column (themes: false), because words don't
+   change with the theme. A rule's Example cell is a real kit sample where the kit has one, otherwise its Write / Not lines;
+   the Use column always holds the full rule (Write / Not lines included, hidden visually when they already show as the example),
+   because Example cells are decorative (aria-hidden) in FK.ThemeTable.
+   Old anchors keep working: every rule id, section id and live-sample id maps to its tab (and row), see WHERE below.
+   Rule text is the approved Dec 9 copy of this page (backup foundations-before-v7), so no rule wording changed. */
 (function () {
-  const WORDS = window.CATALYST_WORDS; // data/words.js, copied from the kit's dist/words.json by tools/sync-kit.mjs
-  const { h, T } = window.DOCS;
-  const $ = s => document.querySelector(s);
-  const mount = (el, node) => ReactDOM.createRoot(el).render(node);
+  const { h, $, mount, inert, ROOT, DD, Pair, ThemeTable, Steps, JobTabs, goTab, T, toc } = window.FK;
+  const WORDS = window.CATALYST_WORDS || { terms: [], verbs: [], banned: [] }; // data/words.js, copied from the kit's dist/words.json
   const f = IFS.format;
+  const txt = s => { const d = document.createElement('textarea'); d.innerHTML = s; return d.value; };
+  const HTML = (html, cls, tag) => h(tag || 'span', { className: cls, dangerouslySetInnerHTML: { __html: html } });
+  const quiet = node => h('div', { ref: inert, className: 'ct-vis' }, node);
 
   const k = T.kit || {};
-  $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Number and date examples are made live by IFS.format; the word list is words.json ${WORDS.version} (${WORDS.updated}).`;
+  $('#kit-line').textContent = `Built from the kit at ${k.branch || ''} ${k.commit || ''} (synced ${String(k.synced || '').slice(0, 10)}). Number and date examples are made live by IFS.format; the word list is words.json ${WORDS.version || ''} (${WORDS.updated || ''}).`;
+
+  /* Every rule of this page: s = old section, id = old anchor, t = title, ref = kit rule links, b = text, l = list items,
+     say = Write (1) / Not (0) lines, x = the live sample it had. */
+  const RULES = [
+    {"s":"voice-and-tone","id":"lead-with-the-conclusion-then-the-one-reason","t":"Lead with the conclusion, then the one reason","ref":"<a href=\"../kit/guide/rules.html#r-8-1\" target=\"_blank\" rel=\"noopener\">rule 8.1</a>","b":"Copperleaf reads like a well-prepared briefing: everything assembled, the key point first, the evidence ready and the decision left to the reader.","say":[[1,"“Reliability is 1.1 min over target. The June storm caused most of it.”"]]},
+    {"s":"voice-and-tone","id":"name-the-thing-the-number-and-the-time","t":"Name the thing, the number and the time","ref":"<a href=\"../kit/guide/rules.html#r-8-2\" target=\"_blank\" rel=\"noopener\">rule 8.2</a>","b":"Say exactly what, how many and when, and give the exact next step. Leave out filler.","say":[[1,"“6 investments are 10 weeks late”"]]},
+    {"s":"voice-and-tone","id":"use-the-words-your-readers-use","t":"Use the words your readers use","ref":"<a href=\"../kit/guide/rules.html#r-8-3\" target=\"_blank\" rel=\"noopener\">rule 8.3</a>","b":"Use everyday words and sentences of about 20 words at most. Readers are experts: use their field terms (SAIDI, capex, NPV) and never explain them. Explain only Copperleaf’s own concepts, such as value framework, with a hint tooltip. No internal jargon, and no invented names for things the industry already names."},
+    {"s":"voice-and-tone","id":"talk-to-you-and-use-short-forms","t":"Talk to “you”, and use short forms","ref":"<a href=\"../kit/guide/rules.html#r-8-4\" target=\"_blank\" rel=\"noopener\">rule 8.4</a>","b":"Short forms (can’t, don’t, you’re) sound natural everywhere. Use full forms in legal text, formal confirmations, money commitments and actions with serious consequences. A confirmation for an action that can’t be undone says “This cannot be undone.” in full. Use “we” only for the company, and rarely."},
+    {"s":"voice-and-tone","id":"stay-calm-and-give-bad-news-with-the-way-out","t":"Stay calm, and give bad news with the way out","ref":"<a href=\"../kit/guide/rules.html#r-8-5\" target=\"_blank\" rel=\"noopener\">rule 8.5</a>","b":"No exclamation marks, hype or emoji; success is stated, not celebrated. Suggest with the reason, and let the person decide. Bad news says what happened, the one reason and the next step, and is never softened.","x":["bad-news"]},
+    {"s":"voice-and-tone","id":"leave-out-the-words-on-the-avoid-list","t":"Leave out the words on the avoid list","ref":"<a href=\"../kit/guide/rules.html#r-8-7\" target=\"_blank\" rel=\"noopener\">rule 8.7</a>","b":"Say the fact and the next step instead. The full list is in <a href=\"#word-list\">Words we don’t use</a>. A quoted file or system name is the only exception.","table":1},
+    {"s":"voice-and-tone","id":"write-for-everyone","t":"Write for everyone","ref":"<a href=\"../kit/guide/rules.html#r-8-8\" target=\"_blank\" rel=\"noopener\">rule 8.8</a>","b":"Use gender-neutral words, and “select” and “choose” in instructions. No idioms, sports metaphors or culture-specific jokes. One idea per sentence."},
+    {"s":"words-and-case","id":"use-sentence-case-everywhere","t":"Use sentence case everywhere","ref":"<a href=\"../kit/guide/rules.html#r-2-9\" target=\"_blank\" rel=\"noopener\">rule 2.9</a>","b":"Capitalise the first word and proper nouns only: people, products, modules (Value, Plan), Cooper, acronyms (FY27, SAIDI) and records as entered. That covers titles, headings, tabs, buttons, menu items, labels, statuses and column headers. Tags, badges and chips keep the case their text is written in. Case is a change to the string, not CSS.","x":["case"]},
+    {"s":"words-and-case","id":"use-one-term-for-each-idea","t":"Use one term for each idea","ref":"<a href=\"../kit/guide/rules.html#r-8-9\" target=\"_blank\" rel=\"noopener\">rule 8.9</a> · <a href=\"../kit/guide/rules.html#r-8-43\" target=\"_blank\" rel=\"noopener\">rule 8.43</a>","b":"The <a href=\"#word-list\">word list</a> is the one list of terms, UI verbs and words we don’t use. Use US spelling (optimization, prioritize). An organisation may rename “investment” to “project”: copy takes the name from the setting through <code>IFS.term('investment')</code> and never hard-codes either word. Value is a score, not money: never with a currency symbol.","say":[[1,"“Select an alternative for Substation 12 rebuild.”"],[1,"“Value 15.85M”"],[0,"“Select an option for Substation 12 rebuild.”"],[0,"“$15.85M value”"]]},
+    {"s":"words-and-case","id":"write-names-as-their-owners-do","t":"Write names as their owners do","ref":"<a href=\"../kit/guide/rules.html#r-8-33\" target=\"_blank\" rel=\"noopener\">rule 8.33</a>","b":"Products, modules and Cooper are proper nouns; features and object types are lowercase mid-sentence, so “Value” is the module and “value” is the score. Role names are sentence case as labels (“Portfolio owner”) and lowercase mid-sentence. Record names stay as entered, in curly quotes in messages. In help text, write a UI label as it appears on screen, in bold.","say":[[1,"“Open the value framework in Value.”"],[1,"Scenario “02_Optimized” duplicated"],[0,"“Open the Value Framework in value.”"],[0,"Select “Send For Approval”"]]},
+    {"s":"buttons-and-labels","id":"start-buttons-with-a-verb-name-the-change-when-it-isnt-obvious","t":"Start buttons with a verb; name the change when it isn’t obvious","ref":"<a href=\"../kit/guide/rules.html#r-8-10\" target=\"_blank\" rel=\"noopener\">rule 8.10</a> · <a href=\"../kit/guide/rules.html#r-8-60\" target=\"_blank\" rel=\"noopener\">rule 8.60</a>","b":"Inside the thing you’re editing, or in a dialog whose title names it, the button is the short verb: “Save”, “Send for approval”, “Delete”. When the effect isn’t obvious from where you are, name the change in full: Cooper’s suggestions, bulk actions and actions on other items (“Defer 3 investments”). A Cooper suggestion or bulk action is never “Apply”, “Do it” or “OK”.","x":["button-verb"]},
+    {"s":"buttons-and-labels","id":"never-use-ok-submit-or-yes-and-no-alone","t":"Never use OK, Submit, or Yes and No alone","ref":"<a href=\"../kit/guide/rules.html#r-8-11\" target=\"_blank\" rel=\"noopener\">rule 8.11</a>","b":"They don’t say what will happen. A dialog’s second action is “Cancel” or a real alternative, such as “Keep draft”. <code>FormCard</code> has no “Submit” default: pass the label, or it falls back to “Save”."},
+    {"s":"buttons-and-labels","id":"use-the-same-word-for-the-same-action","t":"Use the same word for the same action","ref":"<a href=\"../kit/guide/rules.html#r-8-12\" target=\"_blank\" rel=\"noopener\">rule 8.12</a>","b":"Each verb has one meaning, so people know what will happen before they select it.","table":1},
+    {"s":"buttons-and-labels","id":"add-an-ellipsis-only-when-the-action-needs-more-input","t":"Add an ellipsis only when the action needs more input","ref":"<a href=\"../kit/guide/rules.html#r-8-13\" target=\"_blank\" rel=\"noopener\">rule 8.13</a>","b":"“Rename…” opens a field to fill in, so it ends with the <code>…</code> character. A menu item whose dialog has nothing to fill in has no ellipsis.","x":["ct-ellipsis"]},
+    {"s":"buttons-and-labels","id":"write-link-text-that-makes-sense-on-its-own","t":"Write link text that makes sense on its own","ref":"<a href=\"../kit/guide/rules.html#r-8-14\" target=\"_blank\" rel=\"noopener\">rule 8.14</a> · <a href=\"../kit/guide/rules.html#r-14-1\" target=\"_blank\" rel=\"noopener\">rule 14.1</a>","b":"Links are rare: moves look like ghost buttons. Link text says where it goes or what it does. Say when it opens a new tab or downloads, link only the meaningful words, and keep a link in a sentence part of the sentence. A text link takes the colour of the text around it and is always underlined (<code>--color-text-link</code>).","say":[[1,"“See the storm report”"],[1,"“Learn about value frameworks”"],[1,"“Export plan (CSV)”"],[0,"“To see the storm report, click here.”"],[0,"“Learn more”"]]},
+    {"s":"buttons-and-labels","id":"name-icon-only-buttons-with-a-verb-and-an-object","t":"Name icon-only buttons with a verb and an object","ref":"<a href=\"../kit/guide/rules.html#r-8-15\" target=\"_blank\" rel=\"noopener\">rule 8.15</a>","b":"The label is the tooltip and the name a screen reader reads: “Delete file”, “Previous month”. See <a href=\"icons.html#name-icon-only-controls\">Iconography</a>."},
+    {"s":"buttons-and-labels","id":"leave-end-punctuation-off-buttons-labels-and-titles","t":"Leave end punctuation off buttons, labels and titles","ref":"<a href=\"../kit/guide/rules.html#r-8-17\" target=\"_blank\" rel=\"noopener\">rule 8.17</a>","b":"No full stop on buttons, labels, titles, tabs or menu items. Full sentences in body text, descriptions, messages and tooltips end with a full stop; a tooltip of 1–3 words needs none."},
+    {"s":"buttons-and-labels","id":"label-checkboxes-and-switches-with-whats-true-when-on","t":"Label checkboxes and switches with what’s true when on","ref":"<a href=\"../kit/guide/rules.html#r-8-68\" target=\"_blank\" rel=\"noopener\">rule 8.68</a>","b":"Write the label positively, so on means yes. A switch is a setting that takes effect at once; a checkbox is a choice saved with the form.","x":["switch"]},
+    {"s":"messages","id":"say-what-went-wrong-and-how-to-fix-it","t":"Say what went wrong and how to fix it","ref":"<a href=\"../kit/guide/rules.html#r-8-18\" target=\"_blank\" rel=\"noopener\">rule 8.18</a>","b":"Use the reader’s terms and don’t blame them. Never show a code alone; a code may follow the sentence when support needs it. A field error says what’s needed. The button is “Try again”, not “Retry”. A load failure uses the warning tone in the part that failed (rule 7.2).","x":["error"]},
+    {"s":"messages","id":"give-a-warning-the-risk-its-consequence-and-the-way-out","t":"Give a warning the risk, its consequence and the way out","ref":"<a href=\"../kit/guide/rules.html#r-8-19\" target=\"_blank\" rel=\"noopener\">rule 8.19</a>","b":"Say what is at risk, what will happen, and the action that fixes it.","say":[[1,"“Weighting is no longer balanced.” + “Rebalance weights”"]]},
+    {"s":"messages","id":"write-success-in-the-past-tense-object-first","t":"Write success in the past tense, object first","ref":"<a href=\"../kit/guide/rules.html#r-8-20\" target=\"_blank\" rel=\"noopener\">rule 8.20</a> · <a href=\"../kit/guide/rules.html#r-8-54\" target=\"_blank\" rel=\"noopener\">rule 8.54</a>","b":"Use 2–5 words: “Investment saved”, “3 investments moved to Plan”. Add a description only if it says something new. Offer Undo instead of a confirmation for actions that can be undone, and don’t show a snackbar for what the screen already shows. The tone shows in the icon and the title, never in a prefix such as “Success!” or “Error:”.","x":["success"]},
+    {"s":"messages","id":"say-neutral-information-only-where-it-changes-the-next-step","t":"Say neutral information only where it changes the next step","ref":"<a href=\"../kit/guide/rules.html#r-8-21\" target=\"_blank\" rel=\"noopener\">rule 8.21</a>","b":"There is no info alert. Say it in a field description, as a status on the object, or, when a condition of the whole page limits what people can do, in a warning alert at the top of the page."},
+    {"s":"messages","id":"confirm-only-what-cant-be-undone","t":"Confirm only what can’t be undone","ref":"<a href=\"../kit/guide/rules.html#r-8-24\" target=\"_blank\" rel=\"noopener\">rule 8.24</a>","b":"Ask only when the action can’t be undone or affects other people; otherwise act, and offer Undo. The title is the action and object as a question. The body gives the specific consequence. The primary button is the short verb, and the second is “Cancel”. There is no danger button. Never “Are you sure?”.","x":["confirm"]},
+    {"s":"messages","id":"show-one-message-in-one-place","t":"Show one message in one place","ref":"<a href=\"../kit/guide/rules.html#r-8-53\" target=\"_blank\" rel=\"noopener\">rule 8.53</a>","b":"Never show the same message in two places at once. The two exceptions: a notification and its live snackbar, and Cooper’s chat line after it acts plus the snackbar with Undo. Nothing important exists only in a snackbar; errors are never snackbars."},
+    {"s":"messages","id":"keep-message-titles-short-and-bodies-to-2-sentences","t":"Keep message titles short and bodies to 2 sentences","ref":"<a href=\"../kit/guide/rules.html#r-8-55\" target=\"_blank\" rel=\"noopener\">rule 8.55</a>","b":"Snackbar, alert and notification titles are sentence case with no full stop. Bodies are 2 sentences at most; actions are a verb and an object. Notifications name people by display name and records by name.","say":[[1,"“Reminder sent” + “You can send another in 24 hours.”"],[0,"“Reminder Sent.”"],[0,"A body of 4 sentences"]]},
+    {"s":"messages","id":"group-notifications-by-count-what-and-where","t":"Group notifications by count, what and where","ref":"<a href=\"../kit/guide/rules.html#r-8-56\" target=\"_blank\" rel=\"noopener\">rule 8.56</a>","b":"Use numerals, and list the items in the details.","say":[[1,"“Cooper finished 3 optimizations in Demo Portfolio”"],[1,"“4 comments on 02_Optimized”"],[0,"“You have several new updates”"]]},
+    {"s":"empty-states-and-loading","id":"state-the-situation-then-the-next-step","t":"State the situation, then the next step","ref":"<a href=\"../kit/guide/rules.html#r-8-22\" target=\"_blank\" rel=\"noopener\">rule 8.22</a> · <a href=\"../kit/guide/rules.html#r-8-51\" target=\"_blank\" rel=\"noopener\">rule 8.51</a>","b":"The heading states the situation, the body gives the next step, and the button does it. A first-run body says in one sentence what the thing is for. A no-results state names the search term or the filters. Never “Nothing here”, “No data” or “No results found”.","x":["empty"],"table":1},
+    {"s":"empty-states-and-loading","id":"say-what-is-loading","t":"Say what is loading","ref":"<a href=\"../kit/guide/rules.html#r-8-23\" target=\"_blank\" rel=\"noopener\">rule 8.23</a>","b":"Prefer a skeleton. Loading text is “Loading…” or “Loading investments…”, with the <code>…</code> character. Long jobs say what and how far: “Re-scoring 1,621 investments… 40%”. Give <code>LoadingRegion</code> a <code>label</code> that names the content. Which indicator to show, and when, is on <a href=\"interaction.html#show-a-skeleton-in-the-part-that-loads\">Interaction and states</a>.","x":["ct-loading"]},
+    {"s":"help-text","id":"use-the-help-ladder","t":"Use the help ladder","ref":"<a href=\"../kit/guide/rules.html#r-8-45\" target=\"_blank\" rel=\"noopener\">rule 8.45</a>","b":"A clear <b>label</b> first. A <b>description</b> under the field for anything needed to fill it in. A <b>hint tooltip</b> for optional background. A <b>help link</b> for anything over 2 sentences. Essential information is never only in a tooltip or a placeholder.","x":["ct-ladder"]},
+    {"s":"help-text","id":"use-placeholders-only-for-example-values","t":"Use placeholders only for example values","ref":"<a href=\"../kit/guide/rules.html#r-8-46\" target=\"_blank\" rel=\"noopener\">rule 8.46</a>","b":"A placeholder disappears when you type, so it never holds an instruction or a label: no hints, no “e.g.”, no “Enter…” or “Please”. A search field with no visible label names what it searches (“Search investments”). An empty select shows nothing; its label says what to pick. The one exception is a message input, which may say who or what it asks: “Ask Cooper”, “Add a comment”.","x":["placeholder"]},
+    {"s":"help-text","id":"keep-field-descriptions-to-one-sentence","t":"Keep field descriptions to one sentence","ref":"<a href=\"../kit/guide/rules.html#r-8-47\" target=\"_blank\" rel=\"noopener\">rule 8.47</a>","b":"About 80 characters at most, with a full stop: the format, the limit or what the value changes, never repeating the label. An error replaces the description and says what’s needed.","say":[[1,"“The optimization won’t plan capex above this amount.”"],[1,"error “Enter a cap above $0.”"],[0,"“Capex constraint for FY27”"],[0,"error “Invalid input”"]]},
+    {"s":"help-text","id":"use-tooltips-to-name-or-clarify-never-to-hold-the-only-copy","t":"Use tooltips to name or clarify, never to hold the only copy","ref":"<a href=\"../kit/guide/rules.html#r-8-48\" target=\"_blank\" rel=\"noopener\">rule 8.48</a> · <a href=\"../kit/guide/rules.html#r-14-11\" target=\"_blank\" rel=\"noopener\">rule 14.11</a>","b":"A tooltip names an icon-only control, or clarifies a term, a cut-off value or why something is disabled, in 1–2 short sentences (about 150 characters). It never repeats the label and never contains links or actions. A disabled action’s tooltip says why and what unlocks it.","say":[[1,"“Delete alternative”"],[1,"“Only portfolio owners can publish”"],[0,"“Click this button to delete”"],[0,"“Required: must be above 0. See docs here”"]]},
+    {"s":"help-text","id":"define-a-term-once-per-screen-word-for-word","t":"Define a term once per screen, word for word","ref":"<a href=\"../kit/guide/rules.html#r-8-49\" target=\"_blank\" rel=\"noopener\">rule 8.49</a>","b":"A Copperleaf term that needs explaining gets a hint tooltip with the word-list definition, word for word, at its first appearance on the screen (usually the column header or field label). Field terms such as SAIDI never do.","say":[[1,"“Value” header tooltip “A score from the value framework, not money. Higher is better.”"],[0,"A different definition on each screen"],[0,"“Value = $ benefit”"]]},
+    {"s":"help-text","id":"teach-with-the-first-run-empty-state","t":"Teach with the first-run empty state","ref":"<a href=\"../kit/guide/rules.html#r-8-50\" target=\"_blank\" rel=\"noopener\">rule 8.50</a>","b":"The first-run empty state is the main way to teach. A one-time tip is 2 sentences at most: the benefit, then one action. It can be dismissed and never comes back. No tours, and no “Welcome!”, “New!” or “Did you know?”.","say":[[1,"“Compare two scenarios side by side. Select a second scenario to start.”"],[0,"“🎉 New! Check out our powerful compare feature!”"]]},
+    {"s":"numbers-and-dates","id":"show-money-in-full-under-10-000-then-k-m-b-and-t","t":"Show money in full under $10,000, then K, M, B and T","ref":"<a href=\"../kit/guide/rules.html#r-8-25\" target=\"_blank\" rel=\"noopener\">rule 8.25</a> · <a href=\"../kit/guide/rules.html#r-8-26\" target=\"_blank\" rel=\"noopener\">rule 8.26</a>","b":"From $10,000, use 3 significant digits with K, M, B or T: capitals, no space, no full stop, in every English locale. Never MM, mn or bn. A negative uses the true minus sign (−), never a hyphen; a user setting can switch finance values to parentheses. Changes are always signed. Zero is “$0”. A missing value is “—”, only from the formatter, and zero is never a dash.","x":["column","ct-money"]},
+    {"s":"numbers-and-dates","id":"use-numerals-and-thousands-separators","t":"Use numerals and thousands separators","ref":"<a href=\"../kit/guide/rules.html#r-8-27\" target=\"_blank\" rel=\"noopener\">rule 8.27</a> · <a href=\"../kit/guide/rules.html#r-8-28\" target=\"_blank\" rel=\"noopener\">rule 8.28</a> · <a href=\"../kit/guide/rules.html#r-8-35\" target=\"_blank\" rel=\"noopener\">rule 8.35</a>","b":"Numerals for all numbers, including one to nine. Thousands separators from 1,000. Decimals as the decision needs, the same within a column. Percentages have no space before % and up to 1 decimal; a change in a percentage is in points (“+3 pts”). Ranges use an en dash with no spaces (“28–35%”). Rounded numbers take “about”, not “~”.","say":[[1,"“3 investments deferred”"],[1,"“2 of 5 sources”"],[1,"“about $1.2M”"],[0,"“Three investments deferred”"],[0,"“2/5 sources”"],[0,"“~$1.2M”"]]},
+    {"s":"numbers-and-dates","id":"write-dates-as-nov-12-2026","t":"Write dates as “Nov 12, 2026”","ref":"<a href=\"../kit/guide/rules.html#r-8-29\" target=\"_blank\" rel=\"noopener\">rule 8.29</a> · <a href=\"../kit/guide/rules.html#r-8-30\" target=\"_blank\" rel=\"noopener\">rule 8.30</a> · <a href=\"../kit/guide/rules.html#r-8-36\" target=\"_blank\" rel=\"noopener\">rule 8.36</a>","b":"Never all-numeric dates in English UI: they mean different days in different countries. Use relative time for recent activity, with the exact time in a tooltip, and absolute dates for deadlines and anything legal or financial. Add the time zone when several zones share a deadline.","say":[[1,"“Send for approval by Nov 12”"],[1,"“in Q2 FY27”"],[0,"“Due 12th Nov”"],[0,"“Due 11/12/2026”"]],"x":["ct-dates"]},
+    {"s":"numbers-and-dates","id":"write-fiscal-years-as-fy27","t":"Write fiscal years as FY27","ref":"<a href=\"../kit/guide/rules.html#r-8-31\" target=\"_blank\" rel=\"noopener\">rule 8.31</a>","b":"A fiscal year is named for the calendar year it ends in. Its start month is an admin setting. Ranges are FY27–FY31; quarters are Q2 FY27. Use FY2027 only where two digits are unclear. A fiscal-year header’s tooltip shows only its dates.","say":[[1,"“FY27”"],[1,"“FY27–FY31”"],[1,"“Q2 FY27”"],[0,"“FY 2027”"],[0,"“FY’27”"],[0,"“FY27-31”"]]},
+    {"s":"numbers-and-dates","id":"keep-numbers-as-numbers-in-mock-data","t":"Keep numbers as numbers in mock data","ref":"<a href=\"../kit/guide/rules.html#r-8-32\" target=\"_blank\" rel=\"noopener\">rule 8.32</a>","b":"Mock data stores numbers and formats them when the screen renders, so the formatting is tested on every screen. Stories and demos use made-up people and organisations."},
+    {"s":"grammar-and-punctuation","id":"spell-out-abbreviations-the-reader-doesnt-know","t":"Spell out abbreviations the reader doesn’t know","ref":"<a href=\"../kit/guide/rules.html#r-8-34\" target=\"_blank\" rel=\"noopener\">rule 8.34</a>","b":"Terms the reader knows need no expansion (capex, opex, NPV, SAIDI, FY, KPI, CSV). Others are spelled out on first use or get a hint tooltip. No full stops in acronyms, plain-s plurals, and no e.g., i.e., etc. or vs. in sentences. Write “capex” in running text and “Capex” to start a label, never CAPEX or CapEx.","say":[[1,"“KPIs”"],[1,"“for example”"],[1,"“02_Optimized vs 01_Requested”"],[0,"“KPI’s”"],[0,"“e.g.”"],[0,"“CAPEX”"]]},
+    {"s":"grammar-and-punctuation","id":"keep-list-items-parallel","t":"Keep list items parallel","ref":"<a href=\"../kit/guide/rules.html#r-8-37\" target=\"_blank\" rel=\"noopener\">rule 8.37</a>","b":"Bullets for 3 or more items, numbers only for steps, about 6 items at most. A lead-in ends with a colon. Items start with a capital and have no commas or semicolons at the end; fragments take no full stop."},
+    {"s":"grammar-and-punctuation","id":"write-and-not","t":"Write “and”, not “&”","ref":"<a href=\"../kit/guide/rules.html#r-8-38\" target=\"_blank\" rel=\"noopener\">rule 8.38</a>","b":"Use “&” only inside a name its owner writes that way. Never use it to save space: shorten the words instead.","say":[[1,"“Risk and value”"],[1,"record “Operations & Maintenance”"],[0,"“Risk & Value”"]]},
+    {"s":"grammar-and-punctuation","id":"dont-use-a-slash-for-or-or-n-a-for-a-missing-value","t":"Don’t use a slash for “or”, or N/A for a missing value","ref":"<a href=\"../kit/guide/rules.html#r-8-39\" target=\"_blank\" rel=\"noopener\">rule 8.39</a>","b":"A slash is only for units and rates ($/MWh), a field’s own term (benefit/cost ratio) and file paths. A missing value is “—”; a field that doesn’t apply says “Doesn’t apply” or is left out.","say":[[1,"“investment or alternative”"],[1,"“—”"],[0,"“investment/alternative”"],[0,"“and/or”"],[0,"“N/A”"]]},
+    {"s":"grammar-and-punctuation","id":"use-the-oxford-comma-curly-quotes-and-the-character","t":"Use the Oxford comma, curly quotes and the … character","ref":"<a href=\"../kit/guide/rules.html#r-8-40\" target=\"_blank\" rel=\"noopener\">rule 8.40</a>","b":"A colon introduces a list or a value but never ends a label or heading. The em dash only means a missing value. Parentheses only for units, codes, short IDs, a keyboard shortcut, a short note on how a number was worked out, and short status marks. A question mark only on real questions; no exclamation marks.","say":[[1,"“capex, opex, and value”"],[1,"“Cost (CAD)”"],[1,"“Loading…”"],[0,"“Owner:” as a field label"],[0,"“Search for...”"],[0,"“Saved!”"]]},
+    {"s":"grammar-and-punctuation","id":"show-keyboard-shortcuts-as-the-platform-writes-them","t":"Show keyboard shortcuts as the platform writes them","ref":"<a href=\"../kit/guide/rules.html#r-8-41\" target=\"_blank\" rel=\"noopener\">rule 8.41</a> · <a href=\"../kit/guide/rules.html#r-9-18\" target=\"_blank\" rel=\"noopener\">rule 9.18</a>","b":"After the label, in the kit’s <code>Hotkey</code> style: Ctrl+Z on Windows, ⌘Z on Mac, a single key as itself. Single-key shortcuts can be turned off, so a menu never relies on them and help text names the action first.","x":["ct-hotkey"]},
+    {"s":"grammar-and-punctuation","id":"hyphenate-the-products-own-re-verbs","t":"Hyphenate the product’s own re- verbs","ref":"<a href=\"../kit/guide/rules.html#r-8-42\" target=\"_blank\" rel=\"noopener\">rule 8.42</a>","b":"Re-score and re-optimize take a hyphen. Common words close up: rename, restore, reorder, rebalance.","say":[[1,"“Re-scoring 1,621 investments…”"],[1,"“Rename…”"],[0,"“Rescoring”"],[0,"“Re-name”"]]},
+    {"s":"grammar-and-punctuation","id":"use-other-and-no-data-only-in-charts","t":"Use “Other” and “No data” only in charts","ref":"<a href=\"../kit/guide/rules.html#r-8-44\" target=\"_blank\" rel=\"noopener\">rule 8.44</a> · <a href=\"../kit/guide/rules.html#r-10-7\" target=\"_blank\" rel=\"noopener\">rule 10.7</a>","b":"A chart’s grouped remainder is “Other”; a missing data point’s tooltip says “No data”. Empty states never say “No data”."},
+    {"s":"coopers-voice","id":"call-cooper-cooper-and-never-pretend-it-is-a-person","t":"Call Cooper Cooper, and never pretend it is a person","ref":"<a href=\"../kit/guide/rules.html#r-8-6\" target=\"_blank\" rel=\"noopener\">rule 8.6</a> · <a href=\"../kit/guide/rules.html#r-8-61\" target=\"_blank\" rel=\"noopener\">rule 8.61</a>","b":"Always “Cooper”, never chatbot, bot or “the AI”. No human name, face, emoji or backstory, and no “As an AI…” disclaimers: the label and sources do that job. Cooper calls people by their first name. It is just enthusiastic enough about its own findings, never about you, and never flatters. When questioned, it holds its finding and shows the evidence, or says what changed its mind."},
+    {"s":"coopers-voice","id":"answer-first-then-the-reason-then-the-evidence","t":"Answer first, then the reason, then the evidence","ref":"<a href=\"../kit/guide/rules.html#r-8-57\" target=\"_blank\" rel=\"noopener\">rule 8.57</a> · <a href=\"../kit/guide/rules.html#r-8-59\" target=\"_blank\" rel=\"noopener\">rule 8.59</a>","b":"No preamble, no restating the question, no sign-off; about 3 short paragraphs before cards or tables. Every answer that states facts lists its sources under <b>Supporting evidence</b>.","x":["ct-cooper"]},
+    {"s":"coopers-voice","id":"mark-an-inference-with-one-hedge-word","t":"Mark an inference with one hedge word","ref":"<a href=\"../kit/guide/rules.html#r-8-58\" target=\"_blank\" rel=\"noopener\">rule 8.58</a>","b":"State facts from your data plainly and say how Cooper calculated a number. Mark an inference with one hedge, its basis and, where the pattern exists, the confidence. Never stack hedges or invent a number; if data is missing, say what is missing.","say":[[1,"“Likely to slip again: 3 of the last 4 storms delayed this region (confidence Medium).”"],[0,"“It might possibly be costs, perhaps.”"]]},
+    {"s":"coopers-voice","id":"suggest-then-act-only-on-a-confirm-that-names-the-change","t":"Suggest, then act only on a confirm that names the change","ref":"<a href=\"../kit/guide/rules.html#r-8-60\" target=\"_blank\" rel=\"noopener\">rule 8.60</a>","b":"Any change to data and anything that reaches people waits for your confirm, and the button names the change in full. After acting: one line in the chat plus a snackbar with Undo. Cooper never approves, rejects or signs in for you.","say":[[1,"“Deferring these 3 brings FY29 under the cap.” [Defer 3 investments] [Show the 3]"],[0,"“I’ve gone ahead and moved them for you.”"],[0,"[Do it]"]]},
+    {"s":"coopers-voice","id":"give-coopers-errors-and-limits-a-next-step","t":"Give Cooper’s errors and limits a next step","ref":"<a href=\"../kit/guide/rules.html#r-8-62\" target=\"_blank\" rel=\"noopener\">rule 8.62</a> · <a href=\"../kit/guide/rules.html#r-8-63\" target=\"_blank\" rel=\"noopener\">rule 8.63</a>","b":"Say what happened, then the next step; the subject is Cooper or the system, never you. For a limit, say what Cooper can’t do, why in one clause, and the nearest thing it can do. No lecturing and no apology chains.","say":[[1,"“Cooper couldn’t finish this answer. The scoring service didn’t respond.” + Try again"],[1,"“I can’t approve investments. You can send this one for approval from its page.”"],[0,"“Something went wrong on our side”"],[0,"“Request was interrupted by the user.”"]]},
+    {"s":"coopers-voice","id":"ask-one-question-instead-of-guessing","t":"Ask one question instead of guessing","ref":"<a href=\"../kit/guide/rules.html#r-8-64\" target=\"_blank\" rel=\"noopener\">rule 8.64</a> · <a href=\"../kit/guide/rules.html#r-8-65\" target=\"_blank\" rel=\"noopener\">rule 8.65</a> · <a href=\"../kit/guide/rules.html#r-8-16\" target=\"_blank\" rel=\"noopener\">rule 8.16</a>","b":"When the answer depends on something unclear, Cooper asks one question with options. Follow-ups are at most 3, written as your next question and specific to this answer. Prompt chips relate to this screen (the Cooper bar always shows two).","say":[[1,"“Which scenario should I compare with?” [01_Requested] [05_Re-Optimized]"],[1,"“Which investments move to FY30?”"],[0,"“Tell me more”"],[0,"“Anything else?”"]]},
+    {"s":"coopers-voice","id":"say-what-cooper-can-and-cant-do","t":"Say what Cooper can and can’t do","ref":"<a href=\"../kit/guide/rules.html#r-8-66\" target=\"_blank\" rel=\"noopener\">rule 8.66</a>","b":"A standing line sits under the Cooper chat input in the compact and full panels, always there and never dismissible. A one-time card the first time a person opens Cooper says what it can do, that it sees only what you can see, and that it never changes data or reaches people without your confirmation.","x":["ct-limits"]},
+    {"s":"coopers-voice","id":"mark-coopers-work-outside-the-chat","t":"Mark Cooper’s work outside the chat","ref":"<a href=\"../kit/guide/rules.html#r-8-69\" target=\"_blank\" rel=\"noopener\">rule 8.69</a>","b":"Anything Cooper made that appears outside the chat carries the Cooper mark and a short “by Cooper” label with the kind of content (“Suggested by Cooper”, “Brief by Cooper”, “Drafted by Cooper”). The label stays until a person edits or accepts it. Never “AI-generated”."},
+    {"s":"coopers-voice","id":"speak-first-only-when-it-changes-the-next-step","t":"Speak first only when it changes the next step","ref":"<a href=\"../kit/guide/rules.html#r-8-70\" target=\"_blank\" rel=\"noopener\">rule 8.70</a>","b":"Cooper offers something unasked only when it is about what the person is doing now: at most one at a time, never over the work, always dismissible. A dismissed suggestion doesn’t come back for the same thing, and people can turn these suggestions off."},
+    {"s":"coopers-voice","id":"name-the-real-step-in-progress-text","t":"Name the real step in progress text","ref":"<a href=\"../kit/guide/rules.html#r-8-71\" target=\"_blank\" rel=\"noopener\">rule 8.71</a>","b":"A progress line names the step Cooper is really doing, with the object and, for long jobs, how far. Never filler, a made-up step or a personality line.","say":[[1,"“Reading 4 outage reports…”"],[1,"“Comparing 02_Optimized with 01_Requested…”"],[0,"“Working my magic…”"],[0,"“Crunching the numbers…”"]],"x":["ct-progress"]},
+    {"s":"coopers-voice","id":"let-people-rate-an-answer-without-a-form","t":"Let people rate an answer without a form","ref":"<a href=\"../kit/guide/rules.html#r-8-67\" target=\"_blank\" rel=\"noopener\">rule 8.67</a>","b":"Under each finished answer: thumbs up and thumbs down buttons, named “Rate as helpful” and “Rate as not helpful”. After a thumbs down, optional reasons as chips. When a rating is sent, the buttons are replaced by “Feedback sent”, with no snackbar. Not in the kit yet."}
+  ];
+  const byId = new Map(RULES.map(r => [r.id, r]));
+  const of = (...secs) => RULES.filter(r => secs.includes(r.s));
 
   /* Write / Not lines: an icon and a word, never colour alone */
-  document.querySelectorAll('.d-ct-say li[data-say]').forEach(li => {
-    const isDo = li.dataset.say === 'do';
-    const text = li.innerHTML;
-    li.innerHTML = `<span class="d-ct-say__k d-ct-say__k--${isDo ? 'do' : 'dont'}"><span data-i></span>${isDo ? 'Write' : 'Not'}</span><span class="d-ct-say__t">${text}</span>`;
-    mount(li.querySelector('[data-i]'), h(IFS.Icon, { name: isDo ? 'system-check' : 'system-close', size: 12 }));
-  });
+  const Say = ({ say, sr }) => h('ul', { className: 'ct-say' + (sr ? ' ifs-sr-only' : '') }, say.map(([ok, t], i) => h('li', { key: i },
+    h('span', { className: 'ct-say__k ct-say__k--' + (ok ? 'do' : 'dont') }, h(IFS.Icon, { name: ok ? 'system-check' : 'system-close', size: 12 }), ok ? 'Write' : 'Not'),
+    HTML(t, 'ct-say__t'))));
 
-  /* Live stages */
-  const S = (id, node) => { const el = document.getElementById(id); if (el) mount(el, node); };
-  S('ct-ellipsis', h(IFS.Menu, { inline: true, label: 'Scenario actions', items: [{ label: 'Rename…', icon: 'system-edit-rename' }, { label: 'Duplicate', icon: 'duplicate' }, { divider: true }, { label: 'Delete', icon: 'system-trash-delete', danger: true }] }));
-  S('ct-loading', h(React.Fragment, null,
-    h('div', { className: 'd-ct-col' }, h(IFS.Spinner, { text: 'Loading investments…' })),
-    h('div', { className: 'd-ct-col d-ct-field' }, h('span', null, 'Re-scoring 1,621 investments…'), h(IFS.ProgressBar, { value: 40, showValue: true, label: 'Re-scoring 1,621 investments' }))));
-  S('ct-ladder', h('div', { className: 'd-ct-field' }, h(IFS.TextField, { label: 'Capex constraint FY27', defaultValue: '$371M',
-    hint: (WORDS.terms.find(t => t.term === 'constraint') || {}).definition, description: 'The optimization won’t plan capex above this amount.' })));
-  S('ct-hotkey', h(React.Fragment, null,
-    h('div', { className: 'd-ct-col' }, h(IFS.Menu, { inline: true, label: 'Edit', items: [{ label: 'Undo', icon: 'arrow-back-up', shortcut: 'Ctrl+Z' }, { label: 'Copy link', icon: 'system-link' }] }), h('span', null, 'Menu item with its shortcut')),
-    h('div', { className: 'd-ct-col' }, h(IFS.Tooltip, { inline: true, content: 'Search', hotkey: '/' }), h('span', null, 'Tooltip with a single-key shortcut'))));
-  S('ct-cooper', h('div', { className: 'd-ct-cooper' }, h(IFS.CooperMessage, { status: 'answered',
-    text: 'Northeast slipped 10 weeks because 6 investments waited on the June storm repairs. The storm moved crews to emergency work for 7 weeks, and 4 of the 6 needed the same crew.',
-    sources: [{ label: 'Outage log 2019–2026' }, { label: '02_Optimized' }, { label: 'Crew schedule FY26' }],
-    followUps: ['Which investments move to FY30?', 'Show FY29 capex by portfolio'] })));
-  S('ct-limits', h('div', { className: 'd-ct-limits' }, h(IFS.CooperLimitsNote)));
-  S('ct-progress', h(IFS.CooperProgress, { step: 2, total: 3, label: 'Reading 4 outage reports' }));
-
-  /* The live formatter tables */
-  const fmtTable = (rows) => h('div', { className: 'd-table-wrap' }, h('table', { className: 'd-table' },
-    h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Case'), h('th', { scope: 'col' }, 'Call'), h('th', { scope: 'col' }, 'Shows'))),
-    h('tbody', null, rows.map(([c, call, out], i) => h('tr', { key: i }, h('td', null, c), h('td', null, h('code', null, call)), h('td', { className: 'd-ct-out' }, out))))));
-  S('ct-money', fmtTable([
-    ['Under $10,000: in full', 'money(8450)', f.money(8450)],
-    ['Cents only when present', 'money(12.5)', f.money(12.5)],
-    ['From $10,000: 3 significant digits', 'money(860000)', f.money(860000)],
-    ['Millions', 'money(19400000)', f.money(19400000)],
-    ['Billions', 'money(3040000000)', f.money(3040000000)],
-    ['Trillions', 'money(1.2e12)', f.money(1.2e12)],
-    ['Negative: the true minus sign', 'money(-1800000)', f.money(-1800000)],
-    ['Negative, accounting setting', 'money(-1800000, { accounting: true })', f.money(-1800000, { accounting: true })],
-    ['A change: always signed', 'change(1300000)', f.change(1300000)],
-    ['A column: one unit, fixed decimals', 'money(600000, { unit: \'M\', decimals: 1 })', f.money(600000, { unit: 'M', decimals: 1 })],
-    ['Forms, exports and audit: exact', 'money(19400000, { compact: false })', f.money(19400000, { compact: false })],
-    ['Zero', 'money(0)', f.money(0)],
-    ['A missing value (read “No value”)', 'empty()', f.empty()],
-    ['A count', 'number(1621)', f.number(1621)],
-    ['A unit: non-breaking space', 'number(5.1, { unit: \'min\' })', f.number(5.1, { unit: 'min' })],
-    ['Percentages', 'percent(48) · percent(4.8)', `${f.percent(48)} · ${f.percent(4.8)}`],
-    ['A plural, never count + “s”', 'plural(3, { one, other })', f.plural(3, { one: '# field needs attention', other: '# fields need attention' })],
-  ]));
+  /* Real kit samples for the rules that have one */
   const at = new Date(2026, 10, 12, 3, 44);
-  S('ct-dates', fmtTable([
-    ['The default', 'date(\'2026-11-12\')', f.date('2026-11-12')],
-    ['In sentences and formal text', 'date(d, { style: \'long\' })', f.date('2026-11-12', { style: 'long' })],
-    ['When the year is obvious', 'date(d, { style: \'short\' })', f.date('2026-11-12', { style: 'short' })],
-    ['A month', 'date(d, { style: \'month\' })', f.date('2026-11-12', { style: 'month' })],
-    ['A weekday, only when it matters', 'date(d, { style: \'weekday\' })', f.date('2026-11-13', { style: 'weekday' })],
-    ['A range', 'dateRange(a, b)', f.dateRange('2026-11-12', '2026-11-18')],
-    ['A time', 'time(d)', f.time(at)],
-    ['A date and time', 'dateTime(d)', f.dateTime(at)],
-    ['Recent activity', 'relative(d)', f.relative(new Date(Date.now() - 5 * 60000))],
-    ['A fiscal year', 'fy(2027)', f.fy(2027)],
-    ['A quarter', 'fy(\'2026-05-01\', { quarter: true })', f.fy(new Date(2026, 4, 1), { quarter: true })],
-    ['A fiscal-year range', 'fyRange(2027, 2031)', f.fyRange(2027, 2031)],
-    ['A fiscal-year header tooltip', 'fyDates(2027)', f.fyDates(2027)],
-  ]));
-
-  /* Do / Don't pairs */
-  const stat = (t) => h('div', { className: 'd-ct-card' }, h(IFS.ContentCard, { title: t, description: '6 investments · ' + f.fyRange(2027, 2031) }));
-  const suggestion = label => h('div', { className: 'd-ct-card' }, h(IFS.ContentCard, { cooper: true, title: 'FY29 capex is $38M over the cap',
-    description: 'Deferring these 3 brings FY29 under the cap.', tertiaryAction: { children: 'Show the 3' }, primaryAction: { children: label } }));
-  const modal = (title, body, p, s) => h('div', { className: 'd-ct-modal' }, h(IFS.Modal, { inline: true, title, primaryAction: { label: p }, secondaryAction: { label: s } }, h('p', null, body)));
   const MONEY = [['Substation 12 rebuild', 19400000], ['Feeder upgrade, North', 600000], ['Pole replacement program', 3040000]];
   const column = opts => h(IFS.Table, { rowHeight: 40, columns: [{ key: 'n', title: 'Investment', width: '1fr' }, { key: 'v', title: 'Cost FY27', type: 'number', width: 'auto' }],
     rows: MONEY.map(([n, v], i) => ({ id: i, n, v: f.money(v, opts) })) });
-  const PAIRS = {
-    'bad-news': [
-      { kind: 'do', cap: 'Say what happened, the one reason and the next step.',
-        el: () => h(IFS.InlineNotification, { type: 'warning', title: 'No plan fits all 14 constraints', action: 'Adjust constraints', closable: false }, 'The FY27 budget is the tightest: raising it by $2.1M finds a plan.') },
-      { kind: 'dont', cap: 'Don’t soften bad news or hide the reason.', why: '“Oops” and “couldn’t quite” sound unsure and give no way out.',
-        el: () => h(IFS.InlineNotification, { type: 'warning', title: 'Oops! Something went wrong', closable: false }, 'We couldn’t quite find a plan.') },
-    ],
-    'case': [
-      { kind: 'do', cap: 'Use sentence case for titles, tabs, buttons and labels.', el: () => stat('Capex by fiscal year') },
-      { kind: 'dont', cap: 'Don’t capitalise every word in a title.', why: 'Title Case is harder to scan and breaks the one-case rule.', el: () => stat('Capex By Fiscal Year') },
-    ],
-    'button-verb': [
-      { kind: 'do', cap: 'Name the change in full on a Cooper suggestion.', el: () => suggestion('Defer 3 investments') },
-      { kind: 'dont', cap: 'Don’t label a Cooper suggestion “Apply” or “Do it”.', why: 'People can’t tell what will change before they select it.', el: () => suggestion('Apply') },
-    ],
-    'switch': [
-      { kind: 'do', cap: 'Write the label so that on means yes.', el: () => h(IFS.Switch, { defaultChecked: true }, 'Send reminders') },
-      { kind: 'dont', cap: 'Don’t write a negative label that makes on mean no.', why: '“On” then turns something off, which is easy to get wrong.', el: () => h(IFS.Switch, { defaultChecked: true }, 'Don’t send reminders') },
-    ],
-    'error': [
-      { kind: 'do', cap: 'Say what is needed to fix the field.',
-        el: () => h('div', { className: 'd-ct-field' }, h(IFS.TextField, { label: 'Start date', defaultValue: 'Dec 4, 2026', error: 'Enter a date after Jan 1, 2027' })) },
-      { kind: 'dont', cap: 'Don’t say only that the value is wrong.', why: '“Invalid input” doesn’t say what to type instead.',
-        el: () => h('div', { className: 'd-ct-field' }, h(IFS.TextField, { label: 'Start date', defaultValue: 'Dec 4, 2026', error: 'Invalid input' })) },
-    ],
-    'success': [
-      { kind: 'do', cap: 'Write success in 2–5 words, object first, past tense.',
-        el: () => h('div', { className: 'd-ct-snack' }, h(IFS.ToastNotification, { title: 'Investment saved' })) },
-      { kind: 'dont', cap: 'Don’t celebrate success or add a “Success!” prefix.', why: 'The icon and title already say it; extra words slow people down.',
-        el: () => h('div', { className: 'd-ct-snack' }, h(IFS.ToastNotification, { title: 'Success! Your investment has been saved successfully.' })) },
-    ],
-    'confirm': [
-      { kind: 'do', cap: 'Ask a question that names the action and its consequence.',
-        el: () => modal('Delete this comment?', 'Mia Chen’s comment on 02_Optimized will be deleted. This cannot be undone.', 'Delete', 'Cancel') },
-      { kind: 'dont', cap: 'Don’t ask “Are you sure?” with Yes and No.', why: 'People can’t tell what Yes will do or what they lose.',
-        el: () => modal('Are you sure?', 'Do you want to continue?', 'Yes', 'No') },
-    ],
-    'empty': [
-      { kind: 'do', cap: 'Name the filters and give the way out.',
-        el: () => h(IFS.RegionState, { cause: 'no-results', size: 'section', heading: 'No matches for these filters', body: 'Try a different term, or clear filters to see all frameworks.', primaryAction: { label: 'Clear filters' } }) },
-      { kind: 'dont', cap: 'Don’t say “No data found” with no next step.', why: 'It sounds like a fault and leaves people stuck.',
-        el: () => h(IFS.RegionState, { cause: 'no-results', size: 'section', heading: 'Oops! No data found' }) },
-    ],
-    'placeholder': [
-      { kind: 'do', cap: 'Use a visible label and an example value as the placeholder.',
-        el: () => h('div', { className: 'd-ct-field' }, h(IFS.TextField, { label: 'Investment ID', placeholder: 'INV-2900' })) },
-      { kind: 'dont', cap: 'Don’t put the instruction or label in the placeholder.', why: 'It disappears as soon as people start typing.',
-        el: () => h('div', { className: 'd-ct-field' }, h(IFS.TextField, { 'aria-label': 'Investment ID', placeholder: 'Please enter the investment ID here' })) },
-    ],
-    'column': [
-      { kind: 'do', cap: 'Use one unit and fixed decimals in a column.', el: () => h('div', { className: 'd-ct-field' }, column({ unit: 'M', decimals: 1 })) },
-      { kind: 'dont', cap: 'Don’t mix K and M in one column.', why: 'Mixed units are hard to compare at a glance.', el: () => h('div', { className: 'd-ct-field' }, column({})) },
-    ],
+  const card = t => h(IFS.ContentCard, { size: 's', title: t, description: '6 investments · ' + f.fyRange(2027, 2031) });
+  const VIS = {
+    'stay-calm-and-give-bad-news-with-the-way-out': () => h(IFS.InlineNotification, { type: 'warning', title: 'No plan fits all 14 constraints', action: 'Adjust constraints', closable: false }, 'The FY27 budget is the tightest: raising it by $2.1M finds a plan.'),
+    'use-sentence-case-everywhere': () => card('Capex by fiscal year'),
+    'start-buttons-with-a-verb-name-the-change-when-it-isnt-obvious': () => h(IFS.Inline, { gap: 'stack', align: 'center', wrap: true }, h(IFS.Button, { type: 'primary', size: 's' }, 'Defer 3 investments'), h(IFS.Button, { type: 'tertiary', size: 's' }, 'Show the 3')),
+    'add-an-ellipsis-only-when-the-action-needs-more-input': () => h(IFS.Menu, { inline: true, label: 'Scenario actions', items: [{ label: 'Rename…', icon: 'system-edit-rename' }, { label: 'Duplicate', icon: 'duplicate' }, { divider: true }, { label: 'Delete', icon: 'system-trash-delete', danger: true }] }),
+    'label-checkboxes-and-switches-with-whats-true-when-on': () => h(IFS.Switch, { defaultChecked: true }, 'Send reminders'),
+    'say-what-went-wrong-and-how-to-fix-it': () => h(IFS.TextField, { label: 'Start date', defaultValue: 'Dec 4, 2026', error: 'Enter a date after Jan 1, 2027' }),
+    'write-success-in-the-past-tense-object-first': () => h(IFS.ToastNotification, { title: 'Investment saved' }),
+    'confirm-only-what-cant-be-undone': () => h(IFS.Inline, { gap: 'stack', align: 'center' }, h(IFS.Button, { type: 'primary', size: 's' }, 'Delete'), h(IFS.Button, { type: 'secondary', size: 's' }, 'Cancel')),
+    'say-what-is-loading': () => h(IFS.Stack, { gap: 'stack' }, h(IFS.Spinner, { text: 'Loading investments…' }), h(IFS.ProgressBar, { value: 40, showValue: true, label: 'Re-scoring 1,621 investments' })),
+    'use-the-help-ladder': () => h(IFS.TextField, { label: 'Capex constraint FY27', defaultValue: '$371M', hint: (WORDS.terms.find(t => t.term === 'constraint') || {}).definition, description: 'The optimization won’t plan capex above this amount.' }),
+    'use-placeholders-only-for-example-values': () => h(IFS.TextField, { label: 'Investment ID', placeholder: 'INV-2900' }),
+    'show-money-in-full-under-10-000-then-k-m-b-and-t': () => column({ unit: 'M', decimals: 1 }),
+    'show-keyboard-shortcuts-as-the-platform-writes-them': () => h(IFS.Menu, { inline: true, label: 'Edit', items: [{ label: 'Undo', icon: 'arrow-back-up', shortcut: 'Ctrl+Z' }, { label: 'Copy link', icon: 'system-link' }] }),
+    'say-what-cooper-can-and-cant-do': () => h(IFS.CooperLimitsNote),
+    'name-the-real-step-in-progress-text': () => h(IFS.CooperProgress, { step: 2, total: 3, label: 'Reading 4 outage reports' }),
   };
-  function Card({ p }) {
-    const isDo = p.kind === 'do';
-    return h('figure', { className: 'd-dd d-dd--' + p.kind, style: { margin: 0 } },
-      h('div', { className: 'd-dd__stage' }, p.el()),
-      h('figcaption', { className: 'd-dd__label' },
-        h('span', { className: 'd-dd__kind' }, h(IFS.Icon, { name: isDo ? 'system-check' : 'system-close', size: 16 }), isDo ? 'Do' : 'Don’t'),
-        h('span', { className: 'd-dd__cap' }, p.cap),
-        p.why && h('span', { className: 'd-dd__why' }, p.why)));
-  }
-  document.querySelectorAll('[data-pair]').forEach(el => {
-    const ps = PAIRS[el.dataset.pair];
-    if (!ps) { el.textContent = 'Missing example: ' + el.dataset.pair; return; }
-    mount(el, h(React.Fragment, null, ps.map((p, i) => h(Card, { key: i, p }))));
-  });
 
-  /* The word list, with one search over all three lists */
-  const list = a => (Array.isArray(a) ? a.join(', ') : a) || '—';
-  const md = s => String(s || '').replace(/`/g, ''); // code marks from the JSON shown as plain text
-  function WordList() {
-    const [q, setQ] = React.useState('');
-    const m = s => s.toLowerCase().includes(q.trim().toLowerCase());
-    const terms = WORDS.terms.filter(t => m([t.term, t.definition, list(t.avoid), t.notes].join(' ')));
-    const verbs = WORDS.verbs.filter(v => m([v.use, v.for, list(v.avoid), v.notes || ''].join(' ')));
-    const banned = WORDS.banned.filter(b => m([b.avoid, b.use].join(' ')));
-    const n = terms.length + verbs.length + banned.length;
-    const countText = q.trim() ? `${n} matches` : `${WORDS.terms.length} terms, ${WORDS.verbs.length} UI verbs, ${WORDS.banned.length} words we don’t use`;
-    window.DOCS.useAnnounceCount(countText);
-    const group = (label, count, open, head, rows) => h('details', { className: 'd-more', open: open || !!q.trim() },
-      h('summary', null, label, ' ', h('span', { className: 'd-softer' }, `(${count})`)),
-      count ? h('div', { className: 'd-table-wrap' }, h('table', { className: 'd-table d-table--stack' },
-        h('thead', null, h('tr', null, head.map(x => h('th', { scope: 'col', key: x }, x)))), h('tbody', null, rows)))
-        : h('p', { className: 'd-softer' }, 'Nothing in this list matches.'));
-    return h('div', { className: 'd-ct-words' },
-      h('div', { className: 'd-ct-words__bar' },
-        h('div', { className: 'd-ct-words__search' }, h(IFS.Search, { placeholder: 'Search the word list', value: q, onChange: v => setQ(v) })),
-        h('span', { className: 'd-ct-words__count' }, countText)),
-      group('Terms', terms.length, false, ['Term', 'Definition (the hint-tooltip text)', 'Don’t use', 'Status'], terms.map(t => h('tr', { key: t.term },
-        h('td', null, h('span', { className: 'd-ct-term' }, t.term)),
-        h('td', { 'data-label': 'Definition' }, t.definition, t.notes && t.notes !== '—' ? h('div', { className: 'd-small d-softer' }, md(t.notes)) : null),
-        h('td', { 'data-label': 'Don’t use', className: 'd-ct-avoid' }, list(t.avoid)),
-        h('td', { 'data-label': 'Status' }, h(IFS.Indicator, { type: t.confirmed ? 'success' : 'neutral', size: 's' }, t.confirmed ? 'Confirmed' : 'Draft'))))),
-      group('UI verbs', verbs.length, false, ['Use', 'For', 'Don’t use'], verbs.map(v => h('tr', { key: v.use },
-        h('td', null, h('span', { className: 'd-ct-term' }, v.use)),
-        h('td', { 'data-label': 'For' }, v.for, v.notes ? h('div', { className: 'd-small d-softer' }, md(v.notes)) : null),
-        h('td', { 'data-label': 'Don’t use', className: 'd-ct-avoid' }, list(v.avoid))))),
-      group('Words we don’t use', banned.length, false, ['Don’t use', 'Use instead', 'Rule'], banned.map((b, i) => h('tr', { key: i },
-        h('td', { className: 'd-ct-avoid' }, b.avoid), h('td', { 'data-label': 'Use instead' }, b.use), h('td', { 'data-label': 'Rule' }, b.rule)))));
+  /* One rule as a row: Example (kit sample, else its Write / Not lines) · Name (title + kit rule) · Use (the whole rule) */
+  function ruleRow(r, withId) {
+    const vis = VIS[r.id], say = r.say || [];
+    const use = h('div', { className: 'ct-use' }, HTML(r.b, 'ct-use__b', 'p'),
+      r.l && h('ul', { className: 'ct-list' }, r.l.map((x, i) => HTML(x, null, 'li'))),
+      say.length > 0 && h(Say, { say, sr: !vis }));
+    return { key: r.id, id: withId ? r.id : undefined, name: txt(r.t), note: HTML(r.ref, 'ct-ref'), use,
+      sample: vis ? () => h('div', { className: 'ct-vis' }, vis()) : say.length ? () => h(Say, { say }) : undefined };
   }
-  mount($('#ct-words'), h(WordList));
-  /* Narrow screens: tables with 3 or more columns stack, each cell labelled by its column (site.css .d-table--stack) */
-  setTimeout(() => document.querySelectorAll('.d-content .d-table:not(.d-table--stack)').forEach(t => {
-    const hs = [...t.querySelectorAll('thead th')].map(x => x.textContent.trim());
-    if (hs.length < 3) return;
-    t.classList.add('d-table--stack');
-    t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (i) td.dataset.label = hs[i]; }));
-  }), 60);
+  const RuleName = FK.Name;
+
+  /* ---------- 1 · Which words to use ---------- */
+  const Q = s => h('span', { className: 'ct-q' }, s);
+  mount($('#order'), h(Steps, { exampleWidth: 280, rows: [
+    { what: 'Use the component’s built-in text and patterns. Empty states, confirmations and formats are already worded.', look: 'Components', href: ROOT + 'components/index.html',
+      ex: h(IFS.Inline, { gap: 'stack', align: 'center' }, h(IFS.Button, { type: 'secondary', size: 's' }, 'Try again'), Q(f.money(19400000))) },
+    { what: 'No component? Follow the word list and the message patterns on this page.', look: 'Words by job', href: '#by-job',
+      ex: Q('Select an alternative') },
+    { what: 'Nothing fits? Write it by the voice rules, and tell the design system team.', look: 'Voice and case', href: '#voice-and-tone',
+      ex: Q('Reliability is 1.1 min over target.') },
+  ] }));
+
+  /* ---------- 2 · Do and don't: real kit components ---------- */
+  const modal = (title, body, p, s) => h('div', { className: 'ct-modal' }, h(IFS.Modal, { inline: true, title, primaryAction: { label: p }, secondaryAction: { label: s } }, h('p', null, body)));
+  const PAIRS = [
+    [{ cap: 'Start a button with a verb that says what happens.', why: 'People know the result before they select it.',
+        el: h(IFS.Inline, { gap: 'stack', align: 'center' }, h(IFS.Button, { type: 'primary', size: 's' }, 'Save'), h(IFS.Button, { type: 'secondary', size: 's' }, 'Send for approval')) },
+     { cap: 'Don’t write “Click here”, OK or Submit.', why: 'They don’t say what will happen.',
+        el: h(IFS.Inline, { gap: 'stack', align: 'center' }, h(IFS.Button, { type: 'primary', size: 's' }, 'Click here to save'), h(IFS.Button, { type: 'secondary', size: 's' }, 'OK')) }],
+    [{ cap: 'Say what went wrong and how to fix it.', why: 'The title names the problem; the body gives the reason and the next step.',
+        el: h(IFS.InlineNotification, { type: 'error', title: 'Couldn’t save the framework', action: 'Try again', closable: false }, 'The server didn’t respond. Try again in a minute.') },
+     { cap: 'Don’t show a bare “Error” or a code alone.', why: 'It doesn’t say what happened or what to do next.',
+        el: h(IFS.InlineNotification, { type: 'error', title: 'Error', closable: false }, 'Something went wrong (code 500).') }],
+    [{ cap: 'Use sentence case for titles, tabs, buttons and labels.', why: 'One case everywhere is faster to scan.', el: h('div', { className: 'ct-card' }, card('Capex by fiscal year')) },
+     { cap: 'Don’t capitalise every word.', why: 'Title Case is harder to scan and breaks the one-case rule.', el: h('div', { className: 'ct-card' }, card('Capex By Fiscal Year')) }],
+    [{ cap: 'Ask a question that names the action, and give the consequence.', why: 'The button repeats the short verb.',
+        el: modal('Delete this comment?', 'Mia Chen’s comment on 02_Optimized will be deleted. This cannot be undone.', 'Delete', 'Cancel') },
+     { cap: 'Don’t ask “Are you sure?” with Yes and No.', why: 'People can’t tell what Yes will do or what they lose.',
+        el: modal('Are you sure?', 'Do you want to continue?', 'Yes', 'No') }],
+    [{ cap: 'State the situation, then the way out.', why: 'A no-results state names the filters and offers to clear them.',
+        el: h(IFS.RegionState, { cause: 'no-results', size: 'section', heading: 'No matches for these filters', body: 'Try a different term, or clear filters to see all frameworks.', primaryAction: { label: 'Clear filters' } }) },
+     { cap: 'Don’t say “No data found” with no next step.', why: 'It sounds like a fault and leaves people stuck.',
+        el: h(IFS.RegionState, { cause: 'no-results', size: 'section', heading: 'Oops! No data found' }) }],
+    [{ cap: 'Use a visible label, and an example value as the placeholder.', why: 'The label stays while people type.',
+        el: h('div', { className: 'ct-field' }, h(IFS.TextField, { label: 'Investment ID', placeholder: 'INV-2900' })) },
+     { cap: 'Don’t put the instruction or the label in the placeholder.', why: 'It disappears as soon as people start typing.',
+        el: h('div', { className: 'ct-field' }, h(IFS.TextField, { 'aria-label': 'Investment ID', placeholder: 'Please enter the investment ID here' })) }],
+  ];
+  mount($('#pairs'), h(React.Fragment, null, PAIRS.map(([d, n], i) => h(Pair, { key: i },
+    h(DD, { kind: 'do', cap: d.cap, why: d.why }, quiet(d.el)), h(DD, { kind: 'dont', cap: n.cap, why: n.why }, quiet(n.el))))));
+
+  /* ---------- 3 · Words and patterns by job ---------- */
+  const one = (rows, extra) => h(ThemeTable, Object.assign({ rows, themes: false, NameCell: RuleName, useTitle: 'Rule' }, extra));
+  const soft = (key, ...c) => h('p', { key, className: 'd-soft' }, ...c);
+  const pick = ids => ids.map(id => ruleRow(byId.get(id)));
+
+  // Voice and case: the principles, then the rules used most
+  const PRINCIPLES = [['Trustworthy', 'Calm and plain. Bad news comes with the reason and the way out, never softened.'],
+    ['Precise', 'Name the thing, the number and the time. One term for each idea, and no filler.'],
+    ['Empowering', 'Conclusion first, the evidence one click away, and the decision left to the person.']];
+  // Buttons: the verbs that each have one meaning (rule 8.12)
+  const VERBS = [['Save', 'Keeps your changes to the thing you’re editing.'], ['Delete', 'Removes for good.'], ['Remove', 'Takes out of a group.'],
+    ['Archive', 'Hides, and can be undone (Restore).'], ['Create', 'Makes a standalone record: a framework, a scenario.'],
+    ['Add', 'Puts an item inside the object on screen: a model in a framework, a document in an investment.']];
+  // Messages: which surface for which message (rule 8.52)
+  const SURFACES = [
+    { name: 'Snackbar', tok: 'IFS.toast', use: 'The result of your own action, just now. 2–5 words, past tense, object first; an action only if useful.', ex: () => h(IFS.ToastNotification, { title: '3 investments deferred' }) },
+    { name: 'Inline notification', tok: 'InlineNotification', use: 'A problem here that blocks you or puts you at risk. Title = the problem; body = consequence and fix; one fixing action.', ex: () => h(IFS.InlineNotification, { type: 'warning', title: 'Capex is over the FY29 cap', action: 'Review constraints', closable: false }) },
+    { name: 'Notification', tok: 'NotificationCard', use: 'Something that happened elsewhere or later, or needs someone’s action. Who did what to what; the outcome in one line, plus a live snackbar.', ex: () => Q('Mia Chen approved Substation 12 rebuild') },
+    { name: 'Status on the object', tok: 'Badge · Indicator', use: 'A lasting state of one object. An adjective or past participle; may start with “Needs”.', ex: () => h(IFS.Indicator, { type: 'warning', size: 's' }, 'Needs revision') },
+    { name: 'Warning at the top of the page', tok: 'InlineNotification', use: 'A condition of the whole page: the condition, the consequence and the way out.', ex: () => h(IFS.InlineNotification, { type: 'warning', title: 'You’re viewing version 12', action: 'Restore version', closable: false }) },
+    { name: 'Confirmation dialog', tok: 'Modal', use: 'An action that can’t be undone or affects others. A question; the consequence; the short verb.', ex: () => h(IFS.Inline, { gap: 'stack', align: 'center' }, Q('Delete this scenario?'), h(IFS.Button, { type: 'primary', size: 's' }, 'Delete')) },
+    { name: 'Field error', tok: 'TextField error', use: 'A field that needs fixing. Say what’s needed.', ex: () => h(IFS.TextField, { label: 'Cap', defaultValue: '$0', error: 'Enter a cap above $0.' }) },
+  ].map(r => ({ ...r, sample: () => h('div', { className: 'ct-vis' }, r.ex()) }));
+  // Empty states: the wording for each cause (rules 8.22, 8.51)
+  const CAUSES = [['First run', 'No value frameworks yet', 'Create your first framework to start planning.', 'Create framework'],
+    ['Empty container', 'No models in this framework', 'Add a model to start scoring investments.', 'Add model'],
+    ['All done', 'All caught up', 'No frameworks are waiting for approval.', ''],
+    ['Error', 'Couldn’t load frameworks', 'The server didn’t respond. Try again in a minute.', 'Try again'],
+    ['No access', 'You don’t have access to this framework', 'Ask the framework owner to share it with you.', 'Request access'],
+    ['No results', 'No matches for these filters', 'Try a different term, or clear filters to see all frameworks.', 'Clear filters'],
+    ['No results, with suggestions', 'No results for “WDRM-2”', 'You might be looking for, followed by suggestion chips.', '']]
+    .map(([name, head, body, btn]) => ({ name, use: h('span', null, h('b', null, head), '. ', body, btn ? ` Button: ${btn}.` : ''),
+      sample: () => h('div', { className: 'ct-vis' }, h('span', { className: 'ct-head' }, head), btn ? h(IFS.Button, { type: 'secondary', size: 's' }, btn) : null) }));
+  // Help text: the ladder, first step that's enough (rule 8.45)
+  const LADDER = [
+    { name: '1 · A clear label', use: 'Always first. Most fields need nothing more.', ex: () => h(IFS.TextField, { label: 'Capex constraint FY27', defaultValue: '$371M' }) },
+    { name: '2 · A description', use: 'Under the field, for anything needed to fill it in. One sentence, about 80 characters.', ex: () => h(IFS.TextField, { label: 'Capex constraint FY27', defaultValue: '$371M', description: 'The optimization won’t plan capex above this amount.' }) },
+    { name: '3 · A hint tooltip', use: 'Optional background, such as a word-list definition. Never the only copy of something needed.', ex: () => h(IFS.TextField, { label: 'Capex constraint FY27', defaultValue: '$371M', hint: (WORDS.terms.find(t => t.term === 'constraint') || {}).definition }) },
+    { name: '4 · A help link', use: 'Anything over 2 sentences. The link text says where it goes.', ex: () => h('span', { className: 'ct-link' }, 'Learn about value frameworks') },
+  ].map(r => ({ ...r, sample: () => h('div', { className: 'ct-vis ct-field' }, r.ex()) }));
+  // Numbers and dates: every case, made live by IFS.format
+  const FORMATS = [
+    ['Under $10,000: in full', 'money(8450)', f.money(8450)], ['Cents only when present', 'money(12.5)', f.money(12.5)],
+    ['From $10,000: 3 significant digits', 'money(860000)', f.money(860000)], ['Millions', 'money(19400000)', f.money(19400000)],
+    ['Billions', 'money(3040000000)', f.money(3040000000)], ['Trillions', 'money(1.2e12)', f.money(1.2e12)],
+    ['Negative: the true minus sign', 'money(-1800000)', f.money(-1800000)], ['Negative, accounting setting', 'money(-1800000, { accounting: true })', f.money(-1800000, { accounting: true })],
+    ['A change: always signed', 'change(1300000)', f.change(1300000)], ['A column: one unit, fixed decimals', 'money(600000, { unit: \'M\', decimals: 1 })', f.money(600000, { unit: 'M', decimals: 1 })],
+    ['Forms, exports and audit: exact', 'money(19400000, { compact: false })', f.money(19400000, { compact: false })], ['Zero', 'money(0)', f.money(0)],
+    ['A missing value (read “No value”)', 'empty()', f.empty()], ['A count', 'number(1621)', f.number(1621)],
+    ['A unit: non-breaking space', 'number(5.1, { unit: \'min\' })', f.number(5.1, { unit: 'min' })], ['Percentages', 'percent(48) · percent(4.8)', `${f.percent(48)} · ${f.percent(4.8)}`],
+    ['A plural, never count + “s”', 'plural(3, { one, other })', f.plural(3, { one: '# field needs attention', other: '# fields need attention' })],
+    ['A date: the default', 'date(\'2026-11-12\')', f.date('2026-11-12')], ['A date in sentences and formal text', 'date(d, { style: \'long\' })', f.date('2026-11-12', { style: 'long' })],
+    ['A date when the year is obvious', 'date(d, { style: \'short\' })', f.date('2026-11-12', { style: 'short' })], ['A month', 'date(d, { style: \'month\' })', f.date('2026-11-12', { style: 'month' })],
+    ['A weekday, only when it matters', 'date(d, { style: \'weekday\' })', f.date('2026-11-13', { style: 'weekday' })], ['A date range', 'dateRange(a, b)', f.dateRange('2026-11-12', '2026-11-18')],
+    ['A time', 'time(d)', f.time(at)], ['A date and time', 'dateTime(d)', f.dateTime(at)],
+    ['Recent activity', 'relative(d)', f.relative(new Date(Date.now() - 5 * 60000))], ['A fiscal year', 'fy(2027)', f.fy(2027)],
+    ['A quarter', 'fy(\'2026-05-01\', { quarter: true })', f.fy(new Date(2026, 4, 1), { quarter: true })], ['A fiscal-year range', 'fyRange(2027, 2031)', f.fyRange(2027, 2031)],
+    ['A fiscal-year header tooltip', 'fyDates(2027)', f.fyDates(2027)],
+  ];
+  const formatRow = ([c, call, out]) => ({ key: call + c, name: '', tok: 'IFS.format.' + call, note: h('span', { className: 'ifs-sr-only' }, 'Shows ' + out), use: c,
+    sample: () => h('span', { className: 'ct-out' }, out) });
+  // Word list: terms, UI verbs and words we don't use (rule 8.43), from data/words.js
+  const list = a => (Array.isArray(a) ? a.join(', ') : a) || '';
+  const md = s => String(s || '').replace(/`/g, '');
+  const WORDROWS = [
+    ...WORDS.terms.map(t => ({ kind: 'Term', w: t.term, def: t.definition, avoid: list(t.avoid), notes: t.notes && t.notes !== '—' ? md(t.notes) : '', draft: !t.confirmed })),
+    ...WORDS.verbs.map(v => ({ kind: 'UI verb', w: v.use, def: 'For ' + v.for + '.', avoid: list(v.avoid), notes: md(v.notes) })),
+    ...WORDS.banned.map(b => ({ kind: 'Word we don’t use', w: b.avoid, def: 'Write instead: ' + b.use + '.', banned: true, rule: b.rule })),
+  ];
+  const wordRow = (x, withId) => ({ key: x.kind + x.w, id: withId && !x.banned ? 'word-' + FK.slug(x.w).slice(4) : undefined,
+    name: x.banned ? 'Don’t use: ' + x.w : x.w, note: x.kind + (x.draft ? ' · definition is a draft' : '') + (x.rule ? ' · rule ' + x.rule : ''),
+    use: h('div', { className: 'ct-use' }, h('p', null, x.def), x.avoid && h('p', null, 'Don’t use: ', x.avoid, '.'), x.notes && h('p', { className: 'd-small d-softer' }, x.notes)),
+    sample: () => h('div', { className: 'ct-vis' }, x.banned ? h(Say, { say: [[0, FK.esc(x.w)]] }) : h(Say, { say: [[1, FK.esc(x.w)]].concat(x.avoid ? [[0, FK.esc(x.avoid)]] : []) })) });
+  const COMMON_WORDS = ['investment', 'alternative', 'scenario', 'portfolio', 'value', 'constraint', 'optimization', 'Cooper'];
+  // Everything else: grammar, and writing for everyone (accessibility)
+  const A11Y = [
+    ['Link and button names make sense alone', 'WCAG 2.4.4: never “click here” or a bare “Learn more”.'],
+    ['Screen readers hear the visible words', 'And nothing more: the snackbar title, an error alert’s title, a form’s error count, a result count or the loading label. Never just “Error”, and never on every keystroke (rule 9.19).'],
+    ['Required fields', 'Carry the * marker drawn by the field, and the form says “Fields marked * are required.” at the top (WCAG 3.3.2).'],
+    ['A disabled action says why', 'In its tooltip and in its description for screen readers (rule 9.10).'],
+    ['Images and icons', 'Have alt text that says what they mean (rule 9.22).'],
+    ['Plain words translate better', 'Leave room for text to grow; strings are built to be translated (rule 11.8).'],
+    ['Placeholder text', 'Reads --color-text-placeholder (4.51:1 in a field on a card; a field in a card in a card is an open decision since the #0f0f0f page), and becomes --color-text-soft on hover surfaces.'],
+  ].map(([n, u], i) => ({ s: 'accessibility', id: i ? 'write-for-everyone-' + i : 'accessibility', t: n, ref: '', b: FK.esc(u) }));
+
+  const JOBS = [
+    { id: 'voice', label: 'Voice and case', unit: 'voice and case', noun: 'rules', list: of('voice-and-tone', 'words-and-case'), row: r => ruleRow(r, true),
+      common: () => [h('ul', { key: 'p', className: 'd-principles', id: 'principles' }, PRINCIPLES.map(([b, s]) => h('li', { key: b }, h('b', null, b), h('span', { className: 'd-soft' }, s)))),
+        soft('n', 'The voice never changes; the tone shifts with the moment: routine briefs are plain, warnings are direct about the consequence, errors are serious and helpful. Text in components is the screen’s content, passed as props; these rules describe English, and other languages follow their locale.'),
+        h('div', { key: 't' }, one(pick(['lead-with-the-conclusion-then-the-one-reason', 'name-the-thing-the-number-and-the-time', 'stay-calm-and-give-bad-news-with-the-way-out', 'use-sentence-case-everywhere'])))] },
+    { id: 'buttons', label: 'Buttons and actions', unit: 'button and label', noun: 'rules', list: of('buttons-and-labels'), row: r => ruleRow(r, true),
+      common: () => [soft('n', 'A button says what happens when you select it. Each verb has one meaning, so people know what will happen before they select it (rule 8.12).'),
+        h('div', { key: 't' }, one(VERBS.map(([v, m]) => ({ key: v, name: v, use: m, sample: () => h('div', { className: 'ct-vis' }, h(IFS.Button, { type: 'secondary', size: 's' }, v)) })), { useTitle: 'Means' }))] },
+    { id: 'messages', label: 'Messages and errors', unit: 'message', noun: 'rules', list: of('messages'), row: r => ruleRow(r, true),
+      common: () => [soft('n', 'A message says what happened, why if it helps, and what to do next, with the important words first. Ask in order and use the first surface that fits. One message, one surface.'),
+        h('div', { key: 't', id: 'how-to-use' }, one(SURFACES, { useTitle: 'Use for' })),
+        h('p', { key: 's', className: 'd-small d-softer' }, 'A condition of the whole app (a banner) is parked for phase 2. Timing and placement: ', h('a', { href: ROOT + 'kit/guide/rules.html#r-14-12', target: '_blank', rel: 'noopener' }, 'rule 14.12'), '. Kit rule ', h('a', { href: ROOT + 'kit/guide/rules.html#r-8-52', target: '_blank', rel: 'noopener' }, '8.52'), '.')] },
+    { id: 'empty', label: 'Empty states and loading', unit: 'empty state and loading', noun: 'rules', list: of('empty-states-and-loading'), row: r => ruleRow(r, true),
+      common: () => [soft('n', 'The empty state is chosen by its cause, never by where it sits. The heading states the situation, the body gives the next step, and the button does it. Never “Nothing here”, “No data” or “No results found”.'),
+        h('div', { key: 't' }, one(CAUSES, { useTitle: 'Heading and body' }))] },
+    { id: 'help', label: 'Help text', unit: 'help text', noun: 'rules', list: of('help-text'), row: r => ruleRow(r, true),
+      common: () => [soft('n', 'Use the first step that’s enough. Essential information is never only in a tooltip or a placeholder.'), h('div', { key: 't' }, one(LADDER, { useTitle: 'Use for' }))] },
+    { id: 'numbers', label: 'Numbers and dates', unit: 'number and date', noun: 'formats', list: FORMATS, row: formatRow,
+      common: () => [soft('n', 'Format every value with ', h('code', { className: 'fk-code' }, 'IFS.format'), ', so numbers, dates and missing values look the same on every screen. It follows the person’s locale (en-US by default). The full list shows every format, made live by the kit’s formatter.'),
+        h('div', { key: 't' }, one(of('numbers-and-dates').map(r => ruleRow(r, true))))] },
+    { id: 'cooper', label: 'Cooper', unit: 'Cooper', noun: 'rules', list: of('coopers-voice'), row: r => ruleRow(r, true),
+      common: () => [soft('n', 'Cooper is a sidekick, not a junior: it does the finding, analysing and assembling so you can decide with everything in front of you. In the chat it says “I” only for its own actions and limits; outside the chat it is named in the third person.'),
+        h('div', { key: 'c', className: 'ct-cooper', ref: inert }, h(IFS.CooperMessage, { status: 'answered',
+          text: 'Northeast slipped 10 weeks because 6 investments waited on the June storm repairs. The storm moved crews to emergency work for 7 weeks, and 4 of the 6 needed the same crew.',
+          sources: [{ label: 'Outage log 2019–2026' }, { label: '02_Optimized' }, { label: 'Crew schedule FY26' }], followUps: ['Which investments move to FY30?', 'Show FY29 capex by portfolio'] })),
+        h('p', { key: 'cap', className: 'd-small d-softer' }, 'A real Cooper answer: the answer first, then the reason, then the sources under Supporting evidence, then at most 3 follow-ups.'),
+        h('div', { key: 't' }, one(pick(['call-cooper-cooper-and-never-pretend-it-is-a-person', 'mark-an-inference-with-one-hedge-word', 'suggest-then-act-only-on-a-confirm-that-names-the-change', 'give-coopers-errors-and-limits-a-next-step'])))] },
+    { id: 'words', label: 'Word list', unit: 'listed', noun: 'words', list: WORDROWS, row: x => wordRow(x, true),
+      common: () => [soft('n', 'The one list of domain terms, UI verbs and words we don’t use (rule 8.43). A term’s definition is also its hint-tooltip text. A definition not yet confirmed is a draft: the term is settled, so use it, and treat the wording as provisional. An organisation may rename “investment” to “project”: copy takes the name from the setting through ', h('code', { className: 'fk-code' }, 'IFS.term(\'investment\')'), '. Tools read the same list as ', h('code', { className: 'fk-code' }, 'words.json'), '.'),
+        h('div', { key: 't', id: 'ct-words' }, one(COMMON_WORDS.map(w => WORDROWS.find(x => x.w === w)).filter(Boolean).map(x => wordRow(x, false)), { useTitle: 'Means' }))] },
+    { id: 'other', label: 'Everything else', unit: 'other', noun: 'rules', list: of('grammar-and-punctuation').concat(A11Y), row: r => ruleRow(r, true) },
+  ];
+
+  JOBS.forEach(j => { j.themes = false; j.NameCell = RuleName; j.useTitle = j.useTitle || 'Rule'; });
+  JOBS.find(j => j.id === 'words').useTitle = 'Means';
+  JOBS.find(j => j.id === 'numbers').useTitle = 'Use for';
+
+  /* Old anchors: section, rule and live-sample ids → tab (row = it sits in the full list) */
+  const SEC = { 'voice-and-tone': 'voice', 'words-and-case': 'voice', principles: 'voice', 'buttons-and-labels': 'buttons', messages: 'messages', 'how-to-use': 'messages',
+    'empty-states-and-loading': 'empty', 'help-text': 'help', 'numbers-and-dates': 'numbers', 'grammar-and-punctuation': 'other', 'coopers-voice': 'cooper',
+    accessibility: 'other', 'word-list': 'words', 'ct-words': 'words' };
+  const WHERE = {};
+  Object.entries(SEC).forEach(([id, tab]) => { WHERE[id] = { tab }; });
+  const TAB_OF = { 'voice-and-tone': 'voice', 'words-and-case': 'voice', 'buttons-and-labels': 'buttons', messages: 'messages', 'empty-states-and-loading': 'empty', 'help-text': 'help', 'numbers-and-dates': 'numbers', 'grammar-and-punctuation': 'other', 'coopers-voice': 'cooper' };
+  RULES.forEach(r => { const w = { tab: TAB_OF[r.s], row: r.s !== 'numbers-and-dates' }; WHERE[r.id] = w; (r.x || []).filter(x => /^ct-/.test(x)).forEach(x => { WHERE[x] = { tab: w.tab, row: w.row, to: r.id }; }); });
+  WHERE['ct-money'] = { tab: 'numbers', row: true, to: 'ct-money' }; WHERE['ct-dates'] = { tab: 'numbers', row: true, to: 'ct-money' };
+  function go() {
+    const id = decodeURIComponent(location.hash.slice(1)), w = WHERE[id]; if (!w) return;
+    goTab('ct-tabs', w.tab);
+    setTimeout(() => {
+      const target = () => (w.to === 'ct-money' ? $('#jobs .fk-all') : document.getElementById(w.to || id));
+      if (w.row && (w.to === 'ct-money' || !target())) { const b = $('#jobs .fk-all > button[aria-expanded="false"]'); if (b) b.click(); }
+      setTimeout(() => { const el = target() || $('#by-job'); el.scrollIntoView({ block: el.tagName === 'TR' ? 'center' : 'start' }); }, 150);
+    }, 150);
+  }
+  window.addEventListener('hashchange', go);
+
+  mount($('#jobs'), h(JobTabs, { id: 'ct-tabs', label: 'Words and patterns by job', jobs: JOBS }));
+  // The sample dialogs' titles are kit h2s with ids: drop the ids so they stay out of "On this page" (the samples are inert)
+  const untoc = () => document.querySelectorAll('#pairs h2[id]').forEach(x => x.removeAttribute('id'));
+  setTimeout(() => { untoc(); go(); toc(); }, 300);
 })();

@@ -1,14 +1,44 @@
-/* Accessibility page: live samples. Kit tokens only; widths in rem are layout geometry. Logical properties. */
-.a-feature { display: flex; flex-direction: column; gap: var(--space-300); }
-.a-stage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-400); padding: var(--space-600); border-radius: var(--radius-card); background: var(--color-surface-page); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-soft); }
-.a-stage__group { display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; }
-.a-stage__cap { font: var(--font-body-s-regular); color: var(--color-text-softer); }
-.a-stage__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-400); }
-.a-field { inline-size: min(100%, 16rem); }
-.a-settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-300); padding: var(--space-inset); border-radius: var(--radius-card); background: var(--color-surface-raised); }
-.a-settings__title { grid-column: 1 / -1; font: var(--font-label-m-medium); color: var(--color-text-soft); }
-.a-setting { display: flex; flex-direction: column; gap: var(--space-100); }
-.a-setting b { font: var(--font-label-m-medium); }
+/* Accessibility foundation page (Dec 10, Colour v7 format): placement only, on top of site.css, component-page.css and
+   foundation-kit.css. Tokens only; rem widths are layout geometry. Logical properties. */
+
+/* Do and don't: one pair per row, the section's rhythm between pairs */
+.a-pairs { display: flex; flex-direction: column; gap: var(--space-400); }
+.a-pairs > .d-pairs { margin-block-start: 0; }
+.a-field { inline-size: 100%; max-inline-size: 20rem; }
+
+/* By-job tables: one site-themed Example column, wide enough for a kit sample */
+#jobs .fk-t--one col.fk-c-theme, #tokens-ref .fk-t--one col.fk-c-theme { inline-size: 32%; }
+#jobs .fk-t--one col.fk-c-name { inline-size: 26%; }
+#jobs .fk-t--one .d-table td { vertical-align: top; }
+#jobs .fk-t--one .d-table td.fk-cell { padding: var(--space-300); block-size: auto; min-block-size: var(--size-64); }
+.a-vis { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-200); inline-size: 100%; min-inline-size: 0; }
+.a-vis > * { max-inline-size: 100%; }
+.a-use { display: flex; flex-direction: column; gap: var(--space-200); min-inline-size: 0; }
+.a-use p { margin: 0; }
+.a-list { margin: 0; padding-inline-start: var(--space-400); display: flex; flex-direction: column; gap: var(--space-100); }
+.a-tok { display: flex; flex-wrap: wrap; gap: var(--space-100) var(--space-200); }
+.a-tok code { font: var(--font-code-s-regular); color: var(--color-text-softer); }
+.a-ref { display: inline-flex; flex-wrap: wrap; gap: var(--space-50); }
+.a-q { margin: 0; font: var(--font-body-m-regular); color: var(--color-text); }
+.a-big { font: var(--font-heading-h2-medium); }
+.a-crit { font: var(--font-label-m-medium); color: var(--color-text); font-variant-numeric: var(--font-numeric); }
+.a-note { font: var(--font-body-s-regular); color: var(--color-text-softer); }
 .a-ex-action { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-200); }
-.a-ex-action__note { font: var(--font-body-s-regular); color: var(--color-text-softer); }
-.a-ex-text { margin: 0; font: var(--font-body-m-regular); color: var(--color-text); }
+.a-order { margin: 0; padding-inline-start: var(--space-500); display: flex; flex-wrap: wrap; gap: var(--space-100) var(--space-500); color: var(--color-text); }
+.a-order--plain { flex-direction: column; }
+.a-keys { display: inline-flex; gap: var(--space-100); }
+.a-keys kbd { font: var(--font-code-s-regular); color: var(--color-text); padding: var(--space-0) var(--space-100); border-radius: var(--radius-control); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border); }
+.a-solid { padding: var(--space-200) var(--space-300); border-radius: var(--radius-card); background: var(--color-surface-elevation-1-solid); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-floating); color: var(--color-text); }
+
+/* A control with its measured box next to it */
+.a-measure { display: inline-flex; align-items: center; gap: var(--space-300); }
+.a-measure__el { display: inline-flex; }
+.a-measure__n { font: var(--font-body-s-regular); font-variant-numeric: var(--font-numeric); }
+
+/* Your settings, read from the browser: one quiet line above the tabs */
+.a-settings { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-200) var(--space-400); margin: 0; font: var(--font-body-s-regular); }
+.a-setting { display: inline-flex; align-items: center; gap: var(--space-100); color: var(--color-text-soft); }
+
+/* Token samples */
+.a-tok-sw { display: inline-block; inline-size: var(--size-24); block-size: var(--size-24); border-radius: var(--radius-control); background: var(--color-surface-raised); }
+.a-tok-target { display: inline-block; inline-size: var(--size-target-min); block-size: var(--size-target-min); box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-strong); }
