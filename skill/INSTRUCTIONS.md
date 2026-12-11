@@ -123,6 +123,8 @@ Every time you finish building or changing a prototype:
 
 Then say what's clickable and list assumptions and placeholders. Offer to publish it as a private shareable page;
 publish only if the user says yes.
+Before it goes to others, suggest the design system check: the **alloy-check** skill, or
+`$BASE/skill/CHECK.md` (tokens, components, accessibility, content). Run it only if the user says yes.
 
 ## Rules
 - The kit is the design system. If a component looks wrong or is missing, say so in the hand-over (component and
