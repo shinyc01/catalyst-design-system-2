@@ -20,19 +20,20 @@
   padding:var(--space-100) var(--space-200) 0}
 /* NV-4 (Figma refresh Dec 9): the title row stays at the top while the side nav scrolls. It reaches up over the side nav's top padding
    (the same place at rest) and paints the chrome background, so rows scroll under it. */
-.ifs-sidenav__title{position:sticky;top:0;z-index:1;margin-top:calc(-1 * var(--space-300));height:calc(var(--size-control-s) + var(--space-100) + var(--space-300));
-  padding-top:calc(var(--space-100) + var(--space-300));background:var(--color-surface-overlay)}
+.ifs-sidenav__title{position:sticky;top:0;z-index:1;margin-top:calc(-1 * var(--space-300));height:calc(var(--size-control-s) + var(--space-200));
+  padding-top:var(--space-200);background:var(--color-surface-overlay)} /* owner Dec 11: less room above the title (8 from the top, was 16) */
 .ifs-sidenav__title-text{flex:1;min-width:0;margin:0;color:var(--color-text);
   font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ifs-sidenav__content{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-300) 0;margin:0}
+.ifs-sidenav__title + .ifs-sidenav__content{padding-top:var(--space-500)} /* owner Dec 11: about twice the room between the title and the first row (was 12) */
 .ifs-sidenav__section{display:flex;flex-direction:column}
 .ifs-sidenav__group{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
 .ifs-sidenav__slot{display:flex;flex-direction:column;gap:var(--space-200);padding:var(--space-300) 0;min-height:0}
 .ifs-sidenav__content + .ifs-sidenav__slot{padding-top:0}
 /* View=Collapsed: 48px wide, only the expand button */
 .ifs-sidenav--collapsed{width:var(--layout-region-rail)}
-.ifs-sidenav--collapsed .ifs-sidenav__title{padding:calc(var(--space-100) + var(--space-300)) 0 0} /* NV-4: the sticky title reaches over the top padding */
+.ifs-sidenav--collapsed .ifs-sidenav__title{padding:var(--space-200) 0 0} /* NV-4: the sticky title reaches over the top padding; owner Dec 11: 8 from the top, as expanded */
 
 /* ---------- navigation-panel-atom ---------- */
 /* Parent / Child / Submenu: 40px row, inner 28px title with 4/8 padding, radius 4 */
@@ -115,9 +116,9 @@
   border-block-end:var(--border-width-default) solid var(--color-border);border-end-start-radius:var(--radius-control)}
 .ifs-tree__children > .ifs-tree__node:first-child::before{inset-block-start:calc(-1 * var(--tree-gap) - (var(--tree-row) - var(--tree-caret)) / 2)} /* from under the parent's caret */
 .ifs-tree__children > .ifs-tree__node:first-child:last-child::before{height:calc(var(--tree-gap) + (var(--tree-row) - var(--tree-caret)) / 2 + var(--tree-row) / 2 + var(--space-50))}
-/* In the SideNav: top-level rows keep the SideNav's 8 apart; rows inside a group or section sit close */
+/* In the SideNav every row sits close; space only comes with a section: its title (NavSubtitle) or the gap between sections
+   (owner Dec 11; top-level rows were 8 apart) */
 .ifs-sidenav .ifs-tree{--tree-gap:var(--space-0)}
-.ifs-sidenav__section:not(:has(> .ifs-nav-subtitle)) > .ifs-tree{gap:var(--space-200)}
 
 /* Subtitle: the group title, 30px, 12 above / 4 below (its own room, kept). 3-E3 (owner Dec 8): it shares the list group title TYPE with menus
    (12 bold capitals, tracking +0.3, --color-text-group-title: --font-list-group-title, selection.css); the string stays sentence case (rule 2.9). */

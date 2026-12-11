@@ -1,4 +1,0 @@
-import{I as o}from"./patterns-table-CN-Rvw7d.js";import{I as n}from"./theme-light-CC8qvlI8.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=o.find(s=>s.name==="SearchCard"),g={title:"More components/Table/SearchCard",component:n.SearchCard,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** search-card [patterns] (95:21751)"}},design:{type:"figma",url:"https://www.figma.com/design/KmmVU2D0kqWr0dC1xXNzWw/IFS-Design-System-Patterns?node-id=95-21751"}}},r={name:"All variants & states",render:()=>m.render()};var e,a,t;r.parameters={...r.parameters,docs:{...(e=r.parameters)==null?void 0:e.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(t=(a=r.parameters)==null?void 0:a.docs)==null?void 0:t.source}}};const f=["AllVariants"];export{r as AllVariants,f as __namedExportsOrder,g as default};
