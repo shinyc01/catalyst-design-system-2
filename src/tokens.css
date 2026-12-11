@@ -94,7 +94,7 @@
 --color-icon-warning:var(--palette-warning-500);
 --color-icon-completed:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* S3 (Nov 24): the completed StageProgress check: one step back from the current step (its bar is --color-border-completed) */
 /* Borders (softer · soft · base · strong; control, selected, input) */
---color-border-soft:var(--palette-core-300); /* owner Dec 10 (DD-U3, option C): Dark lines one step lighter, as Light got the same day (was core-200; Dec 3: solid, the old white 10 look on a card) */
+--color-border-soft:var(--palette-core-200); /* owner Dec 10, evening: back to core 200 (core 300 from DD-U3 read too bright on cards; Dec 3: solid, the old white 10 look on a card) */
 --color-border:var(--palette-core-400); /* owner Dec 10 (DD-U3, option C): Dark lines one step lighter (was core-300; Dec 3: solid, the old white 20 look on a card) */
 --color-border-strong:var(--palette-core-450); /* Dec 3 (owner, rule 1.4): solid, today's 40% look on the page; 3.19+ on every surface (was white 40) */
 --color-scroll-thumb:var(--palette-core-450); /* DD-U2 (owner Dec 9): the scrollbar thumb (ScrollArea and the kit scrollbar .ifs-scroll); 4.04 page, 3.63 raised, 3.18 raised in raised, 4.38 drawer / popover glass (WCAG 1.4.11; was --color-background-neutral, 1.26–1.62) */
@@ -117,7 +117,7 @@
 --color-border-accent-blue:var(--palette-info-500); /* reserved (Figma role): not read by the kit yet (final check TK-27); Nov 30: was the held --border-blue */
 --color-border-selected:var(--palette-core-1000);
 --color-border-transparent:var(--palette-white-alpha-0);
---color-border-softer:var(--palette-core-200); /* owner Dec 4: core 150 was too faint to see (was core 150). Disabled edges (exempt). owner Dec 10 (DD-U3): stays put, now one step below --color-border-soft (softer ≤ soft) */
+--color-border-softer:var(--palette-core-200); /* owner Dec 4: core 150 was too faint to see (was core 150). Disabled edges (exempt). owner Dec 10 (DD-U3): stays put; the same step as --color-border-soft again since the soft line went back to core 200 (Dec 10, evening; softer ≤ soft) */
 --color-border-button:var(--palette-core-600); /* the Secondary button edge at rest: 1-B5 F toned down by 1-B7 I (owner Dec 7), core 600 (was the base edge, core 300); the Tertiary has its own edge roles since 1-B1 */
 --color-border-button-hover:var(--palette-core-750); /* the Secondary button edge on hover: 1-B7 I (owner Dec 7), core 750 (was the strong edge) */
 --color-border-button-tertiary:var(--color-border); /* 1-B1 B3 (owner Dec 7): the Tertiary edge at rest, its own role (no longer shared with the Secondary); follows --color-border (one step lighter, owner Dec 10 (DD-U3)) */
