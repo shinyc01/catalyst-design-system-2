@@ -336,7 +336,7 @@
 --color-icon-handle:var(--color-icon-soft); /* drag handle on chart cards: the soft icon grey, like every other drag handle (owner Dec 4; was lavender 350) */
 --color-border-chart-gap:var(--palette-core-60); /* the gap stroke between pie and donut slices */
 --color-border-on-overlay:var(--palette-core-200); /* field edge on an overlay surface (compare dropdown). Owner Dec 11: core 200, the soft line's step (rule 1.4: no line at rest below core 200; was core 120, then core 300 on Dec 10) */
---color-border-soft-hover:var(--palette-core-400); /* owner Dec 10 (F3): two steps above the soft line at rest, so a hover edge shows (was core-200, the same as rest). Kept on Dec 11 when the other Dark lines went back; owner to confirm */
+--color-border-soft-hover:var(--palette-core-400); /* owner Dec 10 (F3): two steps above the soft line at rest, so a hover edge shows (was core-200, the same as rest). Owner Dec 11: stays core 400, seen live against 200 and 300 */
 --color-border-pin-label:var(--palette-slate-700);--color-shadow-label:var(--palette-black-alpha-70); /* text outline and glow on map pin labels */
 --color-text-on-solid-softer:var(--palette-core-750); /* Dec 3: solid (was white 75%; rule 1.4) */ /* tertiary text on a solid fill */
 --color-shadow-soft:var(--palette-black-alpha-15);--color-shadow-softer:var(--palette-black-alpha-4);--color-shadow-cursor:var(--palette-black-alpha-16);

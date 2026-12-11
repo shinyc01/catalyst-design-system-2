@@ -217,7 +217,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
   - **Changed**
     - Dark `--color-border` core 300 (was core 400) and `--color-border-floating` core 200 (was core 300): owner Dec 11 took back DD-U3 (Dec 10). `--color-border-soft` stays core 200.
     - Rule 1.4: no line at rest below core 200 in Dark; lower steps only for pressed and disabled. `--color-border-on-overlay` (compare dropdown field edge) core 200 (was core 300).
-    - `--color-border-soft-hover` stays core 400 (F3), owner to confirm. Light unchanged.
+    - `--color-border-soft-hover` stays core 400 (F3; owner confirmed Dec 11). Light unchanged.
 - **2.0.15** (Dec 10): the Dark soft line back to core 200; no divider between side nav groups; no white box behind the Light side nav title; every docs foundation page rewritten.
   - **Changed**
     - `SideNav` / `NavSubtitle`: no divider line between groups (owner Dec 10, evening; was 3-E3, Dec 8). The group title's own space separates them. Menus and select lists keep their group dividers.
