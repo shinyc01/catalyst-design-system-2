@@ -1,4 +1,4 @@
-import{I as i}from"./forms-BTLot0jg.js";import{I as r}from"./theme-light-EJk-oC2y.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const o=i.find(n=>n.name==="Switch"),w={title:"Inputs/Switch",component:r.Switch,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** switch-molecule (88:22668), switch-atom (88:23960)
+import{I as i}from"./forms-7W74TVCu.js";import{I as r}from"./theme-light-EJk-oC2y.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const o=i.find(n=>n.name==="Switch"),w={title:"Inputs/Switch",component:r.Switch,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** switch-molecule (88:22668), switch-atom (88:23960)
 
 
 Use: Labelled on/off setting that applies immediately.

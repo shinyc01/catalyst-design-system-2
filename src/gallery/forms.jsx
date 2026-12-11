@@ -207,7 +207,7 @@ export default IFS_GALLERY;
             <Checkbox checked={v.notify} onChange={() => setV(o => ({ ...o, notify: !o.notify }))}>Tell the portfolio owner when it’s saved</Checkbox>
             <div style={{ display: 'flex', gap: 'var(--space-200)' }}>
               <Button type="primary" loading={busy} onClick={save}>Save</Button>
-              <Button type="tertiary" disabled={busy} onClick={() => { setV(FILLED); setTried(false); }}>Cancel</Button>
+              <Button type="tertiary" disabled={busy} disabledReason="Wait for the save to finish." onClick={() => { setV(FILLED); setTried(false); }}>Cancel</Button>
             </div>
           </div>
         </Form>
