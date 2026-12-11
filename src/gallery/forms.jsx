@@ -75,6 +75,9 @@ export default IFS_GALLERY;
   </> });
 
   IFS_GALLERY.push({ name: 'NumberField', figma: 'none yet (code first: 2-B, owner Dec 7 + Dec 8; built on text-field-organism)', render: () => <>
+    <Row label="required (rule 14.4)">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY27" format="money" required />)}
+    </Row>
     <Row label="money (exact in the field, compact under it)">
       {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY27" format="money" min={0} max={50000000} defaultValue={2400000} />)}
     </Row>
@@ -221,5 +224,32 @@ export default IFS_GALLERY;
   </> });
   IFS_GALLERY.push({ name: 'RequiredNote', figma: 'Form card: the note at the top (IF-17, rule 14.4)', render: () => <>
     <Row label="default text"><RequiredNote /></Row>
+  </> });
+}
+
+// Label (owner Dec 11): the field label on its own, the same look as a TextField's label.
+{
+  const { Label, TextField, Checkbox, Slider } = IFS;
+  const Row = ({ label, children }) => <div className="g-row" style={{ alignItems: 'flex-start' }}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
+  IFS_GALLERY.push({ name: 'Label', figma: 'the label of text-field-organism (210:77559): Label/M/medium; no Figma component of its own', render: () => <>
+    <Row label="default · required · hint · disabled">
+      <Label htmlFor="g-l1">Investment name</Label>
+      <Label htmlFor="g-l1" required>Investment name</Label>
+      <Label htmlFor="g-l1" hint="The name people see in lists.">Investment name</Label>
+      <Label htmlFor="g-l1" disabled>Investment name</Label>
+    </Row>
+    <Row label="matches the field label">
+      <div style={{ width: 280 }}><TextField id="g-l1" label="Investment name" required /></div>
+      <div style={{ width: 280 }}><Label as="span" id="g-l2" required>Investment name</Label><div className="t-body-m-regular" aria-labelledby="g-l2">(any control)</div></div>
+    </Row>
+    <Row label="naming a group built by hand (fieldset legend)">
+      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+        <Label as="legend" required>Send updates to</Label>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-200)' }}>
+          <Checkbox defaultChecked>Portfolio owner</Checkbox>
+          <Checkbox>Finance reviewer</Checkbox>
+        </div>
+      </fieldset>
+    </Row>
   </> });
 }

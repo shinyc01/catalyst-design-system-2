@@ -50,6 +50,21 @@ function Form({ busy = false, children, className, ...rest }) {
 // useFormBusy(): true inside a busy IFS.Form (for custom fields that should lock with the kit fields).
 function useFormBusy() { return React.useContext(FormsBusyCtx); }
 
+// Label (owner Dec 11): the field label on its own, for a control that has no label of its own: a group of checkboxes or radios
+// built by hand, a slider, a custom picker. Same look as every field label (3-J: Label/M/medium in --color-text-label), the *
+// when required (rule 14.4), the (?) hint (IF-4) and the disabled colour.
+// Props: children = the label text, htmlFor (names one control: a <label>), as label|legend|span (legend = first child of a
+// <fieldset> naming a group; span = named by aria-labelledby, pass id), id, required, hint, disabled.
+function Label({ children, htmlFor, as, id, required, hint, disabled, className, style, ...rest }) {
+  const Tag = as || 'label';
+  return (
+    <div className={IFS.cx('ifs-field__title', 'ifs-label', disabled && 'ifs-label--disabled', className)} style={style}>
+      <Tag className="ifs-field__label" id={id} htmlFor={Tag === 'label' ? htmlFor : undefined} {...rest}>{children}{required && <RequiredMark />}</Tag>
+      {hint && <FieldHint hint={hint} />}
+    </div>
+  );
+}
+
 // IF-17 (Figma Form card + rule 14.4): the note at the top of a form with any required field. Body/M in text soft. children = the text.
 function RequiredNote({ children = 'Fields marked * are required.', className, ...rest }) {
   return <p className={IFS.cx('ifs-required-note', className)} {...rest}>{children}</p>;
@@ -589,5 +604,5 @@ function Switch({ size = 'm', checked, defaultChecked = false, onChange, disable
   );
 }
 
-Object.assign(IFS, { useTypewriter, useCooperWriting, FieldCaret, FieldHint, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch });
-export { FieldHint, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch };
+Object.assign(IFS, { useTypewriter, useCooperWriting, FieldCaret, FieldHint, Label, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch });
+export { FieldHint, Label, Form, useFormBusy, RequiredNote, focusFirstError, RequiredMark, FieldErrorIcon, FieldWarningIcon, fieldMessage, TextField, TextArea, NumberField, Search, Checkbox, CheckboxGroup, Radio, RadioGroup, Switch };

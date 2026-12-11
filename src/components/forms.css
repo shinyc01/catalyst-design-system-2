@@ -9,6 +9,9 @@
 /* 3-J (owner Dec 8): one label for every control, Label/M/medium in --color-text-label (= --color-text) at every size and in rest, hover, focus,
    typing, error and read-only; disabled keeps --color-text-disabled. Was Label/L at size l in text softer, brightening while engaged. */
 .ifs-field__label{flex:1;min-width:0;color:var(--color-text-label);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking) /* Label/M/medium */}
+.ifs-label{margin-block-end:var(--space-100)} /* Label (Dec 11): the gap a field keeps between its label and its control */
+.ifs-label--disabled .ifs-field__label{color:var(--color-text-disabled)}
+legend.ifs-field__label{padding:0;float:none}
 .ifs-field__required{margin-inline-start:var(--space-50);color:inherit /* the required marker (rule 14.4): the label's own colour, so it never reads as an error */}
 .ifs-field__hint{color:var(--color-icon-softer);display:inline-flex;cursor:help}
 /* IF-4: the hint icon is a button with a 24 target (16 icon + 4 round it, pulled back by the same 4, so the title row keeps its height) */

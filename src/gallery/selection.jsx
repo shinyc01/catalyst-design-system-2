@@ -43,7 +43,7 @@ export default IFS_GALLERY;
   IFS_GALLERY.push({ name: 'MultiSelect', figma: 'multiple-select-organism (3273:33904) · multiple-select-atom (3200:7897) · multiple-select-list-atom (3273:32692)', render: () => <>
     {[['default', {}], ['hover', { state: 'hover' }], ['focus', { state: 'focus' }], ['open', { state: 'open' }],
       ['loading', { loading: true, defaultValue: [1, 2, 3] }], ['filled', { defaultValue: [1, 2, 3] }], ['overflow', { defaultValue: [1, 2, 3, 4, 5, 6, 7, 8] }],
-      ['error', { error: 'Select at least one option' }], ['disabled', { disabled: true }]].map(([n, p]) => (
+      ['error', { error: 'Select at least one option' }], ['disabled', { disabled: true }], ['required (rule 14.4)', { required: true }]].map(([n, p]) => (
       <Row key={n} label={n}>
         {sizes.map(z => <div key={z} style={{ width: z === 'quiet' ? 120 : 340 }}><MultiSelect {...sz(z)} label="Label" options={OPTS} {...p} /></div>)}
       </Row>
@@ -175,5 +175,6 @@ export default IFS_GALLERY;
       <div style={{ width: 240 }}><TimePicker label="Start time" error="Enter a time, for example 9:30 AM" /></div>
     </Row>
     <Row label="24-hour clock" style={{ alignItems: 'flex-start' }}><div style={{ width: 240 }}><TimePicker label="Start time" hour12={false} defaultValue="15:45" /></div></Row>
+    <Row label="required (rule 14.4)" style={{ alignItems: 'flex-start' }}><div style={{ width: 240 }}><TimePicker label="Start time" required /></div></Row>
   </> });
 }

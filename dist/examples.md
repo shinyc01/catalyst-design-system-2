@@ -1211,6 +1211,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
         <PhoneField size={z} label="Read-only (2-A)" hint="Hint" readOnly defaultValue="(123)456-7890" />
         <PhoneField size={z} label="Disabled" hint="Hint" description="{text}" disabled />
         <PhoneField size={z} label="Focus" hint="Hint" description="{text}" state="focus" />
+        <PhoneField size={z} label="Required (rule 14.4)" hint="Hint" description="{text}" required />
         <PhoneField size={z} label="Cooper" hint="Hint" description="{text}" cooper />
         <PhoneField size={z} label="Cooper writing" hint="Hint" description="{text}" generating defaultValue="(123)" />
       </div>
@@ -1277,6 +1278,31 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
+### Label
+```jsx
+  IFS_GALLERY.push({ name: 'Label', figma: 'the label of text-field-organism (210:77559): Label/M/medium; no Figma component of its own', render: () => <>
+    <Row label="default · required · hint · disabled">
+      <Label htmlFor="g-l1">Investment name</Label>
+      <Label htmlFor="g-l1" required>Investment name</Label>
+      <Label htmlFor="g-l1" hint="The name people see in lists.">Investment name</Label>
+      <Label htmlFor="g-l1" disabled>Investment name</Label>
+    </Row>
+    <Row label="matches the field label">
+      <div style={{ width: 280 }}><TextField id="g-l1" label="Investment name" required /></div>
+      <div style={{ width: 280 }}><Label as="span" id="g-l2" required>Investment name</Label><div className="t-body-m-regular" aria-labelledby="g-l2">(any control)</div></div>
+    </Row>
+    <Row label="naming a group built by hand (fieldset legend)">
+      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+        <Label as="legend" required>Send updates to</Label>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-200)' }}>
+          <Checkbox defaultChecked>Portfolio owner</Checkbox>
+          <Checkbox>Finance reviewer</Checkbox>
+        </div>
+      </fieldset>
+    </Row>
+  </> });
+```
+
 ### Form
 ```jsx
   IFS_GALLERY.push({ name: 'Form', figma: 'Form card (Figma Forms page; IF-17 to IF-20); not a component of its own in Figma', render: () => <>
@@ -1328,6 +1354,9 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
 ### NumberField
 ```jsx
   IFS_GALLERY.push({ name: 'NumberField', figma: 'none yet (code first: 2-B, owner Dec 7 + Dec 8; built on text-field-organism)', render: () => <>
+    <Row label="required (rule 14.4)">
+      {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY27" format="money" required />)}
+    </Row>
     <Row label="money (exact in the field, compact under it)">
       {['l', 'm'].map(z => <NumberField key={z} size={z} style={W} label="Budget for FY27" format="money" min={0} max={50000000} defaultValue={2400000} />)}
     </Row>
@@ -3099,7 +3128,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   IFS_GALLERY.push({ name: 'MultiSelect', figma: 'multiple-select-organism (3273:33904) · multiple-select-atom (3200:7897) · multiple-select-list-atom (3273:32692)', render: () => <>
     {[['default', {}], ['hover', { state: 'hover' }], ['focus', { state: 'focus' }], ['open', { state: 'open' }],
       ['loading', { loading: true, defaultValue: [1, 2, 3] }], ['filled', { defaultValue: [1, 2, 3] }], ['overflow', { defaultValue: [1, 2, 3, 4, 5, 6, 7, 8] }],
-      ['error', { error: 'Select at least one option' }], ['disabled', { disabled: true }]].map(([n, p]) => (
+      ['error', { error: 'Select at least one option' }], ['disabled', { disabled: true }], ['required (rule 14.4)', { required: true }]].map(([n, p]) => (
       <Row key={n} label={n}>
         {sizes.map(z => <div key={z} style={{ width: z === 'quiet' ? 120 : 340 }}><MultiSelect {...sz(z)} label="Label" options={OPTS} {...p} /></div>)}
       </Row>
@@ -3233,6 +3262,7 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
       <div style={{ width: 240 }}><TimePicker label="Start time" error="Enter a time, for example 9:30 AM" /></div>
     </Row>
     <Row label="24-hour clock" style={{ alignItems: 'flex-start' }}><div style={{ width: 240 }}><TimePicker label="Start time" hour12={false} defaultValue="15:45" /></div></Row>
+    <Row label="required (rule 14.4)" style={{ alignItems: 'flex-start' }}><div style={{ width: 240 }}><TimePicker label="Start time" required /></div></Row>
   </> });
 ```
 

@@ -1358,6 +1358,15 @@ IF-4 (Figma "the help icon opens a tooltip", WCAG 1.4.13 / 3.3.5; rule 14.11): t
 Tooltip on hover and keyboard focus (was a native title on an image). Shared by TextField, TextArea, NumberField, PhoneField and Slider.
 `function FieldHint({ hint, className })`
 
+### Label
+**Tier:** Component
+Label (owner Dec 11): the field label on its own, for a control that has no label of its own: a group of checkboxes or radios
+built by hand, a slider, a custom picker. Same look as every field label (3-J: Label/M/medium in --color-text-label), the *
+when required (rule 14.4), the (?) hint (IF-4) and the disabled colour.
+Props: children = the label text, htmlFor (names one control: a <label>), as label|legend|span (legend = first child of a
+<fieldset> naming a group; span = named by aria-labelledby, pass id), id, required, hint, disabled.
+`function Label({ children, htmlFor, as, id, required, hint, disabled, className, style, ...rest })`
+
 ### Form
 **Tier:** Component
 IF-18 (Figma Form card: "while it sends, the primary button shows the loader and the form locks"): IFS.Form busy locks every kit field
