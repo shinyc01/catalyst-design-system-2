@@ -1,0 +1,4 @@
+import{I as n}from"./canvas-Bmi6PmJ9.js";import{I as a}from"./theme-light-CC8qvlI8.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=n.find(s=>s.name==="ToolGroup"),A={title:"Map & Canvas/ToolGroup",component:a.ToolGroup,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** none (kit-only: ghost icon buttons M in the map cluster box; pick one or actions, 3-C, owner Dec 8)"}}}},o={name:"All variants & states",render:()=>i.render()};var r,e,t;o.parameters={...o.parameters,docs:{...(r=o.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(t=(e=o.parameters)==null?void 0:e.docs)==null?void 0:t.source}}};const G=["AllVariants"];export{o as AllVariants,G as __namedExportsOrder,A as default};
