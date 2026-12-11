@@ -1,4 +1,4 @@
-import{I as r}from"./selection-BMWmlu-D.js";import{I as a}from"./theme-light-Ba_ZOq8v.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=r.find(n=>n.name==="Combobox"),u={title:"Selection/Combobox",component:a.Combobox,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** signle-combobox-organism (3375:5415)
+import{I as r}from"./selection-BHR6GKVq.js";import{I as a}from"./theme-light-Ba_ZOq8v.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=r.find(n=>n.name==="Combobox"),u={title:"Selection/Combobox",component:a.Combobox,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** signle-combobox-organism (3375:5415)
 
 
 Use: Single choice where the user types to filter the list.

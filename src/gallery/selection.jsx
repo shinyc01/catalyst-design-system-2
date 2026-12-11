@@ -116,16 +116,16 @@ export default IFS_GALLERY;
   </> });
 
   IFS_GALLERY.push({ name: 'Chip', figma: 'chips (832:235895)', render: () => <>
-    {[false, true].map(sel => <Row key={String(sel)} label={sel ? 'selected' : 'unselected'}>
+    {[false, true].map(sel => <Row key={String(sel)} label={sel ? 'selection (default) · selected' : 'selection (default) · unselected'}>
       {[undefined, 'hover', 'pressed'].map(s => <Chip key={s || 'd'} defaultSelected={sel} state={s} iconLeft="system-star-favourite" iconRight="system-heart">{'{label}'}</Chip>)}
       <Chip defaultSelected={sel} disabled iconLeft="system-star-favourite" iconRight="system-heart">{'{label}'}</Chip>
       <Chip defaultSelected={sel} state="focus" iconLeft="system-star-favourite" iconRight="system-heart">{'{label}'}</Chip>
     </Row>)}
-    <Row label="suggestion (2.0.11, SO-4)"><Chip kind="suggestion">Replacement</Chip><Chip kind="suggestion">Feeder</Chip></Row>
-    <Row label="options">
+    <Row label="input (kind=&quot;input&quot;: a value someone chose; only removes)"><Chip kind="input" onRemove={() => {}}>Investments</Chip><Chip kind="input" onRemove={() => {}}>Assets</Chip></Row>
+    <Row label="suggestion (kind=&quot;suggestion&quot;: runs once; 2.0.11, SO-4)"><Chip kind="suggestion">Replacement</Chip><Chip kind="suggestion">Feeder</Chip></Row>
+    <Row label="options (selection chips)">
       <Chip indicator="warning">Indicator</Chip>
       <Chip counter={3}>Counter</Chip>
-      <Chip kind="input" onRemove={() => {}}>Input (removable)</Chip>
     </Row>
   </> });
 

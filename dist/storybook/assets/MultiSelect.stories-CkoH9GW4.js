@@ -1,4 +1,4 @@
-import{I as i}from"./selection-BMWmlu-D.js";import{I as a}from"./theme-light-Ba_ZOq8v.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const r=i.find(o=>o.name==="MultiSelect"),u={title:"Selection/MultiSelect",component:a.MultiSelect,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** multiple-select-organism (3273:33904) · multiple-select-atom (3200:7897) · multiple-select-list-atom (3273:32692)
+import{I as i}from"./selection-BHR6GKVq.js";import{I as a}from"./theme-light-Ba_ZOq8v.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const r=i.find(o=>o.name==="MultiSelect"),u={title:"Selection/MultiSelect",component:a.MultiSelect,tags:["autodocs"],parameters:{docs:{description:{component:`**Figma:** multiple-select-organism (3273:33904) · multiple-select-atom (3200:7897) · multiple-select-list-atom (3273:32692)
 
 
 Use: Choosing several options.

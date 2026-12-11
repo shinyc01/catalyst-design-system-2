@@ -28,7 +28,7 @@ How to read an entry: `### <Figma set name> · <kit component>` (no kit name = a
 | Value on a scale or range | `Slider` | `TextField` |
 | Date or range | `DatePicker` / `Calendar` | `TextField` |
 | Time of day | `TimePicker` (2.0.11) | `NumberField` with a unit (durations) |
-| Applied filter value or suggestion, clickable | `Chip` | `Badge` (read-only) |
+| Filter choice, chosen value or suggestion, clickable (never applied filters, SR-4) | `Chip` | `Badge` (read-only) |
 | A row of quick-filter chips (only where a table or map needs filters beyond its column filters, rule 14.5) | `ChipRow` (one line: quick filters scroll with a fade; removable set values `fold` into "+N", B5) | chips that wrap and push the content down; a row of applied-filter chips (they live behind the filter button, SR-4) |
 | Read-only category (Badge) or status (Indicator, Status) | `Badge`, `Indicator` | `Chip` |
 | Status that matters (risk, health) | `Status kind="risk"` | `Indicator` with no text (dot only) |
