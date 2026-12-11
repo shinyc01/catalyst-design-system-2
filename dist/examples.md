@@ -1277,6 +1277,22 @@ Working usage of each component, from the kit gallery (src/gallery). Printed by 
   </> });
 ```
 
+### Form
+```jsx
+  IFS_GALLERY.push({ name: 'Form', figma: 'Form card (Figma Forms page; IF-17 to IF-20); not a component of its own in Figma', render: () => <>
+    <Row label="a form (try it: clear a required field and Save)"><ExampleForm /></Row>
+    <Row label="saved with fields missing"><ExampleForm start="errors" /></Row>
+    <Row label="while it saves (busy: read-only fields, loader on Save)"><ExampleForm start="saving" /></Row>
+  </> });
+```
+
+### RequiredNote
+```jsx
+  IFS_GALLERY.push({ name: 'RequiredNote', figma: 'Form card: the note at the top (IF-17, rule 14.4)', render: () => <>
+    <Row label="default text"><RequiredNote /></Row>
+  </> });
+```
+
 ### TextField
 ```jsx
   IFS_GALLERY.push({ name: 'TextField', figma: 'text-field-organism (210:77559)', render: () => <>

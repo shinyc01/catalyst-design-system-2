@@ -169,3 +169,57 @@ export default IFS_GALLERY;
       <Row label="loading (IF-16)"><Switch loading>Sync with ERP</Switch><Switch loading defaultChecked>Sync with ERP</Switch></Row>
   </> });
 }
+
+// Form (owner Dec 11): a whole form, like AppShell for the frame. IFS.Form locks its fields while it saves (busy), RequiredNote sits
+// at the top, required fields show *, a missing value says what's needed (14.21), focusFirstError moves focus and reads the count (9.19).
+{
+  const { Form, RequiredNote, TextField, TextArea, NumberField, Select, Checkbox, Button } = IFS;
+  const Row = ({ label, children }) => <div className="g-row" style={{ alignItems: 'flex-start' }}><span className="g-label t-body-m-regular">{label}</span>{children}</div>;
+  const FILLED = { name: 'Substation 12 refurb', portfolio: 'Substations', budget: 1200000, notes: '', notify: true };
+  const EMPTY = { name: '', portfolio: null, budget: null, notes: '', notify: true };
+  const ExampleForm = ({ start = 'filled' }) => {
+    const ref = React.useRef(null);
+    const [v, setV] = React.useState(start === 'errors' ? EMPTY : FILLED);
+    const [tried, setTried] = React.useState(start === 'errors');
+    const [busy, setBusy] = React.useState(start === 'saving');
+    const set = k => x => setV(o => ({ ...o, [k]: x }));
+    const err = {
+      name: tried && !v.name.trim() ? 'Enter a name.' : undefined,
+      portfolio: tried && !v.portfolio ? 'Choose a portfolio.' : undefined,
+      budget: tried && v.budget == null ? 'Enter a budget.' : undefined,
+    };
+    const save = e => {
+      if (e && e.preventDefault) e.preventDefault();
+      setTried(true);
+      if (!v.name.trim() || !v.portfolio || v.budget == null) { setTimeout(() => IFS.focusFirstError(ref.current), 0); return; }
+      setBusy(true);
+      setTimeout(() => { setBusy(false); setTried(false); }, 1600);
+    };
+    return (
+      <div ref={ref} style={{ width: 448 }}>
+        <Form busy={busy} onSubmit={save} noValidate aria-label="New investment">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-400)' }}>
+            <RequiredNote />
+            <TextField label="Investment name" required value={v.name} onChange={set('name')} error={err.name} />
+            <Select label="Portfolio" required options={['Substations', 'Fleet', 'Transmission', 'Facilities']} value={v.portfolio} onChange={set('portfolio')} error={err.portfolio} />
+            <NumberField label="Budget" required format="money" value={v.budget} onChange={set('budget')} error={err.budget} description="The total over the plan period." />
+            <TextArea label="Notes" size="m" value={v.notes} onChange={set('notes')} />
+            <Checkbox checked={v.notify} onChange={() => setV(o => ({ ...o, notify: !o.notify }))}>Tell the portfolio owner when it’s saved</Checkbox>
+            <div style={{ display: 'flex', gap: 'var(--space-200)' }}>
+              <Button type="primary" loading={busy} onClick={save}>Save</Button>
+              <Button type="tertiary" disabled={busy} onClick={() => { setV(FILLED); setTried(false); }}>Cancel</Button>
+            </div>
+          </div>
+        </Form>
+      </div>
+    );
+  };
+  IFS_GALLERY.push({ name: 'Form', figma: 'Form card (Figma Forms page; IF-17 to IF-20); not a component of its own in Figma', render: () => <>
+    <Row label="a form (try it: clear a required field and Save)"><ExampleForm /></Row>
+    <Row label="saved with fields missing"><ExampleForm start="errors" /></Row>
+    <Row label="while it saves (busy: read-only fields, loader on Save)"><ExampleForm start="saving" /></Row>
+  </> });
+  IFS_GALLERY.push({ name: 'RequiredNote', figma: 'Form card: the note at the top (IF-17, rule 14.4)', render: () => <>
+    <Row label="default text"><RequiredNote /></Row>
+  </> });
+}
