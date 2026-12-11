@@ -66,7 +66,7 @@ The Catalyst word list (rule 8.43). Terms are settled; a definition with "confir
 | Duplicate | making a copy in the same place ("Duplicate scenario") | Copy (for objects), Clone | 8.12 |
 | Copy | the clipboard ("Copy link") | Duplicate (for clipboard) | 8.12 |
 | Save | keeping edits | Submit, Apply (for forms), OK, Done (in edit forms) | 8.10 |
-| Apply | applying filters or a setting without leaving | Save (for filters), OK, Apply (for a Cooper suggestion: name the change) | 8.10 |
+| Apply | applying a setting without leaving (filters apply at once, with no Apply button: rule 14.5) | Save (for filters), OK, Apply (for a Cooper suggestion: name the change) | 8.10 |
 | Send for approval | starting the approval chain | Submit, Sign off | 8.10 |
 | Approve / Request revisions / Reject | approver decisions; "Request revisions" sends the item back to its author. After "Request revisions" the status is "Needs revision" and the toast "Revisions requested" (description "Sent back to {name}."). The reviewer’s disabled button then reads "Revisions requested", the action’s past tense like "Approved". The ban on Accept and Decline is for approver decisions in the approval chain only; invitations (Accept, Decline) and Cooper recommendations (Decline) may use them. | Accept, Decline, Return, Sign off, Request changes, Request more information, Request more info | 8.9 |
 | Export / Import | files out of or into the product ("Export plan (CSV)") | Download (for export), Upload (for import) | 8.12 |

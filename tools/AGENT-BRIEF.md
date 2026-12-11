@@ -1,5 +1,7 @@
 # Brief for agents adding a component family
 
+> For people maintaining the kit only. It doesn't apply to products built from the design: the kit is a design reference, not a production library.
+
 You are adding components to a React code kit that must match the Figma **IFS Design System** EXACTLY (file key `atgUmwcA1AE5sjFoWBT7ar`). Kit folder: `/Users/schu/Documents/CLAUDE_NEW/CODE/ifs-ds-kit`.
 
 ## Read first

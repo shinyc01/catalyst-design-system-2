@@ -631,7 +631,7 @@
     },
     {
       "use": "Apply",
-      "for": "applying filters or a setting without leaving",
+      "for": "applying a setting without leaving (filters apply at once, with no Apply button: rule 14.5)",
       "avoid": [
         "Save (for filters)",
         "OK",

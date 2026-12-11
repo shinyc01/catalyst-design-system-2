@@ -1,5 +1,7 @@
 # Brief for agents adding a pattern from the Patterns file
 
+> For people maintaining the kit only. It doesn't apply to products built from the design: the kit is a design reference, not a production library.
+
 You are adding one pattern page from the Figma file **IFS Design System Patterns** (key `KmmVU2D0kqWr0dC1xXNzWw`) to the IFS DS code kit at `/Users/schu/Documents/CLAUDE_NEW/CODE/new-cl-design-system/ifs-kit`.
 
 Patterns are full screens and flows assembled from IFS Design System components, plus written rules on the canvas: sticky notes and description text. The kit must end up able to rebuild the pattern exactly, and the guide must teach an AI when and how to use it.

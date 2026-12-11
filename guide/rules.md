@@ -1,8 +1,10 @@
-# Catalyst Design System 2.0.16 — rules
+# Catalyst Design System 2.0.17 — rules
 
 The one rulebook. Each rule is stated once; other files point here by number (e.g. "rule 3.9").
 Values are Spacious / Comfortable / Compact unless a rule says otherwise. Comfortable is the default.
 Components and patterns: [components.md](components.md). Props: [`dist/api.md`](../dist/api.md). Figma keys, nodes and review items: [figma.json](figma.json). Where Figma and the kit differ (the Figma pass list, rule 11.1): [figma-differences.md](figma-differences.md).
+**Scope:** the kit is a design reference, not a production library (owner Dec 11). Rules that name `IFS.*` components, class names or props describe the kit and prototypes made with it; a product built in another stack matches what they produce (values, sizes, states, behaviour and words), not the code.
+
 When Figma frames and Figma notes disagree, the notes win. Decided rules win over the code: where the code differs from a rule, it’s a bug, so report it (decided Nov 26). The code wins only for values the guides merely describe (sizes, tokens).
 
 ---
