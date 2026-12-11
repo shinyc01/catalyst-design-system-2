@@ -2,7 +2,7 @@
 
 > The design system for IFS Copperleaf, enterprise investment planning software: a coded React kit (window.IFS) with tokens, components, rules and patterns. Build screens from IFS.* components and var(--…) tokens only, never raw values. Dark is the default theme; three densities (spacious, comfortable, compact). Light is a draft and not in the kit yet.
 
-Kit 2.0.15, synced into this site 2026-12-11. Links are relative to this file.
+Kit 2.0.16, synced into this site 2026-12-11. Links are relative to this file.
 
 ## Kit files (plain text; read these first)
 

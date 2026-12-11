@@ -7,14 +7,14 @@
 <title>DataVizBar – Components – Catalyst Design System</title>
 <meta name="description" content="DataVizBar: One bar; Background = the meter track.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612110352">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612110352">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612110352">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612110352">
+<link rel="stylesheet" href="../assets/light.css?v=202612111738">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612111738">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612111738">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612111738">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612110352">
-<link rel="stylesheet" href="../assets/components.css?v=202612110352">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612110352">
+<link rel="stylesheet" href="../assets/site.css?v=202612111738">
+<link rel="stylesheet" href="../assets/components.css?v=202612111738">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612111738">
 </head>
 <body data-root="../" data-page="data-viz-bar" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -27,7 +27,7 @@
   <header class="d-head">
     <div class="d-eyebrow"><a class="d-anchor" href="index.html">Components</a> · <a class="d-anchor" href="index.html#dataviz">8 · Data visualisation</a></div>
     <h1>DataVizBar</h1>
-    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 10, 2026 (kit 2.0.15)</span><span><code>IFS.DataVizBar</code></span><span>Figma: bar-atom</span></div>
+    <div class="cp-meta" data-pagefind-ignore><span class="d-status d-status--info" title="Not reviewed yet: works and can be used, but its design review is still to come, so it may change.">Not reviewed yet</span><span>Works and can be used; its design review is still to come, so it may change.</span><span>Updated Dec 11, 2026 (kit 2.0.16)</span><span><code>IFS.DataVizBar</code></span><span>Figma: bar-atom</span></div>
     <p class="d-lead">One bar; Background = the meter track.</p>
     <div id="review-slot" data-component="DataVizBar"></div>
   </header>
@@ -109,7 +109,7 @@
   <section class="d-section" aria-labelledby="props" data-pagefind-weight="0.3">
     <h2 id="props">Props</h2>
     <div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>default</code></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>color</code></td><td><code>1</code></td><td>categorical slot (default 1) or a data-viz token (old group names with step still work)</td></tr><tr><td><code>step</code></td><td><code>4</code></td><td>still work</td></tr><tr><td><code>children</code></td><td><span class="d-softer">—</span></td><td>the value label (show-value, absent = hidden).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr><tr><td><code>style</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
-    <details class="d-code-more"><summary>Full kit notes for <code>IFS.DataVizBar</code></summary><div class="d-kitnotes"><p>Figma: bar-atom (4457:32996)</p><p>Props: state default|hover|out-of-focus|background|loading, color = categorical slot (default 1) or a data-viz token (old group names</p><p>with step still work), children = the value label (show-value, absent = hidden). Fills its parent. Hover keeps the full colour;</p><p>out-of-focus is dimmed (Dark darkens, Light mixes with the card, never transparent).</p><p>The value inside the bar takes --color-text or --color-text-inverse, whichever contrasts more with the bar's colour (G2 #18; as</p><p>the slice labels, <a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>): white on the dark slots, black on the light ones.</p><pre class="d-code"><code>function DataVizBar({ state = 'default', color = 1, step = 4, children, className, style, ...rest })</code></pre></div></details>
+    <details class="d-code-more"><summary>Full kit notes for <code>IFS.DataVizBar</code></summary><div class="d-kitnotes"><p>Figma: bar-atom (4457:32996)</p><p>Props: state default|hover|out-of-focus|background|loading, color = categorical slot (default 1) or a data-viz token (old group names</p><p>with step still work), children = the value label (show-value, absent = hidden). Fills its parent. Hover keeps the full colour;</p><p>out-of-focus is dimmed (Dark darkens, Light mixes with the card, never transparent).</p><p>The value inside the bar takes --color-text-on-solid (white) or --color-text-on-solid-dark (black), whichever contrasts more with the bar's</p><p>colour (as the slice labels, <a href="../kit/guide/rules.html#r-10-11">rule 10.11</a>, by the colour alone).</p><pre class="d-code"><code>function DataVizBar({ state = 'default', color = 1, step = 4, children, className, style, ...rest })</code></pre></div></details>
   </section>
 
 
@@ -122,27 +122,27 @@
   <div class="d-tabpanel" id="tab-accessibility" data-tab="accessibility" data-label="Accessibility" role="tabpanel" tabindex="-1">
   <section class="d-section" aria-labelledby="accessibility">
     <h2 id="accessibility">Accessibility</h2>
-<ul class="d-list d-soft"><li>Props: state default|hover|out-of-focus|background|loading, color = categorical slot (default 1) or a data-viz token (old group names</li><li>out-of-focus is dimmed (Dark darkens, Light mixes with the card, never transparent).</li><li>The value inside the bar takes --color-text or --color-text-inverse, whichever contrasts more with the bar's colour (G2 #18; as</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
+<ul class="d-list d-soft"><li>Props: state default|hover|out-of-focus|background|loading, color = categorical slot (default 1) or a data-viz token (old group names</li><li>out-of-focus is dimmed (Dark darkens, Light mixes with the card, never transparent).</li><li>The value inside the bar takes --color-text-on-solid (white) or --color-text-on-solid-dark (black), whichever contrasts more with the bar's</li></ul><p class="d-soft">More in the <a href="../foundations/a11y.html">Accessibility foundation</a>.</p>
   </section>
   </div>
   </div>
   </div>
 
-  <footer class="d-foot"><div>From the kit 2.0.15: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
+  <footer class="d-foot"><div>From the kit 2.0.16: <code>guide/components.md</code>, <code>guide/rules.md</code>, <code>dist/api.md</code> and the gallery. Feedback on this page: message the design system team (a feedback form is on the roadmap).</div></footer>
 </div>
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612110352"></script>
-<script src="../data/components.js?v=202612110352"></script>
+<script src="../data/tokens.js?v=202612111738"></script>
+<script src="../data/components.js?v=202612111738"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612110352"></script>
-<script src="../assets/shell.js?v=202612110352"></script>
-<script src="../assets/gallery.js?v=202612110352"></script>
-<script src="../assets/curated.js?v=202612110352"></script>
-<script src="../assets/components.js?v=202612110352"></script>
-<script src="../assets/component-page.js?v=202612110352"></script>
+<script src="../assets/decided-icons.js?v=202612111738"></script>
+<script src="../assets/shell.js?v=202612111738"></script>
+<script src="../assets/gallery.js?v=202612111738"></script>
+<script src="../assets/curated.js?v=202612111738"></script>
+<script src="../assets/components.js?v=202612111738"></script>
+<script src="../assets/component-page.js?v=202612111738"></script>
 </body>
 </html>

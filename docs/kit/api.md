@@ -1,6 +1,6 @@
 # IFS DS kit — component API
 
-Kit version 2.0.15, generated 2026-12-11. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
+Kit version 2.0.16, generated 2026-12-11. Everything is available as `IFS.<Name>` in a prototype. Each entry has a **Tier**: *Component* = a published IFS DS Figma component (build screens from these); *Pattern helper* = a working composition that implements a pattern's rules, not a Figma component (allowed, but name it as a pattern helper in the plan); *Layout primitive* = `Stack` / `Inline`, token-only spacing between things in a screen (Figma's auto layout; use them instead of writing your own flex + gap). Example screens are not in this list — see the Examples in Storybook.
 Each entry is the comment above the component in source (Figma name/node and props). For real usage of every variant,
 read the family's examples file (linked per family). **In handovers** = how often designers place it in the real product files and its usual variant. `IFS.Icon({ name, size: 12|16|24, variant })` takes Figma icon names — see icons.txt.
 
@@ -646,8 +646,8 @@ Figma: bar-atom (4457:32996)
 Props: state default|hover|out-of-focus|background|loading, color = categorical slot (default 1) or a data-viz token (old group names
 with step still work), children = the value label (show-value; absent = hidden). Fills its parent. Hover keeps the full colour;
 out-of-focus is dimmed (Dark darkens, Light mixes with the card; never transparent, D5).
-The value inside the bar takes --color-text or --color-text-inverse, whichever contrasts more with the bar's colour (G2 #18, Nov 25; as
-the slice labels, rule 10.11): white on the dark slots, black on the light ones.
+The value inside the bar takes --color-text-on-solid (white) or --color-text-on-solid-dark (black), whichever contrasts more with the bar's
+colour (G2 #18, Nov 25; as the slice labels, rule 10.11; owner Dec 11: the same in both themes, by the colour alone).
 `function DataVizBar({ state = 'default', color = 1, step = 4, children, className, style, ...rest })`
 
 ### DataVizGroupedBar
@@ -943,7 +943,7 @@ items inside each, both squarified, so a group stays together), 1 px card-colour
 family (groups[].color: a family name or a dark slot 1 · 3 · 5 · 7 · 9 · 11, as StackedColumnChart levels; default the i-th family);
 its biggest item takes the family's dark colour (sequential step 2, = the legend swatch) and the next ones step up its ramp (3, 4 …),
 so neighbours in a group stay apart. The legend names the groups (hovering one dims the others). Name + value sit inside a tile when
-they fit (the label in --color-text or --color-text-inverse by contrast, rule 10.11), otherwise the tile is unlabelled (tooltip and
+they fit (the label in --color-text-on-solid or -on-solid-dark by contrast, rule 10.11), otherwise the tile is unlabelled (tooltip and
 table still give it). Hover or focus a tile: the others dim; the tooltip gives the value (and delta) and the item's breakdown
 (details). Keyboard: the plot is one tab stop, arrows move between tiles in layout order.
 Props: data = [{ label, value, group?, delta?, details?: [{ label, value }] }], groups = [{ key, label, color? }] (no groups = one
@@ -2416,7 +2416,7 @@ defect = MapPinDefect props (symbol=defect), state default|selected (forced, gal
 ------------------------------------------------------------------------------------------ 
 Figma: bar-chart-item (key 44fcce06…; Patterns copy 12:107849). One filled segment of a bar chart.
 Props: color 1–12 (the categorical slot, 2.0.6 D8: one measure = slot 1; a colour per bar only for meaning or one highlight), fill (a data-viz
-colour token — overrides color; with fill on a light colour set --bar-ink to --color-text-inverse), number (Figma bool, show the label, default true), children = label (default "40%").
+colour token — overrides color; the label ink is measured on it either way, owner Dec 11), number (Figma bool, show the label, default true), children = label (default "40%").
 A label that doesn't fit its segment is dropped, never cut (rule 10.11, rule 2.12; final check A11Y H9): it stays for screen readers, and
 the screen keeps the value visible elsewhere: the chart's table view, or a `.ifs-bar-values` line under the row, which shows in a narrow
 content area (A11Y H4, Dec 1; a `title` alone is mouse only). A segment with no label shown drops its padding too (.ifs-bar-item--bare), so

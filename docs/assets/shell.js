@@ -10,7 +10,7 @@
   // "rule x.y" links open the synced copy of the kit's rules (tools/sync-kit.mjs → kit/guide/), one anchor per rule (#r-7-3).
   const RULES_URL = ROOT + 'kit/guide/rules.html';
   // The release status every page shows. One place: flip it at each release.
-  const STATUS = { label: 'Stable · 2.0.15', type: 'success' };
+  const STATUS = { label: 'Stable · 2.0.16', type: 'success' };
   // Kept for the foundation pages that read it. The site's own links say "Figma library: link at launch" until the
   // library's company-wide address is set (no internal links on the public site).
   const FIGMA_URL = 'https://www.figma.com/design/9lxif60RChvaNlfq4K3TBB';
@@ -172,18 +172,6 @@
   if (!hasSide) document.body.classList.add('d-no-nav');
   else ReactDOM.createRoot(nav).render(h(DocsSideNav, { sec, host: nav }));
 
-  function ThemeSwitch() {
-    const [t, setT] = React.useState(getTheme());
-    React.useEffect(() => { const f = e => setT(e.detail); window.addEventListener('docs-theme', f); return () => window.removeEventListener('docs-theme', f); }, []);
-    return h(IFS.SegmentedControl, { size: 's', value: t, narrowSelect: false, 'aria-label': 'Site theme', onChange: v => { setT(v); setTheme(v); },
-      options: [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }] });
-  }
-  function DensityPick() {
-    const [d, setD] = React.useState(siteDensity);
-    React.useEffect(() => { const f = e => setD(e.detail); window.addEventListener('docs-density', f); return () => window.removeEventListener('docs-density', f); }, []);
-    return h(IFS.Select, { variant: 'quiet', value: d, clearable: false, 'aria-label': 'Site density', onChange: v => { if (v) { setD(v); setSiteDensity(v); } },
-      options: [{ value: 'compact', label: 'Compact' }, { value: 'comfortable', label: 'Comfortable' }, { value: 'spacious', label: 'Spacious' }] });
-  }
   if (reviewAllowed) {
     function ReviewSwitch() {
       const [on, setOn] = React.useState(reviewOn());
@@ -259,20 +247,30 @@
   function openSearch() { lastFocus = document.activeElement; searchRoot.render(h(SearchDialog, { onClose: closeSearch })); document.body.classList.add('d-search-open'); }
   function closeSearch() { searchRoot.render(null); document.body.classList.remove('d-search-open'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   /* The bar: IFS.NavBar with the site sections as its stages (links) and the site's controls in its actions slot.
-     Theme and density sit in the bar from md up; below md they move into a Settings menu (the NavBar's own settings button look). */
-  function SettingsMenu() {
+     Theme and density sit behind one Settings button that opens a dialog (owner Dec 11), at every width; changes apply as you pick.
+     The dialog is portalled to <body>: the bar's blur makes it the containing block for anything fixed inside it. */
+  function SettingsDialog() {
+    const [open, setOpen] = React.useState(false);
     const [t, setT] = React.useState(getTheme()), [d, setD] = React.useState(siteDensity);
-    return h(IFS.Menu, { align: 'end', label: 'Site settings', trigger: h(IFS.IconButton, { icon: 'system-settings', label: 'Site settings', size: 's' }),
-      items: [{ title: 'Theme' }, ...[['dark', 'Dark'], ['light', 'Light']].map(([v, l]) => ({ label: l, selected: t === v, onClick: () => { setT(v); setTheme(v); } })),
-        { title: 'Density' }, ...[['compact', 'Compact'], ['comfortable', 'Comfortable'], ['spacious', 'Spacious']].map(([v, l]) => ({ label: l, selected: d === v, onClick: () => { setD(v); setSiteDensity(v); } }))] });
+    React.useEffect(() => { const f = e => setT(e.detail); window.addEventListener('docs-theme', f); return () => window.removeEventListener('docs-theme', f); }, []);
+    React.useEffect(() => { const f = e => setD(e.detail); window.addEventListener('docs-density', f); return () => window.removeEventListener('docs-density', f); }, []);
+    const row = (id, label, ctl) => h('div', { className: 'd-settings__row' }, h('p', { className: 'd-settings__label', id }, label), ctl);
+    return h(React.Fragment, null,
+      h(IFS.IconButton, { icon: 'system-settings', label: 'Display settings', size: 's', 'aria-haspopup': 'dialog', onClick: () => setOpen(true) }),
+      ReactDOM.createPortal(h(IFS.Modal, { open, onOpenChange: setOpen, title: 'Display settings', size: 's', primaryAction: { label: 'Done', onClick: () => setOpen(false) } },
+        h('div', { className: 'd-settings' },
+          row('d-set-theme', 'Theme', h(IFS.SegmentedControl, { value: t, narrowSelect: false, 'aria-labelledby': 'd-set-theme', onChange: v => { setT(v); setTheme(v); },
+            options: [{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }] })),
+          row('d-set-density', 'Density', h(IFS.SegmentedControl, { value: d, narrowSelect: false, 'aria-labelledby': 'd-set-density', onChange: v => { setD(v); setSiteDensity(v); },
+            options: [{ value: 'compact', label: 'Compact' }, { value: 'comfortable', label: 'Comfortable' }, { value: 'spacious', label: 'Spacious' }] })))), document.body));
   }
   const stages = NAV.filter(s => s.id !== 'home').map(s => ({ value: s.id, label: s.title, href: ROOT + s.href }))
     .concat(reviewOn() ? [{ value: 'review', label: 'Review', href: ROOT + 'review/index.html' }] : []);
-  const logo = h('a', { className: 'd-brand', href: ROOT + 'index.html' }, h('span', { className: 'd-brand__logo' }, h(IFS.Logo, { height: 30, label: 'IFS' })), h('span', null, 'Alloy'));
+  const logo = h('a', { className: 'd-brand', href: ROOT + 'index.html' }, h('span', { className: 'd-brand__logo' }, h(IFS.Logo, { height: 30, label: 'IFS' })), h('span', null, 'Alloy Design System'));
   const actions = h(React.Fragment, null,
     h(IFS.IconButton, { icon: 'system-search', label: 'Search the docs', size: 's', onClick: openSearch, 'aria-keyshortcuts': isMac ? 'Meta+K /' : 'Control+K /' }),
-    h('span', { className: 'd-wide' }, h(DensityPick)), h('span', { className: 'd-wide' }, h(ThemeSwitch)), h('span', { className: 'd-narrow' }, h(SettingsMenu)),
-    reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, '2.0.15')));
+    h(SettingsDialog),
+    reviewAllowed ? h(ReviewSwitch) : null, h('span', { className: 'd-version' }, h(IFS.Badge, { color: 'white', size: 's' }, '2.0.16')));
   ReactDOM.createRoot(top).render(h(IFS.NavBar, { stages, value: SECTION, logo, actions, collapseBelow: 1180 }));
   document.addEventListener('keydown', e => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;

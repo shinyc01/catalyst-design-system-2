@@ -1,4 +1,4 @@
-# Catalyst Design System 2.0.15 — components and patterns
+# Catalyst Design System 2.0.16 — components and patterns
 
 The catalogue: which component to use for what, then how the patterns work. Rules live in [rules.md](rules.md) and are referenced by number, not repeated. Full props: [`dist/api.md`](../dist/api.md). Figma keys, node ids, variant axes and review items: [figma.json](figma.json).
 
@@ -242,7 +242,7 @@ Use: Picking one of 2–5 always-visible options, usually switching a view mode 
 Notes: `iconOnly` (2.0.6) shows each option's icon only, 16 in a square segment, with `label` as the accessible name and tooltip; M is `--size-control-m` outside. Used for the chart card's Chart / Table switch (rule 10.2).
 Don't: More than 5 options — use `single-select-organism`.
 
-Narrow (2.0.7, rule 14.6): with counters it becomes a `Select` ("Label (count)") below 600; `narrowSelect` turns this on or off (`DataTable` passes `false` and keeps its own pair). Every option needs `label` or `ariaLabel` (console warning otherwise). States: rule 7.1 (selected 5 with its `--color-border-strong` outline, hover 8, pressed 5; the outline stays on hover and press).
+Narrow (2.0.7, rule 14.6): with counters it becomes a `Select` ("Label (count)") below 600; `narrowSelect` turns this on or off (`DataTable` passes `false` and keeps its own pair). Every option needs `label` or `ariaLabel` (console warning otherwise). States: rule 7.1 (selected: the clear fill `--color-state-segmented-selected`, owner Dec 10, with its `--color-border-strong` outline; hover and press keep the fill and the outline).
 2.0.11: icon-only segments name themselves in a Tooltip (SO-2); `o.indicator` + `o.indicatorLabel` (SO-1); an icon beside a label is 16, as in icon-only segments (SO-U3).
 
 ### chips · `Chip`

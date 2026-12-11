@@ -22,7 +22,7 @@
 /* Surfaces. Model: grey page, white see-through cards (D1). Raised = lighter, as in Dark; a white card cannot get lighter, so hover and nesting step down with black state fills (rule 7.1: hover dims a white fill). */
 --color-surface-primary:var(--palette-core-1000); /* Figma Light: @core/1000 (Dec 3 draft: core-900) */
 --color-surface-page:var(--palette-lavender-100); /* Figma Light: @neutral/lavender/100 (Dec 3 draft: core-900) */
---color-surface-secondary:var(--palette-white-alpha-40); /* owner Dec 10: Light cards white 40 (tried 50 and 30) on the page, one soft level above it like Dark (was solid white) */
+--color-surface-secondary:var(--palette-white-alpha-60); /* owner Dec 11: every Light card white 60 (white 40 from Dec 10; tried 30 and 50), so the Light chart colours pass 3:1 on the card */
 --color-surface-tertiary:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-surface-overlay:var(--palette-white-alpha-85); /* Figma Light: @white/alpha-85 (Dec 3 draft: white-alpha-90) */
 --color-surface-map-glass:var(--color-surface-overlay); /* Figma Light: @color/surface/overlay (Dec 3 draft: white-alpha-40) */
@@ -35,19 +35,19 @@
 --color-surface-secondary-solid:var(--palette-core-1000); /* white 90 on the page = #fefefe, nearest step white */
 --color-surface-elevation-3:var(--palette-black-alpha-10); /* Figma Light: @black/alpha-10 (Dec 3 draft: black-alpha-5) */
 --color-surface-canvas:var(--palette-black-alpha-5); /* Figma Light: @black/alpha-5 (Dec 3 draft: white-alpha-90) */
---color-surface-raised:var(--palette-white-alpha-40); /* owner Dec 10: Light cards white 40 (tried 50 and 30) on the page, one soft level above it like Dark (was solid white) */
+--color-surface-raised:var(--palette-white-alpha-60); /* owner Dec 11: every Light card white 60 (white 40 from Dec 10; tried 30 and 50), so the Light chart colours pass 3:1 on the card */
 --color-surface-raised-hover:var(--palette-muted-purple-500-alpha-10); /* Figma Light: owner Dec 4: row hover = a see-through ink tint (the table card shows under it) (Dec 3 draft: black-alpha-3) */
 --color-surface-raised-pressed:var(--palette-muted-purple-500-alpha-15);
---color-surface-table-card:var(--palette-white-alpha-50); /* owner Dec 4, levels B: the table card is white 50%, its rows white (--color-surface-nested) */
+--color-surface-table-card:var(--palette-white-alpha-60); /* owner Dec 11: white 60 like every card (was white 50, owner Dec 4 levels B); its rows white (--color-surface-nested) */
 --color-background-badge-neutral:var(--color-background-neutral-soft); /* owner Dec 10 (Badge-2): Light keeps the neutral badge where it was */
 --color-background-counter:var(--palette-muted-purple-500-alpha-10); /* owner Dec 4: badges and counters muted purple 10% everywhere (were solid white) */ /* Figma Light: owner Dec 4, levels B: pressed darker than hover (Dec 3 draft: white-alpha-90) */
 --color-surface-row:var(--palette-muted-purple-500-alpha-10); /* Figma Light: @neutral/muted-purple/500-alpha-10 (Dec 3 draft: white-alpha-90) */
-/* Notification tray (owner Dec 10): the page colour at 85% with blur (the screen shows through, tinted like the page); cards white 50 (as
-   --color-surface-table-card), hover one step stronger on the white ladder (75), pressed one step under hover (60) */
+/* Notification tray (owner Dec 10): the page colour at 85% with blur (the screen shows through, tinted like the page); cards white 60 like
+   every Light card (owner Dec 11), hover one step stronger on the white ladder (75), pressed one step under rest (50) */
 --color-surface-notification-tray:color-mix(in srgb,var(--color-surface-page) 85%,var(--color-background-transparent));
---color-surface-notification:var(--palette-white-alpha-40); /* owner Dec 10: as the Light page cards (white 40) */
+--color-surface-notification:var(--palette-white-alpha-60); /* owner Dec 11: white 60 like every Light card (was white 40) */
 --color-surface-notification-hover:var(--palette-white-alpha-75);
---color-surface-notification-pressed:var(--palette-white-alpha-60);
+--color-surface-notification-pressed:var(--palette-white-alpha-50); /* owner Dec 11: one step under rest (white 60), so pressed still shows (was white 60) */
 --color-surface-notification-layer:var(--palette-white-alpha-20); /* owner Dec 10: the layers behind a collapsed group sit lower than the white 40 card, closer to the tray */
 --color-background-notification-count:var(--palette-core-1000); /* owner Dec 10: the group counter is solid white, no see-through */
 /* Text (ladder: the Dark page and text swap ends; soft and softer mirror #cccccc -> #333333, #999999 -> #666666) */
@@ -274,18 +274,18 @@
 /* Purpose roles */
 --color-icon-handle:var(--palette-core-300); /* drag handle: core grey (owner Dec 4: no lavender on the handle); #4d4d4d, the core step nearest the Light soft icon */
 /* Data viz. Categorical kept (D5: the six light partners fail 3:1 on a white card). Sequential ramps reversed (more = darker on a light card): Light step n = ramp step 10 - n. Status marks follow the icons */
---color-data-viz-categorical-1:var(--palette-data-viz-categorical-1);
---color-data-viz-categorical-2:var(--palette-data-viz-categorical-2);
---color-data-viz-categorical-3:var(--palette-data-viz-categorical-3);
---color-data-viz-categorical-4:var(--palette-data-viz-categorical-4);
---color-data-viz-categorical-5:var(--palette-data-viz-categorical-5);
---color-data-viz-categorical-6:var(--palette-data-viz-categorical-6);
---color-data-viz-categorical-7:var(--palette-data-viz-categorical-7);
---color-data-viz-categorical-8:var(--palette-data-viz-categorical-8);
---color-data-viz-categorical-9:var(--palette-data-viz-categorical-9);
---color-data-viz-categorical-10:var(--palette-data-viz-categorical-10);
---color-data-viz-categorical-11:var(--palette-data-viz-categorical-11);
---color-data-viz-categorical-12:var(--palette-data-viz-categorical-12);
+--color-data-viz-categorical-1:var(--palette-data-viz-violet-1); /* 8-C1 E (owner Dec 11): in Light every chart colour is darker, the dark slots step 1 and the light slots step 4 of their family, so every mark passes 3:1 on the white 60 card (lowest: indigo step 4, 3.01) */
+--color-data-viz-categorical-2:var(--palette-data-viz-violet-4);
+--color-data-viz-categorical-3:var(--palette-data-viz-indigo-1);
+--color-data-viz-categorical-4:var(--palette-data-viz-indigo-4);
+--color-data-viz-categorical-5:var(--palette-data-viz-azure-1);
+--color-data-viz-categorical-6:var(--palette-data-viz-azure-4);
+--color-data-viz-categorical-7:var(--palette-data-viz-teal-1);
+--color-data-viz-categorical-8:var(--palette-data-viz-teal-4);
+--color-data-viz-categorical-9:var(--palette-data-viz-terracotta-1);
+--color-data-viz-categorical-10:var(--palette-data-viz-terracotta-4);
+--color-data-viz-categorical-11:var(--palette-data-viz-rose-1);
+--color-data-viz-categorical-12:var(--palette-data-viz-rose-4);
 --color-data-viz-other:var(--palette-core-450); /* Figma Light: contrast fix 2, Dec 4: nearest passing step on levels B pressed states, 2.67 -> 3.22 (Dec 3 draft: core-500) */
 --color-data-viz-sequential-1:var(--color-data-viz-sequential-violet-1);
 --color-data-viz-sequential-2:var(--color-data-viz-sequential-violet-2);
@@ -443,7 +443,7 @@
 }
 
 /* ---------- Light component rules (owner Dec 4). Roles only. ---------- */
-/* Page: lavender 100 (--color-surface-page). The Figma page gradient (owner Dec 4) needs colours that are not palette steps; it waits for the owner's OK. */
+/* Page: plain lavender 100 (--color-surface-page). Owner Dec 11: no gradient (the Figma page gradient is not drawn). */
 /* Chrome C1: nav bar, page header, side nav and footer bar sit on the page background (no fill of their own; the page header keeps its line and blur) */
 [data-theme="light"] :is(.ifs-navbar,.ifs-sidenav,.ifs-context-bar),[data-theme="light"] .ifs-page-header::before{background:transparent}
 /* The side nav title (sticky) follows its side nav: no white fill behind the title and the collapse button (owner Dec 10, evening) */

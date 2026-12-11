@@ -346,3 +346,8 @@ html[data-review] .d-public-only { display: none; }
 @media (max-width: 1279px) { .d-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1023px) { .d-showcase { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 719px) { .d-doors { grid-template-columns: minmax(0, 1fr); } .d-door { padding: var(--space-500); } .d-showcase__stage { padding: var(--space-400); } }
+
+/* Display settings dialog (owner Dec 11): theme and density, one labelled row each */
+.d-settings { display: flex; flex-direction: column; gap: var(--space-stack); }
+.d-settings__row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-200); }
+.d-settings__label { margin: 0; color: var(--color-text); font: var(--font-label-m-medium); letter-spacing: var(--font-label-m-medium-tracking); }
