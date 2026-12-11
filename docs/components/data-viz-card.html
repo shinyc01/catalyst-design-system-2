@@ -7,14 +7,14 @@
 <title>Data viz card – Components – Catalyst Design System</title>
 <meta name="description" content="Data viz card: The card that holds any chart on a dashboard; Drag for dashboard edit mode.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112202">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112202">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112202">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112202">
+<link rel="stylesheet" href="../assets/light.css?v=202612112256">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112202">
-<link rel="stylesheet" href="../assets/components.css?v=202612112202">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112202">
+<link rel="stylesheet" href="../assets/site.css?v=202612112256">
+<link rel="stylesheet" href="../assets/components.css?v=202612112256">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
 </head>
 <body data-root="../" data-page="data-viz-card" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -94,19 +94,10 @@
     
     <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(--color-text, on every chart-card header: chart card and organism)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>(Body/M, ellipsis with the full text on hover)</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>segments</code></td><td><span class="d-softer">—</span></td><td>SegmentedControl options (size M, <a href="../kit/guide/rules.html#r-14-15">rule 14.15</a>) with segmentValue/defaultSegmentValue/onSegmentChange, or button = { label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>segmentValue</code></td><td><span class="d-softer">—</span></td><td>/defaultSegmentValue/onSegmentChange, or button = { label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>defaultSegmentValue</code></td><td><span class="d-softer">—</span></td><td>/onSegmentChange, or button = { label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>onSegmentChange</code></td><td><span class="d-softer">—</span></td><td>, or button = { label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>button</code></td><td><span class="d-softer">—</span></td><td>{ label, onClick, iconRight } (Tertiary S).</td></tr><tr><td><code>onEdit</code></td><td><span class="d-softer">—</span></td><td>/ onDelete / onMore. hoverActions = custom hover-only node</td></tr><tr><td><code>onDelete</code></td><td><span class="d-softer">—</span></td><td>/ onMore. hoverActions = custom hover-only node</td></tr><tr><td><code>onMore</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>draggable</code></td><td><code>true</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>hoverActions</code></td><td><span class="d-softer">—</span></td><td>custom hover-only node</td></tr><tr><td><code>viewSwitch</code></td><td><span class="d-softer">—</span></td><td>the chart card's Chart / Table switch (after the hover row)</td></tr><tr><td><code>slot</code></td><td><span class="d-softer">—</span></td><td>always-visible end node (Figma &quot;Slot&quot;, the chart card's Evidence button).</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
-  <section class="d-section" aria-labelledby="do-and-dont">
-    <h2 id="do-and-dont">Do and don’t</h2>
-    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
-  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
     <h3 id="formatting">Formatting</h3>
     <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
-  </section>
-  <section class="d-section" aria-labelledby="in-context">
-    <h2 id="in-context">In context</h2>
-    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
   </section>
   <section class="d-section" aria-labelledby="how-to-choose">
     <h2 id="how-to-choose">How to choose</h2>
@@ -170,16 +161,16 @@
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112202"></script>
-<script src="../data/components.js?v=202612112202"></script>
+<script src="../data/tokens.js?v=202612112256"></script>
+<script src="../data/components.js?v=202612112256"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112202"></script>
-<script src="../assets/shell.js?v=202612112202"></script>
-<script src="../assets/gallery.js?v=202612112202"></script>
-<script src="../assets/curated.js?v=202612112202"></script>
-<script src="../assets/components.js?v=202612112202"></script>
-<script src="../assets/component-page.js?v=202612112202"></script>
+<script src="../assets/decided-icons.js?v=202612112256"></script>
+<script src="../assets/shell.js?v=202612112256"></script>
+<script src="../assets/gallery.js?v=202612112256"></script>
+<script src="../assets/curated.js?v=202612112256"></script>
+<script src="../assets/components.js?v=202612112256"></script>
+<script src="../assets/component-page.js?v=202612112256"></script>
 </body>
 </html>

@@ -3342,7 +3342,7 @@ Hook form: const show = useToast(); show({ title: 'Saved' })
 The one toast timing (rule 14.12), for IFS.toast and any pattern that shows its own ToastNotification (Documents feedback):
 useToastTiming({ action, duration, onClose }) → handlers to spread on the toast's wrapper (hover / focus hold it).
 restart (FB-12): a changing value starts the timer again from the full time (IFS.toast with the same title and text as one showing).
-`function useToastTiming({ action, duration, onClose, order, restart })`
+`function useToastTiming({ action, duration, onClose, order, restart, stay })`
 
 ### useSnackbar
 **Tier:** Component

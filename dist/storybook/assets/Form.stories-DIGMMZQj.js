@@ -1,4 +1,0 @@
-import{I as s}from"./forms-CNEB2VBm.js";import{I as n}from"./theme-light-Ba_ZOq8v.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const m=s.find(a=>a.name==="Form"),I={title:"Inputs/Form",component:n.Form,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Form card (Figma Forms page; IF-17 to IF-20); not a component of its own in Figma"}}}},r={name:"All variants & states",render:()=>m.render()};var o,t,e;r.parameters={...r.parameters,docs:{...(o=r.parameters)==null?void 0:o.docs,source:{originalSource:`{
-  name: 'All variants & states',
-  render: () => section.render()
-}`,...(e=(t=r.parameters)==null?void 0:t.docs)==null?void 0:e.source}}};const g=["AllVariants"];export{r as AllVariants,g as __namedExportsOrder,I as default};

@@ -234,7 +234,7 @@
     ...WORDS.banned.map(b => ({ kind: 'Word we don’t use', w: b.avoid, def: 'Write instead: ' + b.use + '.', banned: true, rule: b.rule })),
   ];
   const wordRow = (x, withId) => ({ key: x.kind + x.w, id: withId && !x.banned ? 'word-' + FK.slug(x.w).slice(4) : undefined,
-    name: x.banned ? 'Don’t use: ' + x.w : x.w, note: x.kind + (x.draft ? ' · definition is a draft' : '') + (x.rule ? ' · rule ' + x.rule : ''),
+    name: x.banned ? 'Don’t use: ' + x.w : x.draft ? h(React.Fragment, null, x.w, ' ', h('span', { className: 'd-status d-status--warning', title: 'Draft: the term is settled, its definition isn’t confirmed yet.' }, 'Draft')) : x.w, note: x.kind + (x.draft ? ' · definition is a draft' : '') + (x.rule ? ' · rule ' + x.rule : ''),
     use: h('div', { className: 'ct-use' }, h('p', null, x.def), x.avoid && h('p', null, 'Don’t use: ', x.avoid, '.'), x.notes && h('p', { className: 'd-small d-softer' }, x.notes)),
     sample: () => h('div', { className: 'ct-vis' }, x.banned ? h(Say, { say: [[0, FK.esc(x.w)]] }) : h(Say, { say: [[1, FK.esc(x.w)]].concat(x.avoid ? [[0, FK.esc(x.avoid)]] : []) })) });
   const COMMON_WORDS = ['investment', 'alternative', 'scenario', 'portfolio', 'value', 'constraint', 'optimization', 'Cooper'];

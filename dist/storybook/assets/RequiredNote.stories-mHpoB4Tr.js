@@ -1,0 +1,4 @@
+import{I as a}from"./forms-BTrsgn0W.js";import{I as n}from"./theme-light-hOEnn7Da.js";import"./index-B0WjJBI_.js";import"./_commonjsHelpers-CqkleIqs.js";import"./index-x-G-dxfr.js";import"./index-CwPCC0ZT.js";const i=a.find(s=>s.name==="RequiredNote"),I={title:"Inputs/RequiredNote",component:n.RequiredNote,tags:["autodocs"],parameters:{docs:{description:{component:"**Figma:** Form card: the note at the top (IF-17, rule 14.4)"}}}},e={name:"All variants & states",render:()=>i.render()};var r,t,o;e.parameters={...e.parameters,docs:{...(r=e.parameters)==null?void 0:r.docs,source:{originalSource:`{
+  name: 'All variants & states',
+  render: () => section.render()
+}`,...(o=(t=e.parameters)==null?void 0:t.docs)==null?void 0:o.source}}};const A=["AllVariants"];export{e as AllVariants,A as __namedExportsOrder,I as default};

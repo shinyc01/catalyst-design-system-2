@@ -334,6 +334,7 @@ function Snackbar(props) {
 //   closes on the user's next command elsewhere (a click on a control, an edit, a navigation; IFS.toast.command() for app-level ones). While
 //   the user does nothing it stays. Moving focus, Tab, F6, scrolling and clicks on empty space are not commands.
 // - without an action: closes after `duration`, kept within 5–7 s (default 5 s; #26, decided Nov 30, was 6).
+// - warning and error toasts (status) stay until the user closes them (✕ or Esc); O3, owner Dec 11 (CUI alignment).
 // - hover or keyboard focus holds either kind (there is no sticky toast: `duration` stays within the range; final check M-14). One action toast at a time: a new one replaces the previous (its
 //   action stays reachable through the screen's own undo, e.g. Ctrl+Z / history).
 // - Esc closes the newest toast, focus stays where it is (A11Y H4, Nov 30); when nothing else handled that Esc (A11Y M1, Dec 1); from inside
@@ -389,8 +390,9 @@ let toastOrder = 0; // one counter for IFS.toast and patterns' own toasts, so "n
 // The one toast timing (rule 14.12), for IFS.toast and any pattern that shows its own ToastNotification (Documents feedback):
 // useToastTiming({ action, duration, onClose }) → handlers to spread on the toast's wrapper (hover / focus hold it).
 // restart (FB-12): a changing value starts the timer again from the full time (IFS.toast with the same title and text as one showing).
-function useToastTiming({ action, duration, onClose, order, restart }) {
-  const ms = action ? Math.max(TOAST_ACTION_MIN, duration || 0)
+function useToastTiming({ action, duration, onClose, order, restart, stay }) {
+  const ms = stay ? 0 // O3 (owner Dec 11, CUI alignment): a warning or error toast never closes on time; the user closes it (✕ or Esc)
+    : action ? Math.max(TOAST_ACTION_MIN, duration || 0)
     : Math.min(TOAST_INFO_MAX, Math.max(TOAST_INFO_MIN, duration || TOAST_INFO)); // no action: 5–7 s whatever is passed (rule 14.12)
   const [held, setHeld] = React.useState(false);
   const left = React.useRef(ms), armed = React.useRef(false), heldRef = React.useRef(false), closeRef = React.useRef(onClose);
@@ -417,7 +419,7 @@ function useToastTiming({ action, duration, onClose, order, restart }) {
 }
 function SurfToastItem({ t }) {
   const close = () => surfDismissToast(t.id);
-  const hold = useToastTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order, restart: t.restart });
+  const hold = useToastTiming({ action: hasAction(t), duration: t.duration, onClose: close, order: t.order, restart: t.restart, stay: t.status === 'warning' || t.status === 'error' || t.status === 'danger' });
   const wrap = a => a && { ...a, onClick: e => { a.onClick && a.onClick(e); close(); } };
   const { id, order, duration, description, leaving, announce, restart, ...props } = t;
   return (

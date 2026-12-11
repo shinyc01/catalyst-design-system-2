@@ -7,14 +7,14 @@
 <title>Timeline chart – Components – Catalyst Design System</title>
 <meta name="description" content="Timeline chart: A Gantt chart: phases and tasks on a time axis.">
 <link rel="stylesheet" href="../kit/ifs-ds.css">
-<link rel="stylesheet" href="../assets/light.css?v=202612112202">
-<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112202">
-<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112202">
-<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112202">
+<link rel="stylesheet" href="../assets/light.css?v=202612112256">
+<link rel="stylesheet" href="../assets/dark-scope.css?v=202612112256">
+<link rel="stylesheet" href="../assets/decided-buttons.css?v=202612112256">
+<link rel="stylesheet" href="../assets/decided-fields.css?v=202612112256">
 <script>try{if(localStorage.getItem('catalyst-docs-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/site.css?v=202612112202">
-<link rel="stylesheet" href="../assets/components.css?v=202612112202">
-<link rel="stylesheet" href="../assets/component-page.css?v=202612112202">
+<link rel="stylesheet" href="../assets/site.css?v=202612112256">
+<link rel="stylesheet" href="../assets/components.css?v=202612112256">
+<link rel="stylesheet" href="../assets/component-page.css?v=202612112256">
 </head>
 <body data-root="../" data-page="timeline-chart" data-section="components">
 <a class="d-skip" href="#main">Skip to content</a>
@@ -82,23 +82,10 @@
     
     <h4>Props</h4><div class="d-table-wrap"><table class="d-table d-table--props"><thead><tr><th scope="col">Prop</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>title</code></td><td><span class="d-softer">—</span></td><td>(Figma Title)</td></tr><tr><td><code>subtitle</code></td><td><span class="d-softer">—</span></td><td>(&quot;Internal&quot;)</td></tr><tr><td><code>badge</code></td><td><span class="d-softer">—</span></td><td>red badge text (Figma Badge=True, e.g. &quot;6 weeks behind&quot;)</td></tr><tr><td><code>color</code></td><td><code>1</code></td><td>a categorical slot 1–12 (<a href="../kit/guide/rules.html#r-10-7">rule 10.7</a>, default 1); the pre-2.0.6 family names (teal, muted-purple, steel-blue, rose …) still work and draw the current role their data-4 step became (deprecated, until 3.0)</td></tr><tr><td><code>start</code></td><td><code>0</code></td><td>/ end (fractional slot indexes on the axis)</td></tr><tr><td><code>end</code></td><td><code>1</code></td><td>(fractional slot indexes on the axis)</td></tr><tr><td><code>tasks</code></td><td><code>[]</code></td><td>[{ title, label (&quot;Q1 2027&quot;), start, end }], expanded / defaultExpanded / onExpandedChange, onAdd</td></tr><tr><td><code>expanded</code></td><td><span class="d-softer">—</span></td><td>/ defaultExpanded / onExpandedChange, onAdd</td></tr><tr><td><code>defaultExpanded</code></td><td><code>false</code></td><td>/ onExpandedChange, onAdd</td></tr><tr><td><code>onExpandedChange</code></td><td><span class="d-softer">—</span></td><td>, onAdd</td></tr><tr><td><code>onAdd</code></td><td><span class="d-softer">—</span></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>onMore</code></td><td><span class="d-softer">—</span></td><td>(hover actions)</td></tr><tr><td><code>slots</code></td><td><code>20</code></td><td>(number of axis slots, set by the chart), state hover (gallery).</td></tr><tr><td><code>groups</code></td><td><code>5</code></td><td><span class="d-softer">See the kit notes</span></td></tr><tr><td><code>slotLabels</code></td><td><span class="d-softer">—</span></td><td>, set by TimelineChart</td></tr><tr><td><code>startLabel</code></td><td><span class="d-softer">—</span></td><td>/ endLabel on the phase or task.</td></tr><tr><td><code>endLabel</code></td><td><span class="d-softer">—</span></td><td>on the phase or task.</td></tr><tr><td><code>state</code></td><td><span class="d-softer">—</span></td><td>forced state for previews (hover, pressed, focus); screens leave it out</td></tr><tr><td><code>className</code></td><td><span class="d-softer">—</span></td><td>passed to the root element</td></tr></tbody></table></div>
   </section>
-  <section class="d-section" aria-labelledby="do-and-dont">
-    <h2 id="do-and-dont">Do and don’t</h2>
-    <p class="d-soft cp-na">No pairs yet. A pair is added only where a rule backs it.</p>
-  </section>
   <section class="d-section" aria-labelledby="placement">
     <h2 id="placement">Placement and alignment</h2>
-    <p class="d-soft cp-na">No placement wireframes yet. Place it as the kit examples show and the <a href="../foundations/layout.html">Layout foundation</a> says.</p>
     <h3 id="formatting">Formatting</h3>
     <p class="d-soft">Labels and messages follow the <a href="../foundations/content.html">Content foundation</a>: sentence case, verbs for actions, the product’s own words.</p>
-  </section>
-  <section class="d-section" aria-labelledby="in-context">
-    <h2 id="in-context">In context</h2>
-    <p class="d-soft cp-na">No pictures from the demo app yet.</p>
-  </section>
-  <section class="d-section" aria-labelledby="how-to-choose">
-    <h2 id="how-to-choose">How to choose</h2>
-    <p class="d-soft cp-na">The kit’s “Pick the right component” table has no line for Timeline chart yet. The Overview says when to use it.</p>
   </section>
   <section class="d-section" aria-labelledby="related">
     <h2 id="related">Related</h2>
@@ -219,16 +206,16 @@ function CanvasDemo() {
 <aside class="d-toc" id="d-toc"></aside>
 </main>
 </div>
-<script src="../data/tokens.js?v=202612112202"></script>
-<script src="../data/components.js?v=202612112202"></script>
+<script src="../data/tokens.js?v=202612112256"></script>
+<script src="../data/components.js?v=202612112256"></script>
 <script src="../kit/vendor/react.production.min.js"></script>
 <script src="../kit/vendor/react-dom.production.min.js"></script>
 <script src="../kit/ifs-ds.js"></script>
-<script src="../assets/decided-icons.js?v=202612112202"></script>
-<script src="../assets/shell.js?v=202612112202"></script>
-<script src="../assets/gallery.js?v=202612112202"></script>
-<script src="../assets/curated.js?v=202612112202"></script>
-<script src="../assets/components.js?v=202612112202"></script>
-<script src="../assets/component-page.js?v=202612112202"></script>
+<script src="../assets/decided-icons.js?v=202612112256"></script>
+<script src="../assets/shell.js?v=202612112256"></script>
+<script src="../assets/gallery.js?v=202612112256"></script>
+<script src="../assets/curated.js?v=202612112256"></script>
+<script src="../assets/components.js?v=202612112256"></script>
+<script src="../assets/component-page.js?v=202612112256"></script>
 </body>
 </html>
