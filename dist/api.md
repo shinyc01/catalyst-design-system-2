@@ -646,8 +646,8 @@ Figma: bar-atom (4457:32996)
 Props: state default|hover|out-of-focus|background|loading, color = categorical slot (default 1) or a data-viz token (old group names
 with step still work), children = the value label (show-value; absent = hidden). Fills its parent. Hover keeps the full colour;
 out-of-focus is dimmed (Dark darkens, Light mixes with the card; never transparent, D5).
-The value inside the bar takes --color-text or --color-text-inverse, whichever contrasts more with the bar's colour (G2 #18, Nov 25; as
-the slice labels, rule 10.11): white on the dark slots, black on the light ones.
+The value inside the bar takes --color-text-on-solid (white) or --color-text-on-solid-dark (black), whichever contrasts more with the bar's
+colour (G2 #18, Nov 25; as the slice labels, rule 10.11; owner Dec 11: the same in both themes, by the colour alone).
 `function DataVizBar({ state = 'default', color = 1, step = 4, children, className, style, ...rest })`
 
 ### DataVizGroupedBar

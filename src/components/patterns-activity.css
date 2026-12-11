@@ -54,7 +54,7 @@
   padding-block:var(--space-100);padding-inline:var(--space-200) var(--space-100);border-radius:var(--radius-card);
   background:var(--color-background-neutral-soft);backdrop-filter:blur(var(--blur-glass));-webkit-backdrop-filter:blur(var(--blur-glass))}
 .ifs-compare-header__label{flex:none;padding:0 var(--space-100);white-space:nowrap;
-  color:var(--color-text-on-solid-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)}
+  color:var(--color-text-soft);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* owner Dec 11: --color-text-soft, so Light reads core 300 (was --color-text-on-solid-softer, core 750 in both themes, too light in Light); Dark unchanged (core 750) */
 .ifs-compare-header__dd{flex:1 1 auto}
 .ifs-compare-header__banner{display:flex;align-items:center;width:24.875rem;height:2.625rem;flex:none}
 

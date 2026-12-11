@@ -183,8 +183,8 @@ function arcPath(cx, cy, r0, r1, a0, a1) { // angles in radians, 0 = 12 o'clock,
 // Props: state default|hover|out-of-focus|background|loading, color = categorical slot (default 1) or a data-viz token (old group names
 // with step still work), children = the value label (show-value; absent = hidden). Fills its parent. Hover keeps the full colour;
 // out-of-focus is dimmed (Dark darkens, Light mixes with the card; never transparent, D5).
-// The value inside the bar takes --color-text or --color-text-inverse, whichever contrasts more with the bar's colour (G2 #18, Nov 25; as
-// the slice labels, rule 10.11): white on the dark slots, black on the light ones.
+// The value inside the bar takes --color-text-on-solid (white) or --color-text-on-solid-dark (black), whichever contrasts more with the bar's
+// colour (G2 #18, Nov 25; as the slice labels, rule 10.11; owner Dec 11: the same in both themes, by the colour alone).
 function DataVizBar({ state = 'default', color = 1, step = 4, children, className, style, ...rest }) {
   const ref = React.useRef(null);
   const fill = dvColor(color, 0, step);
@@ -519,12 +519,15 @@ const inkCache = new Map();
 function inkOn(fill, el) {
   const name = (String(fill).match(/^var\((--[a-z0-9-]+)\)$/) || [])[1];
   if (!name || !el || typeof getComputedStyle === 'undefined') return 'var(--color-text)';
-  if (inkCache.has(name)) return inkCache.get(name);
-  const cs = getComputedStyle(el), f = lumOf(cs.getPropertyValue(name)), lt = lumOf(cs.getPropertyValue('--color-text')), dk = lumOf(cs.getPropertyValue('--color-text-inverse'));
+  // Owner Dec 11: the ink follows the mark's own colour, never the theme: white or black, whichever reads better on that fill, so the same
+  // slice colour gets the same label in Dark and Light (the old text / inverse pair flipped with the theme, and the cache was per token name).
+  const cs = getComputedStyle(el), val = cs.getPropertyValue(name).trim(), key = name + '|' + val;
+  if (inkCache.has(key)) return inkCache.get(key);
+  const f = lumOf(val), lt = lumOf(cs.getPropertyValue('--color-text-on-solid')), dk = lumOf(cs.getPropertyValue('--color-text-on-solid-dark'));
   if (f == null || lt == null || dk == null) return 'var(--color-text)';
   const cr = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-  const ink = cr(f, lt) >= cr(f, dk) ? 'var(--color-text)' : 'var(--color-text-inverse)';
-  inkCache.set(name, ink);
+  const ink = cr(f, lt) >= cr(f, dk) ? 'var(--color-text-on-solid)' : 'var(--color-text-on-solid-dark)';
+  inkCache.set(key, ink);
   return ink;
 }
 
@@ -1507,7 +1510,17 @@ function RoundChart(props) {
   // A slice too small for its ring label shows its % at the end of its legend row (no value is hover-only). When the value is an amount,
   // not the share (format(value) isn't the share %, e.g. "$48.2M"), the row shows the amount (the slice shows the share).
   // legendValue auto (that rule) | none (names only; small slices still show their %) | value (always the formatted value).
-  const onRing = a => a.a1 - a.a0 > 0.5 && R > 48;
+  // A label sits on its slice only when its whole box fits inside the slice (owner Dec 11: it went over the ring edge on thin slices):
+  // the box's extent along the radius must stay between the inner and outer edge, and across it within the slice's width there.
+  const lr = donut ? (R + r0) / 2 : R * 0.62;
+  const onRing = a => {
+    if (R <= 48) return false;
+    const da = a.a1 - a.a0, m = (a.a0 + a.a1) / 2, w = p.measure(`${pct(a.d.value)}%`) + 2, ht = p.px * 1.2;
+    const sm = Math.abs(Math.sin(m)), cm = Math.abs(Math.cos(m));
+    const rad = (w * sm + ht * cm) / 2, tan = (w * cm + ht * sm) / 2;
+    if (lr + rad > R - 2 || lr - rad < r0 + 2) return false;
+    return da >= Math.PI || tan <= (lr - rad) * Math.sin(da / 2) - 2;
+  };
   const isShare = data.every(d => format(d.value) === `${pct(d.value)}%`);
   const rowValue = (a) => {
     const d = a.d, small = !onRing(a) ? `${pct(d.value)}%` : null;
@@ -1536,12 +1549,12 @@ function RoundChart(props) {
     <ChartShell {...shellProps(props)} skeleton="ring" legend={legend} table={table} isEmpty={!total}>
       <Plot p={p} label={props.title} tip={tip} n={arcs.length} pick={pick} describe={i => `${arcs[i].d.label}: ${format(arcs[i].d.value)}, ${pct(arcs[i].d.value)}%`}>
         {arcs.map(({ d, a0, a1 }, i) => {
-          const on = p.active === i, m = (a0 + a1) / 2, lr = donut ? (R + r0) / 2 : R * 0.62;
+          const on = p.active === i, m = (a0 + a1) / 2;
           return (
             <g key={i}>
               <path d={arcPath(cx, cy, r0, R, a0, a1)} fill={dvColor(color(d))} fillOpacity={d.opacity}
                 className={IFS.cx('ifs-chart__slice', markCls(p, on, d.label))} />
-              {onRing({ a0, a1 }) && <text x={cx + lr * Math.sin(m)} y={cy - lr * Math.cos(m)} dy="0.35em" textAnchor="middle" className="ifs-chart__slice-label"
+              {onRing(arcs[i]) && <text x={cx + lr * Math.sin(m)} y={cy - lr * Math.cos(m)} dy="0.35em" textAnchor="middle" className="ifs-chart__slice-label"
                 style={{ fill: inkOn(dvColor(color(d)), p.ref.current) }}>{pct(d.value)}%</text>}
             </g>
           );

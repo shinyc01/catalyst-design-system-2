@@ -245,7 +245,7 @@ button.ifs-risk:active,.ifs-risk[data-state=pressed]{background:var(--color-stat
 /* a card inside a card or table card takes the nested surface (owner Dec 4; Dark = the same veil, stacked) */
 :is(.ifs-content-card,.ifs-table-card,.ifs-dv-card,.ifs-readiness-card) .ifs-content-card{--fill:var(--color-surface-nested)}
 .ifs-content-card:is([role=button],.ifs-content-card--stretched){cursor:pointer}
-.ifs-content-card:is([role=button],.ifs-content-card--stretched):hover,.ifs-content-card[data-state=hover]{--fill:var(--color-surface-raised-hover)}
+.ifs-content-card:is([role=button],.ifs-content-card--stretched):hover,.ifs-content-card[data-state=hover]{--fill:var(--color-surface-raised-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)} /* 7-D C (owner Dec 11): the edge steps up on hover, so it shows in Dark */
 .ifs-content-card:is([role=button],.ifs-content-card--stretched):active,.ifs-content-card[data-state=pressed]{--fill:var(--color-surface-raised-pressed);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border)}
 .ifs-content-card--selected,.ifs-content-card[data-state=selected]{--fill:var(--color-surface-raised);--stroke:inset 0 0 0 var(--border-width-selected) var(--color-border-strong)}
 .ifs-content-card[data-state=drag],.ifs-content-card.is-dragging{--fill:var(--color-surface-raised-hover);--stroke:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}

@@ -160,16 +160,15 @@
 /* ================= UserCard — user-card (1440:5059), legacy ================= */
 .ifs-user-card{display:flex;align-items:center;justify-content:space-between;gap:var(--space-200);box-sizing:border-box;
   padding:var(--space-inset);
-  border-radius:var(--radius-card);background:var(--color-background-neutral-soft);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+  border-radius:var(--radius-card);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)} /* 7-D C (owner Dec 11): the ContentCard state set (was --color-background-neutral-soft) */
 .ifs-user-card--owner{background:transparent;align-items:flex-start}
 .ifs-user-card--loading{height:var(--size-56)}
 .ifs-user-card--owner.ifs-user-card--loading{height:5.25rem}
 .ifs-user-card--owner .ifs-user-card__main{align-self:center}
-.ifs-user-card:hover,.ifs-user-card[data-state=hover]{background:var(--color-state-strong-hover)} /* rule 7.1: rest 10, hover 20 (strong hover), pressed 5 */
-.ifs-user-card:active,.ifs-user-card[data-state=pressed]{background:var(--color-state-pressed)}
-/* On the strong hover fill (20) the soft date and drag icon step up a level, as soft text does on every hover surface (P3; Dec 3 audit:
-   text-softer 3.70 / icon-softer 3.13 on it over the page, 3.16 / 2.68 over a card) */
-.ifs-user-card:is(:hover,[data-state=hover]) .ifs-user-card__date{color:var(--color-text-soft)}
+/* 7-D C (owner Dec 11): one state set for every clickable card, the ContentCard one: hover --color-surface-raised-hover and the edge steps up
+   to --color-border-soft-hover; pressed --color-surface-raised-pressed (was strong hover 20 / pressed 5, rule 7.1) */
+.ifs-user-card:hover,.ifs-user-card[data-state=hover]{background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)}
+.ifs-user-card:active,.ifs-user-card[data-state=pressed]{background:var(--color-surface-raised-pressed);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
 .ifs-user-card:is(:hover,[data-state=hover]) .ifs-user-card__drag{color:var(--color-icon-soft)}
 .ifs-user-card[data-state=drag]{background:var(--color-background-neutral);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-strong)}
 .ifs-user-card[data-state=drag] .ifs-user-card__drag{color:var(--color-icon)}
@@ -218,9 +217,11 @@ button.ifs-user-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-file-card__open::after{content:"";position:absolute;inset:0;border-radius:var(--radius-card)}
 .ifs-file-card--clickable .ifs-file-card__actions{position:relative;z-index:1}
 .ifs-file-card:has(> .ifs-file-card__open:focus-visible){box-shadow:var(--focus-ring)}
-.ifs-file-card:not(.ifs-file-card--error):has(> .ifs-file-card__open:active){background:var(--color-surface-raised-pressed)} /* CD-14: pressed step, as VersionCard, until K12 / 7-D */
+/* 7-D C (owner Dec 11): FileCard stays a row (no rest fill, no rest edge) on the ContentCard state set: hover --color-surface-raised-hover with the
+   --color-border-soft-hover edge, pressed --color-surface-raised-pressed; nothing moves on hover (was --color-surface-secondary and the end padding growing) */
 .ifs-file-card:not(.ifs-file-card--error):hover,.ifs-file-card:not(.ifs-file-card--error):focus-within,.ifs-file-card[data-state=hover],.ifs-file-card--active{
-  background:var(--color-surface-secondary);padding-inline-end:var(--space-200)}
+  background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)}
+.ifs-file-card:not(.ifs-file-card--error):has(> .ifs-file-card__open:active),.ifs-file-card[data-state=pressed]{background:var(--color-surface-raised-pressed);box-shadow:none}
 .ifs-file-card:focus-visible{box-shadow:var(--focus-ring)}
 .ifs-file-card--loading{height:var(--size-40)}
 .ifs-file-card__main{display:flex;align-items:center;gap:var(--space-200);flex:1;min-width:0}
@@ -241,14 +242,14 @@ button.ifs-user-card__grip:focus-visible{box-shadow:var(--focus-ring)}
 
 /* ================= VersionCard — version-card (2104:4022), legacy ================= */
 .ifs-version-card{display:flex;flex-direction:column;gap:var(--space-stack);padding:var(--space-inset);border-radius:var(--radius-card);
-  background:var(--color-surface-secondary);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
+  background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft)} /* 7-D C (owner Dec 11): the ContentCard rest fill (was --color-surface-secondary) */
 /* CD-15: hover and pressed only when the card opens something (onClick); the open button stretches over it */
 .ifs-version-card--clickable{position:relative;cursor:pointer}
 .ifs-version-card__open{all:unset;position:absolute;inset:0;border-radius:var(--radius-card);cursor:pointer}
 .ifs-version-card--clickable :is(.ifs-version-card__body,.ifs-version-card__buttons){position:relative;pointer-events:none}
 .ifs-version-card--clickable .ifs-version-card__buttons .ifs-button{pointer-events:auto}
 .ifs-version-card:has(> .ifs-version-card__open:focus-visible){box-shadow:var(--focus-ring),inset 0 0 0 var(--border-width-default) var(--color-border-soft)}
-.ifs-version-card--clickable:hover,.ifs-version-card[data-state=hover]{background:var(--color-surface-raised-hover)}
+.ifs-version-card--clickable:hover,.ifs-version-card[data-state=hover]{background:var(--color-surface-raised-hover);box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-soft-hover)} /* 7-D C */
 .ifs-version-card--clickable:active,.ifs-version-card[data-state=pressed]{background:var(--color-surface-raised-pressed)}
 .ifs-version-card__body{display:flex;flex-direction:column;gap:var(--space-150)}
 .ifs-version-card__label{color:var(--color-text-softer);font:var(--font-label-m-medium);letter-spacing:var(--font-label-m-medium-tracking)} /* Label/M/medium */

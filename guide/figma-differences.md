@@ -237,7 +237,7 @@ Where Figma has a raw, unbound number or colour and the kit uses the nearest tok
 | `navigation.css` · `.ifs-navbar__left` | `gap:var(--space-600)` |  |
 | `navigation.css` · `.ifs-navbar__item` | `padding:var(--space-150) var(--space-250)` |  |
 | `patterns-activity.css` · `.ifs-compare-dd__field` | `box-shadow:inset 0 0 0 var(--border-width-default) var(--color-border-on-overlay)` |  |
-| `patterns-activity.css` · `.ifs-compare-header__label` | `color:var(--color-text-on-solid-softer)` | (#ffffff @ 75%) |
+| `patterns-activity.css` · `.ifs-compare-header__label` | `color:var(--color-text-soft)` (owner Dec 11; was `--color-text-on-solid-softer`) | (#ffffff @ 75%) |
 | `patterns-approval.css` · `.ifs-ivi__axis` | `min-width:23px` | grows to the widest tick (F-30) |
 | `patterns-approval.css` · `.ifs-ivi__axis` | `padding-bottom:var(--space-600)` |  |
 | `patterns-approval.css` · `.ifs-split-button` | `gap:var(--size-1)` |  |
