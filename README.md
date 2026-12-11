@@ -220,6 +220,7 @@ Icons are drawn at 12 / 16 / 24 in every density (rule 6.1).
     - `--color-border-soft-hover` stays core 400 (F3; owner confirmed Dec 11). Light unchanged.
     - Clickable cards (7-D C): `UserCard`, `FileCard` and `VersionCard` take the `ContentCard` state set (rest raised, hover raised-hover, pressed raised-pressed); on hover every clickable card's edge steps up to `--color-border-soft-hover`; `FileCard` no longer moves on hover.
     - Donut and pie: a share % sits on its slice only when its whole label fits inside the slice, otherwise it moves to the legend row. Labels on chart marks (slices, bars, treemap tiles) pick white or black from the mark's colour alone, so Light matches Dark (was flipped with the theme).
+    - Donut centre value one step smaller (Heading/H4) when the H3 would touch the ring; a pie whose slices mostly can't hold their % shows every % in the legend.
     - `CompareHeader`: the "Compare to" label reads `--color-text-soft` (Light core 300, was core 750; Dark unchanged).
 - **2.0.15** (Dec 10): the Dark soft line back to core 200; no divider between side nav groups; no white box behind the Light side nav title; every docs foundation page rewritten.
   - **Changed**

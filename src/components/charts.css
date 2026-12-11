@@ -225,6 +225,7 @@
 .ifs-chart__value{font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking);fill:var(--color-text);font-variant-numeric:var(--font-numeric)}
 .ifs-chart__slice-label{font:var(--font-label-s-medium);letter-spacing:var(--font-label-s-medium-tracking);fill:var(--color-text);pointer-events:none;font-variant-numeric:var(--font-numeric)}
 .ifs-chart__center{font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking); /* the StatCard S value (rule 10.11) */fill:var(--color-text);font-variant-numeric:var(--font-numeric)}
+.ifs-chart__center--s{font:var(--font-heading-h4-semibold);letter-spacing:var(--font-heading-h4-semibold-tracking)} /* owner Dec 11: one step smaller when the H3 value would touch the ring */
 .ifs-chart__gauge-value{font:var(--font-heading-h3-medium);letter-spacing:var(--font-heading-h3-medium-tracking); /* the StatCard S value (rule 10.11) */fill:var(--color-text);font-variant-numeric:var(--font-numeric)}
 .ifs-chart__grid{stroke:var(--color-border);stroke-width:var(--border-width-default)} /* D3: solid 1 px, the default border role; horizontal only */
 .ifs-chart__baseline{stroke:var(--color-border-strong);stroke-width:var(--border-width-default)} /* D3: the zero line, one step stronger */

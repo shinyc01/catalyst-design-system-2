@@ -1513,7 +1513,7 @@ function RoundChart(props) {
   // A label sits on its slice only when its whole box fits inside the slice (owner Dec 11: it went over the ring edge on thin slices):
   // the box's extent along the radius must stay between the inner and outer edge, and across it within the slice's width there.
   const lr = donut ? (R + r0) / 2 : R * 0.62;
-  const onRing = a => {
+  const onRingFit = a => {
     if (R <= 48) return false;
     const da = a.a1 - a.a0, m = (a.a0 + a.a1) / 2, w = p.measure(`${pct(a.d.value)}%`) + 2, ht = p.px * 1.2;
     const sm = Math.abs(Math.sin(m)), cm = Math.abs(Math.cos(m));
@@ -1521,6 +1521,10 @@ function RoundChart(props) {
     if (lr + rad > R - 2 || lr - rad < r0 + 2) return false;
     return da >= Math.PI || tan <= (lr - rad) * Math.sin(da / 2) - 2;
   };
+  // Pie (owner Dec 11): when most slices can't hold their label, none do: every share % goes to the legend rows instead.
+  const fitsOnSlice = onRingFit;
+  const allInLegend = !donut && arcs.filter(fitsOnSlice).length * 2 < arcs.length;
+  const onRing = a => !allInLegend && fitsOnSlice(a);
   const isShare = data.every(d => format(d.value) === `${pct(d.value)}%`);
   const rowValue = (a) => {
     const d = a.d, small = !onRing(a) ? `${pct(d.value)}%` : null;
@@ -1528,6 +1532,17 @@ function RoundChart(props) {
     if (legendValue === 'none' || isShare) return small || undefined;
     return small ? `${format(d.value)} (${small})` : format(d.value);
   };
+  // Donut centre (owner Dec 11): the value is the StatCard S size (Heading/H3); when it and its label would touch the ring, one step smaller
+  // (Heading/H4). Measured before paint: every corner of the text must sit at least 4 px inside the hole.
+  const centerRef = React.useRef(null);
+  const [centerSmall, setCenterSmall] = React.useState(false);
+  React.useLayoutEffect(() => { setCenterSmall(false); }, [r0, centerValue, centerLabel]);
+  React.useLayoutEffect(() => {
+    const g = centerRef.current; if (!g || centerSmall || !g.getBBox) return;
+    const b = g.getBBox(), lim = r0 - 4;
+    const out = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].some(([x, y]) => Math.hypot(x - cx, y - cy) > lim);
+    if (out) setCenterSmall(true);
+  });
   const legend = { beside: true, layout: 'row', active: p.series, onActive: p.setSeries,
     items: arcs.map(a => ({ key: a.d.label, label: a.d.label, color: color(a.d), opacity: a.d.opacity, value: rowValue(a) })) };
   const table = { columns: [{ key: 'label', title: 'Category' }, { key: 'v', title: valueLabel }, { key: 'p', title: 'Share' }],
@@ -1559,8 +1574,8 @@ function RoundChart(props) {
             </g>
           );
         })}
-        {donut && centerValue != null && <g aria-hidden="true">
-          <text x={cx} y={cy - (centerLabel ? p.px * 0.7 : 0)} dy="0.35em" textAnchor="middle" className="ifs-chart__center">{centerValue}</text>
+        {donut && centerValue != null && <g aria-hidden="true" ref={centerRef}>
+          <text x={cx} y={cy - (centerLabel ? p.px * 0.7 : 0)} dy="0.35em" textAnchor="middle" className={IFS.cx('ifs-chart__center', centerSmall && 'ifs-chart__center--s')}>{centerValue}</text>
           {centerLabel && <text x={cx} y={cy + p.px * 1.3} dy="0.35em" textAnchor="middle" className="ifs-chart__axis">{centerLabel}</text>}
         </g>}
       </Plot>
